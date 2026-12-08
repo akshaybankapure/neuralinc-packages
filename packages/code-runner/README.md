@@ -1,4 +1,4 @@
-# @neuralinc/code-runner
+# @neuralinc1/code-runner
 
 Run and judge user code **entirely in the browser**: JavaScript, Python, C++ and Java, each in its own Web Worker, with per-test timeouts, memory limits and LeetCode-style test harnesses. No judge server, no per-run cost.
 
@@ -16,13 +16,13 @@ Everything downloads lazily, per language, the first time that language runs (or
 ## Install
 
 ```bash
-npm install @neuralinc/code-runner
+npm install @neuralinc1/code-runner
 ```
 
 ## Quick start
 
 ```ts
-import { CodeRunner } from "@neuralinc/code-runner";
+import { CodeRunner } from "@neuralinc1/code-runner";
 
 const runner = new CodeRunner();
 
@@ -104,7 +104,7 @@ const runner = new CodeRunner({
 If your app currently POSTs `{ code, languageId, testCases }` to a Judge0 wrapper, swap the `fetch` for:
 
 ```ts
-import { CodeRunner, runJudge0Compatible } from "@neuralinc/code-runner";
+import { CodeRunner, runJudge0Compatible } from "@neuralinc1/code-runner";
 
 const runner = new CodeRunner({ assetBaseUrl: "/runner/", teavmBaseUrl: "/runner/teavm/" });
 const data = await runJudge0Compatible(runner, { code, languageId: 71, testCases });

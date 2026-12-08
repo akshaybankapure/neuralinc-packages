@@ -105,7 +105,7 @@ export interface RunnerOptions {
   /**
    * Where the worker bundles and runtime assets live. Defaults to the `dist/` folder next to this
    * module (resolved with `import.meta.url`). Set it to e.g. `/runner/` after copying
-   * `node_modules/@neuralinc/code-runner/dist/` into your public folder.
+   * `node_modules/@neuralinc1/code-runner/dist/` into your public folder.
    */
   assetBaseUrl?: string | URL;
   /** Pyodide distribution folder. Default: jsDelivr for the pinned Pyodide version. */
@@ -120,7 +120,7 @@ export interface RunnerOptions {
   cppPrecompiledHeader?: "idle" | "eager" | "off";
   /**
    * Folder holding TeaVM's `compiler.wasm-runtime.js`, `compiler.wasm`, `compile-classlib-teavm.bin` and
-   * `runtime-classlib-teavm.bin` (fetch them with `npx @neuralinc/code-runner fetch-java <dir>`).
+   * `runtime-classlib-teavm.bin` (fetch them with `npx @neuralinc1/code-runner fetch-java <dir>`).
    * teavm.org does not send CORS headers, so these must be self-hosted. Default: `<assetBaseUrl>/teavm/`.
    */
   teavmBaseUrl?: string;

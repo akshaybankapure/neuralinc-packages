@@ -1,6 +1,6 @@
 # Third-party notices
 
-`@neuralinc/code-runner` bundles or loads the following projects. Their licenses apply to those parts.
+`@neuralinc1/code-runner` bundles or loads the following projects. Their licenses apply to those parts.
 
 | Component | Used for | License | Bundled? |
 | --- | --- | --- | --- |

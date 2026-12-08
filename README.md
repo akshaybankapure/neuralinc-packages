@@ -1,10 +1,10 @@
 # neuralinc-packages
 
-Monorepo for NeuralInc's open-source npm packages, published under the `@neuralinc` scope.
+Monorepo for NeuralInc's open-source npm packages, published under the `@neuralinc1` scope.
 
 | Package | Description |
 | --- | --- |
-| [`@neuralinc/code-runner`](packages/code-runner) | Run and judge user code (JavaScript, Python, C++, Java) entirely in the browser. |
+| [`@neuralinc1/code-runner`](packages/code-runner) | Run and judge user code (JavaScript, Python, C++, Java) entirely in the browser. |
 
 ## Working in this repo
 
