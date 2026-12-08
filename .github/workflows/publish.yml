@@ -1,0 +1,61 @@
+name: Publish
+
+# Publishes every non-private package under packages/ whose version in
+# package.json is not on npm yet. Bump the version in a PR; merging it to
+# main publishes it. Needs the NPM_TOKEN repository secret (an npm
+# "Automation" or granular token with publish rights on the @neuralinc scope).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/**"
+      - ".github/workflows/publish.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: Publish new versions
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::NPM_TOKEN secret is not set"; exit 1
+          fi
+          for dir in packages/*; do
+            pkg="$dir/package.json"
+            [ -f "$pkg" ] || continue
+            name=$(node -p "require('./$pkg').name")
+            version=$(node -p "require('./$pkg').version")
+            private=$(node -p "require('./$pkg').private === true")
+            if [ "$private" = "true" ]; then
+              echo "Skipping $name (private)"; continue
+            fi
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "Skipping $name@$version (already on npm)"; continue
+            fi
+            echo "Publishing $name@$version"
+            # prepublishOnly runs typecheck, tests and build first.
+            npm publish --workspace "$dir" --access public --provenance
+          done
