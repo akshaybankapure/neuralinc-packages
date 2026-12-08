@@ -18,6 +18,9 @@ Each package lives in `packages/<name>` with its own `package.json`, README and 
 
 ## Publishing
 
-Packages publish from GitHub Actions ([`.github/workflows/publish.yml`](.github/workflows/publish.yml)) when a change under `packages/` lands on `main`. The workflow publishes every non-private package whose `version` is not on npm yet, with [provenance](https://docs.npmjs.com/generating-provenance-statements), and skips the rest. To release, bump the version (and the changelog) in a pull request and merge it.
+Packages publish from GitHub Actions ([`.github/workflows/publish.yml`](.github/workflows/publish.yml)) when a change under `packages/` lands on `main`. The workflow publishes every non-private package whose `version` is not on npm yet and skips the rest. It signs in with [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers) (OIDC), so no npm token is stored in GitHub, and provenance is attached automatically. To release, bump the version and the changelog, then push to `main`. The workflow can also be started by hand from the Actions tab.
 
-One-time setup: create an npm access token that can publish to the `@neuralinc` scope, and save it as the repository secret `NPM_TOKEN` (Settings → Secrets and variables → Actions). The workflow can also be started by hand from the Actions tab.
+Adding a new package:
+
+1. Publish its first version once from your own machine: `npm login`, then `npm publish --workspace packages/<name> --access public`.
+2. On npmjs.com, open the package's Settings, add a Trusted Publisher for GitHub Actions with repository `akshaybankapure/neuralinc-packages` and workflow `publish.yml`, and allow `npm publish`.

@@ -1,9 +1,10 @@
 name: Publish
 
 # Publishes every non-private package under packages/ whose version in
-# package.json is not on npm yet. Bump the version in a PR; merging it to
-# main publishes it. Needs the NPM_TOKEN repository secret (an npm
-# "Automation" or granular token with publish rights on the @neuralinc scope).
+# package.json is not on npm yet. Bump the version and push to main to
+# publish it. Authenticates with npm Trusted Publishing (OIDC), so no npm
+# token is stored: each package must list this repository and publish.yml
+# as a trusted publisher on npmjs.com. Provenance is attached automatically.
 
 on:
   push:
@@ -15,7 +16,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # npm Trusted Publishing (OIDC) and provenance
 
 concurrency:
   group: publish
@@ -30,19 +31,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          registry-url: https://registry.npmjs.org
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
+      - name: Use npm 11.5.1 or later (needed for Trusted Publishing)
+        run: npm install -g npm@^11.5.1 && npm --version
       - run: npm ci
       - name: Publish new versions
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::error::NPM_TOKEN secret is not set"; exit 1
-          fi
           for dir in packages/*; do
             pkg="$dir/package.json"
             [ -f "$pkg" ] || continue
@@ -57,5 +54,5 @@ jobs:
             fi
             echo "Publishing $name@$version"
             # prepublishOnly runs typecheck, tests and build first.
-            npm publish --workspace "$dir" --access public --provenance
+            npm publish --workspace "$dir" --access public
           done
