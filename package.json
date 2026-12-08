@@ -1,0 +1,17 @@
+{
+  "name": "neuralinc-packages",
+  "private": true,
+  "description": "Monorepo for NeuralInc's npm packages (published under the @neuralinc scope).",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}
