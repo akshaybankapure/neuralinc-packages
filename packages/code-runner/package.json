@@ -1,0 +1,76 @@
+{
+  "name": "@neuralinc/code-runner",
+  "version": "0.1.0",
+  "description": "Run and judge user code (JavaScript, Python, C++, Java) entirely in the browser, in Web Workers, with timeouts, memory limits and LeetCode-style test harnesses.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./workers/*": "./dist/workers/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "code-runner": "./bin/code-runner.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "code-runner",
+    "judge",
+    "online-judge",
+    "sandbox",
+    "webassembly",
+    "wasm",
+    "web-worker",
+    "pyodide",
+    "quickjs",
+    "clang",
+    "teavm",
+    "leetcode"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akshaybankapure/neuralinc-packages.git",
+    "directory": "packages/code-runner"
+  },
+  "homepage": "https://github.com/akshaybankapure/neuralinc-packages/tree/main/packages/code-runner#readme",
+  "bugs": "https://github.com/akshaybankapure/neuralinc-packages/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node test/e2e/run.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "quickjs-emscripten-core": "0.32.0"
+  },
+  "devDependencies": {
+    "@yowasp/clang": "22.0.0-git20695-13",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0",
+    "pyodide": "314.0.8",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

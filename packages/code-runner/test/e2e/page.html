@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>code-runner e2e</title>
+<script type="module">
+  import { CodeRunner, runJudge0Compatible } from "/dist/index.js";
+  const progress = [];
+  window.runner = new CodeRunner({
+    assetBaseUrl: "/dist/",
+    pyodideIndexUrl: "/node_modules/pyodide/",
+    clangBundleUrl: "/node_modules/@yowasp/clang/gen/bundle.js",
+    onProgress: (e) => progress.push(e),
+  });
+  window.progress = progress;
+  window.runJudge0Compatible = runJudge0Compatible;
+  window.ready = true;
+</script>
