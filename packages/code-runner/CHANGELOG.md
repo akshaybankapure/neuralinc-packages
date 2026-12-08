@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.2.0
+
+- C++ exceptions: `try`/`catch`/`throw` now work, including exceptions thrown by the standard library (`stoi`, `vector::at`, ...). Code that uses them is compiled with WebAssembly exception handling and linked against an exception-enabled libc++ (~1.7 MB, downloaded only when needed; new option `cppExceptionsUrl`). Uncaught exceptions are reported as runtime errors with their message.
+- `scripts/build-cpp-eh.sh` rebuilds that library from the pinned LLVM sources.
+
+## 0.1.0
 
 First release.
 

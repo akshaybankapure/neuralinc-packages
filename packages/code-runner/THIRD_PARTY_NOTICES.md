@@ -8,6 +8,7 @@
 | [QuickJS](https://bellard.org/quickjs/) by Fabrice Bellard and Charlie Gordon | JavaScript engine inside quickjs-emscripten | MIT | Yes (inside `quickjs.wasm`) |
 | [Pyodide](https://pyodide.org) | Python runtime | MPL-2.0 (CPython: PSF License) | No, loaded at runtime from a CDN or your own host |
 | [YoWASP Clang/LLD](https://github.com/YoWASP/clang) (`@yowasp/clang`) | C++ compiler | Apache-2.0 with LLVM exceptions | No, loaded at runtime |
+| [LLVM libc++, libc++abi, libunwind](https://github.com/llvm/llvm-project) | C++ standard library with exceptions | Apache-2.0 with LLVM exceptions | Yes, prebuilt in `dist/workers/cpp-eh/` (rebuild: `scripts/build-cpp-eh.sh`) |
 | [teavm-javac](https://github.com/konsoletyper/teavm-javac) / [TeaVM](https://teavm.org) by Alexey Andreev | Java compiler and runtime | Apache-2.0; includes OpenJDK components under GPLv2 with the Classpath Exception | No, self-hosted by you (`code-runner fetch-java`) |
 
 The full MIT license text of quickjs-emscripten is reproduced below, as its license requires.

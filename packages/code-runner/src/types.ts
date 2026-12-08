@@ -119,6 +119,12 @@ export interface RunnerOptions {
    */
   cppPrecompiledHeader?: "idle" | "eager" | "off";
   /**
+   * Folder holding the exception-enabled C++ library (`libc++.a`, `libc++abi.a`, `libunwind.a`, ~1.7 MB),
+   * downloaded only the first time a submission uses try/catch/throw. Default: `<assetBaseUrl>workers/cpp-eh/`,
+   * which `copy-assets` fills in.
+   */
+  cppExceptionsUrl?: string;
+  /**
    * Folder holding TeaVM's `compiler.wasm-runtime.js`, `compiler.wasm`, `compile-classlib-teavm.bin` and
    * `runtime-classlib-teavm.bin` (fetch them with `npx @neuralinc1/code-runner fetch-java <dir>`).
    * teavm.org does not send CORS headers, so these must be self-hosted. Default: `<assetBaseUrl>/teavm/`.

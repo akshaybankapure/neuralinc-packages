@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 import { BITS_STDCPP, JUDGE_HEADER, buildCppSource } from "../harness/cpp.js";
-import { definesType } from "../detect.js";
+import { definesType, usesCppExceptions } from "../detect.js";
 import type { FromWorker, WorkerJob } from "../harness/shared.js";
 
 declare const self: DedicatedWorkerGlobalScope;
@@ -12,8 +12,9 @@ type RunClang = (
 ) => Promise<Tree>;
 
 let runClang: RunClang | null = null;
-let config: { clangBundleUrl: string; precompiledHeader: "idle" | "eager" | "off"; optLevel: string } = {
+let config: { clangBundleUrl: string; exceptionsLibUrl: string; precompiledHeader: "idle" | "eager" | "off"; optLevel: string } = {
   clangBundleUrl: "",
+  exceptionsLibUrl: "",
   precompiledHeader: "idle",
   optLevel: "-O2",
 };
@@ -24,6 +25,28 @@ const post = (m: FromWorker) => self.postMessage(m);
 
 const BITS = "#pragma once\n" + BITS_STDCPP;
 const BASE_FLAGS = ["-std=c++20", "-fno-exceptions", "-Wno-everything", "-Icm"];
+// Code that uses try/catch/throw is compiled with WebAssembly exception handling (the legacy
+// instructions, supported by Chrome 95+, Firefox 100+ and Safari 15.2+) and linked against a C++
+// library built with exceptions on, fetched only the first time such code is compiled.
+const EH_FLAGS = ["-std=c++20", "-fwasm-exceptions", "-mllvm", "-wasm-use-legacy-eh=true", "-Wno-everything", "-Icm"];
+const EH_LIBS = ["libc++.a", "libc++abi.a", "libunwind.a"];
+let ehLibs: Promise<Tree> | null = null;
+
+function exceptionLibs(): Promise<Tree> {
+  ehLibs ??= (async () => {
+    post({ type: "progress", phase: "download", message: "Downloading C++ exception support" });
+    const entries = await Promise.all(
+      EH_LIBS.map(async (name) => {
+        const res = await fetch(new URL(name, config.exceptionsLibUrl));
+        if (!res.ok) throw new Error(`Could not load C++ exception support (${name}: HTTP ${res.status})`);
+        return [name, new Uint8Array(await res.arrayBuffer())] as const;
+      }),
+    );
+    return Object.fromEntries(entries) as Tree;
+  })();
+  ehLibs.catch(() => (ehLibs = null));
+  return ehLibs;
+}
 
 function sysroot(): Tree {
   return { cm: { bits: { "stdc++.h": BITS }, "judge.h": JUDGE_HEADER } };
@@ -95,7 +118,9 @@ async function compile(job: WorkerJob & { memoryLimitMb: number }) {
   if (!runClang) throw new Error("compiler not initialised");
   if (pchBuilding) await pchBuilding;
   const t0 = performance.now();
+  const exceptions = usesCppExceptions(job.code);
   const { source, usesJudgeHeader } = buildCppSource({
+    exceptions,
     code: job.code,
     mode: job.mode,
     entry: job.entry,
@@ -104,8 +129,11 @@ async function compile(job: WorkerJob & { memoryLimitMb: number }) {
     userDefinesTreeNode: definesType(job.code, "cpp", "TreeNode"),
   });
   const files: Tree = { ...sysroot(), "solution.cpp": source };
-  const flags = [...BASE_FLAGS, config.optLevel];
-  if (pch && usesJudgeHeader) {
+  const flags = [...(exceptions ? EH_FLAGS : BASE_FLAGS), config.optLevel];
+  if (exceptions) {
+    files.eh = await exceptionLibs();
+    flags.push("-Leh", "-lunwind");
+  } else if (pch && usesJudgeHeader) {
     files["judge.pch"] = pch;
     flags.push("-include-pch", "judge.pch");
   }
@@ -135,7 +163,6 @@ async function compile(job: WorkerJob & { memoryLimitMb: number }) {
       .filter((l) => !/^clang\+\+: error: linker command failed/.test(l))
       .join("\n")
       .replace(/^harness\.cpp:.*$/gm, (l) => l.replace("harness.cpp", "<judge harness>"))
-      .replace(/undefined symbol: __cxa_(allocate_exception|throw)/, "exceptions (throw) are not supported in the browser runner")
       .trim();
     return { ok: false, diagnostics: diagnostics || "Compilation failed", ms: Math.round(performance.now() - t0) };
   }

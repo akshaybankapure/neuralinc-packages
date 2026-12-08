@@ -101,3 +101,8 @@ export function definesType(code: string, lang: Language, type: "ListNode" | "Tr
   if (lang === "javascript") return new RegExp(`\\b(?:class|function)\\s+${type}\\b`).test(src);
   return new RegExp(`\\b(?:struct|class)\\s+${type}\\s*\\{`).test(src);
 }
+
+/** True when C++ code uses exceptions (try/catch/throw), which need the exception-enabled C++ library. */
+export function usesCppExceptions(code: string): boolean {
+  return /\b(?:try|catch|throw)\b/.test(stripComments(code, "cpp").replace(/'(?:\\.|[^'\\\n])*'/g, "''"));
+}

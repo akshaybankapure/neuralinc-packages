@@ -151,7 +151,11 @@ export class CodeRunner {
       case "python":
         return { pyodideIndexUrl: this.opts.pyodideIndexUrl ?? DEFAULT_PYODIDE_URL, interruptBuffer: this.interrupt?.buffer };
       case "cpp-compiler":
-        return { clangBundleUrl: this.opts.clangBundleUrl ?? DEFAULT_CLANG_URL, precompiledHeader: this.opts.cppPrecompiledHeader ?? "idle" };
+        return {
+          clangBundleUrl: this.opts.clangBundleUrl ?? DEFAULT_CLANG_URL,
+          exceptionsLibUrl: new URL((this.opts.cppExceptionsUrl ?? "workers/cpp-eh").replace(/\/?$/, "/"), this.base).href,
+          precompiledHeader: this.opts.cppPrecompiledHeader ?? "idle",
+        };
       case "java-compiler":
         return { teavmBaseUrl: this.teavmBase() };
       default:

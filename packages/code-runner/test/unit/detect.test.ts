@@ -33,3 +33,13 @@ describe("definesType", () => {
     expect(definesType("# class TreeNode:\nclass Solution: pass", "python", "TreeNode")).toBe(false);
   });
 });
+
+describe("usesCppExceptions", () => {
+  it("finds try/catch/throw in code only", async () => {
+    const { usesCppExceptions } = await import("../../src/detect.js");
+    expect(usesCppExceptions("int f(){ try { g(); } catch (...) {} }")).toBe(true);
+    expect(usesCppExceptions("void f(){ throw 1; }")).toBe(true);
+    expect(usesCppExceptions('// try this\nint f(){ string s = "throw"; return 0; }')).toBe(false);
+    expect(usesCppExceptions("int retry(int tries){ return tries; }")).toBe(false);
+  });
+});

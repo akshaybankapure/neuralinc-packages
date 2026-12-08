@@ -44,6 +44,9 @@ async function run(job: WorkerJob): Promise<WorkerTestOutcome> {
     if (memMb >= job.memoryLimitMb * 0.9) {
       out.kind = "memory_limit_exceeded";
       out.error = `Memory limit exceeded (${job.memoryLimitMb} MB)`;
+    } else if (isWasmException(trap)) {
+      out.kind = "runtime_error";
+      out.error = "Runtime error: uncaught C++ exception";
     } else if (/call stack|stack overflow|out of bounds/i.test(msg)) {
       out.kind = "runtime_error";
       out.error = `Runtime error: stack overflow or invalid memory access (${msg})`;
@@ -81,3 +84,9 @@ self.onmessage = async (ev: MessageEvent<ToWorker | { type: "load"; id: number; 
     post({ type: "error", id: msg.id, message: String((e as Error)?.message ?? e) });
   }
 };
+
+/** A C++ exception that escaped main() (only possible when compiled with exceptions on). */
+function isWasmException(e: unknown): boolean {
+  const Exc = (WebAssembly as unknown as { Exception?: new (...a: never[]) => unknown }).Exception;
+  return typeof Exc === "function" && e instanceof Exc;
+}

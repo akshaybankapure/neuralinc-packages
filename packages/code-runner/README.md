@@ -8,7 +8,7 @@ Built for coding-practice sites (it powers client-side runs on [codemamaa](https
 | --- | --- | --- | --- | --- |
 | JavaScript | [QuickJS](https://github.com/justjake/quickjs-emscripten) in WebAssembly (default), or the browser's own engine | ~0.25 MB | none | QuickJS: hard memory limit, no browser APIs. Native: faster, deeper recursion |
 | Python 3.14 | [Pyodide](https://pyodide.org) 314 | ~6 MB, ~2 s init | none | `collections`, `heapq`, `bisect`, `typing`… pre-imported like LeetCode |
-| C++20 | [Clang/LLD 22](https://github.com/YoWASP/clang) compiled to WebAssembly | ~23 MB, cached | 3–4 s, **0.3–2 s** with the cached precompiled header | `bits/stdc++.h`, libc++, no exceptions |
+| C++20 | [Clang/LLD 22](https://github.com/YoWASP/clang) compiled to WebAssembly | ~23 MB, cached | 3–4 s, **0.3–2 s** with the cached precompiled header | `bits/stdc++.h`, libc++, exceptions (+1.7 MB, only when used) |
 | Java | [TeaVM javac](https://github.com/konsoletyper/teavm-javac) | ~7.5 MB, self-hosted | 0.2–0.4 s | TeaVM class library (no reflection); `Scanner`/`BufferedReader` on stdin are shimmed |
 
 Everything downloads lazily, per language, the first time that language runs (or when you call `preload`), and is then cached by the browser.
@@ -165,7 +165,9 @@ After a time-limit failure the remaining tests are skipped, since the program wo
 
 **Security model.** Each language runs in a dedicated worker with no DOM access. The code being run belongs to the person whose browser runs it, so the sandbox protects your page from accidents (infinite loops, memory blowups, crashes), not the user from themselves. **Results computed in the browser can be forged by the user**: if a verdict matters (leaderboards, certificates), re-check it on the server.
 
-Known gaps: C++ is compiled with `-fno-exceptions` (libc++ in the WASI sysroot has no exception support), and a null-pointer read in C++ returns garbage instead of crashing, as in all WebAssembly. Java uses TeaVM's class library: most of `java.util` and `java.lang` work, reflection does not.
+C++ exceptions (`try`/`catch`/`throw`, including the ones the standard library throws, such as `stoi` and `vector::at`) work: code that uses them is compiled with WebAssembly exception handling and linked against a C++ library built with exceptions on. That library (~1.7 MB, `dist/workers/cpp-eh/`) is downloaded only the first time such code runs, and that code skips the precompiled header, so it compiles in 3–4 s. It runs in Chrome 95+, Firefox 100+ and Safari 15.2+. An exception that escapes the solution is reported as a runtime error with its `what()` message.
+
+Known gaps: a null-pointer read in C++ returns garbage instead of crashing, as in all WebAssembly. Java uses TeaVM's class library: most of `java.util` and `java.lang` work, reflection does not.
 
 ## Development
 

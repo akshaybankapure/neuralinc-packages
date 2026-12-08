@@ -16,6 +16,8 @@ await build({
   minify: true,
 });
 cpSync(require.resolve("@jitl/quickjs-wasmfile-release-sync/wasm"), "dist/workers/quickjs.wasm");
+// Exception-enabled C++ library, rebuilt by scripts/build-cpp-eh.sh.
+cpSync("vendor/cpp-eh", "dist/workers/cpp-eh", { recursive: true });
 execSync("npx tsc -p tsconfig.json", { stdio: "inherit" });
 // Worker entry points have no public types.
 for (const f of readdirSync("dist/workers")) if (f.endsWith(".d.ts")) rmSync(`dist/workers/${f}`);

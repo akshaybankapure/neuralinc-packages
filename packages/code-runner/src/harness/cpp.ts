@@ -134,6 +134,8 @@ export interface CppHarnessInput {
   isMethod?: boolean;
   userDefinesListNode: boolean;
   userDefinesTreeNode: boolean;
+  /** Compiled with exceptions on: catch what escapes the solution and report it. */
+  exceptions?: boolean;
 }
 
 /**
@@ -145,6 +147,15 @@ export const JUDGE_HEADER =
   "#pragma once\n" + BITS_STDCPP + "using namespace std;\n" + NODE_TYPES + "#pragma push_macro(\"int\")\n#undef int\n" + JSON_LAYER + "#pragma pop_macro(\"int\")\n";
 
 function callFor(o: CppHarnessInput): string {
+  const call = callBody(o);
+  // With exceptions on, report an exception that escapes the solution the way a native run would
+  // (exit code 70 makes the runner show stderr as the error).
+  return o.exceptions
+    ? `try ${call} catch (const std::exception& __e) { std::fprintf(stderr, "Uncaught exception: %s\\n", __e.what()); return 70; } catch (...) { std::fprintf(stderr, "Uncaught exception\\n"); return 70; }`
+    : call;
+}
+
+function callBody(o: CppHarnessInput): string {
   return o.isMethod
     ? `{ Solution __s; using F = decltype(&Solution::${o.entry}); cmj::run<F>([&](auto&&... a) -> decltype(auto) { return __s.${o.entry}(a...); }); }`
     : `{ using F = decltype(&${o.entry}); cmj::run<F>([&](auto&&... a) -> decltype(auto) { return ${o.entry}(a...); }); }`;
