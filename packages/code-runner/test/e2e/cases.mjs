@@ -58,4 +58,9 @@ export const cases = {
     ["exceptions: uncaught in stdio -> runtime error", { code: `#include <bits/stdc++.h>\nusing namespace std;\nint main(){ throw runtime_error("x"); }`, mode: "stdio", testCases: [{ input: "", expected: "" }] }, status("runtime_error")],
     ["exceptions: stdio mode", { code: `#include <bits/stdc++.h>\nusing namespace std;\nint main(){ string t; cin >> t; try { cout << stoi(t) * 2; } catch (...) { cout << "bad"; } }`, mode: "stdio", testCases: [{ input: "21\n", expected: "42" }, { input: "zz\n", expected: "bad" }] }, status("accepted")],
   ],
+  java: [
+    ["two sum (Solution)", { code: `import java.util.*;\nclass Solution {\n    public int[] twoSum(int[] nums, int target) {\n        Map<Integer,Integer> m = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) { Integer j = m.get(target - nums[i]); if (j != null) return new int[]{j, i}; m.put(nums[i], i); }\n        return new int[0];\n    }\n}`, testCases: twoSumTests }, status("accepted")],
+    ["stdio", { code: `import java.util.*;\npublic class Main { public static void main(String[] a) { Scanner s = new Scanner(System.in); long x = s.nextLong(), y = s.nextLong(); System.out.println(x + y); } }`, mode: "stdio", testCases: [{ input: "2 3\n", expected: "5" }] }, status("accepted")],
+    ["compile error", { code: `class Solution { public int f(int a) { return a + ; } }`, testCases: [{ input: "[1]", expected: "1" }] }, status("compile_error")],
+  ],
 };

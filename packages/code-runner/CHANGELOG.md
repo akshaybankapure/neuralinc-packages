@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- No CDN at run time: Pyodide (interpreter and standard library only), Clang/LLD and TeaVM's Java compiler now ship inside the package (`dist/pyodide/`, `dist/clang/`, `dist/teavm/`) and load from your own site by default. Java works out of the box; no `fetch-java` step.
+- `copy-assets` copies every engine by default; leave languages out with `--without-python`, `--without-cpp` or `--without-java`. `--with-pyodide` and `--with-clang` are no longer needed.
+- Breaking: `DEFAULT_PYODIDE_URL` and `DEFAULT_CLANG_URL` (jsDelivr URLs) are replaced by `DEFAULT_PYODIDE_PATH`, `DEFAULT_CLANG_PATH` and `DEFAULT_TEAVM_PATH`, relative to `assetBaseUrl`. Relative `pyodideIndexUrl`, `clangBundleUrl` and `teavmBaseUrl` values now resolve against `assetBaseUrl`.
+- Pyodide is told to load packages from the same folder, so it never falls back to its CDN.
+- The install is now ~120 MB on disk (mostly the C++ compiler); browsers still download only the languages they use.
+
 ## 0.2.0
 
 - C++ exceptions: `try`/`catch`/`throw` now work, including exceptions thrown by the standard library (`stoi`, `vector::at`, ...). Code that uses them is compiled with WebAssembly exception handling and linked against an exception-enabled libc++ (~1.7 MB, downloaded only when needed; new option `cppExceptionsUrl`). Uncaught exceptions are reported as runtime errors with their message.

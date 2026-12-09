@@ -108,9 +108,15 @@ export interface RunnerOptions {
    * `node_modules/@neuralinc1/code-runner/dist/` into your public folder.
    */
   assetBaseUrl?: string | URL;
-  /** Pyodide distribution folder. Default: jsDelivr for the pinned Pyodide version. */
+  /**
+   * Pyodide folder (Python). Default: `<assetBaseUrl>pyodide/`, which ships in the package (~13 MB, the
+   * interpreter and standard library only). Relative values resolve against `assetBaseUrl`.
+   */
   pyodideIndexUrl?: string;
-  /** URL of `@yowasp/clang`'s `gen/bundle.js`. Default: jsDelivr for the pinned version. */
+  /**
+   * URL of the Clang bundle's `bundle.js` (C++). Default: `<assetBaseUrl>clang/bundle.js`, which ships in the
+   * package (~100 MB on disk, ~27 MB gzipped over the wire). Relative values resolve against `assetBaseUrl`.
+   */
   clangBundleUrl?: string;
   /**
    * C++ compiles take ~3-4 s cold. A precompiled standard-library header brings that under 1 s; it takes
@@ -126,8 +132,7 @@ export interface RunnerOptions {
   cppExceptionsUrl?: string;
   /**
    * Folder holding TeaVM's `compiler.wasm-runtime.js`, `compiler.wasm`, `compile-classlib-teavm.bin` and
-   * `runtime-classlib-teavm.bin` (fetch them with `npx @neuralinc1/code-runner fetch-java <dir>`).
-   * teavm.org does not send CORS headers, so these must be self-hosted. Default: `<assetBaseUrl>/teavm/`.
+   * `runtime-classlib-teavm.bin` (Java). Default: `<assetBaseUrl>teavm/`, which ships in the package (~7.5 MB).
    */
   teavmBaseUrl?: string;
   /**

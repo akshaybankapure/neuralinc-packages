@@ -25,9 +25,11 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - name: Browser tests (JavaScript and Python)
+      - name: Browser tests (every language, with all off-site requests blocked)
         working-directory: packages/code-runner
         run: |
           npx playwright install --with-deps chromium
           node test/e2e/run.mjs javascript
           node test/e2e/run.mjs python
+          node test/e2e/run.mjs java
+          node test/e2e/run.mjs cpp

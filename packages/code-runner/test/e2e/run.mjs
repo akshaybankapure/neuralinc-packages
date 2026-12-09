@@ -1,13 +1,21 @@
 import { chromium } from "playwright";
 import { serve } from "./server.mjs";
 import { cases, nativeJsCases } from "./cases.mjs";
-// Java is not covered here: its compiler must be self-hosted (see README). Run with CHROME_PATH=... to use a system Chrome.
+// Every engine is loaded from the package's own dist/ with default options; any request to another
+// origin fails the run, proving nothing depends on a CDN. Run with CHROME_PATH=... to use a system Chrome.
 const only = process.argv[2];
 const isolated = process.argv.includes("--isolated");
 const server = await serve();
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 const page = await browser.newPage();
+const offsite = [];
+await page.context().route("**/*", (route) => {
+  const u = route.request().url();
+  if (u.startsWith(base + "/") || u.startsWith("data:") || u.startsWith("blob:")) return route.continue();
+  offsite.push(u);
+  return route.abort();
+});
 page.on("console", (m) => m.type() === "error" && console.log("  [console]", m.text()));
 page.on("pageerror", (e) => console.log("  [pageerror]", e.message));
 await page.goto(`${base}/test/e2e/page.html${isolated ? "?isolated" : ""}`);
@@ -37,7 +45,7 @@ if (!only || only === "javascript" || only.startsWith("--")) {
 }
 if (!only || only === "cpp") {
   const t0 = Date.now();
-  await page.evaluate(() => { window.r2 = new runner.constructor({ assetBaseUrl: "/dist/", clangBundleUrl: "/node_modules/@yowasp/clang/gen/bundle.js", cppPrecompiledHeader: "eager" }); return r2.preload("cpp"); });
+  await page.evaluate(() => { window.r2 = new runner.constructor({ assetBaseUrl: "/dist/", cppPrecompiledHeader: "eager" }); return r2.preload("cpp"); });
   if (process.argv.includes("--quick")) { console.log("skipping PCH pass"); }
   console.log(`cpp with precompiled header: ready (incl. PCH build) in ${Date.now() - t0} ms`);
   for (const [name, req, check] of cases.cpp) {
@@ -47,5 +55,7 @@ if (!only || only === "cpp") {
     console.log(`  ${ok === true ? "PASS" : "FAIL"} [PCH] ${name} [${r.status}; compile ${r.timings.compileMs} ms]${ok === true ? "" : "\n      " + ok}`);
   }
 }
+if (offsite.length) { fail++; console.log(`FAIL requests left the site:\n  ${[...new Set(offsite)].join("\n  ")}`); }
+else console.log("no requests left the site");
 console.log(isolated ? "(cross-origin isolated)" : "(not isolated)", fail ? `${fail} failed` : "all passed");
 await browser.close(); server.close(); process.exit(fail ? 1 : 0);

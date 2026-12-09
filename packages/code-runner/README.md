@@ -9,9 +9,11 @@ Built for coding-practice sites (it powers client-side runs on [codemamaa](https
 | JavaScript | [QuickJS](https://github.com/justjake/quickjs-emscripten) in WebAssembly (default), or the browser's own engine | ~0.25 MB | none | QuickJS: hard memory limit, no browser APIs. Native: faster, deeper recursion |
 | Python 3.14 | [Pyodide](https://pyodide.org) 314 | ~6 MB, ~2 s init | none | `collections`, `heapq`, `bisect`, `typing`… pre-imported like LeetCode |
 | C++20 | [Clang/LLD 22](https://github.com/YoWASP/clang) compiled to WebAssembly | ~23 MB, cached | 3–4 s, **0.3–2 s** with the cached precompiled header | `bits/stdc++.h`, libc++, exceptions (+1.7 MB, only when used) |
-| Java | [TeaVM javac](https://github.com/konsoletyper/teavm-javac) | ~7.5 MB, self-hosted | 0.2–0.4 s | TeaVM class library (no reflection); `Scanner`/`BufferedReader` on stdin are shimmed |
+| Java | [TeaVM javac](https://github.com/konsoletyper/teavm-javac) | ~7.5 MB | 0.2–0.4 s | TeaVM class library (no reflection); `Scanner`/`BufferedReader` on stdin are shimmed |
 
-Everything downloads lazily, per language, the first time that language runs (or when you call `preload`), and is then cached by the browser.
+Every engine ships inside the package and is served from your own site. Nothing is fetched from a CDN or any other third-party host at run time, so the runner keeps working even if a CDN, a hosted playground or an old version disappears. Each engine downloads lazily, per language, the first time that language runs (or when you call `preload`), and is then cached by the browser.
+
+The install is large (~120 MB on disk, mostly the C++ compiler) because the engines are inside it. Browsers only download the languages they use.
 
 ## Install
 
@@ -70,32 +72,36 @@ With no `testCases` at all, `run` just executes the program with optional `stdin
 
 ## Hosting the runtime files
 
-The package ships small worker bundles in `dist/workers/`. The big runtimes load at run time:
+The package's `dist/` folder holds everything the browser needs, laid out so one base URL serves it all:
+
+| Folder | Contents | Size on disk |
+| --- | --- | --- |
+| `workers/` | worker bundles, QuickJS, the C++ exceptions library | ~2.5 MB |
+| `pyodide/` | Pyodide 314.0.8: interpreter and standard library only | ~13 MB |
+| `clang/` | Clang/LLD 22 (`@yowasp/clang` 22.0.0-git20695-13) with its headers and libc++ | ~100 MB (~27 MB gzipped) |
+| `teavm/` | TeaVM's in-browser javac and Java class library | ~7.5 MB |
+
+By default each engine loads from that folder, next to the workers:
 
 | Option | Default | When to change |
 | --- | --- | --- |
 | `assetBaseUrl` | the package's own `dist/` folder, resolved with `import.meta.url` | If your bundler does not copy the workers (see below) |
-| `pyodideIndexUrl` | jsDelivr, pinned Pyodide 314.0.8 | To self-host or pin a different build |
-| `clangBundleUrl` | jsDelivr, pinned `@yowasp/clang` | To self-host |
-| `teavmBaseUrl` | `<assetBaseUrl>teavm/` | **Required for Java**: teavm.org sends no CORS headers, so the Java compiler must be self-hosted |
+| `pyodideIndexUrl` | `<assetBaseUrl>pyodide/` | Only to serve Pyodide from somewhere else |
+| `clangBundleUrl` | `<assetBaseUrl>clang/bundle.js` | Only to serve Clang from somewhere else |
+| `teavmBaseUrl` | `<assetBaseUrl>teavm/` | Only to serve TeaVM from somewhere else |
 
-The CLI copies or downloads everything into a folder you serve as static files:
+The easiest setup is to copy `dist/` into a folder your site serves as static files:
 
 ```bash
-npx code-runner copy-assets public/runner                 # workers + QuickJS (~0.6 MB)
-npx code-runner copy-assets public/runner --with-pyodide  # + Python (npm i -D pyodide@314.0.8 first)
-npx code-runner copy-assets public/runner --with-clang    # + C++ (npm i -D @yowasp/clang first)
-npx code-runner fetch-java  public/runner/teavm           # + Java (~7.5 MB from teavm.org)
+npx code-runner copy-assets public/runner                        # every language (~120 MB)
+npx code-runner copy-assets public/runner --without-cpp          # leave out languages you do not offer
 ```
 
 ```ts
-const runner = new CodeRunner({
-  assetBaseUrl: "/runner/",
-  teavmBaseUrl: "/runner/teavm/",
-  // pyodideIndexUrl: "/runner/pyodide/",
-  // clangBundleUrl: "/runner/clang/bundle.js",
-});
+const runner = new CodeRunner({ assetBaseUrl: "/runner/" });
 ```
+
+Re-run `copy-assets` after upgrading the package. Serve `.wasm` as `application/wasm` and enable gzip or brotli for `.wasm`, `.tar` and `.zip`: the C++ compiler shrinks from ~100 MB to ~27 MB on the wire.
 
 **Vite:** add the package to `optimizeDeps.exclude` so Vite keeps the `new URL("./workers/…", import.meta.url)` references intact, or use `copy-assets` + `assetBaseUrl` as above.
 
@@ -106,7 +112,7 @@ If your app currently POSTs `{ code, languageId, testCases }` to a Judge0 wrappe
 ```ts
 import { CodeRunner, runJudge0Compatible } from "@neuralinc1/code-runner";
 
-const runner = new CodeRunner({ assetBaseUrl: "/runner/", teavmBaseUrl: "/runner/teavm/" });
+const runner = new CodeRunner({ assetBaseUrl: "/runner/" });
 const data = await runJudge0Compatible(runner, { code, languageId: 71, testCases });
 // data.testResults[i] has id / passed / input / expected / actual, like before
 ```
@@ -175,11 +181,13 @@ Known gaps: a null-pointer read in C++ returns garbage instead of crashing, as i
 npm install
 npm run build
 npm test                                   # unit tests (Java harness tests use a local JDK when present)
-CHROME_PATH=/usr/bin/google-chrome npm run test:e2e [javascript|python|cpp] [--isolated]
+CHROME_PATH=/usr/bin/google-chrome npm run test:e2e [javascript|python|cpp|java] [--isolated]
 ```
 
-The end-to-end suite serves the package with a tiny static server and drives headless Chrome through ~40 cases: correct answers, wrong answers, runtime errors, infinite loops, memory bombs, linked lists, trees, stdin, and the precompiled-header path for C++. Java is exercised against TeaVM's hosted compiler and in the unit tests with a local JDK.
+The end-to-end suite serves the package with a tiny static server and drives headless Chrome through ~40 cases: correct answers, wrong answers, runtime errors, infinite loops, memory bombs, linked lists, trees, stdin, and the precompiled-header path for C++. It uses default options only and blocks every request that leaves the test server, so a pass proves no engine needs a CDN.
+
+The engines come from exact-pinned sources: Pyodide and Clang from the `pyodide` and `@yowasp/clang` dev dependencies (copied into `dist/` by `npm run build`), and TeaVM from `vendor/teavm/`, which the "Vendor TeaVM" GitHub workflow downloads and commits (run it by hand to upgrade).
 
 ## License
 
-MIT. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the runtimes this package bundles or loads (quickjs-emscripten is bundled under its MIT license).
+MIT. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the runtimes this package bundles and their licenses.

@@ -1,15 +1,13 @@
 #!/usr/bin/env node
 // Helper CLI for self-hosting the runtime assets.
-//   code-runner copy-assets <dir> [--with-pyodide] [--with-clang]
+//   code-runner copy-assets <dir> [--without-python] [--without-cpp] [--without-java]
 //   code-runner fetch-java <dir> [--from <url>]
 import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, join, resolve } from "node:path";
+import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(here, "../dist");
-const require = createRequire(import.meta.url);
 const [cmd, target, ...rest] = process.argv.slice(2);
 const flag = (f) => rest.includes(f);
 const opt = (f) => (rest.includes(f) ? rest[rest.indexOf(f) + 1] : undefined);
@@ -19,23 +17,15 @@ const TEAVM_DEFAULT = "https://teavm.org/playground/4/";
 
 function usage(code = 1) {
   console.log(`Usage:
-  code-runner copy-assets <dir> [--with-pyodide] [--with-clang]
-      Copies the worker bundles into <dir> (serve it and pass its URL as assetBaseUrl).
-      --with-pyodide  also copy the 'pyodide' package to <dir>/pyodide/ (install it first)
-      --with-clang    also copy '@yowasp/clang' to <dir>/clang/ (install it first)
+  code-runner copy-assets <dir> [--without-python] [--without-cpp] [--without-java]
+      Copies the workers and every language engine into <dir>, so your site serves all of them
+      itself and nothing is loaded from a third-party CDN. Serve <dir> and pass its URL as
+      assetBaseUrl. Sizes on disk: Python ~13 MB, C++ ~100 MB, Java ~7.5 MB. Leave out the
+      languages you do not offer with the --without-* flags.
   code-runner fetch-java <dir> [--from <url>]
-      Downloads TeaVM's in-browser Java compiler (~7.5 MB) into <dir>.
-      teavm.org sends no CORS headers, so Java needs these files self-hosted.`);
+      Downloads a different build of TeaVM's in-browser Java compiler into <dir>.
+      Not needed normally: the package already ships one in dist/teavm/.`);
   process.exit(code);
-}
-
-function pkgDir(name) {
-  try {
-    return dirname(require.resolve(`${name}/package.json`));
-  } catch {
-    console.error(`'${name}' is not installed. Run: npm install ${name}`);
-    process.exit(1);
-  }
 }
 
 if (!cmd || cmd === "--help" || cmd === "-h") usage(0);
@@ -44,18 +34,24 @@ const out = resolve(target);
 mkdirSync(out, { recursive: true });
 
 if (cmd === "copy-assets") {
-  cpSync(join(dist, "workers"), join(out, "workers"), { recursive: true, filter: (p) => !p.endsWith(".d.ts") });
-  console.log(`workers -> ${join(out, "workers")}`);
-  if (flag("--with-pyodide")) {
-    const p = pkgDir("pyodide");
-    cpSync(p, join(out, "pyodide"), { recursive: true, filter: (f) => !/\.(d\.ts|map|md|html)$/.test(f) });
-    console.log(`pyodide -> ${join(out, "pyodide")}  (pass pyodideIndexUrl: "<assetBaseUrl>pyodide/")`);
+  const parts = [
+    ["workers", true],
+    ["pyodide", !flag("--without-python")],
+    ["clang", !flag("--without-cpp")],
+    ["teavm", !flag("--without-java")],
+  ];
+  for (const [name, wanted] of parts) {
+    if (!wanted) continue;
+    const src = join(dist, name);
+    if (!existsSync(src)) {
+      console.error(`${src} is missing; reinstall @neuralinc1/code-runner.`);
+      process.exit(1);
+    }
+    cpSync(src, join(out, name), { recursive: true, filter: (p) => !p.endsWith(".d.ts") });
+    console.log(`${name} -> ${join(out, name)}`);
   }
-  if (flag("--with-clang")) {
-    const p = pkgDir("@yowasp/clang");
-    cpSync(join(p, "gen"), join(out, "clang"), { recursive: true });
-    console.log(`clang -> ${join(out, "clang")}  (pass clangBundleUrl: "<assetBaseUrl>clang/bundle.js")`);
-  }
+  if (flag("--with-pyodide") || flag("--with-clang")) console.log("(--with-pyodide and --with-clang are no longer needed: engines are always copied.)");
+  console.log(`Done. Pass assetBaseUrl pointing at ${out} as your site serves it (e.g. "/runner/").`);
 } else if (cmd === "fetch-java") {
   const from = opt("--from") ?? TEAVM_DEFAULT;
   for (const f of TEAVM_FILES) {
@@ -68,13 +64,6 @@ if (cmd === "copy-assets") {
     const bytes = new Uint8Array(await res.arrayBuffer());
     writeFileSync(join(out, f), bytes);
     console.log(`${f} (${(bytes.length / 1048576).toFixed(1)} MB)`);
-  }
-  if (!existsSync(join(out, "NOTICE.txt"))) {
-    writeFileSync(
-      join(out, "NOTICE.txt"),
-      "TeaVM and teavm-javac (https://github.com/konsoletyper/teavm-javac) are licensed under the Apache License 2.0.\n" +
-        "The bundled javac and Java class library come from OpenJDK, licensed under GPLv2 with the Classpath Exception.\n",
-    );
   }
   console.log(`Java assets -> ${out}  (pass teavmBaseUrl pointing at this folder)`);
 } else usage();

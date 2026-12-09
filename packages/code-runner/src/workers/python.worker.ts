@@ -18,8 +18,9 @@ const post = (m: FromWorker) => self.postMessage(m);
 async function init(config: Record<string, unknown>): Promise<void> {
   const indexURL = String(config.pyodideIndexUrl);
   post({ type: "progress", phase: "download", message: "Loading Python runtime" });
+  // packageBaseUrl keeps Pyodide from ever falling back to its CDN for packages.
   const mod = await import(/* @vite-ignore */ /* webpackIgnore: true */ `${indexURL}pyodide.mjs`);
-  py = (await mod.loadPyodide({ indexURL, fullStdLib: false, stdout: () => {}, stderr: () => {} })) as Pyodide;
+  py = (await mod.loadPyodide({ indexURL, packageBaseUrl: indexURL, fullStdLib: false, stdout: () => {}, stderr: () => {} })) as Pyodide;
   if (config.interruptBuffer) py.setInterruptBuffer(new Int32Array(config.interruptBuffer as SharedArrayBuffer));
   py.runPython(PY_HARNESS);
   runFn = py.globals.get("_cm_run");

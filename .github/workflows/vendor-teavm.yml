@@ -1,0 +1,51 @@
+name: Vendor TeaVM
+
+# Downloads TeaVM's in-browser Java compiler (teavm-javac) and commits it to
+# packages/code-runner/vendor/teavm, so the package ships it and never depends
+# on teavm.org at build time or at runtime. Runs when this file changes, or by
+# hand (Actions > Vendor TeaVM > Run workflow) to upgrade TeaVM.
+
+on:
+  push:
+    paths:
+      - ".github/workflows/vendor-teavm.yml"
+  workflow_dispatch:
+    inputs:
+      from:
+        description: Folder to download the four TeaVM files from
+        default: https://teavm.org/playground/4/
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        env:
+          FROM: ${{ inputs.from || 'https://teavm.org/playground/4/' }}
+        run: |
+          dir=packages/code-runner/vendor/teavm
+          mkdir -p "$dir"
+          files="compiler.wasm-runtime.js compiler.wasm compile-classlib-teavm.bin runtime-classlib-teavm.bin"
+          for f in $files; do
+            curl -sSfL --retry 3 -o "$dir/$f" "${FROM%/}/$f"
+          done
+          (cd "$dir" && sha256sum $files > SHA256SUMS)
+          printf '%s\n' \
+            "TeaVM and teavm-javac (https://github.com/konsoletyper/teavm-javac) are licensed under the Apache License 2.0." \
+            "The bundled javac and Java class library come from OpenJDK, licensed under GPLv2 with the Classpath Exception." \
+            "Downloaded from $FROM" > "$dir/NOTICE.txt"
+          ls -la "$dir"; cat "$dir/SHA256SUMS"
+      - name: Commit
+        run: |
+          git config user.name "Akshay Bankapure"
+          git config user.email "hotakshay15@gmail.com"
+          git add packages/code-runner/vendor/teavm
+          if git diff --cached --quiet -- packages/code-runner/vendor/teavm/SHA256SUMS; then
+            echo "TeaVM files unchanged"; exit 0
+          fi
+          git commit -m "Vendor TeaVM's in-browser Java compiler"
+          git push

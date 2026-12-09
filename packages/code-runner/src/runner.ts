@@ -16,8 +16,13 @@ import type {
 
 export const PYODIDE_VERSION = "314.0.8";
 export const CLANG_VERSION = "22.0.0-git20695-13";
-export const DEFAULT_PYODIDE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
-export const DEFAULT_CLANG_URL = `https://cdn.jsdelivr.net/npm/@yowasp/clang@${CLANG_VERSION}/gen/bundle.js`;
+/**
+ * Every engine ships inside the package and is served from your own origin, next to the workers.
+ * These paths are relative to `assetBaseUrl`; nothing is loaded from a third-party CDN.
+ */
+export const DEFAULT_PYODIDE_PATH = "pyodide/";
+export const DEFAULT_CLANG_PATH = "clang/bundle.js";
+export const DEFAULT_TEAVM_PATH = "teavm/";
 
 const WORKER_FILES: Record<WorkerKind, string> = {
   javascript: "workers/javascript.worker.js",
@@ -149,10 +154,10 @@ export class CodeRunner {
   private config(kind: WorkerKind): Record<string, unknown> {
     switch (kind) {
       case "python":
-        return { pyodideIndexUrl: this.opts.pyodideIndexUrl ?? DEFAULT_PYODIDE_URL, interruptBuffer: this.interrupt?.buffer };
+        return { pyodideIndexUrl: this.asset(this.opts.pyodideIndexUrl, DEFAULT_PYODIDE_PATH, true), interruptBuffer: this.interrupt?.buffer };
       case "cpp-compiler":
         return {
-          clangBundleUrl: this.opts.clangBundleUrl ?? DEFAULT_CLANG_URL,
+          clangBundleUrl: this.asset(this.opts.clangBundleUrl, DEFAULT_CLANG_PATH),
           exceptionsLibUrl: new URL((this.opts.cppExceptionsUrl ?? "workers/cpp-eh").replace(/\/?$/, "/"), this.base).href,
           precompiledHeader: this.opts.cppPrecompiledHeader ?? "idle",
         };
@@ -168,7 +173,13 @@ export class CodeRunner {
   }
 
   private teavmBase(): string {
-    return this.opts.teavmBaseUrl ? new URL(this.opts.teavmBaseUrl, this.base).href : new URL("teavm/", this.base).href;
+    return this.asset(this.opts.teavmBaseUrl, DEFAULT_TEAVM_PATH, true);
+  }
+
+  /** Resolves an engine location against `assetBaseUrl` (absolute URLs are kept as they are). */
+  private asset(override: string | undefined, fallback: string, folder = false): string {
+    const href = new URL(override ?? fallback, this.base).href;
+    return folder && !href.endsWith("/") ? `${href}/` : href;
   }
 
   private get(kind: WorkerKind, language: Language): Pooled {
