@@ -2,10 +2,10 @@
 
 Monorepo for NeuralInc's open-source npm packages, published under the `@neuralinc1` scope.
 
-| Package | Description |
-| --- | --- |
-| [`@neuralinc1/code-runner`](packages/code-runner) | Run and judge user code (JavaScript, Python, C++, Java) entirely in the browser. |
-| [`@neuralinc1/india-billing-dictionary`](packages/india-billing-dictionary) | Machine-readable dictionary of Indian billing (GST/TDS/TCS, 55 industries, states, documents, units, trade terms) with detection and lookup helpers. GPL-3.0-or-later. |
+| Package | Description | License |
+| --- | --- | --- |
+| [`@neuralinc1/code-runner`](packages/code-runner) | Run and judge user code (JavaScript, Python, C++, Java) entirely in the browser. | MIT |
+| [`@neuralinc1/india-billing-dictionary`](packages/india-billing-dictionary) | Machine-readable dictionary of Indian billing (GST/TDS/TCS, 55 industries, states, documents, units, trade terms) with detection and lookup helpers. | AGPL-3.0-or-later |
 
 ## Working in this repo
 
@@ -15,7 +15,7 @@ npm run build        # builds every package
 npm test             # runs every package's tests
 ```
 
-Each package lives in `packages/<name>` with its own `package.json`, README and changelog.
+Each package lives in `packages/<name>` with its own `package.json`, README, changelog and `LICENSE`. Each package is licensed separately: the root [`LICENSE`](LICENSE) (MIT) covers the repository tooling and any package without its own `LICENSE` file, and a package's own `LICENSE` and `package.json` `license` field take precedence for that package.
 
 ## Publishing
 

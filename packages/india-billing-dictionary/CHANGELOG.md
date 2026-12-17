@@ -10,3 +10,4 @@ First release.
 - API: `detect`, `resolveProfile`, `resolveArchetype`, alias and id lookups, GSTIN parsing with checksum,
   HSN mapping, state lookups by code/GSTIN/PIN, GST split and date-aware rate checks, apparel ₹2,500 rule.
 - ESM + CommonJS builds with TypeScript types; no runtime dependencies.
+- Licensed AGPL-3.0-or-later.

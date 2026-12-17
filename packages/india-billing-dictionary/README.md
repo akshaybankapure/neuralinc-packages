@@ -132,7 +132,13 @@ npm test             # node --test
 Copyright (C) 2026 the india-billing-dictionary authors.
 
 This program and its data are free software: you can redistribute them and/or modify them under the terms of the
-GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
-option) any later version. They are distributed in the hope that they will be useful, but WITHOUT ANY WARRANTY;
-without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE) for
-the full text (SPDX: `GPL-3.0-or-later`).
+GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version. They are distributed in the hope that they will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See
+[LICENSE](LICENSE) for the full text (SPDX: `AGPL-3.0-or-later`).
+
+In short: if you modify this package and let people use it over a network (for example in a SaaS product), you must
+offer those users the source of your modified version under the same license.
+
+This license applies to this package only. Other packages in the
+[neuralinc-packages](https://github.com/akshaybankapure/neuralinc-packages) repository have their own licenses.
