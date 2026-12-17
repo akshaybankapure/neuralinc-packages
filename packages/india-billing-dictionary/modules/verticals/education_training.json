@@ -1,0 +1,3835 @@
+{
+  "id": "vert.education_training",
+  "name": "Education and training (schools, colleges, coaching, skill, ed-tech, tutors, hostels, exams, academies, driving schools)",
+  "sector": "services",
+  "summary": "Fee billing from a home tutor's notebook to listed ed-tech. The big switch is exemption: services by an educational institution (pre-school to higher secondary, recognised degrees, approved vocational courses) to its students are exempt — tuition, admission, development, exam, transport, hostel; coaching/test prep/ed-tech/academies/driving schools are 18% (SAC 999293) with study material as composite supply. Goods sold (uniforms 5%/18%, books nil, notebooks/school stationery largely nil under GST 2.0 — verify) are separate. Arithmetic: fee heads by term, concessions, late fees, instalments, GST-inclusive back-calculation, refunds. State fee regulators, RTE reimbursements and 2024 coaching guidelines shape billing.",
+  "subsegments": [
+    {
+      "id": "vert.education_training.schools",
+      "name": "Schools (pre-school to higher secondary; CBSE/ICSE/State/IB/IGCSE)",
+      "notes": "Exempt: services by an educational institution (pre-school to higher secondary; education as part of curriculum for qualification recognised by law; approved vocational course) to its students, faculty and staff — entry 66, Notfn 12/2017-CT(R). Covers tuition, admission, development, exam, transport and hostel provided by the school itself. Goods sold (uniforms, books, stationery) are separate taxable/nil-rated supplies. Many states regulate fee hikes (FRCs).",
+      "billing_specifics": [
+        "Fee receipt / fee challan (bank) per term/quarter/month",
+        "Fee heads: admission (one-time), annual charges, tuition (shown separately for 80C), development/building fund, computer/smart class, lab, activity, exam, transport by route/slab",
+        "Caution deposit refundable",
+        "Late fee per day/month",
+        "Sibling/staff-ward/merit/RTE concessions",
+        "RTE 25% seats: state reimbursement per child",
+        "Uniform/books via school store or tied vendor"
+      ]
+    },
+    {
+      "id": "vert.education_training.colleges_universities",
+      "name": "Colleges, universities, recognised degree/diploma programmes",
+      "notes": "Fees for degree/diploma recognised by law exempt; non-recognised certificate/executive programmes taxable 18%. Services TO higher education institutions (transport, catering, security, housekeeping) are taxable; admission/exam-related services TO them are exempt.",
+      "billing_specifics": [
+        "Semester fees: tuition, exam, library, lab, hostel, mess",
+        "Capitation fee prohibited (state Acts)",
+        "Fee fixed by state Fee Regulatory Authority for professional courses",
+        "Convocation, transcript, migration certificate fees"
+      ]
+    },
+    {
+      "id": "vert.education_training.coaching_institutes",
+      "name": "Coaching institutes (JEE/NEET/UPSC/CA/banking), tuition centres, test prep",
+      "notes": "18% (SAC 999293). Study material bundled = composite supply with coaching → 18%. Ministry of Education Guidelines for Regulation of Coaching Centres 2024: registration, pro-rata refund within 10 days on leaving midway, no enrolment under 16 (verify state adoption).",
+      "billing_specifics": [
+        "Registration/enrolment fee (often non-refundable)",
+        "Course fee in 2–4 instalments with due dates; GST invoice per instalment/receipt",
+        "Scholarship by admission test (% off)",
+        "Study material/test series bundled or separate",
+        "Hostel/mess tie-ups (third-party)",
+        "Refund policy deductions",
+        "No-cost EMI via NBFC (subvention borne by institute)"
+      ]
+    },
+    {
+      "id": "vert.education_training.skill_training",
+      "name": "Skill development & vocational training",
+      "notes": "Approved vocational education course (ITI/ITC under NCVT/SCVT; modular employable skills) exempt; training under govt programmes where entire expenditure borne by govt exempt (verify entries). NSDC/SSC-affiliated private courses — exemption status verify.",
+      "billing_specifics": [
+        "Per-candidate fee from govt scheme (PMKVY/DDU-GKY) in tranches on enrolment/certification/placement",
+        "Assessment fee per candidate",
+        "Placement-linked payouts"
+      ]
+    },
+    {
+      "id": "vert.education_training.edtech",
+      "name": "Ed-tech subscriptions & online courses",
+      "notes": "18%; B2C PoS = recipient's address on record (sec 12(2)) — IGST for out-of-state learners; foreign ed-tech to Indian consumers = OIDAR (verify scope for e-learning).",
+      "billing_specifics": [
+        "Course price incl. GST displayed; invoice back-calculates",
+        "Monthly/annual subscriptions, live + recorded",
+        "No-cost EMI with NBFC subvention",
+        "Refund within 7/14 days",
+        "Coupons/referral credits"
+      ]
+    },
+    {
+      "id": "vert.education_training.tutors",
+      "name": "Private tutors / home tuition",
+      "notes": "Individual tutors below ₹20 L (₹10 L special category) — no GST; most unregistered. Above threshold 18%.",
+      "billing_specifics": [
+        "Monthly fee per student/subject; group vs individual rate",
+        "Cash/UPI; notebook register; WhatsApp reminders"
+      ]
+    },
+    {
+      "id": "vert.education_training.hostel_mess",
+      "name": "Hostels and mess for students",
+      "notes": "Hostel/mess provided by the educational institution to its students — exempt (entry 66(a)). Third-party hostels: accommodation ≤ ₹20,000/person/month ≥ 90 days exempt (2024); catering by contractor to schools exempt, to colleges taxable (5% no ITC — verify).",
+      "billing_specifics": [
+        "Room rent per semester by sharing",
+        "Mess advance / per-day mess charges",
+        "Electricity extra",
+        "Caution deposit"
+      ]
+    },
+    {
+      "id": "vert.education_training.exam_bodies",
+      "name": "Examination fees and boards",
+      "notes": "Central/State educational boards treated as educational institutions for conduct of examinations (Circular 151/07/2021) — exempt; entrance exams by educational institutions/NTA exempt (entry 66(aa) — verify). Private certification exams (IT certs, language tests) — taxable 18%.",
+      "billing_specifics": [
+        "Per-candidate exam fee",
+        "Late fee / re-evaluation / duplicate marksheet fees",
+        "Centre fees"
+      ]
+    },
+    {
+      "id": "vert.education_training.sports_arts_academies",
+      "name": "Sports academies, music, dance, art classes",
+      "notes": "18% unless charitable entity registered under 12AA/12AB (1961; 2025 Act equivalent — verify) coaching in recreational arts/culture/sports → exempt.",
+      "billing_specifics": [
+        "Monthly/quarterly fee; admission + kit",
+        "Graded exam fees (Trinity/ABRSM/Gandharva) collected and remitted",
+        "Ground/court booking per hour",
+        "Summer camp packages"
+      ]
+    },
+    {
+      "id": "vert.education_training.driving_schools",
+      "name": "Driving schools",
+      "notes": "18% (training not for qualification 'recognised by law' per AAR view — verify). RTO fees for learner/permanent licence collected at actuals = pure agent.",
+      "billing_specifics": [
+        "Package: 15–21 sessions × 30–45 min; two-wheeler/four-wheeler",
+        "RTO learner licence/test fees at actuals",
+        "Extra session per class"
+      ]
+    },
+    {
+      "id": "vert.education_training.corporate_training",
+      "name": "Corporate / professional training providers",
+      "notes": "18%; per participant or per day; trainer travel taxable; TDS 194J (verify 10% vs 194C).",
+      "billing_specifics": [
+        "Per participant per day or batch fee",
+        "Content development fee",
+        "Venue & F&B pass-through or included",
+        "Certification fee"
+      ]
+    },
+    {
+      "id": "vert.education_training.study_abroad_consultants",
+      "name": "Overseas education consultants",
+      "notes": "Commission from foreign universities for recruiting students = intermediary service → PoS = supplier location (sec 13(8)(b)) → 18% GST, not export (Council recommended change in 2025 — verify). Fees from students 18%.",
+      "billing_specifics": [
+        "Commission invoice in foreign currency to university (% of first-year tuition)",
+        "Counselling/application fee from student",
+        "Visa/application fees as pure agent"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.service_provider",
+    "role.retailer",
+    "role.franchisee",
+    "role.franchisor",
+    "role.govt_supplier"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.d2c_website",
+    "chan.subscription",
+    "chan.b2b_credit",
+    "chan.institutional",
+    "chan.b2g_tender"
+  ],
+  "typical_customer_types": [
+    "cust.b2c_consumer",
+    "cust.b2b_registered",
+    "cust.govt",
+    "cust.export_overseas"
+  ],
+  "hsn_sac": [
+    {
+      "code": "999210",
+      "description": "Pre-primary education services",
+      "gst_rate_pct": 0,
+      "notes": "Exempt (entry 66)",
+      "confidence": "statutory"
+    },
+    {
+      "code": "999220",
+      "description": "Primary education services",
+      "gst_rate_pct": 0,
+      "notes": "Exempt",
+      "confidence": "statutory"
+    },
+    {
+      "code": "999231",
+      "description": "Secondary education services, general",
+      "gst_rate_pct": 0,
+      "notes": "Exempt",
+      "confidence": "statutory"
+    },
+    {
+      "code": "999232",
+      "description": "Secondary education services, technical and vocational",
+      "gst_rate_pct": 0,
+      "notes": "Exempt",
+      "confidence": "verify"
+    },
+    {
+      "code": "999241",
+      "description": "Higher secondary education services, general",
+      "gst_rate_pct": 0,
+      "notes": "Exempt",
+      "confidence": "statutory"
+    },
+    {
+      "code": "999242",
+      "description": "Higher secondary education, technical/vocational",
+      "gst_rate_pct": 0,
+      "notes": "Exempt",
+      "confidence": "verify"
+    },
+    {
+      "code": "999259",
+      "description": "Other higher education services (degree/diploma)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt if qualification recognised by law",
+      "confidence": "verify"
+    },
+    {
+      "code": "999291",
+      "description": "Cultural education services (music, dance, art)",
+      "gst_rate_pct": 18,
+      "notes": "Exempt if charitable 12AB entity",
+      "confidence": "statutory"
+    },
+    {
+      "code": "999292",
+      "description": "Sports and recreation education services",
+      "gst_rate_pct": 18,
+      "notes": "Exempt if charitable 12AB entity",
+      "confidence": "statutory"
+    },
+    {
+      "code": "999293",
+      "description": "Commercial training and coaching services",
+      "gst_rate_pct": 18,
+      "notes": "Coaching, test prep, ed-tech, corporate training",
+      "confidence": "statutory"
+    },
+    {
+      "code": "999294",
+      "description": "Other education and training services n.e.c.",
+      "gst_rate_pct": 18,
+      "notes": "Driving schools, misc.",
+      "confidence": "verify"
+    },
+    {
+      "code": "999295",
+      "description": "Services involving conduct of examination for admission to educational institutions",
+      "gst_rate_pct": 0,
+      "notes": "Exempt (entry 66(aa)/NTA — verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "999299",
+      "description": "Other educational support services",
+      "gst_rate_pct": 18,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4901",
+      "description": "Printed books, textbooks",
+      "gst_rate_pct": 0,
+      "notes": "Nil",
+      "confidence": "statutory"
+    },
+    {
+      "code": "4820",
+      "description": "Exercise books, notebooks, registers",
+      "gst_rate_pct": 0,
+      "notes": "Nil from 22 Sep 2025 under GST 2.0 (was 12%) — verify which 4820 items",
+      "confidence": "verify"
+    },
+    {
+      "code": "9609",
+      "description": "Pencils, crayons, pastels, chalk",
+      "gst_rate_pct": 0,
+      "notes": "GST 2.0 nil for pencils/crayons/sharpeners (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "4905",
+      "description": "Maps, charts, globes",
+      "gst_rate_pct": 0,
+      "notes": "Nil under GST 2.0 (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "6203",
+      "description": "School uniforms (apparel)",
+      "gst_rate_pct": 5,
+      "notes": "≤ ₹2,500 per piece 5%; above 18%",
+      "confidence": "statutory"
+    },
+    {
+      "code": "4202",
+      "description": "School bags",
+      "gst_rate_pct": 18,
+      "notes": "verify GST 2.0 rate",
+      "confidence": "verify"
+    },
+    {
+      "code": "996311",
+      "description": "Hostel/accommodation (third-party)",
+      "gst_rate_pct": 5,
+      "notes": "Exempt if ≤ ₹20,000/month ≥ 90 days; else hotel slabs",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.subscription",
+    "bm.emi_instalment",
+    "bm.package",
+    "bm.time_based",
+    "bm.per_head",
+    "bm.per_piece",
+    "bm.commission"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.education_training.institution_affiliation",
+      "name": "Board / university affiliation & recognition no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Affiliation No.",
+          "CBSE Aff. No.",
+          "UDISE Code",
+          "AISHE Code",
+          "Recognition No."
+        ]
+      },
+      "validation": "CBSE affiliation 7 digits; UDISE+ 11 digits",
+      "examples": [
+        "2130456",
+        "08120105503"
+      ]
+    },
+    {
+      "id": "fld.education_training.student_name",
+      "name": "Student name",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Name of student",
+          "Ward's name",
+          "Candidate"
+        ]
+      }
+    },
+    {
+      "id": "fld.education_training.admission_no",
+      "name": "Admission / roll / enrolment no.",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Adm. No.",
+          "SR No.",
+          "Roll No.",
+          "Enrolment ID",
+          "Student ID",
+          "GR No."
+        ]
+      }
+    },
+    {
+      "id": "fld.education_training.class_grade",
+      "name": "Class / grade / course",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Class",
+          "Std",
+          "Grade",
+          "Course",
+          "Programme",
+          "Batch"
+        ]
+      },
+      "examples": [
+        "Class VII-B",
+        "JEE 2-yr Classroom (XI)"
+      ]
+    },
+    {
+      "id": "fld.education_training.academic_year",
+      "name": "Academic year / session",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Session",
+          "AY",
+          "Academic year"
+        ]
+      },
+      "examples": [
+        "2026-27"
+      ]
+    },
+    {
+      "id": "fld.education_training.fee_period",
+      "name": "Term / quarter / instalment",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Term",
+          "Quarter",
+          "Instalment",
+          "Month"
+        ]
+      },
+      "examples": [
+        "Q3 (Oct–Dec)",
+        "Instalment 2 of 3"
+      ]
+    },
+    {
+      "id": "fld.education_training.due_date",
+      "name": "Due date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Last date",
+          "Due by"
+        ]
+      }
+    },
+    {
+      "id": "fld.education_training.parent_name",
+      "name": "Parent / guardian name",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Father's name",
+          "Guardian",
+          "Parent"
+        ]
+      }
+    },
+    {
+      "id": "fld.education_training.payer_pan",
+      "name": "Payer PAN (for 80C tuition receipt)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PAN"
+        ]
+      },
+      "validation": "80C (1961) tuition fee deduction — 2025 Act equivalent (verify)"
+    },
+    {
+      "id": "fld.education_training.mode",
+      "name": "Mode of delivery",
+      "type": "enum",
+      "enum": [
+        "offline",
+        "online_live",
+        "recorded",
+        "hybrid",
+        "home_tuition"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Mode"
+        ]
+      }
+    },
+    {
+      "id": "fld.education_training.concession_category",
+      "name": "Concession category",
+      "type": "enum",
+      "enum": [
+        "none",
+        "sibling",
+        "staff_ward",
+        "merit",
+        "sports",
+        "rte_25pct",
+        "ews",
+        "sc_st_obc_scholarship",
+        "single_parent",
+        "covid_orphan",
+        "defence"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Category",
+          "Concession",
+          "Scholarship"
+        ]
+      }
+    },
+    {
+      "id": "fld.education_training.institution_type",
+      "name": "Institution type",
+      "type": "enum",
+      "enum": [
+        "school_upto_hs",
+        "college_recognised_degree",
+        "university",
+        "iti_vocational_approved",
+        "coaching",
+        "edtech",
+        "tutor",
+        "sports_arts_academy",
+        "charitable_12ab_academy",
+        "driving_school",
+        "corporate_training",
+        "exam_board"
+      ],
+      "required": true,
+      "aliases": {
+        "en": []
+      },
+      "validation": "Drives exemption"
+    },
+    {
+      "id": "fld.education_training.fee_regulation_ref",
+      "name": "Fee approval / FRC order ref",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FRC approval",
+          "Fee committee order"
+        ]
+      },
+      "validation": "State fee regulation (GJ FRC, TN fee committee, MH PTA approval, Delhi DoE approval)"
+    },
+    {
+      "id": "fld.education_training.place_of_supply",
+      "name": "Place of supply",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "POS"
+        ]
+      },
+      "validation": "Online B2C: learner address state",
+      "examples": [
+        "32-Kerala"
+      ]
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.education_training.fee_head",
+      "name": "Fee head",
+      "type": "enum",
+      "enum": [
+        "admission",
+        "registration",
+        "prospectus",
+        "tuition",
+        "annual_charges",
+        "development",
+        "building_fund",
+        "computer",
+        "smart_class",
+        "lab",
+        "library",
+        "activity",
+        "sports",
+        "exam",
+        "transport",
+        "hostel",
+        "mess",
+        "caution_deposit",
+        "late_fee",
+        "readmission",
+        "certificate",
+        "uniform",
+        "books",
+        "stationery",
+        "course_fee",
+        "study_material",
+        "test_series",
+        "subscription",
+        "kit",
+        "rto_fee",
+        "concession"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "Particulars",
+          "Fee head",
+          "Fee type"
+        ]
+      }
+    },
+    {
+      "id": "fld.education_training.fee_amount",
+      "name": "Fee amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Amount",
+          "Fee",
+          "Rs."
+        ]
+      }
+    },
+    {
+      "id": "fld.education_training.instalment_no",
+      "name": "Instalment number",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Inst.",
+          "Instalment"
+        ]
+      },
+      "examples": [
+        2
+      ]
+    },
+    {
+      "id": "fld.education_training.transport_route",
+      "name": "Transport route / stop / distance slab",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Route",
+          "Stop",
+          "Bus No.",
+          "Slab (km)"
+        ]
+      },
+      "examples": [
+        "Route 7 — 5–10 km slab"
+      ]
+    },
+    {
+      "id": "fld.education_training.hostel_room_type",
+      "name": "Hostel room type",
+      "type": "enum",
+      "enum": [
+        "single",
+        "double",
+        "triple",
+        "dormitory",
+        "ac",
+        "non_ac"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Room",
+          "Sharing"
+        ]
+      }
+    },
+    {
+      "id": "fld.education_training.months",
+      "name": "Months covered",
+      "type": "quantity",
+      "unit": "unit.month",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Months"
+        ]
+      },
+      "examples": [
+        3
+      ]
+    },
+    {
+      "id": "fld.education_training.sessions",
+      "name": "Sessions / classes",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Classes",
+          "Sessions",
+          "Lessons"
+        ]
+      },
+      "examples": [
+        8
+      ]
+    },
+    {
+      "id": "fld.education_training.participants",
+      "name": "Participants",
+      "type": "quantity",
+      "unit": "unit.person",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Pax",
+          "Participants",
+          "Trainees",
+          "Candidates"
+        ]
+      },
+      "examples": [
+        25
+      ]
+    },
+    {
+      "id": "fld.education_training.training_days",
+      "name": "Training days",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Days"
+        ]
+      },
+      "examples": [
+        2
+      ]
+    },
+    {
+      "id": "fld.education_training.concession_amount",
+      "name": "Concession / scholarship amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Less concession",
+          "Scholarship",
+          "Discount",
+          "Waiver"
+        ]
+      }
+    },
+    {
+      "id": "fld.education_training.concession_pct",
+      "name": "Concession %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "%"
+        ]
+      },
+      "examples": [
+        25
+      ]
+    },
+    {
+      "id": "fld.education_training.late_days",
+      "name": "Days late",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Delay days"
+        ]
+      },
+      "examples": [
+        12
+      ]
+    },
+    {
+      "id": "fld.education_training.late_fee_rate",
+      "name": "Late fee per day / per month",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Fine per day"
+        ]
+      },
+      "examples": [
+        10
+      ]
+    },
+    {
+      "id": "fld.education_training.item_qty",
+      "name": "Item quantity (goods)",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Qty"
+        ]
+      },
+      "examples": [
+        2
+      ]
+    },
+    {
+      "id": "fld.education_training.item_size",
+      "name": "Uniform size",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Size"
+        ]
+      }
+    },
+    {
+      "id": "fld.education_training.hsn_sac",
+      "name": "HSN / SAC",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HSN",
+          "SAC"
+        ]
+      },
+      "examples": [
+        "999293",
+        "6203"
+      ]
+    },
+    {
+      "id": "fld.education_training.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %"
+        ]
+      },
+      "validation": "0 exempt school/college; 18 coaching; 5 uniforms; 0 books",
+      "examples": [
+        18
+      ]
+    },
+    {
+      "id": "fld.education_training.refundable",
+      "name": "Refundable flag",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Refundable",
+          "Non-refundable"
+        ]
+      }
+    },
+    {
+      "id": "fld.education_training.line_amount",
+      "name": "Amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Amount"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.education_training.tuition_fee",
+      "name": "Tuition fee",
+      "kind": "base_value",
+      "description": "Core fee for instruction; shown separately for 80C claims.",
+      "aliases": {
+        "en": [
+          "tuition fee",
+          "tuition fees",
+          "school fees",
+          "monthly fee"
+        ],
+        "hi": [
+          "शिक्षण शुल्क",
+          "ट्यूशन फीस"
+        ],
+        "hi_latn": [
+          "shikshan shulk",
+          "tution fees",
+          "tuition fis",
+          "mahina fees"
+        ],
+        "mr_latn": [
+          "shikshan shulka"
+        ],
+        "gu_latn": [
+          "shikshan fi"
+        ],
+        "ta_latn": [
+          "kalvi kattanam"
+        ],
+        "te_latn": [
+          "fees"
+        ],
+        "bn_latn": [
+          "beton",
+          "maine"
+        ],
+        "kn_latn": [
+          "shulka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tuition",
+          "tution",
+          "school fee",
+          "monthly fee"
+        ],
+        "regex": [
+          "(?i)tu(i)?tion\\s*fees?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "monthly_tuition × months",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "hsn_sac": "999220|999231|999241",
+        "itc": "not_applicable",
+        "notes": "Exempt: services by an educational institution (pre-school to higher secondary; education as part of curriculum for qualification recognised by law; approved vocational course) to its students, faculty and staff — entry 66, Notfn 12/2017-CT(R). Coaching tuition → 18% (see course_fee).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.admission_fee",
+      "name": "Admission fee (one-time)",
+      "kind": "base_value",
+      "description": "One-time on admission.",
+      "aliases": {
+        "en": [
+          "admission fee",
+          "admission charges",
+          "enrolment fee"
+        ],
+        "hi_latn": [
+          "pravesh shulk",
+          "admission fees"
+        ],
+        "mr_latn": [
+          "pravesh shulka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "admission",
+          "enrolment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "itc": "not_applicable",
+        "notes": "Exempt for schools/recognised colleges; coaching 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.registration_application_fee",
+      "name": "Registration / application / prospectus fee",
+      "kind": "base_value",
+      "description": "Fee for form/prospectus/admission test registration.",
+      "aliases": {
+        "en": [
+          "registration fee",
+          "application fee",
+          "prospectus",
+          "form fee",
+          "admission test fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "registration",
+          "application",
+          "prospectus",
+          "form"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "School/college: exempt (admission-related, entry 66). Coaching registration (non-refundable): 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.annual_charges",
+      "name": "Annual charges / composite fee",
+      "kind": "base_value",
+      "description": "Yearly charges for maintenance, activities, etc.",
+      "aliases": {
+        "en": [
+          "annual charges",
+          "annual fee",
+          "composite fee",
+          "yearly charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "annual charges",
+          "annual fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "itc": "not_applicable",
+        "notes": "Exempt as school's service to students.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.development_fee",
+      "name": "Development fee / building fund",
+      "kind": "base_value",
+      "description": "Capital fund contribution; Delhi caps development fee at up to 15% of annual tuition for private unaided schools on DDA land (verify).",
+      "aliases": {
+        "en": [
+          "development fee",
+          "building fund",
+          "infrastructure fee",
+          "vikas shulk"
+        ],
+        "hi_latn": [
+          "vikas shulk",
+          "building fund"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "development fee",
+          "building fund",
+          "infrastructure"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "tuition_annual × dev_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "itc": "not_applicable",
+        "notes": "Exempt; capitation-like donations prohibited by state Acts.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.computer_smart_class_fee",
+      "name": "Computer / smart class / lab / library fee",
+      "kind": "base_value",
+      "description": "Facility fees per term.",
+      "aliases": {
+        "en": [
+          "computer fee",
+          "smart class",
+          "lab fee",
+          "library fee",
+          "IT fee",
+          "e-learning fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "computer fee",
+          "smart class",
+          "lab",
+          "library"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per term",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "itc": "not_applicable",
+        "notes": "Exempt as part of school services.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.activity_sports_fee",
+      "name": "Activity / sports / co-curricular fee",
+      "kind": "base_value",
+      "description": "Clubs, sports, events.",
+      "aliases": {
+        "en": [
+          "activity fee",
+          "sports fee",
+          "co-curricular",
+          "picnic",
+          "excursion",
+          "annual day"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "activity",
+          "sports",
+          "excursion",
+          "picnic"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per term/event",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "itc": "not_applicable",
+        "notes": "Exempt if provided by school; trips via third-party tour operator — tour operator taxable to school.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.exam_fee",
+      "name": "Examination fee",
+      "kind": "base_value",
+      "description": "Internal/board exam fees, practical exam fees.",
+      "aliases": {
+        "en": [
+          "exam fee",
+          "examination fee",
+          "board fee",
+          "practical fee"
+        ],
+        "hi_latn": [
+          "pariksha shulk",
+          "exam fees"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "exam fee",
+          "examination",
+          "board fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "per candidate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "itc": "not_applicable",
+        "notes": "Boards treated as educational institution for conduct of exams (Circular 151/07/2021); private certification exams 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.transport_fee",
+      "name": "Transport / bus fee",
+      "kind": "base_value",
+      "description": "School bus by distance slab/route.",
+      "aliases": {
+        "en": [
+          "transport fee",
+          "bus fee",
+          "van fee",
+          "conveyance fee"
+        ],
+        "hi_latn": [
+          "bus fees",
+          "van ka paisa"
+        ],
+        "ta_latn": [
+          "bus kattanam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transport",
+          "bus fee",
+          "van",
+          "route"
+        ],
+        "co_occurs_with": [
+          "fld.education_training.transport_route"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.per_time"
+        ],
+        "formula": "slab_rate(distance) × months",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "itc": "not_applicable",
+        "notes": "Exempt when provided by school (own buses) and when contractor provides transport to school up to HS (entry 66(b)(i)); college transport by contractor → taxable.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.hostel_fee_institution",
+      "name": "Hostel fee (by institution)",
+      "kind": "base_value",
+      "description": "Hostel provided by the school/college to its students.",
+      "aliases": {
+        "en": [
+          "hostel fee",
+          "boarding fee",
+          "room rent",
+          "residential fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hostel",
+          "boarding",
+          "room rent"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "room_rate × months",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "itc": "not_applicable",
+        "notes": "Exempt as institution's service to students (entry 66(a)) — verify for higher-education institutions; third-party hostels: ₹20,000/month 90-day exemption.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.mess_fee",
+      "name": "Mess / food charges",
+      "kind": "base_value",
+      "description": "Meals for hostellers/day scholars.",
+      "aliases": {
+        "en": [
+          "mess fee",
+          "mess charges",
+          "food charges",
+          "canteen"
+        ],
+        "hi_latn": [
+          "mess ka paisa",
+          "khana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mess",
+          "food",
+          "meals",
+          "canteen"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "days × per_day | monthly",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "By institution to own students: exempt. By catering contractor: to school exempt; to college 5% no ITC (restaurant-type) — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.caution_deposit",
+      "name": "Caution / security deposit (refundable)",
+      "kind": "deposit",
+      "description": "Refundable at leaving.",
+      "aliases": {
+        "en": [
+          "caution money",
+          "caution deposit",
+          "security deposit",
+          "refundable deposit"
+        ],
+        "hi_latn": [
+          "jamanat rashi",
+          "caution money"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "caution",
+          "refundable",
+          "security deposit"
+        ],
+        "co_occurs_with": [
+          "chg.deposit_refundable"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not consideration until forfeited/adjusted.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.late_fee",
+      "name": "Late fee / fine",
+      "kind": "charge",
+      "description": "Per day/month fine for delayed payment.",
+      "aliases": {
+        "en": [
+          "late fee",
+          "fine",
+          "late fine",
+          "penalty"
+        ],
+        "hi_latn": [
+          "late fine",
+          "jurmana",
+          "dand shulk"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late fee",
+          "fine",
+          "penalty"
+        ],
+        "co_occurs_with": [
+          "fld.education_training.late_days",
+          "fld.education_training.late_fee_rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "late_days × rate (cap per policy)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Follows principal: school exempt; coaching 18% (sec 15(2)(d)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.readmission_fee",
+      "name": "Re-admission fee",
+      "kind": "charge",
+      "description": "After name struck off for non-payment.",
+      "aliases": {
+        "en": [
+          "re-admission",
+          "readmission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "re-admission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Follows principal.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.certificate_fee",
+      "name": "Certificate / TC / transcript / duplicate fee",
+      "kind": "base_value",
+      "description": "Transfer certificate, migration, transcripts, duplicate ID.",
+      "aliases": {
+        "en": [
+          "TC fee",
+          "transfer certificate",
+          "migration certificate",
+          "transcript",
+          "duplicate marksheet",
+          "bonafide"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TC",
+          "transcript",
+          "migration",
+          "duplicate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "documents × fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "itc": "not_applicable",
+        "notes": "Issuance of certificates by institution to students — exempt (Circular 151/07/2021).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.concession_scholarship",
+      "name": "Concession / scholarship / fee waiver",
+      "kind": "discount",
+      "description": "Sibling, staff-ward, merit, sports, EWS concessions.",
+      "aliases": {
+        "en": [
+          "concession",
+          "scholarship",
+          "fee waiver",
+          "sibling discount",
+          "freeship"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "chhatravritti",
+          "concession"
+        ],
+        "mr_latn": [
+          "savlat",
+          "shishyavrutti"
+        ],
+        "ta_latn": [
+          "salugai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "concession",
+          "scholarship",
+          "waiver",
+          "sibling"
+        ],
+        "co_occurs_with": [
+          "fld.education_training.concession_category",
+          "fld.education_training.concession_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.flat"
+        ],
+        "formula": "fee × concession_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Coaching: on-invoice scholarship reduces taxable value (sec 15(3)(a)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.rte_reimbursement",
+      "name": "RTE 25% seat reimbursement (state)",
+      "kind": "base_value",
+      "description": "State reimburses per-child cost for RTE admissions.",
+      "aliases": {
+        "en": [
+          "RTE reimbursement",
+          "RTE fee",
+          "25% quota reimbursement"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RTE",
+          "reimbursement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "students × per_child_rate (state-fixed)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "itc": "not_applicable",
+        "notes": "Exempt.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.uniform_sale",
+      "name": "Uniform sale",
+      "kind": "base_value",
+      "description": "Uniforms sold by school store/vendor.",
+      "aliases": {
+        "en": [
+          "uniform",
+          "school dress",
+          "blazer",
+          "tie belt"
+        ],
+        "hi_latn": [
+          "vardi",
+          "dress"
+        ],
+        "ta_latn": [
+          "seerudai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "uniform",
+          "blazer",
+          "tie",
+          "belt",
+          "shirt",
+          "skirt"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "qty × price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "6203|6204|6205|6206",
+        "itc": "available",
+        "notes": "Apparel ≤ ₹2,500/piece 5%; > ₹2,500 18%. Belts/ties/shoes own rates. School must register if aggregate turnover (incl. exempt fees) exceeds threshold and it makes taxable supplies (verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.books_sale",
+      "name": "Textbooks / notebooks sale",
+      "kind": "base_value",
+      "description": "Books & notebook sets.",
+      "aliases": {
+        "en": [
+          "books",
+          "textbooks",
+          "notebooks",
+          "book set",
+          "copies"
+        ],
+        "hi_latn": [
+          "kitaab",
+          "copy",
+          "pustak"
+        ],
+        "mr_latn": [
+          "vahya",
+          "pustake"
+        ],
+        "bn_latn": [
+          "boi",
+          "khata"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "books",
+          "notebooks",
+          "book set",
+          "copies"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "set price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "nil",
+        "rate_pct": 0,
+        "hsn_sac": "4901|4820",
+        "itc": "not_applicable",
+        "notes": "Printed books nil; notebooks/exercise books nil from 22 Sep 2025 (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.stationery_kit",
+      "name": "Stationery kit",
+      "kind": "base_value",
+      "description": "Pencils, crayons, geometry box, art kit.",
+      "aliases": {
+        "en": [
+          "stationery kit",
+          "art kit",
+          "geometry box",
+          "crayons"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stationery",
+          "kit",
+          "crayons"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "kits × price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "hsn_sac": "9609|9608|9017",
+        "itc": "available",
+        "notes": "Mixed supply → highest rate item if single price; GST 2.0 made many school stationery items nil/5% (verify item-wise).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.course_fee",
+      "name": "Coaching / course fee",
+      "kind": "base_value",
+      "description": "Course fee for coaching/test prep/skill course.",
+      "aliases": {
+        "en": [
+          "course fee",
+          "coaching fee",
+          "batch fee",
+          "programme fee",
+          "tuition (coaching)"
+        ],
+        "hi_latn": [
+          "coaching fees",
+          "batch ki fees"
+        ],
+        "te_latn": [
+          "coaching fees"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "course fee",
+          "coaching",
+          "batch",
+          "programme fee"
+        ],
+        "co_occurs_with": [
+          "fld.education_training.instalment_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "total_course_fee × instalment_share",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_year": [
+            20000,
+            400000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999293",
+        "itc": "available",
+        "notes": "18%; invoice/receipt-based time of supply per instalment; refunds via credit note.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.study_material",
+      "name": "Study material / books (bundled)",
+      "kind": "base_value",
+      "description": "Printed modules supplied with coaching.",
+      "aliases": {
+        "en": [
+          "study material",
+          "modules",
+          "DPP",
+          "books (coaching)",
+          "printed notes"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "study material",
+          "module",
+          "DPP",
+          "notes"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "included or flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "999293",
+        "itc": "available",
+        "notes": "Composite supply — principal = coaching → 18% (AAR view). Separately sold books without coaching → nil (4901).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.test_series",
+      "name": "Test series / mock tests",
+      "kind": "base_value",
+      "description": "Online/offline tests.",
+      "aliases": {
+        "en": [
+          "test series",
+          "mock test",
+          "AITS",
+          "practice tests"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "test series",
+          "mock",
+          "AITS"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999293",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.crash_course_doubt",
+      "name": "Crash course / doubt sessions / personal mentoring",
+      "kind": "base_value",
+      "description": "Add-on programmes.",
+      "aliases": {
+        "en": [
+          "crash course",
+          "doubt clearing",
+          "mentorship",
+          "revision batch"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "crash course",
+          "doubt",
+          "mentor"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "flat | sessions × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999293",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.refund_deduction",
+      "name": "Refund / cancellation deduction",
+      "kind": "adjustment",
+      "description": "Amount retained on withdrawal (processing or pro-rata).",
+      "aliases": {
+        "en": [
+          "refund",
+          "cancellation charges",
+          "withdrawal",
+          "processing fee deducted"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "refund",
+          "withdrawal",
+          "cancellation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "refund = paid − (fee × months_attended/total_months) − processing (per 2024 MoE guidelines: pro-rata, within 10 days — verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Issue credit note for refunded portion (GST reversal); retained amount stays taxable.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.emi_subvention",
+      "name": "No-cost EMI subvention (borne by institute)",
+      "kind": "deduction",
+      "description": "NBFC deducts interest subvention from disbursal to institute.",
+      "aliases": {
+        "en": [
+          "subvention",
+          "no cost EMI",
+          "NBFC charges",
+          "processing fee (loan)"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "subvention",
+          "no cost EMI",
+          "NBFC"
+        ],
+        "co_occurs_with": [
+          "chg.emi_processing_fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "course_fee × subvention_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997119",
+        "itc": "available",
+        "notes": "Separate supply by NBFC to institute (taxable 18%) — does not reduce institute's course value (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.edtech_subscription",
+      "name": "Ed-tech subscription",
+      "kind": "base_value",
+      "description": "Monthly/annual app subscription.",
+      "aliases": {
+        "en": [
+          "subscription",
+          "plan",
+          "Pro plan",
+          "annual pass",
+          "plus membership"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "subscription",
+          "plan",
+          "pass",
+          "membership"
+        ],
+        "co_occurs_with": [
+          "chg.tax_inclusive_adjustment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "plan_price × periods",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999293",
+        "itc": "available",
+        "notes": "B2C PoS = learner address; price often GST-inclusive (back-calculate: price × 100/118).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.home_tuition_fee",
+      "name": "Home tuition fee",
+      "kind": "base_value",
+      "description": "Per month/subject/hour by private tutor.",
+      "aliases": {
+        "en": [
+          "tuition fees",
+          "home tuition",
+          "per subject"
+        ],
+        "hi_latn": [
+          "tuition ki fees",
+          "padhai ki fees",
+          "masik fees"
+        ],
+        "bn_latn": [
+          "tuition er maine"
+        ],
+        "mr_latn": [
+          "shikvani fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tuition",
+          "per subject",
+          "per month",
+          "home tuition"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "students × subjects × monthly_rate",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_subject_month": [
+            500,
+            8000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999293",
+        "itc": "available",
+        "notes": "Tutor below threshold → no GST (unregistered).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.sports_coaching_fee",
+      "name": "Sports coaching fee",
+      "kind": "base_value",
+      "description": "Academy monthly/quarterly fee.",
+      "aliases": {
+        "en": [
+          "coaching fee",
+          "academy fee",
+          "training fee",
+          "cricket academy",
+          "swimming fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "academy",
+          "coaching",
+          "training",
+          "swimming"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "monthly × months",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999292",
+        "itc": "available",
+        "notes": "Exempt if charitable 12AB entity.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.kit_fee",
+      "name": "Kit / equipment fee",
+      "kind": "charge",
+      "description": "Kit (jersey, bat, gloves, dance costume) sold with admission.",
+      "aliases": {
+        "en": [
+          "kit",
+          "jersey",
+          "costume",
+          "equipment"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kit",
+          "jersey",
+          "costume"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "kits × price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Separately priced goods → goods rates; bundled → composite with coaching (18%).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.facility_booking",
+      "name": "Ground / court / studio booking",
+      "kind": "base_value",
+      "description": "Per hour booking.",
+      "aliases": {
+        "en": [
+          "court booking",
+          "turf booking",
+          "ground rent",
+          "studio hire"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "booking",
+          "turf",
+          "court",
+          "per hour"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "hours × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999652|997212",
+        "itc": "available",
+        "notes": "Sports facility access 18% (verify SAC).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.music_dance_fee",
+      "name": "Music / dance / art class fee",
+      "kind": "base_value",
+      "description": "Monthly class fee.",
+      "aliases": {
+        "en": [
+          "music class fee",
+          "dance class fee",
+          "art class",
+          "riyaz"
+        ],
+        "hi_latn": [
+          "sangeet class",
+          "nritya",
+          "classes ki fees"
+        ],
+        "bn_latn": [
+          "gaan er class"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "music",
+          "dance",
+          "art class",
+          "guitar",
+          "keyboard",
+          "Bharatanatyam",
+          "Kathak"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "monthly × months",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999291",
+        "itc": "available",
+        "notes": "Exempt if charitable 12AB entity.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.graded_exam_passthrough",
+      "name": "Graded exam fees collected for external board",
+      "kind": "reimbursement",
+      "description": "Trinity/ABRSM/Gandharva/Rockschool exam fees remitted to the board.",
+      "aliases": {
+        "en": [
+          "Trinity exam fee",
+          "ABRSM",
+          "Gandharva exam",
+          "grade exam fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "Trinity",
+          "ABRSM",
+          "Gandharva",
+          "grade exam"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "board_fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Pure agent if collected in student's name and remitted at actuals (Rule 33).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.instrument_rent",
+      "name": "Instrument rent",
+      "kind": "charge",
+      "description": "Monthly instrument rental.",
+      "aliases": {
+        "en": [
+          "instrument rent",
+          "guitar rent",
+          "keyboard rent"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "instrument rent"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "months × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.driving_package",
+      "name": "Driving school package",
+      "kind": "base_value",
+      "description": "Fixed sessions package.",
+      "aliases": {
+        "en": [
+          "driving course",
+          "driving classes",
+          "package",
+          "LMV training"
+        ],
+        "hi_latn": [
+          "gaadi seekhne ki fees",
+          "driving class"
+        ],
+        "mr_latn": [
+          "gadi shikvani"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "driving",
+          "LMV",
+          "two wheeler training",
+          "sessions"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "package | sessions × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999294",
+        "itc": "available",
+        "notes": "18% (AAR view — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.rto_fee_passthrough",
+      "name": "RTO fees (learner/permanent licence) at actuals",
+      "kind": "reimbursement",
+      "description": "Govt fees paid for candidate.",
+      "aliases": {
+        "en": [
+          "RTO fee",
+          "learner licence fee",
+          "LL fee",
+          "DL fee",
+          "test fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RTO",
+          "learner licence",
+          "LL",
+          "DL"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "parivahan receipts",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Pure agent (fees are candidate's liability, receipts in candidate's name).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.corporate_training_fee",
+      "name": "Corporate training — per participant / per day",
+      "kind": "base_value",
+      "description": "Workshops for companies.",
+      "aliases": {
+        "en": [
+          "training fee",
+          "per participant",
+          "per day",
+          "workshop",
+          "batch fee",
+          "L&D"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "training",
+          "participant",
+          "workshop",
+          "per day"
+        ],
+        "co_occurs_with": [
+          "fld.education_training.participants",
+          "fld.education_training.training_days"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "formula": "participants × rate | days × day_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999293",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.content_development",
+      "name": "Content / curriculum development fee",
+      "kind": "base_value",
+      "description": "Custom e-learning modules, curriculum.",
+      "aliases": {
+        "en": [
+          "content development",
+          "e-learning development",
+          "curriculum design"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "content",
+          "curriculum",
+          "module development"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "modules × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999293|998314",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.trainer_travel",
+      "name": "Trainer travel & stay",
+      "kind": "reimbursement",
+      "description": "Taxable with training (sec 15(2)(c)).",
+      "aliases": {
+        "en": [
+          "trainer travel",
+          "TA/DA",
+          "travel & stay"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "travel",
+          "stay",
+          "TA"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.venue_fnb",
+      "name": "Venue & F&B for training",
+      "kind": "charge",
+      "description": "Hotel venue/F&B arranged by training firm.",
+      "aliases": {
+        "en": [
+          "venue",
+          "F&B",
+          "conference hall",
+          "lunch"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "venue",
+          "F&B",
+          "hall"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actuals (+ markup)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Taxable with training unless booked in client's name (pure agent).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.govt_skill_tranche",
+      "name": "Govt skill scheme tranche payment",
+      "kind": "base_value",
+      "description": "Per-candidate payout from PMKVY/DDU-GKY etc. by milestone (enrolment/certification/placement).",
+      "aliases": {
+        "en": [
+          "tranche",
+          "PMKVY",
+          "DDU-GKY",
+          "per candidate cost",
+          "placement linked"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PMKVY",
+          "DDU-GKY",
+          "tranche",
+          "skill"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "candidates × cost_norm × tranche_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "hsn_sac": "999294",
+        "itc": "not_applicable",
+        "notes": "Exempt where training programme expenditure fully borne by govt (verify entry and conditions).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.govt_supplier"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.overseas_univ_commission",
+      "name": "Commission from foreign university",
+      "kind": "base_value",
+      "description": "% of first-year tuition paid by foreign university to Indian education agent.",
+      "aliases": {
+        "en": [
+          "commission",
+          "recruitment commission",
+          "agent commission",
+          "university commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "university",
+          "intake"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "first_year_tuition × commission_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998599",
+        "itc": "available",
+        "notes": "Intermediary — PoS India (sec 13(8)(b)) → IGST/CGST+SGST, not export (watch 2025 Council recommendation — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.visa_application_passthrough",
+      "name": "Visa / application fees (pure agent)",
+      "kind": "reimbursement",
+      "description": "University application fee, visa fee, IHS, SEVIS paid for student.",
+      "aliases": {
+        "en": [
+          "visa fee",
+          "application fee",
+          "SEVIS",
+          "IHS",
+          "VFS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "visa",
+          "SEVIS",
+          "IHS",
+          "application fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Pure agent if paid in student's name.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.education_training.tds_training_memo",
+      "name": "TDS memo on corporate training",
+      "kind": "tax_withholding",
+      "description": "Corporate clients deduct TDS (194J 10% professional / 2% technical or 194C — practice varies).",
+      "aliases": {
+        "en": [
+          "TDS",
+          "194J",
+          "194C"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TDS"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "1961: 194J/194C; 2025 Act: sec 393 Table (verify sl. no.). No TDS on fees paid by individuals.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.late_payment_interest",
+    "chg.deposit_refundable",
+    "chg.special_discount",
+    "chg.coupon_discount",
+    "chg.scheme_discount",
+    "chg.emi_processing_fee",
+    "chg.tax_inclusive_adjustment",
+    "chg.convenience_fee",
+    "chg.platform_fee",
+    "chg.reimbursement_pure_agent",
+    "chg.advance_adjusted",
+    "chg.credit_note_adjusted",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.tds_income_tax"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Classify supplier & student",
+      "formula": "institution_type → exempt (school/recognised degree/approved vocational/charitable 12AB academy) vs taxable 18% (coaching, ed-tech, academies, driving)",
+      "output": "tax_class"
+    },
+    {
+      "step": 2,
+      "name": "Fee heads for period",
+      "formula": "Σ fee_head amounts for term (tuition × months + annual/term charges + transport slab × months + hostel)",
+      "output": "gross_fees"
+    },
+    {
+      "step": 3,
+      "name": "Concessions",
+      "formula": "− sibling/merit/staff % × eligible heads (usually tuition only)",
+      "output": "net_fees"
+    },
+    {
+      "step": 4,
+      "name": "Late fee",
+      "formula": "+ late_days × rate (capped)",
+      "output": "fees_with_fine"
+    },
+    {
+      "step": 5,
+      "name": "Goods",
+      "formula": "+ uniforms (5%/18% by piece price) + books (nil) + stationery (item rates)",
+      "output": "goods_value"
+    },
+    {
+      "step": 6,
+      "name": "GST",
+      "formula": "exempt: 0; taxable services 18% (CGST 9 + SGST 9, or IGST 18 for online learners in other states); goods per HSN",
+      "output": "gst"
+    },
+    {
+      "step": 7,
+      "name": "Pure-agent items",
+      "formula": "+ RTO/board/visa fees at actuals (outside value)",
+      "output": "passthrough"
+    },
+    {
+      "step": 8,
+      "name": "Total & deposits",
+      "formula": "fees_with_fine + goods + gst + passthrough + caution deposit (refundable, not taxable) ± round_off",
+      "output": "amount_payable"
+    },
+    {
+      "step": 9,
+      "name": "Refunds",
+      "formula": "refund = paid − retained (pro-rata + processing); credit note for GST on refunded portion",
+      "output": "refund"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.cash_receipt",
+      "when": "School/college fee receipts (exempt) — often bank fee challan + receipt",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "Registered institution making exempt supplies; composition",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Coaching, ed-tech, academies, corporate training, uniforms (taxable)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.invoice_cum_bill_of_supply",
+      "when": "Taxable + exempt to unregistered student on one document (e.g., uniform + books)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "Advance/instalment received before course start (taxable courses)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.refund_voucher",
+      "when": "Refund of advance where course not started",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "Refund after invoice; scholarship granted later",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.proforma_invoice",
+      "when": "Corporate training quotes",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "Corporate clients",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.export_invoice",
+      "when": "Online courses to foreign learners (export if conditions met)",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "Taxable education services intra-state",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "Taxable intra-state",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "Online learners in other states; foreign ed-tech (OIDAR)",
+      "notes": "18%"
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "Institution importing services (foreign platforms); renting from unregistered landlord (commercial)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Corporate training fees paid by businesses",
+      "notes": "194J/194C per nature",
+      "it_1961": "194J / 194C",
+      "it_2025": "393(1) Table (verify sl. no.)"
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "Banks collect TCS on LRS education remittances (above ₹10 L, not loan-financed — from 1 Apr 2025, verify)",
+      "notes": "Relevant to study-abroad consultants' clients",
+      "it_1961": "206C(1G)",
+      "it_2025": "394 Table (verify)"
+    },
+    {
+      "tax": "tax.state.professional_tax",
+      "when": "Employer PT on teachers' salaries in PT states",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.education_training.entry66_conditions",
+      "name": "Educational institution exemption conditions",
+      "applies_when": "Schools, recognised degree programmes, approved vocational courses",
+      "detail": "Qualification must be recognised by law; private coaching, certificate programmes not recognised → taxable.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.education_training.fee_regulation",
+      "name": "State school fee regulation",
+      "applies_when": "Private unaided schools",
+      "detail": "e.g., Gujarat Self-Financed Schools (Regulation of Fees) Act 2017 (FRC caps), Rajasthan Schools (Regulation of Fee) Act 2016, UP Self-Financed Independent Schools (Fee Regulation) Act 2018, Maharashtra Educational Institutions (Regulation of Fee) Act 2011, Delhi fee-regulation law 2025 (verify), TN fee committee — fee heads and hike caps.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.education_training.coaching_guidelines_2024",
+      "name": "Guidelines for Regulation of Coaching Centres 2024 (MoE)",
+      "applies_when": "Coaching centres",
+      "detail": "Registration with state; no under-16 enrolment; fee receipts; pro-rata refund within 10 days if student leaves; states enacting own laws (e.g., Rajasthan 2025 — verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.education_training.capitation_ban",
+      "name": "Capitation fee prohibition",
+      "applies_when": "KA, MH, TN, AP and others",
+      "detail": "Donations beyond notified fees prohibited; 'development fee' scrutiny.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.education_training.rte",
+      "name": "RTE Act 25% quota and reimbursement",
+      "applies_when": "Private unaided schools (classes I–VIII; entry class)",
+      "detail": "No fee from RTE students; state reimbursement per child at notified rate.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.education_training.registration_mixed",
+      "name": "GST registration for schools selling goods",
+      "applies_when": "School store sells uniforms/stationery",
+      "detail": "Aggregate turnover includes exempt fees; a school making taxable supplies may cross threshold — common to outsource store to a vendor to avoid.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.education_training.80c_receipt",
+      "name": "Tuition fee receipt for 80C",
+      "applies_when": "Parents claiming deduction (old regime; 2025 Act equivalent — verify)",
+      "detail": "Receipt must separate tuition fee from development/transport/other fees.",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Home tutor / music teacher / small tuition centre: notebook register of monthly fees, UPI QR, WhatsApp reminders; no GST (below ₹20 L); occasionally a printed receipt book 'Received ₹2,500 tuition fee for Nov'. Driving instructor with handwritten slips; RTO fees noted separately.",
+    "scale.micro": "Small school (300 students) or coaching centre: school-ERP (Fedena/Entab/MyClassboard) or Tally fee receipts; coaching centre GST-registered once > ₹20 L with Tally invoices per instalment.",
+    "scale.small": "Mid-size school/coaching chain: fee module with bank fee challans, online payment gateway (convenience fee), concessions automated; coaching issues GST invoices on each receipt.",
+    "scale.medium": "Multi-campus school group / regional coaching brand: ERP, multi-state GSTINs for coaching, NBFC EMI integrations, refund workflow with credit notes.",
+    "scale.large": "National coaching/ed-tech: e-invoicing for B2B (institution tie-ups), B2C invoices auto-generated (back-calculated from GST-inclusive price), PoS by learner address, TCS by marketplaces for app sales.",
+    "scale.enterprise_listed": "Listed ed-tech/education companies: millions of B2C invoices (B2C dynamic QR if AATO > ₹500 cr), deferred revenue accounting, refunds/chargebacks at scale, multi-entity (school management companies charge trusts for services — 18%)."
+  },
+  "role_variations": {
+    "role.service_provider": "Institution/coaching/tutor/academy.",
+    "role.retailer": "School store/uniform vendor selling goods.",
+    "role.govt_supplier": "Skill training partner under govt schemes.",
+    "role.franchisee": "Coaching/pre-school franchisee paying royalty (18%) to franchisor.",
+    "role.franchisor": "Pre-school/coaching brand charging royalty & material."
+  },
+  "state_variations": [
+    {
+      "state": "state.RJ",
+      "detail": "Kota coaching hub; Rajasthan coaching-centre regulation law 2025 (verify); Rajasthan Schools (Regulation of Fee) Act 2016.",
+      "terms": [
+        "coaching"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "FRC fee caps for self-financed schools (indicative ₹15,000 primary / ₹25,000 secondary / ₹30,000 HS — verify current).",
+      "terms": [
+        "FRC"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DL",
+      "detail": "DoE approval of fee hikes for private schools on DDA land; Delhi fee-regulation Act 2025 (verify); development fee ≤ 15% of annual tuition (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MH",
+      "detail": "MEIRF Act 2011 — fee approval by executive committee/PTA; 'shikshan shulka' term.",
+      "terms": [
+        "shikshan shulka"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "UP Self-financed Independent Schools (Fee Regulation) Act 2018 — fee hike cap linked to CPI + 5% (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Private schools fee determination committee; Samacheer Kalvi state board.",
+      "terms": [
+        "kalvi kattanam"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Karnataka Educational Institutions (Prohibition of Capitation Fee) Act 1984; fee regulation (verify).",
+      "terms": [
+        "shulka"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Bihar Coaching Institute (Control & Regulation) Act 2010 — registration of coaching centres (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Private tutors culture ('maine' monthly fee); WB school fee regulation (verify).",
+      "terms": [
+        "maine",
+        "tuition"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "High literacy, many tuition centres; Kerala self-financing college fee committee.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad coaching hub (Ameerpet IT training).",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Punjab Regulation of Fee of Unaided Educational Institutions Act 2016 (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Haryana School Education Rules fee provisions (verify).",
+      "terms": [],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "shikshan shulk",
+      "lang": "hi_latn",
+      "means": "chg.education_training.tuition_fee"
+    },
+    {
+      "term": "maine",
+      "lang": "bn_latn",
+      "means": "chg.education_training.home_tuition_fee"
+    },
+    {
+      "term": "pravesh shulk",
+      "lang": "hi_latn",
+      "means": "chg.education_training.admission_fee"
+    },
+    {
+      "term": "vikas shulk",
+      "lang": "hi_latn",
+      "means": "chg.education_training.development_fee"
+    },
+    {
+      "term": "pariksha shulk",
+      "lang": "hi_latn",
+      "means": "chg.education_training.exam_fee"
+    },
+    {
+      "term": "jurmana",
+      "lang": "hi_latn",
+      "means": "chg.education_training.late_fee"
+    },
+    {
+      "term": "chhatravritti",
+      "lang": "hi_latn",
+      "means": "chg.education_training.concession_scholarship"
+    },
+    {
+      "term": "savlat",
+      "lang": "mr_latn",
+      "means": "chg.education_training.concession_scholarship"
+    },
+    {
+      "term": "vardi",
+      "lang": "hi_latn",
+      "means": "chg.education_training.uniform_sale"
+    },
+    {
+      "term": "kalvi kattanam",
+      "lang": "ta_latn",
+      "means": "chg.education_training.tuition_fee"
+    },
+    {
+      "term": "caution money",
+      "lang": "en",
+      "means": "chg.education_training.caution_deposit"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "tuition fee",
+      "admission no",
+      "class/section",
+      "academic session",
+      "fee receipt",
+      "development fee",
+      "transport fee + route",
+      "coaching",
+      "batch",
+      "course fee instalment",
+      "SAC 9992",
+      "CBSE affiliation no",
+      "UDISE"
+    ],
+    "medium": [
+      "term",
+      "quarter",
+      "concession",
+      "scholarship",
+      "study material",
+      "test series",
+      "hostel",
+      "mess",
+      "exam fee"
+    ],
+    "weak": [
+      "fees",
+      "student",
+      "classes"
+    ],
+    "hsn_prefixes": [
+      "9992",
+      "99921",
+      "99922",
+      "99923",
+      "99924",
+      "99925",
+      "99929",
+      "4901",
+      "4820"
+    ],
+    "units": [
+      "unit.month",
+      "unit.person",
+      "unit.day",
+      "unit.hour"
+    ],
+    "negative": [
+      "guards",
+      "rent of premises",
+      "kg",
+      "freight",
+      "licence key"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.education_training.exempt_school_no_gst",
+      "check": "institution_type = school_upto_hs/recognised degree → GST on fee heads must be 0",
+      "severity": "error"
+    },
+    {
+      "id": "rule.education_training.coaching_18",
+      "check": "Coaching/ed-tech/academy/driving: 18% unless charitable 12AB academy; unregistered tutor → no GST",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.education_training.fee_sum",
+      "check": "Σ fee heads − concessions + late fee = receipt total (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.education_training.late_fee_calc",
+      "check": "late_fee = late_days × rate, ≤ policy cap",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.education_training.instalment_sum",
+      "check": "Σ instalments = total course fee − scholarship",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.education_training.inclusive_back_calc",
+      "check": "If price GST-inclusive: taxable = price × 100/118; GST = price − taxable (±₹0.01)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.education_training.uniform_rate",
+      "check": "Uniform piece ≤ ₹2,500 → 5%; > ₹2,500 → 18%",
+      "severity": "error"
+    },
+    {
+      "id": "rule.education_training.deposit_untaxed",
+      "check": "Caution deposit not taxed; forfeited deposit → taxable/exempt per principal",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.education_training.tuition_separate_80c",
+      "check": "Receipts should show tuition separately from other heads (for 80C)",
+      "severity": "info"
+    },
+    {
+      "id": "rule.education_training.refund_prorata",
+      "check": "Coaching refund ≥ paid × remaining_period/total − allowed processing (MoE 2024 guideline — verify)",
+      "severity": "info"
+    },
+    {
+      "id": "rule.education_training.online_pos",
+      "check": "Online B2C: CGST+SGST if learner address in supplier state, else IGST",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Home tutor, Patna — monthly fees (nano, unregistered)",
+      "scale": "scale.nano",
+      "state": "state.BR",
+      "header": {
+        "tutor": "Manoj Kumar Sinha (home tutor)",
+        "gstin": null,
+        "receipt": "Notebook entry / WhatsApp receipt",
+        "date": "2026-12-05",
+        "month": "Dec-2026"
+      },
+      "lines": [
+        {
+          "desc": "Class X Maths + Science — Aditya (2 subjects × ₹1,500)",
+          "sac": null,
+          "qty": 2,
+          "unit": "unit.month",
+          "rate": 1500,
+          "gst": 0,
+          "amount": 3000.0
+        },
+        {
+          "desc": "Class VIII all subjects — Riya",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.month",
+          "rate": 2000,
+          "gst": 0,
+          "amount": 2000.0
+        },
+        {
+          "desc": "Class XII Physics — Sameer (group batch)",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.month",
+          "rate": 1200,
+          "gst": 0,
+          "amount": 1200.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 6200.0,
+        "total_tax": 0.0,
+        "gross_total": 6200.0,
+        "invoice_total": 6200.0
+      },
+      "notes": "Annual receipts ~₹1.6 L — far below ₹20 L; no GST, no invoice format; cash/UPI.",
+      "tax_mode": "none"
+    },
+    {
+      "title": "CBSE school, Jaipur — Q3 fee receipt (exempt) with sibling concession and late fee",
+      "scale": "scale.small",
+      "state": "state.RJ",
+      "header": {
+        "school": "Aravali Public School (CBSE Aff. No. 1730xxx)",
+        "receipt_no": "FR/26-27/08812",
+        "date": "2026-10-22",
+        "student": "Kavya Sharma, Class VII-B, Adm. No. 4521",
+        "session": "2026-27",
+        "period": "Q3 Oct–Dec",
+        "legend": "Education services exempt from GST"
+      },
+      "lines": [
+        {
+          "desc": "Tuition fee — 3 months × ₹4,200",
+          "sac": "999231",
+          "qty": 3,
+          "unit": "unit.month",
+          "rate": 4200,
+          "gst": 0,
+          "amount": 12600.0
+        },
+        {
+          "desc": "Less: sibling concession 10% on tuition",
+          "sac": "999231",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": -1260,
+          "gst": 0,
+          "amount": -1260.0
+        },
+        {
+          "desc": "Computer & smart class fee (term)",
+          "sac": "999231",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 1500,
+          "gst": 0,
+          "amount": 1500.0
+        },
+        {
+          "desc": "Transport — Route 7, 5–10 km slab, 3 × ₹1,800",
+          "sac": "999231",
+          "qty": 3,
+          "unit": "unit.month",
+          "rate": 1800,
+          "gst": 0,
+          "amount": 5400.0
+        },
+        {
+          "desc": "Late fee — 12 days × ₹10",
+          "sac": "999231",
+          "qty": 12,
+          "unit": "unit.day",
+          "rate": 10,
+          "gst": 0,
+          "amount": 120.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 18360.0,
+        "total_tax": 0.0,
+        "gross_total": 18360.0,
+        "invoice_total": 18360.0
+      },
+      "notes": "All heads exempt (school's own services incl. transport). Tuition shown separately for parent's 80C claim. Uniforms sold by a separate vendor (5% GST) — not on this receipt.",
+      "tax_mode": "none"
+    },
+    {
+      "title": "Kota coaching — JEE 2-year classroom programme, instalment 2 with bundled study material",
+      "scale": "scale.medium",
+      "state": "state.RJ",
+      "header": {
+        "institute": "Pinnacle Academy Pvt Ltd (08AAGCP1122E1ZT)",
+        "invoice_no": "PA/KOTA/2627/18832",
+        "date": "2026-08-10",
+        "student": "Arjun Patel (unregistered)",
+        "course": "JEE Main+Advanced 2-yr (XI) — total ₹2,40,000; scholarship 25% by admission test",
+        "place_of_supply": "08-Rajasthan"
+      },
+      "lines": [
+        {
+          "desc": "Course fee instalment 2 of 3 (₹2,40,000 × 40%)",
+          "sac": "999293",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 96000,
+          "gst": 18,
+          "amount": 96000.0
+        },
+        {
+          "desc": "Less: scholarship 25%",
+          "sac": "999293",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": -24000,
+          "gst": 18,
+          "amount": -24000.0
+        },
+        {
+          "desc": "Study material & DPP (bundled, composite)",
+          "sac": "999293",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 6000,
+          "gst": 18,
+          "amount": 6000.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 78000.0,
+        "gst_breakup": [
+          {
+            "rate_pct": 18,
+            "taxable": 78000.0,
+            "cgst": 7020.0,
+            "sgst": 7020.0
+          }
+        ],
+        "total_tax": 14040.0,
+        "gross_total": 92040.0,
+        "round_off": 0.0,
+        "invoice_total": 92040.0
+      },
+      "notes": "Composite supply — study material taxed with coaching at 18%. Hostel booked via third-party PG (exempt if ≤ ₹20,000/month, 90+ days).",
+      "tax_mode": "intra"
+    },
+    {
+      "title": "Ed-tech annual subscription — Bengaluru platform to learner in Kerala (GST-inclusive price)",
+      "scale": "scale.large",
+      "state": "state.KA",
+      "header": {
+        "supplier": "LearnLeap Edu Pvt Ltd (29AADCL3344K1ZB)",
+        "invoice_no": "LL/B2C/26/9012345",
+        "date": "2026-12-03",
+        "learner": "Anjali Nair, Kochi (address on record: Kerala)",
+        "place_of_supply": "32-Kerala",
+        "price_displayed": "₹11,999 incl. GST",
+        "payment": "No-cost EMI 6 months via NBFC (subvention borne by supplier)"
+      },
+      "lines": [
+        {
+          "desc": "NEET Pro annual plan (₹11,999 incl. GST → taxable ₹10,168.64)",
+          "sac": "999293",
+          "qty": 1,
+          "unit": "unit.year",
+          "rate": 10168.64,
+          "gst": 18,
+          "amount": 10168.64
+        }
+      ],
+      "totals": {
+        "taxable_value": 10168.64,
+        "gst_breakup": [
+          {
+            "rate_pct": 18,
+            "taxable": 10168.64,
+            "igst": 1830.36
+          }
+        ],
+        "total_tax": 1830.36,
+        "gross_total": 11999.0,
+        "round_off": 0.0,
+        "invoice_total": 11999.0
+      },
+      "notes": "Back-calculation: 11,999 × 100/118 = 10,168.64; IGST 1,830.36 (Kerala learner). NBFC's subvention invoice (18%) to supplier is a separate supply; learner pays ₹11,999 in 6 EMIs.",
+      "tax_mode": "inter"
+    },
+    {
+      "title": "Corporate training — Pune firm to Chennai company, 2-day workshop",
+      "scale": "scale.small",
+      "state": "state.MH",
+      "header": {
+        "supplier": "Catalyst Learning Solutions LLP (27AAQFC5566R1Z9)",
+        "invoice_no": "CLS/26-27/0142",
+        "date": "2026-09-20",
+        "client": "Coromandel Pumps Ltd (33AABCC7788N1ZD)",
+        "place_of_supply": "33-Tamil Nadu"
+      },
+      "lines": [
+        {
+          "desc": "Leadership workshop — 25 participants × 2 days × ₹4,500",
+          "sac": "999293",
+          "qty": 50,
+          "unit": "unit.person",
+          "rate": 4500,
+          "gst": 18,
+          "amount": 225000.0
+        },
+        {
+          "desc": "Workbooks & assessment licences",
+          "sac": "999293",
+          "qty": 25,
+          "unit": "unit.person",
+          "rate": 650,
+          "gst": 18,
+          "amount": 16250.0
+        },
+        {
+          "desc": "Trainer travel Pune–Chennai & stay (actuals)",
+          "sac": "999293",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 23400,
+          "gst": 18,
+          "amount": 23400.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 264650.0,
+        "gst_breakup": [
+          {
+            "rate_pct": 18,
+            "taxable": 264650.0,
+            "igst": 47637.0
+          }
+        ],
+        "total_tax": 47637.0,
+        "gross_total": 312287.0,
+        "round_off": 0.0,
+        "invoice_total": 312287.0,
+        "tds_memo": {
+          "section": "194J professional / 393 Table (verify; some apply 194C 2%)",
+          "rate_pct": 10,
+          "on": 264650.0,
+          "amount": 26465.0
+        },
+        "net_receivable": 285822.0
+      },
+      "notes": "Training delivered in Chennai to a registered business → PoS = recipient location (B2B) → IGST.",
+      "tax_mode": "inter"
+    },
+    {
+      "title": "Driving school, Lucknow — LMV package with RTO fees (micro, unregistered)",
+      "scale": "scale.micro",
+      "state": "state.UP",
+      "header": {
+        "supplier": "Sahu Motor Driving School (unregistered; turnover ~₹14 L)",
+        "receipt_no": "412",
+        "date": "2026-11-18",
+        "candidate": "Neha Srivastava"
+      },
+      "lines": [
+        {
+          "desc": "LMV training package — 21 sessions × 30 min",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 5500,
+          "gst": 0,
+          "amount": 5500.0
+        },
+        {
+          "desc": "Learner licence fee + test (Parivahan receipt in candidate's name)",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 350,
+          "gst": null,
+          "amount": 350.0
+        },
+        {
+          "desc": "Permanent DL fee + smart card (Parivahan, at actuals)",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 1000,
+          "gst": null,
+          "amount": 1000.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 5500.0,
+        "total_tax": 0.0,
+        "outside_taxable_value": 1350.0,
+        "gross_total": 6850.0,
+        "invoice_total": 6850.0
+      },
+      "notes": "Below threshold → no GST. RTO fees are candidate's liability (pure agent). If registered, package would be 18% (AAR view — verify). RTO fee amounts illustrative (verify).",
+      "tax_mode": "none"
+    }
+  ],
+  "edge_cases": [
+    "School selling uniforms/books itself: aggregate turnover includes exempt fees → may need GST registration for the taxable goods (verify); many outsource to vendors.",
+    "Pre-school/play school is an 'educational institution' (pre-school education) → exempt; but a daycare/creche service is taxable 18% — mixed fee needs split.",
+    "Coaching institute claiming exemption because it prepares for board exams → not exempt (not awarding recognised qualification).",
+    "Study material sold separately to non-enrolled students → nil (books); bundled with coaching → 18% composite.",
+    "Ed-tech price shown GST-inclusive; invoices must back-calculate; PoS by learner address — IGST/CGST+SGST mismatches common.",
+    "Refunds after course start: credit note for refunded part only; retained processing fee stays taxable; 2024 MoE guidelines mandate pro-rata refunds (verify).",
+    "College degree under a private university via an affiliated 'study centre' — study centre's share billed to university is taxable B2B service.",
+    "Charitable (12AB) trust running sports/music coaching → exempt; same trust's commercial coaching for competitive exams → taxable.",
+    "School transport outsourced to bus contractor: exempt for school up to HS (entry 66(b)(i)), taxable for colleges.",
+    "Hostel run by a private operator for a coaching hub: exempt if ≤ ₹20,000/month and ≥ 90 days; short-term (exam-time) stays at hotel rates.",
+    "Foreign university commission earned by Indian agents: intermediary → GST payable in India (unless law amended — verify).",
+    "Govt-funded skill training: exempt only if entire expenditure borne by govt (verify); partial co-funding → taxable portion.",
+    "Late fee on exempt school fees remains exempt (follows principal); on coaching instalments 18%.",
+    "Convenience fee charged by school's payment gateway: PG's service taxable; if school collects it, it may be exempt as part of fee (verify)."
+  ],
+  "related_verticals": [
+    "vert.stationery_books_toys_gifts",
+    "vert.textiles_apparel",
+    "vert.manpower_security_facility",
+    "vert.rent_leasing_property",
+    "vert.it_software_saas",
+    "vert.food_beverage_restaurants",
+    "vert.hotels_hospitality",
+    "vert.salon_wellness_fitness"
+  ],
+  "sources_to_verify": [
+    "Notfn 12/2017-CT(R) entries 66, 66(aa), 72, 80 (charitable arts/sports coaching) as amended; accommodation ≤ ₹20,000 entry (2024)",
+    "Circular 151/07/2021-GST (education services clarifications: boards, certificates, etc.)",
+    "GST 2.0 rate notifications (Sep 2025) for notebooks, pencils, crayons, maps, school bags",
+    "AAR rulings: coaching study material composite; driving school taxability",
+    "Ministry of Education Guidelines for Registration and Regulation of Coaching Centres 2024; state coaching laws (RJ, BR, others)",
+    "State school fee regulation Acts (GJ 2017, RJ 2016, UP 2018, MH 2011, Delhi 2025, PB 2016)",
+    "RTE Act 2009 sec 12(1)(c) reimbursement rules (state-wise per-child rates)",
+    "Income-tax 1961: 80C tuition, 194J/194C; Income-tax Act 2025 equivalents (sec 393 Table; deductions chapter)",
+    "Finance Act 2025: TCS on education remittances (206C(1G) / 394)"
+  ]
+}

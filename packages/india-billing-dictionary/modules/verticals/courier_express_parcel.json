@@ -1,0 +1,5005 @@
+{
+  "id": "vert.courier_express_parcel",
+  "name": "Courier, express parcel, e-commerce logistics and postal services",
+  "sector": "services",
+  "summary": "Billing for documents and parcels moved door-to-door: franchise courier counters, national express carriers (Blue Dart/DTDC/Delhivery-type), e-commerce logistics and shipping aggregators, B2B surface express and India Post (Speed Post). Pricing is slab-based on chargeable weight = max(actual, volumetric L×B×H/5000) by zone (A intra-city … E NE/J&K), with fuel surcharge %, docket/AWB, ODA, COD (% with minimum), RTO, reverse pickup, weight-discrepancy adjustments and VAS. GST is a flat 18% (SAC 996812) with no GTA options; India Post basic mail is exempt. Franchise economics (booking commission, delivery payouts) and COD remittance flows sit alongside customer invoices.",
+  "subsegments": [
+    {
+      "id": "vert.courier_express_parcel.franchise_counter",
+      "name": "Franchise courier counter / booking point",
+      "notes": "Neighbourhood counter booking on a national/regional brand's dockets.",
+      "billing_specifics": [
+        "Walk-in cash/UPI at counter rate card; docket is the brand's, receipt sometimes handwritten",
+        "Franchisee earns 20–45% booking commission and per-delivery payouts; invoices the company monthly (18% if registered)",
+        "Often unregistered (below ₹20 L) – the company bills/collects GST on the docket value",
+        "Packing materials sold at counter"
+      ]
+    },
+    {
+      "id": "vert.courier_express_parcel.national_express",
+      "name": "National express carrier (air & surface)",
+      "notes": "Priority/air express, surface express, time-definite, international.",
+      "billing_specifics": [
+        "Corporate monthly invoices with AWB-wise annexure",
+        "Tariff by zone & slab; contractual discount then FSC % (monthly revised)",
+        "ODA, Sunday, FOV/carrier's risk, heavy-piece, DG",
+        "E-invoice (IRN) required – courier is not in the GTA exclusion"
+      ]
+    },
+    {
+      "id": "vert.courier_express_parcel.ecom_logistics",
+      "name": "E-commerce logistics / 3PL last mile",
+      "notes": "Forward, reverse, RTO, NDR, COD for D2C and marketplace sellers.",
+      "billing_specifics": [
+        "Zone A–E slab rates per 500 g",
+        "COD charge max(₹30–50, 1.5–2.5%)",
+        "RTO = forward freight; reverse pickup premium; QC fee",
+        "Weight discrepancy reconciliation with photo-based disputes",
+        "COD remittance cycle D+2/D+7 netted against invoices"
+      ]
+    },
+    {
+      "id": "vert.courier_express_parcel.shipping_aggregator",
+      "name": "Shipping aggregator (multi-courier platform)",
+      "notes": "Sells multiple carriers' capacity under its own invoice.",
+      "billing_specifics": [
+        "Prepaid wallet debits per shipment; monthly tax invoice of wallet usage",
+        "Platform/subscription fee; early COD fee",
+        "Acts as principal (bills 18% on full freight) – not a pure agent"
+      ]
+    },
+    {
+      "id": "vert.courier_express_parcel.b2b_surface_express",
+      "name": "B2B surface express / heavy parcel",
+      "notes": "Per-kg with min chargeable weight; overlaps PTL.",
+      "billing_specifics": [
+        "Per kg with min 10–20 kg; divisor /4500 or CFT×6–10 kg",
+        "Docket, FOV, ODA per kg with min, appointment delivery",
+        "If the operator issues consignment notes as a GTA, GTA rules apply instead (see vert.road_transport_gta)"
+      ]
+    },
+    {
+      "id": "vert.courier_express_parcel.hyperlocal",
+      "name": "Hyperlocal / same-day intra-city delivery",
+      "notes": "App-based bike/van delivery.",
+      "billing_specifics": [
+        "Base + per km + waiting; 18%",
+        "Platform fee to sellers; rider payouts per order"
+      ]
+    },
+    {
+      "id": "vert.courier_express_parcel.international_express",
+      "name": "International express (export/import courier)",
+      "notes": "Courier terminals at major airports; CSB filings.",
+      "billing_specifics": [
+        "Country-zone slab tariff; FSC; remote area; duties & taxes paid (DTP) and disbursement fee",
+        "CSB-IV/CSB-V for exports; CSB-II/III for imports",
+        "Export benefits only via CSB-V"
+      ]
+    },
+    {
+      "id": "vert.courier_express_parcel.india_post",
+      "name": "India Post (Speed Post, registered, business parcel, VPP/COD)",
+      "notes": "Department of Posts under Post Office Act 2023.",
+      "billing_specifics": [
+        "Weight × distance-band tariff; bulk/contractual customers get discounts and BNPL credit",
+        "18% on Speed Post/parcels; basic mail exempt",
+        "Article numbers in UPU S10 format (EE123456789IN)"
+      ]
+    },
+    {
+      "id": "vert.courier_express_parcel.angadia",
+      "name": "Angadia (traditional Gujarat/Mumbai courier for parcels, diamonds, documents)",
+      "notes": "Person-to-person carriage by trusted carriers between Gujarat towns and Mumbai.",
+      "billing_specifics": [
+        "Per-parcel or % of declared value; handwritten chits",
+        "Courier service at 18% if registered; cash-carrying activity regulated separately (verify)"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.service_provider",
+    "role.franchisee",
+    "role.franchisor",
+    "role.aggregator",
+    "role.sub_contractor",
+    "role.ecommerce_seller",
+    "role.ecommerce_operator",
+    "role.transporter"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.b2b_credit",
+    "chan.b2c_retail",
+    "chan.marketplace",
+    "chan.d2c_website",
+    "chan.export"
+  ],
+  "hsn_sac": [
+    {
+      "code": "9968",
+      "description": "Postal and courier services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996811",
+      "description": "Postal services incl. post office counter, mail box rental",
+      "gst_rate_pct": 18,
+      "notes": "Basic mail (post card, inland letter, book post, ordinary post < 10 g) exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996812",
+      "description": "Courier services",
+      "gst_rate_pct": 18,
+      "notes": "No GTA option, no RCM.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996813",
+      "description": "Local delivery services",
+      "gst_rate_pct": 18,
+      "notes": "Hyperlocal/same-day.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996819",
+      "description": "Other delivery services n.e.c.",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996712",
+      "description": "Customs house agency services (courier clearance)",
+      "gst_rate_pct": 18,
+      "notes": "When billed separately for import/export courier clearance.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "4819",
+      "description": "Cartons, boxes of paper/paperboard (packing material sold)",
+      "gst_rate_pct": 18,
+      "notes": "Rate after GST 2.0 – verify.",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.chargeable_weight",
+    "bm.tariff_slab",
+    "bm.weight_based",
+    "bm.per_piece",
+    "bm.contract_rate",
+    "bm.commission",
+    "bm.prepaid_recharge",
+    "bm.subscription",
+    "bm.percentage_of_value",
+    "bm.running_account"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.courier_express_parcel.awb_no",
+      "name": "AWB / docket / consignment / waybill number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "AWB No",
+          "Air Waybill",
+          "docket no",
+          "consignment no",
+          "CN No",
+          "waybill",
+          "tracking no",
+          "POD No",
+          "article no"
+        ],
+        "hi": [
+          "डॉकेट नं",
+          "रसीद नं"
+        ],
+        "hi_latn": [
+          "docket number",
+          "dokit no",
+          "parchi no",
+          "raseed no"
+        ],
+        "ta_latn": [
+          "docket en"
+        ]
+      },
+      "validation": "Carrier-specific: Blue Dart 11 digits; Delhivery 13–14 digits; DTDC letter + 8–10 digits (e.g. D/Z/V/7X prefixes); India Post UPU S10 'EE123456789IN' (2 letters + 8 digits + check digit + IN). See detection_signals.regex.",
+      "examples": [
+        "50123456781",
+        "1490811234567",
+        "Z51234567",
+        "EK123456785IN"
+      ]
+    },
+    {
+      "id": "fld.courier_express_parcel.booking_date",
+      "name": "Booking / pickup date",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "booking date",
+          "pickup date",
+          "manifest date",
+          "date"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.service_type",
+      "name": "Service / product",
+      "type": "enum",
+      "enum": [
+        "surface_express",
+        "air_express",
+        "priority",
+        "same_day",
+        "next_day_time_definite",
+        "document_envelope",
+        "non_document",
+        "b2b_heavy_surface",
+        "ecom_forward",
+        "ecom_reverse",
+        "international_export",
+        "speed_post",
+        "registered_post",
+        "business_parcel"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "service",
+          "product",
+          "mode",
+          "surface",
+          "air",
+          "priority",
+          "express",
+          "domestic priority",
+          "document",
+          "non-doc",
+          "dox",
+          "non dox",
+          "SPX"
+        ],
+        "hi_latn": [
+          "hawai",
+          "sadak",
+          "jaldi wala"
+        ]
+      },
+      "examples": [
+        "Dart Apex",
+        "Surface",
+        "Priority",
+        "Speed Post"
+      ]
+    },
+    {
+      "id": "fld.courier_express_parcel.origin_pin",
+      "name": "Origin PIN code / city",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "origin",
+          "from pin",
+          "pickup pincode",
+          "booking branch"
+        ]
+      },
+      "validation": "6-digit PIN regex ^[1-9]\\d{5}$"
+    },
+    {
+      "id": "fld.courier_express_parcel.destination_pin",
+      "name": "Destination PIN code / city",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "destination",
+          "to pin",
+          "delivery pincode",
+          "dest"
+        ]
+      },
+      "validation": "6-digit PIN; drives zone, ODA and serviceability (COD/prepaid only)"
+    },
+    {
+      "id": "fld.courier_express_parcel.zone",
+      "name": "Rate zone",
+      "type": "enum",
+      "enum": [
+        "A_local_intracity",
+        "B_regional_intrastate",
+        "C_metro_to_metro",
+        "D_rest_of_india",
+        "E_special_ne_jk"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "zone",
+          "within city",
+          "within state",
+          "regional",
+          "metro",
+          "ROI",
+          "rest of India",
+          "special zone",
+          "NE & J&K"
+        ]
+      },
+      "validation": "E-commerce convention: A intra-city, B intra-state/within region, C metro–metro, D rest of India, E North-East, J&K, Ladakh, A&N, Lakshadweep (carrier definitions vary)."
+    },
+    {
+      "id": "fld.courier_express_parcel.shipper",
+      "name": "Shipper / sender with GSTIN",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "shipper",
+          "sender",
+          "consignor",
+          "from"
+        ],
+        "hi_latn": [
+          "bhejne wala"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.consignee",
+      "name": "Consignee / receiver",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "consignee",
+          "receiver",
+          "to",
+          "addressee"
+        ],
+        "hi_latn": [
+          "paane wala"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.payment_mode",
+      "name": "Payment mode",
+      "type": "enum",
+      "enum": [
+        "prepaid_cash",
+        "credit_account",
+        "to_pay_freight_collect",
+        "cod"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "paid",
+          "prepaid",
+          "credit",
+          "account",
+          "to pay",
+          "FOD",
+          "COD",
+          "cash"
+        ],
+        "hi_latn": [
+          "nakad",
+          "udhaar",
+          "khata"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.cod_amount",
+      "name": "COD amount to collect",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "COD amount",
+          "collectable",
+          "cash to collect",
+          "COD value"
+        ]
+      },
+      "validation": "≤ carrier COD cap per shipment (commonly ₹25k–₹50k, verify per carrier); cash receipt limits apply"
+    },
+    {
+      "id": "fld.courier_express_parcel.declared_value",
+      "name": "Declared value of contents",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "declared value",
+          "value",
+          "invoice value",
+          "DV"
+        ]
+      },
+      "validation": "Drives FOV/insurance and e-way bill (> ₹50,000)"
+    },
+    {
+      "id": "fld.courier_express_parcel.ewaybill_no",
+      "name": "E-way bill number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EWB",
+          "e-way bill"
+        ]
+      },
+      "validation": "12 digits; required when goods value > ₹50,000 (state intra limits vary); courier updates Part B"
+    },
+    {
+      "id": "fld.courier_express_parcel.customer_account_code",
+      "name": "Customer / account code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "customer code",
+          "account no",
+          "client code",
+          "A/c code"
+        ]
+      },
+      "examples": [
+        "MUM123456"
+      ]
+    },
+    {
+      "id": "fld.courier_express_parcel.branch_franchise_code",
+      "name": "Booking branch / franchise code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "branch",
+          "franchise code",
+          "BA code",
+          "channel partner code",
+          "booking office"
+        ],
+        "hi_latn": [
+          "franchise",
+          "counter"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.billing_period",
+      "name": "Billing period (corporate monthly)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "period",
+          "bill period",
+          "billing cycle",
+          "from–to"
+        ]
+      },
+      "examples": [
+        "01-11-2026 to 30-11-2026"
+      ]
+    },
+    {
+      "id": "fld.courier_express_parcel.order_id",
+      "name": "Marketplace / seller order ID",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "order id",
+          "order no",
+          "reference no",
+          "channel order id"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.shipment_direction",
+      "name": "Direction",
+      "type": "enum",
+      "enum": [
+        "forward",
+        "reverse",
+        "rto",
+        "exchange"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "forward",
+          "reverse pickup",
+          "RTO",
+          "return",
+          "exchange"
+        ],
+        "hi_latn": [
+          "wapsi",
+          "vaapas"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.risk_type",
+      "name": "Risk",
+      "type": "enum",
+      "enum": [
+        "owners_risk",
+        "carriers_risk"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "owner's risk",
+          "carrier's risk",
+          "OR",
+          "CR",
+          "insurance by"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.delivery_status",
+      "name": "Delivery status",
+      "type": "enum",
+      "enum": [
+        "delivered",
+        "in_transit",
+        "ndr",
+        "rto_initiated",
+        "rto_delivered",
+        "lost",
+        "damaged"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "status",
+          "delivered",
+          "undelivered",
+          "NDR",
+          "RTO"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.customer_gstin",
+      "name": "Customer GSTIN",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "customer GST no"
+        ]
+      },
+      "validation": "Determines POS (registered recipient location) and IGST vs CGST/SGST"
+    },
+    {
+      "id": "fld.courier_express_parcel.csb_type",
+      "name": "Courier shipping bill / bill of entry type (international)",
+      "type": "enum",
+      "enum": [
+        "CSB-I",
+        "CSB-II",
+        "CSB-III",
+        "CSB-IV",
+        "CSB-V"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "CSB",
+          "courier shipping bill",
+          "courier bill of entry"
+        ]
+      },
+      "validation": "Under Courier Imports and Exports (Electronic Declaration and Processing) Regulations 2010: CSB-IV exports without benefits/samples, CSB-V commercial exports with benefits (value cap verify)."
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.courier_express_parcel.sr_no",
+      "name": "Serial no",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "S.No",
+          "#"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.awb_line",
+      "name": "AWB / docket (line)",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "AWB",
+          "docket",
+          "CN",
+          "waybill"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.line_booking_date",
+      "name": "Booking date (line)",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "date",
+          "booking dt"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.origin_line",
+      "name": "Origin",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "origin",
+          "from"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.destination_line",
+      "name": "Destination",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "destination",
+          "to",
+          "dest pin"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.zone_line",
+      "name": "Zone (line)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "zone"
+        ]
+      },
+      "examples": [
+        "A",
+        "D",
+        "E",
+        "Metro",
+        "ROI"
+      ]
+    },
+    {
+      "id": "fld.courier_express_parcel.content_type",
+      "name": "Document / non-document",
+      "type": "enum",
+      "enum": [
+        "document",
+        "non_document"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "dox",
+          "non-dox",
+          "DOX/NDX",
+          "doc",
+          "parcel"
+        ],
+        "hi_latn": [
+          "kagaz",
+          "lifafa",
+          "dabba"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.pieces",
+      "name": "Pieces",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pcs",
+          "pieces",
+          "boxes",
+          "NOP"
+        ],
+        "hi_latn": [
+          "nag",
+          "dabbe"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.actual_weight",
+      "name": "Actual / dead weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": true,
+      "aliases": {
+        "en": [
+          "actual wt",
+          "dead weight",
+          "act wt",
+          "gross wt",
+          "weight"
+        ],
+        "hi_latn": [
+          "wajan",
+          "vajan"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.length_cm",
+      "name": "Length (cm)",
+      "type": "quantity",
+      "unit": "unit.centimetre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "L",
+          "length"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.breadth_cm",
+      "name": "Breadth (cm)",
+      "type": "quantity",
+      "unit": "unit.centimetre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "B",
+          "W",
+          "breadth",
+          "width"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.height_cm",
+      "name": "Height (cm)",
+      "type": "quantity",
+      "unit": "unit.centimetre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "H",
+          "height"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.volumetric_weight",
+      "name": "Volumetric / dimensional weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "vol wt",
+          "volumetric weight",
+          "dim weight",
+          "dimensional weight",
+          "VW"
+        ]
+      },
+      "validation": "L×B×H (cm)/5000 for air/express; /4000–/4500 some surface; or CFT × 6–10 kg"
+    },
+    {
+      "id": "fld.courier_express_parcel.chargeable_weight",
+      "name": "Chargeable / billed weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": true,
+      "aliases": {
+        "en": [
+          "chargeable wt",
+          "charged weight",
+          "billed weight",
+          "chg wt",
+          "applied weight"
+        ]
+      },
+      "validation": "max(actual, volumetric) rounded up to the slab (0.5 kg for express; 1 kg for heavy/surface)"
+    },
+    {
+      "id": "fld.courier_express_parcel.slab_count",
+      "name": "Additional slabs",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "addl slabs",
+          "additional 500 g",
+          "add'l"
+        ]
+      },
+      "validation": "ceil((chargeable − first_slab)/slab_size)"
+    },
+    {
+      "id": "fld.courier_express_parcel.rate_first_slab",
+      "name": "Rate – first slab",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "first 500 g",
+          "upto 500 gm",
+          "base rate",
+          "first 0.5 kg"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.rate_additional_slab",
+      "name": "Rate – each additional slab",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "addl 500 g",
+          "every additional 500 gm",
+          "add'l rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.rate_per_kg",
+      "name": "Rate per kg (heavy/surface)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "per kg",
+          "rate/kg"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.freight_amount",
+      "name": "Freight / basic charge",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "freight",
+          "basic",
+          "base charge",
+          "shipping charge",
+          "forward charge"
+        ],
+        "hi_latn": [
+          "bhada",
+          "courier charge"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.fsc_amount",
+      "name": "Fuel surcharge amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FSC",
+          "fuel",
+          "fuel surcharge"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.cod_charge_line",
+      "name": "COD charge",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "COD chg",
+          "COD fee",
+          "collection charge"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.oda_flag",
+      "name": "ODA flag / charge",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ODA",
+          "out of delivery area"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.rto_flag",
+      "name": "RTO charge",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RTO",
+          "return to origin",
+          "RTO charge"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.other_charges_line",
+      "name": "Other charges",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "other",
+          "misc",
+          "VAS"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.line_total",
+      "name": "Line total",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "total",
+          "amount",
+          "net"
+        ]
+      }
+    },
+    {
+      "id": "fld.courier_express_parcel.claimed_weight",
+      "name": "Seller-declared weight (for disputes)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "declared weight",
+          "entered weight",
+          "seller weight"
+        ]
+      },
+      "validation": "If carrier's scanned weight > declared → weight discrepancy charge"
+    },
+    {
+      "id": "fld.courier_express_parcel.delivery_date_line",
+      "name": "Delivery / RTO date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "delivered on",
+          "POD date",
+          "RTO date"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.courier_express_parcel.freight_first_slab",
+      "name": "Freight – first slab (e.g. first 500 g / 250 g document)",
+      "kind": "base_value",
+      "description": "Base charge for the first weight slab by zone and service.",
+      "aliases": {
+        "en": [
+          "first 500 g",
+          "upto 500 gm",
+          "base rate",
+          "basic freight",
+          "first slab",
+          "minimum slab"
+        ],
+        "hi": [
+          "कूरियर चार्ज",
+          "भाड़ा"
+        ],
+        "hi_latn": [
+          "courier charge",
+          "kooriyar charge",
+          "bhada",
+          "pehla 500 gram"
+        ],
+        "ta_latn": [
+          "kooriyar kattanam"
+        ],
+        "bn_latn": [
+          "courier bhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "first 500",
+          "upto 500",
+          "0.5 kg",
+          "base",
+          "first slab"
+        ],
+        "regex": [
+          "(?i)(first|upto|up\\s*to)\\s*(250|500)\\s*g(m|ms|rams)?",
+          "(?i)0?\\.5\\s*kg"
+        ],
+        "co_occurs_with": [
+          "fld.courier_express_parcel.chargeable_weight",
+          "fld.courier_express_parcel.zone"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.courier_express_parcel.chargeable_weight",
+        "formula": "rate_first_slab(zone, service)",
+        "typical_range": {
+          "INR_first_500g_zoneA": [
+            25,
+            60
+          ],
+          "INR_first_500g_zoneD": [
+            45,
+            110
+          ],
+          "INR_first_500g_zoneE": [
+            60,
+            140
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996812",
+        "itc": "available",
+        "notes": "Courier services (SAC 996812) are taxable at 18% with ITC; courier agency is excluded from the road-transport exemption and is not a GTA, so no 5% option and no RCM. Ancillary charges on the same docket follow the freight (composite supply).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Courier Income",
+        "side": "cr"
+      },
+      "printed_as": [
+        "Basic",
+        "Freight",
+        "Shipping charge"
+      ]
+    },
+    {
+      "id": "chg.courier_express_parcel.freight_additional_slab",
+      "name": "Freight – each additional slab (additional 500 g)",
+      "kind": "base_value",
+      "description": "Charge per additional slab beyond the first.",
+      "aliases": {
+        "en": [
+          "additional 500 g",
+          "every addl 500 gm",
+          "add'l 0.5 kg",
+          "extra weight charge"
+        ],
+        "hi_latn": [
+          "har extra 500 gram",
+          "extra vajan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "additional 500",
+          "addl",
+          "add'l",
+          "every additional"
+        ],
+        "regex": [
+          "(?i)(add(itiona)?l|add'l|every\\s*add)\\.?\\s*(500\\s*g|0?\\.5\\s*kg|kg)"
+        ],
+        "co_occurs_with": [
+          "fld.courier_express_parcel.slab_count"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab"
+        ],
+        "basis": "fld.courier_express_parcel.slab_count",
+        "formula": "ceil((chargeable_kg − first_slab_kg)/slab_kg) × rate_additional_slab",
+        "typical_range": {
+          "INR_per_addl_500g": [
+            20,
+            100
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996812",
+        "notes": "Courier services (SAC 996812) are taxable at 18% with ITC; courier agency is excluded from the road-transport exemption and is not a GTA, so no 5% option and no RCM. Ancillary charges on the same docket follow the freight (composite supply).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.freight_per_kg_heavy",
+      "name": "Freight – per kg (heavy / B2B surface / above X kg)",
+      "kind": "base_value",
+      "description": "Per kg rate for heavier shipments (e.g. >5 kg or >10 kg) and B2B surface express, with minimum chargeable weight.",
+      "aliases": {
+        "en": [
+          "per kg",
+          "heavy rate",
+          "surface per kg",
+          "above 10 kg rate",
+          "bulk rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per kg",
+          "/kg",
+          "heavy",
+          "surface"
+        ],
+        "regex": [
+          "(?i)per\\s*kg",
+          "(?i)rs\\.?\\s*\\d+\\s*/\\s*kg"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.chargeable_weight",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.courier_express_parcel.chargeable_weight",
+        "formula": "max(chargeable_kg, min_chg_kg) × rate_per_kg",
+        "typical_range": {
+          "INR_per_kg_surface": [
+            10,
+            40
+          ],
+          "INR_per_kg_air_express": [
+            60,
+            180
+          ],
+          "min_chargeable_kg": [
+            3,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996812",
+        "notes": "Courier services (SAC 996812) are taxable at 18% with ITC; courier agency is excluded from the road-transport exemption and is not a GTA, so no 5% option and no RCM. Ancillary charges on the same docket follow the freight (composite supply).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.freight_document_flat",
+      "name": "Document envelope flat rate",
+      "kind": "base_value",
+      "description": "Flat price for documents/letters up to 100–250 g in an envelope (counter rate).",
+      "aliases": {
+        "en": [
+          "document",
+          "dox",
+          "envelope",
+          "letter",
+          "doc rate"
+        ],
+        "hi_latn": [
+          "lifafa",
+          "kagaz",
+          "chitthi"
+        ],
+        "ta_latn": [
+          "kaditham"
+        ],
+        "gu_latn": [
+          "kagal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "document",
+          "dox",
+          "envelope",
+          "letter"
+        ],
+        "regex": [
+          "(?i)\\bdox\\b",
+          "(?i)document"
+        ],
+        "negative_keywords": [
+          "documentation fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.slab"
+        ],
+        "formula": "flat by zone up to doc weight limit",
+        "typical_range": {
+          "INR_local": [
+            20,
+            50
+          ],
+          "INR_national": [
+            40,
+            120
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996812",
+        "notes": "Courier services (SAC 996812) are taxable at 18% with ITC; courier agency is excluded from the road-transport exemption and is not a GTA, so no 5% option and no RCM. Ancillary charges on the same docket follow the freight (composite supply).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.minimum_charge",
+      "name": "Minimum charge / minimum chargeable weight",
+      "kind": "charge",
+      "description": "Top-up to minimum per shipment (e.g. min 10 kg on B2B surface, min ₹X per docket).",
+      "aliases": {
+        "en": [
+          "minimum charge",
+          "min chg",
+          "min weight",
+          "MCW",
+          "minimum billable"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "minimum",
+          "min chg",
+          "min wt"
+        ],
+        "regex": [
+          "(?i)min(imum)?\\.?\\s*(chg|charges?|wt|weight)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.minimum_charge"
+        ],
+        "formula": "max(0, minimum_amount − computed_freight)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.docket_charge",
+      "name": "Docket / AWB charge",
+      "kind": "charge",
+      "description": "Per-shipment AWB/docket fee (common in B2B surface and counter bookings).",
+      "aliases": {
+        "en": [
+          "docket charge",
+          "AWB charge",
+          "waybill charge",
+          "CN charge",
+          "docket fee"
+        ],
+        "hi_latn": [
+          "docket charge",
+          "parchi charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "docket",
+          "AWB chg",
+          "waybill fee"
+        ],
+        "regex": [
+          "(?i)(docket|awb|way\\s*bill|c\\.?n\\.?)\\s*(chg|charges?|fee)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per docket",
+        "typical_range": {
+          "INR_per_docket": [
+            10,
+            150
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.fuel_surcharge_pct",
+      "name": "Fuel surcharge (% of freight)",
+      "kind": "charge",
+      "description": "Monthly-revised % on freight (sometimes on freight + ODA + handling) announced by carrier.",
+      "aliases": {
+        "en": [
+          "fuel surcharge",
+          "FSC",
+          "fuel",
+          "FS",
+          "diesel surcharge",
+          "fuel adjustment"
+        ],
+        "hi_latn": [
+          "fuel charge",
+          "petrol diesel charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fuel surcharge",
+          "FSC",
+          "fuel"
+        ],
+        "regex": [
+          "(?i)\\bf\\.?s\\.?c\\b",
+          "(?i)fuel\\s*(sur)?charge"
+        ],
+        "co_occurs_with": [
+          "fld.courier_express_parcel.freight_amount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_freight"
+        ],
+        "formula": "freight_after_discount × fsc_pct/100",
+        "typical_range": {
+          "pct_of_freight": [
+            10,
+            45
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of courier consideration – 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Some carriers apply FSC on freight + ODA + VAS; contract defines base."
+      ]
+    },
+    {
+      "id": "chg.courier_express_parcel.oda_charge",
+      "name": "ODA / out-of-delivery-area charge",
+      "kind": "charge",
+      "description": "Surcharge for pin codes outside the carrier's regular delivery network (extended/remote area).",
+      "aliases": {
+        "en": [
+          "ODA",
+          "out of delivery area",
+          "extended area",
+          "remote area surcharge",
+          "EDL",
+          "non-serviceable surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ODA",
+          "out of delivery",
+          "remote area",
+          "extended delivery"
+        ],
+        "regex": [
+          "(?i)\\bo\\.?d\\.?a\\b",
+          "(?i)\\bedl\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min_oda_per_shipment, chargeable_kg × oda_per_kg)",
+        "typical_range": {
+          "INR_per_shipment_express": [
+            30,
+            150
+          ],
+          "INR_per_kg_B2B": [
+            3,
+            10
+          ],
+          "INR_min_B2B": [
+            500,
+            1000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.special_zone_surcharge",
+      "name": "Special zone surcharge (NE, J&K, Ladakh, A&N, Lakshadweep)",
+      "kind": "charge",
+      "description": "Extra for zone E / special territories, sometimes airlift-only.",
+      "aliases": {
+        "en": [
+          "special zone",
+          "NE surcharge",
+          "J&K surcharge",
+          "zone E",
+          "island surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "special zone",
+          "north east",
+          "NE",
+          "J&K",
+          "Andaman"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight"
+        ],
+        "formula": "flat per shipment or per kg",
+        "typical_range": {
+          "INR_per_shipment": [
+            20,
+            150
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.AS",
+          "state.AR",
+          "state.NL",
+          "state.MN",
+          "state.MZ",
+          "state.TR",
+          "state.ML",
+          "state.SK",
+          "state.JK",
+          "state.LA",
+          "state.AN",
+          "state.LD"
+        ]
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.cod_charge",
+      "name": "COD collection charge",
+      "kind": "charge",
+      "description": "Fee for collecting cash/UPI from consignee and remitting to shipper.",
+      "aliases": {
+        "en": [
+          "COD charge",
+          "COD fee",
+          "cash on delivery charge",
+          "collection charge",
+          "COD handling"
+        ],
+        "hi_latn": [
+          "COD charge",
+          "nakad vasooli charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "COD",
+          "cash on delivery",
+          "collectable"
+        ],
+        "regex": [
+          "(?i)\\bc\\.?o\\.?d\\b"
+        ],
+        "co_occurs_with": [
+          "fld.courier_express_parcel.cod_amount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.courier_express_parcel.cod_amount",
+        "formula": "max(flat_min, cod_amount × cod_pct/100)",
+        "typical_range": {
+          "pct": [
+            1.5,
+            2.5
+          ],
+          "INR_min": [
+            30,
+            50
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Ancillary to courier service – 18%. Not charged (or reversed) on RTO by many carriers.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "COD charge on RTO shipments: reversed by most aggregators – check contract.",
+        "Collected COD money is not the carrier's income; it is a liability to the shipper."
+      ]
+    },
+    {
+      "id": "chg.courier_express_parcel.cod_early_remittance",
+      "name": "Early COD remittance fee",
+      "kind": "charge",
+      "description": "Fee for remitting COD faster than the standard cycle (e.g. D+2 instead of D+7).",
+      "aliases": {
+        "en": [
+          "early COD",
+          "express COD",
+          "COD remittance fee",
+          "daily COD"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "early COD",
+          "express remittance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "cod_remitted × pct/100",
+        "typical_range": {
+          "pct": [
+            0.3,
+            1.5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Financial-type facilitation fee billed by logistics aggregator – usually 18% (verify classification).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.rto_charge",
+      "name": "RTO – return to origin charge",
+      "kind": "charge",
+      "description": "Charge for returning an undelivered shipment to the shipper; often equal to the forward freight (plus FSC).",
+      "aliases": {
+        "en": [
+          "RTO",
+          "return to origin",
+          "RTO charge",
+          "return freight",
+          "RTS"
+        ],
+        "hi_latn": [
+          "wapsi charge",
+          "vapas bhejne ka charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RTO",
+          "return to origin",
+          "returned"
+        ],
+        "regex": [
+          "(?i)\\bR\\.?T\\.?O\\b",
+          "(?i)return\\s*to\\s*origin"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_freight",
+          "calc.slab"
+        ],
+        "formula": "forward_freight × rto_pct/100 (commonly 100%)",
+        "typical_range": {
+          "pct_of_forward": [
+            50,
+            100
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.reverse_pickup",
+      "name": "Reverse pickup charge",
+      "kind": "charge",
+      "description": "Pickup of customer returns from consignee back to seller (e-commerce).",
+      "aliases": {
+        "en": [
+          "reverse pickup",
+          "reverse shipment",
+          "return pickup",
+          "RVP"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reverse",
+          "RVP",
+          "return pickup"
+        ],
+        "regex": [
+          "(?i)\\brvp\\b",
+          "(?i)reverse\\s*(pick\\s*up|shipment)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.flat"
+        ],
+        "formula": "slab rate × (1 + reverse_premium%)",
+        "typical_range": {
+          "premium_over_forward_pct": [
+            10,
+            50
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.reverse_qc_fee",
+      "name": "Reverse QC / doorstep quality check fee",
+      "kind": "charge",
+      "description": "Agent checks product condition at doorstep before accepting a return.",
+      "aliases": {
+        "en": [
+          "QC fee",
+          "doorstep QC",
+          "quality check"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "QC",
+          "quality check"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per reverse shipment",
+        "typical_range": {
+          "INR": [
+            10,
+            40
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.ndr_reattempt",
+      "name": "NDR re-attempt / re-delivery charge",
+      "kind": "charge",
+      "description": "Extra delivery attempt after a non-delivery report (customer not available/refused).",
+      "aliases": {
+        "en": [
+          "re-attempt",
+          "reattempt",
+          "NDR charge",
+          "redelivery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "NDR",
+          "reattempt",
+          "re-attempt"
+        ],
+        "regex": [
+          "(?i)\\bndr\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "attempts_beyond_free × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.weight_discrepancy",
+      "name": "Weight discrepancy / dead-weight dispute charge",
+      "kind": "adjustment",
+      "description": "Difference billed when carrier's hub scan (weight/dimensions) exceeds seller-declared weight.",
+      "aliases": {
+        "en": [
+          "weight discrepancy",
+          "weight dispute",
+          "excess weight",
+          "weight reconciliation",
+          "applied weight difference"
+        ],
+        "hi_latn": [
+          "vajan farak",
+          "weight ka jhagda"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "weight discrepancy",
+          "excess weight",
+          "reconciliation"
+        ],
+        "co_occurs_with": [
+          "fld.courier_express_parcel.claimed_weight",
+          "fld.courier_express_parcel.chargeable_weight"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab"
+        ],
+        "formula": "freight(applied_weight) − freight(declared_weight) (+FSC, +COD-neutral)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Additional consideration for the same courier service – 18% (debit note/supplementary invoice).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.aggregator",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Sellers dispute with packed-box photos within a window (e.g. 7 days); accepted disputes reversed via credit note."
+      ]
+    },
+    {
+      "id": "chg.courier_express_parcel.fov_owners_risk",
+      "name": "FOV / owner's-risk handling charge",
+      "kind": "charge",
+      "description": "Freight-on-value charge (small %) for higher-value shipments at owner's risk.",
+      "aliases": {
+        "en": [
+          "FOV",
+          "freight on value",
+          "risk charge",
+          "owner's risk",
+          "ROV"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "FOV",
+          "ROV",
+          "owner risk"
+        ],
+        "regex": [
+          "(?i)\\b(f|r)\\.?o\\.?v\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.courier_express_parcel.declared_value",
+        "formula": "max(min_fov, declared_value × pct/100)",
+        "typical_range": {
+          "pct": [
+            0.05,
+            0.2
+          ],
+          "INR_min": [
+            50,
+            100
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.carriers_risk_insurance",
+      "name": "Carrier's risk / secure shipment / insurance surcharge",
+      "kind": "charge",
+      "description": "Carrier accepts liability up to declared value for a % fee.",
+      "aliases": {
+        "en": [
+          "carrier's risk",
+          "insurance",
+          "secure shipment",
+          "value protection",
+          "shipment protection"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "carrier's risk",
+          "insurance",
+          "secure",
+          "protection"
+        ],
+        "regex": [
+          "(?i)carrier'?s?\\s*risk",
+          "(?i)insur(ance|ed)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min, declared_value × pct/100)",
+        "typical_range": {
+          "pct": [
+            0.2,
+            2.0
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If the carrier itself charges (not as insurer's agent) it is part of courier consideration – 18%. Premium of a separate insurer's policy passed at actuals may be pure-agent.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.priority_premium",
+      "name": "Priority / air express premium",
+      "kind": "charge",
+      "description": "Premium for air-lifted priority service over surface rate.",
+      "aliases": {
+        "en": [
+          "priority",
+          "air express",
+          "express premium",
+          "domestic priority"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "priority",
+          "express",
+          "air"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.percent_of_freight"
+        ],
+        "formula": "priority slab rate (or surface × premium%)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.same_day_delivery",
+      "name": "Same-day / on-demand delivery",
+      "kind": "charge",
+      "description": "Intra-city same-day or within-hours delivery (hyperlocal).",
+      "aliases": {
+        "en": [
+          "same day",
+          "SDD",
+          "on demand",
+          "express within city",
+          "2-hour delivery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "same day",
+          "SDD",
+          "hyperlocal"
+        ],
+        "regex": [
+          "(?i)same[- ]day",
+          "(?i)\\bsdd\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_distance",
+          "calc.flat"
+        ],
+        "formula": "base + km × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Local delivery services may be classified 996813 at 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.time_definite_surcharge",
+      "name": "Time-definite surcharge (by 10:30 / by 12:00)",
+      "kind": "charge",
+      "description": "Guaranteed delivery before a set time next business day.",
+      "aliases": {
+        "en": [
+          "by 10:30",
+          "by 12",
+          "time definite",
+          "TDD",
+          "guaranteed delivery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "time definite",
+          "by 10",
+          "by 12",
+          "TDD"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight"
+        ],
+        "formula": "flat per shipment + per kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.sunday_holiday_delivery",
+      "name": "Sunday / holiday delivery or pickup",
+      "kind": "charge",
+      "description": "Pickup/delivery on Sundays and public holidays.",
+      "aliases": {
+        "en": [
+          "Sunday delivery",
+          "holiday delivery",
+          "holiday pickup"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "Sunday",
+          "holiday"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per shipment",
+        "typical_range": {
+          "INR": [
+            100,
+            750
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.to_pay_fee",
+      "name": "To-pay / freight collect fee",
+      "kind": "charge",
+      "description": "Fee for collecting freight from the consignee at delivery.",
+      "aliases": {
+        "en": [
+          "to pay",
+          "freight collect",
+          "FOD",
+          "topay charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "to pay",
+          "topay",
+          "FOD",
+          "freight collect"
+        ],
+        "regex": [
+          "(?i)\\bto[- ]?pay\\b",
+          "(?i)\\bf\\.?o\\.?d\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_freight"
+        ],
+        "formula": "max(flat, freight × pct/100)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.address_correction",
+      "name": "Address correction / change of address",
+      "kind": "charge",
+      "description": "Correcting incomplete address or redirecting.",
+      "aliases": {
+        "en": [
+          "address correction",
+          "address change",
+          "redirection",
+          "change of address"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "address correction",
+          "redirect"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per shipment",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.heavy_piece_handling",
+      "name": "Heavy / non-conveyable piece handling",
+      "kind": "charge",
+      "description": "Per-piece surcharge for pieces over weight/size limits (e.g. > 30 kg or > 120 cm side).",
+      "aliases": {
+        "en": [
+          "heavy piece",
+          "non-conveyable",
+          "NCV surcharge",
+          "oversize",
+          "handling surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "heavy",
+          "non-conveyable",
+          "oversize",
+          "NCV"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces_over_limit × rate",
+        "typical_range": {
+          "kg_limit": [
+            25,
+            70
+          ],
+          "INR_per_piece": [
+            200,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.irregular_packaging",
+      "name": "Irregular / non-standard packaging surcharge",
+      "kind": "charge",
+      "description": "Unboxed, cylindrical, poly-bag, sacks or fragile items needing manual handling.",
+      "aliases": {
+        "en": [
+          "non-standard packaging",
+          "irregular shape",
+          "poly bag surcharge",
+          "fragile handling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "irregular",
+          "non standard",
+          "fragile"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "pieces × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.dangerous_goods_surcharge",
+      "name": "Dangerous / restricted goods surcharge",
+      "kind": "charge",
+      "description": "Lithium batteries, liquids, aerosols accepted under special handling (surface only or DG air).",
+      "aliases": {
+        "en": [
+          "DG surcharge",
+          "dangerous goods",
+          "battery surcharge",
+          "liquid surcharge",
+          "restricted items"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DG",
+          "dangerous",
+          "lithium",
+          "battery",
+          "liquid"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight"
+        ],
+        "formula": "flat per shipment or per kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.pickup_charge",
+      "name": "Pickup charge",
+      "kind": "charge",
+      "description": "Collection from shipper premises (free above a volume threshold).",
+      "aliases": {
+        "en": [
+          "pickup",
+          "pick-up charge",
+          "collection fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pickup",
+          "pick up"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per pickup if below threshold",
+        "typical_range": {
+          "INR": [
+            50,
+            300
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.packing_material_sale",
+      "name": "Packing material / box / envelope sold at counter",
+      "kind": "charge",
+      "description": "Cartons, bubble wrap, branded envelopes/pouches sold to the shipper.",
+      "aliases": {
+        "en": [
+          "packing",
+          "box charges",
+          "packing material",
+          "envelope",
+          "flyer",
+          "pouch",
+          "bubble wrap"
+        ],
+        "hi_latn": [
+          "packing kharcha",
+          "dabba",
+          "gatta",
+          "packing ka paisa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "packing",
+          "box",
+          "flyer",
+          "bubble wrap"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "qty × price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Packing done as part of the courier service is composite (18%). Sale of corrugated boxes/envelopes as goods: HSN 4819/4817 at their goods rate – verify after GST 2.0.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.ewaybill_service",
+      "name": "E-way bill generation charge",
+      "kind": "charge",
+      "description": "Courier generates EWB/Part B for shipper.",
+      "aliases": {
+        "en": [
+          "e-way bill charge",
+          "EWB fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "e-way bill",
+          "EWB"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per EWB",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.peak_demand_surcharge",
+      "name": "Peak / festive demand surcharge",
+      "kind": "charge",
+      "description": "Temporary per-kg or per-shipment surcharge in festive/sale seasons.",
+      "aliases": {
+        "en": [
+          "peak surcharge",
+          "demand surcharge",
+          "festive surcharge",
+          "peak season"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "peak",
+          "demand surcharge",
+          "festive"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.flat"
+        ],
+        "formula": "chargeable_kg × rate (for shipments in notified window)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.hold_at_location_storage",
+      "name": "Hold-at-hub / storage / demurrage",
+      "kind": "charge",
+      "description": "Storage when consignee asks to hold or does not collect within free days.",
+      "aliases": {
+        "en": [
+          "hold at location",
+          "storage",
+          "demurrage",
+          "self-collect storage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "storage",
+          "demurrage",
+          "hold"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "max(0, days − free_days) × rate_per_day",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.pod_copy_charge",
+      "name": "POD copy / proof retrieval / SMS-VAS charges",
+      "kind": "charge",
+      "description": "Physical POD copy, signature image, SMS/WhatsApp alerts, open-box delivery.",
+      "aliases": {
+        "en": [
+          "POD copy",
+          "POD retrieval",
+          "SMS charges",
+          "VAS",
+          "open box delivery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "POD copy",
+          "VAS",
+          "SMS"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per request",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.volume_discount",
+      "name": "Volume / corporate discount",
+      "kind": "discount",
+      "description": "Contracted % discount on tariff for corporate accounts (applied before FSC).",
+      "aliases": {
+        "en": [
+          "discount",
+          "corporate discount",
+          "volume discount",
+          "contract discount",
+          "rebate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "discount",
+          "less",
+          "rebate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.tiered"
+        ],
+        "formula": "freight × disc_pct/100 (tiers by monthly revenue)",
+        "typical_range": {
+          "pct": [
+            5,
+            40
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Discount on the invoice reduces taxable value (sec 15(3)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.franchisee_commission",
+      "name": "Franchisee booking commission",
+      "kind": "charge",
+      "description": "Commission paid by courier company to booking franchisee as % of booking revenue (franchisee invoices company).",
+      "aliases": {
+        "en": [
+          "franchise commission",
+          "booking commission",
+          "channel partner commission",
+          "BA commission"
+        ],
+        "hi_latn": [
+          "franchise commission",
+          "kamishan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "franchise",
+          "booking commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "booking_revenue_excl_gst × commission_pct/100",
+        "typical_range": {
+          "pct_of_booking": [
+            20,
+            45
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Franchisee's supply to the company – 18% if franchisee registered (SAC 996812 / 9961-9962 agency – verify). Company deducts TDS 194H 2% (it_2025: s.393 Table – commission, verify sl. no.).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.franchisee",
+          "role.franchisor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Commission Income (franchisee) / Franchise Commission (company)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.delivery_franchise_payout",
+      "name": "Delivery franchise payout per shipment",
+      "kind": "charge",
+      "description": "Per-delivered-shipment fee paid to delivery franchisee/last-mile partner (₹ per docket, slabbed by weight/ODA).",
+      "aliases": {
+        "en": [
+          "delivery payout",
+          "per shipment delivery charge",
+          "DP payout",
+          "last mile payout",
+          "delivery commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "delivery payout",
+          "per delivery",
+          "last mile"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "delivered_shipments × rate (+ ODA/heavy add-ons)",
+        "typical_range": {
+          "INR_per_shipment": [
+            8,
+            40
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996812",
+        "notes": "Courier/local delivery service by franchisee to company – 18%; TDS 194C 1%/2% (verify 2025-Act sl. no.).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.franchisee",
+          "role.sub_contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.franchise_fee_deposit",
+      "name": "Franchise fee / security deposit / docket stock",
+      "kind": "deposit",
+      "description": "One-time franchise fee (taxable) and refundable security deposit (not taxable until forfeited); dockets bought in advance.",
+      "aliases": {
+        "en": [
+          "franchise fee",
+          "security deposit",
+          "docket stock",
+          "onboarding fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "franchise fee",
+          "deposit",
+          "docket stock"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "fixed",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Franchise fee 18%; refundable deposit not consideration unless applied (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.franchisee",
+          "role.franchisor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.aggregator_platform_fee",
+      "name": "Logistics aggregator platform / subscription fee",
+      "kind": "charge",
+      "description": "Monthly plan or per-shipment platform fee charged by shipping aggregators.",
+      "aliases": {
+        "en": [
+          "platform fee",
+          "subscription",
+          "plan charges",
+          "per order fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "platform fee",
+          "subscription",
+          "plan"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_piece"
+        ],
+        "formula": "plan_fee or orders × fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998599",
+        "notes": "Software/support service 18% (SAC varies, verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.lost_damaged_credit",
+      "name": "Lost / damaged shipment compensation",
+      "kind": "adjustment",
+      "description": "Credit to shipper for lost/damaged shipment, capped (e.g. lower of declared value or ₹X/ shipment, or freight refund).",
+      "aliases": {
+        "en": [
+          "lost shipment credit",
+          "damage compensation",
+          "claim settlement",
+          "liability credit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lost",
+          "damaged",
+          "claim",
+          "compensation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "min(declared_value, liability_cap) (carrier's risk) | freight refund (owner's risk)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Compensation is not consideration; freight refund portion via credit note reduces GST (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.cod_remittance",
+      "name": "COD remittance (net settlement)",
+      "kind": "payment",
+      "description": "Collected COD paid to shipper, often netted against freight invoices.",
+      "aliases": {
+        "en": [
+          "COD remittance",
+          "COD paid",
+          "remitted amount"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "remittance",
+          "COD paid",
+          "UTR"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "Σ cod_collected(delivered) − freight_offset (if agreed)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.aggregator",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.international_freight",
+      "name": "International courier freight (export)",
+      "kind": "base_value",
+      "description": "Outbound international express by zone/country slab (documents/parcels).",
+      "aliases": {
+        "en": [
+          "international courier",
+          "intl freight",
+          "export courier",
+          "worldwide express"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "international",
+          "intl",
+          "export",
+          "worldwide"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.chargeable_weight"
+        ],
+        "formula": "slab rate(country zone, chargeable 0.5 kg slabs)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996812",
+        "notes": "POS for courier: where supplier & recipient in India, POS of transport of goods to outside India = destination (sec 12(8) proviso) → IGST 18%; recipient abroad paying → may qualify as export of service (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.csb_clearance",
+      "name": "CSB filing / courier customs clearance charge",
+      "kind": "charge",
+      "description": "Courier terminal clearance & CSB-IV/CSB-V filing for exports; CSB-II/III for imports.",
+      "aliases": {
+        "en": [
+          "CSB charges",
+          "clearance charges",
+          "customs clearance",
+          "filing fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CSB",
+          "clearance",
+          "customs"
+        ],
+        "regex": [
+          "(?i)\\bcsb[- ]?(i{1,3}|iv|v)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per shipment",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.duties_taxes_paid",
+      "name": "Duties & taxes paid on behalf (DTP/DDP)",
+      "kind": "reimbursement",
+      "description": "Customs duty/IGST paid by courier for import shipments and recovered from consignee or shipper.",
+      "aliases": {
+        "en": [
+          "duty",
+          "duties and taxes",
+          "DTP",
+          "DDP charges",
+          "customs duty recovered"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "duty",
+          "duties",
+          "DTP",
+          "DDP"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual duty per courier bill of entry",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Pure-agent reimbursement (rule 33) if conditions met.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.disbursement_fee",
+      "name": "Disbursement / duty advancement fee",
+      "kind": "charge",
+      "description": "Fee charged on duties advanced (% of duty with minimum).",
+      "aliases": {
+        "en": [
+          "disbursement fee",
+          "duty advance fee",
+          "DTP fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "disbursement",
+          "advancement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min, duty × pct/100)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.speed_post_article",
+      "name": "Speed Post / India Post article charge",
+      "kind": "base_value",
+      "description": "India Post tariff by weight slab and distance band (local / up to 200 km / 201–1000 / 1001–2000 / above 2000 km – verify current bands and rates).",
+      "aliases": {
+        "en": [
+          "Speed Post",
+          "SP",
+          "postage",
+          "speed post charges",
+          "registered post",
+          "business parcel"
+        ],
+        "hi": [
+          "स्पीड पोस्ट",
+          "डाक"
+        ],
+        "hi_latn": [
+          "speed post",
+          "spid post",
+          "daak",
+          "dak",
+          "rajistri",
+          "registry"
+        ],
+        "ta_latn": [
+          "anjal"
+        ],
+        "bn_latn": [
+          "daak"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "speed post",
+          "postage",
+          "India Post",
+          "registered"
+        ],
+        "regex": [
+          "(?i)speed\\s*post",
+          "\\b[A-Z]{2}\\d{9}IN\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab"
+        ],
+        "formula": "tariff(weight_slab, distance_band)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996811",
+        "notes": "Speed Post, express parcel and business parcel are taxable at 18%; basic mail exempt.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.basic_mail_exempt",
+      "name": "Basic mail (post card, inland letter, book post, ordinary post < 10 g)",
+      "kind": "base_value",
+      "description": "India Post basic mail services – exempt from GST.",
+      "aliases": {
+        "en": [
+          "post card",
+          "inland letter",
+          "book post",
+          "ordinary post"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "post card",
+          "inland letter",
+          "book post"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "postage",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "hsn_sac": "996811",
+        "notes": "Exempt under the notified services exemption for Department of Posts basic mail.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.vpp_cod_postal",
+      "name": "VPP / COD by India Post",
+      "kind": "charge",
+      "description": "Value Payable Post / India Post COD commission on amount collected.",
+      "aliases": {
+        "en": [
+          "VPP",
+          "value payable",
+          "postal COD",
+          "money order commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "VPP",
+          "value payable",
+          "money order"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "collected × commission%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.gst_courier",
+      "name": "GST on courier services (18%)",
+      "kind": "tax",
+      "description": "CGST 9% + SGST 9% intra-state or IGST 18% inter-state on taxable courier value.",
+      "aliases": {
+        "en": [
+          "CGST",
+          "SGST",
+          "IGST",
+          "GST 18%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CGST",
+          "SGST",
+          "IGST",
+          "GST"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable_value × 18/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996812",
+        "notes": "POS (sec 12(8)): registered recipient → recipient location; unregistered → where goods handed over for transport. No RCM, no 5% option for courier.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.courier_express_parcel.tds_194c",
+      "name": "TDS on courier charges (194C / 2025 Act s.393)",
+      "kind": "tax_withholding",
+      "description": "Payer deducts 1%/2% on courier bills above thresholds.",
+      "aliases": {
+        "en": [
+          "TDS",
+          "TDS 194C"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TDS",
+          "194C"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable_value × (1|2)/100 (₹30k single / ₹1 L aggregate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194C; it_2025: s.393(1) Table – contractor payments (verify sl. no.). GST-TCS u/s 52 does not apply to logistics charges (TCS is on supplies made by sellers through an ECO).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter",
+          "role.franchisee",
+          "role.aggregator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.fuel_surcharge",
+    "chg.cod_fee",
+    "chg.insurance_transit",
+    "chg.packing_material",
+    "chg.handling",
+    "chg.delivery_charge",
+    "chg.platform_fee",
+    "chg.convenience_fee",
+    "chg.surcharge",
+    "chg.trade_discount",
+    "chg.quantity_discount",
+    "chg.damage_deduction",
+    "chg.reimbursement_pure_agent",
+    "chg.documentation_fee",
+    "chg.credit_note_adjusted",
+    "chg.advance_adjusted",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.brokerage_commission"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Volumetric weight",
+      "formula": "vol_kg = L_cm × B_cm × H_cm / divisor (5000 air/express; 4000–4500 some surface) | CFT × kg_per_cft (6–10)",
+      "output": "volumetric_weight"
+    },
+    {
+      "step": 2,
+      "name": "Chargeable weight",
+      "formula": "ceil_to_slab(max(actual_kg, vol_kg, min_chargeable_kg), slab_kg) — slab 0.5 kg express, 1 kg heavy/surface",
+      "output": "chargeable_weight"
+    },
+    {
+      "step": 3,
+      "name": "Zone",
+      "formula": "zone = f(origin_pin, destination_pin): A intra-city, B intra-state/regional, C metro–metro, D rest of India, E special",
+      "output": "zone"
+    },
+    {
+      "step": 4,
+      "name": "Slab freight",
+      "formula": "first_slab_rate(zone) + ceil((chargeable − first_slab)/slab) × addl_rate(zone)  | heavy: max(kg, min_kg) × per_kg(zone)",
+      "output": "freight_gross"
+    },
+    {
+      "step": 5,
+      "name": "Contract discount",
+      "formula": "freight_gross × disc% (tier by monthly revenue)",
+      "output": "discount"
+    },
+    {
+      "step": 6,
+      "name": "Net freight",
+      "formula": "freight_gross − discount",
+      "output": "freight"
+    },
+    {
+      "step": 7,
+      "name": "Fuel surcharge",
+      "formula": "freight × fsc%/100 (base as per contract)",
+      "output": "fsc"
+    },
+    {
+      "step": 8,
+      "name": "Shipment surcharges",
+      "formula": "docket + ODA (max(min, kg × rate)) + special zone + Sunday + time-definite + heavy piece + DG + address correction + NDR reattempts",
+      "output": "surcharges"
+    },
+    {
+      "step": 9,
+      "name": "Value-based",
+      "formula": "FOV/insurance = max(min, declared_value × pct)",
+      "output": "fov"
+    },
+    {
+      "step": 10,
+      "name": "COD",
+      "formula": "max(flat_min, cod_amount × cod_pct) on delivered COD shipments (reversed on RTO if contract says)",
+      "output": "cod_charge"
+    },
+    {
+      "step": 11,
+      "name": "Returns",
+      "formula": "RTO = forward_freight × rto% (+FSC); reverse = reverse slab rate + QC fee",
+      "output": "returns"
+    },
+    {
+      "step": 12,
+      "name": "Adjustments",
+      "formula": "weight discrepancy = freight(applied wt) − freight(declared wt) (+FSC)",
+      "output": "adjustments"
+    },
+    {
+      "step": 13,
+      "name": "Taxable value",
+      "formula": "freight + fsc + surcharges + fov + cod_charge + returns + adjustments",
+      "output": "taxable_value"
+    },
+    {
+      "step": 14,
+      "name": "GST",
+      "formula": "taxable_value × 18%: CGST+SGST if supplier state = POS else IGST",
+      "output": "gst"
+    },
+    {
+      "step": 15,
+      "name": "Pure-agent items",
+      "formula": "duties & taxes paid on behalf at actuals (outside taxable value)",
+      "output": "reimb"
+    },
+    {
+      "step": 16,
+      "name": "Invoice total",
+      "formula": "taxable_value + gst + reimb ± round_off",
+      "output": "invoice_total"
+    },
+    {
+      "step": 17,
+      "name": "Settlement",
+      "formula": "net_payable = invoice_total − TDS(194C on taxable) ; COD remittance = Σ COD collected − agreed offsets",
+      "output": "net_payable"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.courier_docket",
+      "when": "Every shipment: AWB/docket with shipper, consignee, pieces, weight, payment mode, COD amount",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Courier's invoice: per docket at counter (receipt-cum-invoice) or monthly consolidated for accounts; shipper's goods invoice travels with parcel",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "Courier companies with AATO > ₹5 cr must e-invoice B2B bills (no GTA-style exclusion)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "Goods value > ₹50,000 (state intra limits vary); courier updates Part B; e-commerce consignments included",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.pod",
+      "when": "Delivery scan/signature/OTP; e-POD; drives COD remittance",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "Monthly AWB-wise annexure, wallet ledger, COD remittance statement",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "Weight-dispute reversal, lost shipment freight refund, rate correction",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "Weight discrepancy supplementary charges",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.marketplace_settlement",
+      "when": "Marketplace-fulfilled shipping fees deducted from seller payout",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.shipping_bill",
+      "when": "Courier exports filed as CSB-IV/CSB-V at courier terminal",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "Courier imports filed as CSB-I/II/III (courier bill of entry)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_receipt",
+      "when": "Counter cash collection; COD collected by delivery boy",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "Corporate customers deducting 194C; company deducting 194H/194C from franchisees",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "Wallet recharge / advance by e-commerce seller",
+      "mandatory": false
+    }
+  ],
+  "document_flows": [
+    {
+      "name": "Corporate account shipment",
+      "flow": [
+        "doc.courier_docket",
+        "doc.e_way_bill",
+        "doc.pod",
+        "doc.tax_invoice",
+        "doc.e_invoice_irn",
+        "doc.statement_of_account",
+        "doc.tds_certificate"
+      ]
+    },
+    {
+      "name": "E-commerce COD forward + RTO",
+      "flow": [
+        "doc.receipt_voucher",
+        "doc.courier_docket",
+        "doc.pod",
+        "doc.statement_of_account",
+        "doc.tax_invoice",
+        "doc.debit_note",
+        "doc.credit_note"
+      ],
+      "notes": "Wallet recharge → label → delivery/RTO → COD remittance statement → monthly invoice → weight-discrepancy debit / dispute credit."
+    },
+    {
+      "name": "Counter walk-in",
+      "flow": [
+        "doc.courier_docket",
+        "doc.cash_receipt",
+        "doc.pod"
+      ]
+    },
+    {
+      "name": "Export courier",
+      "flow": [
+        "doc.commercial_invoice",
+        "doc.courier_docket",
+        "doc.shipping_bill",
+        "doc.pod",
+        "doc.tax_invoice"
+      ]
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "Intra-state courier supply",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "Intra-state courier supply",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "Intra-UT",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "Inter-state (POS = registered recipient location; unregistered → where goods handed over)",
+      "notes": "18%"
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "Govt/PSU customers, contract > ₹2.5 L",
+      "notes": "2%"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Payers of courier bills / company paying franchisees",
+      "notes": "it_1961: 194C (courier charges, delivery payouts), 194H (franchise commission); it_2025: s.393(1) Table (verify sl. nos.)"
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "Courier imports – duties & taxes paid on behalf",
+      "notes": "Pure-agent recovery"
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "Courier imports (CSB-III dutiable)",
+      "notes": "Merit/flat rate per courier regulations – verify"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.courier_express_parcel.courier_registration_gst",
+      "name": "GST registration of courier / franchisee",
+      "applies_when": "Turnover > ₹20 L (₹10 L Manipur, Mizoram, Nagaland, Tripura); inter-state services do not force registration below threshold",
+      "detail": "Franchisee below threshold may stay unregistered; brand remains supplier on its dockets.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.courier_express_parcel.e_invoice",
+      "name": "E-invoicing for courier companies",
+      "applies_when": "AATO > ₹5 cr; B2B invoices",
+      "detail": "IRN/QR on B2B invoices; report within 30 days if AATO ≥ ₹10 cr; courier not excluded like GTA.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.courier_express_parcel.eway_bill",
+      "name": "E-way bill for courier consignments",
+      "applies_when": "Goods value > ₹50,000 (inter-state)",
+      "detail": "Consignor/e-commerce operator/courier may generate; courier updates Part B; validity 200 km/day.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.courier_express_parcel.courier_customs",
+      "name": "Courier customs (CSB) filings",
+      "applies_when": "International courier import/export at notified courier terminals",
+      "detail": "Authorised courier registered under Courier Imports and Exports (Electronic Declaration and Processing) Regulations 2010 files CSB-I..V; KYC of exporters/importers; CSB-V for commercial exports with benefits (value cap – verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.courier_express_parcel.prohibited_items",
+      "name": "Prohibited / restricted items",
+      "applies_when": "Every booking",
+      "detail": "Carrier lists (cash, bullion, narcotics, arms); DG under IATA for air express; liquids/batteries surface-only per carrier.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.courier_express_parcel.tds",
+      "name": "TDS on courier & franchise payments",
+      "applies_when": "Payments above thresholds",
+      "detail": "194C 1%/2% on courier/delivery payouts; 194H 2% on franchise commission (it_2025 s.393 Table – verify sl. nos.).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.courier_express_parcel.cod_cash_limits",
+      "name": "COD cash handling",
+      "applies_when": "COD collections",
+      "detail": "Per-shipment COD caps; cash receipt ≥ ₹2 L from one person prohibited (269ST, 1961 Act – verify 2025 equivalent).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.courier_express_parcel.post_office_act",
+      "name": "Post Office Act 2023",
+      "applies_when": "Department of Posts services",
+      "detail": "Replaced Indian Post Office Act 1898; governs postal services and tariffs.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Neighbourhood franchise counter or angadia: rate card on the wall, brand docket filled by hand, cash/UPI; counter often unregistered and the brand's docket shows GST-inclusive price; weight on a small spring/digital scale with no volumetric check; packing box ₹20–50 extra; monthly commission statement from the franchisor; khata for regular local shops.",
+    "scale.micro": "Registered franchisee or small regional courier (e.g. single-state network): Tally/Busy invoices for corporate locals, docket books, monthly AWB annexure in Excel; D2C sellers on aggregators with prepaid wallets.",
+    "scale.small": "Regional courier with own hubs; software-generated dockets; corporate rate contracts with FSC; e-way bill integration; delivery franchise payouts.",
+    "scale.medium": "Multi-state express/e-com logistics player: API label generation, zone engines, automated weight capture (DWS machines) → discrepancy billing, COD reconciliation, e-invoicing.",
+    "scale.large": "National express carrier: ERP billing, monthly FSC notifications, customer portals, multi-GSTIN, e-invoice IRN for all B2B, SLA credits.",
+    "scale.enterprise_listed": "Listed express/e-commerce logistics companies and India Post: segment billing (express, PTL, supply chain), Ind-AS revenue on delivery, COD float management, aggregator/marketplace contracts with rate cards per lane and weight dispute automation."
+  },
+  "role_variations": {
+    "role.service_provider": "Courier company billing customers 18%; pays franchisee commissions/payouts with TDS.",
+    "role.franchisee": "Books on brand dockets, collects cash, deposits to company; invoices commission (18% if registered); TDS 194H/194C deducted by company.",
+    "role.franchisor": "Courier brand owning dockets/network; bills franchise fee; settles commissions.",
+    "role.aggregator": "Shipping aggregator acting as principal: buys capacity from carriers, bills sellers 18% on full shipping value plus platform fees; remits COD.",
+    "role.ecommerce_seller": "Pays forward/RTO/reverse freight; claims ITC; disputes weight discrepancies; receives COD remittances.",
+    "role.ecommerce_operator": "Marketplace-run logistics deducts shipping fees from seller settlements (18%); TCS u/s 52 is on the seller's sales value, not on logistics fees.",
+    "role.sub_contractor": "Last-mile delivery partner paid per shipment.",
+    "role.transporter": "Line-haul trucker/airline carrying courier bags – B2B input to courier (GTA 5%/18% or air freight 18%)."
+  },
+  "state_variations": [
+    {
+      "state": "state.AS",
+      "detail": "Zone E special: higher slabs, ODA in many PINs; Guwahati is the NE hub for courier bags.",
+      "terms": [
+        "zone E",
+        "NE surcharge"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AR",
+      "detail": "Zone E; many PINs ODA/airlift-only; prepaid-only lanes common.",
+      "terms": [
+        "zone E"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.NL",
+      "detail": "Zone E; limited COD serviceability.",
+      "terms": [
+        "zone E"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MN",
+      "detail": "Zone E; frequent service suspensions during disturbances → NDR/RTO spikes.",
+      "terms": [
+        "zone E"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "Zone E; air via Lengpui or road via Silchar.",
+      "terms": [
+        "zone E"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Zone E; Agartala air hub.",
+      "terms": [
+        "zone E"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.ML",
+      "detail": "Zone E; Shillong via Guwahati.",
+      "terms": [
+        "zone E"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Zone E/special; via Siliguri; landslide disruptions.",
+      "terms": [
+        "zone E"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Zone E special; some carriers restrict COD/high-value; winter disruptions (verify current carrier policies).",
+      "terms": [
+        "zone E",
+        "J&K surcharge"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.LA",
+      "detail": "Special zone; air-lift via Leh; very limited serviceability.",
+      "terms": [
+        "special zone"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AN",
+      "detail": "Air/sea only; island surcharge; heavy parcels via ship (long transit).",
+      "terms": [
+        "island surcharge"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.LD",
+      "detail": "Extremely limited courier serviceability; India Post primary.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Angadia networks (Surat–Mumbai–Ahmedabad) for diamonds, documents, parcels; strong regional couriers; textile parcel volume from Surat.",
+      "terms": [
+        "angadia",
+        "aangadiya"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Mumbai metro hub (Bhiwandi e-com sortation); angadia links to Gujarat; 'kurier' slang.",
+      "terms": [
+        "angadia"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Metro zone; NCR mega hubs (Gurugram/Bilaspur in HR) – e-com sortation.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Large e-commerce sortation centres in Gurugram/Bilaspur; intra-NCR counted as zone A/B by some carriers.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru metro; strong regional couriers in south.",
+      "terms": [
+        "kooriyar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Strong regional couriers across TN towns; Tamil 'anjal' for post.",
+      "terms": [
+        "anjal",
+        "kooriyar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "High Gulf-diaspora international courier volume; Kerala regional networks.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata metro; gateway to NE (zone E) for surface lanes.",
+      "terms": [
+        "daak",
+        "courier"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad metro; e-com hubs.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Large rest-of-India volume; Noida/Lucknow hubs.",
+      "terms": [
+        "dak"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Jaipur handicraft/jewellery D2C shippers (high declared values → FOV/insurance).",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Ludhiana B2B surface express (hosiery, parts).",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Hilly ODA PINs; seasonal road closures in Lahaul-Spiti/Kinnaur.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Hilly ODA PINs; char-dham season disruptions.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Mostly regional zone; tourism-season same-day demand.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PY",
+      "detail": "Puducherry has a legislature → SGST (not UTGST) on intra-UT bills; lanes priced with the TN region.",
+      "confidence": "common_practice"
+    },
+    {
+      "state": "state.CH",
+      "detail": "UT without legislature → CGST + UTGST for intra-UT courier bills.",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "statutory"
+    },
+    {
+      "state": "state.DH",
+      "detail": "UT (DNH & DD) → CGST + UTGST intra-UT.",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "statutory"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "courier / kooriyar / kuriyar",
+      "lang": "hi_latn",
+      "means": "chg.courier_express_parcel.freight_first_slab"
+    },
+    {
+      "term": "dak / daak",
+      "lang": "hi_latn",
+      "means": "chg.courier_express_parcel.speed_post_article"
+    },
+    {
+      "term": "speed post / spid post",
+      "lang": "hi_latn",
+      "means": "chg.courier_express_parcel.speed_post_article"
+    },
+    {
+      "term": "rajistri / registry",
+      "lang": "hi_latn",
+      "means": "chg.courier_express_parcel.speed_post_article",
+      "note": "registered post"
+    },
+    {
+      "term": "lifafa",
+      "lang": "hi_latn",
+      "means": "chg.courier_express_parcel.freight_document_flat",
+      "note": "envelope"
+    },
+    {
+      "term": "chitthi",
+      "lang": "hi_latn",
+      "means": "chg.courier_express_parcel.freight_document_flat"
+    },
+    {
+      "term": "wapsi / vapas",
+      "lang": "hi_latn",
+      "means": "chg.courier_express_parcel.rto_charge"
+    },
+    {
+      "term": "vajan farak",
+      "lang": "hi_latn",
+      "means": "chg.courier_express_parcel.weight_discrepancy"
+    },
+    {
+      "term": "nakad vasooli",
+      "lang": "hi_latn",
+      "means": "chg.courier_express_parcel.cod_charge"
+    },
+    {
+      "term": "angadia / aangadiya",
+      "lang": "gu_latn",
+      "means": "vert.courier_express_parcel.angadia"
+    },
+    {
+      "term": "anjal",
+      "lang": "ta_latn",
+      "means": "chg.courier_express_parcel.speed_post_article",
+      "note": "post"
+    },
+    {
+      "term": "VPP",
+      "lang": "en",
+      "means": "chg.courier_express_parcel.vpp_cod_postal"
+    },
+    {
+      "term": "dox / non-dox",
+      "lang": "en",
+      "means": "fld.courier_express_parcel.content_type"
+    },
+    {
+      "term": "ROI",
+      "lang": "en",
+      "means": "fld.courier_express_parcel.zone",
+      "note": "rest of India"
+    },
+    {
+      "term": "NDR",
+      "lang": "en",
+      "means": "chg.courier_express_parcel.ndr_reattempt",
+      "note": "non-delivery report"
+    },
+    {
+      "term": "RVP",
+      "lang": "en",
+      "means": "chg.courier_express_parcel.reverse_pickup"
+    },
+    {
+      "term": "dead weight",
+      "lang": "en",
+      "means": "fld.courier_express_parcel.actual_weight"
+    },
+    {
+      "term": "dim weight",
+      "lang": "en",
+      "means": "fld.courier_express_parcel.volumetric_weight"
+    },
+    {
+      "term": "FSC",
+      "lang": "en",
+      "means": "chg.courier_express_parcel.fuel_surcharge_pct"
+    },
+    {
+      "term": "packing ka paisa / dabba",
+      "lang": "hi_latn",
+      "means": "chg.courier_express_parcel.packing_material_sale"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "AWB / docket no + chargeable weight + zone",
+      "volumetric weight",
+      "COD charges",
+      "RTO",
+      "fuel surcharge %",
+      "ODA",
+      "first 500 g / additional 500 g",
+      "SAC 996812",
+      "reverse pickup",
+      "weight discrepancy",
+      "Speed Post article no (S10)"
+    ],
+    "medium": [
+      "dox / non-dox",
+      "zone A/B/C/D/E",
+      "metro / ROI / special zone",
+      "NDR",
+      "consignee",
+      "FOV"
+    ],
+    "weak": [
+      "courier",
+      "parcel",
+      "delivery",
+      "pickup"
+    ],
+    "hsn_prefixes": [
+      "9968",
+      "996811",
+      "996812",
+      "996813",
+      "996819"
+    ],
+    "units": [
+      "unit.kilogram",
+      "unit.gram",
+      "unit.piece",
+      "unit.centimetre",
+      "unit.cubic_foot"
+    ],
+    "regex": {
+      "bluedart_awb": "\\b\\d{11}\\b",
+      "delhivery_waybill": "\\b\\d{13,14}\\b",
+      "dtdc_cn": "\\b[A-Z]{1,2}\\d{8,10}\\b",
+      "upu_s10": "\\b[A-Z]{2}\\d{8}\\d[A-Z]{2}\\b",
+      "upu_s10_check": "weights 8,6,4,2,3,5,9,7 on the 8 serial digits; c = 11 − (Σ mod 11); c=10→0, c=11→5",
+      "pin": "\\b[1-9]\\d{5}\\b",
+      "slab": "(?i)(first|addl?\\.?|additional|every)\\s*(250|500)\\s*g",
+      "vol_formula": "(?i)\\d+(\\.\\d+)?\\s*[x×*]\\s*\\d+(\\.\\d+)?\\s*[x×*]\\s*\\d+(\\.\\d+)?\\s*/\\s*(4000|4500|5000|6000)"
+    },
+    "negative": [
+      "consignment note GTA",
+      "per MT",
+      "lorry",
+      "bill of lading",
+      "MAWB",
+      "container"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.courier_express_parcel.vol_weight",
+      "check": "volumetric_weight = L×B×H/divisor (±0.01 kg); divisor ∈ {4000, 4500, 5000} or CFT method",
+      "severity": "error"
+    },
+    {
+      "id": "rule.courier_express_parcel.chargeable_max",
+      "check": "chargeable_weight = ceil_to_slab(max(actual, volumetric)) ; never < actual",
+      "severity": "error"
+    },
+    {
+      "id": "rule.courier_express_parcel.slab_freight",
+      "check": "freight = first_slab_rate + ceil((chargeable − first_slab)/slab) × addl_rate (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.courier_express_parcel.fsc_pct",
+      "check": "FSC = (freight − discount) × fsc% (±₹1); FSC not applied on GST/COD unless contract",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.courier_express_parcel.cod_min",
+      "check": "COD charge = max(flat_min, cod_amount × pct) only on COD shipments",
+      "severity": "error"
+    },
+    {
+      "id": "rule.courier_express_parcel.rto_eq_forward",
+      "check": "RTO charge ≤ forward freight × contract rto% (typically 100%)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.courier_express_parcel.gst_18",
+      "check": "Courier tax = 18% of taxable value; no 5% and no RCM legend on courier invoices",
+      "severity": "error"
+    },
+    {
+      "id": "rule.courier_express_parcel.igst_cgst",
+      "check": "IGST if supplier state ≠ POS; CGST+SGST/UTGST otherwise",
+      "severity": "error"
+    },
+    {
+      "id": "rule.courier_express_parcel.zone_consistency",
+      "check": "zone matches origin/destination PIN mapping (zone E only for NE/J&K/LA/AN/LD PINs)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.courier_express_parcel.awb_unique",
+      "check": "AWB unique across invoices; each AWB billed once for forward (RTO/reverse separate lines)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.courier_express_parcel.s10_check",
+      "check": "India Post article no. passes UPU S10 check digit",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.courier_express_parcel.ewb_threshold",
+      "check": "declared_value > 50000 → ewaybill_no present",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.courier_express_parcel.discrepancy_positive",
+      "check": "weight discrepancy charge > 0 only if applied weight slab > declared weight slab",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.courier_express_parcel.tds_base",
+      "check": "TDS on taxable value excluding GST and excluding pure-agent duties",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Franchise counter walk-in parcel – Indore → Pune (handwritten docket, GST-inclusive)",
+      "scale": "scale.nano",
+      "state": "state.MP",
+      "header": {
+        "awb_no": "Z51234567",
+        "service_type": "surface_express",
+        "origin_pin": "452001",
+        "destination_pin": "411001",
+        "zone": "D_rest_of_india",
+        "payment_mode": "prepaid_cash",
+        "counter": "unregistered franchise counter booking on brand docket",
+        "supplier_of_record": "courier brand (registered, GSTIN 23…)"
+      },
+      "lines": [
+        {
+          "field": "fld.courier_express_parcel.actual_weight",
+          "value": 1.2
+        },
+        {
+          "field": "fld.courier_express_parcel.chargeable_weight",
+          "desc": "1.2 kg → next 0.5 kg slab",
+          "value": 1.5
+        },
+        {
+          "charge": "chg.courier_express_parcel.freight_first_slab",
+          "desc": "first 500 g",
+          "amount": 90
+        },
+        {
+          "charge": "chg.courier_express_parcel.freight_additional_slab",
+          "desc": "2 × additional 500 g @ ₹70",
+          "qty": 2,
+          "rate": 70,
+          "amount": 140
+        }
+      ],
+      "totals": {
+        "taxable_value": 230,
+        "gst_18_pct": 41.4,
+        "cgst_9": 20.7,
+        "sgst_9": 20.7,
+        "round_off": -0.4,
+        "collected_cash": 271
+      },
+      "notes": "Counter wrote '₹271 incl GST' on the docket customer copy. Unregistered customer → POS = MP (where goods handed over) → CGST+SGST. Counter later earns 30% booking commission (₹69) from the brand. Box sold for ₹30 extra was not written on the docket – missing revenue in informal counters."
+    },
+    {
+      "title": "D2C seller monthly aggregator invoice extract – Jaipur → Guwahati COD + RTO",
+      "scale": "scale.micro",
+      "state": "state.RJ",
+      "header": {
+        "invoice_no": "SR/HR/26-27/118842",
+        "supplier": "shipping aggregator (GSTIN 06…, Haryana)",
+        "recipient": "Jaipur D2C seller (GSTIN 08…)",
+        "pos": "state.RJ",
+        "period": "Nov 2026"
+      },
+      "lines": [
+        {
+          "awb": "1490811234567",
+          "desc": "Forward COD, zone E; 30×25×10 cm → vol 1.5 kg vs actual 0.8 kg → chg 1.5 kg; ₹70 + 2 × ₹65",
+          "charge": "chg.courier_express_parcel.freight_first_slab",
+          "amount": 200
+        },
+        {
+          "awb": "1490811234567",
+          "charge": "chg.courier_express_parcel.cod_charge",
+          "desc": "max(₹40, 2% × ₹1,499 = ₹29.98)",
+          "amount": 40
+        },
+        {
+          "awb": "1490811239981",
+          "charge": "chg.courier_express_parcel.freight_first_slab",
+          "desc": "Forward, zone E, 1.0 kg: ₹70 + ₹65",
+          "amount": 135
+        },
+        {
+          "awb": "1490811239981",
+          "charge": "chg.courier_express_parcel.rto_charge",
+          "desc": "RTO = 100% of forward; COD charge reversed",
+          "amount": 135
+        }
+      ],
+      "totals": {
+        "taxable_value": 510,
+        "igst_18": 91.8,
+        "invoice_total": 601.8,
+        "cod_collected_and_remitted": 1499
+      },
+      "notes": "Supplier HR, registered recipient RJ → IGST. Rates are aggregator wallet rates (all-inclusive of FSC). A later weight-discrepancy debit (applied 2 kg vs declared 1.5 kg) would add ₹65 + GST unless disputed with photos."
+    },
+    {
+      "title": "Corporate monthly express invoice – Mumbai, contract discount + FSC + ODA + FOV",
+      "scale": "scale.large",
+      "state": "state.MH",
+      "header": {
+        "invoice_no": "BOM/26-27/E/045512",
+        "irn": "present (e-invoice)",
+        "customer_account_code": "MUM204417",
+        "billing_period": "01-11-2026 to 30-11-2026",
+        "customer": "Mumbai pharma distributor (GSTIN 27…)",
+        "shipments": 420
+      },
+      "lines": [
+        {
+          "charge": "chg.courier_express_parcel.freight_first_slab",
+          "desc": "Tariff freight for 420 AWBs (annexure)",
+          "amount": 128400
+        },
+        {
+          "charge": "chg.courier_express_parcel.volume_discount",
+          "desc": "10% contract discount",
+          "amount": -12840
+        },
+        {
+          "charge": "chg.courier_express_parcel.fuel_surcharge_pct",
+          "desc": "32% × ₹1,15,560",
+          "amount": 36979.2
+        },
+        {
+          "charge": "chg.courier_express_parcel.oda_charge",
+          "desc": "6 ODA shipments × ₹250",
+          "amount": 1500
+        },
+        {
+          "charge": "chg.courier_express_parcel.carriers_risk_insurance",
+          "desc": "0.2% × declared ₹12,50,000",
+          "amount": 2500
+        },
+        {
+          "charge": "chg.courier_express_parcel.sunday_holiday_delivery",
+          "desc": "3 × ₹500",
+          "amount": 1500
+        }
+      ],
+      "totals": {
+        "taxable_value": 158039.2,
+        "cgst_9": 14223.53,
+        "sgst_9": 14223.53,
+        "round_off": -0.26,
+        "invoice_total": 186486,
+        "tds_194c_2pct": 3161,
+        "net_payable": 183325
+      },
+      "notes": "FSC applied after discount. TDS on taxable value excluding GST (₹1,58,039.20 × 2% = ₹3,160.78 → ₹3,161)."
+    },
+    {
+      "title": "B2B surface express – Ludhiana → Chennai, 3 cartons, divisor 4500",
+      "scale": "scale.small",
+      "state": "state.PB",
+      "header": {
+        "awb_no": "LDH70045123",
+        "service_type": "b2b_heavy_surface",
+        "declared_value": 60000,
+        "ewaybill_no": "031234567890",
+        "payment_mode": "credit_account",
+        "customer": "Ludhiana hosiery exporter (GSTIN 03…)",
+        "consignee": "Chennai buyer"
+      },
+      "lines": [
+        {
+          "field": "fld.courier_express_parcel.volumetric_weight",
+          "desc": "3 × 60×50×40/4500 = 3 × 26.67",
+          "value": 80.0
+        },
+        {
+          "field": "fld.courier_express_parcel.chargeable_weight",
+          "desc": "max(actual 60, vol 80, min 10)",
+          "value": 80
+        },
+        {
+          "charge": "chg.courier_express_parcel.freight_per_kg_heavy",
+          "desc": "80 kg × ₹18",
+          "amount": 1440
+        },
+        {
+          "charge": "chg.courier_express_parcel.docket_charge",
+          "amount": 100
+        },
+        {
+          "charge": "chg.courier_express_parcel.fuel_surcharge_pct",
+          "desc": "15% × ₹1,440",
+          "amount": 216
+        },
+        {
+          "charge": "chg.courier_express_parcel.fov_owners_risk",
+          "desc": "0.1% × ₹60,000 = ₹60 → min ₹100",
+          "amount": 100
+        }
+      ],
+      "totals": {
+        "taxable_value": 1856,
+        "cgst_9": 167.04,
+        "sgst_9": 167.04,
+        "round_off": -0.08,
+        "invoice_total": 2190
+      },
+      "notes": "Billed by the carrier's Punjab GSTIN to the registered Punjab account holder → POS PB → CGST+SGST although goods go to TN (POS follows the registered recipient, not the destination). If billed from a central billing GSTIN in another state, IGST applies – always check the supplier GSTIN state."
+    },
+    {
+      "title": "Franchisee monthly commission invoice to courier brand – Lucknow",
+      "scale": "scale.micro",
+      "state": "state.UP",
+      "header": {
+        "invoice_no": "FR/LKO/26-27/011",
+        "franchisee": "registered franchisee (GSTIN 09…)",
+        "franchisor": "courier brand UP GSTIN (09…)",
+        "period": "Nov 2026"
+      },
+      "lines": [
+        {
+          "charge": "chg.courier_express_parcel.franchisee_commission",
+          "desc": "30% × booking revenue ₹2,40,000",
+          "amount": 72000
+        },
+        {
+          "charge": "chg.courier_express_parcel.delivery_franchise_payout",
+          "desc": "1,850 delivered × ₹12",
+          "qty": 1850,
+          "rate": 12,
+          "amount": 22200
+        }
+      ],
+      "totals": {
+        "taxable_value": 94200,
+        "cgst_9": 8478,
+        "sgst_9": 8478,
+        "invoice_total": 111156,
+        "tds_194h_2pct_on_commission": 1440,
+        "tds_194c_1pct_on_payout": 222,
+        "net_received": 109494
+      },
+      "notes": "Franchisee is a proprietor (individual) → 194C at 1%. Docket stock purchased and cash deposits are settled through a separate running account."
+    }
+  ],
+  "edge_cases": [
+    "Volumetric weight exceeds actual for light bulky items (pillows, shoe boxes) – chargeable is volumetric; sellers often declare dead weight only → discrepancy charges later.",
+    "Rounding: 1.01 kg chargeable on 500 g slabs = 1.5 kg (two additional slabs).",
+    "COD charge on RTO shipment – many contracts reverse it; RTO freight still charged (often 100% of forward).",
+    "Courier is not a GTA even if it carries goods by road – 18% always; but a B2B 'surface express' operator issuing GTA consignment notes may legitimately charge GTA 5% RCM – read the document title and SAC.",
+    "Franchise counter collects GST-inclusive price on brand docket while itself unregistered – the brand is the supplier; counter must not issue its own tax invoice.",
+    "Aggregator acting as principal bills full shipping value with 18% GST; if it claims to be a pure agent, rule 33 conditions (contract, separate disclosure, recipient's liability) must all be met.",
+    "Marketplace shipping fee deducted in settlement carries GST invoice from marketplace; TCS 0.5% (sec 52) applies on seller's net taxable sales, not on these fees.",
+    "Export via courier for exporters wanting incentives must use CSB-V (value cap per consignment – verify); CSB-IV gives no export benefits.",
+    "International courier billed by an Indian carrier to an Indian shipper: POS = destination outside India (sec 12(8) proviso) → IGST 18% even if both in same state (verify).",
+    "Weight-discrepancy credit notes after 30 Nov of next FY cannot reduce output GST.",
+    "India Post Speed Post bills have 18% GST but post cards/inland letters/book post are exempt – a mixed postal bill has taxable and exempt lines.",
+    "COD cash collected > ₹2 lakh from one consignee in a day would breach 269ST-type limits – carriers cap COD per shipment.",
+    "Zone definitions differ by carrier (some count Chandigarh–Mohali–Panchkula as one city, NCR as zone A) – do not hard-code.",
+    "Chandigarh, DNH&DD, Ladakh, A&N, Lakshadweep are UTs without legislature → CGST + UTGST intra-UT; Delhi, Puducherry, J&K use SGST."
+  ],
+  "related_verticals": [
+    "vert.road_transport_gta",
+    "vert.air_freight_cargo",
+    "vert.ecommerce_marketplace_seller",
+    "vert.warehousing_cold_storage_3pl",
+    "vert.import_export_trade"
+  ],
+  "sources_to_verify": [
+    "CBIC Notification 11/2017-CTR as amended (courier 18%) and GST 2.0 rate notifications (Sep 2025)",
+    "CBIC Notification 12/2017-CTR – exemption for road transport excludes courier agency; Department of Posts basic mail exemption",
+    "Courier Imports and Exports (Electronic Declaration and Processing) Regulations 2010 – CSB forms and CSB-V value cap",
+    "Post Office Act 2023 and India Post Speed Post tariff (current weight/distance bands)",
+    "E-invoice applicability for courier companies (not in GTA exclusion)",
+    "IGST Act sec 12(8) proviso and sec 13 (POS for courier/transport of goods to outside India)",
+    "Income-tax Act 2025 s.393 table – contractor and commission entries",
+    "Carrier FSC notifications (monthly) and zone/ODA PIN lists",
+    "UPU S10 standard for article identifiers"
+  ]
+}

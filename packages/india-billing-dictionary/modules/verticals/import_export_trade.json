@@ -1,0 +1,4884 @@
+{
+  "id": "vert.import_export_trade",
+  "name": "Import-export trade overlay (exports, imports, SEZ, deemed exports, high-seas & merchant trade)",
+  "sector": "mixed",
+  "summary": "Overlay applied on top of any manufacturing, trading or service vertical when goods or services cross the Indian customs frontier or move to SEZs/EOUs. Covers export invoices (LUT vs IGST-paid), commercial invoice & packing list, shipping bill (SB no., LEO date, port code), incoterm-driven derivation of FOB/CIF, customs assessable value and duty stack (BCD, SWS, AIDC, IGST, ADD/safeguard), exchange-rate rules (CBIC fortnightly customs rates, rule 34), incentives (RoDTEP, RoSCTL, drawback), FTP schemes (Advance Authorisation, EPCG, deemed exports, 0.1% merchant-export supply), SEZ/FTWZ supplies, high-seas and merchant trade outside GST, Nepal/Bhutan INR exports, export of services (LUT, FIRC/FIRA) and realisation (eBRC, EDPMS).",
+  "subsegments": [
+    {
+      "id": "vert.import_export_trade.manufacturer_exporter",
+      "name": "Manufacturer-exporter",
+      "notes": "Exports own goods; uses AA/EPCG, drawback, RoDTEP.",
+      "billing_specifics": [
+        "Export invoice + packing list + SB; LUT or IGST-paid route",
+        "Incentive income booked on LEO/EGM",
+        "Domestic purchases under AA without GST (invalidation/ARO) – verify"
+      ]
+    },
+    {
+      "id": "vert.import_export_trade.merchant_exporter",
+      "name": "Merchant exporter",
+      "notes": "Buys from domestic manufacturers and exports.",
+      "billing_specifics": [
+        "Purchases at 0.1% GST with conditions",
+        "SB shows supplier GSTIN/invoice",
+        "Often uses IGST route for refund, or LUT + ITC refund"
+      ]
+    },
+    {
+      "id": "vert.import_export_trade.importer_trader",
+      "name": "Importer-trader / distributor",
+      "notes": "Imports and resells domestically.",
+      "billing_specifics": [
+        "Landed cost = AV + duties (non-creditable) + port/CFS/CHA + inland freight; IGST creditable",
+        "Sale invoice in INR with GST",
+        "High-seas sales before BE"
+      ]
+    },
+    {
+      "id": "vert.import_export_trade.eou_sez_unit",
+      "name": "EOU / SEZ unit",
+      "notes": "Duty-free procurement, export obligation / NFE.",
+      "billing_specifics": [
+        "Supplies to SEZ zero-rated",
+        "DTA clearances from SEZ = imports with BE",
+        "EOU procurement = deemed export"
+      ]
+    },
+    {
+      "id": "vert.import_export_trade.service_exporter",
+      "name": "Service exporter (IT, consulting, BPO, design)",
+      "notes": "",
+      "billing_specifics": [
+        "Invoice in FC under LUT",
+        "FIRA/FIRC per remittance",
+        "Intermediary services taxable in India (POS = supplier location)"
+      ]
+    },
+    {
+      "id": "vert.import_export_trade.ecommerce_courier_exporter",
+      "name": "E-commerce / courier / postal exporter",
+      "notes": "Small sellers exporting via CSB-V courier or postal (Dak Ghar Niryat Kendra).",
+      "billing_specifics": [
+        "Low-value invoices in FC/INR via marketplace",
+        "LUT; eBRC via marketplace/payment aggregator settlements (verify)"
+      ]
+    },
+    {
+      "id": "vert.import_export_trade.border_trade",
+      "name": "Land-border trade (Nepal, Bhutan, Bangladesh, Myanmar)",
+      "notes": "LCS/ICP crossings.",
+      "billing_specifics": [
+        "INR invoices to Nepal/Bhutan",
+        "Bangladesh exports via Petrapole/Benapole with USD/INR",
+        "Truck-based; customs at LCS"
+      ]
+    },
+    {
+      "id": "vert.import_export_trade.high_seas_merchanting",
+      "name": "High-seas seller / merchanting trader",
+      "notes": "",
+      "billing_specifics": [
+        "No GST on HSS or merchant trade (Schedule III)",
+        "HSS agreement, endorsed BL",
+        "Merchanting: matching inward/outward legs within RBI rules"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.exporter",
+    "role.merchant_exporter",
+    "role.importer",
+    "role.manufacturer",
+    "role.trader_stockist",
+    "role.customs_broker",
+    "role.freight_forwarder",
+    "role.commission_agent",
+    "role.service_provider",
+    "role.ecommerce_seller"
+  ],
+  "typical_channels": [
+    "chan.export",
+    "chan.import",
+    "chan.b2b_credit",
+    "chan.marketplace"
+  ],
+  "hsn_sac": [
+    {
+      "code": "ITC(HS) 8-digit",
+      "description": "Goods classified per Customs Tariff; GST rate follows goods (0/5/18/40 etc.)",
+      "gst_rate_pct": 18,
+      "notes": "Rate shown is default; take goods rate from HSN map.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996712",
+      "description": "Customs house agency services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996713",
+      "description": "Clearing and forwarding services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996521",
+      "description": "Coastal & transoceanic water transport of goods",
+      "gst_rate_pct": 5,
+      "notes": "Freight purchased by exporter (export freight taxable since Oct 2022 – verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "996531",
+      "description": "Air transport of goods",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "997113",
+      "description": "Financial services – LC, forex, bank charges",
+      "gst_rate_pct": 18,
+      "notes": "Interest/discount exempt.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996211",
+      "description": "Commission agent / indent agent services (wholesale on fee basis)",
+      "gst_rate_pct": 18,
+      "notes": "Indian agent of foreign supplier = intermediary, POS India → taxable.",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.per_piece",
+    "bm.weight_based",
+    "bm.contract_rate",
+    "bm.commission",
+    "bm.percentage_of_value",
+    "bm.cost_plus"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.import_export_trade.invoice_category",
+      "name": "Trade invoice category",
+      "type": "enum",
+      "enum": [
+        "export_goods_lut",
+        "export_goods_igst_paid",
+        "export_services_lut",
+        "export_services_igst_paid",
+        "sez_supply_lut",
+        "sez_supply_igst_paid",
+        "deemed_export",
+        "merchant_export_0_1pct",
+        "import_purchase",
+        "high_seas_sale",
+        "merchant_trading",
+        "nepal_bhutan_inr_export"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "export invoice",
+          "supply meant for export",
+          "SEZ supply",
+          "deemed export",
+          "under LUT",
+          "on payment of IGST",
+          "high seas sale"
+        ]
+      },
+      "validation": "Drives tax legend, rate (0 / IGST / 0.1%) and refund route."
+    },
+    {
+      "id": "fld.import_export_trade.iec",
+      "name": "Importer-Exporter Code (IEC)",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "IEC",
+          "IE code",
+          "importer exporter code"
+        ]
+      },
+      "validation": "10 characters (PAN-based) issued by DGFT",
+      "examples": [
+        "AABCX1234F"
+      ]
+    },
+    {
+      "id": "fld.import_export_trade.lut_arn",
+      "name": "LUT ARN / bond reference",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LUT ARN",
+          "LUT No",
+          "letter of undertaking",
+          "RFD-11 ARN",
+          "bond no"
+        ]
+      },
+      "validation": "Annual LUT in Form GST RFD-11 per FY; ARN typically AD + 2-digit state code + MMYY + digits + check char (verify format)",
+      "examples": [
+        "AD2703260123456"
+      ]
+    },
+    {
+      "id": "fld.import_export_trade.export_legend",
+      "name": "Rule 46 export / SEZ legend",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "supply meant for export under LUT without payment of IGST",
+          "supply meant for export on payment of IGST",
+          "supply meant for SEZ unit"
+        ]
+      },
+      "validation": "Mandatory legend: 'SUPPLY MEANT FOR EXPORT/SUPPLY TO SEZ UNIT OR SEZ DEVELOPER FOR AUTHORISED OPERATIONS UNDER BOND OR LETTER OF UNDERTAKING WITHOUT PAYMENT OF INTEGRATED TAX' or '... ON PAYMENT OF INTEGRATED TAX'."
+    },
+    {
+      "id": "fld.import_export_trade.incoterm",
+      "name": "Incoterms 2020 rule + named place",
+      "type": "enum",
+      "enum": [
+        "EXW",
+        "FCA",
+        "FAS",
+        "FOB",
+        "CFR",
+        "CIF",
+        "CPT",
+        "CIP",
+        "DAP",
+        "DPU",
+        "DDP"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "incoterm",
+          "terms of delivery",
+          "price basis",
+          "FOB",
+          "CIF",
+          "C&F",
+          "CNF",
+          "ex-works"
+        ],
+        "hi_latn": [
+          "delivery shart"
+        ]
+      },
+      "validation": "Legacy 'C&F/CNF' = CFR; 'DAT' (2010) ≈ DPU. Named place/port required (e.g. FOB Nhava Sheva).",
+      "examples": [
+        "FOB Nhava Sheva",
+        "CIF Rotterdam",
+        "EXW Rajkot"
+      ]
+    },
+    {
+      "id": "fld.import_export_trade.invoice_currency",
+      "name": "Invoice currency",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "currency",
+          "USD",
+          "EUR",
+          "GBP",
+          "AED",
+          "INR"
+        ]
+      },
+      "validation": "ISO 4217; INR allowed for Nepal/Bhutan and RBI-permitted INR settlement (Vostro) trades."
+    },
+    {
+      "id": "fld.import_export_trade.customs_exchange_rate",
+      "name": "Customs notified exchange rate",
+      "type": "number",
+      "required": true,
+      "aliases": {
+        "en": [
+          "exchange rate",
+          "customs rate",
+          "ex rate",
+          "ROE",
+          "conversion rate"
+        ]
+      },
+      "validation": "CBIC notifies import and export rates fortnightly (plus ad-hoc); import rate on BE filing date, export rate on SB filing date (sec 14 Customs Act)."
+    },
+    {
+      "id": "fld.import_export_trade.gst_exchange_rate",
+      "name": "Exchange rate for GST value",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RBI reference rate",
+          "GST exchange rate"
+        ]
+      },
+      "validation": "Rule 34 CGST Rules: goods → CBIC customs rate on date of time of supply; services → rate per GAAP on date of time of supply."
+    },
+    {
+      "id": "fld.import_export_trade.shipping_bill_no",
+      "name": "Shipping bill number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SB No",
+          "S/B No",
+          "shipping bill no",
+          "SB"
+        ]
+      },
+      "validation": "7-digit ICEGATE number with date and port code",
+      "examples": [
+        "4512378"
+      ]
+    },
+    {
+      "id": "fld.import_export_trade.shipping_bill_date",
+      "name": "Shipping bill date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SB date"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.leo_date",
+      "name": "Let Export Order date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LEO date",
+          "let export order"
+        ]
+      },
+      "validation": "Date of export for GST refund/time limits; ≥ SB date."
+    },
+    {
+      "id": "fld.import_export_trade.port_code",
+      "name": "Port / ICD / airport / LCS code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "port code",
+          "port of loading",
+          "POL",
+          "port of discharge",
+          "POD",
+          "ICD"
+        ]
+      },
+      "validation": "6-char UN/LOCODE-based customs code: IN + 3 letters + digit (1 sea, 4 air, 6 ICD, 2 LCS – verify)",
+      "examples": [
+        "INNSA1",
+        "INMUN1",
+        "INMAA1",
+        "INBOM4",
+        "INDEL4",
+        "INTKD6",
+        "INRXL2"
+      ]
+    },
+    {
+      "id": "fld.import_export_trade.bill_of_entry_no",
+      "name": "Bill of entry number / date / type",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "BE No",
+          "B/E No",
+          "bill of entry",
+          "into bond BE",
+          "ex-bond BE"
+        ]
+      },
+      "validation": "7-digit; type home consumption / warehousing / ex-bond",
+      "examples": [
+        "6234517"
+      ]
+    },
+    {
+      "id": "fld.import_export_trade.igm_egm",
+      "name": "IGM / EGM number + line",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IGM No",
+          "EGM No",
+          "line no",
+          "sub line no"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.transport_doc_ref",
+      "name": "B/L / AWB / RR / LR reference",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "BL No",
+          "MBL",
+          "HBL",
+          "AWB No",
+          "MAWB",
+          "HAWB"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.country_destination",
+      "name": "Country of final destination / origin",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "country of destination",
+          "country of origin",
+          "final destination"
+        ]
+      },
+      "validation": "ISO 3166 alpha-2"
+    },
+    {
+      "id": "fld.import_export_trade.overseas_party",
+      "name": "Overseas buyer / supplier",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "buyer",
+          "consignee",
+          "notify party",
+          "supplier",
+          "shipper",
+          "applicant"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.payment_terms",
+      "name": "Payment terms",
+      "type": "enum",
+      "enum": [
+        "advance",
+        "LC_sight",
+        "LC_usance",
+        "DP",
+        "DA",
+        "CAD",
+        "open_account",
+        "INR_vostro"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "payment terms",
+          "LC",
+          "DP",
+          "DA",
+          "CAD",
+          "TT advance"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.ad_code",
+      "name": "AD bank code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "AD code",
+          "authorised dealer code"
+        ]
+      },
+      "validation": "Registered at each port in ICEGATE; required for SB and IGST refund credit"
+    },
+    {
+      "id": "fld.import_export_trade.scheme_codes",
+      "name": "Export promotion scheme codes",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RoDTEP",
+          "drawback",
+          "advance authorisation",
+          "EPCG",
+          "DFIA",
+          "scheme code",
+          "AA No",
+          "EPCG No"
+        ]
+      },
+      "validation": "SB declares whether RoDTEP/drawback claimed; AA/EPCG licence nos and file nos"
+    },
+    {
+      "id": "fld.import_export_trade.ebrc_firc",
+      "name": "eBRC / FIRC / FIRA reference",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "eBRC",
+          "BRC",
+          "FIRC",
+          "FIRA",
+          "bank realisation certificate"
+        ]
+      },
+      "validation": "Links realisation to SB / invoice"
+    },
+    {
+      "id": "fld.import_export_trade.rcmc",
+      "name": "RCMC / EPC membership",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RCMC",
+          "EPC",
+          "registration cum membership certificate"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.purpose_code",
+      "name": "RBI purpose code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "purpose code",
+          "P0102",
+          "P0103",
+          "S0802"
+        ]
+      },
+      "validation": "E.g. P0103 advance receipts for exports, P0102 export realisation (verify codes)"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.import_export_trade.sr_no",
+      "name": "Item serial on invoice/SB",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "S.No",
+          "item no",
+          "invoice sr"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.description",
+      "name": "Goods / service description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "description of goods",
+          "goods",
+          "particulars"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.itc_hs",
+      "name": "ITC(HS) / CTH 8-digit code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HS code",
+          "ITC HS",
+          "CTH",
+          "tariff item",
+          "HSN"
+        ]
+      },
+      "validation": "8 digits on SB/BE and export invoice (HSN at 8 digits for exports/imports)"
+    },
+    {
+      "id": "fld.import_export_trade.qty",
+      "name": "Quantity",
+      "type": "quantity",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty",
+          "quantity",
+          "pcs"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.uqc",
+      "name": "Unit (UQC)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "unit",
+          "UQC"
+        ]
+      },
+      "examples": [
+        "PCS",
+        "KGS",
+        "MTR",
+        "SET"
+      ]
+    },
+    {
+      "id": "fld.import_export_trade.unit_price_fc",
+      "name": "Unit price in invoice currency",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "unit price",
+          "rate",
+          "price per unit"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.amount_fc",
+      "name": "Amount in invoice currency",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "value",
+          "total FC"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.fob_value",
+      "name": "FOB value (FC and INR)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "FOB value",
+          "FOB",
+          "free on board value"
+        ]
+      },
+      "validation": "SB FOB = invoice value − freight − insurance − post-shipment costs per incoterm"
+    },
+    {
+      "id": "fld.import_export_trade.freight_fc",
+      "name": "Freight (FC)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "freight",
+          "ocean freight",
+          "air freight"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.insurance_fc",
+      "name": "Insurance (FC)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "insurance",
+          "marine insurance"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.commission_discount",
+      "name": "Agency commission / discount on SB",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "commission",
+          "agency commission",
+          "discount"
+        ]
+      },
+      "validation": "Declared on SB; reduces FOB for incentives"
+    },
+    {
+      "id": "fld.import_export_trade.taxable_value_inr",
+      "name": "GST taxable value (INR)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "taxable value",
+          "assessable value GST"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.igst_rate",
+      "name": "IGST rate (export/SEZ/import)",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IGST %",
+          "IGST rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.igst_amount",
+      "name": "IGST amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IGST",
+          "IGST amt"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.drawback_sr",
+      "name": "Drawback schedule serial no. and rate",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DBK Sr No",
+          "drawback serial",
+          "DBK rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.rodtep_rate",
+      "name": "RoDTEP / RoSCTL rate and cap",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RoDTEP %",
+          "RoSCTL %",
+          "RoDTEP rate"
+        ]
+      },
+      "validation": "% of FOB with per-unit cap (Appendix 4R / RoSCTL schedule)"
+    },
+    {
+      "id": "fld.import_export_trade.assessable_value",
+      "name": "Customs assessable value (INR)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "assessable value",
+          "AV",
+          "CIF value in INR"
+        ]
+      },
+      "validation": "= transaction value adjusted to CIF × customs exchange rate"
+    },
+    {
+      "id": "fld.import_export_trade.bcd_rate_amt",
+      "name": "BCD rate & amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "BCD",
+          "basic customs duty",
+          "BCD %"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.sws_amt",
+      "name": "Social Welfare Surcharge",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SWS",
+          "social welfare surcharge"
+        ]
+      },
+      "validation": "10% of BCD (exempt/varies for some goods – verify)"
+    },
+    {
+      "id": "fld.import_export_trade.aidc_amt",
+      "name": "AIDC amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "AIDC",
+          "agriculture infrastructure and development cess"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.igst_import_amt",
+      "name": "IGST on import",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IGST",
+          "integrated tax on import"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.add_sgd_amt",
+      "name": "Anti-dumping / safeguard / CVD",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ADD",
+          "anti dumping duty",
+          "safeguard duty",
+          "SGD",
+          "CVD"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.exemption_notification",
+      "name": "Customs exemption notification + sl. no.",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "notfn",
+          "notification no",
+          "exemption notification",
+          "sl no"
+        ]
+      },
+      "validation": "Captured as printed; FTA preferential notification needs CAROTAR origin certificate"
+    },
+    {
+      "id": "fld.import_export_trade.country_of_origin",
+      "name": "Country of origin",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "COO",
+          "origin"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.net_gross_weight",
+      "name": "Net / gross weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "net wt",
+          "gross wt",
+          "N.W.",
+          "G.W."
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.packages_marks",
+      "name": "Packages & marks/numbers",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "no of packages",
+          "marks & nos",
+          "cartons"
+        ]
+      }
+    },
+    {
+      "id": "fld.import_export_trade.end_use",
+      "name": "End use / scheme item reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "end use",
+          "AA item no",
+          "EPCG item"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.import_export_trade.goods_value_exw",
+      "name": "Goods value ex-works",
+      "kind": "base_value",
+      "description": "Price of goods at seller's premises (EXW component of any incoterm price).",
+      "aliases": {
+        "en": [
+          "ex-works value",
+          "EXW price",
+          "goods value",
+          "price ex factory"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "EXW",
+          "ex works",
+          "ex-factory"
+        ],
+        "regex": [
+          "(?i)\\bex[- ]?(works|factory)\\b",
+          "(?i)\\bEXW\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty * unit_price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Export: zero-rated (LUT nil or IGST paid with refund). Import: part of customs transaction value.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer",
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.fob_value",
+      "name": "FOB value",
+      "kind": "base_value",
+      "description": "Value of goods loaded on board at port of export; the base for SB, incentives and export realisation.",
+      "aliases": {
+        "en": [
+          "FOB",
+          "FOB value",
+          "free on board",
+          "FOB price"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "FOB",
+          "free on board"
+        ],
+        "regex": [
+          "(?i)\\bf\\.?o\\.?b\\.?\\b"
+        ],
+        "co_occurs_with": [
+          "fld.import_export_trade.fob_value"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "invoice_value − freight − insurance − post-loading costs (per incoterm) − commission/discount if deducted",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Zero-rated supply (sec 16 IGST). Refund under LUT for goods: lower of FOB (SB) and invoice value (rule 89(4) – verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.pre_carriage_inland",
+      "name": "Pre-carriage / inland haulage to port (export)",
+      "kind": "charge",
+      "description": "Factory-to-port/ICD transport included in FCA/FOB/CFR/CIF price.",
+      "aliases": {
+        "en": [
+          "inland freight",
+          "pre-carriage",
+          "transport to port",
+          "factory to port",
+          "ICD to port"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "inland freight",
+          "pre-carriage",
+          "to port"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_container"
+        ],
+        "formula": "actual GTA/rail cost",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Inside FOB; the GTA bill to the exporter is a domestic GTA supply (5% RCM/forward or 18%) – not zero-rated.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.origin_handling_export",
+      "name": "Origin THC / CFS / documentation (export)",
+      "kind": "charge",
+      "description": "Port/CFS handling, THC, BL fee, seal, VGM before loading – inside FOB price.",
+      "aliases": {
+        "en": [
+          "THC origin",
+          "origin charges",
+          "CFS charges",
+          "port charges",
+          "export handling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "THC",
+          "origin charges",
+          "CFS"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.actuals"
+        ],
+        "formula": "Σ local charges at origin",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Billed to exporter by line/CFS/forwarder with 18% GST (domestic supporting services).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.export_clearance",
+      "name": "Export customs clearance (CHA)",
+      "kind": "charge",
+      "description": "Customs broker fee for SB filing, examination, LEO.",
+      "aliases": {
+        "en": [
+          "CHA charges",
+          "clearing charges",
+          "customs clearance",
+          "agency charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CHA",
+          "clearing",
+          "clearance",
+          "agency"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_container"
+        ],
+        "formula": "agency fee per SB/container + pure-agent reimbursements",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "996712",
+        "notes": "18% on agency fee; govt fees/duties paid as pure agent (rule 33) outside value.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.customs_broker",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.main_carriage_freight",
+      "name": "Main carriage freight in CFR/CIF/CPT/CIP/DAP/DDP price",
+      "kind": "charge",
+      "description": "Ocean/air freight borne by exporter under C- and D-terms and included in invoice price.",
+      "aliases": {
+        "en": [
+          "freight",
+          "ocean freight",
+          "air freight",
+          "sea freight",
+          "C&F freight"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "freight",
+          "ocean freight",
+          "air freight"
+        ],
+        "regex": [
+          "(?i)(ocean|sea|air)\\s*freight"
+        ],
+        "co_occurs_with": [
+          "fld.import_export_trade.freight_fc"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "freight_fc (deduct from invoice to get FOB)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "On the export invoice it is part of the zero-rated goods value; the exporter's purchase of freight from an Indian forwarder is taxable (sea 5%, air 18%; POS = destination, IGST – verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.marine_insurance",
+      "name": "Marine cargo insurance (CIF/CIP)",
+      "kind": "charge",
+      "description": "Insurance arranged by seller; CIF/CIP minimum 110% of contract value (CIP 2020 requires ICC(A) cover).",
+      "aliases": {
+        "en": [
+          "insurance",
+          "marine insurance",
+          "cargo insurance",
+          "ins."
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "insurance",
+          "marine insurance"
+        ],
+        "co_occurs_with": [
+          "fld.import_export_trade.insurance_fc"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "invoice_value × 110% × premium_rate",
+        "typical_range": {
+          "premium_pct": [
+            0.03,
+            0.3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Inside zero-rated export value; insurer's premium to exporter 18% (export cargo insurance exemptions – verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.destination_charges_dap",
+      "name": "Destination handling / delivery (DAP/DPU/DDP)",
+      "kind": "charge",
+      "description": "Unloading, destination THC, on-carriage to buyer's place under D-terms.",
+      "aliases": {
+        "en": [
+          "destination charges",
+          "DTHC",
+          "delivery charges",
+          "on-carriage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DTHC",
+          "destination",
+          "on-carriage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "Σ destination costs",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Inside export value; services consumed abroad.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.destination_duties_ddp",
+      "name": "Import duties & taxes at destination (DDP)",
+      "kind": "charge",
+      "description": "Foreign import duty/VAT paid by seller under DDP.",
+      "aliases": {
+        "en": [
+          "DDP duties",
+          "import VAT",
+          "destination duty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DDP",
+          "duty paid",
+          "import VAT"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "foreign duty + VAT",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "outside_scope",
+        "notes": "Foreign tax; excluded from FOB (SB) value.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.igst_on_export",
+      "name": "IGST paid on export (refund route)",
+      "kind": "tax",
+      "description": "Exporter charges IGST on export invoice and gets automatic refund via shipping bill (rule 96).",
+      "aliases": {
+        "en": [
+          "IGST",
+          "IGST on export",
+          "integrated tax",
+          "export on payment of IGST"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "IGST",
+          "payment of integrated tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable_value_inr × igst_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Rate = goods' normal rate (5/18/40 etc.). Refund flows from SB + GSTR-1 table 6A + GSTR-3B match; restrictions for certain notified exporters (rule 96(10)/(4) changes – verify current).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.lut_zero_rated",
+      "name": "Zero-rated under LUT (no IGST)",
+      "kind": "informational",
+      "description": "Legend line showing supply without payment of IGST under LUT/bond.",
+      "aliases": {
+        "en": [
+          "under LUT",
+          "without payment of IGST",
+          "zero rated",
+          "LUT"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "LUT",
+          "without payment",
+          "zero rated"
+        ],
+        "regex": [
+          "(?i)\\bLUT\\b",
+          "(?i)without\\s+payment\\s+of\\s+(integrated\\s+tax|IGST)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "tax = 0; LUT ARN mandatory",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "nil",
+        "notes": "ITC on inputs refundable (rule 89). Goods must be exported within 3 months of invoice date (extendable – rule 96A) else pay IGST with interest; services: realise forex within the RBI period (verify current limits).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.export_duty",
+      "name": "Export duty / cess on export",
+      "kind": "tax",
+      "description": "Customs duty on export of notified goods (e.g. certain ores, rice/onion at times – policy changes often).",
+      "aliases": {
+        "en": [
+          "export duty",
+          "export cess",
+          "duty on export"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "export duty",
+          "export cess"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "FOB_INR × export_duty_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Second Schedule to Customs Tariff; rates change by notification frequently – verify per item.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.rodtep_credit",
+      "name": "RoDTEP benefit (e-scrip)",
+      "kind": "informational",
+      "description": "Remission of embedded duties – % of FOB with per-unit caps, issued as transferable e-scrip in ICEGATE.",
+      "aliases": {
+        "en": [
+          "RoDTEP",
+          "RoDTEP scrip",
+          "remission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RoDTEP"
+        ],
+        "regex": [
+          "(?i)\\bro\\s*d\\s*tep\\b"
+        ],
+        "co_occurs_with": [
+          "fld.import_export_trade.rodtep_rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "min(FOB_INR × rate, qty × cap)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Income for exporter; sale of scrip is goods with nil GST (duty credit scrips exempt – verify). Coverage for AA/EOU/SEZ exports extended periodically – verify current window.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Export Incentive Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.rosctl_credit",
+      "name": "RoSCTL (apparel & made-ups)",
+      "kind": "informational",
+      "description": "Rebate of state & central taxes and levies for apparel (ch 61, 62) and made-ups (ch 63).",
+      "aliases": {
+        "en": [
+          "RoSCTL",
+          "rebate of state and central taxes"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RoSCTL"
+        ],
+        "regex": [
+          "(?i)\\bro\\s*sctl\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "min(FOB_INR × rate, cap)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Scheme validity extended periodically (verify end date). Not with RoDTEP on same item.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Export Incentive Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.duty_drawback",
+      "name": "Duty drawback (AIR / brand rate)",
+      "kind": "informational",
+      "description": "Refund of customs duty on imported inputs (All Industry Rate % of FOB with cap, or brand rate).",
+      "aliases": {
+        "en": [
+          "drawback",
+          "DBK",
+          "duty drawback",
+          "AIR drawback",
+          "brand rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "drawback",
+          "DBK"
+        ],
+        "regex": [
+          "(?i)\\bd\\.?b\\.?k\\b",
+          "(?i)draw\\s*back"
+        ],
+        "co_occurs_with": [
+          "fld.import_export_trade.drawback_sr"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "min(FOB_INR × AIR%, qty × cap)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Claimed on SB; credited to bank via PFMS after EGM. Customs-only AIR vs composite; conditions when IGST refund claimed – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.overseas_agent_commission",
+      "name": "Commission to overseas agent",
+      "kind": "deduction",
+      "description": "Commission payable to foreign buying/selling agent – declared on SB; reduces net realisation.",
+      "aliases": {
+        "en": [
+          "agency commission",
+          "commission to agent",
+          "foreign commission",
+          "overseas commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "agent"
+        ],
+        "co_occurs_with": [
+          "fld.import_export_trade.commission_discount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "FOB × commission_pct",
+        "typical_range": {
+          "pct_of_FOB": [
+            1,
+            10
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Commission to foreign agent for services of procuring orders abroad: POS for intermediary = location of intermediary (abroad) → not import of service in India (verify). RBI limits for commission remittance – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.export_discount",
+      "name": "Export invoice discount / claim",
+      "kind": "discount",
+      "description": "Trade discount or quality claim allowed to buyer; must be declared on SB or regularised via EDPMS write-off/reduction.",
+      "aliases": {
+        "en": [
+          "discount",
+          "claim",
+          "quality claim",
+          "short shipment claim"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "discount",
+          "claim"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "invoice × pct or flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.bank_charges_realisation",
+      "name": "Foreign bank / correspondent charges on realisation",
+      "kind": "deduction",
+      "description": "Charges deducted by remitting/intermediary banks – BRC shows net realised.",
+      "aliases": {
+        "en": [
+          "bank charges",
+          "foreign bank charges",
+          "OUR/BEN/SHA charges",
+          "intermediary charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bank charges",
+          "SHA",
+          "BEN"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "invoice_fc − amount_credited_fc",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Foreign bank charges outside India: no GST; Indian bank's charges/forex conversion attract 18% GST on notional value (rule 32(2)(a) value of money changing – verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.forex_gain_loss",
+      "name": "Exchange fluctuation gain / loss",
+      "kind": "adjustment",
+      "description": "Difference between INR booked at invoice date and INR realised.",
+      "aliases": {
+        "en": [
+          "exchange difference",
+          "forex gain",
+          "forex loss",
+          "exchange fluctuation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "exchange difference",
+          "forex gain",
+          "forex loss"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "fc_realised × bank_rate − fc_invoiced × booking_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "No GST adjustment for exports; for imports duty is fixed on BE-date customs rate.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer",
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Forex Gain/Loss",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.lc_charges",
+      "name": "LC opening / advising / negotiation / discounting charges",
+      "kind": "charge",
+      "description": "Bank fees in documentary credit trade.",
+      "aliases": {
+        "en": [
+          "LC charges",
+          "negotiation charges",
+          "advising charges",
+          "discounting",
+          "usance interest"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "LC",
+          "negotiation",
+          "advising",
+          "discount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "LC_value × pct with min",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "notes": "Indian bank fees 18%; usance interest/discount exempt as interest.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer",
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.ecgc_premium",
+      "name": "ECGC / export credit insurance premium",
+      "kind": "charge",
+      "description": "Export credit risk insurance on buyer/country.",
+      "aliases": {
+        "en": [
+          "ECGC premium",
+          "export credit insurance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ECGC"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "invoice × premium_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Taxable insurance service (export credit insurance exemptions – verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.coo_legalisation",
+      "name": "Certificate of origin / legalisation / attestation fees",
+      "kind": "charge",
+      "description": "Chamber/EIC/EPC certificate of origin (preferential via DGFT e-CoO), embassy legalisation.",
+      "aliases": {
+        "en": [
+          "certificate of origin",
+          "COO",
+          "legalisation",
+          "attestation",
+          "chamber fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "certificate of origin",
+          "COO",
+          "legalisation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per certificate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Govt/embassy fees often pure-agent reimbursement; agency fee 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer",
+          "role.customs_broker",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.inspection_psi",
+      "name": "Pre-shipment inspection / EIC / third-party inspection",
+      "kind": "charge",
+      "description": "Quality inspection by EIC/EIA (food, seafood, egg), SGS/BV, buyer-nominated.",
+      "aliases": {
+        "en": [
+          "inspection charges",
+          "PSI",
+          "EIC",
+          "survey charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "inspection",
+          "PSI",
+          "survey"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "per lot or % of FOB",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998346",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.fumigation_phyto",
+      "name": "Fumigation / phytosanitary certificate",
+      "kind": "charge",
+      "description": "Methyl bromide/ALP fumigation (ISPM-15 pallets), plant quarantine certificate.",
+      "aliases": {
+        "en": [
+          "fumigation",
+          "phytosanitary",
+          "ISPM 15",
+          "MBR fumigation",
+          "phyto"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fumigation",
+          "phyto"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.flat"
+        ],
+        "formula": "per container + certificate fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Fumigation of agricultural produce may be exempt – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer",
+          "role.customs_broker",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.export_packing",
+      "name": "Export packing / seaworthy packing / palletisation",
+      "kind": "charge",
+      "description": "Packing for export shown separately on invoice.",
+      "aliases": {
+        "en": [
+          "export packing",
+          "seaworthy packing",
+          "palletisation",
+          "crating"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "export packing",
+          "crating",
+          "pallets"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_piece"
+        ],
+        "formula": "per package",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of zero-rated export value (follows goods).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.deemed_export_supply",
+      "name": "Deemed export supply (AA/EPCG/EOU)",
+      "kind": "base_value",
+      "description": "Supply of goods manufactured in India to Advance Authorisation holders, EPCG holders, EOUs etc. (sec 147) – GST charged, refund available.",
+      "aliases": {
+        "en": [
+          "deemed export",
+          "supply against advance authorisation",
+          "supply to EOU",
+          "supply against EPCG"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "deemed export",
+          "EOU",
+          "advance authorisation",
+          "EPCG"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty × price; GST at normal rate; refund by recipient or supplier",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Notified deemed exports (Notification 48/2017-CT). Payment in INR acceptable. FTP deemed-export benefits separate (verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.merchant_export_0_1",
+      "name": "Supply to merchant exporter at 0.1%",
+      "kind": "tax",
+      "description": "Concessional GST 0.1% on supply of goods by a registered supplier to a registered merchant exporter for export within 90 days.",
+      "aliases": {
+        "en": [
+          "0.1% GST",
+          "merchant exporter supply",
+          "concessional rate 0.1%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "0.1%",
+          "merchant exporter",
+          "0.05%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable_value × 0.1% (CGST 0.05 + SGST 0.05 or IGST 0.1)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 0.1,
+        "notes": "Notification 40/2017-CT(R) & 41/2017-IT(R): export within 90 days, ME registered with EPC, goods moved directly to port/ICD/registered warehouse, SB to show supplier's GSTIN & invoice.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.sez_supply",
+      "name": "Supply to SEZ unit/developer (zero-rated)",
+      "kind": "base_value",
+      "description": "Zero-rated supply for authorised operations – under LUT (no IGST) or with IGST and refund to supplier.",
+      "aliases": {
+        "en": [
+          "SEZ supply",
+          "supply to SEZ",
+          "SEZ unit",
+          "authorised operations"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "SEZ",
+          "authorised operations"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty × price; IGST 0 under LUT or full IGST with refund",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Sec 16 IGST; always inter-state (IGST) even if same state; endorsement by SEZ specified officer; DTA clearance from SEZ is an import (BE).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.export_service_fee",
+      "name": "Export of services fee",
+      "kind": "base_value",
+      "description": "Service consideration from a foreign client meeting sec 2(6) IGST conditions.",
+      "aliases": {
+        "en": [
+          "professional fees",
+          "service fee",
+          "consulting fee",
+          "software services export"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "export of services",
+          "service fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "agreed fee in FC",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Zero-rated: supplier in India, recipient outside, POS outside India, payment in convertible FX (or INR as RBI permits), not between distinct persons. LUT → nil.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.firc_bank_charges",
+      "name": "Inward remittance / FIRA charges",
+      "kind": "charge",
+      "description": "Indian bank charges for crediting export proceeds and issuing FIRA/FIRC.",
+      "aliases": {
+        "en": [
+          "inward remittance charges",
+          "FIRC charges",
+          "FIRA charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "FIRC",
+          "FIRA",
+          "inward remittance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per remittance",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.assessable_value",
+      "name": "Customs assessable value (CIF)",
+      "kind": "base_value",
+      "description": "Transaction value adjusted to CIF at place of importation × customs exchange rate (sec 14, CVR 2007).",
+      "aliases": {
+        "en": [
+          "assessable value",
+          "AV",
+          "CIF value",
+          "ass. value"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "assessable value",
+          "AV",
+          "CIF"
+        ],
+        "regex": [
+          "(?i)ass(essable)?\\.?\\s*val(ue)?",
+          "(?i)\\bc\\.?i\\.?f\\b"
+        ],
+        "co_occurs_with": [
+          "fld.import_export_trade.assessable_value"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "(FOB + freight + insurance + rule-10 additions) × customs_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Base for BCD. Freight not ascertainable → 20% of FOB; insurance not ascertainable → 1.125% of FOB; air freight capped at 20% of FOB (verify); landing charges 1% removed (2017 – verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.freight_valuation_proxy",
+      "name": "Freight for valuation (actual / 20% FOB proxy)",
+      "kind": "adjustment",
+      "description": "Freight added to FOB contracts for AV.",
+      "aliases": {
+        "en": [
+          "freight",
+          "freight 20%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "freight",
+          "20% of FOB"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.percent_of_base"
+        ],
+        "formula": "actual_freight or 0.20 × FOB",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.insurance_valuation_proxy",
+      "name": "Insurance for valuation (actual / 1.125% FOB)",
+      "kind": "adjustment",
+      "description": "Insurance added for AV.",
+      "aliases": {
+        "en": [
+          "insurance",
+          "1.125%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "insurance",
+          "1.125"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.percent_of_base"
+        ],
+        "formula": "actual_insurance or 0.01125 × FOB",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.landing_charges_legacy",
+      "name": "Landing charges 1% (legacy)",
+      "kind": "informational",
+      "description": "Historical 1% loading/unloading/handling addition to CIF – omitted from 2017; old calculators still add it.",
+      "aliases": {
+        "en": [
+          "landing charges",
+          "1% landing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "landing charges"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "do not add for current BEs; flag",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.bcd",
+      "name": "Basic Customs Duty",
+      "kind": "tax",
+      "description": "Duty on AV per First Schedule rate or exemption/FTA notification.",
+      "aliases": {
+        "en": [
+          "BCD",
+          "basic customs duty",
+          "basic duty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "BCD",
+          "basic customs duty"
+        ],
+        "regex": [
+          "(?i)\\bB\\.?C\\.?D\\b"
+        ],
+        "co_occurs_with": [
+          "fld.import_export_trade.bcd_rate_amt"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "AV × bcd_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Not creditable as GST ITC; cost of goods.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.sws",
+      "name": "Social Welfare Surcharge",
+      "kind": "tax",
+      "description": "10% of aggregate customs duties (BCD); exemptions for some goods.",
+      "aliases": {
+        "en": [
+          "SWS",
+          "social welfare surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "SWS",
+          "social welfare"
+        ],
+        "regex": [
+          "(?i)\\bS\\.?W\\.?S\\b"
+        ],
+        "co_occurs_with": [
+          "fld.import_export_trade.sws_amt"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "BCD × 10% (AIDC usually excluded from SWS base – verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.aidc",
+      "name": "Agriculture Infrastructure & Development Cess",
+      "kind": "tax",
+      "description": "Cess on specified imports (gold, silver, certain agri, fertilisers, etc.) with BCD lowered to compensate.",
+      "aliases": {
+        "en": [
+          "AIDC",
+          "agri infra cess"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "AIDC"
+        ],
+        "regex": [
+          "(?i)\\bA\\.?I\\.?D\\.?C\\b"
+        ],
+        "co_occurs_with": [
+          "fld.import_export_trade.aidc_amt"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "AV × aidc_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Item list/rates revised in Budgets (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.igst_import",
+      "name": "IGST on import of goods",
+      "kind": "tax",
+      "description": "IGST at goods' GST rate on AV + BCD + SWS + AIDC (+ other customs duties as per sec 3(7)/(8) CTA).",
+      "aliases": {
+        "en": [
+          "IGST",
+          "integrated tax",
+          "IGST on import",
+          "additional duty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "IGST"
+        ],
+        "co_occurs_with": [
+          "fld.import_export_trade.igst_import_amt"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "(AV + BCD + SWS + AIDC [+ ADD/SGD?]) × igst_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "notes": "ITC available to importer (BE in ICEGATE flows to GSTR-2B). Whether ADD/safeguard enter the IGST base – verify (sec 3(8) CTA).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.anti_dumping",
+      "name": "Anti-dumping duty",
+      "kind": "tax",
+      "description": "Origin/exporter-specific duty under sec 9A CTA (often USD/MT or % of AV).",
+      "aliases": {
+        "en": [
+          "ADD",
+          "anti dumping duty",
+          "anti-dumping"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "anti dumping",
+          "ADD"
+        ],
+        "co_occurs_with": [
+          "fld.import_export_trade.add_sgd_amt"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_weight"
+        ],
+        "formula": "AV × rate | qty_mt × USD_per_mt × customs_rate | reference-price shortfall",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.safeguard_duty",
+      "name": "Safeguard duty / safeguard QR",
+      "kind": "tax",
+      "description": "Duty under sec 8B CTA on import surges.",
+      "aliases": {
+        "en": [
+          "safeguard duty",
+          "SGD"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "safeguard"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "AV × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.countervailing_duty",
+      "name": "Countervailing duty on subsidised imports (sec 9)",
+      "kind": "tax",
+      "description": "Anti-subsidy duty (distinct from legacy CVD = additional duty, replaced by IGST).",
+      "aliases": {
+        "en": [
+          "CVD",
+          "countervailing duty",
+          "anti-subsidy duty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "countervailing",
+          "anti-subsidy"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "AV × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Legacy 'CVD' on pre-2017 BEs meant additional duty of customs (now IGST).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.compensation_cess_import_legacy",
+      "name": "Compensation cess on import (legacy)",
+      "kind": "tax",
+      "description": "GST compensation cess on imports – abolished for all goods from 1 Feb 2026.",
+      "aliases": {
+        "en": [
+          "compensation cess",
+          "GST cess"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "comp cess",
+          "compensation cess"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "historical only after 1 Feb 2026",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.health_cess_import",
+      "name": "Health cess on medical devices / other customs cesses",
+      "kind": "tax",
+      "description": "Other customs cesses on specified goods (e.g. health cess on medical devices – verify current status).",
+      "aliases": {
+        "en": [
+          "health cess",
+          "customs cess"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "health cess"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "AV × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.be_late_filing_charge",
+      "name": "Late filing charge for bill of entry",
+      "kind": "charge",
+      "description": "Charges for filing BE after the prescribed time (advance/arrival-based deadline, sec 46(3)).",
+      "aliases": {
+        "en": [
+          "late filing charges",
+          "BE late fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late filing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "days_late × rate_per_day (verify slabs)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.customs_interest_penalty",
+      "name": "Customs interest / penalty / redemption fine",
+      "kind": "tax",
+      "description": "Interest on late duty payment, penalties, fines in lieu of confiscation.",
+      "aliases": {
+        "en": [
+          "interest",
+          "penalty",
+          "redemption fine",
+          "RF",
+          "PP"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "interest",
+          "penalty",
+          "redemption fine"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "duty × rate × days/365 | adjudicated",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.high_seas_sale_margin",
+      "name": "High-seas sale price / margin",
+      "kind": "base_value",
+      "description": "Sale of goods in transit before BE filing by transfer of documents; buyer becomes importer.",
+      "aliases": {
+        "en": [
+          "high seas sale",
+          "HSS",
+          "high sea sale commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "high seas",
+          "HSS"
+        ],
+        "regex": [
+          "(?i)high\\s*seas?\\s*sale"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "HSS price = CIF cost + margin; customs AV = HSS price (or CIF + actual commission, legacy 2% loading – verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "outside_scope",
+        "notes": "Schedule III para 8(b): neither supply of goods nor services; IGST paid once at customs by the final buyer.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.merchant_trading_margin",
+      "name": "Merchant trading (third-country) sale",
+      "kind": "base_value",
+      "description": "Goods bought from one foreign country and sold to another without entering India.",
+      "aliases": {
+        "en": [
+          "merchant trade",
+          "MTT",
+          "third country trade"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "merchant trade",
+          "third country"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "sale_fc − purchase_fc",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "outside_scope",
+        "notes": "Schedule III para 7: outside GST; RBI merchanting trade rules (time limits, outlay) – verify.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.merchant_exporter",
+          "role.trader_stockist"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.cha_agency_import",
+      "name": "CHA / customs broker agency charges (import)",
+      "kind": "charge",
+      "description": "Agency fee for BE filing, examination, out-of-charge.",
+      "aliases": {
+        "en": [
+          "CHA charges",
+          "agency charges",
+          "clearing charges",
+          "brokerage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CHA",
+          "agency",
+          "clearing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_container"
+        ],
+        "formula": "fee per BE/container",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996712",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.customs_broker",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.duty_reimbursement_pure_agent",
+      "name": "Duty & govt fees paid on behalf (pure agent)",
+      "kind": "reimbursement",
+      "description": "CHA pays duty/stamp/fees on importer's behalf and recovers at actuals.",
+      "aliases": {
+        "en": [
+          "duty paid on your behalf",
+          "reimbursement",
+          "duty reimbursement"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reimbursement",
+          "on your behalf",
+          "duty paid"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "exact amount paid with challan",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Rule 33 CGST: excluded only if recipient is liable, authorised, separately shown, actual amount, and agent's own supply is separate.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.customs_broker",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.port_cfs_import_charges",
+      "name": "Port / CFS / line local charges (import)",
+      "kind": "charge",
+      "description": "THC, DO, CFS handling, ground rent, scanning, line detention (bill from each provider).",
+      "aliases": {
+        "en": [
+          "CFS charges",
+          "ground rent",
+          "DO charges",
+          "THC",
+          "detention",
+          "scanning"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CFS",
+          "ground rent",
+          "DO",
+          "THC"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_container"
+        ],
+        "formula": "per provider invoice",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "18% supporting services; invoice should be in importer's name to claim ITC.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer",
+          "role.customs_broker",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.import_compliance_fees",
+      "name": "BIS / FSSAI / plant & animal quarantine / drug controller fees",
+      "kind": "reimbursement",
+      "description": "Regulatory testing and NOC fees on imports.",
+      "aliases": {
+        "en": [
+          "FSSAI fee",
+          "PQ fee",
+          "quarantine fee",
+          "BIS fee",
+          "ADC NOC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "FSSAI",
+          "quarantine",
+          "BIS",
+          "NOC"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "as levied",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Govt fees; laboratory testing by private labs 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.remittance_import_charges",
+      "name": "Outward remittance / forex conversion charges",
+      "kind": "charge",
+      "description": "Bank charges and margin for import payment.",
+      "aliases": {
+        "en": [
+          "TT charges",
+          "remittance charges",
+          "SWIFT charges",
+          "forex margin"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TT",
+          "SWIFT",
+          "remittance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.slab"
+        ],
+        "formula": "flat + GST on value of money changing",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.import_services_rcm",
+      "name": "IGST on import of services (RCM)",
+      "kind": "tax",
+      "description": "Importer of services pays IGST under RCM (e.g. foreign consultancy, software, freight forwarding by foreign agent).",
+      "aliases": {
+        "en": [
+          "IGST RCM",
+          "import of services",
+          "reverse charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RCM",
+          "import of service"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "service_value_inr × 18%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "notes": "Sec 5(3) IGST; TDS u/s 195 (it_1961) / s.393(2) (it_2025 – verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.trader_stockist",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.import_export_trade.nepal_bhutan_inr_export",
+      "name": "Export to Nepal/Bhutan against INR",
+      "kind": "base_value",
+      "description": "Goods exported via land customs stations (Raxaul, Sonauli, Jogbani, Jaigaon) with payment in INR.",
+      "aliases": {
+        "en": [
+          "export to Nepal",
+          "export to Bhutan",
+          "INR export",
+          "LCS export"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "Nepal",
+          "Bhutan",
+          "Raxaul",
+          "Jaigaon",
+          "Birgunj",
+          "Phuentsholing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty × INR price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Goods export zero-rated irrespective of currency; export benefits for INR exports subject to FTP conditions; services to Nepal/Bhutan for INR: exemption entry (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.trade_discount",
+    "chg.packing_forwarding",
+    "chg.freight_outward",
+    "chg.insurance_transit",
+    "chg.bank_charges",
+    "chg.documentation_fee",
+    "chg.certification_fee",
+    "chg.testing_inspection",
+    "chg.demurrage",
+    "chg.detention",
+    "chg.reimbursement_pure_agent",
+    "chg.brokerage_commission",
+    "chg.advance_adjusted",
+    "chg.igst",
+    "chg.compensation_cess_legacy",
+    "chg.round_off",
+    "chg.tds_income_tax"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Classify flow",
+      "formula": "export goods / export services / SEZ / deemed / merchant 0.1% / import / HSS / merchanting / Nepal-Bhutan",
+      "output": "flow"
+    },
+    {
+      "step": 2,
+      "name": "Invoice value FC",
+      "formula": "Σ qty × unit_price_fc − discounts + packing (if separately charged)",
+      "output": "invoice_fc"
+    },
+    {
+      "step": 3,
+      "name": "Strip to FOB (export)",
+      "formula": "FOB = invoice − freight (C/D terms) − insurance (CIF/CIP) − destination costs (D terms) − foreign duties (DDP) − commission if paid abroad; EXW: FOB = invoice + inland + origin handling",
+      "output": "fob_fc"
+    },
+    {
+      "step": 4,
+      "name": "Convert export values",
+      "formula": "FOB_INR = FOB_fc × CBIC export rate (SB date); GST value = invoice_fc × CBIC rate on time of supply (goods) / GAAP rate (services)",
+      "output": "fob_inr, taxable_inr"
+    },
+    {
+      "step": 5,
+      "name": "Export tax",
+      "formula": "LUT → 0; IGST route → taxable_inr × goods rate (refund via SB); merchant supply → 0.1%",
+      "output": "export_tax"
+    },
+    {
+      "step": 6,
+      "name": "Incentives",
+      "formula": "RoDTEP = min(FOB_INR × rate, qty × cap); RoSCTL similarly; drawback = min(FOB_INR × AIR%, cap)",
+      "output": "incentives"
+    },
+    {
+      "step": 7,
+      "name": "Realisation",
+      "formula": "INR realised = FC credited × bank rate; forex diff = INR realised − INR booked; BRC links SB",
+      "output": "realisation"
+    },
+    {
+      "step": 8,
+      "name": "Build CIF (import)",
+      "formula": "CIF_fc = FOB + freight(actual | 20% FOB; air capped 20% FOB – verify) + insurance(actual | 1.125% FOB) + rule-10 additions (royalty, commissions, assists); EXW contract: + foreign inland & loading",
+      "output": "cif_fc"
+    },
+    {
+      "step": 9,
+      "name": "Assessable value",
+      "formula": "AV = CIF_fc × CBIC import rate on BE filing date (no 1% landing charge)",
+      "output": "av_inr"
+    },
+    {
+      "step": 10,
+      "name": "BCD",
+      "formula": "AV × BCD rate (tariff or exemption/FTA notification)",
+      "output": "bcd"
+    },
+    {
+      "step": 11,
+      "name": "SWS & AIDC",
+      "formula": "SWS = BCD × 10% (unless exempt); AIDC = AV × rate where notified",
+      "output": "sws, aidc"
+    },
+    {
+      "step": 12,
+      "name": "Trade remedies",
+      "formula": "ADD / safeguard / anti-subsidy per notification (ad valorem or specific)",
+      "output": "add"
+    },
+    {
+      "step": 13,
+      "name": "IGST on import",
+      "formula": "(AV + BCD + SWS + AIDC [+ ADD/SGD as per law – verify]) × goods rate",
+      "output": "igst_import"
+    },
+    {
+      "step": 14,
+      "name": "Total duty",
+      "formula": "BCD + SWS + AIDC + ADD + IGST (+ late filing/interest)",
+      "output": "duty_payable"
+    },
+    {
+      "step": 15,
+      "name": "Landed cost",
+      "formula": "AV + non-creditable duties + port/CFS/CHA (net of creditable GST) + inland freight; IGST import → ITC",
+      "output": "landed_cost"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.proforma_invoice",
+      "when": "Quotation / advance payment / LC opening",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.export_invoice",
+      "when": "Every export of goods/services; Rule-46 legend, LUT ARN or IGST",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.commercial_invoice",
+      "when": "Customs/commercial copy for buyer and bank; may differ in format from GST export invoice",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "Every physical export/import",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.shipping_bill",
+      "when": "Export customs declaration (SB no., date, port code, LEO)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "Import customs declaration (home consumption / warehousing / ex-bond)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_lading_master",
+      "when": "Sea shipments (line BL)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_lading_house",
+      "when": "NVOCC/forwarder BL",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.sea_waybill",
+      "when": "Non-negotiable sea transport doc",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.airway_bill_master",
+      "when": "Air shipments (airline)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.airway_bill_house",
+      "when": "Air consol (forwarder)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_order",
+      "when": "Import cargo release by line/forwarder",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.certificate_of_origin",
+      "when": "Preferential (FTA) or non-preferential",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.letter_of_credit",
+      "when": "LC-backed trades",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.insurance_policy",
+      "when": "CIF/CIP or importer's marine policy",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ebrc",
+      "when": "After export realisation (DGFT eBRC)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "Movement to port/ICD/LCS; imports from port to premises",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "Road leg factory–port/ICD/LCS",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.sez_invoice",
+      "when": "Supplies to SEZ unit/developer",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Deemed export / 0.1% merchant supply / domestic resale of imports",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "Inspection, phyto, EIC health certificates",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "Price revision upward on export/import",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "Export claims/discount after shipment",
+      "mandatory": false
+    }
+  ],
+  "document_flows": [
+    {
+      "name": "Export of goods by sea (LUT)",
+      "flow": [
+        "doc.proforma_invoice",
+        "doc.export_invoice",
+        "doc.packing_list",
+        "doc.e_way_bill",
+        "doc.shipping_bill",
+        "doc.bill_of_lading_master",
+        "doc.certificate_of_origin",
+        "doc.ebrc"
+      ],
+      "notes": "LEO → EGM → drawback/RoDTEP credit; realisation → eBRC"
+    },
+    {
+      "name": "Import by sea (home consumption)",
+      "flow": [
+        "doc.purchase_order",
+        "doc.commercial_invoice",
+        "doc.packing_list",
+        "doc.bill_of_lading_master",
+        "doc.bill_of_entry",
+        "doc.delivery_order",
+        "doc.e_way_bill"
+      ],
+      "notes": "IGM → BE (advance) → duty payment → out of charge → DO → CFS gate-out"
+    },
+    {
+      "name": "Merchant export with 0.1% purchase",
+      "flow": [
+        "doc.purchase_order",
+        "doc.tax_invoice",
+        "doc.e_way_bill",
+        "doc.export_invoice",
+        "doc.shipping_bill",
+        "doc.ebrc"
+      ]
+    },
+    {
+      "name": "High-seas sale",
+      "flow": [
+        "doc.commercial_invoice",
+        "doc.bill_of_lading_master",
+        "doc.bill_of_entry"
+      ],
+      "notes": "HSS agreement + endorsed BL; BE filed by buyer"
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.igst",
+      "when": "Exports on payment of IGST, SEZ supplies (with payment), import of services (RCM)",
+      "notes": "Always IGST for zero-rated supplies"
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "Imports",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.sws",
+      "when": "Imports",
+      "notes": "10% of BCD"
+    },
+    {
+      "tax": "tax.customs.aidc",
+      "when": "Notified imports",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "Imports of goods",
+      "notes": "Creditable"
+    },
+    {
+      "tax": "tax.customs.anti_dumping",
+      "when": "Notified origin/exporters",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.safeguard",
+      "when": "Notified goods",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.cvd",
+      "when": "Anti-subsidy duty (or legacy additional duty on old BEs)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.export_duty",
+      "when": "Notified exports",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.compensation_cess",
+      "when": "Legacy only – abolished for all goods from 1 Feb 2026",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "Import of services; GTA leg to port",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Payments to non-residents for services (195 → 2025 Act s.393 – verify); resident CHA/forwarder 194C/194J",
+      "notes": ""
+    },
+    {
+      "tax": "tax.foreign.vat",
+      "when": "DDP destination VAT borne by Indian exporter",
+      "notes": "Outside Indian tax"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.import_export_trade.iec",
+      "name": "IEC registration & annual update",
+      "applies_when": "Any import/export (except notified exemptions)",
+      "detail": "DGFT IEC (PAN-based); update details annually between April–June or IEC is de-activated (verify window).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.import_export_trade.lut",
+      "name": "LUT for zero-rated supplies",
+      "applies_when": "Export/SEZ supply without IGST",
+      "detail": "Form GST RFD-11 for each FY before first such supply; quote ARN on invoices.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.import_export_trade.export_time_limit",
+      "name": "Time limit to export / realise",
+      "applies_when": "Goods invoiced under LUT",
+      "detail": "Goods to be exported within 3 months of invoice (extendable) and services' payment realised within RBI period, else IGST with interest (rule 96A).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.import_export_trade.igst_refund_sb",
+      "name": "IGST refund through shipping bill",
+      "applies_when": "Export on payment of IGST",
+      "detail": "SB is the refund application once EGM filed and GSTR-1/3B match; errors (SB005, SB006 etc.) block refunds.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.import_export_trade.realisation_fema",
+      "name": "Export realisation & EDPMS/IDPMS",
+      "applies_when": "Every export/import with foreign payment",
+      "detail": "Realise export proceeds within the RBI-prescribed period (9 months generally; verify current regulation); bank reports in EDPMS; import payments tracked in IDPMS; eBRC from DGFT.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.import_export_trade.icegate_ad_code",
+      "name": "ICEGATE registration & AD code",
+      "applies_when": "Exporters/importers",
+      "detail": "Register AD code at each port; bank account validation (PFMS) for drawback/IGST refunds.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.import_export_trade.advance_be",
+      "name": "Bill of entry filing timeline",
+      "applies_when": "All imports",
+      "detail": "BE to be filed before end of day preceding arrival (advance) or within prescribed time; late filing charges (verify current rule).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.import_export_trade.carotar",
+      "name": "CAROTAR 2020 – preferential origin",
+      "applies_when": "Claiming FTA concessional duty",
+      "detail": "Importer must possess origin information and certificate; customs may verify.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.import_export_trade.aa_epcg",
+      "name": "Advance Authorisation / EPCG obligations",
+      "applies_when": "Duty-free imports under FTP schemes",
+      "detail": "AA: export obligation (typically 18 months – verify); EPCG: EO 6× duty saved over 6 years (verify FTP 2023 paras); bond/BG with customs.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.import_export_trade.product_regs",
+      "name": "Import product regulations",
+      "applies_when": "Notified goods",
+      "detail": "BIS CRS/QCOs, FSSAI import clearance, plant quarantine, legal metrology labelling, EPR registration for plastics/e-waste/batteries.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.import_export_trade.rcmc",
+      "name": "RCMC from EPC",
+      "applies_when": "Claiming FTP benefits",
+      "detail": "Registration-cum-membership certificate from the relevant export promotion council.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.import_export_trade.hsn_8digit",
+      "name": "8-digit HSN on export/import documents",
+      "applies_when": "Exports/imports",
+      "detail": "SB/BE and export invoices use 8-digit ITC(HS).",
+      "confidence": "common_practice"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Home-based seller exporting handicrafts/jewellery via courier CSB-V or India Post DNK, marketplace payouts as realisation; single-page export invoice in USD with LUT legend made in a free invoicing app; border traders at Raxaul/Jaigaon export to Nepal/Bhutan with INR invoices and a CHA at the LCS.",
+    "scale.micro": "Merchant exporter or small importer relying fully on CHA/forwarder: Tally export invoice, CHA files SB/BE, LUT filed annually, IGST-route refunds, drawback AIR; landed cost worked in Excel from CHA debit note (duty + CFS + DO + agency).",
+    "scale.small": "Manufacturer-exporter with EPC membership, AA licences, RoDTEP e-scrips sold to importers at discount; forex in packing-credit loans; GST refund reconciliations (SB vs GSTR-1).",
+    "scale.medium": "ERP-driven exports/imports to multiple ports, LC/DA terms, forward-contract hedging; e-Sanchit uploads; IDPMS/EDPMS reconciliation; AEO-T1 for faster clearance; landed-cost accounting with customs rate.",
+    "scale.large": "EOU/SEZ units, multiple GSTINs, AEO-T2/T3, direct port delivery, self-filed SB/BE via ICEGATE APIs; transfer pricing on related-party imports (SVB); centralised refund cell.",
+    "scale.enterprise_listed": "Global trade management (SAP GTS-type), FTA utilisation & CAROTAR files, SVB valuation, hedge accounting under Ind AS 109, export incentive accrual policies, segment disclosure of export revenue; group merchanting via IFSC (GIFT City) entities."
+  },
+  "role_variations": {
+    "role.exporter": "Issues export invoice (LUT or IGST), files SB via CHA, claims incentives, realises proceeds, obtains eBRC.",
+    "role.merchant_exporter": "Buys at 0.1% within 90-day export window; must ship directly from supplier to port/ICD/registered warehouse.",
+    "role.importer": "Files BE, pays duty, takes IGST credit; resells with domestic GST; may sell on high seas before BE.",
+    "role.manufacturer": "Supplies as deemed export to AA/EPCG/EOU or to merchant exporters at 0.1%; claims ITC refund if inverted.",
+    "role.customs_broker": "Licensed under CBLR 2018; bills agency fee 18% + pure-agent reimbursements; files SB/BE.",
+    "role.freight_forwarder": "Arranges main carriage; issues HBL/HAWB; bills freight and local charges.",
+    "role.commission_agent": "Indian indenting agent of foreign supplier: commission taxable at 18% as intermediary (POS = agent's location).",
+    "role.trader_stockist": "High-seas seller or merchanting trader – outside GST.",
+    "role.service_provider": "Service exporter under LUT; FIRC/FIRA evidence.",
+    "role.ecommerce_seller": "Courier/postal exports with marketplace settlement."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "JNPT/Nhava Sheva (INNSA1), Mumbai port, Mumbai air cargo (INBOM4), SEEPZ SEZ; largest container gateway; Bhiwandi bonded/FTWZ.",
+      "terms": [
+        "INNSA1",
+        "INBOM4"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Mundra (INMUN1), Kandla/Deendayal (INIXY1), Pipavav, Hazira; GIFT City IFSC for merchanting/aircraft leasing; Rajkot/Morbi ceramics & engineering exports.",
+      "terms": [
+        "INMUN1",
+        "GIFT IFSC"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Chennai (INMAA1), Kattupalli, Tuticorin/VOC; Tiruppur knitwear (RoSCTL), Karur made-ups, Ambur leather.",
+      "terms": [
+        "INMAA1",
+        "INTUT1"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Cochin/Vallarpadam ICTT; spices, seafood (EIC health certificates), coir exports.",
+      "terms": [
+        "INCOK1"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru air cargo (BLR), New Mangalore port, ICD Whitefield; IT services exporters (LUT, FIRA).",
+      "terms": [
+        "INBLR4",
+        "INNML1"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "ICD Tughlakabad (INTKD6), Patparganj; IGI air cargo (INDEL4).",
+      "terms": [
+        "INTKD6",
+        "INDEL4"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "ICD Garhi Harsaru, Panipat home-textile exports, Gurugram service exporters.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "ICD Dadri, Moradabad brassware, Bhadohi-Mirzapur carpets, Agra leather/footwear, Kanpur leather; Sonauli LCS (Nepal).",
+      "terms": [
+        "Sonauli LCS"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "ICD Ludhiana (hosiery, bicycle parts, hand tools – Jalandhar sports goods); Attari ICP (Pakistan trade suspended; Afghan transit – verify).",
+      "terms": [
+        "Attari ICP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Jaipur gems & jewellery (SEZ Sitapura), ICD Kanakpura; Jodhpur handicrafts/furniture exports.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata/Haldia ports, Petrapole ICP (Bangladesh), Jaigaon/Hasimara (Bhutan); tea exports.",
+      "terms": [
+        "Petrapole",
+        "Jaigaon"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Raxaul (Birgunj) and Jogbani LCS – Nepal exports in INR; ICP Raxaul.",
+      "terms": [
+        "Raxaul",
+        "Birgunj"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Sutarkandi and Karimganj LCS (Bangladesh); tea exports via Kolkata.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.ML",
+      "detail": "Dawki LCS (Bangladesh) – coal/limestone/stone trade.",
+      "terms": [
+        "Dawki"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Akhaura ICP (Bangladesh).",
+      "terms": [
+        "Akhaura ICP"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "Zokhawthar LCS (Myanmar) – border trade.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MN",
+      "detail": "Moreh ICP (Myanmar) – border trade (subject to security restrictions – verify).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Nathu La border trade with Tibet (seasonal; suspended periods – verify).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AR",
+      "detail": "No operational trade route for goods (verify).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Cross-LoC trade suspended since 2019 (verify); exports via Delhi/Mundra.",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Visakhapatnam, Krishnapatnam, Gangavaram ports; aqua/shrimp exports.",
+      "terms": [
+        "INVTZ1"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad air cargo – pharma exports (cold chain); IT services exports.",
+      "terms": [
+        "INHYD4"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Paradip port – iron ore/aluminium; export duty on some ores (verify).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Mormugao port – iron ore exports (export duty depends on Fe grade – verify).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Iron ore/steel exports via Vizag; ICD Raipur.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Mica/ore; ICD exports via Kolkata.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "ICD Pithampur/Indore (pharma, soya meal exports).",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Exports via ICD Dadri/Moradabad from SIDCUL units.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Baddi pharma exports via Delhi air/ICD.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CH",
+      "detail": "Exports via Ludhiana/Delhi ICD.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AN",
+      "detail": "Port Blair – limited direct trade.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.LD",
+      "detail": "Minimal – fish/coconut via Kochi.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PY",
+      "detail": "Exports via Chennai; Karaikal port.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DH",
+      "detail": "Silvassa/Daman units export via JNPT.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.LA",
+      "detail": "No international trade route.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.FX",
+      "detail": "Foreign party state code 96 for place of supply outside India on GST returns.",
+      "terms": [
+        "96"
+      ],
+      "confidence": "statutory"
+    },
+    {
+      "state": "state.OT",
+      "detail": "Other Territory (code 97): offshore installations / continental shelf – supplies treated per IGST rules.",
+      "terms": [
+        "97"
+      ],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "nirat / niryat",
+      "lang": "hi_latn",
+      "means": "vert.import_export_trade",
+      "note": "export"
+    },
+    {
+      "term": "aayat",
+      "lang": "hi_latn",
+      "means": "vert.import_export_trade",
+      "note": "import"
+    },
+    {
+      "term": "C&F / CNF",
+      "lang": "en",
+      "means": "fld.import_export_trade.incoterm",
+      "note": "= CFR"
+    },
+    {
+      "term": "FOB",
+      "lang": "en",
+      "means": "chg.import_export_trade.fob_value"
+    },
+    {
+      "term": "CIF",
+      "lang": "en",
+      "means": "chg.import_export_trade.assessable_value"
+    },
+    {
+      "term": "SB",
+      "lang": "en",
+      "means": "doc.shipping_bill"
+    },
+    {
+      "term": "BE / B/E",
+      "lang": "en",
+      "means": "doc.bill_of_entry"
+    },
+    {
+      "term": "BRC",
+      "lang": "en",
+      "means": "doc.ebrc"
+    },
+    {
+      "term": "DBK",
+      "lang": "en",
+      "means": "chg.import_export_trade.duty_drawback"
+    },
+    {
+      "term": "scrip",
+      "lang": "en",
+      "means": "chg.import_export_trade.rodtep_credit"
+    },
+    {
+      "term": "high sea sale / HSS",
+      "lang": "en",
+      "means": "chg.import_export_trade.high_seas_sale_margin"
+    },
+    {
+      "term": "seema shulk",
+      "lang": "hi_latn",
+      "means": "chg.import_export_trade.bcd",
+      "note": "customs duty"
+    },
+    {
+      "term": "kastam duty",
+      "lang": "hi_latn",
+      "means": "chg.import_export_trade.bcd"
+    },
+    {
+      "term": "CHA kharcha",
+      "lang": "hi_latn",
+      "means": "chg.import_export_trade.cha_agency_import"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "supply meant for export",
+      "under LUT",
+      "LUT ARN",
+      "shipping bill no",
+      "LEO date",
+      "bill of entry",
+      "IEC",
+      "FOB value",
+      "port of loading",
+      "incoterm",
+      "RoDTEP",
+      "drawback",
+      "BCD",
+      "SWS",
+      "assessable value",
+      "high seas sale",
+      "SEZ authorised operations"
+    ],
+    "medium": [
+      "USD",
+      "EUR",
+      "exchange rate",
+      "country of origin",
+      "notify party",
+      "HS code",
+      "AD code",
+      "eBRC",
+      "FIRC",
+      "packing list",
+      "LC No"
+    ],
+    "weak": [
+      "export",
+      "import",
+      "overseas",
+      "container"
+    ],
+    "hsn_prefixes": [
+      "996712",
+      "996713",
+      "996521",
+      "996531"
+    ],
+    "units": [
+      "unit.kilogram",
+      "unit.piece",
+      "unit.metric_ton",
+      "unit.container_20",
+      "unit.container_40"
+    ],
+    "regex": {
+      "incoterm": "\\b(EXW|FCA|FAS|FOB|CFR|CNF|C&F|CIF|CPT|CIP|DAP|DPU|DDP|DAT)\\b",
+      "shipping_bill": "(?i)(?:S\\.?/?B\\.?|shipping\\s*bill)\\s*(?:no\\.?)?\\s*[:\\-]?\\s*(\\d{7})",
+      "bill_of_entry": "(?i)(?:B\\.?/?E\\.?|bill\\s*of\\s*entry)\\s*(?:no\\.?)?\\s*[:\\-]?\\s*(\\d{7})",
+      "iec": "(?i)I\\.?E\\.?C\\.?\\s*(?:code|no\\.?)?\\s*[:\\-]?\\s*([A-Z0-9]{10})",
+      "port_code": "\\bIN[A-Z]{3}[1-6]\\b",
+      "lut_arn": "\\bAD\\d{2}\\d{4}\\d{6,7}[0-9A-Z]\\b",
+      "currency_amount": "\\b(USD|EUR|GBP|AED|JPY|CNY|SGD)\\s?[\\d,]+(?:\\.\\d{2})?",
+      "itc_hs8": "\\b\\d{8}\\b"
+    },
+    "negative": [
+      "intra-state",
+      "local sale",
+      "CGST",
+      "SGST"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.import_export_trade.cif_identity",
+      "check": "CIF = FOB + freight + insurance (in FC), ±0.01",
+      "severity": "error"
+    },
+    {
+      "id": "rule.import_export_trade.fob_from_incoterm",
+      "check": "FOB(SB) = invoice − freight (CFR/CIF/CPT/CIP/DAP/DPU/DDP) − insurance (CIF/CIP) − destination costs/duties (D-terms); EXW: FOB = invoice + inland + origin charges",
+      "severity": "error"
+    },
+    {
+      "id": "rule.import_export_trade.av_calc",
+      "check": "AV_INR = CIF_FC × customs_import_rate(BE date) ± ₹1; freight proxy 20% FOB and insurance 1.125% FOB only when actuals not ascertainable",
+      "severity": "error"
+    },
+    {
+      "id": "rule.import_export_trade.bcd_sws_igst",
+      "check": "BCD = AV × rate; SWS = BCD × 10% (unless exempt); IGST = (AV + BCD + SWS + AIDC) × rate",
+      "severity": "error"
+    },
+    {
+      "id": "rule.import_export_trade.lut_legend",
+      "check": "If IGST = 0 on export/SEZ invoice → LUT ARN and Rule-46 'without payment' legend present",
+      "severity": "error"
+    },
+    {
+      "id": "rule.import_export_trade.igst_legend",
+      "check": "If IGST > 0 on export invoice → 'on payment of integrated tax' legend; IGST = taxable × goods rate",
+      "severity": "error"
+    },
+    {
+      "id": "rule.import_export_trade.export_igst_type",
+      "check": "Exports and SEZ supplies are inter-state: IGST only, never CGST/SGST",
+      "severity": "error"
+    },
+    {
+      "id": "rule.import_export_trade.merchant_rate",
+      "check": "0.1% supply: rate exactly 0.1% (0.05+0.05 or IGST 0.1) and merchant exporter GSTIN + EPC registration noted",
+      "severity": "error"
+    },
+    {
+      "id": "rule.import_export_trade.currency_conversion",
+      "check": "Goods: INR value = FC × CBIC rate on time of supply (rule 34); services: GAAP/RBI rate",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.import_export_trade.leo_after_sb",
+      "check": "LEO date ≥ SB date; SB date ≥ invoice date",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.import_export_trade.rodtep_cap",
+      "check": "RoDTEP = min(FOB_INR × rate, qty × cap)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.import_export_trade.realisation_match",
+      "check": "BRC realised FC + bank charges + declared commission/discount ≈ invoice FC",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.import_export_trade.hss_no_gst",
+      "check": "High-seas sale invoice carries no GST; BE in buyer's name",
+      "severity": "error"
+    },
+    {
+      "id": "rule.import_export_trade.landing_charges_flag",
+      "check": "No 1% landing charge in AV for BEs after 2017",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.import_export_trade.hsn_8",
+      "check": "ITC(HS) 8 digits on SB/BE lines",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Tiruppur knitwear export under LUT, FOB Tuticorin, with drawback & RoSCTL",
+      "scale": "scale.small",
+      "state": "state.TN",
+      "header": {
+        "invoice_category": "export_goods_lut",
+        "invoice_no": "EXP/26-27/118",
+        "lut_arn": "AD3303260001234",
+        "incoterm": "FOB Tuticorin",
+        "currency": "USD",
+        "customs_export_rate": 87.5,
+        "port_code": "INTUT1",
+        "shipping_bill_no": "4512378",
+        "legend": "SUPPLY MEANT FOR EXPORT UNDER LETTER OF UNDERTAKING WITHOUT PAYMENT OF INTEGRATED TAX"
+      },
+      "lines": [
+        {
+          "desc": "Men's cotton knitted T-shirts (6109 10 00)",
+          "qty": 10000,
+          "unit_price_usd": 2.5,
+          "amount_usd": 25000
+        }
+      ],
+      "totals": {
+        "fob_usd": 25000,
+        "fob_inr": 2187500,
+        "igst": 0,
+        "drawback_illustrative_2pct": 43750,
+        "rosctl_illustrative_5pct": 109375,
+        "booked_inr_at_customs_rate": 2187500,
+        "realised_usd_after_foreign_bank_charges": 24960,
+        "bank_rate": 88.1,
+        "inr_realised": 2198976,
+        "forex_gain": 15000,
+        "foreign_bank_charges_inr": 3524
+      },
+      "notes": "Drawback and RoSCTL rates are illustrative – take actual schedule rates/caps. Booked ₹21,87,500 (USD 25,000 × 87.50); forex gain = 25,000 × (88.10 − 87.50) = ₹15,000; foreign bank charges USD 40 × 88.10 = ₹3,524; credited 21,87,500 + 15,000 − 3,524 = ₹21,98,976. eBRC shows USD 24,960 realised."
+    },
+    {
+      "title": "Rajkot engineering export CIF Rotterdam on payment of IGST (refund route)",
+      "scale": "scale.medium",
+      "state": "state.GJ",
+      "header": {
+        "invoice_category": "export_goods_igst_paid",
+        "incoterm": "CIF Rotterdam",
+        "currency": "EUR",
+        "customs_export_rate": 102.0,
+        "port_code": "INMUN1",
+        "legend": "SUPPLY MEANT FOR EXPORT ON PAYMENT OF INTEGRATED TAX"
+      },
+      "lines": [
+        {
+          "desc": "Brass fittings (7412 20 19)",
+          "amount_eur": 37600,
+          "component": "goods (FOB)"
+        },
+        {
+          "desc": "Ocean freight",
+          "amount_eur": 2200
+        },
+        {
+          "desc": "Marine insurance",
+          "amount_eur": 200
+        }
+      ],
+      "totals": {
+        "invoice_eur": 40000,
+        "taxable_value_inr": 4080000,
+        "igst_18pct": 734400,
+        "invoice_total_inr": 4814400,
+        "sb_fob_inr": 3835200,
+        "rodtep_illustrative_1pct": 38352
+      },
+      "notes": "IGST on full transaction value (CIF) – refunded automatically after EGM if GSTR-1 table 6A matches (verify value used for refund). FOB on SB = 40,000 − 2,200 − 200 = EUR 37,600."
+    },
+    {
+      "title": "Supply to merchant exporter at 0.1% – Pune manufacturer to Mumbai exporter",
+      "scale": "scale.micro",
+      "state": "state.MH",
+      "header": {
+        "invoice_category": "merchant_export_0_1pct",
+        "supplier_gstin": "27…",
+        "recipient_gstin": "27… (merchant exporter, EPC registered)",
+        "export_deadline": "within 90 days of invoice"
+      },
+      "lines": [
+        {
+          "desc": "Auto components (8708 99 00)",
+          "qty": 5000,
+          "rate": 200,
+          "amount": 1000000
+        }
+      ],
+      "totals": {
+        "taxable_value": 1000000,
+        "cgst_0_05": 500,
+        "sgst_0_05": 500,
+        "invoice_total": 1001000
+      },
+      "notes": "Goods to move directly to JNPT; merchant exporter's SB must quote supplier GSTIN + invoice. If export not within 90 days the supplier's concession is lost (pay differential with interest)."
+    },
+    {
+      "title": "Import of machinery parts by Delhi trader – CIF, BE at ICD Tughlakabad with CHA bill",
+      "scale": "scale.small",
+      "state": "state.DL",
+      "header": {
+        "invoice_category": "import_purchase",
+        "incoterm": "CIF Nhava Sheva / ICD TKD",
+        "currency": "USD",
+        "customs_import_rate_illustrative": 88.0,
+        "bill_of_entry_no": "6234517",
+        "port_code": "INTKD6"
+      },
+      "lines": [
+        {
+          "charge": "chg.import_export_trade.assessable_value",
+          "desc": "CIF USD 20,000 × 88.00",
+          "amount": 1760000
+        },
+        {
+          "charge": "chg.import_export_trade.bcd",
+          "desc": "10% of AV",
+          "amount": 176000
+        },
+        {
+          "charge": "chg.import_export_trade.sws",
+          "desc": "10% of BCD",
+          "amount": 17600
+        },
+        {
+          "charge": "chg.import_export_trade.igst_import",
+          "desc": "18% × (17,60,000 + 1,76,000 + 17,600 = 19,53,600)",
+          "amount": 351648
+        },
+        {
+          "charge": "chg.import_export_trade.cha_agency_import",
+          "desc": "Agency fee ₹5,000 + 18% GST",
+          "amount": 5900
+        },
+        {
+          "charge": "chg.import_export_trade.port_cfs_import_charges",
+          "desc": "CFS/ICD handling & DO ₹24,500 + 18% GST (invoices in importer's name)",
+          "amount": 28910
+        }
+      ],
+      "totals": {
+        "total_customs_duty": 545248,
+        "non_creditable_duty": 193600,
+        "creditable_igst_import": 351648,
+        "creditable_gst_on_services": 5310,
+        "landed_cost_excl_credits": 1983100
+      },
+      "notes": "Landed cost = AV 17,60,000 + BCD+SWS 1,93,600 + CHA 5,000 + CFS 24,500 = ₹19,83,100 (IGST and GST on services taken as ITC). Rates illustrative; take tariff/notification rate for the CTH."
+    },
+    {
+      "title": "Raxaul border trader – FMCG export to Birgunj (Nepal) against INR, LUT",
+      "scale": "scale.nano",
+      "state": "state.BR",
+      "header": {
+        "invoice_category": "nepal_bhutan_inr_export",
+        "currency": "INR",
+        "lut_arn": "AD1004260004321",
+        "port_code": "Raxaul LCS (verify code)",
+        "transport": "truck via LCS; e-way bill from Raxaul godown to LCS"
+      },
+      "lines": [
+        {
+          "desc": "Biscuits (1905 31 00) 400 cartons × ₹800",
+          "amount": 320000
+        }
+      ],
+      "totals": {
+        "invoice_value_inr": 320000,
+        "igst": 0,
+        "cha_fee_at_lcs": 1500,
+        "gst_on_cha_fee_18pct": 270
+      },
+      "notes": "Zero-rated export of goods though paid in INR through banking channel; handwritten-style invoice from a small trader is acceptable if Rule-46 particulars and LUT legend present. Incentive eligibility for INR exports – verify."
+    },
+    {
+      "title": "High-seas sale by Mumbai importer before BE",
+      "scale": "scale.small",
+      "state": "state.MH",
+      "header": {
+        "invoice_category": "high_seas_sale",
+        "currency": "USD",
+        "bl_endorsed_to_buyer": true
+      },
+      "lines": [
+        {
+          "charge": "chg.import_export_trade.high_seas_sale_margin",
+          "desc": "Steel coils, CIF cost USD 50,000 sold at USD 51,000",
+          "amount_usd": 51000
+        }
+      ],
+      "totals": {
+        "gst_on_hss_invoice": 0,
+        "buyer_av_basis_usd": 51000
+      },
+      "notes": "Schedule III para 8(b) – no GST on HSS; buyer files BE, AV on HSS price (legacy 2% commission loading practice – verify), pays BCD/SWS/IGST and takes ITC."
+    }
+  ],
+  "edge_cases": [
+    "Export invoice in USD but GST return needs INR: goods → CBIC customs rate on time of supply (rule 34); mismatches with bank rate are forex differences, not tax differences.",
+    "Exporter on IGST route who also claims drawback at higher (customs+central excise) rate may face refund blocks – check current conditions (verify).",
+    "CIF export invoice: SB FOB must exclude freight/insurance; GST taxable value is the invoice (transaction) value – two different INR bases on the same shipment.",
+    "Goods not exported within 3 months of LUT invoice → pay IGST with 18% interest; refund back when exported later.",
+    "SEZ unit in the same state as supplier: still IGST (sec 7(5)(b)); CGST/SGST charged by mistake → re-issue.",
+    "Imports on FOB terms with freight not ascertainable: 20% of FOB proxy; air freight above 20% of FOB capped (verify); 1% landing charges no longer added.",
+    "Deemed exports (supplies to AA/EPCG/EOU) carry GST at normal rate – not zero-rated – with refund available; 0.1% merchant-export concession is a separate route with 90-day condition.",
+    "High-seas sale and merchanting trade appear as invoices without GST – classify as outside scope, not as unregistered/composition bills.",
+    "Commission paid by a foreign supplier to its Indian agent: intermediary, POS India → 18% GST, not export of service.",
+    "Exports to Nepal/Bhutan billed in INR remain zero-rated for goods; services to Nepal/Bhutan for INR have special exemption treatment (verify).",
+    "Compensation cess on imports: abolished for all goods from 1 Feb 2026 – any cess line on newer BEs is an error (check for other cesses such as AIDC/health cess instead).",
+    "Bill of entry filed after deadline attracts late filing charges – non-GST, part of landed cost.",
+    "Advance received in FC before export (P0103) – no GST on advance for goods; for export of services under LUT no tax.",
+    "Short realisation (buyer discount after shipment) must be regularised in EDPMS and may affect incentive (RoDTEP/drawback recovery on non-realisation)."
+  ],
+  "related_verticals": [
+    "vert.ocean_shipping_freight_forwarding",
+    "vert.air_freight_cargo",
+    "vert.courier_express_parcel",
+    "vert.road_transport_gta",
+    "vert.rail_freight_multimodal",
+    "vert.warehousing_cold_storage_3pl",
+    "vert.textiles_apparel",
+    "vert.jewellery_bullion",
+    "vert.industrial_machinery_spares",
+    "vert.chemicals_plastics_packaging",
+    "vert.it_software_saas",
+    "vert.professional_services",
+    "vert.ecommerce_marketplace_seller",
+    "vert.steel_metals_scrap"
+  ],
+  "sources_to_verify": [
+    "CGST Rules rule 46 (legends), rule 34 (exchange rate), rule 89/96/96A (refunds, LUT export time limits)",
+    "IGST Act sec 2(5)/2(6) (export of goods/services), sec 7(5), sec 13, sec 16 (zero-rating)",
+    "Notification 40/2017-CT(R) & 41/2017-IT(R) – 0.1% merchant export supplies",
+    "Notification 48/2017-CT – deemed exports",
+    "CGST Act Schedule III paras 7 and 8 (merchanting, high-seas sale, warehoused goods)",
+    "Customs Valuation (Determination of Value of Imported Goods) Rules 2007 rule 10 – freight/insurance proxies, air freight cap, landing charges omission",
+    "CBIC fortnightly customs exchange-rate notifications",
+    "Customs Tariff Act sec 3(7)/(8) (IGST base), sec 8B, 9, 9A",
+    "Finance Act / Budget 2026-27 changes to BCD, AIDC, SWS exemptions",
+    "Foreign Trade Policy 2023 & Handbook of Procedures – AA, EPCG, deemed exports, RoDTEP/RoSCTL validity, eBRC",
+    "RBI Master Direction – Export of Goods & Services (realisation period), merchanting trade rules, INR settlement",
+    "CAROTAR 2020",
+    "Income-tax Act 2025 section 393 – payments to non-residents (195 equivalent)"
+  ]
+}

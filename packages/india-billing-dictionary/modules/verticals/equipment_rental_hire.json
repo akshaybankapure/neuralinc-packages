@@ -1,0 +1,5421 @@
+{
+  "id": "vert.equipment_rental_hire",
+  "name": "Equipment rental and hire (cranes, earthmovers, scaffolding, DG sets, tents, vehicles, farm machinery, AV)",
+  "sector": "services",
+  "summary": "Renting movable equipment with or without operator: billed by hour-meter, shift, day, month (with minimum guaranteed hours and overtime), km, trip, sq ft, piece-day, acre or event. GST follows the rate of the goods rented (mostly 18%); passenger vehicle hire with fuel 5% (no ITC) or 18% (ITC) with RCM to body corporates; agri machinery hire exempt; hire to GTA exempt. Ancillaries - mobilisation, operator batta, night halt, diesel (wet hire), transport, erection, loss/damage recovery - are part of the composite rental value. Village owner-operators bill on a handwritten slip; fleet companies bill monthly from log sheets with TDS 194I/194C.",
+  "subsegments": [
+    {
+      "id": "vert.equipment_rental_hire.cranes",
+      "name": "Crane hire (hydra/pick-and-carry, truck-mounted, crawler, tower cranes)",
+      "notes": "Billed per hour, per 8/10/12-hour shift, per day or per month with minimum guaranteed hours; operator usually supplied by owner.",
+      "billing_specifics": [
+        "Monthly rate for 200/208/260 hours (8 h x 26 days common); overtime = monthly rate / guaranteed hours x extra hours, sometimes at 1.0-1.25x",
+        "Mobilisation and demobilisation billed flat or per km (trailer for crawlers, self-driven for hydra/truck cranes)",
+        "Operator + helper (khalasi/rigger) batta per day; food & stay by hirer or billed",
+        "Diesel: 'dry rate' (diesel by hirer) vs 'wet rate' (diesel inclusive); log sheet signed daily by hirer's site engineer is the billing basis",
+        "Idle/breakdown hours deducted from guaranteed hours if breakdown > 2-4 h (contract clause)",
+        "Sunday/holiday working at extra charge or included if within guaranteed hours",
+        "Capacity drives rate: 12-14 T hydra, 20-25 T Escorts/ACE, 50-100 T truck crane, 150-750 T crawler/hydraulic all-terrain"
+      ]
+    },
+    {
+      "id": "vert.equipment_rental_hire.earthmoving",
+      "name": "Earth-moving equipment (JCB/backhoe loader, excavator/poclain, dozer, grader, roller, tipper)",
+      "notes": "Village and town operators bill per hour from hour meter; contractors per month.",
+      "billing_specifics": [
+        "Per hour from hour meter (start/stop reading) - Rs 800-1,600/hr for backhoe in rural India (diesel usually included at this rate in villages; 'diesel by party' rate lower)",
+        "Excavator (poclain) Rs 1,800-4,500/hr depending on 7-30 T class; breaker attachment extra",
+        "Minimum 1-2 hours call charge for village jobs; travel time from yard sometimes charged",
+        "Monthly hire with 200/260 guaranteed hours for project sites; overtime pro-rata",
+        "Tipper/dumper per trip or per brass/cubic metre of soil moved",
+        "Roller per day; grader per hour"
+      ]
+    },
+    {
+      "id": "vert.equipment_rental_hire.scaffolding_shuttering",
+      "name": "Scaffolding, shuttering/centering, props, formwork",
+      "notes": "Rented per piece per day/month or per sq ft of slab area; losses recovered at replacement value.",
+      "billing_specifics": [
+        "Per item per day (cuplock verticals, ledgers, base jacks, U-jacks, props, H-frames, plates)",
+        "Per sq ft of slab/shuttering area per month (centering contractors in south India)",
+        "Minimum hire period (often 30 days); part month pro-rata or full month",
+        "Loss recovery at replacement price per piece; damage repair charges per piece; short-return reconciled on return challan",
+        "Transport both ways and loading/unloading separately billed",
+        "Security deposit (refundable) or post-dated cheque taken by small renters"
+      ]
+    },
+    {
+      "id": "vert.equipment_rental_hire.dg_power",
+      "name": "DG set / power equipment rental (generators, light towers, transformers)",
+      "notes": "Per kVA class per day/month plus diesel.",
+      "billing_specifics": [
+        "Rate by kVA rating (15/25/62.5/125/250/500 kVA) per day, per event or per month",
+        "Diesel extra at actuals by fuel log/consumption (litres per hour by load) or 'with diesel' per running hour",
+        "Running hours beyond 8/12/24 h per day billed per hour",
+        "Operator per shift; cable per metre; changeover panel/AMF panel extra",
+        "Event generators: silent (acoustic) units, transport & installation flat"
+      ]
+    },
+    {
+      "id": "vert.equipment_rental_hire.tent_mandap",
+      "name": "Tent house, mandap/pandal, shamiana, decoration, furniture & crockery hire",
+      "notes": "Per event bill; items per piece per day; pandal per sq ft; breakage recovered.",
+      "billing_specifics": [
+        "Itemised list: shamiana/kanat per piece or sq ft, chairs per piece, tables, gadda/dari, sofa, stage, gate, lighting, coolers, gas bhatti, utensils",
+        "Package rate per event (e.g. 300-guest package) common in towns",
+        "Breakage/loss of crockery, cutlery, chair covers charged per piece after event",
+        "Labour (fitting/erection) usually included; extra day charged per day",
+        "Advance (bayana) 30-50% at booking, balance after event"
+      ]
+    },
+    {
+      "id": "vert.equipment_rental_hire.vehicle_hire",
+      "name": "Car/bus/tempo traveller hire with driver (tours & travels, cab operators)",
+      "notes": "Per km with daily minimum km plus driver allowance; local packages per 4h/40km or 8h/80km.",
+      "billing_specifics": [
+        "Outstation: per km x max(actual km, minimum km per day x days); minimum 250-300 km/day common",
+        "Local: package (8 hr/80 km) + extra km + extra hour",
+        "Driver allowance (batta) per day and night halt charge per night",
+        "Toll, parking, state entry/permit tax extra at actuals",
+        "Garage-to-garage km (from operator's garage and back)",
+        "GST: 5% without ITC where fuel cost included, or 18% with ITC (verify); RCM where non-body-corporate supplier charges 5% to body corporate",
+        "Monthly corporate cab contracts: fixed monthly + extra km; employee transport per trip/seat"
+      ]
+    },
+    {
+      "id": "vert.equipment_rental_hire.goods_vehicle_hire",
+      "name": "Goods vehicle / tempo / tractor-trolley hire (with driver)",
+      "notes": "Overlaps road transport; hire to a GTA is exempt; hire directly to shipper is usually GTA or rental of goods carriage.",
+      "billing_specifics": [
+        "Per trip, per day or per month; tractor-trolley per trip for sand/bricks",
+        "If issuing consignment note -> GTA (road transport vertical); if only renting vehicle with driver -> rental service",
+        "Means of transportation given on hire to a GTA: exempt"
+      ]
+    },
+    {
+      "id": "vert.equipment_rental_hire.material_handling",
+      "name": "Forklift, stacker, boom lift, scissor lift, manlift rental",
+      "notes": "Per shift/day/month; battery vs diesel forklifts; operator optional.",
+      "billing_specifics": [
+        "Monthly rental with 208/260 hours; overtime per hour",
+        "Operator charges per shift extra if provided",
+        "Battery charging/electricity by hirer",
+        "Transport (mobilisation) both ways"
+      ]
+    },
+    {
+      "id": "vert.equipment_rental_hire.agri_machinery_hire",
+      "name": "Tractor and farm machinery hire for agriculture (custom hiring centres)",
+      "notes": "Ploughing/rotavator/harvester per acre or per hour; exempt when for agriculture.",
+      "billing_specifics": [
+        "Per acre/bigha/hour for rotavator, cultivator, seed drill; per acre for combine harvester (Rs 1,800-3,000/acre paddy/wheat, regional)",
+        "Diesel included in per-acre rate generally",
+        "Custom Hiring Centres (CHC) / FPOs charge subsidised rates; app-based (e.g. state CHC apps)",
+        "Renting of agro machinery for agriculture is exempt - no GST, bill of supply"
+      ]
+    },
+    {
+      "id": "vert.equipment_rental_hire.av_camera_rental",
+      "name": "Camera, lens, lighting, grip, sound and AV equipment rental",
+      "notes": "Film/ad shoots, events, weddings; per shift (12 h) or per day.",
+      "billing_specifics": [
+        "Per shift/day per kit (body + lenses + accessories)",
+        "Attendant/technician per shift (manpower)",
+        "Overtime per hour after shift (often 10% of shift rate per hour)",
+        "Damage waiver/insurance charge %",
+        "Transport/vanity charges; outstation shoots: travel, stay and per diem for attendants",
+        "Sound/PA/LED wall per day per event with operator"
+      ]
+    },
+    {
+      "id": "vert.equipment_rental_hire.event_av_led",
+      "name": "LED wall, truss, stage, sound & light for events",
+      "notes": "Per sq ft of LED wall per day; truss per running ft; sound per watt/set.",
+      "billing_specifics": [
+        "LED screen per sq ft per day (Rs 60-200)",
+        "Truss per running ft per day",
+        "Setup/rigging labour and transport separately",
+        "Generator usually separate line"
+      ]
+    },
+    {
+      "id": "vert.equipment_rental_hire.tool_hire",
+      "name": "Small tool & equipment hire (breakers, concrete mixers, vibrators, welding machines, drills)",
+      "notes": "Hardware-store style counter hire per day with deposit.",
+      "billing_specifics": [
+        "Per day per machine with ID proof + cash deposit",
+        "Late return billed as extra day",
+        "Consumables (bits, blades, welding rods) sold separately at goods rate"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.rental_provider",
+    "role.service_provider",
+    "role.contractor",
+    "role.sub_contractor",
+    "role.transporter",
+    "role.aggregator",
+    "role.dealer",
+    "role.farmer_producer",
+    "role.cooperative_society",
+    "role.broker"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.walk_in_counter",
+    "chan.tele_order",
+    "chan.b2g_tender",
+    "chan.gem_portal",
+    "chan.marketplace",
+    "chan.d2c_website"
+  ],
+  "hsn_sac": [
+    {
+      "code": "9973",
+      "description": "Leasing or rental services with or without operator (machinery, equipment, goods)",
+      "gst_rate_pct": 18,
+      "notes": "Rental of goods attracts the same rate as the supply of like goods involving transfer of title (rate schedule entry for leasing/rental of goods). Most machinery (cranes 8426, excavators 8429, DG 8502, forklifts 8427, scaffolding 7308) is 18%.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997311",
+      "description": "Leasing/rental of transport vehicles with or without operator",
+      "gst_rate_pct": 18,
+      "notes": "Sub-code mapping verify. Motor vehicles carrying passengers rented with fuel: 5% (no ITC) or 18% (with ITC) - see 9966.",
+      "confidence": "verify"
+    },
+    {
+      "code": "997314",
+      "description": "Leasing/rental of agricultural machinery and equipment with or without operator",
+      "gst_rate_pct": 0,
+      "notes": "Exempt when rented for agriculture (exemption entry for support services to agriculture - renting/leasing of agro machinery). Non-agricultural use: goods rate (tractor 5%).",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997315",
+      "description": "Leasing/rental of construction machinery and equipment with or without operator",
+      "gst_rate_pct": 18,
+      "notes": "JCB, excavator, crane, roller, scaffolding. Sub-code verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "997319",
+      "description": "Leasing/rental of other machinery and equipment (DG sets, compressors, forklifts)",
+      "gst_rate_pct": 18,
+      "notes": "Sub-code verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "997325",
+      "description": "Leasing/rental of pleasure/leisure equipment",
+      "gst_rate_pct": 18,
+      "notes": "Sub-code verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "997329",
+      "description": "Leasing/rental of other goods (tents, furniture, crockery, AV equipment)",
+      "gst_rate_pct": 18,
+      "notes": "Rate = rate of the goods rented; most items 18%. Tent (6306) rate post GST 2.0 verify; pandal/shamiana services usually billed 18% as composite service.",
+      "confidence": "verify"
+    },
+    {
+      "code": "9966",
+      "description": "Rental services of road vehicles with operators (cab, bus, tempo traveller)",
+      "gst_rate_pct": 5,
+      "notes": "Renting of motor vehicle designed to carry passengers where cost of fuel is included: 5% without ITC (in the same line of business allowed) or 18% with ITC (post 22 Sep 2025 the 12% option became 18% - verify). Without fuel: 18%.",
+      "confidence": "verify"
+    },
+    {
+      "code": "996601",
+      "description": "Rental of road vehicles incl. buses, coaches, cars, cabs with operator",
+      "gst_rate_pct": 5,
+      "notes": "Same as 9966; renting to state transport undertaking / local authority of vehicle > 12 passengers exempt.",
+      "confidence": "verify"
+    },
+    {
+      "code": "996602",
+      "description": "Rental of goods transport vehicles with operator",
+      "gst_rate_pct": 18,
+      "notes": "Giving on hire a means of transportation of goods to a GTA: exempt. Sub-code verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "998596",
+      "description": "Events, exhibitions, conventions and trade shows organisation and assistance (tent house + decoration as composite event service)",
+      "gst_rate_pct": 18,
+      "notes": "Tent/decoration often classified here or under 9973; 18% either way.",
+      "confidence": "verify"
+    },
+    {
+      "code": "998719",
+      "description": "Maintenance & repair of other machinery (repairs of renter's equipment billed to hirer for damage)",
+      "gst_rate_pct": 18,
+      "notes": "When damage repair billed as service.",
+      "confidence": "verify"
+    },
+    {
+      "code": "7308",
+      "description": "Scaffolding, shuttering, props (sale of lost items / outright sale of used scaffolding)",
+      "gst_rate_pct": 18,
+      "notes": "Loss recovery billed as deemed sale at goods rate.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "8426",
+      "description": "Cranes (sale of used crane by rental company)",
+      "gst_rate_pct": 18,
+      "notes": "Sale of used capital goods: GST on transaction value; ITC reversal rule 44(6)/sec 18(6) applies.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8429",
+      "description": "Excavators, backhoe loaders, dozers (sale)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8502",
+      "description": "Generating sets (sale)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8701",
+      "description": "Tractors (sale)",
+      "gst_rate_pct": 5,
+      "notes": "GST 2.0: tractors 5%. Rental for non-agri use follows like-goods rate - verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "2710",
+      "description": "High speed diesel billed by renter (if billed as separate goods)",
+      "gst_rate_pct": 0,
+      "notes": "Diesel is outside GST as goods; but diesel supplied by renter as part of a rental service is part of the composite service value and taxed at the service rate. Do not show 0% diesel line on a rental invoice unless genuinely a separate pure-agent reimbursement.",
+      "confidence": "verify"
+    },
+    {
+      "code": "997212",
+      "description": "Rental of non-residential property (godown/yard) - not this vertical",
+      "gst_rate_pct": 18,
+      "notes": "Negative signal: property rent belongs to rent_leasing_property.",
+      "confidence": "statutory"
+    }
+  ],
+  "billing_models": [
+    "bm.time_based",
+    "bm.lease_rental",
+    "bm.per_km",
+    "bm.per_trip",
+    "bm.area_based",
+    "bm.per_piece",
+    "bm.package",
+    "bm.contract_rate",
+    "bm.running_account",
+    "bm.metered_usage",
+    "bm.per_head"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.equipment_rental_hire.work_order_no",
+      "name": "Work order / hire order no.",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "WO no",
+          "hire order",
+          "PO no",
+          "LOI"
+        ],
+        "hi_latn": [
+          "kaam aadesh"
+        ]
+      },
+      "examples": [
+        "WO/CR/2026/118"
+      ]
+    },
+    {
+      "id": "fld.equipment_rental_hire.hire_period_from",
+      "name": "Hire period from",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "from",
+          "period from",
+          "deployment date",
+          "mobilised on"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.hire_period_to",
+      "name": "Hire period to",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "to",
+          "period to",
+          "released on",
+          "demobilised on"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.site_location",
+      "name": "Site / deployment location",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "site",
+          "project site",
+          "location",
+          "place of work"
+        ],
+        "hi_latn": [
+          "site",
+          "jagah"
+        ]
+      },
+      "notes": "Drives place of supply for B2C (location of recipient address on record / location of supplier) and e-way bill destination for movement."
+    },
+    {
+      "id": "fld.equipment_rental_hire.billing_cycle",
+      "name": "Billing cycle",
+      "type": "enum",
+      "enum": [
+        "hourly",
+        "per_shift",
+        "daily",
+        "weekly",
+        "fortnightly",
+        "monthly",
+        "per_event",
+        "per_trip",
+        "per_acre"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "billing period",
+          "RA no",
+          "bill no for month"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.ra_bill_no",
+      "name": "Running/monthly bill sequence",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RA bill",
+          "bill for the month of",
+          "1st RA"
+        ]
+      },
+      "examples": [
+        "RA-04 / Nov-2026"
+      ]
+    },
+    {
+      "id": "fld.equipment_rental_hire.guaranteed_hours",
+      "name": "Minimum guaranteed hours per period",
+      "type": "quantity",
+      "unit": "unit.hour",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MGH",
+          "min hours",
+          "minimum guarantee",
+          "guaranteed hrs",
+          "minimum billing hours"
+        ],
+        "hi_latn": [
+          "kam se kam ghante"
+        ]
+      },
+      "validation": "Typical 200, 208 (8x26), 260 (10x26), 300 hours per month",
+      "examples": [
+        "208",
+        "260"
+      ]
+    },
+    {
+      "id": "fld.equipment_rental_hire.monthly_rate",
+      "name": "Monthly hire rate",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "monthly rental",
+          "rate per month",
+          "PM rate",
+          "hire charges p.m."
+        ],
+        "hi_latn": [
+          "mahina kiraya",
+          "mahine ka bhada"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.fuel_terms",
+      "name": "Fuel terms",
+      "type": "enum",
+      "enum": [
+        "dry_diesel_by_hirer",
+        "wet_diesel_inclusive",
+        "diesel_at_actuals_billed",
+        "fuel_by_customer_at_pump"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "diesel by party",
+          "diesel by client",
+          "with diesel",
+          "without diesel",
+          "wet rate",
+          "dry rate"
+        ],
+        "hi_latn": [
+          "diesel party ka",
+          "diesel aapka",
+          "diesel humara"
+        ],
+        "ta_latn": [
+          "diesel ungaludaiyathu"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.operator_terms",
+      "name": "Operator terms",
+      "type": "enum",
+      "enum": [
+        "with_operator",
+        "without_operator",
+        "operator_billed_separately"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "with operator",
+          "bare hire",
+          "dry hire",
+          "wet hire",
+          "with driver",
+          "self drive"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.equipment_owner_type",
+      "name": "Owner type",
+      "type": "enum",
+      "enum": [
+        "owner_operator",
+        "fleet_company",
+        "sub_hired_from_third_party",
+        "aggregator_platform"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "owned",
+          "sub-hire",
+          "attached vehicle"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.security_deposit_received",
+      "name": "Security deposit held",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SD",
+          "deposit",
+          "caution money",
+          "advance deposit"
+        ],
+        "hi_latn": [
+          "jamaanat",
+          "jamanat",
+          "amanat"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.vehicle_reg_no",
+      "name": "Vehicle / equipment registration no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "vehicle no",
+          "reg no",
+          "RC no",
+          "Gaadi no"
+        ],
+        "hi_latn": [
+          "gaadi number"
+        ]
+      },
+      "validation": "Indian registration format e.g. MH12AB1234; construction equipment registered as CEV under CMVR"
+    },
+    {
+      "id": "fld.equipment_rental_hire.permit_type",
+      "name": "Permit type (passenger vehicles)",
+      "type": "enum",
+      "enum": [
+        "all_india_tourist_permit",
+        "state_contract_carriage",
+        "taxi_permit",
+        "private_unregistered_for_hire"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "AITP",
+          "tourist permit",
+          "T-permit",
+          "yellow plate",
+          "white plate"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.customer_constitution",
+      "name": "Customer is body corporate?",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "company",
+          "Pvt Ltd",
+          "Ltd",
+          "body corporate"
+        ]
+      },
+      "notes": "Determines RCM on passenger motor vehicle renting when supplier (non-body corporate) charges 5%."
+    },
+    {
+      "id": "fld.equipment_rental_hire.rcm_applicable",
+      "name": "Tax payable on reverse charge",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RCM",
+          "reverse charge: yes",
+          "tax payable under RCM"
+        ]
+      },
+      "notes": "Rule 46 requires the invoice to state whether tax is payable on reverse charge."
+    },
+    {
+      "id": "fld.equipment_rental_hire.rate_contract_ref",
+      "name": "Rate contract / tariff ref",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rate card",
+          "tariff",
+          "quotation ref"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.event_date",
+      "name": "Event date (tent/AV)",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "function date",
+          "shaadi ki tarikh",
+          "muhurat"
+        ],
+        "hi_latn": [
+          "function date",
+          "karyakram tithi"
+        ]
+      }
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.equipment_rental_hire.equipment_type",
+      "name": "Equipment type",
+      "type": "enum",
+      "enum": [
+        "hydra_crane",
+        "truck_crane",
+        "crawler_crane",
+        "tower_crane",
+        "backhoe_loader",
+        "excavator",
+        "dozer",
+        "motor_grader",
+        "vibratory_roller",
+        "tipper",
+        "transit_mixer",
+        "concrete_pump",
+        "dg_set",
+        "light_tower",
+        "air_compressor",
+        "forklift",
+        "scissor_lift",
+        "boom_lift",
+        "scaffolding",
+        "shuttering",
+        "props",
+        "car",
+        "suv",
+        "tempo_traveller",
+        "bus",
+        "tractor",
+        "harvester",
+        "tent",
+        "chairs_tables",
+        "camera_kit",
+        "lens",
+        "lighting",
+        "sound_system",
+        "led_wall",
+        "welding_machine",
+        "breaker"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "machine",
+          "equipment",
+          "item",
+          "description",
+          "model"
+        ],
+        "hi_latn": [
+          "machine",
+          "saman",
+          "gaadi"
+        ]
+      },
+      "examples": [
+        "Hydra 14T (ACE FX150)",
+        "JCB 3DX",
+        "Tata Hitachi EX200 poclain",
+        "125 kVA Kirloskar silent DG",
+        "Innova Crysta",
+        "17-seater Tempo Traveller"
+      ]
+    },
+    {
+      "id": "fld.equipment_rental_hire.capacity",
+      "name": "Capacity / rating",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "capacity",
+          "tonnage",
+          "T",
+          "kVA",
+          "seater",
+          "cc",
+          "HP",
+          "bucket cum"
+        ]
+      },
+      "examples": [
+        "14 T",
+        "125 kVA",
+        "26 seater",
+        "0.9 cum"
+      ]
+    },
+    {
+      "id": "fld.equipment_rental_hire.make_model",
+      "name": "Make / model",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "make",
+          "model"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.equipment_id",
+      "name": "Equipment / asset ID or serial",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "asset no",
+          "machine no",
+          "sr no",
+          "fleet no"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.hour_meter_start",
+      "name": "Hour meter (HMR) opening",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HMR start",
+          "opening hours",
+          "start reading",
+          "meter start"
+        ],
+        "hi_latn": [
+          "shuru meter"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.hour_meter_end",
+      "name": "Hour meter (HMR) closing",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HMR end",
+          "closing hours",
+          "end reading",
+          "meter close"
+        ],
+        "hi_latn": [
+          "band meter"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.working_hours",
+      "name": "Working hours billed",
+      "type": "quantity",
+      "unit": "unit.hour",
+      "required": true,
+      "aliases": {
+        "en": [
+          "hrs",
+          "hours",
+          "running hours",
+          "working hrs",
+          "total hrs"
+        ],
+        "hi_latn": [
+          "ghante",
+          "ghanta"
+        ],
+        "mr_latn": [
+          "taas"
+        ],
+        "ta_latn": [
+          "mani"
+        ],
+        "te_latn": [
+          "gantalu"
+        ]
+      },
+      "validation": "= hour_meter_end - hour_meter_start (± 0.1 h) or sum of log sheet entries"
+    },
+    {
+      "id": "fld.equipment_rental_hire.idle_hours",
+      "name": "Idle / standby hours",
+      "type": "quantity",
+      "unit": "unit.hour",
+      "required": false,
+      "aliases": {
+        "en": [
+          "idle",
+          "standby",
+          "waiting hours",
+          "detention hours"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.breakdown_hours",
+      "name": "Breakdown hours (deductible)",
+      "type": "quantity",
+      "unit": "unit.hour",
+      "required": false,
+      "aliases": {
+        "en": [
+          "breakdown",
+          "B/D hrs",
+          "repair hours"
+        ],
+        "hi_latn": [
+          "kharab"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.shifts",
+      "name": "Number of shifts",
+      "type": "quantity",
+      "unit": "unit.shift",
+      "required": false,
+      "aliases": {
+        "en": [
+          "shift",
+          "shifts",
+          "8 hr shift",
+          "12 hr shift"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.days",
+      "name": "Number of days",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "days",
+          "no. of days",
+          "din"
+        ],
+        "hi_latn": [
+          "din",
+          "roz"
+        ],
+        "ta_latn": [
+          "naal"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.months",
+      "name": "Number of months",
+      "type": "quantity",
+      "unit": "unit.month",
+      "required": false,
+      "aliases": {
+        "en": [
+          "months",
+          "mahina"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.rate_basis",
+      "name": "Rate basis",
+      "type": "enum",
+      "enum": [
+        "per_hour",
+        "per_shift",
+        "per_day",
+        "per_month",
+        "per_km",
+        "per_trip",
+        "per_sqft_per_day",
+        "per_sqft_per_month",
+        "per_piece_per_day",
+        "per_event",
+        "per_acre",
+        "per_kva_per_day"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate per",
+          "p.h.",
+          "p.d.",
+          "p.m.",
+          "per hr",
+          "/hr",
+          "/day",
+          "/km"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.rate",
+      "name": "Hire rate",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "hire charges",
+          "rental rate",
+          "rent"
+        ],
+        "hi_latn": [
+          "bhada",
+          "bhaada",
+          "kiraya",
+          "kiraaya"
+        ],
+        "mr_latn": [
+          "bhade"
+        ],
+        "gu_latn": [
+          "bhadu"
+        ],
+        "ta_latn": [
+          "vaadagai"
+        ],
+        "te_latn": [
+          "adde"
+        ],
+        "kn_latn": [
+          "baadige"
+        ],
+        "ml_latn": [
+          "vaadaka"
+        ],
+        "bn_latn": [
+          "bhara"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.ot_hours",
+      "name": "Overtime hours",
+      "type": "quantity",
+      "unit": "unit.hour",
+      "required": false,
+      "aliases": {
+        "en": [
+          "OT",
+          "extra hours",
+          "over time",
+          "excess hours"
+        ],
+        "hi_latn": [
+          "oopar ke ghante"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.ot_rate",
+      "name": "Overtime rate per hour",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "OT rate",
+          "extra hour rate"
+        ]
+      },
+      "validation": "Usually monthly_rate / guaranteed_hours, optionally x1.25"
+    },
+    {
+      "id": "fld.equipment_rental_hire.km_opening",
+      "name": "Opening odometer",
+      "type": "number",
+      "unit": "unit.kilometre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "start km",
+          "opening km",
+          "garage out km"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.km_closing",
+      "name": "Closing odometer",
+      "type": "number",
+      "unit": "unit.kilometre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "end km",
+          "closing km",
+          "garage in km"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.km_run",
+      "name": "Kilometres run",
+      "type": "quantity",
+      "unit": "unit.kilometre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "km",
+          "total km",
+          "kms",
+          "distance"
+        ],
+        "hi_latn": [
+          "kilometer",
+          "kimi"
+        ]
+      },
+      "validation": "= km_closing - km_opening"
+    },
+    {
+      "id": "fld.equipment_rental_hire.min_km_per_day",
+      "name": "Minimum km per day",
+      "type": "quantity",
+      "unit": "unit.kilometre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "min km",
+          "minimum 250 km",
+          "min running"
+        ]
+      },
+      "examples": [
+        "250",
+        "300"
+      ]
+    },
+    {
+      "id": "fld.equipment_rental_hire.rate_per_km",
+      "name": "Rate per km",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "per km",
+          "Rs/km",
+          "/km"
+        ],
+        "hi_latn": [
+          "kilometer bhada"
+        ]
+      },
+      "examples": [
+        "11",
+        "13",
+        "18",
+        "28"
+      ]
+    },
+    {
+      "id": "fld.equipment_rental_hire.package_name",
+      "name": "Package",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "8hr/80km",
+          "4hr/40km",
+          "full day",
+          "half day",
+          "300 guest package"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.item_qty",
+      "name": "Item quantity (pieces)",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "nos",
+          "pcs",
+          "qty"
+        ],
+        "hi_latn": [
+          "nag",
+          "adad",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.area_sqft",
+      "name": "Area",
+      "type": "quantity",
+      "unit": "unit.sq_foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sq ft",
+          "sft",
+          "area",
+          "slab area"
+        ],
+        "hi_latn": [
+          "varg foot"
+        ],
+        "ta_latn": [
+          "sadura adi"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.kva_rating",
+      "name": "DG kVA rating",
+      "type": "quantity",
+      "unit": "unit.kva",
+      "required": false,
+      "aliases": {
+        "en": [
+          "kVA",
+          "KVA",
+          "kva"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.fuel_litres",
+      "name": "Fuel consumed / supplied",
+      "type": "quantity",
+      "unit": "unit.litre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "diesel ltr",
+          "HSD",
+          "fuel",
+          "litres"
+        ],
+        "hi_latn": [
+          "diesel"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.fuel_rate",
+      "name": "Fuel rate per litre",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "diesel rate",
+          "HSD rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.acres",
+      "name": "Area worked (agri)",
+      "type": "quantity",
+      "unit": "unit.acre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "acre",
+          "killa",
+          "bigha",
+          "guntha"
+        ],
+        "pa_latn": [
+          "killa",
+          "kila"
+        ],
+        "hi_latn": [
+          "bigha"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.returned_qty",
+      "name": "Quantity returned",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "returned",
+          "received back",
+          "return challan qty"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.lost_qty",
+      "name": "Quantity lost / short",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "short",
+          "missing",
+          "lost"
+        ],
+        "hi_latn": [
+          "kam",
+          "gum"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.damaged_qty",
+      "name": "Quantity damaged",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "damaged",
+          "bent",
+          "broken"
+        ],
+        "hi_latn": [
+          "toota",
+          "tuta",
+          "kharab"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.log_sheet_ref",
+      "name": "Log sheet / duty slip no.",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "log sheet",
+          "duty slip",
+          "trip sheet",
+          "logbook"
+        ],
+        "hi_latn": [
+          "log book"
+        ]
+      }
+    },
+    {
+      "id": "fld.equipment_rental_hire.line_hsn_sac",
+      "name": "HSN/SAC",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SAC",
+          "HSN"
+        ]
+      },
+      "examples": [
+        "997315",
+        "9973",
+        "9966"
+      ]
+    },
+    {
+      "id": "fld.equipment_rental_hire.line_gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "enum": [
+        "0",
+        "5",
+        "18"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %",
+          "tax rate"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.equipment_rental_hire.hourly_hire",
+      "name": "Hourly hire charges",
+      "kind": "base_value",
+      "description": "Equipment hire billed by hour-meter/log-sheet hours x hourly rate.",
+      "aliases": {
+        "en": [
+          "hire charges",
+          "hourly charges",
+          "hrs x rate",
+          "machine charges",
+          "working charges"
+        ],
+        "hi": [
+          "किराया",
+          "भाड़ा"
+        ],
+        "hi_latn": [
+          "ghante ka bhada",
+          "kiraya",
+          "bhada",
+          "bhaada"
+        ],
+        "mr_latn": [
+          "taasache bhade"
+        ],
+        "gu_latn": [
+          "kalak nu bhadu"
+        ],
+        "ta_latn": [
+          "mani vaadagai"
+        ],
+        "te_latn": [
+          "ganta adde"
+        ],
+        "kn_latn": [
+          "ganteya baadige"
+        ],
+        "pa_latn": [
+          "ghante da kiraya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per hour",
+          "per hr",
+          "/hr",
+          "hrs",
+          "HMR"
+        ],
+        "regex": [
+          "(?i)\\b\\d+(\\.\\d+)?\\s*(hrs?|hours?)\\s*[x@*]\\s*\\d+",
+          "(?i)per\\s*h(ou)?r"
+        ],
+        "co_occurs_with": [
+          "fld.equipment_rental_hire.hour_meter_start",
+          "fld.equipment_rental_hire.working_hours"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "working_hours * rate_per_hour",
+        "basis": "fld.equipment_rental_hire.working_hours",
+        "typical_range": {
+          "INR_per_hour_backhoe": [
+            800,
+            1600
+          ],
+          "INR_per_hour_excavator": [
+            1800,
+            4500
+          ],
+          "INR_per_hour_hydra_14T": [
+            900,
+            1600
+          ],
+          "INR_per_hour_tractor": [
+            500,
+            1200
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997315",
+        "itc": "available",
+        "notes": "Like-goods rate of the machine (18% for most construction machinery). Agricultural use: exempt.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.rental_provider"
+        ]
+      },
+      "accounting": {
+        "ledger_group": "Hire Charges Income",
+        "side": "cr"
+      },
+      "printed_as": [
+        "separate line per machine",
+        "single line 'hire charges for the month'"
+      ]
+    },
+    {
+      "id": "chg.equipment_rental_hire.shift_hire",
+      "name": "Shift hire charges",
+      "kind": "base_value",
+      "description": "Per 8/10/12-hour shift rate.",
+      "aliases": {
+        "en": [
+          "per shift",
+          "shift charges",
+          "single shift",
+          "double shift"
+        ],
+        "hi_latn": [
+          "shift ka bhada",
+          "paali"
+        ],
+        "mr_latn": [
+          "paali"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per shift",
+          "shift"
+        ],
+        "regex": [
+          "(?i)\\b(8|10|12)\\s*h(ou)?r\\s*shift"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "shifts * shift_rate; part shift = pro-rata or full shift per contract",
+        "basis": "fld.equipment_rental_hire.shifts",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Hire Charges Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.daily_hire",
+      "name": "Daily hire / per day rent",
+      "kind": "base_value",
+      "description": "Per calendar day rental (DG, scaffolding, tools, tents, cars).",
+      "aliases": {
+        "en": [
+          "per day",
+          "daily rent",
+          "day charges",
+          "rent per day"
+        ],
+        "hi_latn": [
+          "roz ka kiraya",
+          "din ka bhada",
+          "rozana"
+        ],
+        "ta_latn": [
+          "naal vaadagai"
+        ],
+        "te_latn": [
+          "roju adde"
+        ],
+        "kn_latn": [
+          "dinada baadige"
+        ],
+        "bn_latn": [
+          "dainik bhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per day",
+          "/day",
+          "p.d.",
+          "days x"
+        ],
+        "regex": [
+          "(?i)per\\s*day|/\\s*day\\b|\\bp\\.?\\s*d\\.?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "days * rate_per_day (part day = full day typically)",
+        "basis": "fld.equipment_rental_hire.days",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Hire Charges Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.monthly_hire",
+      "name": "Monthly hire for guaranteed hours",
+      "kind": "base_value",
+      "description": "Fixed monthly rental covering the minimum guaranteed hours (MGH).",
+      "aliases": {
+        "en": [
+          "monthly hire",
+          "monthly rental",
+          "hire charges for the month",
+          "fixed monthly charges"
+        ],
+        "hi_latn": [
+          "mahine ka kiraya",
+          "mahina bhada"
+        ],
+        "mr_latn": [
+          "mahinyache bhade"
+        ],
+        "ta_latn": [
+          "maadha vaadagai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per month",
+          "p.m.",
+          "monthly",
+          "guaranteed hours"
+        ],
+        "regex": [
+          "(?i)\\bp\\.?\\s*m\\.?\\b",
+          "(?i)for\\s+\\d{3}\\s*h(ou)?rs"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.minimum_charge"
+        ],
+        "formula": "monthly_rate * (days_deployed / days_in_month) for part month (or / 30 or / 26 per contract)",
+        "basis": "fld.equipment_rental_hire.months",
+        "typical_range": {
+          "INR_per_month_hydra_14T": [
+            110000,
+            180000
+          ],
+          "INR_per_month_backhoe": [
+            130000,
+            220000
+          ],
+          "INR_per_month_50T_truck_crane": [
+            400000,
+            700000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Hire Charges Income",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Part month pro-rata base differs: calendar days, 30 days or 26 working days - check contract.",
+        "Guaranteed hours also pro-rated for part month."
+      ]
+    },
+    {
+      "id": "chg.equipment_rental_hire.overtime_hours",
+      "name": "Overtime / excess hours",
+      "kind": "charge",
+      "description": "Hours beyond guaranteed hours/shift, billed pro-rata or at premium.",
+      "aliases": {
+        "en": [
+          "OT",
+          "overtime",
+          "extra hours",
+          "excess hours",
+          "over time charges"
+        ],
+        "hi_latn": [
+          "over time",
+          "extra ghante",
+          "oti"
+        ],
+        "ta_latn": [
+          "over time",
+          "kooduthal mani"
+        ],
+        "te_latn": [
+          "extra gantalu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "OT",
+          "overtime",
+          "excess hrs",
+          "extra hours"
+        ],
+        "regex": [
+          "(?i)\\bO\\.?T\\.?\\b",
+          "(?i)excess\\s*h(ou)?rs"
+        ],
+        "co_occurs_with": [
+          "chg.equipment_rental_hire.monthly_hire",
+          "fld.equipment_rental_hire.guaranteed_hours"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.formula"
+        ],
+        "formula": "max(0, working_hours - guaranteed_hours_prorated) * (monthly_rate / guaranteed_hours) * ot_multiplier(1.0-1.25)",
+        "basis": "fld.equipment_rental_hire.ot_hours",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Hire Charges Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.minimum_billing_shortfall",
+      "name": "Minimum guaranteed hours shortfall",
+      "kind": "charge",
+      "description": "When hirer uses fewer than MGH, bill is still for MGH (shortfall charged), excluding owner-side breakdown.",
+      "aliases": {
+        "en": [
+          "minimum billing",
+          "MGH shortfall",
+          "minimum guarantee",
+          "idle charges"
+        ],
+        "hi_latn": [
+          "minimum bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "minimum guaranteed",
+          "shortfall",
+          "minimum billing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.minimum_charge"
+        ],
+        "formula": "max(guaranteed_hours - breakdown_hours, working_hours) * hourly_equivalent",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.call_minimum",
+      "name": "Minimum call charge (village jobs)",
+      "kind": "charge",
+      "description": "Minimum 1-2 hours billed for any call-out regardless of actual run.",
+      "aliases": {
+        "en": [
+          "minimum 1 hour",
+          "minimum charges",
+          "call charge"
+        ],
+        "hi_latn": [
+          "kam se kam ek ghanta",
+          "minimum"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "minimum",
+          "min 1 hr",
+          "min 2 hrs"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.minimum_charge"
+        ],
+        "formula": "max(actual_hours, min_hours) * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "states": "all",
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ]
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.idle_standby",
+      "name": "Idle / standby charges",
+      "kind": "charge",
+      "description": "Machine available at site but not worked due to hirer (no front, rain, permits).",
+      "aliases": {
+        "en": [
+          "idle charges",
+          "standby charges",
+          "waiting charges",
+          "detention"
+        ],
+        "hi_latn": [
+          "khali khade rehne ka",
+          "idle"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "idle",
+          "standby",
+          "waiting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.percent_of_base"
+        ],
+        "formula": "idle_hours * idle_rate (often 50% of working rate) | days * standby_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.breakdown_deduction",
+      "name": "Breakdown hours deduction",
+      "kind": "deduction",
+      "description": "Deduction for owner-side breakdown beyond the free allowance.",
+      "aliases": {
+        "en": [
+          "breakdown deduction",
+          "B/D deduction",
+          "less breakdown"
+        ],
+        "hi_latn": [
+          "kharabi katauti",
+          "breakdown kata"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "breakdown",
+          "B/D",
+          "less breakdown"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "(breakdown_hours - free_breakdown_hours) * (monthly_rate / guaranteed_hours); or per day of breakdown * monthly/30",
+        "basis": "fld.equipment_rental_hire.breakdown_hours",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Reduces taxable value when shown on same invoice; if raised later, credit note by supplier or debit note by recipient (commercial).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Hire Charges Income",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.mobilisation",
+      "name": "Mobilisation charges",
+      "kind": "charge",
+      "description": "Transporting the equipment to site (trailer/low-bed, self-drive, escort, permits).",
+      "aliases": {
+        "en": [
+          "mobilisation",
+          "mobilization",
+          "mob charges",
+          "shifting charges",
+          "transportation to site",
+          "trailer charges"
+        ],
+        "hi_latn": [
+          "gaadi lane ka kharcha",
+          "shifting"
+        ],
+        "ta_latn": [
+          "kondu varum selavu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mobilisation",
+          "mobilization",
+          "mob."
+        ],
+        "regex": [
+          "(?i)\\bmob(ili[sz]ation)?\\b",
+          "(?i)\\bmob\\s*/\\s*demob\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_distance",
+          "calc.per_trip"
+        ],
+        "formula": "flat | km * rate_per_km (trailer) | lump sum incl. escort & ODC permit",
+        "typical_range": {
+          "INR_hydra_local": [
+            3000,
+            15000
+          ],
+          "INR_crawler_trailer_per_trip": [
+            50000,
+            500000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Part of composite rental supply (same rate as hire). Not a GTA service when the renter moves its own machine.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Hire Charges Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.demobilisation",
+      "name": "Demobilisation charges",
+      "kind": "charge",
+      "description": "Returning the equipment from site to yard.",
+      "aliases": {
+        "en": [
+          "demobilisation",
+          "demob",
+          "return transportation",
+          "de-mobilization"
+        ],
+        "hi_latn": [
+          "wapas le jane ka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "demob",
+          "demobilisation",
+          "return transport"
+        ],
+        "regex": [
+          "(?i)\\bde-?mob"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_distance"
+        ],
+        "formula": "flat or km * rate; often waived if hire > 3-6 months",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.operator_batta",
+      "name": "Operator / driver batta (daily allowance)",
+      "kind": "charge",
+      "description": "Daily food/stay allowance for operator, helper, driver - billed to hirer or paid directly.",
+      "aliases": {
+        "en": [
+          "batta",
+          "operator batta",
+          "driver batta",
+          "DA",
+          "food allowance",
+          "bhatta"
+        ],
+        "hi": [
+          "भत्ता"
+        ],
+        "hi_latn": [
+          "bhatta",
+          "batta",
+          "khuraki",
+          "khuraak",
+          "khana kharcha"
+        ],
+        "ta_latn": [
+          "batta",
+          "bata",
+          "saapaadu kaasu"
+        ],
+        "te_latn": [
+          "batta"
+        ],
+        "kn_latn": [
+          "bhatte",
+          "batta"
+        ],
+        "ml_latn": [
+          "batta"
+        ],
+        "mr_latn": [
+          "bhatta"
+        ],
+        "gu_latn": [
+          "bhatthu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "batta",
+          "bhatta",
+          "driver allowance",
+          "operator allowance",
+          "DA"
+        ],
+        "regex": [
+          "(?i)\\bb(h)?att?a\\b",
+          "(?i)driver\\s*allow"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "days * batta_per_day (Rs 250-600) per person",
+        "basis": "fld.equipment_rental_hire.days",
+        "typical_range": {
+          "INR_per_day": [
+            250,
+            800
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Part of value of the rental supply (sec 15 - incidental expenses charged by supplier). Not a pure-agent reimbursement.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.night_halt",
+      "name": "Night halt / outstation stay charge",
+      "kind": "charge",
+      "description": "Per night charge when driver/operator stays outstation.",
+      "aliases": {
+        "en": [
+          "night halt",
+          "night charges",
+          "halt charges",
+          "NH"
+        ],
+        "hi_latn": [
+          "raat rukne ka",
+          "night halt"
+        ],
+        "ta_latn": [
+          "iravu thangal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "night halt",
+          "NH chg",
+          "halt"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "nights * night_halt_rate (Rs 250-600)",
+        "typical_range": {
+          "INR_per_night": [
+            250,
+            750
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.operator_charges",
+      "name": "Operator / helper charges (separate)",
+      "kind": "charge",
+      "description": "Operator, rigger, khalasi charged separately per shift/month when not included.",
+      "aliases": {
+        "en": [
+          "operator charges",
+          "operator salary",
+          "rigger charges",
+          "helper charges",
+          "khalasi"
+        ],
+        "hi_latn": [
+          "chalak",
+          "khalasi",
+          "helper"
+        ],
+        "ta_latn": [
+          "operator kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "operator",
+          "rigger",
+          "khalasi",
+          "helper"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "shifts or months * operator_rate",
+        "typical_range": {
+          "INR_per_month_operator": [
+            18000,
+            40000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Supply of equipment with operator is one composite supply; billing operator separately does not change rate. Pure manpower supply would be 18% manpower service.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.diesel_charges",
+      "name": "Diesel / fuel charges",
+      "kind": "charge",
+      "description": "Fuel supplied by the renter and charged to hirer (wet hire or at actuals).",
+      "aliases": {
+        "en": [
+          "diesel",
+          "HSD",
+          "fuel charges",
+          "diesel at actual",
+          "diesel consumed"
+        ],
+        "hi": [
+          "डीजल"
+        ],
+        "hi_latn": [
+          "diesel",
+          "tel",
+          "dijal"
+        ],
+        "ta_latn": [
+          "diesel selavu"
+        ],
+        "te_latn": [
+          "diesel"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "diesel",
+          "HSD",
+          "fuel"
+        ],
+        "regex": [
+          "(?i)\\bH\\.?S\\.?D\\b",
+          "(?i)diesel\\s*@"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.actuals"
+        ],
+        "formula": "fuel_litres * diesel_rate (pump price on date) [+ handling %]; DG: running_hours * consumption_lph",
+        "basis": "fld.equipment_rental_hire.fuel_litres",
+        "typical_range": {
+          "lph_backhoe": [
+            4,
+            7
+          ],
+          "lph_125kVA_DG_at_75pct": [
+            18,
+            22
+          ],
+          "lph_14T_hydra": [
+            5,
+            8
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Diesel is non-GST as goods, but when the renter supplies it as part of the hire, the whole is a composite supply taxed at the rental rate (AAR rulings mostly so - verify). Only if hirer buys diesel directly (fuel by customer) is it outside the invoice.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "Some bills show diesel at 0% as separate line - risky; likely GST short-paid.",
+        "Fuel by customer: no line; log sheet notes 'diesel by party'."
+      ]
+    },
+    {
+      "id": "chg.equipment_rental_hire.fuel_variation",
+      "name": "Fuel price variation clause",
+      "kind": "adjustment",
+      "description": "Escalation/de-escalation when diesel price moves beyond base rate in long contracts (wet hire).",
+      "aliases": {
+        "en": [
+          "fuel escalation",
+          "diesel escalation",
+          "price variation",
+          "PVC fuel"
+        ],
+        "hi_latn": [
+          "diesel badhotri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "escalation",
+          "price variation",
+          "base diesel rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "(current_diesel_rate - base_diesel_rate) * standard_consumption_lph * working_hours",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.km_charges",
+      "name": "Kilometre charges (vehicle hire)",
+      "kind": "base_value",
+      "description": "Per km charge for car/bus hire.",
+      "aliases": {
+        "en": [
+          "km charges",
+          "per km",
+          "running charges",
+          "kilometre charges"
+        ],
+        "hi_latn": [
+          "kilometer bhada",
+          "km ka paisa"
+        ],
+        "ta_latn": [
+          "km vaadagai"
+        ],
+        "te_latn": [
+          "km adde"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per km",
+          "/km",
+          "kms x",
+          "km @"
+        ],
+        "regex": [
+          "(?i)\\b\\d+\\s*km\\s*[x@*]\\s*\\d+",
+          "(?i)per\\s*k\\.?m"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_distance"
+        ],
+        "formula": "max(km_run, min_km_per_day * days) * rate_per_km",
+        "basis": "fld.equipment_rental_hire.km_run",
+        "typical_range": {
+          "INR_per_km_sedan": [
+            10,
+            14
+          ],
+          "INR_per_km_suv": [
+            14,
+            22
+          ],
+          "INR_per_km_tempo_traveller": [
+            20,
+            30
+          ],
+          "INR_per_km_bus_35seat": [
+            40,
+            70
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9966",
+        "itc": "not available on inputs (5% option) / available (18% option)",
+        "notes": "Passenger vehicle with fuel: 5% (no ITC) or 18% (ITC) - verify GST 2.0 rate; RCM when non-body-corporate supplier at 5% supplies to body corporate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.minimum_km_shortfall",
+      "name": "Minimum km per day shortfall",
+      "kind": "charge",
+      "description": "Billed for minimum km/day (250-300) when actual run is lower.",
+      "aliases": {
+        "en": [
+          "minimum km",
+          "min 250 km",
+          "minimum running"
+        ],
+        "hi_latn": [
+          "minimum km"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "minimum km",
+          "min km/day",
+          "250 km"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.minimum_charge"
+        ],
+        "formula": "max(0, min_km_per_day*days - km_run) * rate_per_km",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.local_package",
+      "name": "Local duty package (4h/40km, 8h/80km)",
+      "kind": "base_value",
+      "description": "Fixed package for local hire with extra km and extra hour.",
+      "aliases": {
+        "en": [
+          "8hr/80km",
+          "4hr/40km",
+          "local package",
+          "full day local",
+          "half day"
+        ],
+        "hi_latn": [
+          "local duty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "8hr/80km",
+          "8 hrs 80 kms",
+          "local"
+        ],
+        "regex": [
+          "(?i)\\b\\d+\\s*h(r|rs)?\\s*/\\s*\\d+\\s*km"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "package_rate + extra_km*rate_per_extra_km + extra_hours*rate_per_extra_hour",
+        "typical_range": {
+          "INR_8h80km_sedan": [
+            1800,
+            3000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.extra_hour",
+      "name": "Extra hour (vehicle)",
+      "kind": "charge",
+      "description": "Hours beyond package.",
+      "aliases": {
+        "en": [
+          "extra hour",
+          "extra hrs",
+          "waiting"
+        ],
+        "hi_latn": [
+          "extra ghanta"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "extra hr",
+          "extra hour"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "extra_hours * rate",
+        "typical_range": {
+          "INR_per_hour_sedan": [
+            150,
+            300
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.garage_to_garage",
+      "name": "Garage-to-garage km",
+      "kind": "charge",
+      "description": "Dead km from operator garage to pickup and back (outstation and some local).",
+      "aliases": {
+        "en": [
+          "garage to garage",
+          "G2G",
+          "dead mileage"
+        ],
+        "hi_latn": [
+          "garage se garage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "garage to garage",
+          "G to G"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_distance"
+        ],
+        "formula": "dead_km * rate_per_km",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.toll_parking",
+      "name": "Toll & parking (vehicle hire)",
+      "kind": "reimbursement",
+      "description": "Tolls/FASTag deductions and parking paid during duty, recovered at actuals.",
+      "aliases": {
+        "en": [
+          "toll",
+          "parking",
+          "toll & parking",
+          "FASTag"
+        ],
+        "hi_latn": [
+          "toll",
+          "parking",
+          "naka"
+        ],
+        "ta_latn": [
+          "sungam",
+          "toll"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "toll",
+          "parking",
+          "fastag"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "sum of toll/parking receipts",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Included in taxable value unless all pure-agent conditions of Rule 33 are met (paid on behalf of hirer, separately shown, actuals). Many operators show it outside taxable value - check receipts.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.state_permit_tax",
+      "name": "Interstate permit / border entry tax",
+      "kind": "reimbursement",
+      "description": "State entry/permit tax for tourist vehicles crossing into another state (where still levied) recovered at actuals.",
+      "aliases": {
+        "en": [
+          "permit",
+          "border tax",
+          "state tax",
+          "entry tax",
+          "check post"
+        ],
+        "hi_latn": [
+          "permit",
+          "border tax",
+          "check post"
+        ],
+        "kn_latn": [
+          "gadi tax"
+        ],
+        "ta_latn": [
+          "permit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "permit",
+          "border tax",
+          "state tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual receipt amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "State motor vehicle tax is a non-GST levy; recovered as pure agent at actuals if conditions met. AITP vehicles generally exempt from state-wise tax (verify per state).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.driver_overtime_night",
+      "name": "Driver night charges (after 10 pm / before 6 am)",
+      "kind": "charge",
+      "description": "Extra for night driving in local packages.",
+      "aliases": {
+        "en": [
+          "night charges",
+          "late night",
+          "early morning"
+        ],
+        "hi_latn": [
+          "raat ka charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "night charges",
+          "after 10 pm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per night (Rs 200-500)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.cleaning_charge",
+      "name": "Cleaning / soiling charge",
+      "kind": "charge",
+      "description": "Vehicle or tent item cleaning after misuse.",
+      "aliases": {
+        "en": [
+          "cleaning charges",
+          "washing",
+          "soiling"
+        ],
+        "hi_latn": [
+          "safai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cleaning",
+          "washing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.item_day_rent",
+      "name": "Per piece per day rent (scaffolding/shuttering/tent items)",
+      "kind": "base_value",
+      "description": "Item quantity x days x per-day rate.",
+      "aliases": {
+        "en": [
+          "rent per piece per day",
+          "item hire",
+          "material hire",
+          "centering hire",
+          "shuttering hire"
+        ],
+        "hi_latn": [
+          "saman ka kiraya",
+          "nag ka bhada"
+        ],
+        "ta_latn": [
+          "centring vaadagai",
+          "saaman vaadagai"
+        ],
+        "te_latn": [
+          "centring adde"
+        ],
+        "kn_latn": [
+          "centring baadige"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per piece per day",
+          "nos x days",
+          "pcs/day"
+        ],
+        "regex": [
+          "(?i)\\d+\\s*(nos|pcs)\\s*[x*]\\s*\\d+\\s*days"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_time"
+        ],
+        "formula": "item_qty * days * rate_per_piece_per_day",
+        "basis": "fld.equipment_rental_hire.item_qty",
+        "typical_range": {
+          "INR_cuplock_vertical_3m_per_day": [
+            1.5,
+            4
+          ],
+          "INR_ledger_per_day": [
+            1,
+            2.5
+          ],
+          "INR_prop_per_day": [
+            1,
+            2
+          ],
+          "INR_plastic_chair_per_day": [
+            8,
+            25
+          ],
+          "INR_plate_2x3_per_day": [
+            0.8,
+            2
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997315",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Hire Charges Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.area_rent",
+      "name": "Per sq ft rent (shuttering/centering/pandal/LED)",
+      "kind": "base_value",
+      "description": "Area x rate per sq ft per period.",
+      "aliases": {
+        "en": [
+          "per sq ft",
+          "per sft",
+          "sq ft rate",
+          "pandal per sq ft"
+        ],
+        "hi_latn": [
+          "foot ke hisab",
+          "varg foot"
+        ],
+        "ta_latn": [
+          "sq ft kanakku"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sq ft",
+          "sft",
+          "per sqft"
+        ],
+        "regex": [
+          "(?i)\\bsq\\.?\\s*f(ee)?t\\b|\\bsft\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area"
+        ],
+        "formula": "area_sqft * rate_per_sqft (* months or days)",
+        "basis": "fld.equipment_rental_hire.area_sqft",
+        "typical_range": {
+          "INR_per_sqft_shuttering_month": [
+            8,
+            20
+          ],
+          "INR_per_sqft_pandal_event": [
+            4,
+            20
+          ],
+          "INR_per_sqft_led_wall_day": [
+            60,
+            200
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.loss_recovery",
+      "name": "Lost / short material recovery",
+      "kind": "charge",
+      "description": "Replacement price for items not returned (scaffolding, props, chairs, crockery).",
+      "aliases": {
+        "en": [
+          "loss recovery",
+          "short material",
+          "lost items",
+          "missing material",
+          "replacement cost"
+        ],
+        "hi_latn": [
+          "gum saman",
+          "kam saman",
+          "nuksan bharpai",
+          "khoya saman"
+        ],
+        "ta_latn": [
+          "kaanaamal pona saaman"
+        ],
+        "gu_latn": [
+          "ghatado"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lost",
+          "short",
+          "missing",
+          "not returned",
+          "replacement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "lost_qty * replacement_rate_per_piece",
+        "basis": "fld.equipment_rental_hire.lost_qty",
+        "typical_range": {
+          "INR_ledger_lost": [
+            500,
+            1200
+          ],
+          "INR_prop_lost": [
+            900,
+            1800
+          ],
+          "INR_chair_lost": [
+            400,
+            900
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "7308",
+        "notes": "Treated as deemed sale of the goods (transfer of title) at goods rate; some treat as compensation (tolerating an act, 18%) - either way 18% for most items.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sale of Scaffolding (loss recovery)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.damage_repair",
+      "name": "Damage / repair charges",
+      "kind": "charge",
+      "description": "Charges for bent, broken, burnt items or damage to machine during hire.",
+      "aliases": {
+        "en": [
+          "damage charges",
+          "repair charges",
+          "breakage",
+          "bent material"
+        ],
+        "hi_latn": [
+          "tut-phoot",
+          "toot phoot",
+          "damage",
+          "nuksaan"
+        ],
+        "ta_latn": [
+          "sedham"
+        ],
+        "te_latn": [
+          "damage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "damage",
+          "breakage",
+          "repair",
+          "bent"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.actuals"
+        ],
+        "formula": "damaged_qty * repair_rate | actual repair bill + handling %",
+        "basis": "fld.equipment_rental_hire.damaged_qty",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998719",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.crockery_breakage",
+      "name": "Crockery / utensil breakage",
+      "kind": "charge",
+      "description": "Per piece charge for broken plates, glasses, utensils after event.",
+      "aliases": {
+        "en": [
+          "breakage",
+          "crockery breakage",
+          "bartan toot"
+        ],
+        "hi_latn": [
+          "bartan tootna",
+          "tutfut",
+          "breakage"
+        ],
+        "gu_latn": [
+          "tut-fut"
+        ],
+        "mr_latn": [
+          "modtod"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "breakage",
+          "broken",
+          "toot"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces * rate_per_piece",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "states": "all",
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ]
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.damage_waiver",
+      "name": "Damage waiver / equipment insurance charge",
+      "kind": "charge",
+      "description": "Percentage of rent charged to cover accidental damage (AV/camera, self-drive, tools).",
+      "aliases": {
+        "en": [
+          "damage waiver",
+          "insurance charges",
+          "LDW",
+          "protection fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "damage waiver",
+          "insurance",
+          "LDW"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "rent * waiver_pct (5-15%)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Charged by renter - part of rental value, not insurance service.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.transport_both_ways",
+      "name": "Transport / cartage (both ways)",
+      "kind": "charge",
+      "description": "Delivery and pickup of rented items (scaffolding, tents, DG, tools).",
+      "aliases": {
+        "en": [
+          "transport",
+          "cartage",
+          "freight",
+          "delivery & pickup",
+          "gaadi bhada"
+        ],
+        "hi_latn": [
+          "gaadi bhada",
+          "dhulai",
+          "dhulaai"
+        ],
+        "mr_latn": [
+          "vahatuk"
+        ],
+        "ta_latn": [
+          "lorry vaadagai"
+        ],
+        "gu_latn": [
+          "gaadi bhadu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transport",
+          "cartage",
+          "freight",
+          "tempo"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_trip"
+        ],
+        "formula": "trips * rate_per_trip",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Ancillary to rental -> composite supply at rental rate (not GTA).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.loading_unloading",
+      "name": "Loading / unloading / hamali",
+      "kind": "charge",
+      "description": "Labour for loading/unloading rented material.",
+      "aliases": {
+        "en": [
+          "loading",
+          "unloading",
+          "hamali",
+          "mathadi"
+        ],
+        "hi_latn": [
+          "hamali",
+          "ladai utrai"
+        ],
+        "mr_latn": [
+          "hamali",
+          "mathadi"
+        ],
+        "ml_latn": [
+          "chumattu kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "loading",
+          "unloading",
+          "hamali"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_trip"
+        ],
+        "formula": "flat per trip",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.erection_dismantling",
+      "name": "Erection / dismantling / fitting labour",
+      "kind": "charge",
+      "description": "Labour for erecting scaffolding, pandal, truss, LED wall and dismantling.",
+      "aliases": {
+        "en": [
+          "erection",
+          "dismantling",
+          "fitting charges",
+          "setup",
+          "rigging"
+        ],
+        "hi_latn": [
+          "fitting",
+          "lagane ka",
+          "kholne ka"
+        ],
+        "ta_latn": [
+          "podum kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "erection",
+          "dismantling",
+          "fitting",
+          "rigging"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_area"
+        ],
+        "formula": "flat | area * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.dg_kva_rent",
+      "name": "DG set rent per day (by kVA)",
+      "kind": "base_value",
+      "description": "Generator rent by rating.",
+      "aliases": {
+        "en": [
+          "DG rent",
+          "generator rent",
+          "genset hire"
+        ],
+        "hi_latn": [
+          "generator ka kiraya",
+          "janretar"
+        ],
+        "ta_latn": [
+          "generator vaadagai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kVA",
+          "DG",
+          "genset",
+          "generator"
+        ],
+        "regex": [
+          "(?i)\\b\\d+(\\.\\d+)?\\s*kva\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "days * day_rate(kVA) | running_hours * hourly_rate(kVA)",
+        "basis": "fld.equipment_rental_hire.kva_rating",
+        "typical_range": {
+          "INR_per_day_62.5kVA": [
+            3500,
+            7000
+          ],
+          "INR_per_day_125kVA": [
+            5000,
+            10000
+          ],
+          "INR_per_month_250kVA": [
+            80000,
+            160000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997319",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.cable_panel",
+      "name": "Cable / changeover panel / accessories hire",
+      "kind": "charge",
+      "description": "Cable per metre, AMF/changeover panel, earthing.",
+      "aliases": {
+        "en": [
+          "cable",
+          "panel",
+          "changeover",
+          "AMF panel"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cable",
+          "panel",
+          "changeover"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length",
+          "calc.flat"
+        ],
+        "formula": "metres * rate_per_m_per_day | flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.attendant_manpower",
+      "name": "Attendant / technician charges (AV, camera, sound)",
+      "kind": "charge",
+      "description": "Per shift charge for equipment attendant.",
+      "aliases": {
+        "en": [
+          "attendant",
+          "technician",
+          "assistant",
+          "operator charges"
+        ],
+        "hi_latn": [
+          "attendant",
+          "lightman"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "attendant",
+          "technician",
+          "assistant"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "shifts * attendant_rate (Rs 1,500-4,000)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.shift_overtime_av",
+      "name": "Shoot overtime (per hour after 12-h shift)",
+      "kind": "charge",
+      "description": "Hourly OT on camera/light kits, typically 10% of shift rate per hour.",
+      "aliases": {
+        "en": [
+          "OT",
+          "overtime",
+          "extra hours"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "OT",
+          "overtime"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_time"
+        ],
+        "formula": "ot_hours * 0.10 * shift_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.per_acre_hire",
+      "name": "Per acre / per bigha farm machinery hire",
+      "kind": "base_value",
+      "description": "Tractor/rotavator/harvester hire by area for agriculture.",
+      "aliases": {
+        "en": [
+          "per acre",
+          "per killa",
+          "per bigha",
+          "harvesting charges",
+          "rotavator charges"
+        ],
+        "hi_latn": [
+          "prati bigha",
+          "kilaa",
+          "jutai",
+          "katai"
+        ],
+        "pa_latn": [
+          "killa",
+          "kila kiraya"
+        ],
+        "mr_latn": [
+          "ekari"
+        ],
+        "te_latn": [
+          "ekaraaniki"
+        ],
+        "ta_latn": [
+          "ekkarukku"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per acre",
+          "bigha",
+          "killa",
+          "acre"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_time"
+        ],
+        "formula": "acres * rate_per_acre",
+        "basis": "fld.equipment_rental_hire.acres",
+        "typical_range": {
+          "INR_per_acre_combine_harvester": [
+            1500,
+            3200
+          ],
+          "INR_per_acre_rotavator": [
+            1000,
+            2200
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "hsn_sac": "997314",
+        "notes": "Renting or leasing of agro machinery for agricultural produce cultivation: exempt. Tractor hire for brick kiln/sand haulage is NOT exempt.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.trip_charge",
+      "name": "Per trip charge (tipper / tractor-trolley / tempo)",
+      "kind": "base_value",
+      "description": "Per trip for moving soil, sand, bricks or goods.",
+      "aliases": {
+        "en": [
+          "per trip",
+          "trip charges",
+          "phera",
+          "fera"
+        ],
+        "hi_latn": [
+          "phera",
+          "fera",
+          "trip"
+        ],
+        "mr_latn": [
+          "khep"
+        ],
+        "ta_latn": [
+          "load"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per trip",
+          "trip",
+          "phera"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_trip"
+        ],
+        "formula": "trips * rate_per_trip",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "If a consignment note is issued -> GTA (5%/18%). Hire of goods vehicle to a GTA: exempt.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.event_package",
+      "name": "Per-event package (tent/decor/sound)",
+      "kind": "base_value",
+      "description": "Lump sum for a defined event setup.",
+      "aliases": {
+        "en": [
+          "package",
+          "complete package",
+          "event package",
+          "decoration package"
+        ],
+        "hi_latn": [
+          "package",
+          "theka"
+        ],
+        "gu_latn": [
+          "package"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "package",
+          "lump sum",
+          "theka"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "package_rate (+ extra items)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998596",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.extra_day",
+      "name": "Extra day charge",
+      "kind": "charge",
+      "description": "Each day beyond the booked period (tent, tools, camera).",
+      "aliases": {
+        "en": [
+          "extra day",
+          "additional day"
+        ],
+        "hi_latn": [
+          "extra din",
+          "zyada din"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "extra day"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "extra_days * day_rate (sometimes 50% for tents)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.late_return",
+      "name": "Late return penalty",
+      "kind": "charge",
+      "description": "Penalty per day/hour for late return of tools, vehicles, equipment.",
+      "aliases": {
+        "en": [
+          "late return",
+          "late fee",
+          "delay charges"
+        ],
+        "hi_latn": [
+          "der se lautaane ka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late return",
+          "late fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "late_days * day_rate * penalty_factor",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.security_deposit",
+      "name": "Security deposit (refundable)",
+      "kind": "deposit",
+      "description": "Refundable deposit / caution money taken at start of hire.",
+      "aliases": {
+        "en": [
+          "security deposit",
+          "SD",
+          "caution money",
+          "deposit"
+        ],
+        "hi_latn": [
+          "jamanat",
+          "amanat",
+          "dipojit"
+        ],
+        "ta_latn": [
+          "munpanam"
+        ],
+        "te_latn": [
+          "deposit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "deposit",
+          "security",
+          "caution"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat or n months rent",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not a supply until adjusted against rent/damage; GST then applies on the adjusted amount.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Security Deposits Received (liability)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.booking_advance",
+      "name": "Booking advance (bayana)",
+      "kind": "advance",
+      "description": "Advance at booking (tent house, cab, crane).",
+      "aliases": {
+        "en": [
+          "advance",
+          "booking amount",
+          "token"
+        ],
+        "hi_latn": [
+          "bayana",
+          "peshgi",
+          "advance"
+        ],
+        "gu_latn": [
+          "bayanu"
+        ],
+        "mr_latn": [
+          "isar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "bayana",
+          "booking"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat or % of estimate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Advance for services: GST payable on receipt (time of supply) - receipt voucher; for goods no GST on advance. Adjusted on final bill.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.sub_hire_margin",
+      "name": "Sub-hire (back-to-back) recovery",
+      "kind": "informational",
+      "description": "Equipment hired from third party and re-hired to client; margin built into rate.",
+      "aliases": {
+        "en": [
+          "sub hire",
+          "hired from",
+          "attached vehicle",
+          "market vehicle"
+        ],
+        "hi_latn": [
+          "bahar se gaadi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sub-hire",
+          "attached"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "client_rate - sub_hire_cost",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Renter takes ITC on sub-hire invoice (18%) when it charges 18%; at 5% no-ITC option for cabs, ITC on cab hire from same line allowed (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.rcm_note",
+      "name": "Reverse charge declaration (cab hire to body corporate)",
+      "kind": "informational",
+      "description": "Legend 'Tax payable on reverse charge: Yes' when non-body-corporate supplier rents passenger motor vehicle (with fuel) to body corporate at 5%.",
+      "aliases": {
+        "en": [
+          "RCM",
+          "reverse charge",
+          "tax payable by recipient"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reverse charge",
+          "RCM"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "recipient pays 5% on taxable value via self-invoice/RCM",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 5,
+        "notes": "Supplier may opt forward charge 18% (verify current option); otherwise recipient pays under RCM.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.aggregator_fee",
+      "name": "Platform / booking fee (aggregator)",
+      "kind": "charge",
+      "description": "Fee charged by app/aggregator for booking equipment or cabs.",
+      "aliases": {
+        "en": [
+          "booking fee",
+          "platform fee",
+          "convenience fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "booking fee",
+          "platform fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "flat or % of fare",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Aggregator's own service at 18%; ECO liability under sec 9(5) for certain passenger transport - verify for rental.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.hirer_scope_deduction",
+      "name": "Hirer-provided diesel/food deduction",
+      "kind": "deduction",
+      "description": "Recovery from owner's bill for diesel/food/stay provided by hirer when contract says owner's scope.",
+      "aliases": {
+        "en": [
+          "diesel issued",
+          "less diesel supplied",
+          "recovery",
+          "food provided"
+        ],
+        "hi_latn": [
+          "diesel kata",
+          "khana kata"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "less diesel",
+          "diesel issued",
+          "recovery"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "litres_issued * issue_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If diesel is in owner's scope but issued by hirer and recovered, the recovery is a reduction of consideration or a separate supply of diesel by hirer (non-GST goods) - contract-specific; mark verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.rain_off_day",
+      "name": "Rain-off / force-majeure days",
+      "kind": "adjustment",
+      "description": "Days lost to rain/strikes excluded from guaranteed hours or charged at standby rate.",
+      "aliases": {
+        "en": [
+          "rain off",
+          "force majeure",
+          "bandh"
+        ],
+        "hi_latn": [
+          "baarish",
+          "bandh"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rain",
+          "force majeure",
+          "bandh"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "guaranteed_hours_prorated reduced by rain-off days * daily_hours",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.weekly_off_sunday",
+      "name": "Sunday / holiday working",
+      "kind": "charge",
+      "description": "Extra rate or extra day for working on weekly off/holidays.",
+      "aliases": {
+        "en": [
+          "Sunday working",
+          "holiday working",
+          "weekly off"
+        ],
+        "hi_latn": [
+          "itvaar",
+          "ravivar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "Sunday",
+          "holiday"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "hours_on_holiday * rate * multiplier",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.equipment_rental_hire.escort_permit_odc",
+      "name": "ODC permit / escort / police charges (heavy crane movement)",
+      "kind": "charge",
+      "description": "Over-dimensional cargo movement permits and escort vehicles for crawler/large cranes.",
+      "aliases": {
+        "en": [
+          "ODC permit",
+          "escort",
+          "pilot vehicle",
+          "police escort"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ODC",
+          "escort",
+          "pilot"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.flat"
+        ],
+        "formula": "actuals + handling",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.security_deposit_deduction",
+    "chg.deposit_refundable",
+    "chg.advance_adjusted",
+    "chg.damage_deduction",
+    "chg.shortage_deduction",
+    "chg.toll",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.freight_outward",
+    "chg.late_payment_interest",
+    "chg.special_discount",
+    "chg.cash_discount",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.reimbursement_pure_agent",
+    "chg.retention_money",
+    "chg.liquidated_damages",
+    "chg.previous_balance",
+    "chg.credit_note_adjusted",
+    "chg.installation",
+    "chg.insurance_transit",
+    "chg.documentation_fee"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Billable hours / quantity",
+      "formula": "working_hours = HMR_end - HMR_start (or log-sheet sum); km_run = km_close - km_open; item-days = qty * days",
+      "output": "billable_qty"
+    },
+    {
+      "step": 2,
+      "name": "Guaranteed hours pro-rata",
+      "formula": "MGH_prorated = guaranteed_hours * days_deployed / days_basis - rain_off_hours",
+      "output": "mgh_prorated"
+    },
+    {
+      "step": 3,
+      "name": "Base hire",
+      "formula": "monthly: monthly_rate * days_deployed/days_basis; hourly: max(working_hours, min_call_hours) * rate; km: max(km_run, min_km_per_day*days) * rate_per_km; items: qty*days*rate",
+      "output": "base_hire"
+    },
+    {
+      "step": 4,
+      "name": "Overtime",
+      "formula": "max(0, working_hours - mgh_prorated) * (monthly_rate/guaranteed_hours) * ot_multiplier",
+      "output": "ot_amount"
+    },
+    {
+      "step": 5,
+      "name": "Breakdown / idle adjustments",
+      "formula": "- (breakdown_hours - free_bd_hours) * hourly_equivalent ; + idle_hours * idle_rate",
+      "output": "adj_hire"
+    },
+    {
+      "step": 6,
+      "name": "Ancillary charges",
+      "formula": "+ mobilisation + demobilisation + batta*days + night_halt*nights + operator + transport + erection + diesel (if wet) + loss_recovery + damage",
+      "output": "taxable_value"
+    },
+    {
+      "step": 7,
+      "name": "Discount",
+      "formula": "- negotiated/special discount (before GST)",
+      "output": "taxable_value_net"
+    },
+    {
+      "step": 8,
+      "name": "GST",
+      "formula": "taxable_value_net * rate (18% machinery; 5%/18% cab; 0 agri) split CGST/SGST intra-state or IGST inter-state; RCM legend if applicable",
+      "output": "gst"
+    },
+    {
+      "step": 9,
+      "name": "Pure-agent reimbursements",
+      "formula": "+ toll/parking/permit at actuals (only if Rule 33 conditions met)",
+      "output": "reimbursements"
+    },
+    {
+      "step": 10,
+      "name": "Round off and deposit/advance adjustment",
+      "formula": "round(taxable + gst + reimbursements) - advance_adjusted - deposit_adjusted",
+      "output": "net_receivable"
+    },
+    {
+      "step": 11,
+      "name": "TDS by hirer (not on invoice)",
+      "formula": "taxable_value * 2% (194I(a) / 393 rent of plant & machinery) or 1%/2% (194C / 393 contractor) on value excluding GST if shown separately",
+      "output": "net_payment"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.quotation",
+      "when": "Rate quote / rate card before deployment (capacity, MGH, OT, fuel terms)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.work_order",
+      "when": "Hirer's work order / PO stating period, rate, MGH, scope (diesel, food, stay)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "Movement of rented equipment/material to and from site (no sale) - Rule 55 challan; also return challan for scaffolding",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "Movement of rented goods by road where value > threshold (inter-state Rs 50,000; intra-state per state); self-propelled machinery moving on own wheels also needs EWB per practice (verify)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.measurement_book",
+      "when": "Log sheet / duty slip / hour-meter sheet signed daily by hirer (used as billing basis)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Monthly/period hire bill by registered renter",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.rent_invoice",
+      "when": "Monthly rental invoice format used by fleet companies",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.running_account_bill",
+      "when": "Long project hires billed as RA bills",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "Exempt agri machinery hire or composition-scheme renter",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "Village JCB/tractor owner's handwritten parchi (unregistered)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "Tent house / tool hire counter cash bills",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "Advance received for services (GST payable on advance)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.refund_voucher",
+      "when": "Advance refunded when hire cancelled",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "Body corporate paying RCM on cab hire from unregistered/non-body-corporate supplier",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "Breakdown deductions / rate revisions after invoice",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "Hirer's debit for diesel issued/recoveries; renter's supplementary for OT",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "Renter AATO > Rs 5 cr, B2B invoices",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "Form 16A / TDS certificate from hirer",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.insurance_policy",
+      "when": "Equipment insurance (CPM policy) and vehicle insurance; third-party for cranes on road",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "Crane/lifting gear load test certificate (Form under Factories Act/BOCW rules) required at many sites",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ticket_itinerary",
+      "when": "Tour operator duty slip / itinerary for cab hire",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "Monthly SOA to contractors",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "Small renters' party-wise khata",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state hire (supplier and place of supply in same state)",
+      "notes": "Place of supply for B2B services = recipient's registered location (sec 12(2)); for renting of goods the general rule applies."
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "intra-UT (Chandigarh, Ladakh, etc.)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state (crane from Gujarat yard hired by contractor registered in Maharashtra)",
+      "notes": "Renter may need registration in state where equipment is based? Not required for supply of service unless establishment there; verify where branch/yard exists."
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "Renting of passenger motor vehicle (fuel included) by non-body-corporate at 5% to body corporate",
+      "notes": "Notified RCM entry; verify continuation and 18% forward option post GST 2.0."
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "Govt/PSU hirers for contracts > Rs 2.5 lakh",
+      "notes": "2% of taxable value deducted."
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Hirer deducts on payment/credit",
+      "notes": "194I(a) 2% plant & machinery rent; 194C 1%/2% for hire of vehicles with driver (transport contract) - CBDT view on cab hire: 194C (verify). 2025 Act: section 393(1) Table entries (verify sl. no.)."
+    },
+    {
+      "tax": "tax.state.road_tax",
+      "when": "Vehicle/CEV registration, tourist permit/border tax recovered from hirer",
+      "notes": "Non-GST state levy; recovered at actuals."
+    },
+    {
+      "tax": "tax.state.green_tax",
+      "when": "Old vehicles/diesel CEV in some states; Delhi ECC on commercial vehicles entering Delhi",
+      "notes": "Non-GST; verify state applicability."
+    },
+    {
+      "tax": "tax.vat.state_petroleum",
+      "when": "Embedded in diesel price used for wet hire",
+      "notes": "Diesel purchase carries excise+VAT - no ITC; cost passes into rental value."
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.equipment_rental_hire.cev_registration",
+      "name": "Construction equipment vehicle registration (CMVR)",
+      "applies_when": "Self-propelled cranes, backhoes, excavators moving on public roads",
+      "detail": "Registered as construction equipment vehicles with RTO; road tax/fitness as per state. Unregistered machines moved by trailer.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.equipment_rental_hire.lifting_test",
+      "name": "Load test certificate for cranes and lifting tackles",
+      "applies_when": "Cranes deployed at factories/construction sites",
+      "detail": "Factories Act / BOCW Central Rules require periodic examination by competent person (annual for cranes; 6-monthly for tackles typically). Sites demand copy before mobilisation.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.equipment_rental_hire.operator_licence",
+      "name": "Operator competence / driving licence",
+      "applies_when": "Crane/earthmoving operators; cab drivers (commercial badge)",
+      "detail": "Commercial DL with badge for taxi drivers; crane operators need competency certificates per site/BOCW norms.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.equipment_rental_hire.tourist_permit",
+      "name": "All India Tourist Permit / contract carriage permit",
+      "applies_when": "Passenger vehicles hired out with driver",
+      "detail": "AITP under the 2023 rules (All India Tourist Vehicles Authorisation and Permit) allows interstate operation on central fee; state contract carriage permit for intra-state. Private (white plate) cars hired out commercially is illegal.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.equipment_rental_hire.rent_a_cab",
+      "name": "Rent-a-cab / rent-a-motorcycle scheme licence (self-drive)",
+      "applies_when": "Self-drive car/bike rental",
+      "detail": "Rent-a-cab scheme 1989 / state rent-a-motorcycle schemes (Goa, Karnataka); vehicles in black-on-yellow plates. Licence from transport department.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.equipment_rental_hire.gst_rule46",
+      "name": "Tax invoice particulars incl. reverse charge legend",
+      "applies_when": "Every taxable hire invoice",
+      "detail": "Rule 46: GSTIN, place of supply, SAC, taxable value, rates, and whether tax is payable on reverse charge.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.equipment_rental_hire.challan_movement",
+      "name": "Delivery challan + e-way bill for equipment movement",
+      "applies_when": "Machinery or scaffolding moved to/from site",
+      "detail": "Movement not by way of supply of goods: delivery challan (Rule 55) and e-way bill with reason 'others/for own use/job work' as applicable (verify reason code practice).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.equipment_rental_hire.itc_motor_vehicle",
+      "name": "Blocked ITC on motor vehicles and renting",
+      "applies_when": "Hirer claiming ITC on cab hire",
+      "detail": "Sec 17(5)(a)/(b): ITC on renting/hiring of motor vehicles (<=13 seats) blocked except when used for same line of business, transport of passengers, or mandatory employer obligation.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.equipment_rental_hire.bocw_cess",
+      "name": "BOCW welfare cess (indirect relevance)",
+      "applies_when": "Construction contractors deduct 1% cess from works bills; not normally on hire bills",
+      "detail": "Some public works departments deduct BOCW cess on machinery hire with operator treating it as works - dispute area; verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.equipment_rental_hire.single_use_plastic_event",
+      "name": "Event/tent waste rules",
+      "applies_when": "Tent/mandap operators",
+      "detail": "Single-use plastic ban (cutlery, plates, banners < 100 micron) applies to event hire suppliers; state bans stricter in some states.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Owner-operator with one JCB/tractor/tempo/tent-house kit. Writes a parchi: date, party name, 'ghante 6.5 x 1100 = 7150', 'diesel party ka', signs it. No GSTIN (turnover below Rs 20 L services threshold) - no GST charged; UPI or cash. Tent houses keep a printed item list with handwritten quantities and breakage at the end. Cab owner-drivers bill per km on a duty slip, toll extra.",
+    "scale.micro": "2-10 machines or 3-15 cabs; registered under GST (needs B2B clients); Tally/Vyapar/Excel invoice monthly per site with log sheets attached; sub-hires from other owners when short; batta and mobilisation separate lines; TDS 2% deducted by contractors; deposits in cash/cheque for scaffolding.",
+    "scale.small": "Regional fleet (10-50 machines/vehicles or large scaffolding inventory); monthly invoices per work order; ERP-lite (Busy/Tally) with asset-wise utilisation; breakdown deductions negotiated; e-way bills for movement; corporate cab contracts with monthly MIS.",
+    "scale.medium": "Multi-city rental company; contracts with EPC firms/PSUs; MGH contracts, fuel escalation clauses, e-invoicing (AATO > 5 cr), GST TDS from PSUs; insurance (CPM) and load-test certificates; RA billing; dedicated billing team reconciling log sheets.",
+    "scale.large": "National crane/AWP/forklift rental or corporate mobility firms; asset telematics (hour meter via GPS/CAN) feeds billing; SAP; operator payroll; multi-GSTIN registrations per state yard; long-term operating leases.",
+    "scale.enterprise_listed": "Listed EPC equipment arms, listed car rental / employee transport companies, listed tent/event companies: contract lifecycle systems, SLA-linked deductions, IND AS 116 lessor accounting (operating lease income), e-invoice + TDS reconciliation; per-seat/per-trip employee transport billing with GPS validation.",
+    "scale.government": "PWD/municipal departments hire machinery via tenders (GeM category 'hiring of earthmoving equipment', 'hiring of vehicles') with fixed per-hour/per-month rates; GST TDS 2% and IT TDS deducted; EMD/performance security; payment after log-book verification by JE."
+  },
+  "role_variations": {
+    "role.rental_provider": "Core role - owns fleet and bills hire; may also sell used equipment (goods at 18%, ITC reversal sec 18(6)).",
+    "role.service_provider": "Tours & travels / event companies providing vehicles or tents as part of a service package.",
+    "role.contractor": "EPC/civil contractor is the usual hirer; sometimes hires out own idle machines - then becomes a renter (separate SAC).",
+    "role.sub_contractor": "Sub-hire: owner hires from market owners and re-hires; back-to-back rates; ITC chain matters.",
+    "role.aggregator": "App platforms for cabs/equipment collect booking fees; may be ECO with sec 9(5) liability for passenger transport (verify for rentals).",
+    "role.dealer": "Equipment dealers run rental divisions (OEM rental) and offer rent-to-own; also sell spares consumed during damage repair.",
+    "role.farmer_producer": "FPOs / custom hiring centres renting farm machinery to members - exempt agri renting.",
+    "role.cooperative_society": "Cooperative CHCs and PACS rent tractors/harvesters; bill of supply.",
+    "role.transporter": "Goods vehicle owners hiring vehicles to GTAs (exempt) vs directly to shippers.",
+    "role.broker": "Crane/cab brokers arrange hire for commission (18% on commission; 194H TDS / 393 commission entry)."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "Hydra cranes called 'hydra'/'farana'; mathadi workers' boards regulate loading/unloading in Mumbai/Pune markets (mathadi levy). Poclain used generically for excavators. Intra-state e-way bill threshold Rs 1 lakh (verify).",
+      "terms": [
+        "farana",
+        "hydra",
+        "poclain",
+        "mathadi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Crane hire markets in Ahmedabad/Vadodara/Bharuch/Jamnagar (industrial belts) - monthly MGH 260 hrs common; 'farana' slang; 'bhadu' for rent.",
+      "terms": [
+        "farana",
+        "bhadu",
+        "kalak"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Karnataka levies tax on tourist vehicles entering from other states (non-AITP) at check posts; cab operators pass on 'KA tax'/'state tax' at actuals. Rent-a-motorcycle scheme for self-drive bikes. 'Baadige' for rent.",
+      "terms": [
+        "state tax",
+        "baadige"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Headload workers' unions - 'nokkukooli' (wages for watching) banned by state govt in 2018 but loading/unloading charges by union workers still common for scaffolding/DG unloading. Earth-moving 'JCB' and 'Hitachi' generic names; tourist vehicle border tax at check posts (verify). PVC flex ban impacts event hire.",
+      "terms": [
+        "nokkukooli",
+        "chumattu kooli",
+        "Hitachi",
+        "vaadaka"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Centring/shuttering hire per sq ft per month common (centring contractors); 'poclain' generic for excavator; omni-bus/tourist vehicle entry tax for vehicles from other states (verify). Batta standard for drivers.",
+      "terms": [
+        "centring",
+        "poclain",
+        "batta",
+        "vaadagai"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Centring material hire per sq ft; 'batta' for drivers; JCB hourly rates high in sand/mining belts.",
+      "terms": [
+        "centring",
+        "batta",
+        "adde"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad film equipment rental market (Tollywood) - per shift camera/light rentals; tourist vehicle tax for non-TS vehicles (verify).",
+      "terms": [
+        "shift",
+        "batta"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Combine harvesters for wheat/paddy hired per acre/killa; Punjab harvesters migrate to MP/UP/Rajasthan seasonally. Super SMS/happy seeder hire for stubble management via CHCs (subsidised).",
+      "terms": [
+        "killa",
+        "kambain",
+        "combine"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Same as Punjab for harvesters; tractor-trolley hire for brick kilns/sand is taxable (non-agri).",
+      "terms": [
+        "killa",
+        "trolley"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Tent houses ('tent house', 'light & sound') dominate weddings - per item lists with 'dari, gadda, kanaat, shamiana'; JCB per hour for village earthwork; tractor per bigha.",
+      "terms": [
+        "kanaat",
+        "shamiana",
+        "dari",
+        "bigha"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Wedding tent/decor hire by 'tent wale'; DG sets essential; per bigha tractor hire; diesel VAT higher than many states raises wet-hire rates.",
+      "terms": [
+        "tent wala",
+        "bigha",
+        "kanaat"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Tent house and 'band-baaja' combined event bills; tractor per kattha/bigha; JCB per hour.",
+      "terms": [
+        "kattha",
+        "tent house"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Pandal (Durga Puja) construction by decorators billed per pandal contract (works/event service); 'decorator' = tent house; 'bhara' for rent.",
+      "terms": [
+        "decorator",
+        "pandal",
+        "bhara"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Delhi entry restrictions on heavy vehicles (cranes/trailers move at night); Environment Compensation Charge on commercial vehicles entering Delhi (non-GST) passed to hirer; GRAP stages ban construction/diesel DG sets on bad-air days - causes standby/rain-off-type disputes.",
+      "terms": [
+        "ECC",
+        "GRAP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Self-drive rent-a-cab/rent-a-bike scheme heavily used by tourists; yellow/black plates; deposits and damage charges.",
+      "terms": [
+        "rent a bike"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Mining belts (Keonjhar, Sundargarh) hire excavators/dumpers monthly with MGH; PSU hirers deduct GST TDS.",
+      "terms": [
+        "dumper",
+        "MGH"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Coal-belt equipment hire to CIL subsidiaries on tender rates per hour; GeM tenders.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Mining/steel belt crane & dumper hire to SAIL/NMDC-linked contractors.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Taxi union rates fixed by local unions (e.g. Manali/Shimla) - per-km/point-to-point; outside vehicles restricted at some tourist points.",
+      "terms": [
+        "taxi union"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Char Dham yatra vehicle hire with green card/trip card; tempo traveller per km with hill rates.",
+      "terms": [
+        "green card",
+        "trip card"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Taxi unions at Srinagar/Gulmarg/Pahalgam fix local rates; tourist vehicles from outside restricted at local points.",
+      "terms": [
+        "union rate"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Special-category: services registration threshold Rs 20 L (only Manipur, Mizoram, Nagaland, Tripura at Rs 10 L); tent/decorators for Bihu events.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Harvester hire per acre during rabi; JCB per hour; tent houses for weddings.",
+      "terms": [
+        "harvester"
+      ],
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "bhada",
+      "lang": "hi_latn",
+      "means": "chg.equipment_rental_hire.hourly_hire"
+    },
+    {
+      "term": "kiraya",
+      "lang": "hi_latn",
+      "means": "chg.equipment_rental_hire.daily_hire"
+    },
+    {
+      "term": "batta",
+      "lang": "ta_latn",
+      "means": "chg.equipment_rental_hire.operator_batta"
+    },
+    {
+      "term": "khuraki",
+      "lang": "hi_latn",
+      "means": "chg.equipment_rental_hire.operator_batta"
+    },
+    {
+      "term": "bayana",
+      "lang": "hi_latn",
+      "means": "chg.equipment_rental_hire.booking_advance"
+    },
+    {
+      "term": "jamanat",
+      "lang": "hi_latn",
+      "means": "chg.equipment_rental_hire.security_deposit"
+    },
+    {
+      "term": "phera",
+      "lang": "hi_latn",
+      "means": "chg.equipment_rental_hire.trip_charge"
+    },
+    {
+      "term": "khep",
+      "lang": "mr_latn",
+      "means": "chg.equipment_rental_hire.trip_charge"
+    },
+    {
+      "term": "tut-fut",
+      "lang": "gu_latn",
+      "means": "chg.equipment_rental_hire.crockery_breakage"
+    },
+    {
+      "term": "gum saman",
+      "lang": "hi_latn",
+      "means": "chg.equipment_rental_hire.loss_recovery"
+    },
+    {
+      "term": "gaadi bhada",
+      "lang": "hi_latn",
+      "means": "chg.equipment_rental_hire.transport_both_ways"
+    },
+    {
+      "term": "centring vaadagai",
+      "lang": "ta_latn",
+      "means": "chg.equipment_rental_hire.item_day_rent"
+    },
+    {
+      "term": "killa",
+      "lang": "pa_latn",
+      "means": "chg.equipment_rental_hire.per_acre_hire"
+    },
+    {
+      "term": "mob-demob",
+      "lang": "en",
+      "means": "chg.equipment_rental_hire.mobilisation"
+    },
+    {
+      "term": "night halt",
+      "lang": "en",
+      "means": "chg.equipment_rental_hire.night_halt"
+    },
+    {
+      "term": "diesel party ka",
+      "lang": "hi_latn",
+      "means": "fld.equipment_rental_hire.fuel_terms"
+    },
+    {
+      "term": "hamali",
+      "lang": "mr_latn",
+      "means": "chg.equipment_rental_hire.loading_unloading"
+    },
+    {
+      "term": "baadige",
+      "lang": "kn_latn",
+      "means": "chg.equipment_rental_hire.daily_hire"
+    },
+    {
+      "term": "adde",
+      "lang": "te_latn",
+      "means": "chg.equipment_rental_hire.hourly_hire"
+    },
+    {
+      "term": "vaadaka",
+      "lang": "ml_latn",
+      "means": "chg.equipment_rental_hire.daily_hire"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "hire charges",
+      "HMR",
+      "hour meter",
+      "log sheet",
+      "mobilisation",
+      "demobilisation",
+      "operator batta",
+      "guaranteed hours",
+      "minimum 250 km per day",
+      "night halt",
+      "driver allowance",
+      "per kVA",
+      "scaffolding hire",
+      "shuttering hire",
+      "centring",
+      "tent house",
+      "shamiana",
+      "hydra",
+      "poclain",
+      "JCB",
+      "SAC 9973",
+      "SAC 9966",
+      "diesel by party"
+    ],
+    "medium": [
+      "per hour",
+      "per shift",
+      "per day",
+      "per km",
+      "OT hours",
+      "breakdown",
+      "idle",
+      "toll & parking",
+      "garage to garage",
+      "loss recovery",
+      "breakage",
+      "per acre"
+    ],
+    "weak": [
+      "rent",
+      "hire",
+      "kiraya",
+      "bhada",
+      "deposit",
+      "transport"
+    ],
+    "hsn_prefixes": [
+      "9973",
+      "9966",
+      "997311",
+      "997314",
+      "997315",
+      "997319",
+      "997329",
+      "998596"
+    ],
+    "units": [
+      "unit.hour",
+      "unit.shift",
+      "unit.day",
+      "unit.month",
+      "unit.kilometre",
+      "unit.trip",
+      "unit.sq_foot",
+      "unit.kva",
+      "unit.acre"
+    ],
+    "negative": [
+      "sale of machine with installation (machinery vertical)",
+      "lorry receipt / consignment note (GTA)",
+      "residential/commercial rent of premises",
+      "per room night",
+      "freight per MT with LR no."
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.equipment_rental_hire.hmr_hours",
+      "check": "working_hours = hour_meter_end - hour_meter_start (±0.1 h per machine)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.equipment_rental_hire.km_run",
+      "check": "km_run = km_closing - km_opening (±1 km)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.equipment_rental_hire.min_km",
+      "check": "billed_km >= min_km_per_day * days when minimum-km clause present",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.equipment_rental_hire.ot_calc",
+      "check": "ot_amount = max(0, working_hours - guaranteed_hours_prorated) * monthly_rate/guaranteed_hours * multiplier (±Rs 1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.equipment_rental_hire.prorata",
+      "check": "part-month hire = monthly_rate * days/days_basis where days_basis in {calendar days, 30, 26} (±Rs 1)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.equipment_rental_hire.item_days",
+      "check": "item rent = qty * days * rate per piece per day (±0.5%)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.equipment_rental_hire.gst_rate_machinery",
+      "check": "construction/industrial machinery hire charged at 18%; 5% only for passenger vehicle hire with fuel; 0% only for agri use",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.equipment_rental_hire.rcm_legend",
+      "check": "If supplier is non-body-corporate, service is passenger vehicle renting at 5% and recipient is body corporate -> invoice must show 'tax payable on reverse charge: Yes' and no GST collected",
+      "severity": "error"
+    },
+    {
+      "id": "rule.equipment_rental_hire.diesel_zero_rated",
+      "check": "Diesel shown as 0%/non-GST line on a wet-hire invoice -> flag (likely part of composite supply)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.equipment_rental_hire.deposit_not_taxed",
+      "check": "Refundable deposit not included in taxable value unless adjusted against charges",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.equipment_rental_hire.agri_exempt_use",
+      "check": "Exempt agri hire only for cultivation/harvesting; tractor-trolley haulage for construction must be taxed",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.equipment_rental_hire.gst_split",
+      "check": "CGST = SGST = taxable * rate/2 (±Rs 0.05 per rate group); IGST only when supplier state != place of supply",
+      "severity": "error"
+    },
+    {
+      "id": "rule.equipment_rental_hire.total",
+      "check": "invoice_total = taxable + GST + non-taxable reimbursements - advance/deposit adjusted ± round_off (|round_off| <= 0.50)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.equipment_rental_hire.loss_return_reco",
+      "check": "issued_qty = returned_qty + lost_qty (per item) on final return challan",
+      "severity": "error"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Village JCB owner-operator handwritten parchi, unregistered",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "header": {
+        "doc": "doc.estimate_kacha_bill",
+        "supplier": "Ramesh JCB Service, Barabanki (no GSTIN)",
+        "customer": "Kisan - Shivkumar ji",
+        "date": "2026-11-28",
+        "fuel_terms": "wet_diesel_inclusive",
+        "operator_terms": "with_operator"
+      },
+      "lines": [
+        {
+          "desc": "JCB 3DX backhoe - khet ki safai / naali khudai, HMR 4512.0 to 4518.5",
+          "qty": 6.5,
+          "unit": "unit.hour",
+          "rate": 1100,
+          "gst_pct": 0,
+          "amount": 7150.0,
+          "taxable_value": 7150.0
+        },
+        {
+          "desc": "Aane-jaane ka (travel from yard, 1 hr)",
+          "qty": 1,
+          "unit": "unit.hour",
+          "rate": 500,
+          "gst_pct": 0,
+          "amount": 500.0,
+          "taxable_value": 500.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "0%": 7650.0
+        },
+        "total_taxable_value": 7650.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "total_gst": 0.0,
+        "value_incl_gst": 7650.0,
+        "non_taxable_items": [
+          {
+            "desc": "Advance (UPI) received",
+            "amount": -2000
+          }
+        ],
+        "round_off": 0.0,
+        "invoice_total": 5650.0
+      },
+      "notes": "No GST - owner below Rs 20 L threshold. Rate Rs 1,100/hr includes diesel in this belt; 'diesel aapka' rate would be ~Rs 750/hr. If digging is for farm land development some owners treat as agri (exempt) but JCB earthwork is generally not 'agro machinery renting' - verify."
+    },
+    {
+      "title": "Hydra crane monthly hire with MGH and overtime to EPC contractor, Pune",
+      "scale": "scale.small",
+      "state": "state.MH",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "SC/26-27/0412",
+        "supplier": "Shree Cranes, Bhosari, Pune (GSTIN 27xxxxx)",
+        "customer": "Contractor Pvt Ltd, Chakan (GSTIN 27xxxxx)",
+        "place_of_supply": "27-Maharashtra",
+        "work_order_no": "WO/CR/2026/118",
+        "guaranteed_hours": 260,
+        "log_sheet_ref": "LS Nov-26 signed by site engineer",
+        "rcm_applicable": false
+      },
+      "lines": [
+        {
+          "desc": "Hydra crane 14 T (ACE FX150) MH12-QW-4471 - monthly hire Nov-2026 for 260 MGH (dry, diesel by hirer)",
+          "hsn": "997315",
+          "qty": 1,
+          "unit": "unit.month",
+          "rate": 150000,
+          "gst_pct": 18,
+          "amount": 150000.0,
+          "taxable_value": 150000.0
+        },
+        {
+          "desc": "Overtime 31 hrs @ Rs 576.92 (150000/260)",
+          "hsn": "997315",
+          "qty": 31,
+          "unit": "unit.hour",
+          "rate": 576.92,
+          "amount": 17884.62,
+          "gst_pct": 18,
+          "taxable_value": 17884.62
+        },
+        {
+          "desc": "Operator + khalasi batta 26 days x Rs 300",
+          "hsn": "997315",
+          "qty": 26,
+          "unit": "unit.day",
+          "rate": 300,
+          "gst_pct": 18,
+          "amount": 7800.0,
+          "taxable_value": 7800.0
+        },
+        {
+          "desc": "Breakdown 6 hrs beyond 4 free hrs (2 hrs deductible)",
+          "hsn": "997315",
+          "qty": -2,
+          "unit": "unit.hour",
+          "rate": 576.92,
+          "amount": -1153.84,
+          "gst_pct": 18,
+          "taxable_value": -1153.84
+        },
+        {
+          "desc": "Mobilisation Bhosari yard to Chakan site",
+          "hsn": "997315",
+          "qty": 1,
+          "rate": 6000,
+          "gst_pct": 18,
+          "amount": 6000.0,
+          "taxable_value": 6000.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "18%": 180530.78
+        },
+        "total_taxable_value": 180530.78,
+        "cgst": 16247.77,
+        "sgst": 16247.77,
+        "total_gst": 32495.54,
+        "value_incl_gst": 213026.32,
+        "round_off": -0.32,
+        "invoice_total": 213026.0
+      },
+      "notes": "HMR total 291 hrs. Hirer deducts TDS 2% on Rs 1,80,530.78 taxable value (excluding GST) (194I(a) / 2025 Act 393 rent of plant & machinery - some treat as 194C 2%; verify). Diesel by hirer - not in value."
+    },
+    {
+      "title": "Outstation cab hire to a company at 5% (forward charge by registered body-corporate operator), Bengaluru",
+      "scale": "scale.micro",
+      "state": "state.KA",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "BT/2026/1187",
+        "supplier": "Travels Pvt Ltd, Bengaluru (GSTIN 29xxxxx)",
+        "customer": "Software Pvt Ltd, Bengaluru (GSTIN 29xxxxx)",
+        "rcm_applicable": false,
+        "permit_type": "all_india_tourist_permit",
+        "km_opening": 45210,
+        "km_closing": 46030
+      },
+      "lines": [
+        {
+          "desc": "Toyota Innova Crysta KA05-AB-1234 outstation Bengaluru-Mysuru-Coorg 3 days; km 820 (min 250x3=750) @ Rs 16",
+          "hsn": "996601",
+          "qty": 820,
+          "unit": "unit.kilometre",
+          "rate": 16,
+          "gst_pct": 5,
+          "amount": 13120.0,
+          "taxable_value": 13120.0
+        },
+        {
+          "desc": "Driver batta 3 days x Rs 400",
+          "hsn": "996601",
+          "qty": 3,
+          "unit": "unit.day",
+          "rate": 400,
+          "gst_pct": 5,
+          "amount": 1200.0,
+          "taxable_value": 1200.0
+        },
+        {
+          "desc": "Night halt 2 nights x Rs 300",
+          "hsn": "996601",
+          "qty": 2,
+          "rate": 300,
+          "gst_pct": 5,
+          "amount": 600.0,
+          "taxable_value": 600.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "5%": 14920.0
+        },
+        "total_taxable_value": 14920.0,
+        "cgst": 373.0,
+        "sgst": 373.0,
+        "total_gst": 746.0,
+        "value_incl_gst": 15666.0,
+        "non_taxable_items": [
+          {
+            "desc": "Toll (FASTag statement) at actuals - pure agent",
+            "amount": 1240
+          },
+          {
+            "desc": "Parking receipts at actuals - pure agent",
+            "amount": 200
+          }
+        ],
+        "round_off": 0.0,
+        "invoice_total": 17106.0
+      },
+      "notes": "Operator is a company so forward charge 5% (no ITC on inputs). Had the operator been a proprietor charging 5%, invoice would carry 'reverse charge: Yes' and customer pays 5% under RCM. Toll/parking excluded from value only if Rule 33 pure-agent conditions met. Recipient ITC on cab hire blocked u/s 17(5) unless exceptions. TDS 194C 2% (company) on Rs 14,920 (verify section)."
+    },
+    {
+      "title": "Scaffolding & shuttering 30-day hire with loss and damage recovery, Delhi",
+      "scale": "scale.medium",
+      "state": "state.DL",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "DSR/26-27/2291",
+        "supplier": "Scaffold Rentals LLP, Mundka, Delhi (GSTIN 07xxxxx)",
+        "customer": "Builder Pvt Ltd, Delhi (GSTIN 07xxxxx)",
+        "hire_period_from": "2026-10-15",
+        "hire_period_to": "2026-11-13",
+        "return_challan": "RC-1187 (issued 400/600/200/500; returned 400/594/200/500)"
+      },
+      "lines": [
+        {
+          "desc": "Cuplock vertical 3.0 m - 400 nos x 30 days @ Rs 2.50",
+          "hsn": "997315",
+          "qty": 12000,
+          "unit": "unit.piece",
+          "rate": 2.5,
+          "gst_pct": 18,
+          "amount": 30000.0,
+          "taxable_value": 30000.0
+        },
+        {
+          "desc": "Cuplock ledger 1.5 m - 600 nos x 30 days @ Rs 1.50",
+          "hsn": "997315",
+          "qty": 18000,
+          "unit": "unit.piece",
+          "rate": 1.5,
+          "gst_pct": 18,
+          "amount": 27000.0,
+          "taxable_value": 27000.0
+        },
+        {
+          "desc": "Base jack / U-jack - 200 nos x 30 days @ Rs 1.00",
+          "hsn": "997315",
+          "qty": 6000,
+          "unit": "unit.piece",
+          "rate": 1.0,
+          "gst_pct": 18,
+          "amount": 6000.0,
+          "taxable_value": 6000.0
+        },
+        {
+          "desc": "Shuttering plate 2'x3' - 500 nos x 30 days @ Rs 1.20",
+          "hsn": "997315",
+          "qty": 15000,
+          "unit": "unit.piece",
+          "rate": 1.2,
+          "gst_pct": 18,
+          "amount": 18000.0,
+          "taxable_value": 18000.0
+        },
+        {
+          "desc": "Transport both ways (2 trips x Rs 3,000)",
+          "hsn": "997315",
+          "qty": 2,
+          "unit": "unit.trip",
+          "rate": 3000,
+          "gst_pct": 18,
+          "amount": 6000.0,
+          "taxable_value": 6000.0
+        },
+        {
+          "desc": "Loss recovery - ledger 1.5 m short 6 nos @ Rs 850",
+          "hsn": "7308",
+          "qty": 6,
+          "unit": "unit.piece",
+          "rate": 850,
+          "gst_pct": 18,
+          "amount": 5100.0,
+          "taxable_value": 5100.0
+        },
+        {
+          "desc": "Damage - bent plates 12 nos @ Rs 150 repair",
+          "hsn": "998719",
+          "qty": 12,
+          "unit": "unit.piece",
+          "rate": 150,
+          "gst_pct": 18,
+          "amount": 1800.0,
+          "taxable_value": 1800.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "18%": 93900.0
+        },
+        "total_taxable_value": 93900.0,
+        "cgst": 8451.0,
+        "sgst": 8451.0,
+        "total_gst": 16902.0,
+        "value_incl_gst": 110802.0,
+        "non_taxable_items": [
+          {
+            "desc": "Security deposit adjusted (refund balance separately)",
+            "amount": -25000
+          }
+        ],
+        "round_off": 0.0,
+        "invoice_total": 85802.0
+      },
+      "notes": "Deposit of Rs 25,000 adjusted; adjustment of deposit is consideration, GST already charged on the lines. Item-days = qty x days. Loss recovery treated as deemed sale at 18%."
+    },
+    {
+      "title": "Wedding tent house + decoration + DG set, Jaipur",
+      "scale": "scale.micro",
+      "state": "state.RJ",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "MTH/224",
+        "supplier": "Maa Tent House & Decorators, Jaipur (GSTIN 08xxxxx)",
+        "customer": "Sharma family (unregistered)",
+        "event_date": "2026-11-26",
+        "place_of_supply": "08-Rajasthan"
+      },
+      "lines": [
+        {
+          "desc": "Shamiana / pandal 3,000 sq ft @ Rs 6",
+          "hsn": "997329",
+          "qty": 3000,
+          "unit": "unit.sq_foot",
+          "rate": 6,
+          "gst_pct": 18,
+          "amount": 18000.0,
+          "taxable_value": 18000.0
+        },
+        {
+          "desc": "Plastic chairs with covers 500 nos @ Rs 12",
+          "hsn": "997329",
+          "qty": 500,
+          "unit": "unit.piece",
+          "rate": 12,
+          "gst_pct": 18,
+          "amount": 6000.0,
+          "taxable_value": 6000.0
+        },
+        {
+          "desc": "Round tables 50 nos @ Rs 80",
+          "hsn": "997329",
+          "qty": 50,
+          "unit": "unit.piece",
+          "rate": 80,
+          "gst_pct": 18,
+          "amount": 4000.0,
+          "taxable_value": 4000.0
+        },
+        {
+          "desc": "Stage + flower decoration (package)",
+          "hsn": "998596",
+          "qty": 1,
+          "rate": 25000,
+          "gst_pct": 18,
+          "amount": 25000.0,
+          "taxable_value": 25000.0
+        },
+        {
+          "desc": "Lighting (jhalar, halogen) package",
+          "hsn": "998596",
+          "qty": 1,
+          "rate": 8000,
+          "gst_pct": 18,
+          "amount": 8000.0,
+          "taxable_value": 8000.0
+        },
+        {
+          "desc": "62.5 kVA silent DG - 1 day",
+          "hsn": "997319",
+          "qty": 1,
+          "unit": "unit.day",
+          "rate": 6500,
+          "gst_pct": 18,
+          "amount": 6500.0,
+          "taxable_value": 6500.0
+        },
+        {
+          "desc": "Diesel 85 L @ Rs 93.00 (part of DG hire)",
+          "hsn": "997319",
+          "qty": 85,
+          "unit": "unit.litre",
+          "rate": 93.0,
+          "amount": 7905.0,
+          "gst_pct": 18,
+          "taxable_value": 7905.0
+        },
+        {
+          "desc": "Breakage - 14 plates @ Rs 40",
+          "hsn": "997329",
+          "qty": 14,
+          "unit": "unit.piece",
+          "rate": 40,
+          "gst_pct": 18,
+          "amount": 560.0,
+          "taxable_value": 560.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "18%": 75965.0
+        },
+        "total_taxable_value": 75965.0,
+        "cgst": 6836.85,
+        "sgst": 6836.85,
+        "total_gst": 13673.7,
+        "value_incl_gst": 89638.7,
+        "non_taxable_items": [
+          {
+            "desc": "Bayana (advance) received 01-Nov - adjusted",
+            "amount": -20000
+          }
+        ],
+        "round_off": 0.3,
+        "invoice_total": 69639.0
+      },
+      "notes": "B2C. Diesel billed as part of DG hire at 18% (composite). Diesel price per litre approximate - verify pump price. Advance had GST paid on receipt; final invoice shows full value with advance adjusted."
+    },
+    {
+      "title": "Film camera rental per shift, Mumbai renter to production house registered in Telangana (IGST)",
+      "scale": "scale.medium",
+      "state": "state.MH",
+      "header": {
+        "doc": "doc.e_invoice_irn",
+        "invoice_no": "CRH/26-27/7781",
+        "supplier": "Camera Rentals Pvt Ltd, Andheri (GSTIN 27xxxxx)",
+        "customer": "Productions LLP, Hyderabad (GSTIN 36xxxxx)",
+        "place_of_supply": "36-Telangana"
+      },
+      "lines": [
+        {
+          "desc": "ARRI Alexa Mini LF kit - 2 shifts @ Rs 45,000",
+          "hsn": "997329",
+          "qty": 2,
+          "unit": "unit.shift",
+          "rate": 45000,
+          "gst_pct": 18,
+          "amount": 90000.0,
+          "taxable_value": 90000.0
+        },
+        {
+          "desc": "Prime lens set (6 lenses) - 2 shifts @ Rs 15,000",
+          "hsn": "997329",
+          "qty": 2,
+          "unit": "unit.shift",
+          "rate": 15000,
+          "gst_pct": 18,
+          "amount": 30000.0,
+          "taxable_value": 30000.0
+        },
+        {
+          "desc": "Camera attendant - 2 shifts @ Rs 2,500",
+          "hsn": "997329",
+          "qty": 2,
+          "unit": "unit.shift",
+          "rate": 2500,
+          "gst_pct": 18,
+          "amount": 5000.0,
+          "taxable_value": 5000.0
+        },
+        {
+          "desc": "Overtime 3 hrs @ 10% of kit shift rate (Rs 6,000/hr)",
+          "hsn": "997329",
+          "qty": 3,
+          "unit": "unit.hour",
+          "rate": 6000,
+          "gst_pct": 18,
+          "amount": 18000.0,
+          "taxable_value": 18000.0
+        },
+        {
+          "desc": "Damage waiver 5% on kit rent (Rs 1,20,000)",
+          "hsn": "997329",
+          "qty": 1,
+          "rate": 6000,
+          "gst_pct": 18,
+          "amount": 6000.0,
+          "taxable_value": 6000.0
+        },
+        {
+          "desc": "Transport to Film City & back",
+          "hsn": "997329",
+          "qty": 1,
+          "rate": 3000,
+          "gst_pct": 18,
+          "amount": 3000.0,
+          "taxable_value": 3000.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "18%": 152000.0
+        },
+        "total_taxable_value": 152000.0,
+        "igst": 27360.0,
+        "total_gst": 27360.0,
+        "value_incl_gst": 179360.0,
+        "round_off": 0.0,
+        "invoice_total": 179360.0
+      },
+      "notes": "B2B service: place of supply = recipient's location -> IGST even though shoot is in Mumbai. E-invoice since renter AATO > Rs 5 cr. TDS by producer: 194I(a) 2% on equipment rent / 194C on attendant (verify); 2025 Act 393 table."
+    },
+    {
+      "title": "Custom hiring - combine harvester per acre for farmer (exempt), Ludhiana",
+      "scale": "scale.micro",
+      "state": "state.PB",
+      "header": {
+        "doc": "doc.bill_of_supply",
+        "supplier": "Kisan Custom Hiring Centre (FPO)",
+        "customer": "Farmer - Gurpreet Singh",
+        "date": "2026-04-18"
+      },
+      "lines": [
+        {
+          "desc": "Combine harvester (wheat) - 12 killa @ Rs 2,200",
+          "hsn": "997314",
+          "qty": 12,
+          "unit": "unit.acre",
+          "rate": 2200,
+          "gst_pct": 0,
+          "amount": 26400.0,
+          "taxable_value": 26400.0
+        },
+        {
+          "desc": "Tractor + rotavator - 4 killa @ Rs 1,400",
+          "hsn": "997314",
+          "qty": 4,
+          "unit": "unit.acre",
+          "rate": 1400,
+          "gst_pct": 0,
+          "amount": 5600.0,
+          "taxable_value": 5600.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "0%": 32000.0
+        },
+        "total_taxable_value": 32000.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "total_gst": 0.0,
+        "value_incl_gst": 32000.0,
+        "round_off": 0.0,
+        "invoice_total": 32000.0
+      },
+      "notes": "Exempt - renting of agro machinery for agriculture. Bill of supply. Diesel included in per-killa rate."
+    }
+  ],
+  "edge_cases": [
+    "Crane hired with operator for lifting goods at a port - may be classified as cargo handling (18%) rather than rental; same rate but different SAC and TDS (194C).",
+    "Passenger cab hire: 5% only if fuel cost is included in consideration; 'car without fuel' or self-drive is rental of goods at the vehicle's rate (18%, or 40% for large cars? like-goods rate - verify).",
+    "Hire of goods vehicle to a GTA is exempt; same vehicle hired to a factory directly with driver is taxable (rental at 18% or treated as GTA if consignment note issued).",
+    "Diesel supplied by renter shown as a separate non-GST line: tax authorities treat as composite supply - GST short paid. Diesel bought by hirer at pump is outside the invoice.",
+    "Breakdown beyond free hours: deduction must be on invoice or by credit note; hirer's unilateral debit note doesn't reduce supplier's GST liability.",
+    "Scaffolding not returned for months: renter keeps billing; final 'loss' invoice at replacement cost - GST at goods rate and stock write-off.",
+    "Security deposit forfeited for damage: becomes consideration -> GST payable when adjusted.",
+    "Inter-state equipment movement: renter based in Gujarat moving a crane to Maharashtra site for 1 year - needs e-way bill both ways; no MH registration required for supplying service (POS = recipient), but if a site office/yard is established, registration may be needed (verify).",
+    "Tractor hired to a farmer for transporting harvested crop to mandi: agri support - exempt? Transport of agri produce is exempt by separate entry; tractor hire for brick kiln is taxable.",
+    "Cab aggregator model: ECO collects fare; sec 9(5) makes ECO liable for passenger transport by motor cab (5%); rental (not transport) classification disputes - verify.",
+    "Event tent operator below threshold but supplying in another state (destination wedding) - inter-state service supply by unregistered is allowed up to threshold for services; goods movement needs challan.",
+    "Rent-to-own / hire purchase of equipment: if title passes on last instalment, it is supply of goods (hire purchase - Schedule II), not rental.",
+    "Monthly hire across two months (15 Oct-14 Nov) - invoice per month-end with pro-rata vs per hire-cycle; time of supply for continuous supply of services is per payment due date.",
+    "Night shift DG with 24 h running: rate per 8 h block; partial block rounding rules.",
+    "Government hirers (PWD) pay as per Schedule of Rates (SOR) for machinery hire, sometimes including GST, sometimes 'plus GST' - check tender clause."
+  ],
+  "related_verticals": [
+    "vert.construction_contracting_real_estate",
+    "vert.road_transport_gta",
+    "vert.travel_tourism_ticketing",
+    "vert.advertising_media_events",
+    "vert.industrial_machinery_spares",
+    "vert.agri_inputs",
+    "vert.mining_coal_minerals",
+    "vert.petroleum_fuel_gas",
+    "vert.rent_leasing_property",
+    "vert.repair_maintenance_amc",
+    "vert.government_supply_b2g"
+  ],
+  "sources_to_verify": [
+    "CBIC services rate notification (Notification 11/2017-CTR as amended by GST 2.0 notifications, Sep 2025) - entries for leasing/rental of goods and renting of motor vehicles (verify current entry numbers)",
+    "Exemption notification 12/2017-CTR (renting of agro machinery; hiring to GTA; hiring to state transport undertakings) as amended",
+    "RCM notification 13/2017-CTR (renting of motor vehicle entry) as amended post GST 2.0",
+    "CGST Rule 33 (pure agent), Rule 46 (invoice), Rule 55 (delivery challan), Rule 138 (e-way bill)",
+    "Section 17(5) CGST Act - blocked ITC on motor vehicle renting",
+    "Income-tax Act 1961 sections 194C, 194I; CBDT Circular 715 (1995) on vehicle hire; Income-tax Act 2025 section 393 table",
+    "All India Tourist Vehicles (Authorisation or Permit) Rules 2023; state motor vehicle taxation acts (border tax)",
+    "Factories Act / BOCW (RE&CS) Central Rules 1998 - crane testing",
+    "State diesel retail prices (for wet-hire examples)"
+  ],
+  "tds_reference": {
+    "it_1961": "194I(a) 2% (plant/machinery/equipment rent, threshold Rs 50,000 per month from 1 Apr 2025) or 194C 1%/2% where the contract is a work/transport contract with operator (verify per contract)",
+    "it_2025": "393(1) Table - rent of plant/machinery (verify sl. no.) / 393(1) Table - contractor payments (verify sl. no.)"
+  }
+}

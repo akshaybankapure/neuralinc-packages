@@ -1,0 +1,3968 @@
+{
+  "id": "vert.rail_freight_multimodal",
+  "name": "Rail freight, container trains and multimodal transport",
+  "sector": "services",
+  "summary": "Billing for goods moved by rail in India and door-to-door multimodal moves: Indian Railways railway receipts (RR/e-RR via FOIS) priced as chargeable weight (normally wagon PCC) × class rate for the distance slab with surcharges (busy season, development, terminal), punitive overloading, and ancillary demurrage/wharfage/siding/shunting charges; parcel bookings (PWB, leased SLR/parcel vans); container rail by CONCOR and private CTOs priced per TEU by distance and weight slab plus terminal handling, ground rent and stuffing; and MTOs selling through-rates under a multimodal transport document. GST: 5% on IR freight, container rail and domestic multimodal rates revised under GST 2.0 (verify), ancillary charges 18% (verify); no TDS on payments to Indian Railways.",
+  "subsegments": [
+    {
+      "id": "vert.rail_freight_multimodal.ir_trainload",
+      "name": "Indian Railways trainload (bulk)",
+      "notes": "Coal, iron ore, cement, fertiliser, food grains, steel, POL.",
+      "billing_specifics": [
+        "e-RR from FOIS; freight paid via FOIS e-payment / freight account",
+        "Chargeable weight on PCC; punitive charges for overloading",
+        "Busy season & development surcharges; terminal charges",
+        "Demurrage/wharfage at sidings & goods sheds billed separately"
+      ]
+    },
+    {
+      "id": "vert.rail_freight_multimodal.ir_wagonload",
+      "name": "Wagonload / mini-rake / two-point rake",
+      "notes": "Smaller lots from goods sheds.",
+      "billing_specifics": [
+        "Higher class or surcharge vs trainload (verify)",
+        "Goods-shed handling by contractors; wharfage after free time"
+      ]
+    },
+    {
+      "id": "vert.rail_freight_multimodal.parcel",
+      "name": "Rail parcel (SLR / VP / leased parcel vans)",
+      "notes": "Traders, e-commerce, newspapers, perishables.",
+      "billing_specifics": [
+        "PWB with weight slab freight by scale & distance",
+        "Leaseholders resell space; porterage often informal",
+        "E-way bill with PWB/RR reference"
+      ]
+    },
+    {
+      "id": "vert.rail_freight_multimodal.container_rail_exim",
+      "name": "EXIM container rail (port ↔ ICD)",
+      "notes": "CONCOR, Adani, Gateway Rail, Hind Terminals, etc.",
+      "billing_specifics": [
+        "Haulage per TEU by distance & weight slab",
+        "Terminal handling, ground rent, examination at ICD",
+        "May be billed to line (carrier haulage/IHC) or cargo owner (merchant haulage)"
+      ]
+    },
+    {
+      "id": "vert.rail_freight_multimodal.container_rail_domestic",
+      "name": "Domestic container rail",
+      "notes": "FMCG, white goods, cement bags, autos in containers.",
+      "billing_specifics": [
+        "Door-to-door with FMLM road legs",
+        "Rate per container per route"
+      ]
+    },
+    {
+      "id": "vert.rail_freight_multimodal.mto",
+      "name": "Multimodal transport operator (MTO)",
+      "notes": "Registered with DGS; single MTD.",
+      "billing_specifics": [
+        "Through freight lump sum; detention after free days",
+        "GST rate for domestic multimodal revised by GST 2.0 (verify)"
+      ]
+    },
+    {
+      "id": "vert.rail_freight_multimodal.auto_special_wagons",
+      "name": "Automobile / special-purpose wagon operators",
+      "notes": "AFTO/SFTO rakes (BCACBM etc.).",
+      "billing_specifics": [
+        "Haulage to IR + operator margin",
+        "Freight rebates for owned wagons (verify)"
+      ]
+    },
+    {
+      "id": "vert.rail_freight_multimodal.siding_pft_operator",
+      "name": "Private siding / PFT / GatiShakti cargo terminal operator",
+      "notes": "Terminal operators earning handling and terminal access charges.",
+      "billing_specifics": [
+        "Handling per tonne; storage; terminal access charge (verify)"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.service_provider",
+    "role.transporter",
+    "role.freight_forwarder",
+    "role.contractor",
+    "role.broker",
+    "role.manufacturer",
+    "role.importer",
+    "role.exporter"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.institutional",
+    "chan.export",
+    "chan.import"
+  ],
+  "hsn_sac": [
+    {
+      "code": "9965",
+      "description": "Goods transport services",
+      "gst_rate_pct": 5,
+      "notes": "Rail goods transport 5% (verify ITC).",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996512",
+      "description": "Rail transport services of goods (incl. containers, parcels, bulk)",
+      "gst_rate_pct": 5,
+      "notes": "IR freight; container rail by others & multimodal – verify GST 2.0 rates.",
+      "confidence": "verify"
+    },
+    {
+      "code": "996711",
+      "description": "Container handling services",
+      "gst_rate_pct": 18,
+      "notes": "ICD/terminal",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996729",
+      "description": "Other storage and warehousing",
+      "gst_rate_pct": 18,
+      "notes": "Ground rent",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996731",
+      "description": "Railway pushing or towing services",
+      "gst_rate_pct": 18,
+      "notes": "Shunting (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "996739",
+      "description": "Other supporting services for railway transport",
+      "gst_rate_pct": 18,
+      "notes": "Siding, demurrage, wharfage (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "996719",
+      "description": "Other cargo handling",
+      "gst_rate_pct": 18,
+      "notes": "PFT/goods shed handling",
+      "confidence": "common_practice"
+    }
+  ],
+  "billing_models": [
+    "bm.weight_based",
+    "bm.tariff_slab",
+    "bm.per_trip",
+    "bm.contract_rate",
+    "bm.time_based",
+    "bm.package",
+    "bm.per_piece"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.rail_freight_multimodal.rr_no",
+      "name": "Railway receipt (RR / e-RR) number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "RR No",
+          "R/R No",
+          "railway receipt",
+          "e-RR",
+          "eRR No",
+          "invoice no (railway)"
+        ],
+        "hi": [
+          "रेलवे रसीद"
+        ],
+        "hi_latn": [
+          "RR",
+          "rail bilty",
+          "railway rasid"
+        ]
+      },
+      "validation": "System-generated via FOIS; numeric (typically 9–10 digits – verify format); e-RR transmitted electronically to consignee.",
+      "examples": [
+        "241234567"
+      ]
+    },
+    {
+      "id": "fld.rail_freight_multimodal.rr_date",
+      "name": "RR / loading date",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "RR date",
+          "date of loading",
+          "booking date"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.fois_indent",
+      "name": "FOIS indent / demand registration number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "indent no",
+          "demand no",
+          "e-demand",
+          "FOIS indent",
+          "wagon demand"
+        ]
+      },
+      "validation": "Wagon/rake demand registered in FOIS with registration fee (verify)."
+    },
+    {
+      "id": "fld.rail_freight_multimodal.from_station",
+      "name": "Forwarding station (code)",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "from station",
+          "forwarding station",
+          "loading point",
+          "siding"
+        ]
+      },
+      "validation": "IR station codes 2–5 letters (e.g. TLHR, NDLS…); private siding / PFT / goods shed name",
+      "examples": [
+        "TLHR",
+        "Ludhiana (LDH)"
+      ]
+    },
+    {
+      "id": "fld.rail_freight_multimodal.to_station",
+      "name": "Destination station (code)",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "to station",
+          "destination",
+          "unloading point"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.siding_terminal",
+      "name": "Siding / goods shed / PFT / terminal",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "siding",
+          "goods shed",
+          "PFT",
+          "private freight terminal",
+          "CRT",
+          "ICD"
+        ]
+      },
+      "examples": [
+        "NTPC Rajpura siding",
+        "Patna goods shed",
+        "ICD TKD"
+      ]
+    },
+    {
+      "id": "fld.rail_freight_multimodal.rake_type",
+      "name": "Rake / wagon type",
+      "type": "enum",
+      "enum": [
+        "BOXN",
+        "BOXNHL",
+        "BCN",
+        "BCNA",
+        "BCNHL",
+        "BOBRN",
+        "BOST",
+        "BTPN",
+        "BLC",
+        "BLL",
+        "BCACBM",
+        "BRN",
+        "BTAP",
+        "NMG",
+        "VPU",
+        "SLR",
+        "BOY",
+        "BCFC"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "rake type",
+          "wagon type",
+          "stock"
+        ]
+      },
+      "validation": "BOXN coal/ore open; BCN covered (cement, food grain, fertiliser); BTPN tank; BLC container flats; BCACBM autos; VPU/SLR parcel"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.no_of_wagons",
+      "name": "Number of wagons",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "no of wagons",
+          "wagons",
+          "units",
+          "rake size"
+        ]
+      },
+      "validation": "Full rake ~ 42–58 wagons depending on type; mini/two-point rakes for smaller lots"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.load_type",
+      "name": "Load type",
+      "type": "enum",
+      "enum": [
+        "trainload",
+        "wagonload",
+        "mini_rake",
+        "two_point_rake",
+        "container",
+        "parcel",
+        "multimodal_door_door"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "train load",
+          "wagon load",
+          "mini rake",
+          "two point",
+          "parcel"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.commodity",
+      "name": "Commodity & tariff class",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "commodity",
+          "description",
+          "class",
+          "goods tariff class"
+        ]
+      },
+      "examples": [
+        "Coal – class 145 (illustrative)",
+        "Cement – class 150 (illustrative)"
+      ]
+    },
+    {
+      "id": "fld.rail_freight_multimodal.chargeable_distance",
+      "name": "Chargeable distance (km)",
+      "type": "quantity",
+      "unit": "unit.kilometre",
+      "required": true,
+      "aliases": {
+        "en": [
+          "distance",
+          "chargeable distance",
+          "km"
+        ]
+      },
+      "validation": "Via shortest/notified route; minimum distance for charge (verify, e.g. 125 km)"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.consignor",
+      "name": "Consignor",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "consignor",
+          "sender"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.consignee",
+      "name": "Consignee",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "consignee",
+          "receiver"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.payment_mode",
+      "name": "Freight payment",
+      "type": "enum",
+      "enum": [
+        "paid_fois_epayment",
+        "to_pay",
+        "freight_account_credit",
+        "cash"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "paid",
+          "to pay",
+          "e-payment",
+          "credit note",
+          "freight account"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.risk_rate",
+      "name": "Risk rate",
+      "type": "enum",
+      "enum": [
+        "railway_risk",
+        "owners_risk"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "RR (railway risk)",
+          "OR (owner's risk)",
+          "risk rate"
+        ]
+      },
+      "validation": "Railways Act 1989 liability; percentage charge for value declared (verify)"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.cto_operator",
+      "name": "Container train operator / MTO",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CTO",
+          "container operator",
+          "CONCOR",
+          "MTO",
+          "operator"
+        ]
+      },
+      "examples": [
+        "CONCOR",
+        "Adani Logistics",
+        "Gateway Rail Freight",
+        "Hind Terminals"
+      ]
+    },
+    {
+      "id": "fld.rail_freight_multimodal.mto_document_no",
+      "name": "Multimodal transport document number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MTD no",
+          "multimodal transport document",
+          "through BL",
+          "FBL"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.train_no",
+      "name": "Train / rake ID",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "train no",
+          "rake id",
+          "train id"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.ewaybill_no",
+      "name": "E-way bill (RR no. in Part B)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EWB",
+          "e-way bill"
+        ]
+      },
+      "validation": "For rail, Part B carries RR number; EWB must be produced before delivery (verify)"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.supplier_gstin",
+      "name": "Railway zone / operator GSTIN",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "zone GSTIN"
+        ]
+      },
+      "validation": "IR has state-wise GSTINs per zone"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.free_time_hours",
+      "name": "Free time for loading/unloading (hours)",
+      "type": "number",
+      "unit": "unit.hour",
+      "required": false,
+      "aliases": {
+        "en": [
+          "free time",
+          "permissible time"
+        ]
+      },
+      "validation": "Per rake/wagon type and mechanised/manual siding (verify)"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.parcel_way_bill",
+      "name": "Parcel way bill (PWB) number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PWB",
+          "parcel way bill",
+          "luggage ticket"
+        ]
+      },
+      "validation": "Parcel bookings"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.rail_freight_multimodal.wagon_no",
+      "name": "Wagon number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "wagon no",
+          "wagon number",
+          "veh no"
+        ]
+      },
+      "validation": "11-digit IR wagon number: type(2) + owning rly(2) + year(2) + serial(4) + check(1) – verify scheme",
+      "examples": [
+        "31041512345"
+      ]
+    },
+    {
+      "id": "fld.rail_freight_multimodal.wagon_type",
+      "name": "Wagon type",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "type",
+          "stock"
+        ]
+      },
+      "examples": [
+        "BOXNHL",
+        "BCNA"
+      ]
+    },
+    {
+      "id": "fld.rail_freight_multimodal.pcc",
+      "name": "Permissible carrying capacity (t)",
+      "type": "quantity",
+      "unit": "unit.metric_ton",
+      "required": true,
+      "aliases": {
+        "en": [
+          "PCC",
+          "carrying capacity",
+          "CC"
+        ]
+      },
+      "validation": "Freight normally charged on PCC (+ any notified tolerance) – verify"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.actual_weight_t",
+      "name": "Actual weight (t)",
+      "type": "quantity",
+      "unit": "unit.metric_ton",
+      "required": true,
+      "aliases": {
+        "en": [
+          "actual weight",
+          "loaded weight",
+          "weighment"
+        ],
+        "hi_latn": [
+          "wajan"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.chargeable_weight_t",
+      "name": "Chargeable weight (t)",
+      "type": "quantity",
+      "unit": "unit.metric_ton",
+      "required": true,
+      "aliases": {
+        "en": [
+          "chargeable weight",
+          "charged weight"
+        ]
+      },
+      "validation": "max(actual, PCC) for wagonload/trainload (verify rule per commodity)"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.overload_t",
+      "name": "Overload beyond permissible (t)",
+      "type": "quantity",
+      "unit": "unit.metric_ton",
+      "required": false,
+      "aliases": {
+        "en": [
+          "overload",
+          "excess weight",
+          "punitive weight"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.tariff_class",
+      "name": "Tariff class",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "class",
+          "LR1",
+          "class 100"
+        ]
+      },
+      "validation": "Train-load classes (LR series) and class 100–200 (verify)"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.rate_per_tonne",
+      "name": "Rate per tonne for distance slab",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate per tonne",
+          "rate/MT",
+          "per tonne"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.freight",
+      "name": "Freight",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "freight",
+          "basic freight",
+          "haulage"
+        ],
+        "hi_latn": [
+          "bhada",
+          "rail bhada"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.container_no",
+      "name": "Container number (ISO 6346)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "container no",
+          "cntr"
+        ]
+      },
+      "validation": "ISO 6346 with check digit"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.container_size",
+      "name": "Container size",
+      "type": "enum",
+      "enum": [
+        "20",
+        "40",
+        "45",
+        "domestic_20",
+        "domestic_40"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "20'",
+          "40'",
+          "TEU",
+          "FEU"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.teu",
+      "name": "TEU",
+      "type": "quantity",
+      "unit": "unit.teu",
+      "required": false,
+      "aliases": {
+        "en": [
+          "TEU"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.weight_slab",
+      "name": "Weight slab (container)",
+      "type": "enum",
+      "enum": [
+        "empty",
+        "upto_10t",
+        "10_20t",
+        "20_26t",
+        "above_26t"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "weight slab",
+          "<10T",
+          "10-20T",
+          "20-26T"
+        ]
+      },
+      "validation": "CTO haulage tariffs by gross weight slab (verify slab cut-offs per operator)"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.distance_slab",
+      "name": "Distance slab",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "distance slab",
+          "km slab"
+        ]
+      },
+      "examples": [
+        "1301–1400 km"
+      ]
+    },
+    {
+      "id": "fld.rail_freight_multimodal.hours_detained",
+      "name": "Hours detained beyond free time",
+      "type": "quantity",
+      "unit": "unit.hour",
+      "required": false,
+      "aliases": {
+        "en": [
+          "hours",
+          "detention hours",
+          "demurrage hours"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.days_storage",
+      "name": "Days of storage / ground rent",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "days",
+          "ground rent days"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.parcel_weight_kg",
+      "name": "Parcel weight (kg, rounded)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "parcel weight",
+          "chargeable weight"
+        ]
+      },
+      "validation": "Rounded up to next 10 kg slab (verify)"
+    },
+    {
+      "id": "fld.rail_freight_multimodal.packages",
+      "name": "Packages",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "packages",
+          "pkgs",
+          "nag"
+        ],
+        "hi_latn": [
+          "nag",
+          "bundle"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.rate",
+      "name": "Rate",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.amount",
+      "name": "Amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "total"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.sac",
+      "name": "SAC",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SAC"
+        ]
+      },
+      "examples": [
+        "996512",
+        "996711",
+        "996739"
+      ]
+    },
+    {
+      "id": "fld.rail_freight_multimodal.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %"
+        ]
+      }
+    },
+    {
+      "id": "fld.rail_freight_multimodal.charge_code",
+      "name": "Charge code / head",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "charge head",
+          "code"
+        ]
+      },
+      "examples": [
+        "FRT",
+        "DEV",
+        "BSS",
+        "DEM",
+        "WHF"
+      ]
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.rail_freight_multimodal.rr_freight",
+      "name": "Rail freight (RR) – tonnes × class rate for distance",
+      "kind": "base_value",
+      "description": "IR freight = chargeable weight × rate per tonne from the class-rate table for chargeable distance; trainload vs wagonload classes differ.",
+      "aliases": {
+        "en": [
+          "freight",
+          "rail freight",
+          "RR freight",
+          "haulage",
+          "basic freight",
+          "goods freight"
+        ],
+        "hi": [
+          "रेल भाड़ा",
+          "माल भाड़ा"
+        ],
+        "hi_latn": [
+          "rail bhada",
+          "maal bhada",
+          "railway bhada",
+          "malgadi bhada"
+        ],
+        "bn_latn": [
+          "rail bhara"
+        ],
+        "ta_latn": [
+          "rayil kattanam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RR",
+          "rail freight",
+          "per tonne",
+          "class",
+          "FOIS"
+        ],
+        "regex": [
+          "(?i)\\b(e-?)?r\\.?r\\.?\\s*(no|freight)",
+          "(?i)rail(way)?\\s*freight"
+        ],
+        "co_occurs_with": [
+          "fld.rail_freight_multimodal.pcc",
+          "fld.rail_freight_multimodal.rate_per_tonne"
+        ],
+        "negative_keywords": [
+          "air freight",
+          "ocean freight",
+          "passenger"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.slab",
+          "calc.formula"
+        ],
+        "basis": "fld.rail_freight_multimodal.chargeable_weight_t",
+        "formula": "Σ wagons max(actual_t, PCC) × rate(class, distance_slab)",
+        "typical_range": {
+          "INR_per_t_coal_1000km_illustrative": [
+            1000,
+            1800
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Transport of goods by rail (Indian Railways): 5% (ITC position for IR – verify). Goods exempt when moved by rail (relief material, defence equipment, newspapers/magazines, railway equipment, agricultural produce, milk, salt, food grain incl. flour/pulses/rice, organic manure – verify current list). Payments to IR: no income-tax TDS (Govt).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Freight Inward (buyer)",
+        "side": "dr"
+      },
+      "edge_cases": [
+        "Wagonload traffic charged at higher class than trainload (verify uplift).",
+        "Minimum chargeable distance applies to short leads (verify)."
+      ]
+    },
+    {
+      "id": "chg.rail_freight_multimodal.wagonload_minirake_surcharge",
+      "name": "Wagonload / mini-rake / two-point rake surcharge",
+      "kind": "charge",
+      "description": "Extra over trainload for smaller lots, mini-rakes, two-point or multi-point rakes (verify current rules).",
+      "aliases": {
+        "en": [
+          "wagon load class",
+          "mini rake charge",
+          "two point rake",
+          "multi point rake",
+          "WL surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mini rake",
+          "two point",
+          "wagon load"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_freight",
+          "calc.flat"
+        ],
+        "formula": "freight × pct/100 or class uplift",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Transport of goods by rail (Indian Railways): 5% (ITC position for IR – verify). Goods exempt when moved by rail (relief material, defence equipment, newspapers/magazines, railway equipment, agricultural produce, milk, salt, food grain incl. flour/pulses/rice, organic manure – verify current list). Payments to IR: no income-tax TDS (Govt).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.busy_season_surcharge",
+      "name": "Busy season surcharge (BSS)",
+      "kind": "charge",
+      "description": "% on base freight during notified busy season for notified commodities (historically ~15%, Oct–Jun; many commodities exempt – verify).",
+      "aliases": {
+        "en": [
+          "busy season surcharge",
+          "BSS",
+          "busy season charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "busy season",
+          "BSS"
+        ],
+        "regex": [
+          "(?i)busy\\s*season",
+          "(?i)\\bb\\.?s\\.?s\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_freight"
+        ],
+        "formula": "freight × bss_pct/100",
+        "typical_range": {
+          "pct": [
+            0,
+            15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Transport of goods by rail (Indian Railways): 5% (ITC position for IR – verify). Goods exempt when moved by rail (relief material, defence equipment, newspapers/magazines, railway equipment, agricultural produce, milk, salt, food grain incl. flour/pulses/rice, organic manure – verify current list). Payments to IR: no income-tax TDS (Govt).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.development_surcharge",
+      "name": "Development surcharge",
+      "kind": "charge",
+      "description": "% surcharge on freight levied by IR (historically 2% – verify).",
+      "aliases": {
+        "en": [
+          "development surcharge",
+          "DS",
+          "dev surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "development surcharge",
+          "dev chg"
+        ],
+        "regex": [
+          "(?i)development\\s*surcharge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_freight"
+        ],
+        "formula": "freight × ds_pct/100",
+        "typical_range": {
+          "pct": [
+            2,
+            2
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Transport of goods by rail (Indian Railways): 5% (ITC position for IR – verify). Goods exempt when moved by rail (relief material, defence equipment, newspapers/magazines, railway equipment, agricultural produce, milk, salt, food grain incl. flour/pulses/rice, organic manure – verify current list). Payments to IR: no income-tax TDS (Govt).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.port_congestion_surcharge",
+      "name": "Port congestion / short-lead surcharge",
+      "kind": "charge",
+      "description": "Surcharge on rail traffic to/from certain ports or short-lead traffic (verify current applicability).",
+      "aliases": {
+        "en": [
+          "port congestion surcharge",
+          "PCS",
+          "short lead surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "port congestion",
+          "short lead"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_freight"
+        ],
+        "formula": "freight × pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Transport of goods by rail (Indian Railways): 5% (ITC position for IR – verify). Goods exempt when moved by rail (relief material, defence equipment, newspapers/magazines, railway equipment, agricultural produce, milk, salt, food grain incl. flour/pulses/rice, organic manure – verify current list). Payments to IR: no income-tax TDS (Govt).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.terminal_charge",
+      "name": "Terminal charge / terminal surcharge",
+      "kind": "charge",
+      "description": "Per-tonne charge at originating/terminating terminals (and coal terminal surcharge where notified) – verify rates.",
+      "aliases": {
+        "en": [
+          "terminal charge",
+          "TC",
+          "terminal surcharge",
+          "TSC",
+          "coal terminal surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "terminal charge",
+          "terminal surcharge"
+        ],
+        "regex": [
+          "(?i)terminal\\s*(charge|surcharge)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "tonnes × rate_per_t (each end)",
+        "typical_range": {
+          "INR_per_t": [
+            10,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Transport of goods by rail (Indian Railways): 5% (ITC position for IR – verify). Goods exempt when moved by rail (relief material, defence equipment, newspapers/magazines, railway equipment, agricultural produce, milk, salt, food grain incl. flour/pulses/rice, organic manure – verify current list). Payments to IR: no income-tax TDS (Govt).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.punitive_overloading",
+      "name": "Punitive charge for overloading",
+      "kind": "charge",
+      "description": "Penal freight on weight beyond PCC + permissible tolerance, multiple of normal rate by slab (verify slabs/multiples).",
+      "aliases": {
+        "en": [
+          "punitive charges",
+          "overloading charges",
+          "POL",
+          "penal freight",
+          "excess loading charge"
+        ],
+        "hi_latn": [
+          "overloading jurmana",
+          "dand bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "punitive",
+          "overloading",
+          "penal freight"
+        ],
+        "regex": [
+          "(?i)punitive",
+          "(?i)over\\s*load(ing)?\\s*(chg|charges?)"
+        ],
+        "co_occurs_with": [
+          "fld.rail_freight_multimodal.overload_t"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.tiered"
+        ],
+        "formula": "overload_t × rate × punitive_multiple(slab)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Collected as part of freight under Railways Act – GST treatment as freight (verify; some argue penalty).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.misdeclaration_penalty",
+      "name": "Misdeclaration punitive charge",
+      "kind": "charge",
+      "description": "Penal freight when commodity/weight is misdeclared (higher class goods declared as lower).",
+      "aliases": {
+        "en": [
+          "misdeclaration",
+          "punitive misdeclaration",
+          "wrong declaration"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "misdeclaration",
+          "misdeclared"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "multiple × (correct_class_freight)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "verify",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.siding_charge",
+      "name": "Siding charge",
+      "kind": "charge",
+      "description": "For serving private/assisted sidings – based on round-trip engine time/distance to siding, per wagon (verify basis).",
+      "aliases": {
+        "en": [
+          "siding charges",
+          "siding charge",
+          "SC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "siding charge",
+          "siding"
+        ],
+        "regex": [
+          "(?i)siding\\s*(charge|chg)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "formula": "wagons × siding_rate (per notified trip time)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996739",
+        "notes": "Ancillary charges (demurrage, wharfage, siding, shunting, stabling) billed separately: generally 18% (verify whether IR treats some as part of 5% freight).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.shunting_charge",
+      "name": "Shunting charge (engine hours)",
+      "kind": "charge",
+      "description": "Engine shunting time at siding beyond what is covered in siding charges.",
+      "aliases": {
+        "en": [
+          "shunting charges",
+          "engine shunting",
+          "shunting"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "shunting"
+        ],
+        "regex": [
+          "(?i)shunting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "engine_half_hours × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996731",
+        "notes": "Ancillary charges (demurrage, wharfage, siding, shunting, stabling) billed separately: generally 18% (verify whether IR treats some as part of 5% freight).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.demurrage_wagon",
+      "name": "Demurrage (wagon detention)",
+      "kind": "charge",
+      "description": "Per wagon per hour beyond free time for loading/unloading at siding/goods shed (verify rate, historically ~₹150/wagon/hour with step-ups).",
+      "aliases": {
+        "en": [
+          "demurrage",
+          "wagon demurrage",
+          "demurrage charges",
+          "DEM"
+        ],
+        "hi_latn": [
+          "demurrage",
+          "damrej",
+          "damraj",
+          "wagon rukai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "demurrage",
+          "per wagon per hour"
+        ],
+        "regex": [
+          "(?i)demurr?age"
+        ],
+        "co_occurs_with": [
+          "fld.rail_freight_multimodal.hours_detained",
+          "fld.rail_freight_multimodal.free_time_hours"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.tiered"
+        ],
+        "basis": "fld.rail_freight_multimodal.hours_detained",
+        "formula": "wagons × max(0, hours_used − free_hours) × rate_per_wagon_hour (escalating slabs)",
+        "typical_range": {
+          "INR_per_wagon_hour": [
+            100,
+            300
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996739",
+        "notes": "Ancillary charges (demurrage, wharfage, siding, shunting, stabling) billed separately: generally 18% (verify whether IR treats some as part of 5% freight).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Waiver applications (force majeure, rake bunching) reduce demurrage after billing → refund.",
+        "Rake bunching by railways is a common ground for waiver."
+      ]
+    },
+    {
+      "id": "chg.rail_freight_multimodal.wharfage_goods_shed",
+      "name": "Wharfage at goods shed",
+      "kind": "charge",
+      "description": "Charge for goods left on railway premises beyond free time after unloading (per tonne/wagon per period – verify).",
+      "aliases": {
+        "en": [
+          "wharfage",
+          "wharfage charges",
+          "WHF"
+        ],
+        "hi_latn": [
+          "wharfage",
+          "warfej"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "wharfage"
+        ],
+        "regex": [
+          "(?i)wharfage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_weight"
+        ],
+        "formula": "tonnes_or_wagons × max(0, hours − free_hours) × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996739",
+        "notes": "Ancillary charges (demurrage, wharfage, siding, shunting, stabling) billed separately: generally 18% (verify whether IR treats some as part of 5% freight).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.stacking_charge",
+      "name": "Stacking / ground usage charge at goods shed",
+      "kind": "charge",
+      "description": "Charge for stacking goods at goods-shed platforms before loading (verify).",
+      "aliases": {
+        "en": [
+          "stacking charges",
+          "ground usage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stacking"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "area_or_t × days × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996739",
+        "notes": "Ancillary charges (demurrage, wharfage, siding, shunting, stabling) billed separately: generally 18% (verify whether IR treats some as part of 5% freight).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.stabling_charge",
+      "name": "Stabling / rake detention charge",
+      "kind": "charge",
+      "description": "Charge when loaded/empty rakes are stabled at customer's request or due to consignee's inability (verify).",
+      "aliases": {
+        "en": [
+          "stabling charges",
+          "stabling",
+          "rake detention"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stabling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "rake_hours × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996739",
+        "notes": "Ancillary charges (demurrage, wharfage, siding, shunting, stabling) billed separately: generally 18% (verify whether IR treats some as part of 5% freight).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.indent_registration_fee",
+      "name": "Wagon/rake demand registration fee",
+      "kind": "deposit",
+      "description": "Fee/deposit per wagon on registering demand in FOIS, adjusted against freight or forfeited on cancellation (verify).",
+      "aliases": {
+        "en": [
+          "registration fee",
+          "WRF",
+          "wagon registration fee",
+          "indent fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "registration fee",
+          "WRF"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "wagons × fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Adjusted against freight; forfeiture becomes consideration – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.diversion_charge",
+      "name": "Diversion / change of destination charge",
+      "kind": "charge",
+      "description": "Charge for diverting a loaded rake/wagons en route or rebooking.",
+      "aliases": {
+        "en": [
+          "diversion charge",
+          "change of destination",
+          "re-booking"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "diversion"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.formula"
+        ],
+        "formula": "flat per wagon + freight difference",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Transport of goods by rail (Indian Railways): 5% (ITC position for IR – verify). Goods exempt when moved by rail (relief material, defence equipment, newspapers/magazines, railway equipment, agricultural produce, milk, salt, food grain incl. flour/pulses/rice, organic manure – verify current list). Payments to IR: no income-tax TDS (Govt).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.risk_rate_charge",
+      "name": "Railway risk / percentage charge on declared value",
+      "kind": "charge",
+      "description": "Additional charge when value is declared for railway risk (Railways Act liability).",
+      "aliases": {
+        "en": [
+          "percentage charge",
+          "risk rate",
+          "value declaration charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "percentage charge",
+          "risk"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "declared_value × pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Transport of goods by rail (Indian Railways): 5% (ITC position for IR – verify). Goods exempt when moved by rail (relief material, defence equipment, newspapers/magazines, railway equipment, agricultural produce, milk, salt, food grain incl. flour/pulses/rice, organic manure – verify current list). Payments to IR: no income-tax TDS (Govt).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.concession_rebate",
+      "name": "Freight concession / rebate (TEFD, long lead, loyalty, incremental)",
+      "kind": "discount",
+      "description": "Discount schemes on freight: traditional empty flow direction, long-lead, incremental loading, station-to-station rates (verify current schemes).",
+      "aliases": {
+        "en": [
+          "concession",
+          "rebate",
+          "TEFD",
+          "freight rebate",
+          "discount",
+          "STS rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "concession",
+          "rebate",
+          "TEFD"
+        ],
+        "regex": [
+          "(?i)\\btefd\\b",
+          "(?i)freight\\s*rebate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_freight"
+        ],
+        "formula": "freight × concession_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "Reduces taxable freight when given on RR.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.own_wagon_rebate",
+      "name": "Own-wagon / wagon investment scheme freight rebate",
+      "kind": "discount",
+      "description": "Freight rebate/haulage for customer- or lessor-owned rakes (GPWIS, LWIS, AFTO, SFTO-type schemes) – verify current rates.",
+      "aliases": {
+        "en": [
+          "GPWIS rebate",
+          "own wagon rebate",
+          "AFTO",
+          "SFTO",
+          "LWIS",
+          "wagon leasing rebate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "GPWIS",
+          "AFTO",
+          "SFTO",
+          "LWIS"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_freight"
+        ],
+        "formula": "freight × rebate_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "verify",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.parcel_freight",
+      "name": "Parcel freight (SLR / parcel van / luggage)",
+      "kind": "base_value",
+      "description": "Parcel rates per weight slab by distance and scale (standard/premium/Rajdhani etc. – verify), booked via PWB at parcel office.",
+      "aliases": {
+        "en": [
+          "parcel freight",
+          "parcel charges",
+          "luggage charges",
+          "SLR charges",
+          "PWB freight"
+        ],
+        "hi_latn": [
+          "parcel bhada",
+          "rail parcel",
+          "luggage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "parcel",
+          "PWB",
+          "SLR",
+          "luggage"
+        ],
+        "regex": [
+          "(?i)\\bp\\.?w\\.?b\\b",
+          "(?i)parcel\\s*(way\\s*bill|freight|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.per_weight",
+          "calc.minimum_charge"
+        ],
+        "formula": "ceil(kg/10) × rate_per_10kg(scale, distance) ≥ minimum",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Transport of goods by rail (Indian Railways): 5% (ITC position for IR – verify). Goods exempt when moved by rail (relief material, defence equipment, newspapers/magazines, railway equipment, agricultural produce, milk, salt, food grain incl. flour/pulses/rice, organic manure – verify current list). Payments to IR: no income-tax TDS (Govt).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.parcel_van_lease",
+      "name": "Leased parcel van / SLR lease charge",
+      "kind": "base_value",
+      "description": "Per trip lease of SLR/VPU compartments by tender to parcel leaseholders (who then charge traders).",
+      "aliases": {
+        "en": [
+          "parcel van lease",
+          "SLR lease",
+          "VP lease",
+          "leased parcel"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lease",
+          "VPU",
+          "SLR"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_trip"
+        ],
+        "formula": "trips × tendered_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Transport of goods by rail (Indian Railways): 5% (ITC position for IR – verify). Goods exempt when moved by rail (relief material, defence equipment, newspapers/magazines, railway equipment, agricultural produce, milk, salt, food grain incl. flour/pulses/rice, organic manure – verify current list). Payments to IR: no income-tax TDS (Govt). Leaseholder reselling space to traders = transport of goods by rail/GTA-like? – verify classification.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.parcel_porterage",
+      "name": "Parcel porterage / loading by licensed porters",
+      "kind": "charge",
+      "description": "Loading/unloading of parcels; licensed porters charge per package (cash, often informal). Only official parcel handling charges go on PWB.",
+      "aliases": {
+        "en": [
+          "porterage",
+          "coolie",
+          "parcel handling",
+          "loading charges"
+        ],
+        "hi_latn": [
+          "coolie",
+          "kuli",
+          "palledari",
+          "hamali"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "porter",
+          "coolie",
+          "handling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "packages × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Official handling by contractor 18% (verify); cash to porters is not on RR/PWB.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.cto_haulage",
+      "name": "Container rail haulage (per TEU/FEU by distance & weight slab)",
+      "kind": "base_value",
+      "description": "CONCOR/private CTO haulage between ICD/CRT and port or between domestic terminals.",
+      "aliases": {
+        "en": [
+          "haulage",
+          "rail haulage",
+          "container haulage",
+          "rail freight 20'",
+          "TEU haulage"
+        ],
+        "hi_latn": [
+          "container bhada",
+          "rail haulage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "haulage",
+          "TEU",
+          "20'",
+          "40'",
+          "CONCOR"
+        ],
+        "regex": [
+          "(?i)rail\\s*haulage",
+          "(?i)\\b(20|40)\\s*('|ft)"
+        ],
+        "co_occurs_with": [
+          "fld.rail_freight_multimodal.weight_slab",
+          "fld.rail_freight_multimodal.distance_slab"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.slab"
+        ],
+        "basis": "fld.rail_freight_multimodal.container_size",
+        "formula": "containers × rate(size, weight_slab, distance_slab)",
+        "typical_range": {
+          "INR_per_20_loaded_1300_1400km_illustrative": [
+            25000,
+            40000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Transport of goods in containers by rail by a person other than Indian Railways: was 12% with ITC; revised by GST 2.0 (Sep 2025) – likely 5% (verify ITC condition / any 18% option).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.freight_forwarder",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.empty_container_haulage",
+      "name": "Empty container haulage / repositioning",
+      "kind": "charge",
+      "description": "Rail movement of empty containers (lines, leasing cos.).",
+      "aliases": {
+        "en": [
+          "empty haulage",
+          "empty repositioning",
+          "empty TEU"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "empty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × empty_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Transport of goods in containers by rail by a person other than Indian Railways: was 12% with ITC; revised by GST 2.0 (Sep 2025) – likely 5% (verify ITC condition / any 18% option).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.freight_forwarder",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.terminal_handling_icd",
+      "name": "Terminal handling at ICD/CFS (lift on/off)",
+      "kind": "charge",
+      "description": "Handling of containers at rail terminal: lift-on/lift-off, reach stacker, documentation.",
+      "aliases": {
+        "en": [
+          "terminal handling",
+          "THC",
+          "lift on lift off",
+          "LOLO",
+          "handling charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "terminal handling",
+          "LOLO",
+          "lift on"
+        ],
+        "regex": [
+          "(?i)\\blolo\\b",
+          "(?i)terminal\\s*handling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × rate",
+        "typical_range": {
+          "INR_per_20": [
+            2500,
+            6000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996711",
+        "notes": "Container handling 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.freight_forwarder",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.ground_rent_container",
+      "name": "Ground rent / storage at ICD",
+      "kind": "charge",
+      "description": "Storage beyond free days per TEU per day in slabs.",
+      "aliases": {
+        "en": [
+          "ground rent",
+          "storage",
+          "GR"
+        ],
+        "hi_latn": [
+          "ground rent"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ground rent",
+          "storage"
+        ],
+        "regex": [
+          "(?i)ground\\s*rent"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.tiered"
+        ],
+        "formula": "Σ slab_days × rate × TEU",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996729",
+        "notes": "Storage 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.freight_forwarder",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.stuffing_destuffing",
+      "name": "Stuffing / destuffing / palletisation",
+      "kind": "charge",
+      "description": "Container stuffing/destuffing at terminal or factory.",
+      "aliases": {
+        "en": [
+          "stuffing",
+          "destuffing",
+          "de-stuffing",
+          "palletisation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stuffing",
+          "destuffing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_weight"
+        ],
+        "formula": "containers × rate | t × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996711",
+        "notes": "Handling 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.freight_forwarder",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.customs_exam_icd",
+      "name": "Customs examination / grounding at ICD",
+      "kind": "charge",
+      "description": "Grounding and examination of EXIM containers at ICD.",
+      "aliases": {
+        "en": [
+          "examination",
+          "grounding",
+          "customs exam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "examination",
+          "grounding"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996711",
+        "notes": "18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.freight_forwarder",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.reefer_plug_rail",
+      "name": "Reefer plug-in / monitoring at terminal",
+      "kind": "charge",
+      "description": "Electricity for reefers at ICD.",
+      "aliases": {
+        "en": [
+          "reefer plug-in",
+          "monitoring"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reefer",
+          "plug"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "hours × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.freight_forwarder",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.fmlm_road",
+      "name": "First-mile / last-mile road haulage (by CTO/MTO)",
+      "kind": "charge",
+      "description": "Road leg factory↔terminal arranged by CTO/MTO.",
+      "aliases": {
+        "en": [
+          "first mile",
+          "last mile",
+          "road bridging",
+          "door delivery",
+          "trailer"
+        ],
+        "hi_latn": [
+          "trailer bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "first mile",
+          "last mile",
+          "road"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_trip"
+        ],
+        "formula": "containers × road_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996791",
+        "notes": "Billed standalone with consignment note → GTA (5% RCM/forward or 18%); billed inside a multimodal through-rate → MTO rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.freight_forwarder",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.mto_through_freight",
+      "name": "Multimodal through freight (door-to-door)",
+      "kind": "base_value",
+      "description": "Single consideration for rail+road (or sea) movement under one multimodal transport document.",
+      "aliases": {
+        "en": [
+          "multimodal freight",
+          "door to door",
+          "through freight",
+          "MTD freight",
+          "DTD rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "multimodal",
+          "door to door",
+          "MTD"
+        ],
+        "regex": [
+          "(?i)multi-?modal",
+          "(?i)door\\s*to\\s*door"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_trip",
+          "calc.per_weight"
+        ],
+        "formula": "containers × through_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996512",
+        "notes": "Multimodal transport of goods within India by an MTO: was 12%; GST 2.0 revised rate (5% without ITC or 18% with ITC – verify). International multimodal (India→abroad): POS/destination rules (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.mto_detention",
+      "name": "Detention of container/truck at consignee (multimodal)",
+      "kind": "charge",
+      "description": "Per day after free time at factory.",
+      "aliases": {
+        "en": [
+          "detention",
+          "container detention"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "detention"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "max(0, days − free) × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Within multimodal contract → follows through-freight rate (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.lashing_securing",
+      "name": "Lashing / securing / dunnage",
+      "kind": "charge",
+      "description": "Securing steel coils, autos, machinery on wagons; dunnage material.",
+      "aliases": {
+        "en": [
+          "lashing",
+          "securing",
+          "dunnage",
+          "chocking"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lashing",
+          "dunnage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "wagons × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "18% if separate.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.freight_forwarder",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.weighment_rail",
+      "name": "Weighment (in-motion weighbridge)",
+      "kind": "charge",
+      "description": "Weighment of rakes at in-motion weighbridges (usually no separate charge; private weighbridges may charge).",
+      "aliases": {
+        "en": [
+          "weighment",
+          "weighbridge",
+          "IMWB"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "weighment",
+          "weighbridge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "wagons × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.pft_handling",
+      "name": "Private freight terminal / goods-shed handling (contractor)",
+      "kind": "charge",
+      "description": "Loading/unloading by handling contractor at PFT/goods shed (per tonne).",
+      "aliases": {
+        "en": [
+          "handling",
+          "PFT charges",
+          "loading unloading",
+          "hamali"
+        ],
+        "hi_latn": [
+          "hamali",
+          "palledari",
+          "chadhai utrai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PFT",
+          "handling",
+          "hamali"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "tonnes × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "18%; handling of agricultural produce exempt.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.dfc_premium",
+      "name": "DFC / time-tabled service premium",
+      "kind": "charge",
+      "description": "Premium for time-tabled or DFC-routed services where offered (track access charges between IR and DFCCIL are internal) – verify.",
+      "aliases": {
+        "en": [
+          "DFC charge",
+          "time tabled premium",
+          "guaranteed transit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DFC",
+          "time-tabled"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_freight",
+          "calc.per_container"
+        ],
+        "formula": "freight × pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "verify",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.gst_rail",
+      "name": "GST on rail freight / ancillary charges",
+      "kind": "tax",
+      "description": "IGST or CGST+SGST at 5% on freight; 18% on ancillary charges (verify).",
+      "aliases": {
+        "en": [
+          "IGST",
+          "CGST",
+          "SGST",
+          "GST 5%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "IGST",
+          "CGST",
+          "SGST",
+          "GST"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "freight_taxable × 5% + ancillary × 18%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "notes": "Transport of goods by rail (Indian Railways): 5% (ITC position for IR – verify). Goods exempt when moved by rail (relief material, defence equipment, newspapers/magazines, railway equipment, agricultural produce, milk, salt, food grain incl. flour/pulses/rice, organic manure – verify current list). Payments to IR: no income-tax TDS (Govt).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rail_freight_multimodal.tds_rail",
+      "name": "TDS – nil on Indian Railways; 194C on CTO/MTO",
+      "kind": "tax_withholding",
+      "description": "No TDS on sums payable to Government (Indian Railways); private CTO/MTO/CONCOR: 194C 2%.",
+      "aliases": {
+        "en": [
+          "TDS",
+          "194C"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TDS",
+          "194C",
+          "393"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "0 for IR; taxable_value × 2% for CTO/MTO companies",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: s.196 (Govt) / 194C; it_2025: s.393 Table + Govt exclusion (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.freight_forwarder",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.handling",
+    "chg.demurrage",
+    "chg.detention",
+    "chg.weighment",
+    "chg.insurance_transit",
+    "chg.surcharge",
+    "chg.documentation_fee",
+    "chg.reimbursement_pure_agent",
+    "chg.shortage_deduction",
+    "chg.damage_deduction",
+    "chg.round_off",
+    "chg.igst",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.tds_income_tax"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Chargeable weight per wagon",
+      "formula": "cw_i = max(actual_t_i, PCC_i) (verify commodity-specific rules); overload_i = max(0, actual_t_i − PCC_i − tolerance)",
+      "output": "chargeable_weight"
+    },
+    {
+      "step": 2,
+      "name": "Class & distance",
+      "formula": "class = commodity tariff class (trainload/wagonload); rate = table(class, chargeable_distance_slab)",
+      "output": "rate_per_t"
+    },
+    {
+      "step": 3,
+      "name": "Base freight",
+      "formula": "Σ cw_i × rate_per_t (min distance rule applies)",
+      "output": "base_freight"
+    },
+    {
+      "step": 4,
+      "name": "Surcharges",
+      "formula": "BSS = base × bss% (if season & commodity notified); development = base × ds%; terminal = t × rate each end; congestion where notified",
+      "output": "surcharges"
+    },
+    {
+      "step": 5,
+      "name": "Concessions/rebates",
+      "formula": "− base × (TEFD/long-lead/own-wagon rebate %)",
+      "output": "rebates"
+    },
+    {
+      "step": 6,
+      "name": "Punitive",
+      "formula": "Σ overload_i × rate × multiple(slab); misdeclaration penalties",
+      "output": "punitive"
+    },
+    {
+      "step": 7,
+      "name": "Freight total (RR)",
+      "formula": "base + surcharges − rebates + punitive",
+      "output": "rr_freight"
+    },
+    {
+      "step": 8,
+      "name": "Container rail (CTO)",
+      "formula": "Σ containers × haulage(size, weight_slab, distance_slab) + terminal handling + ground rent + stuffing + FMLM",
+      "output": "cto_amount"
+    },
+    {
+      "step": 9,
+      "name": "Ancillary (IR)",
+      "formula": "demurrage = wagons × max(0, hrs − free) × rate; wharfage = units × max(0, hrs − free) × rate; siding/shunting per notified basis",
+      "output": "ancillary"
+    },
+    {
+      "step": 10,
+      "name": "GST",
+      "formula": "freight lines × 5% (IR; CTO/MTO per GST 2.0 – verify) + ancillary/handling × 18%; IGST if supplier GSTIN state ≠ POS (registered recipient location; unregistered → where goods handed over)",
+      "output": "gst"
+    },
+    {
+      "step": 11,
+      "name": "Total",
+      "formula": "rr_freight + cto_amount + ancillary + gst ± round_off",
+      "output": "total"
+    },
+    {
+      "step": 12,
+      "name": "TDS",
+      "formula": "IR: nil; CTO/MTO: taxable × 2% (194C / s.393)",
+      "output": "tds"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.loading_slip",
+      "when": "Forwarding note by consignor (declaration of goods, weight, risk) before loading",
+      "mandatory": true,
+      "local_name": "Forwarding note"
+    },
+    {
+      "doc": "doc.railway_receipt",
+      "when": "RR / e-RR issued via FOIS after loading & freight assessment; surrendered (or e-RR authenticated) for delivery",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "Goods > threshold; Part B with RR number; produce before taking delivery (verify)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Consignor's goods invoice; CTO/MTO invoices; IR GST invoice for freight (RR serves as invoice – verify)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.weighbridge_slip",
+      "when": "In-motion weighbridge records for trainload",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_receipt",
+      "when": "Money receipt for demurrage/wharfage/parcel charges",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.consignment_note",
+      "when": "Multimodal transport document issued by MTO / FMLM road consignment note",
+      "mandatory": false,
+      "local_name": "MTD"
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "First/last-mile road legs",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "EXIM import containers cleared at ICD",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.shipping_bill",
+      "when": "EXIM export containers from ICD",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.gate_pass",
+      "when": "Terminal gate-in/out, container EIR",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.pod",
+      "when": "Delivery acknowledgement (MTO/CTO door delivery)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.freight_bill",
+      "when": "CTO/MTO monthly bills",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "Shortage/damage claims, punitive recoveries",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.insurance_claim_invoice",
+      "when": "Claims against IR (Railway Claims Tribunal) or insurer",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "TDS by customers of CTO/MTO",
+      "mandatory": false
+    }
+  ],
+  "document_flows": [
+    {
+      "name": "Trainload siding to siding",
+      "flow": [
+        "doc.loading_slip",
+        "doc.weighbridge_slip",
+        "doc.railway_receipt",
+        "doc.e_way_bill",
+        "doc.cash_receipt"
+      ],
+      "notes": "FOIS demand → rake placement → loading → forwarding note → weighment → e-RR & e-payment → transit → unloading (demurrage) → e-RR delivery."
+    },
+    {
+      "name": "EXIM import via ICD",
+      "flow": [
+        "doc.bill_of_lading_master",
+        "doc.railway_receipt",
+        "doc.bill_of_entry",
+        "doc.tax_invoice",
+        "doc.gate_pass",
+        "doc.e_way_bill",
+        "doc.lorry_receipt"
+      ]
+    },
+    {
+      "name": "Rail parcel",
+      "flow": [
+        "doc.tax_invoice",
+        "doc.e_way_bill",
+        "doc.railway_receipt",
+        "doc.cash_receipt"
+      ],
+      "notes": "PWB issued at parcel office (RR-type document)."
+    },
+    {
+      "name": "Domestic multimodal door-to-door",
+      "flow": [
+        "doc.tax_invoice",
+        "doc.e_way_bill",
+        "doc.consignment_note",
+        "doc.railway_receipt",
+        "doc.pod",
+        "doc.freight_bill"
+      ]
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.igst",
+      "when": "Supplier zone/operator GSTIN state ≠ POS",
+      "notes": "5% freight; 18% ancillary"
+    },
+    {
+      "tax": "tax.gst.cgst",
+      "when": "Intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "Intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "Intra-UT",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Private CTO/MTO/handling contractors (194C); not on IR",
+      "notes": "it_2025 s.393 (verify)"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.rail_freight_multimodal.fois_registration",
+      "name": "FOIS registration & e-demand",
+      "applies_when": "Customers booking wagons/rakes",
+      "detail": "Register demand electronically with registration fee; e-RR and e-payment.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.rail_freight_multimodal.forwarding_note",
+      "name": "Forwarding note & correct declaration",
+      "applies_when": "Every rail consignment",
+      "detail": "Consignor declares commodity, weight, risk rate; misdeclaration attracts punitive charges (Railways Act).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.rail_freight_multimodal.eway_bill_rail",
+      "name": "E-way bill for rail movement",
+      "applies_when": "Goods above threshold moved by rail",
+      "detail": "Generate EWB with RR/PWB no. as transport document; railway delivers only on production of EWB (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.rail_freight_multimodal.mto_registration",
+      "name": "MTO registration",
+      "applies_when": "Persons issuing multimodal transport documents",
+      "detail": "Registration with DGS under Multimodal Transportation of Goods Act 1993.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.rail_freight_multimodal.cto_concession",
+      "name": "CTO permission/concession",
+      "applies_when": "Private container train operators",
+      "detail": "Concession agreement with Indian Railways; haulage charges payable to IR.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.rail_freight_multimodal.customs_icd",
+      "name": "Customs procedures at ICD",
+      "applies_when": "EXIM containers by rail",
+      "detail": "Transhipment/ICD procedures; BE/SB filed at ICD; bonded movement port↔ICD (verify current procedure).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.rail_freight_multimodal.no_tds_govt",
+      "name": "No TDS on payments to Indian Railways",
+      "applies_when": "Freight/demurrage paid to IR",
+      "detail": "Sums payable to Government not subject to TDS (s.196, 1961 Act; verify 2025-Act equivalent).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.rail_freight_multimodal.gst2_rate_change",
+      "name": "GST 2.0 rate transition (22 Sep 2025)",
+      "applies_when": "Container rail by non-IR operators & domestic multimodal",
+      "detail": "Apply new rate based on time of supply rules; verify ITC conditions of new rate.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.rail_freight_multimodal.hazardous_rail",
+      "name": "Dangerous goods by rail (Red Tariff)",
+      "applies_when": "Petroleum, gases, explosives",
+      "detail": "IR Red Tariff rules for dangerous goods; tank wagon norms.",
+      "confidence": "common_practice"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Small traders booking parcels at a station parcel office or through a parcel-van leaseholder/agent: PWB plus cash to porters and the agent; kacha slips from leaseholders ('per bundle'); informal 'chai-pani' to staff is never billable.",
+    "scale.micro": "Goods-shed traders (fertiliser, cement, food grain stockists) taking wagonload/mini-rake: pay freight via FOIS through an agent, wharfage/demurrage receipts; handling contractor bills (hamali per tonne).",
+    "scale.small": "Regional multimodal/MTO or ICD-based forwarder: CTO haulage + FMLM trucks; monthly invoices; GST 2.0 rate choice; DGS MTO registration.",
+    "scale.medium": "Industrial shippers with private sidings (cement, steel): FOIS e-payment freight account, demurrage waiver claims, siding agreements, weighbridge reconciliation, transit-loss claims.",
+    "scale.large": "Power/steel/coal majors moving thousands of rakes: rake-wise e-RR reconciliation to ERP, freight audit, BSS/DS/TC checks, punitive charge disputes, Railway Claims Tribunal claims.",
+    "scale.enterprise_listed": "CONCOR and listed CTOs/terminal operators: published tariffs per TEU/slab, terminal networks, customer portals, multi-state GSTINs; shippers like listed cement/steel cos with dedicated logistics arms."
+  },
+  "role_variations": {
+    "role.service_provider": "Indian Railways (zonal railways, state-wise GSTINs) – freight 5%, ancillary 18% (verify); no TDS on payments to it.",
+    "role.transporter": "CTO (container train operator) – haulage + terminal services; FMLM via own/hired trucks.",
+    "role.freight_forwarder": "MTO issuing multimodal transport document with through-rate; registered with DGS.",
+    "role.contractor": "Goods-shed/PFT handling contractor – per tonne loading/unloading (18%).",
+    "role.broker": "Parcel van leaseholders/agents reselling space to traders.",
+    "role.manufacturer": "Siding owner/consignor paying freight via freight account; demurrage exposure.",
+    "role.importer": "Merchant haulage from port to ICD via CTO; ground rent and examination at ICD.",
+    "role.exporter": "Factory stuffing → ICD → rail to port; CTO haulage + terminal charges."
+  },
+  "state_variations": [
+    {
+      "state": "state.OD",
+      "detail": "Talcher/IB Valley coal and Keonjhar/Joda iron ore loading (ECoR); Paradip port rail traffic; heavy demurrage/punitive overloading scrutiny.",
+      "terms": [
+        "Talcher",
+        "BOXN",
+        "punitive"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Dhanbad coal belt (ECR); Eastern DFC junction areas; coal sidings.",
+      "terms": [
+        "Dhanbad",
+        "siding"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Korba/Raigarh coal; Kirandul–Kottavalasa iron ore line (KK line) to Vizag; Bhilai steel.",
+      "terms": [
+        "Korba",
+        "KK line"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata/Haldia port rail; Sealdah/Howrah parcel; Dankuni (Eastern DFC eastern end planned – verify).",
+      "terms": [
+        "Howrah parcel"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Sonnagar – Eastern DFC eastern terminal; Patna goods sheds (fertiliser, cement).",
+      "terms": [
+        "Sonnagar",
+        "EDFC"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Eastern & Western DFC meet at Dadri; ICD Dadri, Kanpur (CONCOR), Moradabad; Khurja junction.",
+      "terms": [
+        "Dadri",
+        "DFC"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Eastern DFC western terminal at Sahnewal (Ludhiana); ICDs Dhandari Kalan; food grain (FCI) rakes – GST-exempt goods when by rail (verify).",
+      "terms": [
+        "Sahnewal",
+        "FCI rake"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Western DFC via Rewari; ICDs Garhi Harsaru, Rewari, Ballabgarh; Kathuwas MMLP.",
+      "terms": [
+        "Rewari",
+        "WDFC"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Western DFC Rewari–Palanpur section; ICD Kanakpura/Jaipur; cement/limestone rakes.",
+      "terms": [
+        "WDFC"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Western DFC to Mundra/Pipavav/Kandla; ICD Khodiyar; MMLPs; double-stack container trains.",
+      "terms": [
+        "double stack",
+        "WDFC"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "JNPT (WDFC terminus under construction/completion – verify), ICD Nagpur, Pune (Talegaon); Mathadi labour at goods sheds.",
+      "terms": [
+        "JNPT rail",
+        "Mathadi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DL",
+      "detail": "ICD Tughlakabad (CONCOR), Patparganj; parcel at New Delhi/Old Delhi stations.",
+      "terms": [
+        "ICD TKD"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bellary–Hospet iron ore rakes; ICD Whitefield; parcel at KSR Bengaluru.",
+      "terms": [
+        "Whitefield"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Iron ore rakes to Mormugao (historic, curtailed after mining ban – verify).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Vizag steel & port rail; Krishnapatnam port rail link.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "ICD Sanathnagar; cement belt (Nalgonda) rakes.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Chennai port & Kattupalli rail; Tuticorin; ICD Tondiarpet/Irugur (Coimbatore).",
+      "terms": [
+        "Irugur"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Vallarpadam ICTT rail link; parcel traffic for fish/perishables.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Coal (Singrauli), cement (Satna/Katni) rakes; ICD Pithampur.",
+      "terms": [
+        "Singrauli",
+        "Satna"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "NFR gateway Guwahati; Amingaon ICD; rail-river multimodal options.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "Bairabi–Sairang new line extends rail freight to Aizawl area (verify opening status).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Agartala rail link; limited freight.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.ML",
+      "detail": "Limited rail (Mendipathar).",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AR",
+      "detail": "Naharlagun rail head; limited freight.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.NL",
+      "detail": "Dimapur rail head for Nagaland freight.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MN",
+      "detail": "Jiribam rail head; line to Imphal under construction (verify).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "USBRL completed to Srinagar/Baramulla (verify freight services); Jammu goods sheds.",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Haridwar/Kathgodam goods sheds; limited freight.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Narrow-gauge only; cement moved by road to rail heads in Punjab.",
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "RR / rail bilty",
+      "lang": "hi_latn",
+      "means": "doc.railway_receipt"
+    },
+    {
+      "term": "maal bhada / rail bhada",
+      "lang": "hi_latn",
+      "means": "chg.rail_freight_multimodal.rr_freight"
+    },
+    {
+      "term": "malgadi",
+      "lang": "hi_latn",
+      "means": "chg.rail_freight_multimodal.rr_freight",
+      "note": "goods train"
+    },
+    {
+      "term": "rake",
+      "lang": "en",
+      "means": "fld.rail_freight_multimodal.rake_type",
+      "note": "full train of wagons"
+    },
+    {
+      "term": "damrej",
+      "lang": "hi_latn",
+      "means": "chg.rail_freight_multimodal.demurrage_wagon"
+    },
+    {
+      "term": "warfej",
+      "lang": "hi_latn",
+      "means": "chg.rail_freight_multimodal.wharfage_goods_shed"
+    },
+    {
+      "term": "PWB",
+      "lang": "en",
+      "means": "fld.rail_freight_multimodal.parcel_way_bill"
+    },
+    {
+      "term": "coolie / kuli",
+      "lang": "hi_latn",
+      "means": "chg.rail_freight_multimodal.parcel_porterage"
+    },
+    {
+      "term": "chadhai-utrai",
+      "lang": "hi_latn",
+      "means": "chg.rail_freight_multimodal.pft_handling",
+      "note": "loading-unloading"
+    },
+    {
+      "term": "dand bhada",
+      "lang": "hi_latn",
+      "means": "chg.rail_freight_multimodal.punitive_overloading"
+    },
+    {
+      "term": "TEFD",
+      "lang": "en",
+      "means": "chg.rail_freight_multimodal.concession_rebate"
+    },
+    {
+      "term": "FOIS",
+      "lang": "en",
+      "means": "fld.rail_freight_multimodal.fois_indent"
+    },
+    {
+      "term": "rayil kattanam",
+      "lang": "ta_latn",
+      "means": "chg.rail_freight_multimodal.rr_freight"
+    },
+    {
+      "term": "rail bhara",
+      "lang": "bn_latn",
+      "means": "chg.rail_freight_multimodal.rr_freight"
+    },
+    {
+      "term": "door to door / DTD",
+      "lang": "en",
+      "means": "chg.rail_freight_multimodal.mto_through_freight"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "RR No / e-RR",
+      "FOIS",
+      "wagon no + PCC",
+      "BOXN / BCN / BLC",
+      "rake",
+      "class rate",
+      "busy season surcharge",
+      "development surcharge",
+      "demurrage per wagon hour",
+      "wharfage",
+      "siding charge",
+      "CONCOR",
+      "haulage per TEU",
+      "PWB"
+    ],
+    "medium": [
+      "ICD",
+      "terminal handling",
+      "ground rent",
+      "multimodal",
+      "MTD",
+      "goods shed",
+      "PFT"
+    ],
+    "weak": [
+      "freight",
+      "tonne",
+      "station"
+    ],
+    "hsn_prefixes": [
+      "9965",
+      "996512",
+      "996711",
+      "996729",
+      "996731",
+      "996739"
+    ],
+    "units": [
+      "unit.metric_ton",
+      "unit.teu",
+      "unit.container_20",
+      "unit.container_40",
+      "unit.hour",
+      "unit.day",
+      "unit.kilometre",
+      "unit.kilogram"
+    ],
+    "regex": {
+      "rr_no": "(?i)\\b(?:e-?)?R\\.?R\\.?\\s*(?:no\\.?|number)?\\s*[:\\-]?\\s*(\\d{8,12})\\b",
+      "wagon_no_11": "\\b\\d{11}\\b",
+      "station_code": "\\b[A-Z]{2,5}\\b",
+      "container_iso6346": "\\b[A-Z]{3}[UJZ]\\s?\\d{6}\\s?\\d\\b",
+      "pwb": "(?i)\\bP\\.?W\\.?B\\.?\\s*(?:no\\.?)?\\s*[:\\-]?\\s*(\\d{5,12})",
+      "wagon_type": "\\b(BOXN(HL|HA|R)?|BCN(A|HL)?|BOBRN|BOST|BTPN|BLC[AB]?|BLL|BCACBM|BRN|BTAP|VPU|SLR|BCFC|BOY)\\b"
+    },
+    "negative": [
+      "passenger",
+      "PNR",
+      "berth",
+      "ticket",
+      "airway bill",
+      "bill of lading",
+      "LR No"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.rail_freight_multimodal.chargeable_weight",
+      "check": "chargeable_weight_t ≥ PCC for each wagon (unless commodity exception) and ≥ actual weight",
+      "severity": "error"
+    },
+    {
+      "id": "rule.rail_freight_multimodal.freight_arith",
+      "check": "freight = Σ chargeable_t × rate_per_t (± ₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.rail_freight_multimodal.surcharge_pct",
+      "check": "BSS/DS = base_freight × pct; applied only if season/commodity notified",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.rail_freight_multimodal.punitive_arith",
+      "check": "punitive = overload_t × rate × multiple(slab); overload_t = actual − PCC − tolerance",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.rail_freight_multimodal.demurrage_arith",
+      "check": "demurrage = wagons × max(0, hours − free_hours) × rate (+ slab step-ups)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.rail_freight_multimodal.wharfage_arith",
+      "check": "wharfage = units × max(0, hours_or_days − free) × rate",
+      "severity": "error"
+    },
+    {
+      "id": "rule.rail_freight_multimodal.cto_haulage_slab",
+      "check": "CTO haulage rate matches size × weight slab × distance slab table",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.rail_freight_multimodal.gst_rates",
+      "check": "IR freight 5%; ancillary 18% (verify); CTO/MTO rate per GST 2.0 table (no 12% after 22 Sep 2025)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.rail_freight_multimodal.no_tds_ir",
+      "check": "No TDS on IR payments; 194C on CTO/MTO",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.rail_freight_multimodal.wagon_no_format",
+      "check": "wagon_no is 11 digits (check digit – verify algorithm)",
+      "severity": "info"
+    },
+    {
+      "id": "rule.rail_freight_multimodal.container_check_digit",
+      "check": "container_no passes ISO 6346 check digit",
+      "severity": "error"
+    },
+    {
+      "id": "rule.rail_freight_multimodal.parcel_slab",
+      "check": "parcel chargeable kg = ceil(kg/10)×10 ≥ min; freight = slabs × rate",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.rail_freight_multimodal.exempt_goods",
+      "check": "If commodity in rail-exempt list (verify) → GST on freight 0",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Coal trainload e-RR – Talcher (Odisha) → Punjab power plant siding, 58 BOXNHL wagons",
+      "scale": "scale.enterprise_listed",
+      "state": "state.OD",
+      "header": {
+        "rr_no": "e-RR 261234567 (illustrative)",
+        "rr_date": "2026-11-12",
+        "from_station": "Talcher area colliery siding",
+        "to_station": "Rajpura thermal plant siding (PB)",
+        "rake_type": "BOXNHL",
+        "no_of_wagons": 58,
+        "commodity": "Coal – class 145 (illustrative)",
+        "chargeable_distance": 1600,
+        "payment_mode": "paid_fois_epayment",
+        "freight_payer": "power company (GSTIN 03…)",
+        "supplier_gstin": "East Coast Railway – Odisha GSTIN"
+      },
+      "lines": [
+        {
+          "field": "fld.rail_freight_multimodal.chargeable_weight_t",
+          "desc": "58 × PCC 64 t",
+          "value": 3712
+        },
+        {
+          "charge": "chg.rail_freight_multimodal.rr_freight",
+          "desc": "3,712 t × ₹2,050/t (illustrative rate)",
+          "amount": 7609600
+        },
+        {
+          "charge": "chg.rail_freight_multimodal.development_surcharge",
+          "desc": "2% of base (verify)",
+          "amount": 152192
+        },
+        {
+          "charge": "chg.rail_freight_multimodal.terminal_charge",
+          "desc": "3,712 t × ₹20/t (illustrative, verify)",
+          "amount": 74240
+        }
+      ],
+      "totals": {
+        "taxable_freight": 7836032,
+        "igst_5": 391801.6,
+        "round_off": 0.4,
+        "rr_total": 8227834,
+        "tds": 0,
+        "separate_demurrage_bill": {
+          "calc": "58 wagons × 6 h beyond free time × ₹150",
+          "amount": 52200,
+          "igst_18_verify": 9396,
+          "total": 61596
+        }
+      },
+      "notes": "Registered recipient in Punjab, supplier GSTIN Odisha → IGST. Busy season surcharge not applied (coal assumed exempt from BSS – verify). No TDS: Indian Railways is Government. All rates illustrative – take actual class rate table."
+    },
+    {
+      "title": "CONCOR EXIM import – JNPT → ICD Tughlakabad, 2×20' (10–20 t slab), Delhi importer",
+      "scale": "scale.medium",
+      "state": "state.DL",
+      "header": {
+        "invoice_no": "TKD/IMP/26-27/22145",
+        "supplier": "CTO, Delhi GSTIN",
+        "recipient": "Delhi importer (GSTIN 07…)",
+        "containers": "TCKU3001547, MSKU1234565",
+        "weight_slab": "10_20t",
+        "distance_slab": "1301–1400 km"
+      },
+      "lines": [
+        {
+          "charge": "chg.rail_freight_multimodal.cto_haulage",
+          "qty": 2,
+          "rate": 32500,
+          "amount": 65000,
+          "gst_pct": "5 (verify GST 2.0)"
+        },
+        {
+          "charge": "chg.rail_freight_multimodal.terminal_handling_icd",
+          "qty": 2,
+          "rate": 4200,
+          "amount": 8400,
+          "gst_pct": 18
+        },
+        {
+          "charge": "chg.rail_freight_multimodal.ground_rent_container",
+          "desc": "2 TEU × 2 days beyond free × ₹520",
+          "amount": 2080,
+          "gst_pct": 18
+        },
+        {
+          "charge": "chg.rail_freight_multimodal.customs_exam_icd",
+          "qty": 1,
+          "rate": 3100,
+          "amount": 3100,
+          "gst_pct": 18
+        }
+      ],
+      "totals": {
+        "haulage_taxable": 65000,
+        "cgst_2_5": 1625,
+        "sgst_2_5": 1625,
+        "services_taxable": 13580,
+        "cgst_9": 1222.2,
+        "sgst_9": 1222.2,
+        "round_off": -0.4,
+        "invoice_total": 84274,
+        "tds_194c_2pct": 1572,
+        "net_payable": 82702
+      },
+      "notes": "Merchant haulage billed to importer (not via line IHC). Haulage GST rate after GST 2.0 to be verified; rates illustrative."
+    },
+    {
+      "title": "Rail parcel PWB – Surat → Howrah, 6 textile bundles 240 kg, small trader",
+      "scale": "scale.nano",
+      "state": "state.GJ",
+      "header": {
+        "pwb_no": "PWB 0045123 (illustrative)",
+        "from": "Surat parcel office",
+        "to": "Howrah",
+        "sender": "unregistered saree trader",
+        "goods_value": 120000,
+        "ewaybill_no": "required (inter-state > ₹50,000) with PWB no."
+      },
+      "lines": [
+        {
+          "field": "fld.rail_freight_multimodal.parcel_weight_kg",
+          "value": 240
+        },
+        {
+          "charge": "chg.rail_freight_multimodal.parcel_freight",
+          "desc": "24 slabs of 10 kg × ₹110 (illustrative scale rate)",
+          "amount": 2640
+        },
+        {
+          "charge": "chg.rail_freight_multimodal.gst_rail",
+          "desc": "5%: CGST 66 + SGST 66",
+          "amount": 132
+        }
+      ],
+      "totals": {
+        "pwb_total": 2772,
+        "porterage_cash_not_on_pwb": 300
+      },
+      "notes": "Unregistered recipient → POS = place where goods handed over (Gujarat) → CGST+SGST by Western Railway's Gujarat GSTIN. ₹300 cash to licensed porters is outside the PWB; any 'chai-pani' to staff is informal and never billable."
+    },
+    {
+      "title": "Domestic multimodal MTO bill – Ahmedabad → Guwahati door-to-door, 1×40' domestic container",
+      "scale": "scale.small",
+      "state": "state.GJ",
+      "header": {
+        "invoice_no": "MTO/AMD/26-27/0311",
+        "mto_document_no": "MTD-AMD-GHY-0311",
+        "supplier": "MTO (GSTIN 24…, DGS registered)",
+        "recipient": "Ahmedabad FMCG distributor (GSTIN 24…)",
+        "route": "Factory → ICD Khodiyar → rail → Amingaon → consignee"
+      },
+      "lines": [
+        {
+          "charge": "chg.rail_freight_multimodal.mto_through_freight",
+          "desc": "Door-to-door through rate incl. FMLM",
+          "amount": 145000
+        },
+        {
+          "charge": "chg.rail_freight_multimodal.mto_detention",
+          "desc": "1 day beyond 2 free days at consignee × ₹3,000",
+          "amount": 3000
+        }
+      ],
+      "totals": {
+        "taxable": 148000,
+        "cgst_2_5_verify": 3700,
+        "sgst_2_5_verify": 3700,
+        "invoice_total": 155400,
+        "tds_194c_2pct": 2960,
+        "net_payable": 152440
+      },
+      "notes": "Intra-state (GJ supplier, GJ recipient). Domestic multimodal rate under GST 2.0 shown at 5% – verify (18% with ITC option may apply)."
+    }
+  ],
+  "edge_cases": [
+    "Wagon loaded below PCC is still charged on PCC (verify commodity exceptions) – shippers' 'actual weight' freight claims are wrong.",
+    "Overloading beyond tolerance attracts punitive charges in slabs – often disputed using weighbridge calibration records.",
+    "Busy season surcharge applies only in notified months and commodities; containers/coal often excluded (verify current circular).",
+    "Freight on exempt goods by rail (food grains, salt, milk, agri produce, etc. – verify list) has no GST, but demurrage on the same rake may be taxable.",
+    "e-RR delivery without paper RR: consignee authentication in FOIS; banks financing goods may still want RR copies.",
+    "Demurrage waiver granted months later → refund; GST on waived demurrage must be reversed via credit note equivalent.",
+    "Container rail billed by CTO to a shipping line (IHC) vs to cargo owner (merchant haulage): rates and GST treatment flow differently.",
+    "Domestic multimodal with an ocean leg (e.g. Mundra→Kattupalli coastal + rail) – MTO rate vs separate legs (verify).",
+    "Parcel leaseholder charging traders a per-bundle rate above IR's PWB charge – leaseholder's own supply (GST classification verify).",
+    "IR has state-wise GSTINs per zone; RR issued at forwarding station decides supplier GSTIN – POS for registered recipient = recipient state.",
+    "Payments to Indian Railways: no TDS (Govt); CONCOR is a company → TDS 194C applies.",
+    "Transit loss/shortage claims against IR go to Railway Claims Tribunal; not deductible from freight.",
+    "GST 2.0 changed container-rail and multimodal rates: invoices around 22 Sep 2025 need time-of-supply checks."
+  ],
+  "related_verticals": [
+    "vert.road_transport_gta",
+    "vert.ocean_shipping_freight_forwarding",
+    "vert.import_export_trade",
+    "vert.mining_coal_minerals",
+    "vert.cement_building_materials",
+    "vert.steel_metals_scrap",
+    "vert.agri_mandi_apmc",
+    "vert.warehousing_cold_storage_3pl",
+    "vert.petroleum_fuel_gas"
+  ],
+  "sources_to_verify": [
+    "Indian Railways Goods Tariff / Rates Circulars – class rates, distance slabs, busy season surcharge, development surcharge, terminal charges, punitive charges",
+    "Railway Board circulars on demurrage, wharfage, siding and shunting charges (current rates and free time)",
+    "Railways Act 1989 – liability, risk rates, Railway Claims Tribunal",
+    "FOIS e-RR / e-payment procedures",
+    "CBIC Notification 11/2017-CTR as amended incl. GST 2.0 (Sep 2025) – rail goods, container rail by non-IR operators, multimodal transport",
+    "CBIC Notification 12/2017-CTR – goods exempt when transported by rail",
+    "Multimodal Transportation of Goods Act 1993 – MTO registration with DGS",
+    "CONCOR / private CTO published tariffs (haulage slabs, terminal, ground rent)",
+    "Income-tax: s.196 (Govt payees) & 194C (1961); Income-tax Act 2025 s.393 equivalents",
+    "Wagon investment / leasing schemes (GPWIS, LWIS, AFTO, SFTO) current rebate rules",
+    "DFCCIL operations and any customer-facing DFC tariffs"
+  ]
+}

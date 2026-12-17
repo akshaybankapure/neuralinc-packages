@@ -1,0 +1,4457 @@
+{
+  "id": "vert.professional_services",
+  "name": "Professional services (CA/CS/CMA, legal, consultants, architects, valuers, doctors-to-hospitals, freelancers, service exporters)",
+  "sector": "services",
+  "summary": "Fee-based professional billing from a solo freelancer's Word invoice to a Big-4 SAP invoice. Core variables: who the client is (business vs individual; Indian vs foreign) drives forward charge vs RCM (legal) vs exempt (legal to individuals, health care) vs zero-rated (export under LUT); fee structure (lump sum, hourly, man-day, per return, retainer, % of project cost, stage-wise); and reimbursements — taxable OPE vs pure-agent govt/court fees (Rule 33). TDS 194J (10% professional / 2% technical) — under the Income-tax Act 2025 the same payments fall in sec 393 Table from 1 Apr 2026 — is printed as memo on most B2B bills.",
+  "subsegments": [
+    {
+      "id": "vert.professional_services.ca_firm",
+      "name": "Chartered accountant firms / practising CAs",
+      "notes": "Audit, tax, GST, advisory, certification. ICAI Code of Ethics bars fees as % of profits or contingent on results (exceptions: insolvency, liquidation, valuation-type assignments per ICAI). UDIN mandatory on every certificate/report.",
+      "billing_specifics": [
+        "Statutory audit fee fixed per year, often billed in 2–3 tranches (on appointment, on signing)",
+        "Tax audit (44AB / corresponding 2025 Act section) fee separate from statutory audit",
+        "Per-return fees: ITR, GSTR-1/3B monthly, GSTR-9/9C annual, TDS returns 24Q/26Q per quarter",
+        "Certification fees per certificate (15CB, net-worth, turnover, CARO, utilisation certificates) with UDIN printed",
+        "Out-of-pocket expenses (OPE) at actuals or flat % of fee — taxable as part of the service",
+        "Govt fees/challans paid in client's name billed as pure-agent reimbursements without GST",
+        "Retainer per month for bookkeeping + compliance",
+        "Advance/retainer adjustment against final bill"
+      ]
+    },
+    {
+      "id": "vert.professional_services.cs_cma_firm",
+      "name": "Company secretaries and cost accountants",
+      "notes": "ROC/MCA filings, secretarial audit (MR-3), annual return, XBRL, cost audit (CRA-3), cost records.",
+      "billing_specifics": [
+        "Per-form professional fee (AOC-4, MGT-7, DIR-3 KYC, INC-22A)",
+        "MCA filing fees + additional (late) fees reimbursed as pure agent (paid from client's SRN/challan)",
+        "Stamp duty on incorporation (state-wise) reimbursed",
+        "Secretarial audit and cost audit fee fixed per year",
+        "Annual compliance retainer"
+      ]
+    },
+    {
+      "id": "vert.professional_services.legal_advocate",
+      "name": "Advocates, law firms, senior advocates",
+      "notes": "Legal services by individual advocate (incl. senior advocate) or firm of advocates to a business entity: GST under RCM, recipient pays. To individuals (non-business), to advocates/firms of advocates, and to business entities with turnover up to the threshold in preceding FY: exempt. Bar Council rules restrict advertising; many advocates are unregistered.",
+      "billing_specifics": [
+        "Fee bill / memo of fees (not a tax invoice) — legend 'GST payable by recipient under reverse charge'",
+        "Appearance fee per hearing / per effective hearing, non-effective hearing fee lower",
+        "Drafting fee per document; conference fee per hour",
+        "Court fee, process fee, stamp paper, notarisation, vakalatnama welfare stamp reimbursed",
+        "Clerkage (munshiana) ~10% of senior counsel fee (Delhi/Mumbai practice)",
+        "Retainer per month for corporate panel counsel",
+        "Success fee is professional-misconduct under Bar Council rules — must not appear (contingent fees barred)"
+      ]
+    },
+    {
+      "id": "vert.professional_services.consultant",
+      "name": "Management / technical / engineering consultants",
+      "notes": "Per hour, per day, per man-month, per milestone or fixed fee; travel & per-diem either included or reimbursed. Reimbursements used by the consultant for own service (flights, hotel) are part of value (sec 15(2)(c)) — not pure agent.",
+      "billing_specifics": [
+        "Man-day rates with timesheet annexure",
+        "Milestone % of contract value",
+        "Travel, lodging and per diem billed at actuals + GST 18% (part of composite consideration)",
+        "Per diem flat ₹/day for outstation",
+        "Success/performance fee permitted for non-regulated consultants"
+      ]
+    },
+    {
+      "id": "vert.professional_services.architect_interior",
+      "name": "Architects, interior designers, landscape designers",
+      "notes": "Fee as % of project cost (COA scale traditionally ~5–10% depending on project type — verify current COA guidance), stage-wise billing (concept, schematic, tender drawings, working drawings, site supervision, completion). Design-and-build interior turnkey = works contract (separate vertical).",
+      "billing_specifics": [
+        "Fee = % × estimated project cost, trued up to actual cost at completion",
+        "Stage-wise % (e.g., 10% retainer, 20% concept, 25% approvals/tender, 30% working drawings, 15% completion)",
+        "Site visit charges per visit beyond included visits",
+        "Municipal plan approval fees reimbursed (pure agent if paid in owner's name)",
+        "Model/3D render/printing charges",
+        "Per sq ft design fee for interiors"
+      ]
+    },
+    {
+      "id": "vert.professional_services.engineer_valuer",
+      "name": "Structural/MEP engineers, registered valuers, surveyors & loss assessors",
+      "notes": "Registered valuers (IBBI) — fee per valuation report; bank-panel valuers bill per property (slab on value). Surveyors/loss assessors (IRDAI licensed) bill insurers per survey with fee scale on loss amount.",
+      "billing_specifics": [
+        "Valuation fee slab on asset value (e.g., 0.1–0.25% with min ₹2,500–₹5,000 for bank panels — common practice)",
+        "Site inspection / conveyance charge per visit",
+        "Structural stability certificate per building",
+        "Survey fee as % of assessed loss + conveyance + photographs"
+      ]
+    },
+    {
+      "id": "vert.professional_services.doctor_consultant",
+      "name": "Visiting / consultant doctors billing hospitals",
+      "notes": "Health care services by a clinical establishment or authorised medical practitioner are exempt; consultant doctors billing hospitals for patient treatment usually treated as exempt health care (AAR views vary — verify). TDS 194J 10% (2025: 393 Table).",
+      "billing_specifics": [
+        "Monthly bill: per-consultation / per-procedure fee share or fixed retainer",
+        "Fee-sharing % of IPD/OPD collections",
+        "Bill of supply (exempt) rather than tax invoice if registered for other taxable supplies"
+      ]
+    },
+    {
+      "id": "vert.professional_services.freelancer",
+      "name": "Freelancers / solo professionals",
+      "notes": "Writers, designers, translators, trainers, tutors-for-business, photographers-for-business. Below ₹20 L (₹10 L special category) no GST registration needed — even for exports (inter-state services exempt from compulsory registration up to threshold). Presumptive income for specified professionals (44ADA; 2025 Act corresponding section — verify).",
+      "billing_specifics": [
+        "Word/Excel/Canva invoice, no GSTIN, PAN printed for TDS",
+        "Line 'TDS @10% u/s 194J to be deducted' as memo",
+        "Bank/UPI details",
+        "Often USD/EUR invoices via PayPal/Wise/Payoneer for overseas clients — FIRC/FIRA needed",
+        "Advance 30–50%"
+      ]
+    },
+    {
+      "id": "vert.professional_services.export_of_services",
+      "name": "Export of professional services",
+      "notes": "Zero-rated (sec 16 IGST) when sec 2(6) conditions met: supplier in India, recipient outside India, place of supply outside India, payment in convertible foreign exchange (or INR where RBI permits), not merely establishments of the same person. Default place of supply for B2B cross-border = location of recipient (sec 13(2)); performance-based / immovable property exceptions (13(3),(4)); intermediary (13(8)(b)) = location of supplier → not export (Council recommended change in 2025 — verify enactment).",
+      "billing_specifics": [
+        "Invoice in USD/EUR/GBP with INR equivalent at rate per Rule 34",
+        "Legend 'SUPPLY MEANT FOR EXPORT UNDER LETTER OF UNDERTAKING WITHOUT PAYMENT OF INTEGRATED TAX'",
+        "LUT ARN printed",
+        "Place of supply: 96-Foreign Country",
+        "Bank charges deducted by foreign bank shown as short receipt"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.service_provider",
+    "role.pure_agent",
+    "role.exporter",
+    "role.sub_contractor",
+    "role.contractor"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2c_retail",
+    "chan.export",
+    "chan.b2g_tender",
+    "chan.institutional"
+  ],
+  "typical_customer_types": [
+    "cust.b2b_registered",
+    "cust.b2b_unregistered",
+    "cust.b2c_consumer",
+    "cust.export_overseas",
+    "cust.sez",
+    "cust.govt"
+  ],
+  "hsn_sac": [
+    {
+      "code": "998211",
+      "description": "Legal advisory and representation services (criminal/other fields)",
+      "gst_rate_pct": 18,
+      "notes": "RCM when advocate/firm of advocates → business entity; exempt to individuals/non-business",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998212",
+      "description": "Legal documentation and certification services (patents, copyrights etc.)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998214",
+      "description": "Notary services",
+      "gst_rate_pct": 18,
+      "notes": "Notary fees often small, notary unregistered",
+      "confidence": "verify"
+    },
+    {
+      "code": "998215",
+      "description": "Arbitration and conciliation services",
+      "gst_rate_pct": 18,
+      "notes": "Arbitral tribunal → business entity: RCM; small business/individual: exempt",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998216",
+      "description": "Other legal services n.e.c.",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998221",
+      "description": "Financial auditing services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998222",
+      "description": "Accounting and bookkeeping services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998223",
+      "description": "Payroll services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998231",
+      "description": "Corporate tax consulting and preparation services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998232",
+      "description": "Individual tax preparation and planning services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998241",
+      "description": "Insolvency and receivership services",
+      "gst_rate_pct": 18,
+      "notes": "IRP/RP fees; CIRP costs",
+      "confidence": "verify"
+    },
+    {
+      "code": "998311",
+      "description": "Management consulting and management services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998312",
+      "description": "Business consulting services incl. public relations",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998321",
+      "description": "Architectural advisory services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998322",
+      "description": "Architectural services for residential building projects",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998323",
+      "description": "Architectural services for non-residential building projects",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998328",
+      "description": "Landscape architectural services and advisory",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998331",
+      "description": "Engineering advisory services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998339",
+      "description": "Project management services for construction projects",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998391",
+      "description": "Specialty design services incl. interior design",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998393",
+      "description": "Scientific and technical consulting services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998395",
+      "description": "Translation and interpretation services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998399",
+      "description": "Other professional, technical and business services n.e.c.",
+      "gst_rate_pct": 18,
+      "notes": "Catch-all used by freelancers",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997224",
+      "description": "Real estate appraisal services (valuers)",
+      "gst_rate_pct": 18,
+      "notes": "Some valuers use 998399",
+      "confidence": "verify"
+    },
+    {
+      "code": "997161",
+      "description": "Insurance claims adjustment (surveyors & loss assessors)",
+      "gst_rate_pct": 18,
+      "notes": "Code within 9971 group — verify exact 6-digit",
+      "confidence": "verify"
+    },
+    {
+      "code": "999312",
+      "description": "Medical and dental services (consultant doctors)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt health care by authorised medical practitioner (Notfn 12/2017-CTR entry for health care)",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998599",
+      "description": "Other support services (some consultants misuse; avoid)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    }
+  ],
+  "billing_models": [
+    "bm.time_based",
+    "bm.retainer",
+    "bm.milestone",
+    "bm.percentage_of_value",
+    "bm.package",
+    "bm.per_piece",
+    "bm.cost_plus",
+    "bm.commission",
+    "bm.contract_rate"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.professional_services.firm_registration_no",
+      "name": "ICAI firm registration no. (FRN) / COA registration / Bar Council enrolment no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FRN",
+          "Firm Reg No",
+          "COA Reg. No.",
+          "Enrolment No.",
+          "Bar Council No.",
+          "Membership No.",
+          "M. No."
+        ]
+      },
+      "validation": "FRN like 012345W/N/S/E/C; COA like CA/2010/12345; Bar Council like MAH/1234/2015",
+      "examples": [
+        "112233W",
+        "CA/2015/67890",
+        "D/1234/2012"
+      ]
+    },
+    {
+      "id": "fld.professional_services.membership_no",
+      "name": "Professional membership number (ICAI/ICSI/ICMAI)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "M.No.",
+          "Membership No",
+          "ACA/FCA No.",
+          "ACS/FCS"
+        ]
+      },
+      "validation": "ICAI membership 6 digits",
+      "examples": [
+        "123456"
+      ]
+    },
+    {
+      "id": "fld.professional_services.udin",
+      "name": "UDIN (Unique Document Identification Number)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "UDIN"
+        ]
+      },
+      "validation": "18 chars: 2-digit YY + 6-digit membership + 10 alphanumeric; mandatory on CA certificates/audit reports; ICSI UDIN for CS",
+      "examples": [
+        "25123456BMKXYZ1234"
+      ]
+    },
+    {
+      "id": "fld.professional_services.pan",
+      "name": "PAN of professional",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "PAN",
+          "PAN No."
+        ]
+      },
+      "validation": "^[A-Z]{5}[0-9]{4}[A-Z]$ — essential where unregistered (TDS deduction)",
+      "examples": [
+        "ABCPD1234K"
+      ]
+    },
+    {
+      "id": "fld.professional_services.gst_status_legend",
+      "name": "GST status legend",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST not applicable",
+          "Not registered under GST",
+          "GST payable by recipient under RCM",
+          "Exempt"
+        ]
+      },
+      "validation": "One of: unregistered, RCM legal, export LUT, exempt health care",
+      "examples": [
+        "GST payable by the service recipient under reverse charge (Sl. 2, Notfn 13/2017-CT(R))"
+      ]
+    },
+    {
+      "id": "fld.professional_services.matter_reference",
+      "name": "Matter / case / engagement reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Matter No.",
+          "Case No.",
+          "Suit No.",
+          "W.P. No.",
+          "Engagement Ref",
+          "File No.",
+          "Our Ref"
+        ]
+      },
+      "validation": "Court case numbers like CS(COMM) 123/2025, WP(C) 4567/2024",
+      "examples": [
+        "CS(COMM) 412/2025",
+        "ENG/AUD/FY25-26/014"
+      ]
+    },
+    {
+      "id": "fld.professional_services.court_forum",
+      "name": "Court / tribunal / forum",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Court",
+          "Bench",
+          "Forum",
+          "Tribunal",
+          "NCLT",
+          "ITAT",
+          "GSTAT",
+          "High Court"
+        ]
+      }
+    },
+    {
+      "id": "fld.professional_services.engagement_letter_ref",
+      "name": "Engagement letter / LoE / appointment resolution ref",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Engagement letter",
+          "LOE",
+          "Appointment letter",
+          "Board resolution",
+          "ADT-1 SRN"
+        ]
+      }
+    },
+    {
+      "id": "fld.professional_services.financial_year_assessed",
+      "name": "Financial year / assessment year covered",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FY",
+          "AY",
+          "Year",
+          "Period"
+        ]
+      },
+      "validation": "AY = FY+1 under 1961 Act; 2025 Act uses 'tax year' (= FY) from 1 Apr 2026",
+      "examples": [
+        "FY 2025-26",
+        "AY 2026-27",
+        "Tax year 2026-27"
+      ]
+    },
+    {
+      "id": "fld.professional_services.lut_arn",
+      "name": "LUT ARN for export of services",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LUT ARN",
+          "LUT No.",
+          "Bond/LUT"
+        ]
+      },
+      "validation": "Valid for the FY in which invoice is dated",
+      "examples": [
+        "AD270326012345X"
+      ]
+    },
+    {
+      "id": "fld.professional_services.place_of_supply",
+      "name": "Place of supply",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "POS",
+          "Place of Supply"
+        ]
+      },
+      "validation": "2-digit state code; 96 for foreign; for legal RCM = recipient location",
+      "examples": [
+        "27-Maharashtra",
+        "96-Foreign Country"
+      ]
+    },
+    {
+      "id": "fld.professional_services.invoice_currency",
+      "name": "Invoice currency",
+      "type": "enum",
+      "enum": [
+        "INR",
+        "USD",
+        "EUR",
+        "GBP",
+        "AED",
+        "SGD",
+        "AUD",
+        "CAD",
+        "JPY"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Currency",
+          "CCY"
+        ]
+      },
+      "validation": "ISO 4217",
+      "examples": [
+        "USD"
+      ]
+    },
+    {
+      "id": "fld.professional_services.exchange_rate",
+      "name": "Exchange rate used (Rule 34)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Ex. rate",
+          "Conversion rate",
+          "@ ₹"
+        ]
+      },
+      "validation": "Rate as per GAAP on date of time of supply (Rule 34 CGST Rules); CBIC customs rate common in practice",
+      "examples": [
+        84.12
+      ]
+    },
+    {
+      "id": "fld.professional_services.tds_section_memo",
+      "name": "TDS section expected",
+      "type": "enum",
+      "enum": [
+        "194J(a) 2% technical",
+        "194J(b) 10% professional",
+        "194J director remuneration 10%",
+        "194C 1%/2%",
+        "194H 2%",
+        "195 non-resident",
+        "393 Table (2025 Act)",
+        "none"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "TDS u/s",
+          "TDS applicable"
+        ]
+      },
+      "examples": [
+        "194J(b) 10%"
+      ]
+    },
+    {
+      "id": "fld.professional_services.bank_details",
+      "name": "Bank / UPI / SWIFT details",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Bank details",
+          "A/c No.",
+          "IFSC",
+          "SWIFT",
+          "UPI ID",
+          "IBAN"
+        ]
+      }
+    },
+    {
+      "id": "fld.professional_services.billing_period",
+      "name": "Billing period / hearing dates",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Period",
+          "For the month of",
+          "Hearing dates",
+          "Services rendered during"
+        ]
+      }
+    },
+    {
+      "id": "fld.professional_services.client_type",
+      "name": "Client type",
+      "type": "enum",
+      "enum": [
+        "business_entity_above_threshold",
+        "business_entity_below_threshold",
+        "individual_non_business",
+        "advocate_or_law_firm",
+        "government",
+        "foreign_client",
+        "sez_unit"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "Client category"
+        ]
+      },
+      "validation": "Drives RCM/exemption for legal; export test"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.professional_services.service_description",
+      "name": "Service / professional work description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Particulars",
+          "Description of services",
+          "Professional services rendered",
+          "Nature of work"
+        ]
+      }
+    },
+    {
+      "id": "fld.professional_services.sac",
+      "name": "SAC code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "SAC",
+          "HSN/SAC",
+          "Service code"
+        ]
+      },
+      "validation": "6 digits starting 9982/9983/9993/9972",
+      "examples": [
+        "998221",
+        "998311"
+      ]
+    },
+    {
+      "id": "fld.professional_services.hours",
+      "name": "Hours",
+      "type": "quantity",
+      "unit": "unit.hour",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Hrs",
+          "Time spent",
+          "Billable hours"
+        ]
+      },
+      "validation": "Decimal hours or 0.1-hour units (6-min) for law firms",
+      "examples": [
+        12.5
+      ]
+    },
+    {
+      "id": "fld.professional_services.hourly_rate",
+      "name": "Hourly rate",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Rate/hr",
+          "Per hour",
+          "Billing rate"
+        ]
+      },
+      "validation": "Partner > Associate > Paralegal rate ladder",
+      "examples": [
+        12000
+      ]
+    },
+    {
+      "id": "fld.professional_services.man_days",
+      "name": "Man-days",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Days",
+          "Man days",
+          "Person-days"
+        ]
+      },
+      "examples": [
+        5
+      ]
+    },
+    {
+      "id": "fld.professional_services.man_months",
+      "name": "Man-months",
+      "type": "quantity",
+      "unit": "unit.month",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MM",
+          "Man month",
+          "Person month"
+        ]
+      },
+      "validation": "1 MM = 22 working days (common) — check contract",
+      "examples": [
+        2.5
+      ]
+    },
+    {
+      "id": "fld.professional_services.day_rate",
+      "name": "Per-day rate",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Per day",
+          "Day rate",
+          "Per diem fee"
+        ]
+      },
+      "validation": "Not the same as per diem allowance",
+      "examples": [
+        45000
+      ]
+    },
+    {
+      "id": "fld.professional_services.timekeeper",
+      "name": "Timekeeper / staff level",
+      "type": "enum",
+      "enum": [
+        "partner",
+        "director",
+        "senior_manager",
+        "manager",
+        "senior_associate",
+        "associate",
+        "article_trainee",
+        "paralegal",
+        "senior_advocate",
+        "counsel"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Partner",
+          "Associate",
+          "Article",
+          "Manager",
+          "Senior",
+          "Paralegal",
+          "Consultant"
+        ]
+      }
+    },
+    {
+      "id": "fld.professional_services.hearing_date",
+      "name": "Hearing / appearance date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Date of hearing",
+          "DOH",
+          "Listed on"
+        ]
+      }
+    },
+    {
+      "id": "fld.professional_services.hearing_effective",
+      "name": "Effective / non-effective hearing",
+      "type": "enum",
+      "enum": [
+        "effective",
+        "non_effective",
+        "mention",
+        "adjourned_at_request"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Effective",
+          "Non-effective",
+          "Adjourned",
+          "Mention"
+        ]
+      },
+      "validation": "Non-effective hearings billed at lower fee"
+    },
+    {
+      "id": "fld.professional_services.return_type",
+      "name": "Return / form type filed",
+      "type": "enum",
+      "enum": [
+        "ITR-1",
+        "ITR-2",
+        "ITR-3",
+        "ITR-4",
+        "ITR-5",
+        "ITR-6",
+        "ITR-7",
+        "GSTR-1",
+        "GSTR-3B",
+        "GSTR-9",
+        "GSTR-9C",
+        "24Q",
+        "26Q",
+        "27Q",
+        "AOC-4",
+        "MGT-7",
+        "DIR-3 KYC",
+        "Form 3CD",
+        "Form 15CB",
+        "CRA-3",
+        "MR-3",
+        "PT return",
+        "ROC other"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Return",
+          "Form",
+          "Filing"
+        ]
+      }
+    },
+    {
+      "id": "fld.professional_services.return_period",
+      "name": "Return period",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Period",
+          "Month",
+          "Quarter",
+          "Q1/Q2/Q3/Q4"
+        ]
+      },
+      "examples": [
+        "Apr-2026",
+        "Q2 FY26-27"
+      ]
+    },
+    {
+      "id": "fld.professional_services.certificate_type",
+      "name": "Certificate type",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Certificate",
+          "Certification"
+        ]
+      },
+      "examples": [
+        "Net worth certificate",
+        "Form 15CB",
+        "Turnover certificate",
+        "Utilisation certificate"
+      ]
+    },
+    {
+      "id": "fld.professional_services.milestone",
+      "name": "Milestone / stage",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Stage",
+          "Milestone",
+          "Phase",
+          "Tranche"
+        ]
+      },
+      "validation": "Stage % totals 100 across contract",
+      "examples": [
+        "Stage 3 — working drawings (30%)"
+      ]
+    },
+    {
+      "id": "fld.professional_services.stage_pct",
+      "name": "Stage percentage",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "% of fee",
+          "Stage %"
+        ]
+      },
+      "validation": "Sum of all stages = 100%",
+      "examples": [
+        30
+      ]
+    },
+    {
+      "id": "fld.professional_services.project_cost",
+      "name": "Project cost base (architect %)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Estimated project cost",
+          "Cost of works",
+          "Construction cost"
+        ]
+      },
+      "validation": "Estimated at start; actual at completion → true-up",
+      "examples": [
+        25000000
+      ]
+    },
+    {
+      "id": "fld.professional_services.fee_pct",
+      "name": "Fee percentage of project cost",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Fee %",
+          "Professional fee %"
+        ]
+      },
+      "validation": "Architects ~3–10% typical (verify COA guidance)",
+      "examples": [
+        6
+      ]
+    },
+    {
+      "id": "fld.professional_services.expense_type",
+      "name": "Expense / reimbursement type",
+      "type": "enum",
+      "enum": [
+        "airfare",
+        "hotel",
+        "local_conveyance",
+        "per_diem",
+        "courier",
+        "photocopy_printing",
+        "court_fee",
+        "stamp_duty",
+        "govt_filing_fee",
+        "notary",
+        "translation",
+        "other"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Expense head",
+          "OPE",
+          "Disbursement"
+        ]
+      },
+      "validation": "Pure-agent heads vs own-use heads"
+    },
+    {
+      "id": "fld.professional_services.receipt_ref",
+      "name": "Third-party receipt / challan reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Challan No.",
+          "SRN",
+          "Receipt No.",
+          "CIN",
+          "BSR code",
+          "Court fee receipt"
+        ]
+      },
+      "validation": "Required to claim pure-agent exclusion",
+      "examples": [
+        "SRN T12345678",
+        "CIN 0510308..."
+      ]
+    },
+    {
+      "id": "fld.professional_services.paid_in_name_of",
+      "name": "Third-party payment made in name of",
+      "type": "enum",
+      "enum": [
+        "client",
+        "professional",
+        "unspecified"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Paid on behalf of"
+        ]
+      },
+      "validation": "Pure agent only if in client's name/for client's liability"
+    },
+    {
+      "id": "fld.professional_services.currency_amount",
+      "name": "Foreign currency amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "USD amount",
+          "Amount (FC)",
+          "Foreign currency"
+        ]
+      },
+      "validation": "INR = FC × exchange_rate",
+      "examples": [
+        2500.0
+      ]
+    },
+    {
+      "id": "fld.professional_services.tds_rate",
+      "name": "TDS rate memo",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "TDS %"
+        ]
+      },
+      "validation": "10 professional, 2 technical",
+      "examples": [
+        10
+      ]
+    },
+    {
+      "id": "fld.professional_services.line_amount",
+      "name": "Amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Amount",
+          "Fees",
+          "Amt (₹)",
+          "Rs."
+        ]
+      },
+      "validation": "qty × rate ± 1"
+    },
+    {
+      "id": "fld.professional_services.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %",
+          "IGST %",
+          "CGST %+SGST %"
+        ]
+      },
+      "validation": "18 standard; 0 exempt/export",
+      "examples": [
+        18
+      ]
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.professional_services.professional_fee",
+      "name": "Professional fees (lump sum)",
+      "kind": "base_value",
+      "description": "Fixed fee for an engagement or deliverable.",
+      "aliases": {
+        "en": [
+          "professional fees",
+          "fees for professional services",
+          "consultancy fees",
+          "service charges",
+          "fee"
+        ],
+        "hi": [
+          "शुल्क",
+          "फीस",
+          "व्यावसायिक शुल्क"
+        ],
+        "hi_latn": [
+          "shulk",
+          "fees",
+          "vyavsayik shulk"
+        ],
+        "mr_latn": [
+          "shulka"
+        ],
+        "gu_latn": [
+          "fi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "professional fees",
+          "professional charges",
+          "consultancy fee",
+          "fees for services"
+        ],
+        "regex": [
+          "(?i)prof(essional)?\\.?\\s*(fees?|charges)",
+          "(?i)consult(ancy|ing)\\s*fees?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "agreed_fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998311|998221|998399",
+        "itc": "available",
+        "notes": "18%; exempt only for health care, legal to non-business, notified exemptions.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Professional fee income",
+        "side": "cr"
+      },
+      "printed_as": [
+        "single line",
+        "per deliverable line"
+      ]
+    },
+    {
+      "id": "chg.professional_services.hourly_fee",
+      "name": "Time-based fees (hourly)",
+      "kind": "base_value",
+      "description": "Hours × rate per timekeeper; law firms bill 6-minute units.",
+      "aliases": {
+        "en": [
+          "time charges",
+          "hourly fees",
+          "billable hours",
+          "time costs"
+        ],
+        "hi_latn": [
+          "ghante ke hisaab se"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hrs",
+          "hours",
+          "per hour",
+          "rate/hr",
+          "time spent"
+        ],
+        "regex": [
+          "(?i)\\d+(\\.\\d+)?\\s*hrs?\\b",
+          "(?i)@\\s*₹?\\s*[\\d,]+\\s*/\\s*h(ou)?r"
+        ],
+        "co_occurs_with": [
+          "fld.professional_services.hours",
+          "fld.professional_services.hourly_rate",
+          "fld.professional_services.timekeeper"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "sum(hours_i × rate_i)",
+        "rounding": "paise",
+        "basis": "fld.professional_services.hours",
+        "typical_range": {
+          "INR_per_hour": [
+            1000,
+            60000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998311|998211",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.man_day_fee",
+      "name": "Man-day / man-month fees",
+      "kind": "base_value",
+      "description": "Consultant days × day rate; man-months × monthly rate.",
+      "aliases": {
+        "en": [
+          "man-days",
+          "man days",
+          "per day fee",
+          "man-month",
+          "MM rate",
+          "per diem fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "man-day",
+          "man day",
+          "man-month",
+          "per day",
+          "MM"
+        ],
+        "co_occurs_with": [
+          "fld.professional_services.man_days",
+          "fld.professional_services.day_rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "man_days × day_rate  |  man_months × mm_rate",
+        "rounding": "paise",
+        "basis": "fld.professional_services.man_days",
+        "typical_range": {
+          "INR_per_day": [
+            5000,
+            200000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998311|998331",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      },
+      "edge_cases": [
+        "1 man-month = 22 working days or 30 calendar days per contract — partial months prorated."
+      ]
+    },
+    {
+      "id": "chg.professional_services.retainer_fee",
+      "name": "Monthly retainer",
+      "kind": "base_value",
+      "description": "Fixed monthly fee for ongoing advisory/compliance/panel counsel.",
+      "aliases": {
+        "en": [
+          "retainer",
+          "retainership fee",
+          "monthly retainer",
+          "retention fee"
+        ],
+        "hi_latn": [
+          "mahina fees",
+          "masik fees"
+        ],
+        "mr_latn": [
+          "masik shulk"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "retainer",
+          "retainership",
+          "monthly fee",
+          "for the month of"
+        ],
+        "co_occurs_with": [
+          "fld.professional_services.billing_period"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "monthly_retainer × months",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998311|998222|998211",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.milestone_fee",
+      "name": "Milestone / stage fee",
+      "kind": "base_value",
+      "description": "% of total contract fee on achieving a milestone/stage.",
+      "aliases": {
+        "en": [
+          "milestone",
+          "stage payment",
+          "tranche",
+          "phase fee",
+          "on completion of stage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "milestone",
+          "stage",
+          "tranche",
+          "phase"
+        ],
+        "co_occurs_with": [
+          "fld.professional_services.milestone",
+          "fld.professional_services.stage_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "contract_fee × stage_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998311|998321",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.statutory_audit_fee",
+      "name": "Statutory audit fee",
+      "kind": "base_value",
+      "description": "Audit under Companies Act / other statute; fixed per year.",
+      "aliases": {
+        "en": [
+          "audit fees",
+          "statutory audit",
+          "audit remuneration"
+        ],
+        "hi_latn": [
+          "audit fees",
+          "lekha pariksha shulk"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "audit fee",
+          "statutory audit",
+          "audit remuneration"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "annual_audit_fee × tranche_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998221",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Audit fee income",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Auditor remuneration fixed by members in AGM; reimbursements disclosed separately in financials."
+      ]
+    },
+    {
+      "id": "chg.professional_services.tax_audit_fee",
+      "name": "Tax audit fee (44AB)",
+      "kind": "base_value",
+      "description": "Tax audit report Form 3CA/3CB-3CD (1961) — the 2025 Act renumbers forms/sections (verify).",
+      "aliases": {
+        "en": [
+          "tax audit",
+          "3CD",
+          "44AB",
+          "tax audit report"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tax audit",
+          "3CD",
+          "44AB"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998221",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.return_filing_fee",
+      "name": "Per-return filing fee",
+      "kind": "base_value",
+      "description": "Fee per ITR/GST/TDS/ROC return filed.",
+      "aliases": {
+        "en": [
+          "ITR filing fee",
+          "GST return fees",
+          "return filing charges",
+          "TDS return fee",
+          "ROC filing fee"
+        ],
+        "hi_latn": [
+          "return bharne ki fees",
+          "file karne ka charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ITR",
+          "GSTR",
+          "26Q",
+          "24Q",
+          "return filing",
+          "AOC-4",
+          "MGT-7"
+        ],
+        "regex": [
+          "(?i)GSTR-?(1|3B|9C?|4)",
+          "(?i)ITR-?[1-7]",
+          "(?i)\\b2[467]Q\\b"
+        ],
+        "co_occurs_with": [
+          "fld.professional_services.return_type",
+          "fld.professional_services.return_period"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "returns × fee_per_return",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_ITR": [
+            500,
+            25000
+          ],
+          "INR_per_GST_month": [
+            500,
+            10000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998231|998232",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.certification_fee",
+      "name": "Certification fee",
+      "kind": "base_value",
+      "description": "Per certificate (15CB, net worth, turnover, utilisation, CARO etc.); UDIN required.",
+      "aliases": {
+        "en": [
+          "certification charges",
+          "certificate fee",
+          "15CB",
+          "net worth certificate",
+          "UDIN"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "certificate",
+          "certification",
+          "15CB",
+          "UDIN"
+        ],
+        "co_occurs_with": [
+          "fld.professional_services.udin",
+          "fld.professional_services.certificate_type"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "certificates × fee",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_certificate": [
+            1000,
+            50000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998221",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.bookkeeping_fee",
+      "name": "Accounting / bookkeeping fee",
+      "kind": "base_value",
+      "description": "Monthly bookkeeping by vouchers or flat.",
+      "aliases": {
+        "en": [
+          "accounting charges",
+          "bookkeeping",
+          "accounts writing"
+        ],
+        "hi_latn": [
+          "hisab kitab",
+          "munimji fees",
+          "khata likhai"
+        ],
+        "gu_latn": [
+          "hisab lakhvana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bookkeeping",
+          "accounting charges",
+          "accounts writing",
+          "per voucher"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "vouchers × rate  |  monthly flat",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_voucher": [
+            5,
+            50
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998222",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.appearance_fee",
+      "name": "Appearance fee per hearing",
+      "kind": "base_value",
+      "description": "Advocate's fee per hearing/appearance before court/tribunal.",
+      "aliases": {
+        "en": [
+          "appearance fee",
+          "hearing fee",
+          "per hearing",
+          "court appearance"
+        ],
+        "hi": [
+          "पेशी फीस"
+        ],
+        "hi_latn": [
+          "peshi fees",
+          "tareekh fees",
+          "tarikh ki fees"
+        ],
+        "mr_latn": [
+          "tarkh fee"
+        ],
+        "ta_latn": [
+          "vaaidha kattanam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "appearance",
+          "hearing",
+          "peshi",
+          "per effective hearing"
+        ],
+        "co_occurs_with": [
+          "fld.professional_services.hearing_date",
+          "fld.professional_services.hearing_effective",
+          "fld.professional_services.matter_reference"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "hearings × fee_per_hearing (non-effective at reduced rate)",
+        "rounding": "paise",
+        "basis": "fld.professional_services.hearing_date",
+        "typical_range": {
+          "INR_per_hearing": [
+            1500,
+            1500000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "hsn_sac": "998211",
+        "itc": "not_applicable_to_supplier",
+        "notes": "Business entity recipient pays GST under RCM; supplier charges no GST. Exempt if recipient is individual non-business / advocate / small business entity.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.senior_counsel_fee",
+      "name": "Senior advocate / counsel fee",
+      "kind": "base_value",
+      "description": "Fee of senior counsel briefed; billed directly or routed via instructing firm.",
+      "aliases": {
+        "en": [
+          "senior counsel fee",
+          "counsel fee",
+          "Sr. Adv. fee",
+          "brief fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "senior counsel",
+          "Sr. Adv",
+          "counsel fee",
+          "brief"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "appearances × fee  |  conference hours × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "hsn_sac": "998211",
+        "itc": "not_applicable_to_supplier",
+        "notes": "Senior advocates also under RCM since 2016 amendment (verify current text).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.clerkage",
+      "name": "Clerkage (munshiana)",
+      "kind": "charge",
+      "description": "Advocate's clerk fee, traditionally ~10% of counsel fee in Delhi/Bombay; often paid separately in cash.",
+      "aliases": {
+        "en": [
+          "clerkage",
+          "clerk fee",
+          "munshiana"
+        ],
+        "hi": [
+          "मुंशियाना"
+        ],
+        "hi_latn": [
+          "munshiana",
+          "munshi fees",
+          "clerkage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "clerkage",
+          "munshiana",
+          "clerk fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "counsel_fee × 10/100 (practice)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "hsn_sac": "998211",
+        "itc": "not_applicable_to_supplier",
+        "notes": "Part of legal service value when billed by advocate.",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.drafting_fee",
+      "name": "Drafting / documentation fee",
+      "kind": "base_value",
+      "description": "Per agreement/plaint/notice drafted or vetted.",
+      "aliases": {
+        "en": [
+          "drafting charges",
+          "vetting fee",
+          "legal notice charges",
+          "documentation fee"
+        ],
+        "hi_latn": [
+          "drafting fees",
+          "notice bhejne ka kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "drafting",
+          "vetting",
+          "legal notice",
+          "agreement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "documents × fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "hsn_sac": "998212",
+        "itc": "not_applicable_to_supplier",
+        "notes": "RCM if advocate → business entity; forward charge if non-advocate legal consultant/LPO.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.conference_fee",
+      "name": "Conference / consultation fee",
+      "kind": "base_value",
+      "description": "Per conference or hour with client/counsel.",
+      "aliases": {
+        "en": [
+          "conference fee",
+          "consultation",
+          "meeting fee",
+          "opinion fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "conference",
+          "consultation",
+          "opinion"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "conferences × fee | hours × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "hsn_sac": "998211",
+        "itc": "not_applicable_to_supplier",
+        "notes": "Legal opinion by advocate → business: RCM. CA/consultant opinion: forward 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.success_fee",
+      "name": "Success / performance fee",
+      "kind": "charge",
+      "description": "Contingent fee on outcome. Barred for advocates (Bar Council Rule 20) and CAs (ICAI ethics, most work); allowed for consultants/transaction advisors.",
+      "aliases": {
+        "en": [
+          "success fee",
+          "performance fee",
+          "contingency fee",
+          "transaction fee",
+          "on closure"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "success fee",
+          "on closure",
+          "performance bonus"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "deal_value × success_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998311",
+        "itc": "available",
+        "notes": "Time of supply = when outcome known/invoice issued.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      },
+      "edge_cases": [
+        "If on advocate/CA letterhead flag ethical/regulatory risk."
+      ]
+    },
+    {
+      "id": "chg.professional_services.architect_pct_fee",
+      "name": "Architect / design fee as % of project cost",
+      "kind": "base_value",
+      "description": "Fee = project cost × fee %; billed stage-wise; true-up to actual cost.",
+      "aliases": {
+        "en": [
+          "% of project cost",
+          "percentage fee",
+          "architectural fees",
+          "design fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "% of cost",
+          "project cost",
+          "architectural fee",
+          "design fee"
+        ],
+        "co_occurs_with": [
+          "fld.professional_services.project_cost",
+          "fld.professional_services.fee_pct",
+          "fld.professional_services.stage_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "project_cost × fee_pct/100 × stage_pct/100",
+        "rounding": "paise",
+        "basis": "fld.professional_services.project_cost",
+        "typical_range": {
+          "fee_pct": [
+            2,
+            12
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998322|998323|998391",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.interior_design_per_sqft",
+      "name": "Interior design fee per sq ft",
+      "kind": "base_value",
+      "description": "Design-only fee per sq ft of carpet area.",
+      "aliases": {
+        "en": [
+          "per sq ft design",
+          "design fee psf",
+          "₹/sqft"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per sq ft",
+          "psf",
+          "sq.ft",
+          "sqft"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area"
+        ],
+        "formula": "carpet_area_sqft × rate_psf",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_sqft": [
+            50,
+            500
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998391",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.site_visit_charge",
+      "name": "Site visit / inspection charges",
+      "kind": "charge",
+      "description": "Per visit beyond included visits; valuers' site inspection.",
+      "aliases": {
+        "en": [
+          "site visit",
+          "inspection charges",
+          "visit fee"
+        ],
+        "hi_latn": [
+          "site visit",
+          "visit charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "site visit",
+          "inspection",
+          "per visit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_trip"
+        ],
+        "formula": "visits × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.valuation_fee",
+      "name": "Valuation report fee",
+      "kind": "base_value",
+      "description": "Registered valuer/bank panel valuer fee — slab on asset value with minimum.",
+      "aliases": {
+        "en": [
+          "valuation fees",
+          "valuation report",
+          "survey fee",
+          "valuer charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "valuation",
+          "valuer",
+          "fair market value",
+          "FMV report"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.minimum_charge",
+          "calc.percent_of_base"
+        ],
+        "formula": "max(min_fee, slab_pct × asset_value)",
+        "rounding": "paise",
+        "typical_range": {
+          "pct_of_value": [
+            0.05,
+            0.5
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997224|998399",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.survey_assessment_fee",
+      "name": "Survey / loss assessment fee",
+      "kind": "base_value",
+      "description": "IRDAI-licensed surveyor fee scale on assessed loss.",
+      "aliases": {
+        "en": [
+          "survey fee",
+          "assessment fee",
+          "surveyor's fee",
+          "loss assessment"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "survey",
+          "loss assessment",
+          "surveyor"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab"
+        ],
+        "formula": "slab(assessed_loss)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997161",
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.doctor_consultation_fee",
+      "name": "Consultant doctor fee (to hospital)",
+      "kind": "base_value",
+      "description": "Per-patient/procedure fees or retainer billed by visiting doctor to hospital.",
+      "aliases": {
+        "en": [
+          "consultation fee",
+          "visiting fee",
+          "professional charges (doctor)",
+          "OT fees",
+          "surgeon fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "consultation",
+          "visiting",
+          "surgeon",
+          "OT",
+          "procedure"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "patients × fee | collections × share_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "hsn_sac": "999312",
+        "itc": "not_applicable",
+        "notes": "Health care services by authorised medical practitioner exempt; non-healthcare (teaching, admin, cosmetic) may be taxable (verify AAR).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.director_sitting_fee",
+      "name": "Director sitting fees / commission",
+      "kind": "base_value",
+      "description": "Independent/non-executive director fees to company.",
+      "aliases": {
+        "en": [
+          "sitting fees",
+          "director's commission",
+          "board meeting fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sitting fee",
+          "director",
+          "board meeting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "meetings × fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "hsn_sac": "998311",
+        "itc": "not_applicable_to_supplier",
+        "notes": "Director → company: RCM (company pays). TDS 194J (1961) director remuneration 10%, no threshold; 2025 Act sec 393 (verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.translation_fee",
+      "name": "Translation / transcription fee",
+      "kind": "base_value",
+      "description": "Per word / per page.",
+      "aliases": {
+        "en": [
+          "per word",
+          "per page",
+          "translation charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per word",
+          "translation",
+          "transcription"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "words × rate",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_word": [
+            0.5,
+            5
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998395",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.ope_flat_pct",
+      "name": "Out-of-pocket expenses (flat %)",
+      "kind": "charge",
+      "description": "OPE as a flat % of fees in lieu of actuals.",
+      "aliases": {
+        "en": [
+          "OPE",
+          "out of pocket expenses",
+          "incidental expenses",
+          "misc. expenses @ x%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "OPE",
+          "out of pocket",
+          "incidental"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "fees × ope_pct/100",
+        "rounding": "paise",
+        "typical_range": {
+          "pct": [
+            2,
+            10
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Not pure agent — taxable with the fee.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.ope_actuals",
+      "name": "Out-of-pocket expenses at actuals (own use)",
+      "kind": "reimbursement",
+      "description": "Travel, hotel, conveyance, printing, courier incurred to render own service.",
+      "aliases": {
+        "en": [
+          "OPE at actuals",
+          "expenses reimbursed",
+          "travelling expenses",
+          "conveyance",
+          "disbursements"
+        ],
+        "hi_latn": [
+          "kharcha",
+          "aane jaane ka kharcha",
+          "conveyance"
+        ],
+        "mr_latn": [
+          "pravas kharch"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reimbursement",
+          "at actuals",
+          "travel",
+          "conveyance",
+          "hotel",
+          "airfare",
+          "courier"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "sum(bills)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Value under sec 15(2)(c) includes incidental expenses charged; GST 18% on the reimbursement even if bills are in professional's name. Hotel GST paid not passed through unless pure agent.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      },
+      "edge_cases": [
+        "Airfare booked in client employee's name for client's own travel may qualify as pure agent."
+      ]
+    },
+    {
+      "id": "chg.professional_services.travel_per_diem",
+      "name": "Per diem allowance",
+      "kind": "charge",
+      "description": "Flat daily allowance for outstation days.",
+      "aliases": {
+        "en": [
+          "per diem",
+          "DA",
+          "daily allowance",
+          "outstation allowance",
+          "boarding & lodging"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per diem",
+          "daily allowance",
+          "DA",
+          "outstation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "outstation_days × per_diem_rate",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_day": [
+            1500,
+            10000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Taxable with principal supply.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.govt_fee_pure_agent",
+      "name": "Government fees / challans (pure agent)",
+      "kind": "reimbursement",
+      "description": "MCA/ROC fees, income-tax/GST challans, trademark office fees, municipal plan approval fees paid in client's name.",
+      "aliases": {
+        "en": [
+          "govt fees",
+          "government fees",
+          "ROC fees",
+          "filing fees",
+          "challan",
+          "statutory fees",
+          "fee paid to MCA"
+        ],
+        "hi_latn": [
+          "sarkari fees",
+          "challan",
+          "fees bhari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ROC fees",
+          "MCA fee",
+          "govt fee",
+          "challan",
+          "filing fee",
+          "SRN",
+          "TM fee"
+        ],
+        "co_occurs_with": [
+          "fld.professional_services.receipt_ref",
+          "fld.professional_services.paid_in_name_of"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "sum(challans)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "itc": "not_applicable",
+        "notes": "Excluded from value under Rule 33 CGST Rules only if: (i) professional acts as pure agent under contract when paying third party; (ii) amount shown separately on invoice; (iii) third-party supply is in addition to own services; and pure-agent definition: no title, no own use, recovers only actual amount. Payment in client's name / for client's liability is the tell.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Client recoverable (balance sheet)",
+        "side": "dr"
+      },
+      "printed_as": [
+        "below the line 'Reimbursement of expenses (as pure agent)'"
+      ]
+    },
+    {
+      "id": "chg.professional_services.court_fee_reimb",
+      "name": "Court fee / process fee / stamp reimbursement",
+      "kind": "reimbursement",
+      "description": "Court fee stamps (state Court Fees Acts), process fee, stamp paper, e-filing charges recovered at actuals.",
+      "aliases": {
+        "en": [
+          "court fee",
+          "court fees",
+          "process fee",
+          "stamp paper",
+          "e-stamp",
+          "filing charges"
+        ],
+        "hi": [
+          "कोर्ट फीस",
+          "स्टाम्प"
+        ],
+        "hi_latn": [
+          "court fees",
+          "stamp",
+          "tikat",
+          "process fees"
+        ],
+        "mr_latn": [
+          "court fee stamp",
+          "mudrank"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "court fee",
+          "process fee",
+          "stamp paper",
+          "e-stamp",
+          "court fees"
+        ],
+        "co_occurs_with": [
+          "fld.professional_services.receipt_ref"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "sum(receipts)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "itc": "not_applicable",
+        "notes": "Pure agent (liability is client's).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.vakalatnama_welfare_stamp",
+      "name": "Vakalatnama / Advocate Welfare Fund stamp",
+      "kind": "reimbursement",
+      "description": "Welfare fund stamp affixed on vakalatnama — state-wise amount.",
+      "aliases": {
+        "en": [
+          "vakalatnama",
+          "welfare stamp",
+          "AWF stamp",
+          "advocate welfare fund"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "vakalatnama",
+          "welfare stamp",
+          "AWF"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "stamps × face_value",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "itc": "not_applicable",
+        "notes": "State Advocates Welfare Fund Acts — face value varies (₹10–₹100+) by state (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.notary_charges",
+      "name": "Notary / attestation charges",
+      "kind": "reimbursement",
+      "description": "Notary fee and notarial stamps paid to notary.",
+      "aliases": {
+        "en": [
+          "notary",
+          "notarisation",
+          "attestation"
+        ],
+        "hi_latn": [
+          "notary",
+          "attest"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "notary",
+          "notarisation",
+          "attestation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "itc": "not_applicable",
+        "notes": "Pure agent when recovered at actual; if bundled into fee — taxable.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.typing_photocopy",
+      "name": "Typing, printing, photocopy, paper-book charges",
+      "kind": "charge",
+      "description": "Per page charges for paper books, compilations.",
+      "aliases": {
+        "en": [
+          "typing charges",
+          "photocopy",
+          "xerox",
+          "paper book",
+          "compilation charges"
+        ],
+        "hi_latn": [
+          "xerox",
+          "typing",
+          "photostat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "xerox",
+          "photocopy",
+          "typing",
+          "paper book",
+          "per page"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "pages × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Own service input — taxable with the legal fee (RCM if advocate→business).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.printing_model_charges",
+      "name": "Drawings printing / model / 3D render charges",
+      "kind": "charge",
+      "description": "Architects: plots, scale model, renders.",
+      "aliases": {
+        "en": [
+          "printing of drawings",
+          "plotting",
+          "3D views",
+          "model making",
+          "render"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "plotting",
+          "render",
+          "3D",
+          "model"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.actuals"
+        ],
+        "formula": "units × rate | actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.approval_liaison_fee",
+      "name": "Approval / liaison fee",
+      "kind": "charge",
+      "description": "Architect/consultant fee for obtaining municipal/fire/environment approvals (distinct from govt fee itself).",
+      "aliases": {
+        "en": [
+          "liaison",
+          "approval fees (professional)",
+          "sanction charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "liaison",
+          "approval",
+          "sanction"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998321",
+        "itc": "available",
+        "notes": "Govt sanction fee itself = pure agent line; liaison fee = taxable.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.advance_retainer_adjusted",
+      "name": "Advance / retainer adjusted",
+      "kind": "advance",
+      "description": "Advance received earlier (receipt voucher with GST paid) adjusted against invoice.",
+      "aliases": {
+        "en": [
+          "less: advance",
+          "advance received",
+          "retainer adjusted",
+          "on account received"
+        ],
+        "hi_latn": [
+          "advance kata",
+          "pehle mila"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "less advance",
+          "advance received",
+          "on account"
+        ],
+        "co_occurs_with": [
+          "chg.advance_adjusted"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "−advance_amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "GST on advance for services was paid at receipt (sec 13); invoice shows full value and adjusts advance; avoid double tax.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.tds_memo",
+      "name": "TDS deductible (memo)",
+      "kind": "tax_withholding",
+      "description": "Expected TDS printed as memo so net payable is clear; not a reduction of invoice value.",
+      "aliases": {
+        "en": [
+          "TDS @10%",
+          "less TDS u/s 194J",
+          "TDS to be deducted",
+          "net payable after TDS"
+        ],
+        "hi_latn": [
+          "TDS katega",
+          "TDS kaat ke"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TDS",
+          "194J",
+          "less TDS",
+          "393"
+        ],
+        "regex": [
+          "(?i)tds\\s*(@|u/?s)?\\s*\\d+(\\.\\d+)?\\s*%?",
+          "(?i)194\\s*-?\\s*J"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable_value × tds_rate/100 (GST excluded when shown separately)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "TDS 194J (1961) / sec 393(1) Table, fees for professional services (2025 Act, verify sl. no.) @10% above ₹50,000 per FY; deducted on value excluding GST when GST shown separately (CBDT Circular 23/2017). 2% if technical services; 194C if contract-type (e.g., manpower-like).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "TDS receivable",
+        "side": "dr"
+      },
+      "printed_as": [
+        "memo below total",
+        "net receivable line"
+      ]
+    },
+    {
+      "id": "chg.professional_services.tds_technical_memo",
+      "name": "TDS on fees for technical services (2%)",
+      "kind": "tax_withholding",
+      "description": "194J(a) 2% for technical services (not professional), call centre, film royalty.",
+      "aliases": {
+        "en": [
+          "TDS 2%",
+          "194J(a)",
+          "technical services TDS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194J(a)",
+          "TDS 2%",
+          "technical"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable_value × 2/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "2025 Act: sec 393(1) Table entry for fees for technical services (verify sl. no.).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.export_lut_zero_rated",
+      "name": "Export of services — zero-rated under LUT",
+      "kind": "informational",
+      "description": "No IGST charged on export invoice under LUT; legend mandatory.",
+      "aliases": {
+        "en": [
+          "supply meant for export under LUT",
+          "without payment of IGST",
+          "zero rated",
+          "export of services"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "LUT",
+          "without payment of integrated tax",
+          "zero rated",
+          "export"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "IGST = 0; INR value = FC × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "nil",
+        "rate_pct": 0,
+        "itc": "available (refund of unutilised ITC under rule 89)",
+        "notes": "Conditions sec 2(6) IGST; realisation in convertible FX (or INR via RBI-permitted route incl. SRVA — verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.foreign_bank_charges",
+      "name": "Foreign / intermediary bank charges (short receipt)",
+      "kind": "deduction",
+      "description": "Charges deducted by overseas/correspondent bank reduce INR realised; invoice value unchanged.",
+      "aliases": {
+        "en": [
+          "bank charges",
+          "SWIFT charges",
+          "correspondent charges",
+          "OUR/SHA/BEN",
+          "PayPal fee",
+          "Wise fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bank charges",
+          "SWIFT",
+          "PayPal fee",
+          "correspondent"
+        ],
+        "co_occurs_with": [
+          "chg.bank_charges"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "invoice_FC − realised_FC",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Bank charges are expense of supplier; do not reduce export value. Indian bank's FX conversion charges taxable to supplier (value of money-changing).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.exchange_difference",
+      "name": "Exchange rate difference",
+      "kind": "adjustment",
+      "description": "Difference between invoice-date rate and realisation rate — accounting only.",
+      "aliases": {
+        "en": [
+          "exchange gain",
+          "exchange loss",
+          "forex difference",
+          "FX fluctuation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "exchange difference",
+          "forex gain",
+          "forex loss"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "FC × (realisation_rate − invoice_rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "No GST effect on export invoice value; for domestic FC invoices value fixed at Rule 34 rate.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.professional_tax_reimb",
+      "name": "Professional tax / enrolment fee",
+      "kind": "informational",
+      "description": "Professional's own PT enrolment (₹2,500/yr cap, Art. 276) — not billed to client; appears on PT challans, sometimes in retainers to companies paying PT on behalf of directors.",
+      "aliases": {
+        "en": [
+          "PTEC",
+          "professional tax enrolment",
+          "PT"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PTEC",
+          "professional tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "state slab (max ₹2,500/yr)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "State levy; outside GST.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.late_filing_fee_reimb",
+      "name": "Late fee / interest / penalty paid for client",
+      "kind": "reimbursement",
+      "description": "Late fees (234F, GSTR late fee, ROC additional fee) paid for client — pure agent.",
+      "aliases": {
+        "en": [
+          "late fee",
+          "additional fee",
+          "interest u/s 234",
+          "penalty paid"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late fee",
+          "additional fee",
+          "234F",
+          "penalty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "If the delay was the professional's fault, firms often absorb (no billing).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.discount_professional",
+      "name": "Fee concession / write-off",
+      "kind": "discount",
+      "description": "Courtesy discount on fees, or time written off.",
+      "aliases": {
+        "en": [
+          "less concession",
+          "discount",
+          "write-off",
+          "courtesy discount",
+          "rounded fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "concession",
+          "discount",
+          "write off"
+        ],
+        "co_occurs_with": [
+          "chg.special_discount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "−amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Pre-agreed discount on invoice reduces value (sec 15(3)(a)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.late_payment_interest_prof",
+      "name": "Interest on delayed payment of fees",
+      "kind": "charge",
+      "description": "Per engagement terms (e.g., 18% p.a.) — rarely enforced except by large firms.",
+      "aliases": {
+        "en": [
+          "interest on overdue",
+          "late payment interest"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "interest",
+          "overdue"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "outstanding × rate × days/365",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Interest for delayed payment is part of value (sec 15(2)(d)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.insolvency_cirp_fee",
+      "name": "IRP/RP fee and CIRP costs",
+      "kind": "base_value",
+      "description": "Resolution professional fees per month approved by CoC; CIRP costs reimbursed.",
+      "aliases": {
+        "en": [
+          "IRP fee",
+          "RP fee",
+          "CIRP cost",
+          "liquidator fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "IRP",
+          "resolution professional",
+          "CIRP",
+          "liquidator"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.percent_of_base"
+        ],
+        "formula": "monthly fee as approved by CoC | liquidator % of realisation",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998241",
+        "itc": "available",
+        "notes": "IBBI regulations govern fee scales for liquidators (verify current schedule).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.professional_services.intermediary_commission",
+      "name": "Intermediary / referral commission from foreign principal",
+      "kind": "base_value",
+      "description": "Commission earned for arranging supplies between two parties (e.g., sourcing agent).",
+      "aliases": {
+        "en": [
+          "commission",
+          "referral fee",
+          "sourcing fee",
+          "facilitation fee",
+          "business auxiliary"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "referral",
+          "sourcing",
+          "facilitation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "deal_value × commission_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998599|996211",
+        "itc": "available",
+        "notes": "Place of supply for intermediary = supplier location (sec 13(8)(b) IGST) → IGST/CGST+SGST payable even with foreign recipient; GST Council 56th meeting recommended omission — check enactment.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.reimbursement_pure_agent",
+    "chg.advance_adjusted",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.late_payment_interest",
+    "chg.bank_charges",
+    "chg.special_discount",
+    "chg.certification_fee",
+    "chg.documentation_fee",
+    "chg.previous_balance",
+    "chg.credit_note_adjusted",
+    "chg.stamp_duty",
+    "chg.registration_fee"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Base fees",
+      "formula": "Σ(lump-sum fees) + Σ(hours × rate) + Σ(man_days × day_rate) + Σ(returns × fee) + project_cost × fee_pct × stage_pct",
+      "output": "fee_subtotal"
+    },
+    {
+      "step": 2,
+      "name": "Less concession",
+      "formula": "fee_subtotal − discount",
+      "output": "net_fees"
+    },
+    {
+      "step": 3,
+      "name": "Taxable reimbursements (own-use OPE, per diem, printing)",
+      "formula": "Σ(ope_actuals) + ope_pct × net_fees + per_diem_days × rate",
+      "output": "taxable_ope"
+    },
+    {
+      "step": 4,
+      "name": "Taxable value",
+      "formula": "net_fees + taxable_ope + interest_on_delay",
+      "output": "taxable_value"
+    },
+    {
+      "step": 5,
+      "name": "GST",
+      "formula": "intra: CGST = SGST = taxable_value × 9%; inter: IGST 18%; export LUT: 0; legal → business: 0 on invoice, recipient pays 18% RCM; exempt health care: 0",
+      "output": "gst"
+    },
+    {
+      "step": 6,
+      "name": "Pure-agent reimbursements (outside value)",
+      "formula": "Σ(govt fees, court fees, stamp, notary) with receipts",
+      "output": "pure_agent_total"
+    },
+    {
+      "step": 7,
+      "name": "Invoice total",
+      "formula": "taxable_value + gst + pure_agent_total ± round_off",
+      "output": "invoice_total"
+    },
+    {
+      "step": 8,
+      "name": "Less advance adjusted",
+      "formula": "invoice_total − advance_received",
+      "output": "balance_due"
+    },
+    {
+      "step": 9,
+      "name": "TDS memo",
+      "formula": "taxable_value × 10% (194J prof) or 2% (technical); TDS on pure-agent reimbursements also commonly deducted unless separately billed — practice varies",
+      "output": "tds_expected"
+    },
+    {
+      "step": 10,
+      "name": "Net receivable",
+      "formula": "balance_due − tds_expected",
+      "output": "net_receivable"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Registered professional, taxable service (forward charge)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "Exempt supplies (health care, legal to individual) or composition professional",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.service_invoice",
+      "when": "Generic name used by Tally/Zoho for service bills",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.export_invoice",
+      "when": "Export of services under LUT or with IGST",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.proforma_invoice",
+      "when": "Advance/fee note before work or for client approval",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "Fee note / memo of fees by unregistered advocates and freelancers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "Advance/retainer received before supply (GST on advance for services)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "Recipient business issues self-invoice for legal services received from unregistered advocate under RCM (sec 31(3)(f))",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.payment_voucher",
+      "when": "Recipient's payment voucher for RCM supplies (sec 31(3)(g))",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "Fee reduction after invoice",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "Form 16A (1961) / corresponding 2025 Act certificate from deductor quarterly",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ebrc",
+      "when": "Export proceeds realised — e-BRC/FIRC via DGFT/bank",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.work_order",
+      "when": "Engagement letter / work order / LoE",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "Periodic outstanding statement to retainer clients",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "Large firms with AATO > ₹5 cr (B2B)",
+      "mandatory": true
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "Intra-state taxable professional service",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "Intra-state",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "Intra-UT (Chandigarh, Ladakh, A&N, Lakshadweep, DNH&DD)",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "Inter-state; export with payment; SEZ supplies",
+      "notes": "18%; exports normally under LUT at 0"
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "Legal services by advocate/senior advocate/firm of advocates or arbitral tribunal → business entity (turnover above threshold); director → company; import of services from foreign professionals",
+      "notes": "Notfn 13/2017-CT(R) entries; recipient self-invoices and pays in cash (no ITC set-off for RCM liability)"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Professional fees ≥ ₹50,000/FY; director fees (no threshold)",
+      "notes": "TDS 194J (1961) / sec 393(1) Table, fees for professional services (2025 Act, verify sl. no.) @10% above ₹50,000 per FY; deducted on value excluding GST when GST shown separately (CBDT Circular 23/2017).",
+      "it_1961": "194J",
+      "it_2025": "393(1) Table — fees for professional or technical services (verify sl. no.)"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Payments to non-resident professionals",
+      "notes": "Rates per Act/DTAA; Form 15CA/15CB (2025 Act forms renumbered — verify).",
+      "it_1961": "195",
+      "it_2025": "393(2) — payments to non-residents (verify)"
+    },
+    {
+      "tax": "tax.state.professional_tax",
+      "when": "Professional's own enrolment in PT-levying states; employer deduction from staff salary",
+      "notes": "Max ₹2,500/yr per Art. 276"
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "Govt/PSU recipient, contract value > ₹2.5 L",
+      "notes": "2% (1%+1% or IGST 2%) deducted on taxable value"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.professional_services.udin",
+      "name": "UDIN on certificates/reports",
+      "applies_when": "CA certificates, audit reports, tax audit; CS (ICSI UDIN) for secretarial audit/certificates",
+      "detail": "Generate on ICAI UDIN portal within prescribed time of signing; print on document; banks/authorities verify.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.professional_services.icai_fee_ethics",
+      "name": "ICAI Code: no % or contingent fees",
+      "applies_when": "CA in practice",
+      "detail": "Fees not to be based on % of profits or contingent on findings, except permitted cases (e.g., receiver/liquidator, certain valuations). Audit ceiling — 60 tax audits per member (ICAI guideline, verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.professional_services.bar_council_rules",
+      "name": "Bar Council of India rules",
+      "applies_when": "Advocates",
+      "detail": "No contingent/success fee (Rule 20), no advertising; fee notes rather than solicitation. Legal services RCM framework.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.professional_services.rcm_legal_self_invoice",
+      "name": "RCM self-invoice by recipient for legal fees",
+      "applies_when": "Registered business receives legal service from advocate/firm/arbitrator",
+      "detail": "Recipient pays GST in cash in GSTR-3B Table 3.1(d); ITC available next if eligible. Self-invoice within 30 days of receipt where supplier unregistered (rule 47A).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.professional_services.lut_annual",
+      "name": "LUT (Form GST RFD-11) for exports",
+      "applies_when": "Exporter of services wishing to export without IGST",
+      "detail": "File before first export of the FY; ARN on invoice; otherwise pay IGST and claim refund.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.professional_services.export_realisation",
+      "name": "Export proceeds realisation & FIRC/e-BRC",
+      "applies_when": "Export of services",
+      "detail": "Realise within RBI-permitted period (FEMA; RBI extended period in 2025 — verify current limit); retain FIRA/e-BRC to evidence sec 2(6)(iv).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.professional_services.pt_enrolment",
+      "name": "Professional tax enrolment (PTEC)",
+      "applies_when": "Professionals in MH, KA, WB, TN, KL, AP, TS, GJ, MP, OD, AS, etc.",
+      "detail": "Annual PT ≤ ₹2,500; Delhi, UP, RJ, HR have no PT; Punjab levies development tax ₹200/month (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.professional_services.gst_threshold_services",
+      "name": "GST registration threshold for services",
+      "applies_when": "Freelancers/solo professionals",
+      "detail": "₹20 L aggregate turnover (₹10 L in MN, MZ, NL, TR); exempt services count towards aggregate; inter-state service suppliers below threshold need not register.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.professional_services.44ada_presumptive",
+      "name": "Presumptive taxation for professionals",
+      "applies_when": "Specified professionals with gross receipts ≤ ₹50 L (₹75 L if cash receipts ≤ 5%)",
+      "detail": "50% deemed profit (44ADA, 1961); 2025 Act carries an equivalent (verify section).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.professional_services.e_invoice",
+      "name": "E-invoicing for large firms",
+      "applies_when": "AATO > ₹5 cr, B2B invoices",
+      "detail": "Big-4/large law firms register IRN; QR code on invoice.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Freelancer/solo advocate/tuition-style consultant: Word/Excel/Canva/handwritten fee note with name, PAN, bank/UPI, 'Not registered under GST', no SAC; often 'TDS @10% may be deducted'. Advocates write 'memo of fees' on letterhead; court fee and xerox in same list. Advances via UPI; receipts on WhatsApp.",
+    "scale.micro": "Small CA/CS practice: Tally/Busy/Zoho Books or Vyapar invoices; per-return fee lines (ITR ₹1,500, GSTR-3B ₹1,000/month), challan reimbursements listed separately without GST; UDIN shown on certificate invoices; quarterly retainer bills.",
+    "scale.small": "Mid-size firm (10–50 staff): practice-management software (CompuOffice, Zoho Practice, Clio for law); time-sheet based billing with partner/associate rates; OPE at 5–10% flat; GST + RCM legends handled by templates.",
+    "scale.medium": "Regional multi-city firm: branch-wise GSTINs (distinct persons), inter-branch cross-charge, matter codes, budget vs actual, LEDES-style annexures for MNC clients; e-invoicing once AATO > ₹5 cr.",
+    "scale.large": "National law/consulting firm or Big-4 network: SAP/Oracle/Elite 3E; e-invoice IRN on every B2B invoice; multi-currency billing; engagement-wise WBS; ISD for common ITC; LUT export billing to global network firms.",
+    "scale.enterprise_listed": "Listed consulting/engineering company: SAP S/4 with milestone billing plans, revenue recognition (Ind AS 115) separate from GST time of supply; unbilled revenue; intercompany transfer-pricing invoices; GST TDS from PSU clients."
+  },
+  "role_variations": {
+    "role.service_provider": "Bills fees; decides forward charge vs RCM vs exempt per client type.",
+    "role.pure_agent": "When paying govt fees/court fees for client: separately shows them without GST, keeps receipts in client's name.",
+    "role.exporter": "Export of services under LUT — zero-rated invoices in foreign currency.",
+    "role.sub_contractor": "Sub-consultant/associate firm billing the main firm (B2B forward charge; legal between law firms exempt).",
+    "role.contractor": "Engineering consultancy on large projects billed as running account bills with retention."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "PT enrolment ₹2,500/yr for professionals (PTEC); salaried staff PT ₹200/month (₹300 in Feb). Bombay HC/Mumbai practice — clerkage & 'conference fee' customary.",
+      "terms": [
+        "PTEC",
+        "PTRC",
+        "clerkage"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "PT enrolment ₹2,500/yr; salary PT ₹200/month above ₹25,000 (2023 revision — verify).",
+      "terms": [
+        "PT enrolment"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "PT on professionals ₹2,500/yr enrolment (verify); Calcutta HC bar uses 'brief fee'.",
+      "terms": [
+        "brief fee"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "PT levied by local bodies (corporations/municipalities) half-yearly on professionals and salaries; Madras HC practice 'fees for appearance'.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "PT by local self-government bodies half-yearly (verify slabs).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "PT ₹2,400/yr for professionals (verify); salary PT ₹200/month above ₹12,000.",
+      "terms": [
+        "vyavsay vero"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "PT ₹2,500/yr for professionals (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "PT ₹2,500/yr for professionals (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "PT up to ₹2,500/yr (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DL",
+      "detail": "No professional tax. Delhi HC: Advocates Welfare Fund stamp on vakalatnama; clerkage customary.",
+      "terms": [
+        "munshiana",
+        "clerkage"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "No professional tax; Allahabad HC — 'peshi' fee terminology in district courts.",
+      "terms": [
+        "peshi",
+        "tareekh"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "No professional tax.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "No professional tax.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Punjab State Development Tax ₹200/month on professionals/employees (verify).",
+      "terms": [
+        "development tax"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MN",
+      "detail": "GST registration threshold for services ₹10 L (special category).",
+      "terms": [],
+      "confidence": "statutory"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "Services threshold ₹10 L.",
+      "terms": [],
+      "confidence": "statutory"
+    },
+    {
+      "state": "state.NL",
+      "detail": "Services threshold ₹10 L.",
+      "terms": [],
+      "confidence": "statutory"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Services threshold ₹10 L.",
+      "terms": [],
+      "confidence": "statutory"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "peshi",
+      "lang": "hi_latn",
+      "means": "chg.professional_services.appearance_fee"
+    },
+    {
+      "term": "tareekh fees",
+      "lang": "hi_latn",
+      "means": "chg.professional_services.appearance_fee"
+    },
+    {
+      "term": "munshiana",
+      "lang": "hi_latn",
+      "means": "chg.professional_services.clerkage"
+    },
+    {
+      "term": "kharcha",
+      "lang": "hi_latn",
+      "means": "chg.professional_services.ope_actuals"
+    },
+    {
+      "term": "sarkari fees",
+      "lang": "hi_latn",
+      "means": "chg.professional_services.govt_fee_pure_agent"
+    },
+    {
+      "term": "court fee tikat",
+      "lang": "hi_latn",
+      "means": "chg.professional_services.court_fee_reimb"
+    },
+    {
+      "term": "mudrank shulk",
+      "lang": "mr_latn",
+      "means": "chg.professional_services.court_fee_reimb"
+    },
+    {
+      "term": "hisab kitab fees",
+      "lang": "hi_latn",
+      "means": "chg.professional_services.bookkeeping_fee"
+    },
+    {
+      "term": "munimji",
+      "lang": "hi_latn",
+      "means": "chg.professional_services.bookkeeping_fee"
+    },
+    {
+      "term": "masik fees",
+      "lang": "hi_latn",
+      "means": "chg.professional_services.retainer_fee"
+    },
+    {
+      "term": "vakil fees",
+      "lang": "hi_latn",
+      "means": "chg.professional_services.appearance_fee"
+    },
+    {
+      "term": "vakeel saheb ki fees",
+      "lang": "hi_latn",
+      "means": "chg.professional_services.professional_fee"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "professional fees",
+      "UDIN",
+      "FRN",
+      "memo of fees",
+      "appearance fee",
+      "GST payable by recipient under reverse charge (legal)",
+      "tax audit",
+      "ITR filing",
+      "GSTR-3B filing fees",
+      "certification fee",
+      "% of project cost",
+      "man-days",
+      "vakalatnama",
+      "court fee"
+    ],
+    "medium": [
+      "retainer",
+      "OPE",
+      "out of pocket expenses",
+      "per hearing",
+      "consultancy fee",
+      "Form 15CB",
+      "ROC fees",
+      "SRN",
+      "LUT ARN",
+      "TDS u/s 194J"
+    ],
+    "weak": [
+      "fees",
+      "charges",
+      "services rendered",
+      "per hour"
+    ],
+    "hsn_prefixes": [
+      "9982",
+      "99821",
+      "99822",
+      "99823",
+      "99824",
+      "99831",
+      "99832",
+      "99833",
+      "99839",
+      "999312",
+      "99722"
+    ],
+    "units": [
+      "unit.hour",
+      "unit.day",
+      "unit.month"
+    ],
+    "negative": [
+      "qty in kg",
+      "HSN 4 digit goods codes",
+      "e-way bill",
+      "vehicle no",
+      "batch no",
+      "MRP"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.professional_services.hours_amount",
+      "check": "line_amount = hours × hourly_rate (±₹1); 6-minute units: hours multiple of 0.1",
+      "severity": "error"
+    },
+    {
+      "id": "rule.professional_services.stage_pct_sum",
+      "check": "Σ stage_pct across a contract = 100; cumulative billed ≤ fee_pct × project_cost (true-up allowed at completion)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.professional_services.pure_agent_no_gst",
+      "check": "Lines tagged govt fee/court fee/stamp must not carry GST and must have receipt_ref; if GST charged on them, flag (overcharge) unless supplier treats as taxable",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.professional_services.ope_taxed",
+      "check": "OPE/travel/per diem lines must be inside taxable value (GST charged) unless explicitly pure agent",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.professional_services.legal_rcm_no_gst",
+      "check": "If supplier is advocate/law firm and client_type = business_entity_above_threshold → GST on invoice must be 0 and RCM legend present",
+      "severity": "error"
+    },
+    {
+      "id": "rule.professional_services.export_legend",
+      "check": "IGST = 0 on export invoice requires LUT ARN + legend + POS 96; currency ≠ INR or INR via permitted route",
+      "severity": "error"
+    },
+    {
+      "id": "rule.professional_services.tds_base",
+      "check": "tds_memo ≈ taxable_value × rate (GST excluded); 10% professional / 2% technical; flag 194C usage on CA/legal fees",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.professional_services.udin_format",
+      "check": "UDIN 18 chars; chars 3–8 equal membership_no; year prefix matches signing year",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.professional_services.unregistered_no_gst",
+      "check": "If no GSTIN → no GST lines allowed; amount labelled 'GST' on unregistered bill = error",
+      "severity": "error"
+    },
+    {
+      "id": "rule.professional_services.fx_conversion",
+      "check": "INR amount = FC amount × exchange_rate (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.professional_services.contingent_fee_flag",
+      "check": "success/contingent fee on advocate or CA invoice → flag ethics",
+      "severity": "info"
+    },
+    {
+      "id": "rule.professional_services.invoice_no_length",
+      "check": "Invoice number ≤ 16 chars, unique per FY",
+      "severity": "error"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Freelance content writer, Pune — unregistered, nano",
+      "scale": "scale.nano",
+      "state": "state.MH",
+      "header": {
+        "supplier": "Priya Kulkarni (freelance writer)",
+        "pan": "ABCPK1234L",
+        "gstin": null,
+        "legend": "Not registered under GST (turnover below ₹20 L)",
+        "invoice_no": "PK/26-27/014",
+        "date": "2026-11-30",
+        "client": "Bluefin Media Pvt Ltd, Mumbai (27AAGCB1234Q1Z5)",
+        "bank": "UPI priya@okhdfc"
+      },
+      "lines": [
+        {
+          "desc": "Blog articles 1,200 words",
+          "sac": null,
+          "qty": 8,
+          "unit": "unit.piece",
+          "rate": 2500,
+          "gst": 0,
+          "amount": 20000.0
+        },
+        {
+          "desc": "Website copy — 5 pages",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.set",
+          "rate": 12000,
+          "gst": 0,
+          "amount": 12000.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 32000.0,
+        "total_tax": 0.0,
+        "gross_total": 32000.0,
+        "invoice_total": 32000.0,
+        "tds_memo": {
+          "section": "194J / 393 Table (professional)",
+          "rate_pct": 10,
+          "on": 32000.0,
+          "amount": 3200.0
+        },
+        "net_receivable": 28800.0
+      },
+      "notes": "Aggregate from this client ₹2.6 L in FY → 194J threshold ₹50,000 crossed; client deducts 10% (₹3,200) and issues certificate. No GST because supplier unregistered.",
+      "tax_mode": "none"
+    },
+    {
+      "title": "CA firm, Ahmedabad — annual compliance bill to private company, micro",
+      "scale": "scale.micro",
+      "state": "state.GJ",
+      "header": {
+        "supplier": "Shah Mehta & Co., Chartered Accountants (FRN 123456W)",
+        "gstin": "24AAKFS1234M1Z2",
+        "invoice_no": "SMC/2627/0231",
+        "date": "2026-10-05",
+        "client": "Navkar Polymers Pvt Ltd (24AACCN5678P1ZQ)",
+        "place_of_supply": "24-Gujarat",
+        "udin_for_certificate": "26123456BMKAXY4521"
+      },
+      "lines": [
+        {
+          "desc": "Statutory audit FY 2025-26 (final tranche 60%)",
+          "sac": "998221",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 90000,
+          "gst": 18,
+          "amount": 90000.0
+        },
+        {
+          "desc": "Tax audit report (3CA/3CD) FY 2025-26",
+          "sac": "998221",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 35000,
+          "gst": 18,
+          "amount": 35000.0
+        },
+        {
+          "desc": "GSTR-1 & GSTR-3B filing Apr–Sep 2026",
+          "sac": "998231",
+          "qty": 6,
+          "unit": "unit.month",
+          "rate": 2000,
+          "gst": 18,
+          "amount": 12000.0
+        },
+        {
+          "desc": "Net worth certificate (UDIN printed)",
+          "sac": "998221",
+          "qty": 1,
+          "unit": "unit.piece",
+          "rate": 5000,
+          "gst": 18,
+          "amount": 5000.0
+        },
+        {
+          "desc": "OPE @5% of fees",
+          "sac": "998221",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 7100,
+          "gst": 18,
+          "amount": 7100.0
+        },
+        {
+          "desc": "ROC filing fees AOC-4 & MGT-7 (paid on MCA in client's name, SRNs attached) — pure agent",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 1200,
+          "gst": null,
+          "amount": 1200.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 149100.0,
+        "gst_breakup": [
+          {
+            "rate_pct": 18,
+            "taxable": 149100.0,
+            "cgst": 13419.0,
+            "sgst": 13419.0
+          }
+        ],
+        "total_tax": 26838.0,
+        "outside_taxable_value": 1200.0,
+        "gross_total": 177138.0,
+        "round_off": 0.0,
+        "invoice_total": 177138.0,
+        "tds_memo": {
+          "section": "194J / 393 Table (professional)",
+          "rate_pct": 10,
+          "on": 149100.0,
+          "amount": 14910.0
+        },
+        "net_receivable": 162228.0
+      },
+      "notes": "OPE 5% × (90,000+35,000+12,000+5,000) = 7,100. Pure-agent ROC fee outside value; TDS shown on taxable value only (some deductors also deduct on reimbursement).",
+      "tax_mode": "intra"
+    },
+    {
+      "title": "Delhi law firm — litigation bill to company (RCM)",
+      "scale": "scale.small",
+      "state": "state.DL",
+      "header": {
+        "supplier": "Khanna & Associates, Advocates",
+        "gstin": "07AAFFK2345L1Z9",
+        "invoice_no": "KA/LIT/26/118",
+        "date": "2026-09-30",
+        "client": "Orbit Logistics Ltd, Gurugram (06AABCO4321H1Z3)",
+        "place_of_supply": "06-Haryana",
+        "matter": "CS(COMM) 412/2025, Delhi HC",
+        "legend": "GST on legal services payable by the recipient under reverse charge — Sl. 2, Notfn 13/2017-CT(R)"
+      },
+      "lines": [
+        {
+          "desc": "Effective hearings 4 Aug, 21 Aug, 12 Sep 2026",
+          "sac": "998211",
+          "qty": 3,
+          "unit": "unit.unit_generic",
+          "rate": 75000,
+          "gst": 18,
+          "amount": 225000.0
+        },
+        {
+          "desc": "Non-effective hearing 1 Sep 2026",
+          "sac": "998211",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 25000,
+          "gst": 18,
+          "amount": 25000.0
+        },
+        {
+          "desc": "Drafting written statement & reply to IA",
+          "sac": "998212",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 150000,
+          "gst": 18,
+          "amount": 150000.0
+        },
+        {
+          "desc": "Paper books / photocopying 1,850 pages @ ₹3",
+          "sac": "998211",
+          "qty": 1850,
+          "unit": "unit.piece",
+          "rate": 3,
+          "gst": 18,
+          "amount": 5550.0
+        },
+        {
+          "desc": "Court fee & process fee (receipts attached)",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 4250,
+          "gst": null,
+          "amount": 4250.0
+        },
+        {
+          "desc": "Advocates Welfare Fund stamp on vakalatnama",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 100,
+          "gst": null,
+          "amount": 100.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 405550.0,
+        "rcm_tax_payable_by_recipient": 72999.0,
+        "rcm_breakup_memo": [
+          {
+            "rate_pct": 18,
+            "taxable": 405550.0,
+            "igst": 72999.0
+          }
+        ],
+        "total_tax": 0.0,
+        "outside_taxable_value": 4350.0,
+        "gross_total": 409900.0,
+        "round_off": 0.0,
+        "invoice_total": 409900.0,
+        "tds_memo": {
+          "section": "194J / 393 Table (professional)",
+          "rate_pct": 10,
+          "on": 405550.0,
+          "amount": 40555.0
+        },
+        "net_receivable": 369345.0
+      },
+      "notes": "No GST charged; recipient (Haryana) pays IGST ₹72,999 (18% of ₹4,05,550) under RCM (inter-state: supplier DL, recipient HR) and claims ITC. Welfare stamp amount varies — verify.",
+      "tax_mode": "rcm_inter"
+    },
+    {
+      "title": "Bengaluru consultant — export to US client under LUT",
+      "scale": "scale.micro",
+      "state": "state.KA",
+      "header": {
+        "supplier": "Arvind Rao Consulting (proprietorship)",
+        "gstin": "29ABCPR4567K1ZX",
+        "lut_arn": "AD290326001234X",
+        "invoice_no": "ARC/EXP/26-27/09",
+        "date": "2026-12-01",
+        "client": "Maple Analytics Inc., Austin TX, USA",
+        "place_of_supply": "96-Foreign Country",
+        "currency": "USD",
+        "exchange_rate": 84.5,
+        "legend": "SUPPLY MEANT FOR EXPORT UNDER LETTER OF UNDERTAKING WITHOUT PAYMENT OF INTEGRATED TAX"
+      },
+      "lines": [
+        {
+          "desc": "Data strategy advisory — 40 hrs @ USD 60 (= USD 2,400 × 84.50)",
+          "sac": "998311",
+          "qty": 40,
+          "unit": "unit.hour",
+          "rate": 5070,
+          "gst": 0,
+          "amount": 202800.0
+        },
+        {
+          "desc": "Milestone 2: dashboard design (USD 1,500 × 84.50)",
+          "sac": "998311",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 126750,
+          "gst": 0,
+          "amount": 126750.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 329550.0,
+        "total_tax": 0.0,
+        "gross_total": 329550.0,
+        "invoice_total": 329550.0
+      },
+      "notes": "USD 3,900 = ₹3,29,550. Zero-rated; no TDS (foreign payer). Realisation via SWIFT; US bank charges USD 25 short-received → expense, not a credit note.",
+      "tax_mode": "export_lut"
+    },
+    {
+      "title": "Architect, Kochi — stage bill on residential villa",
+      "scale": "scale.micro",
+      "state": "state.KL",
+      "header": {
+        "supplier": "Nair Design Studio (architects, COA CA/2011/51234)",
+        "gstin": "32AAPFN7788C1Z1",
+        "invoice_no": "NDS/26/044",
+        "date": "2026-08-14",
+        "client": "Dr. Thomas Varghese (individual, unregistered)",
+        "place_of_supply": "32-Kerala",
+        "project_cost": 18000000,
+        "fee_pct": 5
+      },
+      "lines": [
+        {
+          "desc": "Stage 3: working drawings — 30% of fee (₹1.8 cr × 5% × 30%)",
+          "sac": "998322",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 270000,
+          "gst": 18,
+          "amount": 270000.0
+        },
+        {
+          "desc": "Extra site visits beyond 6 included — 3 @ ₹4,000",
+          "sac": "998322",
+          "qty": 3,
+          "unit": "unit.trip",
+          "rate": 4000,
+          "gst": 18,
+          "amount": 12000.0
+        },
+        {
+          "desc": "Corporation building permit fee paid in owner's name (pure agent)",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 38500,
+          "gst": null,
+          "amount": 38500.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 282000.0,
+        "gst_breakup": [
+          {
+            "rate_pct": 18,
+            "taxable": 282000.0,
+            "cgst": 25380.0,
+            "sgst": 25380.0
+          }
+        ],
+        "total_tax": 50760.0,
+        "outside_taxable_value": 38500.0,
+        "gross_total": 371260.0,
+        "round_off": 0.0,
+        "invoice_total": 371260.0
+      },
+      "notes": "Individual client → no TDS. Fee true-up to actual cost at completion stage.",
+      "tax_mode": "intra"
+    }
+  ],
+  "edge_cases": [
+    "Legal services to a business entity whose previous-FY turnover is below the GST threshold are exempt (not RCM) — the invoice should state so; detection must not force RCM on every company/firm client.",
+    "Advocate as individual registered for other business (e.g., rent) still doesn't charge GST on legal fees to business — RCM applies to recipient.",
+    "Law firm structured as LLP of advocates → 'firm of advocates' covered by RCM; but non-advocate legal process outsourcing (LPO) firms charge forward GST.",
+    "Consultant's flight/hotel recovered 'at actuals' is taxable (sec 15(2)(c)); invoicing it without GST is a common error. Only client-liability payments (govt fees in client's name) qualify as pure agent.",
+    "OPE billed as a % of fee is purely a fee uplift — always taxable.",
+    "Export to a foreign client but service performed on goods physically in India or related to immovable property in India → place of supply in India (sec 13(3)/(4)) → not export.",
+    "Supply to the foreign parent's Indian branch or to a foreign entity whose Indian establishment receives the service → not export (distinct-person/establishment test).",
+    "Freelancer below ₹20 L but registered voluntarily on a marketplace's insistence must charge GST on all supplies thereafter.",
+    "TDS deducted on GST component by client — supplier should request correction; CBDT Circular 23/2017 says exclude GST if indicated separately.",
+    "194J vs 194C: CA/legal fees are professional (10%); data-entry/back-office support is contract (194C); call centre 2% under 194J.",
+    "Doctor billing hospital for non-patient services (e.g., medical director's admin role, teaching) may be taxable 18% — exemption covers health care only.",
+    "Senior advocate fee paid via instructing law firm: firm passes it as pure agent (receipt in client's name) or bills it within its own fee — RCM applies either way when recipient is business.",
+    "Advance retainer received in one FY and services rendered next FY — GST on advance already paid; invoice must adjust (no double tax).",
+    "Director sitting fees: RCM on company; independent director registered under GST still doesn't charge GST (recipient pays).",
+    "Intermediary (sourcing agent for foreign buyer) — not an export under 13(8)(b); watch for law change after Council's 2025 recommendation (verify)."
+  ],
+  "related_verticals": [
+    "vert.it_software_saas",
+    "vert.manpower_security_facility",
+    "vert.construction_contracting_real_estate",
+    "vert.healthcare_hospitals_diagnostics",
+    "vert.education_training",
+    "vert.financial_services_nbfc",
+    "vert.advertising_media_events"
+  ],
+  "sources_to_verify": [
+    "Notfn 12/2017-CT(R) — exemptions (legal services to individuals/small business; health care; arbitral tribunal)",
+    "Notfn 13/2017-CT(R) — RCM on services (legal, director, sponsorship, security, rent etc.) as amended",
+    "CGST Rules 2017 — Rule 33 (pure agent), Rule 34 (exchange rate), Rule 46 (invoice), Rule 47A (self-invoice timing)",
+    "IGST Act sec 2(6), 13, 16 — export of services, place of supply, zero rating",
+    "Income-tax Act 2025 sec 393 Table — confirm serial numbers for professional/technical fees, director fees, non-resident payments",
+    "CBDT Circular 23/2017 — TDS on GST component",
+    "ICAI Code of Ethics (fees, UDIN guidelines, tax audit limit)",
+    "Bar Council of India Rules Part VI Ch. II (Rule 20 contingent fees)",
+    "State Advocates Welfare Fund Acts (stamp values); State Court Fees Acts",
+    "COA (Council of Architecture) professional practice/fee guidance — current version",
+    "RBI Master Direction on export of goods & services — realisation period",
+    "GST Council 56th meeting (Sep 2025) recommendation on intermediary place of supply — enactment status",
+    "State Professional Tax Acts (MH, KA, WB, TN, GJ, AP, TS, MP, KL, OD, AS) and Punjab development tax"
+  ]
+}

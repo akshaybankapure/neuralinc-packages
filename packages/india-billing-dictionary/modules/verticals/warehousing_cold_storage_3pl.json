@@ -1,0 +1,5364 @@
+{
+  "id": "vert.warehousing_cold_storage_3pl",
+  "name": "Warehousing, cold storage and third-party logistics (3PL / fulfilment)",
+  "sector": "services",
+  "summary": "Billing for storing and handling goods: farmer-facing potato cold stores in UP/WB/Punjab (seasonal per-packet/quintal rent, hamali, advances against bonds, GST-exempt agri storage), state/central warehousing corporations and WDRA warehouses (negotiable warehouse receipts, pledge finance), grade-A 3PL and e-commerce fulfilment centres (per sq ft/pallet/CBM storage with minimum commitments, inward/outward handling, pick & pack, kitting, labelling, WMS fees, manpower, pass-through insurance and electricity), temperature-controlled pharma/frozen stores, and customs bonded warehouses / FTWZ. Key decisions: agricultural produce (exempt) vs other goods (18%), service (194C) vs rent (194I), pure-agent pass-throughs, composite vs mixed supply on bundled 3PL invoices, and customs status of goods.",
+  "subsegments": [
+    {
+      "id": "vert.warehousing_cold_storage_3pl.potato_cold_store",
+      "name": "Potato / produce cold store (farmer-facing)",
+      "notes": "UP (Agra, Farrukhabad, Kannauj, Firozabad), WB (Hooghly, Bardhaman, Paschim Medinipur), Punjab (Jalandhar), Bihar, Gujarat (Deesa).",
+      "billing_specifics": [
+        "Seasonal rent per packet/quintal (state may cap rates)",
+        "Receipt/bond (amad parchi) per lot with marka",
+        "Hamali in/out per bag, bardana supply, sorting (chhantai)",
+        "Advance (pesgi/dadan) to farmers recovered with interest at lifting",
+        "GST exempt (agri produce); many below threshold or issuing bills of supply",
+        "Bond transfer when farmer sells stored potato"
+      ]
+    },
+    {
+      "id": "vert.warehousing_cold_storage_3pl.multi_commodity_cold",
+      "name": "Multi-commodity cold store / CA store",
+      "notes": "Fruits, dry fruits, spices, frozen foods, dairy.",
+      "billing_specifics": [
+        "Per kg/crate/pallet per month",
+        "Mixed exempt (fresh fruit) and 18% (frozen/processed) lines → invoice-cum-bill of supply",
+        "CA store per crate for apples"
+      ]
+    },
+    {
+      "id": "vert.warehousing_cold_storage_3pl.pharma_cold_chain",
+      "name": "Pharma / vaccine temperature-controlled warehousing",
+      "notes": "2–8°C, 15–25°C; GDP.",
+      "billing_specifics": [
+        "Per pallet per day with temperature premium",
+        "Data logger and validation charges",
+        "18% GST"
+      ]
+    },
+    {
+      "id": "vert.warehousing_cold_storage_3pl.agri_warehouse_wdra",
+      "name": "Agri warehouse / WDRA / warehousing corporation",
+      "notes": "CWC, state WCs, private agri warehouses (grain, cotton, pulses).",
+      "billing_specifics": [
+        "Per bag/quintal/MT per month; fumigation; sukhat (moisture loss) norms",
+        "e-NWR issuance and pledge marking; collateral management fee",
+        "Exempt for agri produce; 18% for fertiliser/sugar/other goods (verify sugar, processed pulses)"
+      ]
+    },
+    {
+      "id": "vert.warehousing_cold_storage_3pl.contract_3pl",
+      "name": "Contract logistics / 3PL (B2B)",
+      "notes": "Dedicated or shared DCs for FMCG, auto, retail.",
+      "billing_specifics": [
+        "Storage per sq ft/pallet with minimum guarantee",
+        "Handling per case/pallet; VAS rate card",
+        "Manpower cost-plus; WMS fee; pass-through insurance & electricity",
+        "Monthly e-invoice; TDS 194C"
+      ]
+    },
+    {
+      "id": "vert.warehousing_cold_storage_3pl.ecommerce_fulfilment",
+      "name": "E-commerce fulfilment centre",
+      "notes": "Marketplace-run FCs and independent fulfilment providers.",
+      "billing_specifics": [
+        "Storage per cubic foot/unit per day",
+        "Pick & pack per order + per extra unit; returns processing",
+        "Long-term storage fee for aged inventory",
+        "Fee netted from marketplace settlement for marketplace FCs"
+      ]
+    },
+    {
+      "id": "vert.warehousing_cold_storage_3pl.bonded_warehouse",
+      "name": "Customs bonded warehouse (public/private, MOOWR)",
+      "notes": "Imported goods stored without duty payment.",
+      "billing_specifics": [
+        "Storage + handling + bond documentation per BE",
+        "Customs cost recovery (where applicable)",
+        "Duty paid at ex-bond; in-bond sales not a GST supply"
+      ]
+    },
+    {
+      "id": "vert.warehousing_cold_storage_3pl.ftwz",
+      "name": "Free trade warehousing zone (FTWZ)",
+      "notes": "Panvel/Mumbai, Sri City, Chennai, Haryana FTWZs.",
+      "billing_specifics": [
+        "Storage per pallet/CBM in INR or USD",
+        "IGST on services to DTA clients; zero-rated inputs",
+        "SEZ online filing charges"
+      ]
+    },
+    {
+      "id": "vert.warehousing_cold_storage_3pl.bare_lease",
+      "name": "Warehouse leasing / industrial parks",
+      "notes": "Grade-A parks and local godown owners renting sheds.",
+      "billing_specifics": [
+        "Monthly rent per sq ft with escalation; CAM charges",
+        "18% GST; RCM if landlord unregistered and tenant registered",
+        "TDS 194I 10%"
+      ]
+    },
+    {
+      "id": "vert.warehousing_cold_storage_3pl.local_godown",
+      "name": "Local godown / mandi godown owner",
+      "notes": "Small godowns rented to traders by bag/month.",
+      "billing_specifics": [
+        "Per bori per month 'godown bhada' on kacha slip",
+        "Hamali/palledari paid separately",
+        "Often unregistered; exempt for grain"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.service_provider",
+    "role.landlord",
+    "role.contractor",
+    "role.pure_agent",
+    "role.c_and_f_agent",
+    "role.farmer_producer",
+    "role.trader_stockist",
+    "role.ecommerce_operator"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.b2g_tender",
+    "chan.institutional",
+    "chan.marketplace"
+  ],
+  "hsn_sac": [
+    {
+      "code": "9967",
+      "description": "Supporting services in transport (incl. storage & warehousing)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996721",
+      "description": "Refrigerated storage services",
+      "gst_rate_pct": 18,
+      "notes": "Exempt for agricultural produce (potato, fruits, vegetables).",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996722",
+      "description": "Bulk liquid or gas storage services",
+      "gst_rate_pct": 18,
+      "notes": "Tank farms.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996729",
+      "description": "Other storage and warehousing services",
+      "gst_rate_pct": 18,
+      "notes": "Exempt for agricultural produce and listed items (verify list).",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996719",
+      "description": "Other cargo and baggage handling services",
+      "gst_rate_pct": 18,
+      "notes": "Loading/unloading of agri produce exempt.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996712",
+      "description": "Customs house agency services",
+      "gst_rate_pct": 18,
+      "notes": "Bond/FTWZ documentation.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "997212",
+      "description": "Rental or leasing services involving own or leased non-residential property",
+      "gst_rate_pct": 18,
+      "notes": "Bare warehouse lease.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "998519",
+      "description": "Other employment & labour supply services",
+      "gst_rate_pct": 18,
+      "notes": "Dedicated manpower.",
+      "confidence": "verify"
+    },
+    {
+      "code": "998531",
+      "description": "Disinfecting and exterminating services",
+      "gst_rate_pct": 18,
+      "notes": "Fumigation of agri produce in warehouse exempt (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "9986",
+      "description": "Support services to agriculture (incl. storage/warehousing of agri produce, cold storage, fumigation)",
+      "gst_rate_pct": 0,
+      "notes": "Some cold stores classify agri storage under 998619/9986 – exempt (verify code choice).",
+      "confidence": "verify"
+    },
+    {
+      "code": "6305",
+      "description": "Sacks and bags (jute/gunny) – bardana sold",
+      "gst_rate_pct": 5,
+      "notes": "Goods sale; verify current rate.",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.area_based",
+    "bm.volume_based",
+    "bm.weight_based",
+    "bm.time_based",
+    "bm.per_piece",
+    "bm.contract_rate",
+    "bm.cost_plus",
+    "bm.lease_rental",
+    "bm.subscription",
+    "bm.metered_usage",
+    "bm.tariff_slab",
+    "bm.running_account"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.warehousing_cold_storage_3pl.invoice_no",
+      "name": "Warehouse invoice / bill no",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "invoice no",
+          "bill no",
+          "storage bill no"
+        ]
+      },
+      "validation": "≤16 chars unique per FY"
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.billing_period",
+      "name": "Billing period",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "period",
+          "billing month",
+          "storage period",
+          "from-to"
+        ],
+        "hi_latn": [
+          "mahina",
+          "avadhi"
+        ]
+      },
+      "examples": [
+        "01-11-2026 to 30-11-2026",
+        "Season 2026 (Mar–Nov)"
+      ]
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.depositor",
+      "name": "Depositor / client",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "depositor",
+          "client",
+          "customer",
+          "party",
+          "bailor"
+        ],
+        "hi_latn": [
+          "jamakarta",
+          "kisan",
+          "party",
+          "maal wala"
+        ],
+        "bn_latn": [
+          "majutdar"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.depositor_type",
+      "name": "Depositor type",
+      "type": "enum",
+      "enum": [
+        "farmer",
+        "trader",
+        "fpo",
+        "manufacturer",
+        "ecommerce_seller",
+        "importer",
+        "foreign_principal",
+        "govt_agency"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "farmer",
+          "trader",
+          "FPO",
+          "client type"
+        ]
+      },
+      "validation": "Farmer/agri-produce deposits drive the GST exemption and cold-store rent caps."
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.warehouse_code",
+      "name": "Warehouse / cold store name & location",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "warehouse",
+          "WH code",
+          "godown",
+          "cold store",
+          "DC",
+          "FC"
+        ],
+        "hi": [
+          "गोदाम",
+          "शीतगृह"
+        ],
+        "hi_latn": [
+          "godown",
+          "godam",
+          "cold store",
+          "cold storage",
+          "sheet grih"
+        ],
+        "bn_latn": [
+          "himghar",
+          "cold storage"
+        ],
+        "pa_latn": [
+          "godaam"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.contract_ref",
+      "name": "Warehousing agreement / SOW ref",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "agreement",
+          "SOW",
+          "rate card",
+          "contract no",
+          "LOI"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.storage_basis",
+      "name": "Storage pricing basis",
+      "type": "enum",
+      "enum": [
+        "per_sqft_month",
+        "per_pallet_day",
+        "per_pallet_month",
+        "per_cbm_month",
+        "per_bag_season",
+        "per_quintal_month",
+        "per_quintal_season",
+        "per_kg_day",
+        "fixed_monthly",
+        "per_unit_day"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "per sq ft",
+          "per pallet",
+          "per CBM",
+          "per bag",
+          "per packet",
+          "per quintal",
+          "per season",
+          "fixed"
+        ],
+        "hi_latn": [
+          "fi bori",
+          "fi packet",
+          "fi quintal",
+          "sezan"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.committed_area",
+      "name": "Committed / minimum area or pallets",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "committed area",
+          "minimum guarantee",
+          "MG",
+          "min area",
+          "reserved pallets"
+        ]
+      },
+      "validation": "Shortfall billed if usage < commitment"
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.chamber_no",
+      "name": "Chamber / rack / floor / location",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "chamber",
+          "rack",
+          "bay",
+          "floor",
+          "location",
+          "zone"
+        ],
+        "hi_latn": [
+          "chamber",
+          "kothri",
+          "khana",
+          "manzil"
+        ],
+        "bn_latn": [
+          "ghar",
+          "chamber"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.temperature_range",
+      "name": "Temperature regime",
+      "type": "enum",
+      "enum": [
+        "ambient",
+        "air_conditioned_15_25",
+        "chiller_2_8",
+        "chiller_0_4",
+        "frozen_minus18",
+        "deep_frozen_minus25",
+        "controlled_atmosphere",
+        "potato_2_4"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "temperature",
+          "temp",
+          "°C",
+          "frozen",
+          "chilled",
+          "CA store"
+        ]
+      },
+      "examples": [
+        "2-8°C",
+        "-18°C",
+        "CA"
+      ]
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.season",
+      "name": "Storage season",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "season",
+          "sezan",
+          "crop year"
+        ],
+        "hi_latn": [
+          "sezan",
+          "season",
+          "fasal"
+        ]
+      },
+      "validation": "Potato season typically Feb/Mar loading to Oct/Nov lifting; rent charged for full season irrespective of early lifting (verify state rules)."
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.commodity",
+      "name": "Commodity / goods stored",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "commodity",
+          "goods",
+          "item",
+          "produce"
+        ],
+        "hi_latn": [
+          "maal",
+          "jins",
+          "aloo",
+          "fasal"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.agri_produce_flag",
+      "name": "Agricultural-produce (GST-exempt) flag",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "agri produce",
+          "exempt storage"
+        ]
+      },
+      "validation": "True only for produce with no processing beyond what a cultivator usually does."
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.wdra_reg_no",
+      "name": "WDRA registration number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "WDRA reg no",
+          "warehouse registration",
+          "accreditation no"
+        ]
+      },
+      "validation": "Needed to issue negotiable warehouse receipts (NWR/e-NWR)."
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.receipt_no",
+      "name": "Warehouse receipt / cold store receipt (bond) number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "WR no",
+          "NWR",
+          "e-NWR",
+          "receipt no",
+          "bond no",
+          "cold store receipt"
+        ],
+        "hi_latn": [
+          "rasid",
+          "raseed",
+          "amad parchi",
+          "bond"
+        ],
+        "bn_latn": [
+          "bond",
+          "rasid"
+        ]
+      },
+      "validation": "e-NWR id issued via repository (NERL/CCRL); physical cold-store 'bond' in WB/UP."
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.bond_licence",
+      "name": "Customs bonded warehouse licence / MOOWR permission",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bond licence",
+          "section 58 licence",
+          "MOOWR",
+          "section 65 permission",
+          "private bonded warehouse"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.ftwz_unit",
+      "name": "FTWZ / SEZ unit details (LoA)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FTWZ",
+          "SEZ unit",
+          "LOA no",
+          "free trade warehousing zone"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.into_bond_be",
+      "name": "Into-bond bill of entry no / date",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "into bond BE",
+          "warehousing bill of entry",
+          "BE for warehousing",
+          "ex-bond BE"
+        ]
+      },
+      "validation": "Bill of entry for warehousing (into-bond) and ex-bond BE on clearance."
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.insurance_ref",
+      "name": "Stock insurance policy ref / who insures",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "insurance",
+          "fire policy",
+          "stock insurance",
+          "SFSP",
+          "burglary"
+        ]
+      },
+      "validation": "client-insured | warehouse-insured (recovered)"
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.meter_reading",
+      "name": "Electricity sub-meter opening/closing (kWh)",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "meter reading",
+          "kWh",
+          "units consumed",
+          "sub meter"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.client_gstin",
+      "name": "Client GSTIN / place of supply",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "place of supply",
+          "POS"
+        ]
+      },
+      "validation": "Immovable-property-linked storage: POS = location of warehouse (IGST sec 12(3)) – verify for 3PL bundles."
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.payment_terms",
+      "name": "Payment terms / credit days",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "payment terms",
+          "credit days",
+          "due date"
+        ]
+      }
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.warehousing_cold_storage_3pl.sku",
+      "name": "SKU / item code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SKU",
+          "item code",
+          "material code",
+          "article"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.item_desc",
+      "name": "Item / commodity description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "description",
+          "item",
+          "commodity"
+        ],
+        "hi_latn": [
+          "maal ka naam",
+          "jins"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.goods_hsn",
+      "name": "HSN of goods stored",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HSN"
+        ]
+      },
+      "validation": "Used to decide agri-produce exemption (e.g. 0701 potato, 0808 apple, 1001 wheat) vs taxable storage."
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.lot_no",
+      "name": "Lot / batch / marka",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "lot no",
+          "batch",
+          "marka",
+          "mark",
+          "lot"
+        ],
+        "hi_latn": [
+          "marka",
+          "lot",
+          "nishan"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.expiry",
+      "name": "Expiry / best before",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "expiry",
+          "BBD",
+          "exp"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.inward_date",
+      "name": "Inward / deposit date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "inward date",
+          "GRN date",
+          "date of deposit",
+          "amad"
+        ],
+        "hi_latn": [
+          "amad",
+          "jama tarikh",
+          "bharai"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.outward_date",
+      "name": "Outward / withdrawal date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "outward date",
+          "dispatch date",
+          "withdrawal",
+          "nikasi"
+        ],
+        "hi_latn": [
+          "nikasi",
+          "nikaasi",
+          "uthaan"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.days_stored",
+      "name": "Days stored",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "days",
+          "storage days",
+          "no of days"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.qty_units",
+      "name": "Quantity (units/cases)",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "qty",
+          "cases",
+          "units",
+          "cartons",
+          "nos"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.bags",
+      "name": "Bags / packets",
+      "type": "quantity",
+      "unit": "unit.bag",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bags",
+          "packets",
+          "sacks"
+        ],
+        "hi": [
+          "बोरी",
+          "कट्टा"
+        ],
+        "hi_latn": [
+          "bori",
+          "katta",
+          "packet",
+          "paket",
+          "gaddi"
+        ],
+        "bn_latn": [
+          "bosta",
+          "packet"
+        ],
+        "pa_latn": [
+          "bori"
+        ]
+      },
+      "examples": [
+        "400 packets of 50 kg"
+      ]
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.bag_weight",
+      "name": "Standard bag weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bag wt",
+          "packing size"
+        ]
+      },
+      "validation": "Potato bags commonly 50 kg (older 85–100 kg sacks) – verify per state"
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.weight_qtl",
+      "name": "Weight in quintals",
+      "type": "quantity",
+      "unit": "unit.quintal",
+      "required": false,
+      "aliases": {
+        "en": [
+          "quintal",
+          "qtl",
+          "weight"
+        ],
+        "hi_latn": [
+          "kuntal",
+          "quintal",
+          "qntl"
+        ]
+      },
+      "validation": "qtl = bags × bag_wt / 100"
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.pallets",
+      "name": "Pallet positions",
+      "type": "quantity",
+      "unit": "unit.pallet",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pallets",
+          "pallet positions",
+          "PP"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.pallet_days",
+      "name": "Pallet-days",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pallet days",
+          "PD"
+        ]
+      },
+      "validation": "Σ daily closing pallet count over period"
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.cbm",
+      "name": "Volume (CBM)",
+      "type": "quantity",
+      "unit": "unit.cubic_metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CBM",
+          "cubic metre",
+          "m3"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.sqft",
+      "name": "Area (sq ft)",
+      "type": "quantity",
+      "unit": "unit.sq_foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sq ft",
+          "sft",
+          "area"
+        ],
+        "hi_latn": [
+          "fut",
+          "varg fut"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.opening_stock",
+      "name": "Opening stock",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "opening",
+          "OB"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.inward_qty",
+      "name": "Inward quantity",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "inward",
+          "receipt",
+          "GRN qty"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.outward_qty",
+      "name": "Outward quantity",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "outward",
+          "dispatch",
+          "issue"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.closing_stock",
+      "name": "Closing stock",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "closing",
+          "CB",
+          "balance"
+        ]
+      },
+      "validation": "opening + inward − outward − damages = closing"
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.orders_lines_units",
+      "name": "Orders / lines / units processed",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "orders",
+          "order lines",
+          "units picked",
+          "shipments"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.man_days",
+      "name": "Manpower (heads × days)",
+      "type": "quantity",
+      "unit": "unit.person",
+      "required": false,
+      "aliases": {
+        "en": [
+          "manpower",
+          "headcount",
+          "man days",
+          "FTE"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.rate",
+      "name": "Rate",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "tariff"
+        ],
+        "hi_latn": [
+          "bhav",
+          "bhada dar",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.rate_basis",
+      "name": "Rate basis (line)",
+      "type": "enum",
+      "enum": [
+        "per_sqft_month",
+        "per_pallet_day",
+        "per_cbm_month",
+        "per_bag_season",
+        "per_quintal_month",
+        "per_kg_day",
+        "per_case",
+        "per_order",
+        "per_unit",
+        "per_head_month",
+        "per_kwh",
+        "lump_sum"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "per",
+          "basis",
+          "UOM"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.amount",
+      "name": "Amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "value"
+        ]
+      }
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.gst_rate_line",
+      "name": "GST rate (line)",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %",
+          "tax rate"
+        ]
+      },
+      "validation": "0 (exempt agri storage) or 18"
+    },
+    {
+      "id": "fld.warehousing_cold_storage_3pl.chamber_temp",
+      "name": "Chamber temperature log",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "temp log",
+          "°C"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.warehousing_cold_storage_3pl.storage_sqft_month",
+      "name": "Storage rent – per sq ft per month",
+      "kind": "base_value",
+      "description": "Space-based warehouse charge (dedicated/shared), often with minimum area commitment.",
+      "aliases": {
+        "en": [
+          "storage charges",
+          "warehouse rent",
+          "per sq ft",
+          "space charges",
+          "godown rent",
+          "area charges"
+        ],
+        "hi": [
+          "गोदाम भाड़ा",
+          "किराया"
+        ],
+        "hi_latn": [
+          "godown bhada",
+          "godam bhada",
+          "godown kiraya",
+          "kiraya"
+        ],
+        "mr_latn": [
+          "godown bhade"
+        ],
+        "gu_latn": [
+          "godown bhadu"
+        ],
+        "ta_latn": [
+          "kidangu vaadagai"
+        ],
+        "te_latn": [
+          "godown kiraya"
+        ],
+        "kn_latn": [
+          "godown baadige"
+        ],
+        "bn_latn": [
+          "godown bhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per sq ft",
+          "sqft",
+          "sft",
+          "storage",
+          "godown rent"
+        ],
+        "regex": [
+          "(?i)per\\s*sq\\.?\\s*(ft|feet)",
+          "(?i)godown\\s*(rent|bhada|kiraya)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_time",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.warehousing_cold_storage_3pl.sqft",
+        "formula": "max(used_sqft, committed_sqft) * rate_per_sqft_month * months",
+        "typical_range": {
+          "INR_per_sqft_month_grade_A_Bhiwandi": [
+            20,
+            32
+          ],
+          "INR_per_sqft_month_tier2": [
+            10,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996729",
+        "notes": "18% (SAC 996729 general, 996721 refrigerated, 996722 bulk liquid/gas). Exempt where the goods are agricultural produce (and the later-added list incl. rice, pulses, cereals, tea, coffee, jaggery, copra, spices, raw cotton/jute – verify exact list). Bare space let without services = renting of immovable property (SAC 997212, 18%).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Warehousing Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.storage_pallet",
+      "name": "Storage – per pallet per day/week/month",
+      "kind": "base_value",
+      "description": "Pallet-position based storage, usually on pallet-days (daily closing count) or peak pallets.",
+      "aliases": {
+        "en": [
+          "per pallet",
+          "pallet storage",
+          "pallet position",
+          "PP charges",
+          "pallet days"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pallet",
+          "per pallet",
+          "pallet day",
+          "PP"
+        ],
+        "regex": [
+          "(?i)pallet\\s*(day|position|storage|/\\s*day)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "basis": "fld.warehousing_cold_storage_3pl.pallet_days",
+        "formula": "pallet_days * rate_per_pallet_day | peak_pallets * rate_per_pallet_month",
+        "typical_range": {
+          "INR_per_pallet_day_ambient": [
+            8,
+            20
+          ],
+          "INR_per_pallet_day_frozen": [
+            35,
+            80
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996729",
+        "notes": "18% (SAC 996729 general, 996721 refrigerated, 996722 bulk liquid/gas). Exempt where the goods are agricultural produce (and the later-added list incl. rice, pulses, cereals, tea, coffee, jaggery, copra, spices, raw cotton/jute – verify exact list).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.storage_cbm",
+      "name": "Storage – per CBM",
+      "kind": "base_value",
+      "description": "Volume-based storage for bulky/LCL cargo (CFS/3PL/FTWZ).",
+      "aliases": {
+        "en": [
+          "per CBM",
+          "cubic metre storage",
+          "volume storage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CBM",
+          "per cbm",
+          "m3"
+        ],
+        "regex": [
+          "(?i)per\\s*c\\.?b\\.?m"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.per_time"
+        ],
+        "basis": "fld.warehousing_cold_storage_3pl.cbm",
+        "formula": "cbm * days * rate_per_cbm_day | avg_cbm * rate_per_cbm_month",
+        "typical_range": {
+          "INR_per_cbm_month": [
+            250,
+            700
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996729",
+        "notes": "18% (SAC 996729 general, 996721 refrigerated, 996722 bulk liquid/gas). Exempt where the goods are agricultural produce (and the later-added list incl. rice, pulses, cereals, tea, coffee, jaggery, copra, spices, raw cotton/jute – verify exact list).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.cold_rent_per_bag_season",
+      "name": "Cold store rent – per bag/packet per season",
+      "kind": "base_value",
+      "description": "Seasonal rent for potato and other produce charged per packet (50 kg bag) or per sack for the whole season regardless of early lifting.",
+      "aliases": {
+        "en": [
+          "cold store rent",
+          "rent per packet",
+          "rent per bag",
+          "seasonal rent",
+          "storage rent"
+        ],
+        "hi": [
+          "भाड़ा",
+          "किराया"
+        ],
+        "hi_latn": [
+          "bhada",
+          "bhadha",
+          "bhaada per packet",
+          "kiraya",
+          "packet bhada",
+          "bori bhada",
+          "cold ka bhada"
+        ],
+        "bn": [
+          "ভাড়া"
+        ],
+        "bn_latn": [
+          "bhara",
+          "bosta bhara",
+          "packet bhara"
+        ],
+        "pa_latn": [
+          "bhaada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per packet",
+          "per bag",
+          "season",
+          "cold store",
+          "bhada"
+        ],
+        "regex": [
+          "(?i)(rent|bha+d+h?a|bhara)\\s*(per|/)\\s*(packet|bag|bori|bosta)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "basis": "fld.warehousing_cold_storage_3pl.bags",
+        "formula": "bags * rate_per_bag_season (state-notified ceiling may apply)",
+        "typical_range": {
+          "INR_per_50kg_packet_season_UP_illustrative": [
+            100,
+            170
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "996721",
+        "notes": "Potato and other fresh produce are agricultural produce → cold storage exempt. State governments (UP, WB, Punjab etc.) notify maximum rent per quintal/packet for potato each season – figures here are illustrative only (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": [
+          "state.UP",
+          "state.WB",
+          "state.PB",
+          "state.BR",
+          "state.GJ",
+          "state.MP",
+          "state.HR",
+          "state.AS",
+          "state.OD"
+        ]
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.cold_rent_per_quintal",
+      "name": "Cold store rent – per quintal per month/season",
+      "kind": "base_value",
+      "description": "Weight-based cold storage rent (WB notified per-quintal rate; multi-commodity stores per quintal per month).",
+      "aliases": {
+        "en": [
+          "rent per quintal",
+          "per qtl per month",
+          "storage per quintal"
+        ],
+        "hi_latn": [
+          "fi quintal bhada",
+          "kuntal bhada"
+        ],
+        "bn_latn": [
+          "quintal prati bhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per quintal",
+          "per qtl",
+          "quintal"
+        ],
+        "regex": [
+          "(?i)per\\s*(qtl|quintal)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_time"
+        ],
+        "basis": "fld.warehousing_cold_storage_3pl.weight_qtl",
+        "formula": "quintals * rate_per_qtl (* months)",
+        "typical_range": {
+          "INR_per_qtl_season_potato_illustrative": [
+            150,
+            300
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "996721",
+        "notes": "Exempt for agricultural produce; 18% for processed goods (dry fruits processed, frozen foods, dairy, chocolates, pharma) – verify item-wise.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.cold_rent_per_kg_day",
+      "name": "Cold/frozen storage – per kg per day/month",
+      "kind": "base_value",
+      "description": "Per-kg storage for frozen/processed foods, meat, seafood, dairy, pharma.",
+      "aliases": {
+        "en": [
+          "per kg per day",
+          "frozen storage",
+          "per kg storage",
+          "chilled storage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per kg",
+          "frozen",
+          "chilled",
+          "-18"
+        ],
+        "regex": [
+          "(?i)per\\s*kg\\s*per\\s*(day|month)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_time"
+        ],
+        "formula": "kg * days * rate_per_kg_day",
+        "typical_range": {
+          "INR_per_kg_month_frozen": [
+            2.5,
+            6
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996721",
+        "notes": "Processed/frozen goods are not agricultural produce → 18% (verify for frozen fruits & vegetables, fresh fish/meat – fish is rearing produce, but chilled/frozen may be processed).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.ca_store_charge",
+      "name": "Controlled-atmosphere (CA) store charge",
+      "kind": "base_value",
+      "description": "Apple/kiwi/pear storage in CA chambers (HP, J&K, Punjab, Maharashtra), per crate/kg per month or season.",
+      "aliases": {
+        "en": [
+          "CA store",
+          "controlled atmosphere",
+          "CA storage",
+          "per crate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CA store",
+          "controlled atmosphere",
+          "crate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_weight",
+          "calc.per_time"
+        ],
+        "formula": "crates * rate_per_crate_month | kg * rate",
+        "typical_range": {
+          "INR_per_kg_month": [
+            0.8,
+            1.5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "996721",
+        "notes": "Fresh fruit = agricultural produce → exempt.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.HP",
+          "state.JK",
+          "state.PB",
+          "state.MH",
+          "state.UK"
+        ]
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.open_yard_storage",
+      "name": "Open yard / ground rent storage",
+      "kind": "base_value",
+      "description": "Open area storage for steel, machinery, vehicles, containers (per sq m/sq ft/day).",
+      "aliases": {
+        "en": [
+          "open yard",
+          "ground rent",
+          "open storage",
+          "yard charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "open yard",
+          "ground rent",
+          "yard"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "sqm * days * rate | units * days * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996729",
+        "notes": "18% (SAC 996729 general, 996721 refrigerated, 996722 bulk liquid/gas). Exempt where the goods are agricultural produce (and the later-added list incl. rice, pulses, cereals, tea, coffee, jaggery, copra, spices, raw cotton/jute – verify exact list).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.bare_shed_lease",
+      "name": "Bare warehouse lease rent (no services)",
+      "kind": "base_value",
+      "description": "Leasing of the building/shed only; client operates. Treated as rent of immovable property.",
+      "aliases": {
+        "en": [
+          "lease rent",
+          "warehouse lease",
+          "shed rent",
+          "built-to-suit rent"
+        ],
+        "hi_latn": [
+          "kiraya",
+          "godown ka kiraya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lease rent",
+          "lease",
+          "shed rent",
+          "BTS"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.flat"
+        ],
+        "formula": "leased_sqft * rate * months (+ escalation 4–5% p.a. or 15% every 3 years)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "notes": "Renting of commercial immovable property 18%; RCM by registered tenant if landlord unregistered. TDS 194I 10% (land/building) – it_2025 s.393 Table rent entry (verify sl. no.).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Rent Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.minimum_commitment_shortfall",
+      "name": "Minimum area / pallet commitment shortfall",
+      "kind": "charge",
+      "description": "Top-up when actual usage is below the committed minimum (MG) in the agreement.",
+      "aliases": {
+        "en": [
+          "minimum guarantee",
+          "MG shortfall",
+          "shortfall charges",
+          "minimum billing",
+          "committed area top-up"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "minimum guarantee",
+          "shortfall",
+          "MG",
+          "minimum"
+        ],
+        "regex": [
+          "(?i)\\bM\\.?G\\.?\\b",
+          "(?i)shortfall"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.minimum_charge"
+        ],
+        "formula": "max(0, committed_units - used_units) * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of storage consideration → same rate (18% or exempt for agri).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.inward_handling",
+      "name": "Inward handling / receiving",
+      "kind": "charge",
+      "description": "Unloading, counting, GRN, put-away per case/unit/kg/pallet/vehicle.",
+      "aliases": {
+        "en": [
+          "inward handling",
+          "receiving",
+          "inbound handling",
+          "unloading & putaway",
+          "GRN charges"
+        ],
+        "hi_latn": [
+          "utrai",
+          "utarai",
+          "amad hamali",
+          "chadhai-utrai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "inward",
+          "inbound",
+          "receiving",
+          "putaway"
+        ],
+        "regex": [
+          "(?i)in(ward|bound)\\s*handling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_weight",
+          "calc.per_piece"
+        ],
+        "formula": "units_in * rate_in | kg_in * rate_per_kg",
+        "typical_range": {
+          "INR_per_case": [
+            2,
+            8
+          ],
+          "INR_per_pallet": [
+            100,
+            300
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Agricultural produce handling (loading/unloading) exempt; otherwise 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.outward_handling",
+      "name": "Outward handling / dispatch",
+      "kind": "charge",
+      "description": "Picking from bin, staging, loading, dispatch documentation.",
+      "aliases": {
+        "en": [
+          "outward handling",
+          "dispatch",
+          "outbound handling",
+          "loading"
+        ],
+        "hi_latn": [
+          "nikasi hamali",
+          "ladai",
+          "laadai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "outward",
+          "outbound",
+          "dispatch"
+        ],
+        "regex": [
+          "(?i)out(ward|bound)\\s*handling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_weight",
+          "calc.per_piece"
+        ],
+        "formula": "units_out * rate_out",
+        "typical_range": {
+          "INR_per_case": [
+            2,
+            8
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Exempt for agricultural produce.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.hamali_per_bag",
+      "name": "Hamali / palledari per bag (cold store & godown)",
+      "kind": "charge",
+      "description": "Bag-wise loading into chamber (stacking) and lifting out; often billed per packet in & out.",
+      "aliases": {
+        "en": [
+          "hamali",
+          "loading unloading",
+          "stacking",
+          "palledari",
+          "labour charges"
+        ],
+        "hi": [
+          "हमाली",
+          "पल्लेदारी"
+        ],
+        "hi_latn": [
+          "hamali",
+          "hammali",
+          "palledari",
+          "palledaari",
+          "majdoori",
+          "chhatai"
+        ],
+        "mr_latn": [
+          "hamali"
+        ],
+        "bn_latn": [
+          "kuli khoroch",
+          "mute"
+        ],
+        "pa_latn": [
+          "palledari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hamali",
+          "palledari",
+          "per bag",
+          "chhalai"
+        ],
+        "regex": [
+          "(?i)\\bham+ali\\b",
+          "(?i)pal+edari"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "basis": "fld.warehousing_cold_storage_3pl.bags",
+        "formula": "bags * (rate_in + rate_out)",
+        "typical_range": {
+          "INR_per_bag": [
+            3,
+            12
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Exempt for agricultural produce; 18% otherwise.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.pick_pack",
+      "name": "Pick & pack (per order / line / unit)",
+      "kind": "charge",
+      "description": "E-commerce/B2C fulfilment: pick per line/unit, pack per order incl. invoice print.",
+      "aliases": {
+        "en": [
+          "pick and pack",
+          "pick & pack",
+          "fulfilment fee",
+          "order processing",
+          "per order"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pick",
+          "pack",
+          "per order",
+          "fulfilment"
+        ],
+        "regex": [
+          "(?i)pick\\s*(&|and|n)\\s*pack"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "basis": "fld.warehousing_cold_storage_3pl.orders_lines_units",
+        "formula": "orders * rate_order + units * rate_unit (+ lines * rate_line)",
+        "typical_range": {
+          "INR_per_order": [
+            8,
+            25
+          ],
+          "INR_per_extra_unit": [
+            1,
+            4
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996729",
+        "notes": "18% (warehousing/fulfilment bundle).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.kitting",
+      "name": "Kitting / bundling / combo making",
+      "kind": "charge",
+      "description": "Assembling multiple SKUs into a kit/combo pack.",
+      "aliases": {
+        "en": [
+          "kitting",
+          "bundling",
+          "combo pack",
+          "assembly"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kitting",
+          "bundling",
+          "combo"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "kits * rate_per_kit",
+        "typical_range": {
+          "INR_per_kit": [
+            2,
+            15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "If kitting changes the goods into a new product, it may be job work/manufacture – check classification."
+      ]
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.labelling",
+      "name": "Labelling / stickering / MRP & barcode tagging",
+      "kind": "charge",
+      "description": "Applying MRP, barcode, Legal Metrology or importer stickers.",
+      "aliases": {
+        "en": [
+          "labelling",
+          "stickering",
+          "barcode labelling",
+          "MRP sticker",
+          "tagging"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "label",
+          "sticker",
+          "barcode",
+          "tagging"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "units * rate_per_label",
+        "typical_range": {
+          "INR_per_unit": [
+            0.5,
+            2
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.repacking",
+      "name": "Re-packing / re-palletisation / cartonisation",
+      "kind": "charge",
+      "description": "Changing packaging or pallet builds; re-bagging grains.",
+      "aliases": {
+        "en": [
+          "repacking",
+          "repalletisation",
+          "re-bagging",
+          "cartonization"
+        ],
+        "hi_latn": [
+          "dobara packing",
+          "palti",
+          "bori badli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "repack",
+          "repallet",
+          "rebag"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_unit"
+        ],
+        "formula": "units * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Packing of agricultural produce exempt.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.shrink_wrap",
+      "name": "Stretch / shrink wrapping",
+      "kind": "charge",
+      "description": "Pallet wrapping incl. film.",
+      "aliases": {
+        "en": [
+          "stretch wrap",
+          "shrink wrap",
+          "pallet wrapping",
+          "wrapping"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stretch",
+          "shrink",
+          "wrap"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "pallets * rate",
+        "typical_range": {
+          "INR_per_pallet": [
+            40,
+            120
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.bardana_crates",
+      "name": "Bardana / gunny bags / crates / pallets supplied",
+      "kind": "charge",
+      "description": "Packing material supplied by warehouse (gunny bags for potato/grain, plastic crates, pallets).",
+      "aliases": {
+        "en": [
+          "bardana",
+          "gunny bags",
+          "jute bags",
+          "crates",
+          "pallet hire",
+          "packing material"
+        ],
+        "hi": [
+          "बारदाना"
+        ],
+        "hi_latn": [
+          "bardana",
+          "baardana",
+          "bori",
+          "tat",
+          "khali bori"
+        ],
+        "bn_latn": [
+          "bosta",
+          "chot"
+        ],
+        "pa_latn": [
+          "bardana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bardana",
+          "gunny",
+          "crate",
+          "pallet hire"
+        ],
+        "regex": [
+          "(?i)\\bbar+dana\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "units * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "notes": "Sale of goods: jute/gunny bags 5% (verify HSN 6305), plastic crates 18%; pallet hire 18%. Not part of exempt storage unless incidental.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.cross_dock",
+      "name": "Cross-docking",
+      "kind": "charge",
+      "description": "Receipt and immediate dispatch without storage, per pallet/case/vehicle.",
+      "aliases": {
+        "en": [
+          "cross dock",
+          "cross-docking",
+          "flow through",
+          "transshipment"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cross dock",
+          "crossdock"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_trip"
+        ],
+        "formula": "units * rate | vehicles * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.vas_qc_inspection",
+      "name": "Quality check / inspection VAS",
+      "kind": "charge",
+      "description": "Inward QC, sampling, photo-documentation, serial capture.",
+      "aliases": {
+        "en": [
+          "QC",
+          "quality check",
+          "inspection",
+          "sampling",
+          "serial capture"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "QC",
+          "inspection",
+          "sampling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.percent_of_base"
+        ],
+        "formula": "units * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.returns_processing",
+      "name": "Returns / reverse logistics processing",
+      "kind": "charge",
+      "description": "Receiving customer returns, grading (A/B/C), restocking or liquidation staging.",
+      "aliases": {
+        "en": [
+          "returns processing",
+          "RTO processing",
+          "reverse handling",
+          "refurb staging"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "returns",
+          "RTO",
+          "reverse"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "returns * rate",
+        "typical_range": {
+          "INR_per_return": [
+            10,
+            40
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.wms_fee",
+      "name": "WMS / system / technology fee",
+      "kind": "charge",
+      "description": "Monthly WMS licence or per-transaction tech fee; client portal and integration.",
+      "aliases": {
+        "en": [
+          "WMS fee",
+          "system charges",
+          "technology fee",
+          "software fee",
+          "IT charges",
+          "portal fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "WMS",
+          "system fee",
+          "technology"
+        ],
+        "regex": [
+          "(?i)\\bW\\.?M\\.?S\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "fixed_monthly | orders * rate",
+        "typical_range": {
+          "INR_per_month": [
+            5000,
+            50000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997331",
+        "notes": "18% (bundled with warehousing or standalone IT service).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.edi_integration",
+      "name": "EDI / API integration setup fee",
+      "kind": "charge",
+      "description": "One-time integration with client ERP/marketplace.",
+      "aliases": {
+        "en": [
+          "EDI",
+          "integration",
+          "API setup",
+          "onboarding fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "EDI",
+          "integration",
+          "API"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "one-time",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.manpower_dedicated",
+      "name": "Dedicated manpower (per head per month)",
+      "kind": "charge",
+      "description": "Supervisors, pickers, data-entry staff dedicated to client; cost-plus or per-head rate.",
+      "aliases": {
+        "en": [
+          "manpower",
+          "dedicated staff",
+          "headcount charges",
+          "labour supply",
+          "FTE"
+        ],
+        "hi_latn": [
+          "aadmi",
+          "majdoor",
+          "staff kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "manpower",
+          "per head",
+          "FTE",
+          "staff"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "basis": "fld.warehousing_cold_storage_3pl.man_days",
+        "formula": "heads * rate_per_head_month (or cost * (1 + markup%))",
+        "typical_range": {
+          "INR_per_head_month": [
+            16000,
+            35000
+          ],
+          "markup_pct": [
+            8,
+            15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998519",
+        "notes": "If supplied as manpower service: 18% (SAC 9985). Reimbursement of salaries is not pure agent – full value taxable.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.security_charges",
+      "name": "Security charges",
+      "kind": "charge",
+      "description": "Security guards for dedicated warehouse.",
+      "aliases": {
+        "en": [
+          "security",
+          "guard charges",
+          "watch and ward"
+        ],
+        "hi_latn": [
+          "chowkidar",
+          "chaukidari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "security",
+          "guard",
+          "watchman"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "guards * rate_per_month",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Recovered by 3PL as part of bundle → 18%. Security service by non-body-corporate to body corporate is RCM in the 3PL's own purchase.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.housekeeping",
+      "name": "Housekeeping / facility management",
+      "kind": "charge",
+      "description": "Cleaning, waste disposal.",
+      "aliases": {
+        "en": [
+          "housekeeping",
+          "cleaning",
+          "facility charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "housekeeping",
+          "cleaning"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "monthly fixed",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.stock_insurance",
+      "name": "Stock insurance (recovered from client)",
+      "kind": "reimbursement",
+      "description": "Fire/burglary (SFSP) insurance of stock arranged by warehouse and recovered pro-rata on value.",
+      "aliases": {
+        "en": [
+          "insurance",
+          "stock insurance",
+          "fire insurance",
+          "SFSP",
+          "insurance recovery"
+        ],
+        "hi_latn": [
+          "bima",
+          "insurance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "insurance",
+          "SFSP",
+          "fire policy"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.actuals"
+        ],
+        "formula": "avg_stock_value * annual_rate/12 | actual premium share",
+        "typical_range": {
+          "pct_of_stock_value_pa": [
+            0.03,
+            0.15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Pure-agent (rule 33) only if policy is in client's name, client authorises, and amount is separately shown at actuals; otherwise part of storage value (18% or exempt for agri). WDRA/NWR warehouses must insure stock.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.electricity_passthrough",
+      "name": "Electricity charges (sub-metered)",
+      "kind": "reimbursement",
+      "description": "Electricity recovered on sub-meter units or share of connected load; cold stores often bundle in rent.",
+      "aliases": {
+        "en": [
+          "electricity",
+          "power charges",
+          "EB charges",
+          "units consumed",
+          "light bill"
+        ],
+        "hi_latn": [
+          "bijli",
+          "bijli kharcha",
+          "light bill"
+        ],
+        "ta_latn": [
+          "current charges",
+          "EB"
+        ],
+        "bn_latn": [
+          "current bill"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "electricity",
+          "power",
+          "kWh",
+          "units",
+          "EB"
+        ],
+        "regex": [
+          "(?i)(electricity|power|e\\.?b\\.?)\\s*(chg|charges?)",
+          "(?i)\\bkwh\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.actuals"
+        ],
+        "basis": "fld.warehousing_cold_storage_3pl.meter_reading",
+        "formula": "(closing_kwh - opening_kwh) * tariff_per_kwh",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Electricity itself is exempt, but when recovered by a warehouse/landlord as part of a composite supply it takes the rate of the principal supply (CBIC clarification – verify); pure-agent only if rule 33 conditions met (separate meter in client's name, actuals).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.dg_backup",
+      "name": "DG / power backup charges",
+      "kind": "charge",
+      "description": "Diesel generator running hours recovered (critical for cold stores).",
+      "aliases": {
+        "en": [
+          "DG charges",
+          "generator",
+          "power backup",
+          "DG set"
+        ],
+        "hi_latn": [
+          "generator kharcha",
+          "jenset"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DG",
+          "generator",
+          "backup"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.metered"
+        ],
+        "formula": "dg_hours * rate_per_hour | dg_kwh * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.pest_control_fumigation",
+      "name": "Pest control / fumigation",
+      "kind": "charge",
+      "description": "Periodic fumigation (aluminium phosphide/methyl bromide) of grain stocks; pest control.",
+      "aliases": {
+        "en": [
+          "fumigation",
+          "pest control",
+          "spraying",
+          "prophylactic treatment"
+        ],
+        "hi_latn": [
+          "dawai",
+          "dawa chhidkav",
+          "fumigation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fumigation",
+          "pest control",
+          "spray"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "MT * rate | stacks * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Fumigation in a warehouse of agricultural produce exempt (verify); otherwise 18% (SAC 998531).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.temperature_premium",
+      "name": "Temperature / chamber premium",
+      "kind": "charge",
+      "description": "Premium for frozen/deep-frozen/pharma 2–8°C chambers over base rate.",
+      "aliases": {
+        "en": [
+          "frozen premium",
+          "chiller premium",
+          "temperature surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "frozen",
+          "chiller",
+          "2-8",
+          "-18"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_unit"
+        ],
+        "formula": "base_storage * pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.pre_cooling_ripening",
+      "name": "Pre-cooling / ripening chamber charges",
+      "kind": "charge",
+      "description": "Pre-cooling of fresh produce, ethylene ripening (banana/mango) per kg/crate/cycle.",
+      "aliases": {
+        "en": [
+          "pre-cooling",
+          "ripening",
+          "ripening chamber",
+          "banana ripening"
+        ],
+        "hi_latn": [
+          "pakai",
+          "pakana",
+          "ripening"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pre-cool",
+          "ripening",
+          "ethylene"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_piece"
+        ],
+        "formula": "kg * rate_per_cycle",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Pre-conditioning, pre-cooling, ripening of agricultural produce exempt (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.blast_freezing",
+      "name": "Blast freezing charges",
+      "kind": "charge",
+      "description": "Freezing of meat/fish/vegetables to −18°C before storage.",
+      "aliases": {
+        "en": [
+          "blast freezing",
+          "IQF",
+          "freezing charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "blast",
+          "IQF",
+          "freezing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Freezing is processing → generally 18% (job-work on food products may be 5% – verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.sorting_grading",
+      "name": "Sorting / grading (chhantai)",
+      "kind": "charge",
+      "description": "Sorting potato/onion/fruits by size before storage or sale.",
+      "aliases": {
+        "en": [
+          "sorting",
+          "grading",
+          "chhantai",
+          "sorting labour"
+        ],
+        "hi": [
+          "छंटाई"
+        ],
+        "hi_latn": [
+          "chhantai",
+          "chhatai",
+          "chantai",
+          "grading"
+        ],
+        "bn_latn": [
+          "bachai",
+          "chhatai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sorting",
+          "grading",
+          "chhantai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_weight"
+        ],
+        "formula": "bags * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Cleaning, sorting, grading of agricultural produce exempt (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.cycle_count_audit",
+      "name": "Cycle count / physical stock audit",
+      "kind": "charge",
+      "description": "Client-requested counts beyond the agreed free counts.",
+      "aliases": {
+        "en": [
+          "cycle count",
+          "stock audit",
+          "physical verification",
+          "PI"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cycle count",
+          "stock audit",
+          "PI"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "per count | locations * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.overtime_ops",
+      "name": "Overtime / after-hours / holiday operations",
+      "kind": "charge",
+      "description": "Operations outside agreed shift hours.",
+      "aliases": {
+        "en": [
+          "overtime",
+          "OT",
+          "after hours",
+          "holiday working",
+          "night shift"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "overtime",
+          "OT",
+          "after hours"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "hours * rate_per_hour",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.mhe_charges",
+      "name": "MHE charges (forklift, reach truck, BOPT)",
+      "kind": "charge",
+      "description": "Material handling equipment hire or per-move charge.",
+      "aliases": {
+        "en": [
+          "forklift",
+          "reach truck",
+          "MHE",
+          "BOPT",
+          "stacker"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "forklift",
+          "MHE",
+          "reach truck"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "hours * rate | months * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.vehicle_detention_dock",
+      "name": "Vehicle detention / dock waiting at warehouse",
+      "kind": "charge",
+      "description": "Charged by warehouse to client when client's transporter occupies dock beyond slot (or claimed by transporter against warehouse).",
+      "aliases": {
+        "en": [
+          "dock detention",
+          "vehicle detention",
+          "yard parking"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "detention",
+          "dock",
+          "parking"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "hours_over * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.overstay_late_lifting",
+      "name": "Late lifting / overstay after season",
+      "kind": "charge",
+      "description": "Cold store charge for stock not lifted by season end (per bag per month) or disposal cost of abandoned stock.",
+      "aliases": {
+        "en": [
+          "late lifting",
+          "overstay",
+          "after season rent",
+          "extra month rent",
+          "abandoned stock disposal"
+        ],
+        "hi_latn": [
+          "upar ka bhada",
+          "extra mahina",
+          "der se uthaan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late lifting",
+          "overstay",
+          "extra month"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_time"
+        ],
+        "formula": "bags * months_over * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Same treatment as storage (exempt for agri produce).",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.receipt_issue_fee",
+      "name": "Warehouse receipt / bond / parchi issue fee",
+      "kind": "charge",
+      "description": "Fee for issuing the receipt (cold-store 'bond', NWR) or duplicate receipt.",
+      "aliases": {
+        "en": [
+          "receipt fee",
+          "bond fee",
+          "parchi charge",
+          "duplicate receipt"
+        ],
+        "hi_latn": [
+          "parchi kharcha",
+          "rasid charge"
+        ],
+        "bn_latn": [
+          "bond fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "receipt fee",
+          "bond",
+          "parchi",
+          "rasid"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per receipt",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.bond_transfer_fee",
+      "name": "Cold-store bond / receipt transfer fee",
+      "kind": "charge",
+      "description": "Fee for transferring a cold-store receipt (bond) from farmer/trader to buyer, common in WB/UP potato trade.",
+      "aliases": {
+        "en": [
+          "bond transfer",
+          "receipt transfer",
+          "naam badli",
+          "transfer fee"
+        ],
+        "bn_latn": [
+          "bond transfer",
+          "bond bikri"
+        ],
+        "hi_latn": [
+          "naam badli",
+          "bond transfer"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bond transfer",
+          "transfer fee",
+          "naam badli"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "bags * rate | per receipt",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Ancillary to exempt storage of agri produce (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.WB",
+          "state.UP"
+        ]
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.enwr_repository_fee",
+      "name": "e-NWR repository / registration fee",
+      "kind": "charge",
+      "description": "Repository (NERL/CCRL) charges for issuing, pledging, transferring e-NWRs, recovered by warehouse.",
+      "aliases": {
+        "en": [
+          "e-NWR fee",
+          "repository charges",
+          "NWR fee",
+          "pledge marking fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "e-NWR",
+          "NWR",
+          "repository",
+          "NERL",
+          "CCRL"
+        ],
+        "regex": [
+          "(?i)e-?NWR"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "per e-NWR + per transaction",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Repository service 18%; may be pure agent if passed at actuals per rule 33 (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.collateral_management_fee",
+      "name": "Collateral management / pledge monitoring fee",
+      "kind": "charge",
+      "description": "Fee charged (to bank or borrower) by collateral manager for monitoring pledged stock against warehouse receipts.",
+      "aliases": {
+        "en": [
+          "collateral management",
+          "CMA fee",
+          "pledge fee",
+          "stock monitoring"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "collateral",
+          "CMA",
+          "pledge",
+          "lien"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "stock_value * pct_pa/12",
+        "typical_range": {
+          "pct_of_stock_value_pa": [
+            0.3,
+            1.0
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Not storage – separate service 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.advance_against_stock",
+      "name": "Advance / loan to depositor against stock",
+      "kind": "advance",
+      "description": "Cold store or warehouse gives cash advance to farmer/trader against stored produce, recovered at lifting.",
+      "aliases": {
+        "en": [
+          "advance",
+          "loan against stock",
+          "advance on bond",
+          "rin"
+        ],
+        "hi_latn": [
+          "advance",
+          "pesgi",
+          "karz",
+          "rin",
+          "udhaar"
+        ],
+        "bn_latn": [
+          "dadan",
+          "loan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "loan",
+          "pesgi",
+          "dadan"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per_bag_advance * bags",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Money; not a supply. Lending by unlicensed persons subject to state money-lending laws (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Advances to Depositors",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.interest_on_advance",
+      "name": "Interest on advance to depositor",
+      "kind": "charge",
+      "description": "Interest recovered on advances against stock.",
+      "aliases": {
+        "en": [
+          "interest",
+          "byaj",
+          "interest on loan"
+        ],
+        "hi_latn": [
+          "byaj",
+          "sood",
+          "biyaj"
+        ],
+        "bn_latn": [
+          "sud"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "interest",
+          "byaj",
+          "sood"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_time"
+        ],
+        "formula": "advance * rate_pm * months",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Interest on loans/advances exempt from GST; TDS 194A may apply for business payers (verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.customs_cost_recovery",
+      "name": "Customs cost-recovery / supervision charges (bonded warehouse)",
+      "kind": "reimbursement",
+      "description": "Charges for customs officers posted at a private bonded warehouse or overtime merchant charges (MOT).",
+      "aliases": {
+        "en": [
+          "cost recovery",
+          "customs supervision",
+          "MOT charges",
+          "merchant overtime"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cost recovery",
+          "MOT",
+          "customs supervision"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual amounts paid to customs",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Paid to government; can be passed as pure-agent reimbursement if rule 33 met. Many bonded warehouses moved to self-sealing/no cost recovery (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.bond_documentation",
+      "name": "Bonded/FTWZ documentation & filing charges",
+      "kind": "charge",
+      "description": "Filing into-bond and ex-bond bills of entry, SEZ online forms, bond register maintenance.",
+      "aliases": {
+        "en": [
+          "documentation",
+          "BE filing",
+          "ex-bond filing",
+          "SEZ online filing",
+          "bond register"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "documentation",
+          "BE filing",
+          "ex-bond",
+          "SEZ online"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per BE / per transaction",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996712",
+        "notes": "18%; zero-rated if supplied to an SEZ/FTWZ unit for authorised operations under LUT.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.damage_shortage_credit",
+      "name": "Warehouse liability credit for loss/damage",
+      "kind": "deduction",
+      "description": "Credit or claim settlement for stock lost/damaged in warehouse custody beyond norms (e.g. 0.1–0.5% storage loss for grains).",
+      "aliases": {
+        "en": [
+          "damage credit",
+          "shortage credit",
+          "loss claim",
+          "storage loss"
+        ],
+        "hi_latn": [
+          "ghati",
+          "sukhat",
+          "nuksan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "shortage",
+          "damage",
+          "loss",
+          "claim"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "max(0, loss_qty - allowed_loss) * agreed_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Compensation, not consideration for supply (verify for contractual LD). Grain 'sukhat' (moisture loss) allowance per WDRA/state warehousing norms.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.security_deposit",
+      "name": "Security deposit (refundable)",
+      "kind": "deposit",
+      "description": "Interest-free deposit (1–6 months' rent) under lease/warehousing agreement.",
+      "aliases": {
+        "en": [
+          "security deposit",
+          "SD",
+          "IFRSD",
+          "advance rent"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "security deposit",
+          "IFRSD",
+          "deposit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "months * monthly_rent",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Refundable deposit is not consideration until adjusted against supply.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.gst_exempt_legend",
+      "name": "Exempt agri-produce storage legend / bill of supply",
+      "kind": "informational",
+      "description": "Bill of supply or invoice-cum-bill of supply line showing storage of agricultural produce as exempt.",
+      "aliases": {
+        "en": [
+          "exempt",
+          "nil rated",
+          "bill of supply",
+          "agricultural produce exempt"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "exempt",
+          "bill of supply",
+          "agricultural produce"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "tax = 0 on exempt lines",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Storage/warehousing, loading, unloading and packing of agricultural produce are exempt (Notification 12/2017-CTR, agri-produce entries); other goods 18% (SAC 996729; refrigerated 996721). Common-input ITC must be reversed proportionally (rule 42/43) by mixed cold stores.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.warehousing_cold_storage_3pl.tds_warehousing",
+      "name": "TDS on warehousing / rent (194C vs 194I)",
+      "kind": "tax_withholding",
+      "description": "Payer deducts 1%/2% (194C – warehousing/cold-storage service) or 2%/10% (194I – rent of P&M / land-building) depending on contract nature.",
+      "aliases": {
+        "en": [
+          "TDS",
+          "TDS 194C",
+          "TDS 194I",
+          "TDS on rent"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TDS",
+          "194C",
+          "194I",
+          "393"
+        ],
+        "regex": [
+          "(?i)194\\s*(c|i)\\b",
+          "(?i)t\\.?d\\.?s"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "value_excl_gst * (1|2|10)/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194C for warehousing/cold storage services (CBDT Circular 1/2008 – cold storage = 194C, verify); 194I 10% for space rent; it_2025: s.393(1) Table contractor/rent entries (verify sl. nos.). TDS on value excluding GST (Circular 23/2017).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.handling",
+    "chg.packing_material",
+    "chg.weighment",
+    "chg.insurance_transit",
+    "chg.service_charge",
+    "chg.reimbursement_pure_agent",
+    "chg.deposit_refundable",
+    "chg.security_deposit_deduction",
+    "chg.late_payment_interest",
+    "chg.damage_deduction",
+    "chg.shortage_deduction",
+    "chg.testing_inspection",
+    "chg.advance_adjusted",
+    "chg.previous_balance",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.demurrage"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Classify goods",
+      "formula": "agri_produce(HSN, processing) ? exempt_line : taxable_line (18%)",
+      "output": "gst_class",
+      "notes": "Potato, fresh fruit/veg, paddy, wheat, raw cotton = agri; frozen/processed foods, pharma, FMCG = taxable"
+    },
+    {
+      "step": 2,
+      "name": "Quantity basis",
+      "formula": "qtl = bags × bag_wt/100 ; pallet_days = Σ daily closing pallets ; cbm_days = Σ daily cbm",
+      "output": "storage_qty"
+    },
+    {
+      "step": 3,
+      "name": "Storage",
+      "formula": "season: bags × rate_per_bag | monthly: qtl × rate × months | pallet: pallet_days × rate | area: max(used, committed) × rate",
+      "output": "storage"
+    },
+    {
+      "step": 4,
+      "name": "Minimum commitment",
+      "formula": "shortfall = max(0, committed − used) × rate",
+      "output": "mg_topup"
+    },
+    {
+      "step": 5,
+      "name": "Handling",
+      "formula": "inward_units × rate_in + outward_units × rate_out (or bags × hamali)",
+      "output": "handling"
+    },
+    {
+      "step": 6,
+      "name": "VAS",
+      "formula": "pick&pack (orders × r + units × r) + kitting + labelling + repack + wrap + QC + returns + cross-dock",
+      "output": "vas"
+    },
+    {
+      "step": 7,
+      "name": "Fixed/monthly",
+      "formula": "WMS fee + manpower (heads × rate or cost × (1+markup)) + security + housekeeping + MHE",
+      "output": "fixed"
+    },
+    {
+      "step": 8,
+      "name": "Pass-throughs",
+      "formula": "electricity (kWh × tariff), DG, insurance (value × rate/12) – inside taxable value unless rule-33 pure agent",
+      "output": "pass_through"
+    },
+    {
+      "step": 9,
+      "name": "Exempt subtotal",
+      "formula": "Σ exempt lines (agri storage, hamali of agri, interest on advances)",
+      "output": "exempt_value"
+    },
+    {
+      "step": 10,
+      "name": "Taxable subtotal",
+      "formula": "Σ taxable lines",
+      "output": "taxable_value"
+    },
+    {
+      "step": 11,
+      "name": "GST",
+      "formula": "taxable_value × 18%; CGST+SGST if warehouse state = POS else IGST; SEZ/FTWZ supplier → IGST",
+      "output": "gst"
+    },
+    {
+      "step": 12,
+      "name": "Invoice total",
+      "formula": "exempt_value + taxable_value + gst + pure_agent_reimb ± round_off",
+      "output": "invoice_total"
+    },
+    {
+      "step": 13,
+      "name": "Recoveries (cold store)",
+      "formula": "amount_due_from_farmer = rent + hamali + bardana + advance + interest − amount paid",
+      "output": "farmer_due"
+    },
+    {
+      "step": 14,
+      "name": "TDS by payer",
+      "formula": "taxable_value(excl GST) × 1/2% (194C) or 10% (194I rent)",
+      "output": "tds"
+    },
+    {
+      "step": 15,
+      "name": "Net receivable",
+      "formula": "invoice_total − tds − damage credits",
+      "output": "net"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Taxable storage/3PL services (monthly)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "Only exempt agri storage, or composition/unregistered context",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.invoice_cum_bill_of_supply",
+      "when": "Mixed exempt (agri) + taxable lines to unregistered/registered client",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "AATO > ₹5 cr, B2B",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.goods_receipt_note",
+      "when": "Every inward – qty, condition, lot; basis for billing",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.gate_pass",
+      "when": "Vehicle in/out and goods release",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.delivery_order",
+      "when": "Release instruction by depositor/bank (pledged stock)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.weighbridge_slip",
+      "when": "Agri warehouses and cold stores weigh lots",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.stock_transfer_challan",
+      "when": "Client's branch transfers into 3PL DC",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "Goods sent to warehouse without sale; e-way bill with it",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "Movements in/out above threshold (additional place of business must be declared in client's GST registration)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "Into-bond and ex-bond BEs for bonded warehouse/FTWZ",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.insurance_policy",
+      "when": "Stock insurance (fire/burglary)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.utility_bill",
+      "when": "Electricity bill backing pass-through",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.rent_invoice",
+      "when": "Bare lease rent",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "Stock statement + billing reconciliation monthly",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "Advance rent / advance from client",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_receipt",
+      "when": "Farmer pays rent at lifting",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "Damage/shortage credits, rate revisions",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "Client issues TDS certificate",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "Cold-store khata per farmer (advances, rent, interest)",
+      "mandatory": false
+    }
+  ],
+  "document_flows": [
+    {
+      "name": "3PL monthly cycle",
+      "flow": [
+        "doc.stock_transfer_challan",
+        "doc.e_way_bill",
+        "doc.goods_receipt_note",
+        "doc.gate_pass",
+        "doc.statement_of_account",
+        "doc.tax_invoice",
+        "doc.e_invoice_irn",
+        "doc.tds_certificate"
+      ]
+    },
+    {
+      "name": "Potato cold store season",
+      "flow": [
+        "doc.weighbridge_slip",
+        "doc.goods_receipt_note",
+        "doc.ledger_khata",
+        "doc.delivery_order",
+        "doc.gate_pass",
+        "doc.bill_of_supply",
+        "doc.cash_receipt"
+      ],
+      "notes": "Receipt ('bond'/amad parchi) at loading; advances during season; rent + advance + interest settled at lifting."
+    },
+    {
+      "name": "WDRA warehouse with pledge",
+      "flow": [
+        "doc.goods_receipt_note",
+        "doc.weighbridge_slip",
+        "doc.delivery_order",
+        "doc.bill_of_supply"
+      ],
+      "notes": "e-NWR issued via repository → pledged to bank → bank's release order → delivery."
+    },
+    {
+      "name": "Bonded warehouse",
+      "flow": [
+        "doc.bill_of_entry",
+        "doc.goods_receipt_note",
+        "doc.bill_of_entry",
+        "doc.gate_pass",
+        "doc.tax_invoice"
+      ],
+      "notes": "Into-bond BE → storage → (optional in-bond sale) → ex-bond BE with duty → release; warehouse bills storage."
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "Taxable storage, client & POS in warehouse state",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "Same",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "Inter-state POS or SEZ/FTWZ supplier to DTA",
+      "notes": "18%"
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "Registered tenant renting from unregistered landlord (commercial property RCM from 10 Oct 2024); 3PL's own purchases of security from non-body-corporate",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "Govt/PSU clients (e.g. FCI-type storage contracts) > ₹2.5 L",
+      "notes": "2%"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Client payments",
+      "notes": "it_1961: 194C (service) / 194I (rent 2% P&M, 10% building) / 194A (interest); it_2025: s.393 Table (verify sl. nos.)"
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "Ex-bond clearance of imported goods (paid by importer, not the warehouse)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "At ex-bond BE",
+      "notes": ""
+    },
+    {
+      "tax": "tax.local.property_tax",
+      "when": "Landlord's cost, sometimes recovered",
+      "notes": ""
+    },
+    {
+      "tax": "tax.state.electricity_duty",
+      "when": "Embedded in electricity pass-through",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.warehousing_cold_storage_3pl.agri_exemption",
+      "name": "Agricultural-produce storage exemption",
+      "applies_when": "Storage, warehousing, loading/unloading, packing of agricultural produce",
+      "detail": "Storage/warehousing, loading, unloading and packing of agricultural produce are exempt (Notification 12/2017-CTR, agri-produce entries); other goods 18% (SAC 996729; refrigerated 996721). Produce must be unprocessed/primary-processed only; mixed stores issue invoice-cum-bill of supply and reverse ITC.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.warehousing_cold_storage_3pl.wdra_registration",
+      "name": "WDRA registration & e-NWR",
+      "applies_when": "Warehouse issuing negotiable warehouse receipts",
+      "detail": "Registration under the Warehousing (Development and Regulation) Act 2007; insurance of stock, net-worth, security deposit norms; e-NWR via repositories (NERL, CCRL) enabling pledge finance and transfer.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.warehousing_cold_storage_3pl.cold_storage_licence",
+      "name": "State cold-storage licensing & rent control",
+      "applies_when": "Cold stores in UP, WB, Punjab, Bihar etc.",
+      "detail": "State cold storage regulation acts/orders – licence, season dates, notified maximum rent for potato (verify each state and season).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.warehousing_cold_storage_3pl.bonded_warehouse",
+      "name": "Customs bonded warehouse (sec 57/58/58A/65, MOOWR 2019)",
+      "applies_when": "Storage of imported goods without paying duty",
+      "detail": "Licence under Customs Act; into-bond BE, warehousing bond, ex-bond BE on clearance; MOOWR allows manufacture in bond; supply of warehoused goods before home clearance is not a supply under GST (Schedule III para 8(a)).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.warehousing_cold_storage_3pl.ftwz",
+      "name": "FTWZ under SEZ Act 2005",
+      "applies_when": "Free trade warehousing zone units",
+      "detail": "Supplies to FTWZ units zero-rated (LUT); FTWZ → DTA clearances via bill of entry with duty; FTWZ unit's services to DTA clients taxable IGST.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.warehousing_cold_storage_3pl.fssai",
+      "name": "FSSAI licence for food storage",
+      "applies_when": "Cold/ambient storage of food articles",
+      "detail": "Storage facilities require FSSAI registration/licence (warehouse category).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.warehousing_cold_storage_3pl.drug_licence",
+      "name": "Drug licence / GDP for pharma storage",
+      "applies_when": "Storage of drugs (2–8°C etc.)",
+      "detail": "Wholesale drug licence / premises approval, temperature mapping, GDP compliance (verify state FDA).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.warehousing_cold_storage_3pl.fire_noc",
+      "name": "Fire NOC & building approvals",
+      "applies_when": "All warehouses",
+      "detail": "Fire NOC, factory licence for cold stores with ammonia plants, PESO for hazardous storage.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.warehousing_cold_storage_3pl.ammonia_safety",
+      "name": "Ammonia refrigeration safety",
+      "applies_when": "Cold stores using ammonia",
+      "detail": "Pressure vessel/boiler and factory inspector compliance; mathadi/labour licences where applicable.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.warehousing_cold_storage_3pl.e_invoice",
+      "name": "E-invoice for warehousing",
+      "applies_when": "Warehouse with AATO > ₹5 cr (B2B)",
+      "detail": "IRN required for B2B taxable invoices; exempt agri lines still reported.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.warehousing_cold_storage_3pl.itc_reversal",
+      "name": "ITC reversal for exempt storage",
+      "applies_when": "Stores with both exempt (agri) and taxable storage",
+      "detail": "Rule 42/43 proportional reversal of common ITC (electricity is non-GST but plant/maintenance ITC affected).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.warehousing_cold_storage_3pl.msme_45_days",
+      "name": "MSME 45-day payment",
+      "applies_when": "Udyam-registered micro/small warehouse providers",
+      "detail": "Buyer must pay within 45 days; interest & 43B(h) disallowance (verify 2025-Act equivalent).",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Village godown owner or small mandi godown renting per bori per month on a kacha slip; small potato cold store (often family-owned, below/at threshold) issuing handwritten amad parchi and keeping farmer khata of rent, hamali, advances and byaj; no GST since agri storage exempt; cash/UPI at lifting.",
+    "scale.micro": "Single cold store (5,000–15,000 MT) or private agri warehouse: printed receipts/bonds, Tally/basic software, seasonal rent per packet/qtl at or below state cap, bill of supply; WDRA registration for pledge finance; some taxable lines (frozen goods, bardana sales).",
+    "scale.small": "Multi-commodity cold chain or regional 3PL (1–5 lakh sq ft): rate cards per pallet/sq ft, handling per case, manpower, monthly GST invoice, mixed exempt/taxable, TDS 194C reconciliation.",
+    "scale.medium": "Multi-city 3PL/fulfilment operator: WMS-driven billing (pallet-days, order lines), API with marketplaces, minimum guarantees, pass-through insurance & electricity, e-invoice, multi-GSTIN, client-wise SOWs.",
+    "scale.large": "National contract logistics & cold-chain players: billing engines tied to WMS events, SLA credits, cost-plus manpower with markup, Ind-AS revenue, bonded/FTWZ facilities, multi-state registrations.",
+    "scale.enterprise_listed": "Listed warehousing/3PL and park developers (e.g. listed logistics & warehousing REIT-type players, CWC as PSU): lease vs service segregation, CAM, REIT disclosures, centralised billing, auditable stock statements; government contracts with GST-TDS."
+  },
+  "role_variations": {
+    "role.service_provider": "Warehouse/3PL/cold store bills storage + handling + VAS; decides exempt vs taxable per commodity.",
+    "role.landlord": "Bare lease: rent invoice 18%, TDS 194I 10%, CAM and electricity recoveries.",
+    "role.farmer_producer": "Depositor of potato/grain: pays seasonal rent at lifting; may take advance against receipt; GST-exempt service.",
+    "role.trader_stockist": "Stores produce speculatively, trades bonds/receipts; registered traders receive exempt bills for agri storage.",
+    "role.c_and_f_agent": "C&F agents run depots for manufacturers; bill commission/handling (18%) rather than storage rent.",
+    "role.pure_agent": "Warehouse paying electricity/insurance/customs costs on client's behalf, recovering at actuals under rule 33.",
+    "role.ecommerce_operator": "Marketplace-run FC fees are deducted in settlement; seller gets tax invoice for fulfilment fees (18%) and TCS separately.",
+    "role.contractor": "Govt storage contracts (e.g. state agencies' grain) – tendered rates per MT per month, GST-TDS, security deposit."
+  },
+  "state_variations": [
+    {
+      "state": "state.UP",
+      "detail": "Largest potato cold-store cluster (Agra, Firozabad, Farrukhabad, Kannauj, Etawah, Mainpuri, Hathras). State fixes maximum seasonal cold-storage rent per quintal/packet and season dates (verify current notified amount); 'bhada per packet' quoted to farmers; advances to farmers against stock common.",
+      "terms": [
+        "bhada per packet",
+        "amad parchi",
+        "chhantai",
+        "pesgi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Hooghly, Bardhaman, Paschim Medinipur, Bankura potato cold stores; state Cold Storage Act/orders fix per-quintal rent and loading period (verify); cold-store receipts called 'bond' are traded (bond transfer); 'dadan' advances; WB Cold Storage Association negotiations with govt. Kolkata Dankuni/Sankrail is the eastern 3PL hub; Kolkata port bonded warehouses.",
+      "terms": [
+        "bond",
+        "bosta",
+        "himghar",
+        "dadan",
+        "bhara"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Jalandhar/Hoshiarpur seed potato cold stores; Punjab sets rent guidance (verify); also CA stores for kinnow/apple; grain storage by Punjab warehousing corporation & FCI hired godowns (CAP storage).",
+      "terms": [
+        "bhaada",
+        "bori",
+        "CAP storage"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Nalanda/Patna potato cold stores; state subsidy-linked rents (verify).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Deesa (Banaskantha) potato cold stores; Unjha spice warehouses (spices storage exempt list – verify); Mundra/Kandla FTWZ and bonded warehouses.",
+      "terms": [
+        "bhadu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Bhiwandi – India's largest warehousing hub (3PL/e-commerce); Mathadi Board labour mandatory in notified areas raises handling rates; Panvel/JNPT CFS & FTWZ; Nashik onion storage (chawl) and grape cold stores; Vashi APMC.",
+      "terms": [
+        "mathadi",
+        "hamali",
+        "godown bhade"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Gurugram/Manesar/Farukhnagar/Jhajjar NCR warehousing parks; Kundli; state warehousing corp grain storage.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Narela, Okhla, Mundka urban godowns; Azadpur mandi cold stores (fruit).",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Hoskote/Nelamangala (Bengaluru) 3PL and FC clusters; Kolar mango ripening; hamali.",
+      "terms": [
+        "hamali",
+        "godown baadige"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Sriperumbudur/Oragadam, Red Hills (Chennai) warehousing; Koyambedu cold stores; FTWZ near Chennai port.",
+      "terms": [
+        "kidangu vaadagai"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Medchal/Shamshabad warehousing; pharma cold chain near Hyderabad (Genome Valley).",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Sri City FTWZ/SEZ; Guntur chilli cold stores (dry red chilli storage – exemption depends on processing; verify).",
+      "terms": [
+        "mirchi cold storage"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Apple CA stores (Shimla, Kinnaur, Rohru) – exempt fresh fruit storage.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Apple CA stores (Pulwama/Lassipora, Shopian); special-category state.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Haridwar/Rudrapur warehousing; fruit storage.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Indore/Dewas 3PL; potato (Indore/Ujjain) and soybean/wheat warehousing via MP Warehousing & Logistics Corp; e-NWR pledge popular (verify).",
+      "terms": [
+        "palledari"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Jodhpur/Kota agri warehouses (cumin, mustard); state warehousing corp; 'palledari'.",
+      "terms": [
+        "palledari"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Paddy/rice storage for PDS – storage of rice exemption (verify list).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Paddy storage, potato cold stores (state promoting new stores).",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Guwahati warehouses serving NE; tea storage (tea in exemption list – verify).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Headload workers' board rules apply to warehouse loading; Kochi FTWZ/bonded warehouses near port; spices (pepper, cardamom) warehouses.",
+      "terms": [
+        "chumattu kooli"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Ranchi/Jamshedpur industrial warehousing.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Bonded warehouses near Mormugao port; cashew storage.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PY",
+      "detail": "Few warehouses; lower rental.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AN",
+      "detail": "Port Blair warehousing limited; ship-dependent stock holding.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.LD",
+      "detail": "No commercial warehousing market.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OT",
+      "detail": "Not applicable.",
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "godown bhada / godam kiraya",
+      "lang": "hi_latn",
+      "means": "chg.warehousing_cold_storage_3pl.storage_sqft_month"
+    },
+    {
+      "term": "bhada per packet / bhadha",
+      "lang": "hi_latn",
+      "means": "chg.warehousing_cold_storage_3pl.cold_rent_per_bag_season"
+    },
+    {
+      "term": "bosta bhara",
+      "lang": "bn_latn",
+      "means": "chg.warehousing_cold_storage_3pl.cold_rent_per_bag_season"
+    },
+    {
+      "term": "himghar",
+      "lang": "bn_latn",
+      "means": "fld.warehousing_cold_storage_3pl.warehouse_code",
+      "note": "cold storage"
+    },
+    {
+      "term": "bond (cold store receipt)",
+      "lang": "bn_latn",
+      "means": "fld.warehousing_cold_storage_3pl.receipt_no"
+    },
+    {
+      "term": "amad parchi / rasid",
+      "lang": "hi_latn",
+      "means": "fld.warehousing_cold_storage_3pl.receipt_no"
+    },
+    {
+      "term": "hamali",
+      "lang": "hi_latn",
+      "means": "chg.warehousing_cold_storage_3pl.hamali_per_bag"
+    },
+    {
+      "term": "palledari",
+      "lang": "hi_latn",
+      "means": "chg.warehousing_cold_storage_3pl.hamali_per_bag",
+      "note": "Rajasthan/MP/UP/Punjab"
+    },
+    {
+      "term": "bardana",
+      "lang": "hi_latn",
+      "means": "chg.warehousing_cold_storage_3pl.bardana_crates"
+    },
+    {
+      "term": "bori / katta / gaddi",
+      "lang": "hi_latn",
+      "means": "fld.warehousing_cold_storage_3pl.bags"
+    },
+    {
+      "term": "chhantai",
+      "lang": "hi_latn",
+      "means": "chg.warehousing_cold_storage_3pl.sorting_grading"
+    },
+    {
+      "term": "pesgi / dadan",
+      "lang": "hi_latn",
+      "means": "chg.warehousing_cold_storage_3pl.advance_against_stock",
+      "note": "dadan = Bengali advance"
+    },
+    {
+      "term": "byaj / sood",
+      "lang": "hi_latn",
+      "means": "chg.warehousing_cold_storage_3pl.interest_on_advance"
+    },
+    {
+      "term": "nikasi / uthaan",
+      "lang": "hi_latn",
+      "means": "fld.warehousing_cold_storage_3pl.outward_date"
+    },
+    {
+      "term": "amad / bharai",
+      "lang": "hi_latn",
+      "means": "fld.warehousing_cold_storage_3pl.inward_date"
+    },
+    {
+      "term": "marka",
+      "lang": "hi_latn",
+      "means": "fld.warehousing_cold_storage_3pl.lot_no"
+    },
+    {
+      "term": "kuntal",
+      "lang": "hi_latn",
+      "means": "fld.warehousing_cold_storage_3pl.weight_qtl"
+    },
+    {
+      "term": "sezan",
+      "lang": "hi_latn",
+      "means": "fld.warehousing_cold_storage_3pl.season"
+    },
+    {
+      "term": "sukhat",
+      "lang": "hi_latn",
+      "means": "chg.warehousing_cold_storage_3pl.damage_shortage_credit",
+      "note": "moisture/storage loss allowance"
+    },
+    {
+      "term": "dawai / fumigation",
+      "lang": "hi_latn",
+      "means": "chg.warehousing_cold_storage_3pl.pest_control_fumigation"
+    },
+    {
+      "term": "bijli kharcha",
+      "lang": "hi_latn",
+      "means": "chg.warehousing_cold_storage_3pl.electricity_passthrough"
+    },
+    {
+      "term": "naam badli",
+      "lang": "hi_latn",
+      "means": "chg.warehousing_cold_storage_3pl.bond_transfer_fee"
+    },
+    {
+      "term": "mathadi",
+      "lang": "mr_latn",
+      "means": "chg.warehousing_cold_storage_3pl.hamali_per_bag"
+    },
+    {
+      "term": "MG",
+      "lang": "en",
+      "means": "chg.warehousing_cold_storage_3pl.minimum_commitment_shortfall"
+    },
+    {
+      "term": "PP / pallet position",
+      "lang": "en",
+      "means": "fld.warehousing_cold_storage_3pl.pallets"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "storage charges per pallet / per sq ft",
+      "cold storage rent per packet/quintal",
+      "inward/outward handling",
+      "pick & pack",
+      "WMS fee",
+      "pallet days",
+      "e-NWR / warehouse receipt",
+      "into-bond / ex-bond",
+      "FTWZ",
+      "season rent",
+      "SAC 996729 / 996721"
+    ],
+    "medium": [
+      "minimum guarantee",
+      "manpower",
+      "electricity sub-meter",
+      "hamali per bag",
+      "bardana",
+      "chamber",
+      "temperature",
+      "kitting",
+      "labelling",
+      "fumigation"
+    ],
+    "weak": [
+      "godown",
+      "rent",
+      "storage",
+      "warehouse"
+    ],
+    "hsn_prefixes": [
+      "9967",
+      "996721",
+      "996722",
+      "996729",
+      "996719",
+      "997212",
+      "9986"
+    ],
+    "units": [
+      "unit.pallet",
+      "unit.sq_foot",
+      "unit.cubic_metre",
+      "unit.cubic_foot",
+      "unit.bag",
+      "unit.quintal",
+      "unit.kilogram",
+      "unit.metric_ton",
+      "unit.month",
+      "unit.day",
+      "unit.kwh"
+    ],
+    "regex": {
+      "pallet_day": "(?i)pallet\\s*[- ]?days?",
+      "per_packet_rent": "(?i)(rs\\.?|₹)?\\s*\\d+(\\.\\d+)?\\s*(/|per)\\s*(packet|bag|bori|bosta|qtl|quintal)",
+      "per_sqft": "(?i)(rs\\.?|₹)?\\s*\\d+(\\.\\d+)?\\s*(/|per)\\s*sq\\.?\\s*(ft|feet|m)",
+      "enwr": "(?i)\\be-?NWR\\b",
+      "temperature": "(?i)[-–]?\\d{1,2}\\s*°?\\s*C\\b",
+      "bill_of_entry": "(?i)\\b(into|ex)[- ]?bond\\b"
+    },
+    "negative": [
+      "freight per MT",
+      "LR no",
+      "airway bill",
+      "room rent per night",
+      "PG rent"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.warehousing_cold_storage_3pl.pallet_days_sum",
+      "check": "pallet_days = Σ daily closing pallets over billing days; storage = pallet_days × rate (± ₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.mg_topup",
+      "check": "if used < committed: shortfall = (committed − used) × rate; total storage ≥ committed × rate",
+      "severity": "error"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.stock_reconcile",
+      "check": "opening + inward − outward − damage = closing (per SKU)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.bag_qtl",
+      "check": "weight_qtl = bags × bag_weight_kg / 100 (± 0.5%)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.season_rent",
+      "check": "season rent = bags × rate_per_bag (full season even if lifted early, unless contract says pro-rata)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.agri_exempt_tax_zero",
+      "check": "Lines for agricultural produce (HSN ch. 07/08/10 unprocessed, raw cotton, jute etc.) carry 0 GST; processed goods 18%",
+      "severity": "error"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.rate_cap",
+      "check": "Potato rent ≤ state-notified maximum for the season (if a cap table is loaded)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.electricity_metered",
+      "check": "electricity = (closing − opening kWh) × tariff; if bundled in taxable invoice it carries principal rate",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.insurance_pure_agent",
+      "check": "Insurance shown outside taxable value only if policy in client's name and billed at actuals",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.ftwz_igst",
+      "check": "FTWZ/SEZ supplier billing DTA client → IGST (never CGST/SGST)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.bonded_no_gst_on_sale",
+      "check": "Sale of goods lying in customs bonded warehouse before ex-bond → no GST on that sale (Schedule III para 8(a)); IGST at ex-bond BE",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.interest_exempt",
+      "check": "Interest on advances to depositors shown as exempt, not 18%",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.tds_section",
+      "check": "TDS 194C for warehousing service; 194I only for bare space rent; base excludes GST",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.warehousing_cold_storage_3pl.pick_pack_arith",
+      "check": "pick_pack = orders × rate_order + extra_units × rate_unit",
+      "severity": "error"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Farmer settlement at potato cold store – Farrukhabad, season 2026 (exempt, informal)",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "header": {
+        "document": "amad parchi + khata settlement slip",
+        "depositor": "farmer (unregistered)",
+        "commodity": "potato (HSN 0701)",
+        "bags": 400,
+        "bag_weight_kg": 50,
+        "weight_qtl": 200,
+        "season": "Mar–Nov 2026",
+        "gst": "exempt – storage & handling of agricultural produce"
+      },
+      "lines": [
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.cold_rent_per_bag_season",
+          "desc": "Season rent 400 packets × ₹130 (illustrative; ≤ state cap – verify)",
+          "qty": 400,
+          "rate": 130,
+          "amount": 52000
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.hamali_per_bag",
+          "desc": "Nikasi hamali 400 × ₹4",
+          "qty": 400,
+          "rate": 4,
+          "amount": 1600
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.advance_against_stock",
+          "desc": "Pesgi given in April",
+          "amount": 60000
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.interest_on_advance",
+          "desc": "Byaj 1% p.m. × 6 months on ₹60,000",
+          "amount": 3600
+        }
+      ],
+      "totals": {
+        "storage_and_handling": 53600,
+        "advance_plus_interest": 63600,
+        "total_due_from_farmer": 117200,
+        "gst": 0
+      },
+      "notes": "Farmer sold the stock (bond) to a trader; trader's payment routed via cold store, which deducted ₹1,17,200 and paid the balance. Inward hamali was included in rent. Interest exempt from GST."
+    },
+    {
+      "title": "Hooghly cold store – trader account, per-quintal season rent with bond transfer",
+      "scale": "scale.micro",
+      "state": "state.WB",
+      "header": {
+        "document": "bill of supply",
+        "depositor": "potato trader (registered)",
+        "commodity": "potato",
+        "bags": 2400,
+        "bag_weight_kg": 50,
+        "weight_qtl": 1200,
+        "rate_basis": "per_quintal_season"
+      },
+      "lines": [
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.cold_rent_per_quintal",
+          "desc": "1,200 qtl × ₹160 (illustrative; state-notified rate – verify)",
+          "qty": 1200,
+          "rate": 160,
+          "amount": 192000
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.bond_transfer_fee",
+          "desc": "Transfer of 600 bags' bonds to buyer × ₹2/bag",
+          "qty": 600,
+          "rate": 2,
+          "amount": 1200
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.overstay_late_lifting",
+          "desc": "200 bags lifted after season end, 1 month × ₹10/bag",
+          "qty": 200,
+          "rate": 10,
+          "amount": 2000
+        }
+      ],
+      "totals": {
+        "exempt_value": 195200,
+        "gst": 0,
+        "invoice_total": 195200,
+        "tds_194c_by_trader_if_applicable_1pct": 1952
+      },
+      "notes": "All lines ancillary to storage of agricultural produce → exempt; bill of supply. TDS 1% only if the trader is liable to deduct (company/audited proprietor) and the ₹30k/₹1 L thresholds are crossed; store owned by an individual → 1%."
+    },
+    {
+      "title": "Ludhiana multi-commodity cold store – apples (exempt) + frozen peas (18%)",
+      "scale": "scale.small",
+      "state": "state.PB",
+      "header": {
+        "document": "invoice-cum-bill of supply",
+        "client": "fruit & frozen-food trader (GSTIN 03…)",
+        "period": "Sep–Nov 2026 (3 months)"
+      },
+      "lines": [
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.ca_store_charge",
+          "desc": "Apples 20,000 kg × ₹0.90/kg/month × 3",
+          "amount": 54000,
+          "gst_rate": 0
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.hamali_per_bag",
+          "desc": "Apple crates 1,000 × (₹5 in + ₹5 out)",
+          "amount": 10000,
+          "gst_rate": 0
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.storage_pallet",
+          "desc": "Frozen peas 8 pallets × ₹1,200/pallet/month × 3",
+          "amount": 28800,
+          "gst_rate": 18
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.inward_handling",
+          "desc": "Frozen peas 8 pallets × 2 moves × ₹250",
+          "amount": 4000,
+          "gst_rate": 18
+        }
+      ],
+      "totals": {
+        "exempt_value": 64000,
+        "taxable_value": 32800,
+        "cgst_9": 2952,
+        "sgst_9": 2952,
+        "invoice_total": 102704
+      },
+      "notes": "Fresh apples = agricultural produce → exempt; frozen peas are processed (blanched/frozen) → 18% (verify). Store reverses common ITC proportionately (rule 42)."
+    },
+    {
+      "title": "Bhiwandi 3PL monthly invoice – FMCG client, pallet-days with minimum guarantee",
+      "scale": "scale.medium",
+      "state": "state.MH",
+      "header": {
+        "invoice_no": "BHW/3PL/26-27/1123",
+        "period": "Nov 2026 (30 days)",
+        "client": "FMCG company (GSTIN 27…)",
+        "committed_pallets": 700,
+        "rate_per_pallet_day": 14,
+        "e_invoice": "IRN generated"
+      },
+      "lines": [
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.storage_pallet",
+          "desc": "18,600 pallet-days × ₹14",
+          "amount": 260400
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.minimum_commitment_shortfall",
+          "desc": "(700×30 = 21,000 − 18,600) × ₹14",
+          "amount": 33600
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.inward_handling",
+          "desc": "5,200 cases × ₹4",
+          "amount": 20800
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.outward_handling",
+          "desc": "6,100 cases × ₹4",
+          "amount": 24400
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.pick_pack",
+          "desc": "1,850 orders × ₹12 + 9,400 units × ₹1.50",
+          "amount": 36300
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.labelling",
+          "desc": "4,000 units × ₹0.80",
+          "amount": 3200
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.wms_fee",
+          "desc": "Monthly WMS",
+          "amount": 15000
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.manpower_dedicated",
+          "desc": "3 dedicated staff × ₹22,000",
+          "amount": 66000
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.stock_insurance",
+          "desc": "Share of 3PL's own stock policy (not pure agent)",
+          "amount": 4500
+        }
+      ],
+      "totals": {
+        "taxable_value": 464200,
+        "cgst_9": 41778,
+        "sgst_9": 41778,
+        "invoice_total": 547756,
+        "tds_194c_2pct": 9284,
+        "net_receivable": 538472
+      },
+      "notes": "Mathadi-registered labour used for unloading (cost built into handling rate). Electricity included in pallet rate. Insurance is in the 3PL's name, so it is part of taxable value."
+    },
+    {
+      "title": "FTWZ (Panvel) storage invoice to DTA importer – IGST",
+      "scale": "scale.large",
+      "state": "state.MH",
+      "header": {
+        "supplier": "FTWZ unit (SEZ, MH)",
+        "client": "Mumbai importer (DTA, GSTIN 27…)",
+        "period": "Nov 2026",
+        "goods": "imported machine spares (warehoused, duty not yet paid)"
+      },
+      "lines": [
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.storage_pallet",
+          "desc": "120 pallets × 30 days × ₹40",
+          "amount": 144000
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.inward_handling",
+          "desc": "120 pallets × ₹500",
+          "amount": 60000
+        },
+        {
+          "charge": "chg.warehousing_cold_storage_3pl.bond_documentation",
+          "desc": "3 SEZ/BE filings × ₹2,500",
+          "amount": 7500
+        }
+      ],
+      "totals": {
+        "taxable_value": 211500,
+        "igst_18": 38070,
+        "invoice_total": 249570
+      },
+      "notes": "Supply by SEZ/FTWZ unit to DTA is inter-state → IGST even though both in Maharashtra. If the importer sells the goods while still in FTWZ, that sale is not a GST supply (Schedule III para 8(a)); buyer pays customs duty + IGST on the DTA bill of entry. Storage for a foreign principal: POS for services on goods physically present is India (sec 13(3)(a) IGST) – export status doubtful (verify)."
+    }
+  ],
+  "edge_cases": [
+    "Cold store holding both potato (exempt) and frozen foods/ice cream (18%) must split lines and reverse common ITC; a single 'storage' line at 0% for a mixed store is wrong.",
+    "Rice, pulses, sugar, jaggery, tea, coffee, spices: whether 'agricultural produce' storage is exempt depends on the later-added exemption list – verify item by item (de-husked pulses, polished rice historically disputed).",
+    "Seasonal rent charged in full even if farmer lifts early; some states cap rent and prohibit extra charges – a 'service charge' line above the cap may be non-compliant.",
+    "Cold-store 'bond' sold multiple times during the season – rent remains due from current holder; bond transfer fees and who pays the advance must be tracked.",
+    "Advances to farmers with interest – interest exempt, money-lending law issues; never add GST on interest.",
+    "Electricity recovered from a client: if the warehouse service is composite, electricity becomes part of taxable value (18%) despite electricity being exempt per se (verify CBIC clarification); separate meter in client's name + actuals can make it pure agent.",
+    "Bare space rent vs warehousing service: if client operates the space with its own staff and the owner only lets it, it is rent (194I 10%, SAC 997212) not storage (194C).",
+    "Goods in customs bonded warehouse sold before ex-bond: no GST on the sale; storage charges after the sale billed to the new owner; ex-bond BE in buyer's name.",
+    "FTWZ/SEZ supplier billing a DTA client in the same state must charge IGST, not CGST/SGST.",
+    "Client's goods in a 3PL warehouse require the 3PL address as an additional place of business in the client's GST registration; otherwise e-way bills and ITC may be questioned.",
+    "Minimum guarantee shortfall billed even in months of zero stock – taxable as part of storage consideration.",
+    "Damage in storage: credit note reducing storage value vs separate compensation without GST – depends on whether it adjusts consideration.",
+    "Marketplace fulfilment fees appear in settlement reports not as a separate invoice line – reconcile with the marketplace's monthly tax invoice.",
+    "Potato bag weight differs (50 kg standard; older 85–100 kg sacks) – per-packet vs per-quintal comparisons must normalise weight."
+  ],
+  "related_verticals": [
+    "vert.agri_mandi_apmc",
+    "vert.road_transport_gta",
+    "vert.rail_freight_multimodal",
+    "vert.ocean_shipping_freight_forwarding",
+    "vert.import_export_trade",
+    "vert.ecommerce_marketplace_seller",
+    "vert.pharma_medical_distribution",
+    "vert.dairy_poultry_fisheries_meat",
+    "vert.agro_processing",
+    "vert.rent_leasing_property",
+    "vert.manpower_security_facility",
+    "vert.financial_services_nbfc"
+  ],
+  "sources_to_verify": [
+    "CBIC Notification 12/2017-CTR – exemption for loading, unloading, packing, storage or warehousing of agricultural produce; later amendment adding rice/pulses/tea/coffee/etc. (exact list)",
+    "CBIC Notification 11/2017-CTR – rates for storage & warehousing (SAC 9967) and support services to agriculture (9986)",
+    "CBIC clarification on electricity charges recovered by landlords/warehouses as part of composite supply",
+    "Rule 33 CGST Rules – pure agent conditions",
+    "Warehousing (Development and Regulation) Act 2007 & WDRA regulations; e-NWR repository (NERL, CCRL) fee schedules",
+    "UP and West Bengal cold-storage acts/orders – notified seasonal potato rent per quintal/packet for current season",
+    "Customs Act 1962 sections 57–59, 65 & Manufacture and Other Operations in Warehouse Regulations 2019",
+    "SEZ Act 2005 & SEZ Rules – FTWZ provisions; IGST Act sec 7(5)(b), 16 (zero-rating) and 13(3)(a)",
+    "CGST Act Schedule III para 8(a) – supply of warehoused goods before home clearance",
+    "CBDT Circular 1/2008 (cold storage TDS 194C) and Income-tax Act 2025 section 393 table entries for contractor/rent",
+    "FSSAI licensing for storage; state drug licence norms for pharma warehousing"
+  ]
+}

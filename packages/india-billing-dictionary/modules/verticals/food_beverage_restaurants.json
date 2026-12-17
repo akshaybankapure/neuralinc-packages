@@ -1,0 +1,5196 @@
+{
+  "id": "vert.food_beverage_restaurants",
+  "name": "Food, beverage and restaurants",
+  "sector": "services",
+  "summary": "Restaurants, cafés, QSR chains, cloud kitchens and aggregator orders, dhabas and nano eateries, sweet shops/bakeries/ice-cream parlours, caterers and canteens. Restaurant service is 5% without ITC (18% with ITC inside specified premises); composition restaurants 5% on turnover; ECO pays GST on aggregator orders (sec 9(5)); liquor is outside GST and billed separately with state VAT. Goods sold by weight (sweets, namkeen, cakes, ice cream) are 5%, bread/roti 0%, aerated drinks 40%.",
+  "subsegments": [
+    {
+      "id": "vert.food_beverage_restaurants.standalone_restaurant",
+      "name": "Standalone restaurant / café / bar-restaurant (dine-in, takeaway, delivery)",
+      "notes": "Restaurant service (SAC 9963) at 5% without ITC, unless inside 'specified premises' (hotel where any unit's value of supply > ₹7,500/day, or hotel opts) → 18% with ITC.",
+      "billing_specifics": [
+        "KOT (kitchen order ticket) per course → consolidated bill at settlement",
+        "Header: table no., covers/pax, captain/steward, server, bill time",
+        "Lines: item, portion (half/full), qty, rate, amount; NC (no-charge) KOTs for complimentary",
+        "Service charge only if voluntary (CCPA guidelines 2022); GST 5% on food + any service charge",
+        "Liquor on separate bill under state VAT (outside GST)",
+        "FSSAI licence no. on bill; GSTIN; SAC 9963/996331"
+      ]
+    },
+    {
+      "id": "vert.food_beverage_restaurants.qsr_chain",
+      "name": "QSR / casual-dining chains and franchises",
+      "notes": "POS-driven (Petpooja, Posist, Rista, Restroworks), combo pricing, loyalty, coupon codes, tax-inclusive menu prices back-calculated.",
+      "billing_specifics": [
+        "MRP-style tax-inclusive pricing; taxable = price/1.05",
+        "Combo/meal deals, BOGO, app coupons",
+        "Dynamic B2C QR on invoice if AATO > ₹500 cr",
+        "Franchise royalty (18%) is B2B between franchisee and franchisor — never on customer bill"
+      ]
+    },
+    {
+      "id": "vert.food_beverage_restaurants.cloud_kitchen_aggregator",
+      "name": "Cloud kitchens & aggregator (Swiggy/Zomato/ONDC) orders",
+      "notes": "For restaurant services supplied through an e-commerce operator, the ECO pays GST under sec 9(5); the restaurant does not charge GST on those orders but files them as ECO supplies. ECO invoices restaurant for commission/ads/PG at 18%.",
+      "billing_specifics": [
+        "Customer invoice issued by ECO on behalf of restaurant with restaurant GSTIN/FSSAI",
+        "Packaging/container charges part of restaurant supply",
+        "Weekly payout statement: order value − commission − PG fee − ads − GST on fees − TDS 194O (0.1%) ± adjustments",
+        "No GST TCS (sec 52) on 9(5) supplies"
+      ]
+    },
+    {
+      "id": "vert.food_beverage_restaurants.dhaba_nano_eatery",
+      "name": "Dhaba, roadside eatery, mess, tiffin centre, pice hotel, chai/juice stall",
+      "notes": "Mostly below registration threshold; hand-written chitthi/parchi or verbal bill; per-plate/thali pricing; truck drivers on khata.",
+      "billing_specifics": [
+        "Chitthi with item tally (e.g. 'roti 8, dal 1, sabzi 1, chai 3'), total only",
+        "Half/full plate pricing; unlimited thali",
+        "Monthly mess/tiffin subscription (per meal × days − absent days)",
+        "No GST, no FSSAI number often; UPI QR payment"
+      ]
+    },
+    {
+      "id": "vert.food_beverage_restaurants.sweet_shop_bakery",
+      "name": "Sweet shops (mithai/namkeen), bakeries, farsan, ice-cream parlours",
+      "notes": "Mostly goods by weight (per kg) at 5% (sweets, namkeen, cakes, ice cream after GST 2.0); bread/roti/khakhra 0%; if seating and served, restaurant service at 5%.",
+      "billing_specifics": [
+        "Per-kg rate × net weight (box tare excluded under Legal Metrology)",
+        "Box/packing charged separately or included",
+        "Best-before date for loose sweets on tray display (FSSAI direction 2020)",
+        "Festival gift-box orders (Diwali) — B2B corporate invoices"
+      ]
+    },
+    {
+      "id": "vert.food_beverage_restaurants.catering_events",
+      "name": "Outdoor/indoor catering — weddings, events, corporate",
+      "notes": "Per-plate pricing with guaranteed minimum pax; staff, live counters, crockery, transport; advances 25–50%.",
+      "billing_specifics": [
+        "Quotation → booking with advance → final bill on actual plates (≥ guaranteed)",
+        "Composite supply of outdoor catering: 5% no ITC; 18% with ITC if at specified premises (verify)",
+        "TDS 194C when payer is company/firm"
+      ]
+    },
+    {
+      "id": "vert.food_beverage_restaurants.canteen_institutional",
+      "name": "Industrial/office canteens, school/college messes, hospital & railway catering",
+      "notes": "Contract canteen operator bills employer monthly (meals × rate), employer may recover from employees; supply to educational institutions up to higher secondary exempt.",
+      "billing_specifics": [
+        "Monthly invoice: meal counts by type (breakfast/lunch/dinner/tea) × rate",
+        "Employer subsidy vs employee recovery split",
+        "Meal vouchers (Pluxee/Sodexo, Zeta) as payment mode",
+        "Canteen services 5% (verify); ITC blocked for employer except where statutorily obligated (Factories Act canteen)"
+      ]
+    },
+    {
+      "id": "vert.food_beverage_restaurants.food_court_cinema_airport",
+      "name": "Food courts, cinema F&B, airport/railway outlets",
+      "notes": "Prepaid card food courts; cinema F&B independent of ticket at restaurant rate; airports sell packaged goods sometimes above MRP via service model.",
+      "billing_specifics": [
+        "Food court card recharge (deposit) vs consumption",
+        "Cinema F&B bundled with ticket — composite supply at ticket rate (verify)",
+        "Railway/IRCTC menu price lists fixed"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.retailer",
+    "role.service_provider",
+    "role.franchisee",
+    "role.franchisor",
+    "role.manufacturer",
+    "role.contractor",
+    "role.institutional_supplier",
+    "role.ecommerce_operator"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.b2c_retail",
+    "chan.marketplace",
+    "chan.quick_commerce",
+    "chan.d2c_website",
+    "chan.tele_order",
+    "chan.institutional",
+    "chan.horeca",
+    "chan.subscription",
+    "chan.b2b_credit",
+    "chan.csd_canteen"
+  ],
+  "hsn_sac": [
+    {
+      "code": "SAC 996331",
+      "description": "Restaurant, café, eating facility services incl. takeaway and door delivery (not in specified premises)",
+      "gst_rate_pct": 5,
+      "notes": "No ITC. Composition restaurants: 5% (2.5+2.5) on turnover, bill of supply.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "SAC 996332",
+      "description": "Restaurant services in hotels/specified premises (any unit value of supply > ₹7,500/day in preceding FY, or declared)",
+      "gst_rate_pct": 18,
+      "notes": "With ITC. 'Specified premises' test from 1 Apr 2025 uses preceding-FY value of supply / declaration (verify mechanics).",
+      "confidence": "verify"
+    },
+    {
+      "code": "SAC 996333",
+      "description": "Canteen services",
+      "gst_rate_pct": 5,
+      "notes": "Supply to educational institutions (pre-school to higher secondary) exempt.",
+      "confidence": "verify"
+    },
+    {
+      "code": "SAC 996334",
+      "description": "Outdoor/event catering (marriage halls, exhibitions, functions)",
+      "gst_rate_pct": 5,
+      "notes": "5% no ITC; 18% with ITC when at specified premises (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "SAC 996335/996336",
+      "description": "Catering in trains/flights; supply to transport operators",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "SAC 996337",
+      "description": "Other contract food services (corporate cafeterias)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2106 90",
+      "description": "Indian sweets (mithai), namkeen, bhujia, mixtures (sold as goods)",
+      "gst_rate_pct": 5,
+      "notes": "Namkeen moved 12%→5% under GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1905 90 10",
+      "description": "Bread (not pizza bread exceptions)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1905 / 2106",
+      "description": "Roti, chapati, paratha, parotta, khakhra, pizza bread",
+      "gst_rate_pct": 0,
+      "notes": "Made 0% under GST 2.0 (verify list for paratha/parotta).",
+      "confidence": "verify"
+    },
+    {
+      "code": "1905 90",
+      "description": "Cakes, pastries, biscuits, rusks",
+      "gst_rate_pct": 5,
+      "notes": "Reduced to 5% under GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1806",
+      "description": "Chocolates, cocoa products",
+      "gst_rate_pct": 5,
+      "notes": "18%→5% under GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2105",
+      "description": "Ice cream",
+      "gst_rate_pct": 5,
+      "notes": "18%→5% under GST 2.0; ice-cream parlours selling pre-made ice cream = supply of goods, not restaurant service (CBIC circular 2021 — verify number).",
+      "confidence": "verify"
+    },
+    {
+      "code": "2202 10",
+      "description": "Aerated/sugar-added waters (cola, soda with sugar), caffeinated beverages",
+      "gst_rate_pct": 40,
+      "notes": "Demerit rate from 22 Sep 2025; earlier 28% + 12% cess.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2202 99",
+      "description": "Non-aerated beverages, fruit drinks, plant-based milk drinks",
+      "gst_rate_pct": 5,
+      "notes": "Verify rate per beverage type (fruit-pulp drinks 5%).",
+      "confidence": "verify"
+    },
+    {
+      "code": "2201",
+      "description": "Packaged drinking water",
+      "gst_rate_pct": 5,
+      "notes": "18%→5% under GST 2.0 (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "0902 / 0901 / 2101",
+      "description": "Tea, coffee (packaged), instant coffee",
+      "gst_rate_pct": 5,
+      "notes": "Instant coffee/extracts 18%→5% under GST 2.0 (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "2208 / 2203 / 2204",
+      "description": "Alcoholic liquor for human consumption (beer, wine, spirits)",
+      "gst_rate_pct": 0,
+      "notes": "Outside GST — state excise + state VAT/sales tax; bill separately.",
+      "confidence": "statutory"
+    }
+  ],
+  "billing_models": [
+    "bm.per_piece",
+    "bm.per_head",
+    "bm.package",
+    "bm.weight_based",
+    "bm.mrp_based",
+    "bm.subscription",
+    "bm.running_account",
+    "bm.contract_rate",
+    "bm.commission",
+    "bm.prepaid_recharge"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.food_beverage_restaurants.bill_no",
+      "name": "Bill / invoice number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "bill no",
+          "inv no",
+          "receipt no",
+          "B.No"
+        ],
+        "hi_latn": [
+          "bill sankhya"
+        ]
+      },
+      "validation": "≤16 chars, unique per FY (if registered)"
+    },
+    {
+      "id": "fld.food_beverage_restaurants.kot_no",
+      "name": "KOT number(s)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "KOT",
+          "K.O.T.",
+          "order no",
+          "token no",
+          "BOT"
+        ],
+        "hi_latn": [
+          "order parchi"
+        ],
+        "ta_latn": [
+          "token"
+        ]
+      },
+      "validation": "BOT = bar order ticket (liquor)"
+    },
+    {
+      "id": "fld.food_beverage_restaurants.table_no",
+      "name": "Table number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "table",
+          "tbl",
+          "T-",
+          "table no"
+        ],
+        "hi_latn": [
+          "mez",
+          "table"
+        ],
+        "ta_latn": [
+          "mesai"
+        ],
+        "bn_latn": [
+          "table"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.covers",
+      "name": "Covers / pax",
+      "type": "quantity",
+      "unit": "unit.cover",
+      "required": false,
+      "aliases": {
+        "en": [
+          "covers",
+          "pax",
+          "guests",
+          "persons",
+          "PAX"
+        ],
+        "hi_latn": [
+          "vyakti",
+          "log"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.steward",
+      "name": "Captain / steward / server",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "captain",
+          "steward",
+          "server",
+          "waiter",
+          "cashier"
+        ],
+        "hi_latn": [
+          "waiter",
+          "baira",
+          "bearer"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.order_type",
+      "name": "Order type",
+      "type": "enum",
+      "enum": [
+        "dine_in",
+        "takeaway",
+        "own_delivery",
+        "aggregator",
+        "room_service",
+        "catering"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "dine in",
+          "takeaway",
+          "parcel",
+          "delivery",
+          "online order"
+        ],
+        "hi_latn": [
+          "parcel",
+          "packing"
+        ],
+        "ta_latn": [
+          "parcel"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.aggregator_name",
+      "name": "Aggregator / ECO",
+      "type": "enum",
+      "enum": [
+        "Swiggy",
+        "Zomato",
+        "ONDC",
+        "Magicpin",
+        "other"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Swiggy",
+          "Zomato",
+          "ONDC",
+          "Magicpin",
+          "EatSure"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.aggregator_order_id",
+      "name": "Aggregator order ID",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "order ID",
+          "Zomato order",
+          "Swiggy order no"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.fssai_no",
+      "name": "FSSAI licence / registration no.",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "FSSAI",
+          "FSSAI Lic",
+          "FSSAI No",
+          "Food Lic"
+        ]
+      },
+      "validation": "14 digits; mandatory on bills from 1 Oct 2021 (FSSAI direction — verify)"
+    },
+    {
+      "id": "fld.food_beverage_restaurants.gstin",
+      "name": "Restaurant GSTIN",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "GST No"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.outlet_code",
+      "name": "Outlet / store code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "store",
+          "outlet",
+          "branch"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.specified_premises",
+      "name": "Specified premises flag (hotel > ₹7,500)",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "hotel restaurant",
+          "specified premises"
+        ]
+      },
+      "validation": "true → 18% with ITC"
+    },
+    {
+      "id": "fld.food_beverage_restaurants.composition_flag",
+      "name": "Composition taxpayer legend",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "composition taxable person",
+          "not eligible to collect tax"
+        ]
+      },
+      "validation": "bill of supply, no GST shown"
+    },
+    {
+      "id": "fld.food_beverage_restaurants.event_date_venue",
+      "name": "Event date and venue (catering)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "function date",
+          "venue",
+          "event"
+        ],
+        "hi_latn": [
+          "karyakram",
+          "shaadi",
+          "vivah sthal"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.guaranteed_pax",
+      "name": "Guaranteed / minimum plates",
+      "type": "quantity",
+      "unit": "unit.cover",
+      "required": false,
+      "aliases": {
+        "en": [
+          "guaranteed pax",
+          "minimum plates",
+          "MG"
+        ],
+        "hi_latn": [
+          "kam se kam plate"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.room_no",
+      "name": "Room number (charge to room)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "room no",
+          "room charge",
+          "post to room"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.customer_gstin",
+      "name": "Customer GSTIN (B2B / corporate)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "customer GSTIN",
+          "company GST"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.bill_time",
+      "name": "Bill date & time",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "date",
+          "time",
+          "dt"
+        ]
+      }
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.food_beverage_restaurants.item_name",
+      "name": "Menu item",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "item",
+          "particulars",
+          "description",
+          "dish"
+        ],
+        "hi_latn": [
+          "vivran",
+          "saman"
+        ],
+        "ta_latn": [
+          "porul"
+        ],
+        "te_latn": [
+          "vivaram"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.item_code",
+      "name": "Item / PLU code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "code",
+          "PLU",
+          "SKU"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.qty",
+      "name": "Quantity",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty",
+          "nos",
+          "Q"
+        ],
+        "hi_latn": [
+          "matra",
+          "nag"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.portion",
+      "name": "Portion size",
+      "type": "enum",
+      "enum": [
+        "quarter",
+        "half",
+        "full",
+        "single",
+        "double",
+        "regular",
+        "medium",
+        "large"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "half",
+          "full",
+          "quarter",
+          "regular",
+          "large",
+          "plate"
+        ],
+        "hi_latn": [
+          "half",
+          "full",
+          "aadha",
+          "poora",
+          "quarter"
+        ],
+        "pa_latn": [
+          "adhi",
+          "poori"
+        ],
+        "ta_latn": [
+          "arai",
+          "muzhu"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.unit_price",
+      "name": "Rate",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "price",
+          "MRP",
+          "unit price"
+        ],
+        "hi_latn": [
+          "dam",
+          "rate",
+          "keemat"
+        ],
+        "bn_latn": [
+          "dam"
+        ],
+        "ta_latn": [
+          "vilai"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.amount",
+      "name": "Amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "amt",
+          "value",
+          "total"
+        ]
+      },
+      "validation": "qty × rate (±₹0.01)"
+    },
+    {
+      "id": "fld.food_beverage_restaurants.veg_flag",
+      "name": "Veg / non-veg / egg",
+      "type": "enum",
+      "enum": [
+        "veg",
+        "non_veg",
+        "egg",
+        "jain",
+        "vegan"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "veg",
+          "non-veg",
+          "egg",
+          "jain"
+        ],
+        "hi_latn": [
+          "shakahari",
+          "mansahari"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.category",
+      "name": "Item category",
+      "type": "enum",
+      "enum": [
+        "food",
+        "non_alc_beverage",
+        "aerated_mrp",
+        "liquor",
+        "dessert",
+        "packaged_goods",
+        "merchandise"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "food",
+          "beverage",
+          "bar",
+          "dessert",
+          "tobacco"
+        ]
+      },
+      "validation": "liquor → VAT bill; aerated MRP sealed → goods 40% if sold separately"
+    },
+    {
+      "id": "fld.food_beverage_restaurants.modifiers",
+      "name": "Add-ons / modifiers",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "add on",
+          "extra cheese",
+          "extra butter",
+          "less spicy",
+          "toppings"
+        ],
+        "hi_latn": [
+          "extra makkhan",
+          "tadka"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.course",
+      "name": "Course",
+      "type": "enum",
+      "enum": [
+        "soup",
+        "starter",
+        "main",
+        "bread",
+        "rice",
+        "dessert",
+        "beverage"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "starter",
+          "main course",
+          "dessert",
+          "soup"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.kot_ref",
+      "name": "KOT reference on line",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "KOT no",
+          "order ref"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.nc_flag",
+      "name": "No-charge / complimentary",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "NC",
+          "comp",
+          "complimentary",
+          "on house",
+          "FOC"
+        ],
+        "hi_latn": [
+          "muft"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.line_discount",
+      "name": "Line discount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "disc",
+          "discount",
+          "offer"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "enum": [
+        "0",
+        "5",
+        "18",
+        "40"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST%",
+          "tax%",
+          "CGST 2.5%",
+          "SGST 2.5%"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.sac_hsn",
+      "name": "SAC / HSN",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SAC",
+          "HSN",
+          "996331"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.tax_type",
+      "name": "Tax regime of line",
+      "type": "enum",
+      "enum": [
+        "gst",
+        "vat_liquor",
+        "exempt",
+        "non_taxable"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST",
+          "VAT"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.net_weight_kg",
+      "name": "Net weight (sweets, namkeen)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "net wt",
+          "kg",
+          "gm",
+          "weight"
+        ],
+        "hi_latn": [
+          "vajan",
+          "wazan",
+          "tol"
+        ],
+        "gu_latn": [
+          "vajan"
+        ],
+        "mr_latn": [
+          "vajan"
+        ],
+        "bn_latn": [
+          "ojon"
+        ],
+        "ta_latn": [
+          "edai"
+        ],
+        "te_latn": [
+          "baruvu"
+        ],
+        "kn_latn": [
+          "tooka"
+        ]
+      },
+      "validation": "must exclude box/tray tare (Legal Metrology)"
+    },
+    {
+      "id": "fld.food_beverage_restaurants.box_tare_g",
+      "name": "Box / tray tare weight",
+      "type": "quantity",
+      "unit": "unit.gram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "box wt",
+          "tare",
+          "dabba"
+        ],
+        "hi_latn": [
+          "dabba",
+          "dibba"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.plates",
+      "name": "Plates (catering/thali)",
+      "type": "quantity",
+      "unit": "unit.cover",
+      "required": false,
+      "aliases": {
+        "en": [
+          "plates",
+          "pax",
+          "thali"
+        ],
+        "hi_latn": [
+          "plate",
+          "thali"
+        ],
+        "ta_latn": [
+          "ilai",
+          "saapadu"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.per_plate_rate",
+      "name": "Rate per plate",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "per plate",
+          "per head",
+          "per cover",
+          "per pax"
+        ],
+        "hi_latn": [
+          "prati plate"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.peg_ml",
+      "name": "Peg / pour size (liquor)",
+      "type": "quantity",
+      "unit": "unit.millilitre",
+      "enum": [
+        "30",
+        "60",
+        "90",
+        "180",
+        "330",
+        "500",
+        "650",
+        "750"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "30 ml",
+          "60 ml",
+          "peg",
+          "small",
+          "large",
+          "pint",
+          "pitcher"
+        ],
+        "hi_latn": [
+          "peg",
+          "patiala"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.bottle_mrp",
+      "name": "Printed MRP (sealed bottle/can)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MRP",
+          "bottle price"
+        ]
+      },
+      "validation": "above-MRP sale allowed when served on premises (SC 2018 FHRAI ruling — verify)"
+    },
+    {
+      "id": "fld.food_beverage_restaurants.served_time",
+      "name": "Served / KOT time",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "time",
+          "KOT time"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.hsn_goods",
+      "name": "HSN of goods (sweets/bakery)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HSN"
+        ]
+      }
+    },
+    {
+      "id": "fld.food_beverage_restaurants.taxable_value",
+      "name": "Taxable value of line",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "taxable",
+          "value before tax",
+          "net"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.food_beverage_restaurants.food_value",
+      "name": "Food & non-alcoholic beverage value (menu items)",
+      "kind": "base_value",
+      "description": "Σ qty × menu rate for food/non-alcoholic items; core consideration for restaurant service.",
+      "aliases": {
+        "en": [
+          "food",
+          "sub total",
+          "subtotal",
+          "item total",
+          "food amount",
+          "F&B"
+        ],
+        "hi": [
+          "भोजन",
+          "खाना"
+        ],
+        "hi_latn": [
+          "khana",
+          "bhojan",
+          "nashta",
+          "thali"
+        ],
+        "pa_latn": [
+          "khana",
+          "parshada"
+        ],
+        "gu_latn": [
+          "jaman",
+          "nasto",
+          "thali"
+        ],
+        "mr_latn": [
+          "jevan",
+          "nashta"
+        ],
+        "ta_latn": [
+          "saapadu",
+          "unavu",
+          "meals",
+          "tiffin"
+        ],
+        "te_latn": [
+          "bhojanam",
+          "tiffin",
+          "meals",
+          "bhojanalu"
+        ],
+        "kn_latn": [
+          "oota",
+          "tindi"
+        ],
+        "ml_latn": [
+          "oonu",
+          "bhakshanam",
+          "meals"
+        ],
+        "bn_latn": [
+          "khabar",
+          "bhaat",
+          "thali"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "subtotal",
+          "food",
+          "sub total",
+          "item total"
+        ],
+        "regex": [
+          "(?i)sub\\s*-?\\s*total",
+          "(?i)food\\s*(amt|amount|total)"
+        ],
+        "co_occurs_with": [
+          "fld.food_beverage_restaurants.kot_no",
+          "fld.food_beverage_restaurants.table_no",
+          "fld.food_beverage_restaurants.covers"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "formula": "Σ qty × rate − line discounts",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996331",
+        "itc": "not_available",
+        "notes": "Restaurant service 5% w/o ITC; 18% with ITC in specified premises.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.service_provider",
+          "role.franchisee"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales — Food",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.thali_buffet_per_cover",
+      "name": "Thali / buffet / unlimited meals per cover",
+      "kind": "base_value",
+      "description": "Fixed price per person/plate (unlimited meals, buffet, thali).",
+      "aliases": {
+        "en": [
+          "buffet",
+          "thali",
+          "unlimited meals",
+          "per cover",
+          "per head"
+        ],
+        "hi_latn": [
+          "thali",
+          "bhojan thali"
+        ],
+        "gu_latn": [
+          "gujarati thali"
+        ],
+        "ta_latn": [
+          "full meals",
+          "ilai saapadu",
+          "unlimited meals"
+        ],
+        "te_latn": [
+          "full meals",
+          "bhojanam"
+        ],
+        "kn_latn": [
+          "oota",
+          "full meals"
+        ],
+        "bn_latn": [
+          "thali",
+          "pice hotel"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "buffet",
+          "thali",
+          "unlimited",
+          "per head"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "covers × rate_per_cover (child rate separate)",
+        "basis": "fld.food_beverage_restaurants.covers",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996331",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.beverage_value",
+      "name": "Non-alcoholic beverages (tea, coffee, juice, mocktail)",
+      "kind": "base_value",
+      "description": "Prepared beverages served — part of restaurant service at the same rate.",
+      "aliases": {
+        "en": [
+          "beverages",
+          "tea",
+          "coffee",
+          "juice",
+          "mocktail",
+          "shake",
+          "lassi"
+        ],
+        "hi_latn": [
+          "chai",
+          "chay",
+          "coffee",
+          "nimbu pani",
+          "lassi",
+          "shikanji"
+        ],
+        "ta_latn": [
+          "tea",
+          "kaapi",
+          "filter kaapi"
+        ],
+        "te_latn": [
+          "tea",
+          "coffee",
+          "chai"
+        ],
+        "kn_latn": [
+          "coffee",
+          "kaapi",
+          "by two"
+        ],
+        "bn_latn": [
+          "cha",
+          "lebu cha"
+        ],
+        "gu_latn": [
+          "chaa",
+          "cha"
+        ],
+        "mr_latn": [
+          "chaha",
+          "cutting"
+        ],
+        "ml_latn": [
+          "chaya",
+          "kaapi"
+        ],
+        "pa_latn": [
+          "chaah",
+          "lassi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tea",
+          "coffee",
+          "chai",
+          "juice",
+          "mocktail"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.aerated_mrp_goods",
+      "name": "Sealed aerated drinks / packaged goods sold at MRP",
+      "kind": "base_value",
+      "description": "Sealed cans/bottles (cola, energy drinks), packaged water, chips sold over counter. If sold as separate goods: own HSN rate (aerated 40%, water 5%); if served as part of meal: restaurant service rate (AAR views differ).",
+      "aliases": {
+        "en": [
+          "soft drink",
+          "cold drink",
+          "coke",
+          "pepsi",
+          "mineral water",
+          "bisleri",
+          "can",
+          "MRP"
+        ],
+        "hi_latn": [
+          "thanda",
+          "cold drink",
+          "botal",
+          "pani ki botal"
+        ],
+        "ta_latn": [
+          "cool drinks"
+        ],
+        "te_latn": [
+          "cool drink"
+        ],
+        "kn_latn": [
+          "cool drinks"
+        ],
+        "bn_latn": [
+          "thanda"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cold drink",
+          "soft drink",
+          "mineral water",
+          "MRP"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "qty × MRP (tax-inclusive) → taxable = MRP / (1 + rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 40,
+        "hsn_sac": "2202 10",
+        "notes": "Composite vs mixed supply question; many POS tax at restaurant 5% when served at table — risk area (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.packing_charges",
+      "name": "Packing / parcel / container charges",
+      "kind": "charge",
+      "description": "Containers, bags, cutlery charged for takeaway or delivery; part of composite restaurant supply.",
+      "aliases": {
+        "en": [
+          "packing",
+          "packaging",
+          "parcel charges",
+          "container charges",
+          "takeaway charges"
+        ],
+        "hi_latn": [
+          "packing",
+          "parcel kharcha",
+          "dabba"
+        ],
+        "ta_latn": [
+          "parcel charge",
+          "packing"
+        ],
+        "te_latn": [
+          "parcel"
+        ],
+        "kn_latn": [
+          "parcel"
+        ],
+        "bn_latn": [
+          "packing"
+        ],
+        "mr_latn": [
+          "parcel"
+        ],
+        "gu_latn": [
+          "parcel"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "packing",
+          "parcel",
+          "container"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "containers × rate or flat per order",
+        "typical_range": {
+          "INR_per_order": [
+            10,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "Same rate as restaurant service; CCPA/consumer forums have penalised charging for carry bags without disclosure.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.service_charge_voluntary",
+      "name": "Service charge (voluntary)",
+      "kind": "charge",
+      "description": "Percentage added to bill for service. CCPA guidelines (4 Jul 2022) bar levying it automatically or by default or under another name; customer may refuse. Delhi HC upheld the guidelines (2025 — verify appeal status). If collected, part of taxable value.",
+      "aliases": {
+        "en": [
+          "service charge",
+          "S.C.",
+          "SC",
+          "service chg",
+          "staff welfare",
+          "service fee"
+        ],
+        "hi_latn": [
+          "seva shulk",
+          "service charge"
+        ],
+        "ta_latn": [
+          "service charge"
+        ],
+        "bn_latn": [
+          "service charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "service charge",
+          "S.C."
+        ],
+        "regex": [
+          "(?i)\\bs\\.?\\s*c\\.?\\s*@?\\s*\\d+(\\.\\d+)?\\s*%",
+          "(?i)service\\s*ch(ar)?ge?s?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "food_subtotal × sc_pct (commonly 5–10%)",
+        "typical_range": {
+          "pct": [
+            5,
+            10
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "Taxable at the restaurant rate when charged (forms part of value under sec 15).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "Service charge @5%",
+        "S.C. (optional)",
+        "staff contribution"
+      ],
+      "edge_cases": [
+        "Renamed charges like 'staff welfare fund' are covered by the CCPA ban.",
+        "Customer may request removal; bill reprinted without it — detect two bills for same KOT."
+      ]
+    },
+    {
+      "id": "chg.food_beverage_restaurants.tips_gratuity",
+      "name": "Tips (voluntary, to staff)",
+      "kind": "payment",
+      "description": "Tip added on card/UPI slip or POS tip line; passed to staff.",
+      "aliases": {
+        "en": [
+          "tip",
+          "tips",
+          "gratuity",
+          "TIP"
+        ],
+        "hi_latn": [
+          "baksheesh",
+          "inam",
+          "tip"
+        ],
+        "ur_latn": [
+          "bakhshish"
+        ],
+        "ta_latn": [
+          "tip"
+        ],
+        "bn_latn": [
+          "bakshish"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tip",
+          "tips",
+          "gratuity"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "customer-entered amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Voluntary tips passed wholly to staff generally not consideration for supply (verify); if retained by restaurant, taxable.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.cover_charge_entry",
+      "name": "Cover charge / entry fee (redeemable against F&B)",
+      "kind": "charge",
+      "description": "Club/lounge entry fee adjustable against consumption; non-redeemable portion is entry/admission.",
+      "aliases": {
+        "en": [
+          "cover charge",
+          "entry",
+          "stag entry",
+          "couple entry"
+        ],
+        "hi_latn": [
+          "entry"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cover charge",
+          "entry",
+          "stag"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "persons × cover_charge; adjust redeemable part against F&B",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Redeemable cover = advance for restaurant service; non-redeemable entry to club/event may be 18% and attract local entertainment tax (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.minimum_billing",
+      "name": "Minimum billing / minimum guarantee shortfall",
+      "kind": "charge",
+      "description": "Private dining/party bookings with minimum spend; shortfall billed.",
+      "aliases": {
+        "en": [
+          "minimum billing",
+          "minimum spend",
+          "MG shortfall",
+          "minimum guarantee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "minimum billing",
+          "minimum spend"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.minimum_charge"
+        ],
+        "formula": "max(0, minimum − actual_consumption)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.delivery_charge_own",
+      "name": "Delivery charge (own delivery)",
+      "kind": "charge",
+      "description": "Restaurant's own delivery boys; composite with restaurant supply.",
+      "aliases": {
+        "en": [
+          "delivery",
+          "delivery charges",
+          "home delivery"
+        ],
+        "hi_latn": [
+          "delivery",
+          "ghar pahunch"
+        ],
+        "ta_latn": [
+          "delivery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "delivery charge",
+          "home delivery"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_distance"
+        ],
+        "formula": "flat or slab by distance",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.corkage",
+      "name": "Corkage charge",
+      "kind": "charge",
+      "description": "Charge for serving customer's own wine/liquor (where permitted).",
+      "aliases": {
+        "en": [
+          "corkage",
+          "BYOB charge",
+          "glass charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "corkage",
+          "BYOB"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "bottles × corkage",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Service (not liquor sale) → GST at restaurant rate (verify); state excise may prohibit BYOB in licensed bars.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.cake_cutting_fee",
+      "name": "Cake cutting / outside food fee",
+      "kind": "charge",
+      "description": "Fee for cutting cake brought by customer, or for outside food.",
+      "aliases": {
+        "en": [
+          "cake cutting",
+          "outside cake",
+          "plating charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cake cutting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per cake",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.live_counter",
+      "name": "Live counter / special counter (catering)",
+      "kind": "charge",
+      "description": "Chaat, jalebi, dosa, pasta live stations with chef, per counter or per plate add-on.",
+      "aliases": {
+        "en": [
+          "live counter",
+          "live station",
+          "chaat counter"
+        ],
+        "hi_latn": [
+          "live counter",
+          "chaat counter",
+          "jalebi counter"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "live counter",
+          "live station"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "counters × rate or plates × add-on",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.per_plate_catering",
+      "name": "Catering per plate value",
+      "kind": "base_value",
+      "description": "Plates served × per-plate rate; billed on max(actual, guaranteed).",
+      "aliases": {
+        "en": [
+          "per plate",
+          "plates",
+          "catering charges",
+          "pax"
+        ],
+        "hi_latn": [
+          "plate rate",
+          "prati plate",
+          "bhoj"
+        ],
+        "gu_latn": [
+          "jamanvar",
+          "plate"
+        ],
+        "mr_latn": [
+          "pangat",
+          "plate"
+        ],
+        "ta_latn": [
+          "kalyana saapadu",
+          "ilai"
+        ],
+        "te_latn": [
+          "vindu",
+          "plate"
+        ],
+        "kn_latn": [
+          "oota plate"
+        ],
+        "bn_latn": [
+          "plate",
+          "bhoj"
+        ],
+        "pa_latn": [
+          "plate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per plate",
+          "plates",
+          "catering",
+          "guaranteed"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(actual_plates, guaranteed_pax) × per_plate_rate",
+        "basis": "fld.food_beverage_restaurants.plates",
+        "typical_range": {
+          "INR_per_plate": [
+            250,
+            3500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996334",
+        "itc": "not_available",
+        "notes": "Outdoor catering 5% no ITC; 18% with ITC at specified premises (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.extra_plates",
+      "name": "Extra plates over guarantee",
+      "kind": "charge",
+      "description": "Plates beyond guaranteed number at same or reduced rate.",
+      "aliases": {
+        "en": [
+          "extra plates",
+          "additional pax"
+        ],
+        "hi_latn": [
+          "extra plate",
+          "upar ki plate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "extra plates"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "(actual − guaranteed) × rate_extra",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.service_staff_charges",
+      "name": "Service staff / waiter charges (catering)",
+      "kind": "charge",
+      "description": "Waiters, helpers, chefs supplied for event at per-person rate.",
+      "aliases": {
+        "en": [
+          "service staff",
+          "waiters",
+          "boys charge",
+          "labour"
+        ],
+        "hi_latn": [
+          "waiter",
+          "ladke",
+          "majdoor",
+          "halwai"
+        ],
+        "gu_latn": [
+          "maharaj",
+          "piraswa wala"
+        ],
+        "mr_latn": [
+          "vadhpi"
+        ],
+        "ta_latn": [
+          "parimaaruvor"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "service staff",
+          "waiters",
+          "halwai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "staff × rate_per_staff",
+        "typical_range": {
+          "INR_per_person": [
+            500,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.crockery_rental",
+      "name": "Crockery / cutlery / buffet set-up rental",
+      "kind": "charge",
+      "description": "Silverware, chafing dishes, tables, counters rented with catering.",
+      "aliases": {
+        "en": [
+          "crockery",
+          "cutlery",
+          "chafing dish",
+          "buffet setup"
+        ],
+        "hi_latn": [
+          "bartan",
+          "crockery"
+        ],
+        "ta_latn": [
+          "paathiram"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "crockery",
+          "cutlery"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "flat or per plate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.fuel_gas_charge",
+      "name": "Fuel / gas / bhatti charges",
+      "kind": "charge",
+      "description": "LPG cylinders, coal for tandoor/bhatti at event.",
+      "aliases": {
+        "en": [
+          "gas",
+          "fuel",
+          "cylinder"
+        ],
+        "hi_latn": [
+          "bhatti",
+          "gas",
+          "koyla",
+          "lakdi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gas charges",
+          "bhatti"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.flat"
+        ],
+        "formula": "cylinders × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.transport_catering",
+      "name": "Transport / vehicle (catering)",
+      "kind": "charge",
+      "description": "Food and equipment transport to venue.",
+      "aliases": {
+        "en": [
+          "transport",
+          "vehicle",
+          "tempo"
+        ],
+        "hi_latn": [
+          "gaadi bhada",
+          "tempo"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transport",
+          "tempo"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_distance"
+        ],
+        "formula": "flat or per km",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.catering_advance",
+      "name": "Booking advance (catering/party)",
+      "kind": "advance",
+      "description": "Advance on booking, adjusted in final bill; GST payable on advance for services at receipt.",
+      "aliases": {
+        "en": [
+          "advance",
+          "booking amount",
+          "token"
+        ],
+        "hi_latn": [
+          "advance",
+          "bayana",
+          "peshgi"
+        ],
+        "gu_latn": [
+          "upad",
+          "bano"
+        ],
+        "ta_latn": [
+          "munpanam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "booking"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "commonly 25–50% of estimate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.cancellation_forfeit",
+      "name": "Cancellation / advance forfeiture",
+      "kind": "charge",
+      "description": "Retained advance on cancellation of booking/party.",
+      "aliases": {
+        "en": [
+          "cancellation",
+          "forfeited",
+          "retention"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cancellation",
+          "forfeit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "per policy",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Forfeiture for cancellation treated as consideration for tolerating an act; CBIC liquidated-damages circular (2024) clarified many forfeitures are not taxable — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.breakage_damage",
+      "name": "Breakage / damage charge",
+      "kind": "charge",
+      "description": "Glassware/crockery broken by guest.",
+      "aliases": {
+        "en": [
+          "breakage",
+          "damage"
+        ],
+        "hi_latn": [
+          "toot phoot"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "breakage",
+          "damage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual cost",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.valet_parking",
+      "name": "Valet parking",
+      "kind": "charge",
+      "description": "Valet service fee (often separate service by agency).",
+      "aliases": {
+        "en": [
+          "valet",
+          "parking"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "valet",
+          "parking"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.happy_hour_discount",
+      "name": "Happy hours / combo / BOGO discount",
+      "kind": "discount",
+      "description": "Time-bound price cuts, 1+1 offers, combos; reduce taxable value if on invoice.",
+      "aliases": {
+        "en": [
+          "happy hours",
+          "1+1",
+          "BOGO",
+          "combo discount",
+          "flat off"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "happy hours",
+          "1+1",
+          "BOGO",
+          "combo"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.flat"
+        ],
+        "formula": "per offer rule",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.restaurant_funded_discount",
+      "name": "Restaurant-funded promo discount (aggregator)",
+      "kind": "discount",
+      "description": "Discount funded by restaurant on aggregator (e.g. '50% off up to ₹100'); reduces order value and commission base.",
+      "aliases": {
+        "en": [
+          "restaurant discount",
+          "merchant funded",
+          "promo",
+          "offer by restaurant"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "merchant discount",
+          "promo"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal",
+          "calc.flat"
+        ],
+        "formula": "min(pct × subtotal, cap)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.platform_funded_discount",
+      "name": "Platform-funded discount (Zomato/Swiggy/Dineout/EazyDiner)",
+      "kind": "discount",
+      "description": "Discount borne by the platform — restaurant's value is undiscounted; platform pays difference.",
+      "aliases": {
+        "en": [
+          "platform discount",
+          "Zomato Gold",
+          "Swiggy One",
+          "Dineout discount",
+          "bank offer"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "Gold",
+          "Swiggy One",
+          "Dineout",
+          "EazyDiner"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "per platform",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Third-party-funded discount is not a reduction of the restaurant's taxable value (verify treatment per arrangement).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.complimentary_nc",
+      "name": "Complimentary / NC (no charge) items",
+      "kind": "discount",
+      "description": "Items served free (owner's guest, compensation, staff meal) via NC KOT.",
+      "aliases": {
+        "en": [
+          "NC",
+          "complimentary",
+          "comp",
+          "on the house",
+          "FOC"
+        ],
+        "hi_latn": [
+          "muft",
+          "free"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "NC",
+          "complimentary",
+          "on house"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "100% of line",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Free supply — no GST on consideration; ITC not relevant (no ITC at 5%).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.loyalty_meal_voucher",
+      "name": "Meal card / voucher / loyalty redemption",
+      "kind": "payment",
+      "description": "Pluxee (Sodexo), Zeta, gift vouchers, loyalty points as tender; not a discount when voucher is a payment instrument.",
+      "aliases": {
+        "en": [
+          "Sodexo",
+          "Pluxee",
+          "meal card",
+          "voucher",
+          "Zeta",
+          "Ticket Restaurant"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "Sodexo",
+          "Pluxee",
+          "meal voucher"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "tender amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.aggregator_commission",
+      "name": "Aggregator commission",
+      "kind": "deduction",
+      "description": "Commission charged by ECO on order value (excl. GST); invoiced to restaurant at 18%.",
+      "aliases": {
+        "en": [
+          "commission",
+          "platform commission",
+          "service fee",
+          "marketplace fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "service fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "commissionable_value × pct (typically 15–30%)",
+        "typical_range": {
+          "pct": [
+            15,
+            30
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9985",
+        "itc": "available_if_eligible",
+        "notes": "Restaurants at 5% cannot use ITC; cost grossed up.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_operator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.payment_gateway_fee",
+      "name": "Payment gateway / collection fee (aggregator)",
+      "kind": "deduction",
+      "description": "% of customer payable charged by ECO for collection.",
+      "aliases": {
+        "en": [
+          "PG fee",
+          "payment gateway",
+          "collection charges",
+          "payment mechanism fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PG fee",
+          "payment gateway"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "customer_payable × pct (≈1.5–2.5%)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.aggregator_ads_fee",
+      "name": "Ads / visibility / onboarding fees (aggregator)",
+      "kind": "deduction",
+      "description": "Sponsored listing, CPC ads, photoshoot, onboarding.",
+      "aliases": {
+        "en": [
+          "ads",
+          "CPC",
+          "sponsored listing",
+          "boost",
+          "onboarding fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ads",
+          "CPC",
+          "sponsored"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual spend",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.eco_9_5_gst",
+      "name": "GST paid by ECO under sec 9(5) (restaurant service)",
+      "kind": "tax",
+      "description": "For restaurant services through ECO, the ECO collects and pays 5% GST; restaurant shows it as ECO-liable supply and does not pay it.",
+      "aliases": {
+        "en": [
+          "GST paid by Zomato",
+          "GST paid by Swiggy",
+          "taxes (paid by ECO)",
+          "9(5)",
+          "restaurant packaging charges GST"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "9(5)",
+          "paid by Swiggy",
+          "paid by Zomato"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "(order value + packing) × 5%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "notes": "Not deducted from restaurant payout (ECO retains it for remittance); GST TCS sec 52 not applicable to these supplies.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.tds_194o_eco",
+      "name": "TDS by ECO (194O / IT Act 2025 sec 393)",
+      "kind": "tax_withholding",
+      "description": "0.1% income-tax TDS by e-commerce operator on gross sales value.",
+      "aliases": {
+        "en": [
+          "TDS 194O",
+          "TDS u/s 194O",
+          "TDS 0.1%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194O",
+          "TDS"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "gross_amount × 0.1% (it_1961 194O; it_2025 393 — e-commerce entry, verify sl. no.)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.liquor_value",
+      "name": "Liquor served (bar)",
+      "kind": "base_value",
+      "description": "Beer, wine, spirits sold by peg/bottle in licensed bar; outside GST — billed on separate bill with state VAT/sales tax.",
+      "aliases": {
+        "en": [
+          "bar",
+          "liquor",
+          "beer",
+          "whisky",
+          "peg",
+          "pint",
+          "wine",
+          "BOT"
+        ],
+        "hi_latn": [
+          "sharab",
+          "daaru",
+          "peg",
+          "botal",
+          "beer"
+        ],
+        "pa_latn": [
+          "daru",
+          "peg",
+          "patiala peg"
+        ],
+        "ta_latn": [
+          "sarakku",
+          "bar"
+        ],
+        "te_latn": [
+          "mandu"
+        ],
+        "kn_latn": [
+          "madya",
+          "enne"
+        ],
+        "ml_latn": [
+          "madyam",
+          "kallu"
+        ],
+        "bn_latn": [
+          "mod",
+          "bar"
+        ],
+        "mr_latn": [
+          "daru",
+          "permit room"
+        ],
+        "gu_latn": [
+          "daru"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bar",
+          "liquor",
+          "peg",
+          "beer",
+          "BOT"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.per_unit"
+        ],
+        "formula": "pegs × rate | bottles × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "non_gst",
+        "hsn_sac": "2208",
+        "notes": "Alcoholic liquor for human consumption outside GST; state VAT/sales tax applies.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.vat_on_liquor",
+      "name": "VAT / sales tax on liquor served",
+      "kind": "tax",
+      "description": "State VAT on liquor sold in bars/permit rooms; rate and base (MRP vs sale price) vary by state.",
+      "aliases": {
+        "en": [
+          "VAT",
+          "VAT on liquor",
+          "sales tax",
+          "VAT @"
+        ],
+        "mr_latn": [
+          "VAT"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "VAT",
+          "sales tax"
+        ],
+        "regex": [
+          "(?i)vat\\s*@?\\s*\\d+(\\.\\d+)?\\s*%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "liquor_value × state_vat_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "State-specific (verify rates).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.food_in_bar_gst",
+      "name": "GST on food in bar-restaurant (separate bill)",
+      "kind": "tax",
+      "description": "Food portion of bar bill taxed under GST (5% or 18% specified premises).",
+      "aliases": {
+        "en": [
+          "CGST",
+          "SGST",
+          "GST on food"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CGST 2.5%",
+          "SGST 2.5%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "food_value × 5% (or 18%)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.sweets_by_weight",
+      "name": "Sweets / namkeen by weight",
+      "kind": "base_value",
+      "description": "Per-kg rate × net weight (excluding box). Sweets/namkeen 5%; per-piece sale for Bengali sweets.",
+      "aliases": {
+        "en": [
+          "sweets",
+          "mithai",
+          "namkeen",
+          "per kg",
+          "farsan"
+        ],
+        "hi_latn": [
+          "mithai",
+          "namkeen",
+          "barfi",
+          "laddu",
+          "kaju katli",
+          "peda"
+        ],
+        "gu_latn": [
+          "mithai",
+          "farsan",
+          "penda"
+        ],
+        "mr_latn": [
+          "mithai",
+          "pedhe",
+          "chivda"
+        ],
+        "bn_latn": [
+          "mishti",
+          "rosogolla",
+          "sandesh"
+        ],
+        "ta_latn": [
+          "inippu",
+          "kaaram",
+          "mysorepak"
+        ],
+        "te_latn": [
+          "sweetlu",
+          "mithai",
+          "pootharekulu"
+        ],
+        "kn_latn": [
+          "sihi",
+          "khara"
+        ],
+        "pa_latn": [
+          "mithai",
+          "pinni"
+        ],
+        "ml_latn": [
+          "madhuram",
+          "halwa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mithai",
+          "sweets",
+          "namkeen",
+          "per kg"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_piece"
+        ],
+        "formula": "net_weight_kg × rate_per_kg",
+        "basis": "fld.food_beverage_restaurants.net_weight_kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "2106 90",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.sweet_box_charge",
+      "name": "Sweet box / gift pack charge",
+      "kind": "charge",
+      "description": "Box/gift pack charged separately; weight excluded from net weight of sweets (Legal Metrology).",
+      "aliases": {
+        "en": [
+          "box",
+          "gift box",
+          "packing box",
+          "dabba"
+        ],
+        "hi_latn": [
+          "dibba",
+          "dabba",
+          "box"
+        ],
+        "bn_latn": [
+          "baksho"
+        ],
+        "gu_latn": [
+          "dabbo"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "box charge",
+          "dabba"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "boxes × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "Composite with sweets (5%); weighing box with sweets attracts Legal Metrology penalty.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.bakery_goods_value",
+      "name": "Bakery goods (bread, cakes, pastries, cookies)",
+      "kind": "base_value",
+      "description": "Bread/pizza bread 0%; cakes, pastries, biscuits, rusk 5% (GST 2.0); custom cakes per kg.",
+      "aliases": {
+        "en": [
+          "bread",
+          "cake",
+          "pastry",
+          "cookies",
+          "rusk",
+          "puff"
+        ],
+        "hi_latn": [
+          "double roti",
+          "pav",
+          "cake",
+          "khari",
+          "toast"
+        ],
+        "mr_latn": [
+          "pav",
+          "khari"
+        ],
+        "ta_latn": [
+          "bun",
+          "rotti"
+        ],
+        "ml_latn": [
+          "bun",
+          "puffs"
+        ],
+        "bn_latn": [
+          "pauruti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bread",
+          "cake",
+          "pastry",
+          "per kg cake"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_weight"
+        ],
+        "formula": "qty × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "hsn_sac": "1905",
+        "notes": "Bread 0%; cakes/pastry 5% (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.ice_cream_parlour",
+      "name": "Ice cream (parlour / scoop)",
+      "kind": "base_value",
+      "description": "Pre-made ice cream sold by scoop/cup — supply of goods (5% after GST 2.0), not restaurant service.",
+      "aliases": {
+        "en": [
+          "ice cream",
+          "scoop",
+          "sundae",
+          "kulfi"
+        ],
+        "hi_latn": [
+          "kulfi",
+          "ice cream",
+          "falooda"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ice cream",
+          "scoop",
+          "sundae"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "scoops × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "2105",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.canteen_meal_count",
+      "name": "Canteen meal count value (monthly)",
+      "kind": "base_value",
+      "description": "Meals by type × rate for the month under canteen contract.",
+      "aliases": {
+        "en": [
+          "meals",
+          "lunch",
+          "breakfast",
+          "tea",
+          "snacks",
+          "canteen"
+        ],
+        "hi_latn": [
+          "khana",
+          "nashta",
+          "chai"
+        ],
+        "mr_latn": [
+          "jevan",
+          "nashta"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "canteen",
+          "meal count",
+          "per meal"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "Σ meals_type × rate_type",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996333",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.employer_subsidy_recovery",
+      "name": "Employer subsidy / employee recovery split",
+      "kind": "adjustment",
+      "description": "Canteen invoice split: employer share paid to operator; employee share recovered via payroll or coupons.",
+      "aliases": {
+        "en": [
+          "employee share",
+          "subsidy",
+          "company share",
+          "coupon recovery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "employee recovery",
+          "subsidy"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "meal_rate × employer_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Employer recovery from employees for canteen not a supply where provided under statutory obligation (CBIC clarification 2022/2023 — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.mess_subscription",
+      "name": "Mess / tiffin subscription",
+      "kind": "base_value",
+      "description": "Monthly per-meal subscription with absent-day deduction.",
+      "aliases": {
+        "en": [
+          "mess bill",
+          "tiffin",
+          "monthly meals"
+        ],
+        "hi_latn": [
+          "mess",
+          "dabba",
+          "tiffin"
+        ],
+        "mr_latn": [
+          "khanaval",
+          "dabba"
+        ],
+        "ta_latn": [
+          "mess"
+        ],
+        "te_latn": [
+          "mess"
+        ],
+        "bn_latn": [
+          "mess"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mess",
+          "tiffin",
+          "khanaval"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "formula": "(days − absent) × meals_per_day × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.food_court_card",
+      "name": "Food court card recharge / refund",
+      "kind": "deposit",
+      "description": "Prepaid card loaded at food court; consumption at counters; unused balance refunded (less card fee).",
+      "aliases": {
+        "en": [
+          "card recharge",
+          "food court card",
+          "card refund",
+          "card deposit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "card recharge",
+          "food court"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "load amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.bottled_water_above_mrp",
+      "name": "Bottled water / beverage priced above MRP (served)",
+      "kind": "base_value",
+      "description": "Restaurants/hotels may charge above MRP for packaged water consumed on premises (SC 2018, FHRAI v UoI — verify).",
+      "aliases": {
+        "en": [
+          "mineral water",
+          "packaged water",
+          "Himalayan",
+          "bottled water"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mineral water",
+          "packaged water"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty × menu rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.dhaba_chitthi_total",
+      "name": "Dhaba chitthi total (informal)",
+      "kind": "base_value",
+      "description": "Total of handwritten tally (rotis, dal, sabzi, chai) — no tax; often only total written.",
+      "aliases": {
+        "en": [
+          "total",
+          "bill",
+          "hisaab"
+        ],
+        "hi_latn": [
+          "hisaab",
+          "kul",
+          "jod",
+          "parchi",
+          "chitthi"
+        ],
+        "pa_latn": [
+          "hisaab",
+          "parchi"
+        ],
+        "ta_latn": [
+          "kanakku"
+        ],
+        "te_latn": [
+          "lekka"
+        ],
+        "kn_latn": [
+          "lekka"
+        ],
+        "bn_latn": [
+          "hisab"
+        ],
+        "mr_latn": [
+          "hishob"
+        ],
+        "gu_latn": [
+          "hisab"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hisaab",
+          "chitthi",
+          "parchi",
+          "total"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "Σ qty × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "not_applicable",
+        "notes": "Unregistered below threshold — no GST. If registered, 5% applies.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.udhar_khata",
+      "name": "Udhar / khata (credit to regulars)",
+      "kind": "adjustment",
+      "description": "Truck drivers/regulars eat on credit; settled weekly/monthly; written in register.",
+      "aliases": {
+        "en": [
+          "credit",
+          "due",
+          "khata"
+        ],
+        "hi_latn": [
+          "udhar",
+          "udhaar",
+          "khata",
+          "baki"
+        ],
+        "pa_latn": [
+          "udhar"
+        ],
+        "ta_latn": [
+          "kadan"
+        ],
+        "te_latn": [
+          "appu"
+        ],
+        "bn_latn": [
+          "dhaar",
+          "baki"
+        ],
+        "mr_latn": [
+          "udhari"
+        ],
+        "gu_latn": [
+          "udhar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "udhar",
+          "khata",
+          "baki"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "running balance",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.food_beverage_restaurants.legacy_service_tax_vat",
+      "name": "Legacy pre-GST restaurant taxes (service tax on 40% abatement, VAT on food, SBC/KKC)",
+      "kind": "tax",
+      "description": "Pre-July 2017 restaurant bills showed VAT on food (state) + service tax on 40% of bill (6% effective) + Swachh Bharat cess + Krishi Kalyan cess.",
+      "aliases": {
+        "en": [
+          "service tax",
+          "VAT",
+          "SBC",
+          "KKC",
+          "Swachh Bharat cess",
+          "Krishi Kalyan cess"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "service tax",
+          "SBC",
+          "KKC"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "service_tax = 15% × 40% × bill; VAT = state rate × food",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Only for historic bills before 1 Jul 2017."
+      ]
+    },
+    {
+      "id": "chg.food_beverage_restaurants.kerala_flood_cess_legacy",
+      "name": "Kerala flood cess (legacy, 1%)",
+      "kind": "tax",
+      "description": "1% cess on intra-state B2C supplies in Kerala, Aug 2019 – Jul 2021.",
+      "aliases": {
+        "en": [
+          "flood cess",
+          "KFC"
+        ],
+        "ml_latn": [
+          "prakriti durantha cess"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "flood cess"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable_value × 1%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.KL"
+        ]
+      },
+      "edge_cases": [
+        "Only historic Kerala bills."
+      ]
+    },
+    {
+      "id": "chg.food_beverage_restaurants.entertainment_levy",
+      "name": "Local entertainment / amusement levy (live music, DJ, events)",
+      "kind": "tax",
+      "description": "Some local bodies levy entertainment tax on events/admission beyond GST.",
+      "aliases": {
+        "en": [
+          "entertainment tax",
+          "amusement tax",
+          "ET"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "entertainment tax",
+          "amusement tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "admission × local rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.service_charge",
+    "chg.tips_gratuity",
+    "chg.packing_material",
+    "chg.carry_bag",
+    "chg.delivery_charge",
+    "chg.platform_fee",
+    "chg.convenience_fee",
+    "chg.coupon_discount",
+    "chg.loyalty_redemption",
+    "chg.festive_offer_discount",
+    "chg.special_discount",
+    "chg.cash_discount",
+    "chg.card_surcharge",
+    "chg.advance_adjusted",
+    "chg.tds_income_tax",
+    "chg.gst_tcs",
+    "chg.mrp",
+    "chg.tax_inclusive_adjustment",
+    "chg.compensation_cess_legacy",
+    "chg.previous_balance",
+    "chg.security_deposit_deduction",
+    "chg.dharmada_charity"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Line amounts",
+      "formula": "qty × rate (portion-specific); NC lines = 0",
+      "output": "line_amount"
+    },
+    {
+      "step": 2,
+      "name": "Split by regime",
+      "formula": "GST lines (food, non-alc beverages, packing) | VAT lines (liquor) | goods lines at own HSN rate (sealed aerated 40%, sweets 5%, bread 0%)",
+      "output": "gst_subtotal, vat_subtotal"
+    },
+    {
+      "step": 3,
+      "name": "Discounts",
+      "formula": "gst_subtotal − line/bill discounts funded by restaurant (platform-funded discounts do not reduce value)",
+      "output": "net_food"
+    },
+    {
+      "step": 4,
+      "name": "Service charge (only if voluntary)",
+      "formula": "net_food × sc_pct",
+      "output": "sc"
+    },
+    {
+      "step": 5,
+      "name": "Taxable value",
+      "formula": "net_food + sc + packing + own delivery",
+      "output": "taxable"
+    },
+    {
+      "step": 6,
+      "name": "GST",
+      "formula": "taxable × 5% (2.5 CGST + 2.5 SGST/UTGST) | 18% in specified premises | 0 for composition (bill of supply) | ECO orders: ECO pays under 9(5)",
+      "output": "gst"
+    },
+    {
+      "step": 7,
+      "name": "Tax-inclusive menu (QSR)",
+      "formula": "taxable = Σ menu_price / 1.05; gst = Σ menu_price − taxable",
+      "output": "taxable, gst"
+    },
+    {
+      "step": 8,
+      "name": "Liquor bill",
+      "formula": "liquor_value + VAT(state %) on separate bill number",
+      "output": "liquor_bill_total"
+    },
+    {
+      "step": 9,
+      "name": "Total",
+      "formula": "taxable + gst (+ tips outside) → round to rupee",
+      "output": "grand_total"
+    },
+    {
+      "step": 10,
+      "name": "Aggregator payout",
+      "formula": "order_value(after restaurant discount) + packing − commission − PG fee − ads − 18% GST on fees − TDS 0.1% ± adjustments; GST 5% retained by ECO for 9(5)",
+      "output": "payout"
+    },
+    {
+      "step": 11,
+      "name": "Catering",
+      "formula": "max(actual, guaranteed) × plate_rate + extras + live counters + staff + crockery + transport; GST 5%; − advance (GST already paid on advance)",
+      "output": "balance_due"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.restaurant_bill",
+      "when": "every dine-in/takeaway sale (tax invoice if registered regular)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "registered regular restaurant; B2B corporate bills with customer GSTIN",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "composition restaurant (legend mandatory) or exempt supplies",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.pos_receipt",
+      "when": "QSR/food court counter receipts",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "dhaba chitthi / pre-bill shown before settlement",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "unregistered eateries, sweet shops",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "B2B invoices by restaurants/caterers with AATO > ₹5 cr; dynamic QR on B2C if AATO > ₹500 cr",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.marketplace_settlement",
+      "when": "weekly aggregator payout statement",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.quotation",
+      "when": "catering/party menu quote",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "catering/party booking advance (GST on advance for services)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "post-bill discount, cancelled order refunds",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.excise_permit",
+      "when": "bar licence / permit for liquor service; liquor bill separate",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.hotel_folio",
+      "when": "restaurant bill posted to room",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "dhaba/tiffin udhar register",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "TDS 194C by corporate clients on catering/canteen; 194O by ECO",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.running_account_bill",
+      "when": "monthly canteen contract invoice",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state restaurant/catering/canteen supply (2.5% or 9%)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state (states with legislature)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "Chandigarh, Ladakh, Lakshadweep, A&N, DNH&DD",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "rare: catering for event in another state where supplier unregistered there — place of supply rules for events (verify)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "NOT on restaurant services via ECO (9(5)); applies to packaged goods sold via quick-commerce/marketplace",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194C on catering/canteen contracts by companies (it_2025 sec 393 — verify sl. no.); 194O 0.1% by ECO",
+      "notes": ""
+    },
+    {
+      "tax": "tax.vat.state_liquor",
+      "when": "liquor served in bars/permit rooms",
+      "notes": "state rates vary (verify)"
+    },
+    {
+      "tax": "tax.excise.state_liquor",
+      "when": "embedded in liquor purchase cost; bar licence fees",
+      "notes": ""
+    },
+    {
+      "tax": "tax.state.entertainment_local",
+      "when": "events/live entertainment admissions in some municipalities",
+      "notes": "verify"
+    },
+    {
+      "tax": "tax.local.trade_licence",
+      "when": "municipal health/trade licence for eating houses",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.compensation_cess",
+      "when": "legacy only: aerated drinks pre-22 Sep 2025 (12%)",
+      "notes": "abolished"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.food_beverage_restaurants.fssai_on_bill",
+      "name": "FSSAI licence/registration number on bill",
+      "applies_when": "all food businesses",
+      "detail": "FSSAI directed FBOs to print licence/registration number on cash memo/bill/invoice from 1 Oct 2021 (verify direction reference).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.food_beverage_restaurants.ccpa_service_charge",
+      "name": "CCPA guidelines on service charge (4 Jul 2022)",
+      "applies_when": "hotels and restaurants",
+      "detail": "No automatic/default service charge; not under any other name; cannot deny entry/service for refusal; not added to bill and GST levied on total. Delhi HC (2025) upheld — check appeals.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.food_beverage_restaurants.composition_legend",
+      "name": "Composition restaurant legend and 5% rate",
+      "applies_when": "turnover ≤ ₹1.5 cr (₹75 L special category)",
+      "detail": "Bill of supply with 'composition taxable person, not eligible to collect tax on supplies'; 5% (2.5+2.5) on turnover; no ITC.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.food_beverage_restaurants.specified_premises",
+      "name": "Specified premises test (18% with ITC)",
+      "applies_when": "restaurants in hotels",
+      "detail": "Premises where any unit's value of supply exceeded ₹7,500/day in preceding FY, or hotel declares (from 1 Apr 2025). Else 5% no ITC.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.food_beverage_restaurants.eco_9_5",
+      "name": "Sec 9(5) ECO liability for restaurant services",
+      "applies_when": "orders via Swiggy/Zomato/ONDC apps",
+      "detail": "Since 1 Jan 2022 ECO pays GST on restaurant services through it; restaurant reports in GSTR-1 table for ECO supplies.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.food_beverage_restaurants.legal_metrology",
+      "name": "Legal Metrology — net weight, MRP, box tare",
+      "applies_when": "sweets/bakery by weight; packaged goods",
+      "detail": "Box weight cannot be included in net weight of sweets; stamped scales; packaged goods MRP labels.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.food_beverage_restaurants.loose_sweets_bb",
+      "name": "Best-before date on loose sweets display",
+      "applies_when": "sweet shops",
+      "detail": "FSSAI direction effective 1 Oct 2020: 'best before' date on trays/containers of non-packaged sweets.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.food_beverage_restaurants.menu_labelling",
+      "name": "Calorie and veg/non-veg display (chains)",
+      "applies_when": "FBOs with ≥10 outlets / central licence",
+      "detail": "FSS (Labelling & Display) Regulations 2020: calorie values on menu, allergen info, veg/non-veg logos.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.food_beverage_restaurants.bar_licence",
+      "name": "Bar / permit room licence & separate liquor billing",
+      "applies_when": "liquor served",
+      "detail": "State excise licence (names differ: FL-3, CL-9, L-17, Form E, PR); liquor on separate bill with VAT; prohibition states (GJ, BR, NL, MZ, LD restricted).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.food_beverage_restaurants.einvoice",
+      "name": "E-invoice / B2C dynamic QR",
+      "applies_when": "AATO > ₹5 cr (B2B), > ₹500 cr (B2C QR)",
+      "detail": "Corporate lunch bills with buyer GSTIN need IRN above threshold.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.food_beverage_restaurants.cotpa",
+      "name": "COTPA — no smoking/hookah",
+      "applies_when": "restaurants with smoking areas/hookah",
+      "detail": "Designated smoking areas only for ≥30 covers; several states ban hookah bars.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.food_beverage_restaurants.shop_establishment",
+      "name": "Shop & Establishment, health trade licence, fire NOC, eating-house licence",
+      "applies_when": "all eateries",
+      "detail": "Municipal and police eating-house licences in certain cities (verify).",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Dhaba/chai tapri/tiffin/juice stall: verbal or chitthi totals ('roti 8 × 10'), half/full plates, UPI QR, no GST registration, udhar register for truckers; tiffin mess monthly card with absent days.",
+    "scale.micro": "Neighbourhood restaurant/sweet shop on composition (5% bill of supply) or regular 5%; billing app (Petpooja/Vyapar) printing KOT and bill, FSSAI no. printed, aggregator listing.",
+    "scale.small": "Multi-cuisine restaurant/bar with POS, KOT/BOT printers, separate liquor bill under VAT, voluntary service charge disputes, aggregator payouts reconciliation, caterers with quotations and advances.",
+    "scale.medium": "City chain (3–20 outlets), central kitchen transfers (branch transfer of semi-finished goods — no ITC means cost), loyalty apps, corporate catering contracts with TDS, e-invoice for B2B.",
+    "scale.large": "National QSR/casual dining chains and contract caterers (Sodexo-type): tax-inclusive pricing back-calculation, dynamic QR, franchise royalty invoicing, centralised GST across states.",
+    "scale.enterprise_listed": "Listed QSR franchisees (Jubilant FoodWorks, Devyani, Sapphire, Westlife, Barbeque Nation, Restaurant Brands Asia): ERP-POS integration, 9(5) ECO reconciliation, segment and SSSG reporting, ESG."
+  },
+  "role_variations": {
+    "role.retailer": "Restaurant/eatery selling to consumers (dine-in, takeaway) — B2C bills.",
+    "role.service_provider": "Caterer/canteen contractor billing per plate/meal to clients.",
+    "role.franchisee": "Runs branded outlet; pays royalty/marketing fee (18%) to franchisor; consumer bill in franchisee's GSTIN.",
+    "role.franchisor": "Brand owner invoicing royalties; may supply sauces/ingredients from central kitchen (goods at own rates).",
+    "role.ecommerce_operator": "Aggregator issuing customer invoices on behalf of restaurant and paying GST under 9(5).",
+    "role.manufacturer": "Sweet/bakery/namkeen maker selling goods by weight (5%) and wholesale to retailers.",
+    "role.contractor": "Industrial canteen contractor with monthly running bills and TDS 194C.",
+    "role.institutional_supplier": "Supplies meals to schools (mid-day meal — exempt), hospitals, railways."
+  },
+  "state_variations": [
+    {
+      "state": "state.KA",
+      "detail": "Darshinis/self-service udupi joints with token billing; 'by-two coffee'; bars under CL-9 licence with liquor billed separately; Bengaluru pubs charge cover; MRP liquor retail via MSIL/CL-2.",
+      "terms": [
+        "darshini",
+        "by two",
+        "oota",
+        "token"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "'Meals' (unlimited) on banana leaf priced per meal; tiffin centres; parcel charges; TASMAC-attached bars run by contractors (liquor via TASMAC); 'military hotel' = non-veg eatery.",
+      "terms": [
+        "meals",
+        "tiffin",
+        "parcel",
+        "military hotel",
+        "saapadu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "'Hotel' means eatery; porotta-beef; toddy shops under state excise (toddy outside GST); bars (FL-3) and beer-wine parlours; Kerala flood cess 1% Aug 2019–Jul 2021 on legacy bills.",
+      "terms": [
+        "hotel",
+        "chaya kada",
+        "toddy shop",
+        "oonu"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Permit rooms/bars (FL-III) with VAT on liquor billed separately (rate revised in recent years — verify); Irani cafés, udupi, misal/vada pav stalls; khanaval/dabba (Mumbai dabbawala) monthly; Mumbai restaurant service-charge disputes.",
+      "terms": [
+        "permit room",
+        "khanaval",
+        "cutting chai",
+        "dabba"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Service-charge litigation (NRAI/FHRAI vs CCPA) in Delhi HC; bars under L-17/L-19 licences with VAT on liquor (verify rate); dhabas at Murthal (HR) serve Delhi traffic.",
+      "terms": [
+        "service charge",
+        "L-17"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Beach shacks with seasonal licences (Oct–May); liquor cheaper and served widely, VAT on liquor billed separately; fish thali.",
+      "terms": [
+        "shack",
+        "fish thali"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Pice hotels (pay per item, rice refills priced), cabin restaurants, mishti shops selling per piece; bars with liquor under state excise.",
+      "terms": [
+        "pice hotel",
+        "mishti",
+        "cabin"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "GT-road dhabas with tandoor, per-roti and half/full plate pricing; Amritsari kulcha; langar (free, no bill); truckers on udhar.",
+      "terms": [
+        "dhaba",
+        "tandoori roti",
+        "adhi plate",
+        "langar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Murthal paratha dhabas (large, registered, 5% GST); NH-44 food plazas.",
+      "terms": [
+        "parantha",
+        "makkhan"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Mishthan bhandars billing sweets and namkeen per kg with box; Rajasthani thali; catering for weddings (halwai teams) at per-plate rates.",
+      "terms": [
+        "mishthan bhandar",
+        "halwai",
+        "kachori"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Prohibition — no liquor in restaurants; liquor only through permit shops (health permit, tourists); GIFT City wine-and-dine relaxation (verify scope). Unlimited Gujarati thali; farsan shops per kg.",
+      "terms": [
+        "thali",
+        "farsan",
+        "jaman",
+        "permit"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Total prohibition since 2016 — no bar bills; dhabas and sweet shops (khaja, tilkut); many eateries below threshold.",
+      "terms": [
+        "litti chokha",
+        "khaja"
+      ],
+      "confidence": "statutory"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Irani cafés (chai + Osmania biscuit), biryani houses, haleem season during Ramzan (5% restaurant service).",
+      "terms": [
+        "Irani chai",
+        "haleem",
+        "biryani"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Messes with unlimited meals per plate; state liquor retail policy changes affect bar pricing (verify).",
+      "terms": [
+        "mess",
+        "meals",
+        "bhojanam"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Mithai/chaat shops, Lucknow kebab houses; bills often in Hindi; wedding catering per plate.",
+      "terms": [
+        "mithai",
+        "chaat",
+        "halwai"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Indore Sarafa night market and 56 Dukan — nano stalls, UPI; poha-jalebi breakfast per plate.",
+      "terms": [
+        "poha",
+        "jalebi",
+        "sarafa"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "'Hotel' eateries with Odia thali; Puri temple Mahaprasad (outside commercial billing).",
+      "terms": [
+        "hotel",
+        "thali"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Tea stalls and dhabas; local rice-beer outside commercial billing; bars under state excise.",
+      "terms": [
+        "cha dukan"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Wazwan catering priced per trami (shared platter, typically 4 persons) with waza (chef) team charges.",
+      "terms": [
+        "wazwan",
+        "trami",
+        "waza"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Seasonal tourist dhabas, Maggi points; UTGST n/a (state).",
+      "terms": [
+        "dhaba"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Char Dham route dhabas with seasonal pricing; dry zones near certain temples (verify).",
+      "terms": [
+        "dhaba"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PY",
+      "detail": "Lower liquor prices; French-style cafés; restaurant bars billed under Puducherry excise/VAT.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CH",
+      "detail": "UT — CGST + UTGST on restaurant bills.",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "statutory"
+    },
+    {
+      "state": "state.NL",
+      "detail": "Nagaland Liquor Total Prohibition Act — no legal bar billing.",
+      "terms": [],
+      "confidence": "statutory"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "Prohibition re-imposed (2019 Act) — no bar bills.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.LD",
+      "detail": "Liquor restricted to specific tourist island(s); UTGST.",
+      "terms": [],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "chitthi",
+      "lang": "hi_latn",
+      "means": "chg.food_beverage_restaurants.dhaba_chitthi_total"
+    },
+    {
+      "term": "parchi",
+      "lang": "hi_latn",
+      "means": "chg.food_beverage_restaurants.dhaba_chitthi_total"
+    },
+    {
+      "term": "hisaab",
+      "lang": "hi_latn",
+      "means": "chg.food_beverage_restaurants.dhaba_chitthi_total"
+    },
+    {
+      "term": "udhar",
+      "lang": "hi_latn",
+      "means": "chg.food_beverage_restaurants.udhar_khata"
+    },
+    {
+      "term": "adhi plate",
+      "lang": "pa_latn",
+      "means": "fld.food_beverage_restaurants.portion"
+    },
+    {
+      "term": "half",
+      "lang": "en",
+      "means": "fld.food_beverage_restaurants.portion"
+    },
+    {
+      "term": "parcel",
+      "lang": "hi_latn",
+      "means": "chg.food_beverage_restaurants.packing_charges"
+    },
+    {
+      "term": "S.C.",
+      "lang": "en",
+      "means": "chg.food_beverage_restaurants.service_charge_voluntary"
+    },
+    {
+      "term": "baksheesh",
+      "lang": "hi_latn",
+      "means": "chg.food_beverage_restaurants.tips_gratuity"
+    },
+    {
+      "term": "KOT",
+      "lang": "en",
+      "means": "fld.food_beverage_restaurants.kot_no"
+    },
+    {
+      "term": "BOT",
+      "lang": "en",
+      "means": "fld.food_beverage_restaurants.kot_no"
+    },
+    {
+      "term": "NC",
+      "lang": "en",
+      "means": "chg.food_beverage_restaurants.complimentary_nc"
+    },
+    {
+      "term": "meals",
+      "lang": "ta_latn",
+      "means": "chg.food_beverage_restaurants.thali_buffet_per_cover"
+    },
+    {
+      "term": "saapadu",
+      "lang": "ta_latn",
+      "means": "chg.food_beverage_restaurants.thali_buffet_per_cover"
+    },
+    {
+      "term": "thali",
+      "lang": "hi_latn",
+      "means": "chg.food_beverage_restaurants.thali_buffet_per_cover"
+    },
+    {
+      "term": "khanaval",
+      "lang": "mr_latn",
+      "means": "chg.food_beverage_restaurants.mess_subscription"
+    },
+    {
+      "term": "mishti",
+      "lang": "bn_latn",
+      "means": "chg.food_beverage_restaurants.sweets_by_weight"
+    },
+    {
+      "term": "farsan",
+      "lang": "gu_latn",
+      "means": "chg.food_beverage_restaurants.sweets_by_weight"
+    },
+    {
+      "term": "dibba",
+      "lang": "hi_latn",
+      "means": "chg.food_beverage_restaurants.sweet_box_charge"
+    },
+    {
+      "term": "halwai",
+      "lang": "hi_latn",
+      "means": "chg.food_beverage_restaurants.service_staff_charges"
+    },
+    {
+      "term": "maharaj",
+      "lang": "gu_latn",
+      "means": "chg.food_beverage_restaurants.service_staff_charges"
+    },
+    {
+      "term": "bhatti",
+      "lang": "hi_latn",
+      "means": "chg.food_beverage_restaurants.fuel_gas_charge"
+    },
+    {
+      "term": "bayana",
+      "lang": "hi_latn",
+      "means": "chg.food_beverage_restaurants.catering_advance"
+    },
+    {
+      "term": "pangat",
+      "lang": "mr_latn",
+      "means": "chg.food_beverage_restaurants.per_plate_catering"
+    },
+    {
+      "term": "trami",
+      "lang": "ur_latn",
+      "means": "chg.food_beverage_restaurants.per_plate_catering"
+    },
+    {
+      "term": "permit room",
+      "lang": "en",
+      "means": "chg.food_beverage_restaurants.liquor_value"
+    },
+    {
+      "term": "peg",
+      "lang": "hi_latn",
+      "means": "fld.food_beverage_restaurants.peg_ml"
+    },
+    {
+      "term": "pice hotel",
+      "lang": "bn_latn",
+      "means": "vert.food_beverage_restaurants.dhaba_nano_eatery"
+    },
+    {
+      "term": "darshini",
+      "lang": "kn_latn",
+      "means": "vert.food_beverage_restaurants.qsr_chain"
+    },
+    {
+      "term": "military hotel",
+      "lang": "ta_latn",
+      "means": "vert.food_beverage_restaurants.standalone_restaurant"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "KOT",
+      "table no",
+      "covers/pax",
+      "steward/captain",
+      "CGST 2.5% + SGST 2.5% on food",
+      "SAC 996331",
+      "FSSAI Lic No on bill",
+      "service charge",
+      "Swiggy/Zomato order id",
+      "GST paid by ECO u/s 9(5)",
+      "per plate + guaranteed pax",
+      "BOT + VAT on liquor"
+    ],
+    "medium": [
+      "half/full",
+      "thali",
+      "parcel charges",
+      "dine in/takeaway",
+      "mithai per kg",
+      "buffet"
+    ],
+    "weak": [
+      "total",
+      "qty",
+      "rate"
+    ],
+    "hsn_prefixes": [
+      "9963",
+      "996331",
+      "996332",
+      "996333",
+      "996334",
+      "996337",
+      "2106",
+      "1905",
+      "1806",
+      "2105",
+      "2202"
+    ],
+    "units": [
+      "unit.cover",
+      "unit.person",
+      "unit.piece",
+      "unit.kilogram",
+      "unit.gram",
+      "unit.millilitre",
+      "unit.bottle",
+      "unit.month"
+    ],
+    "negative": [
+      "room night",
+      "check-in/check-out",
+      "fat%/SNF",
+      "quintal",
+      "arhat",
+      "HUID",
+      "e-way bill vehicle no"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.food_beverage_restaurants.line_amount",
+      "check": "amount = qty × rate (±₹0.01); NC lines amount 0",
+      "severity": "error"
+    },
+    {
+      "id": "rule.food_beverage_restaurants.gst_5pct",
+      "check": "standalone restaurant: CGST = SGST = 2.5% × taxable (±₹0.01 per line or ±₹0.05 on total); 9%+9% only if specified premises flag",
+      "severity": "error"
+    },
+    {
+      "id": "rule.food_beverage_restaurants.no_gst_composition",
+      "check": "composition legend present → no CGST/SGST lines; bill of supply",
+      "severity": "error"
+    },
+    {
+      "id": "rule.food_beverage_restaurants.liquor_not_gst",
+      "check": "no GST on liquor lines; liquor appears on separate bill/section with VAT",
+      "severity": "error"
+    },
+    {
+      "id": "rule.food_beverage_restaurants.sc_in_taxable",
+      "check": "if service charge present: taxable value includes it and GST computed on (food + SC)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.food_beverage_restaurants.sc_default",
+      "check": "service charge pre-printed/mandatory → flag CCPA non-compliance",
+      "severity": "info"
+    },
+    {
+      "id": "rule.food_beverage_restaurants.fssai_present",
+      "check": "FSSAI number (14 digits) present on bill",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.food_beverage_restaurants.tax_inclusive",
+      "check": "tax-inclusive menu: taxable = gross/1.05 (±₹0.05), CGST = SGST = (gross − taxable)/2",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.food_beverage_restaurants.eco_no_gst_restaurant",
+      "check": "aggregator orders: restaurant's own GST return should not show output tax for 9(5) orders; payout statement must not deduct the 5% GST",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.food_beverage_restaurants.payout",
+      "check": "payout = order value + packing − commission − PG − ads − GST@18% on fees − TDS (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.food_beverage_restaurants.catering_min",
+      "check": "billed plates ≥ guaranteed pax; amount = billed plates × rate",
+      "severity": "error"
+    },
+    {
+      "id": "rule.food_beverage_restaurants.sweets_net_wt",
+      "check": "net weight excludes box tare; amount = net_kg × rate/kg (±₹0.5)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.food_beverage_restaurants.post_gst2_rates",
+      "check": "bills ≥ 22 Sep 2025: aerated drinks 40%, ice cream/cakes/namkeen 5%; older 12/18/28% rates indicate legacy date",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Fine-dine standalone restaurant bill (regular, 5% no ITC), Bengaluru",
+      "scale": "scale.small",
+      "state": "state.KA",
+      "header": {
+        "bill_no": "BLR1-2627-008841",
+        "table": "T12",
+        "covers": 4,
+        "steward": "Ravi",
+        "kot_nos": "K-551, K-557, K-563",
+        "order_type": "dine_in",
+        "fssai_no": "112XXXXXXXXXXX",
+        "gstin": "29XXXXXXXXXX1Z5",
+        "sac": "996331"
+      },
+      "lines": [
+        {
+          "item": "Tomato dhaniya shorba",
+          "qty": 2,
+          "rate": 220.0,
+          "amount": 440.0
+        },
+        {
+          "item": "Paneer tikka",
+          "qty": 1,
+          "rate": 395.0,
+          "amount": 395.0
+        },
+        {
+          "item": "Murgh malai tikka",
+          "qty": 1,
+          "rate": 445.0,
+          "amount": 445.0
+        },
+        {
+          "item": "Dal makhani (full)",
+          "qty": 1,
+          "rate": 365.0,
+          "amount": 365.0
+        },
+        {
+          "item": "Butter naan",
+          "qty": 4,
+          "rate": 75.0,
+          "amount": 300.0
+        },
+        {
+          "item": "Jeera rice",
+          "qty": 1,
+          "rate": 245.0,
+          "amount": 245.0
+        },
+        {
+          "item": "Fresh lime soda",
+          "qty": 2,
+          "rate": 135.0,
+          "amount": 270.0
+        },
+        {
+          "item": "Gulab jamun (2 pc)",
+          "qty": 2,
+          "rate": 145.0,
+          "amount": 290.0
+        }
+      ],
+      "totals": {
+        "subtotal": 2750.0,
+        "card_member_discount_10pct": 275.0,
+        "net_food": 2475.0,
+        "service_charge_5pct_voluntary": 123.75,
+        "taxable_value": 2598.75,
+        "cgst_2_5": 64.97,
+        "sgst_2_5": 64.97,
+        "grand_total_exact": 2728.69,
+        "round_off": 0.31,
+        "grand_total": 2729
+      },
+      "notes": "Service charge printed as optional and accepted by guest (CCPA guidelines); GST computed on food + SC. No ITC for restaurant at 5%."
+    },
+    {
+      "title": "Highway dhaba chitthi (nano, unregistered), near Ludhiana",
+      "scale": "scale.nano",
+      "state": "state.PB",
+      "header": {
+        "doc": "handwritten parchi, no bill no.",
+        "table": "khaat 3",
+        "customer": "truck driver (regular)"
+      },
+      "lines": [
+        {
+          "item": "Tandoori roti",
+          "qty": 8,
+          "rate": 10.0,
+          "amount": 80.0
+        },
+        {
+          "item": "Dal fry (half)",
+          "qty": 1,
+          "rate": 90.0,
+          "amount": 90.0
+        },
+        {
+          "item": "Mix sabzi",
+          "qty": 1,
+          "rate": 110.0,
+          "amount": 110.0
+        },
+        {
+          "item": "Chai",
+          "qty": 3,
+          "rate": 15.0,
+          "amount": 45.0
+        },
+        {
+          "item": "Lassi (glass)",
+          "qty": 1,
+          "rate": 50.0,
+          "amount": 50.0
+        }
+      ],
+      "totals": {
+        "total": 375.0,
+        "paid": 0,
+        "udhar_added_to_khata": 375.0
+      },
+      "notes": "Below registration threshold — no GST, no FSSAI no. printed. Parchi often shows only 'roti 8 – 80, dal – 90, sabzi – 110, chai 3 – 45, lassi – 50, total 375'."
+    },
+    {
+      "title": "Aggregator delivery order and restaurant payout (sec 9(5)), Mumbai",
+      "scale": "scale.micro",
+      "state": "state.MH",
+      "header": {
+        "aggregator": "Zomato/Swiggy-type ECO",
+        "order_id": "ORD-7781XXXX",
+        "order_type": "aggregator",
+        "restaurant_gstin": "27XXXXXXXXXX1Z1",
+        "fssai_no": "115XXXXXXXXXXX"
+      },
+      "lines": [
+        {
+          "item": "Chicken biryani (full)",
+          "qty": 1,
+          "rate": 380.0,
+          "amount": 380.0
+        },
+        {
+          "item": "Veg kolhapuri",
+          "qty": 1,
+          "rate": 240.0,
+          "amount": 240.0
+        },
+        {
+          "item": "Butter roti",
+          "qty": 2,
+          "rate": 40.0,
+          "amount": 80.0
+        }
+      ],
+      "totals": {
+        "item_total": 700.0,
+        "restaurant_funded_discount": 60.0,
+        "order_value": 640.0,
+        "packaging_charges": 30.0,
+        "restaurant_supply_value": 670.0,
+        "gst_5pct_paid_by_eco_9_5": 33.5,
+        "customer_pays_for_food_incl_gst": 703.5,
+        "payout_statement": {
+          "commission_22pct": 147.4,
+          "pg_fee_1_84pct": 12.94,
+          "gst_18pct_on_fees": 28.86,
+          "tds_194O_0_1pct": 0.67,
+          "net_payout": 480.13
+        }
+      },
+      "notes": "Customer also pays ECO's own delivery/platform fees (ECO's supply, 18 pct). Restaurant does not pay the ₹33.50 GST; no GST TCS on 9(5) orders. TDS 194O = it_2025 sec 393 (verify)."
+    },
+    {
+      "title": "Hotel restaurant in specified premises (18% with ITC) + separate bar bill under VAT, Goa",
+      "scale": "scale.large",
+      "state": "state.GA",
+      "header": {
+        "food_bill_no": "GOA-F-112093",
+        "bar_bill_no": "GOA-B-045512",
+        "room_no": "1208 (post to room)",
+        "covers": 2,
+        "specified_premises": true,
+        "sac": "996332"
+      },
+      "lines": [
+        {
+          "item": "Goan fish curry rice",
+          "qty": 2,
+          "rate": 650.0,
+          "amount": 1300.0
+        },
+        {
+          "item": "Prawn rawa fry",
+          "qty": 1,
+          "rate": 795.0,
+          "amount": 795.0
+        },
+        {
+          "item": "Bebinca",
+          "qty": 2,
+          "rate": 325.0,
+          "amount": 650.0
+        },
+        {
+          "item": "Fresh lime soda",
+          "qty": 2,
+          "rate": 225.0,
+          "amount": 450.0
+        },
+        {
+          "separator": "--- separate liquor bill (outside GST) ---"
+        },
+        {
+          "item": "Kingfisher pint 650 ml",
+          "qty": 2,
+          "rate": 350.0,
+          "amount": 700.0
+        },
+        {
+          "item": "Single malt 60 ml",
+          "qty": 2,
+          "rate": 650.0,
+          "amount": 1300.0
+        }
+      ],
+      "totals": {
+        "food_taxable": 3195.0,
+        "cgst_9": 287.55,
+        "sgst_9": 287.55,
+        "food_bill_total": 3770.1,
+        "liquor_value": 2000.0,
+        "vat_on_liquor_20pct_illustrative": 400.0,
+        "liquor_bill_total": 2400.0,
+        "posted_to_folio": 6170.1
+      },
+      "notes": "18% applies because hotel's room value exceeded ₹7,500/night in the preceding FY (specified premises). Liquor VAT rate illustrative — verify Goa rate and base."
+    },
+    {
+      "title": "Sweet shop tax-inclusive bill by net weight, Lucknow",
+      "scale": "scale.micro",
+      "state": "state.UP",
+      "header": {
+        "bill_no": "MB/2627/04512",
+        "gstin": "09XXXXXXXXXX1Z3",
+        "fssai_no": "127XXXXXXXXXXX",
+        "note": "Rates inclusive of GST; box weight (≈40 g each) excluded from net weight"
+      },
+      "lines": [
+        {
+          "item": "Kaju katli",
+          "net_weight_kg": 0.5,
+          "rate_per_kg_incl_gst": 1200.0,
+          "amount": 600.0,
+          "hsn": "2106 90",
+          "gst_pct": 5
+        },
+        {
+          "item": "Motichoor laddu",
+          "net_weight_kg": 1.0,
+          "rate_per_kg_incl_gst": 560.0,
+          "amount": 560.0,
+          "hsn": "2106 90",
+          "gst_pct": 5
+        },
+        {
+          "item": "Namkeen (navratan)",
+          "net_weight_kg": 0.25,
+          "rate_per_kg_incl_gst": 320.0,
+          "amount": 80.0,
+          "hsn": "2106 90",
+          "gst_pct": 5
+        },
+        {
+          "item": "Gift box",
+          "qty": 2,
+          "rate": 20.0,
+          "amount": 40.0,
+          "gst_pct": 5
+        }
+      ],
+      "totals": {
+        "gross_incl_gst": 1280.0,
+        "taxable_value": 1219.05,
+        "cgst_2_5": 30.48,
+        "sgst_2_5": 30.47,
+        "grand_total": 1280.0
+      },
+      "notes": "Back-calculated: taxable = gross/1.05. Weighing sweets with box is a Legal Metrology offence."
+    },
+    {
+      "title": "Wedding outdoor catering final bill (per plate, 5% no ITC), Jaipur",
+      "scale": "scale.small",
+      "state": "state.RJ",
+      "header": {
+        "invoice_no": "JC/26-27/118",
+        "event": "Wedding reception, 2026-12-05, private farmhouse",
+        "guaranteed_pax": 400,
+        "actual_plates": 435,
+        "sac": "996334"
+      },
+      "lines": [
+        {
+          "item": "Veg dinner (guaranteed plates)",
+          "qty": 400,
+          "rate": 650.0,
+          "amount": 260000.0
+        },
+        {
+          "item": "Extra plates",
+          "qty": 35,
+          "rate": 650.0,
+          "amount": 22750.0
+        },
+        {
+          "item": "Live counters (jalebi-rabri, chaat)",
+          "qty": 1,
+          "rate": 15000.0,
+          "amount": 15000.0
+        },
+        {
+          "item": "Service staff",
+          "qty": 20,
+          "rate": 800.0,
+          "amount": 16000.0
+        },
+        {
+          "item": "Transport",
+          "qty": 1,
+          "rate": 5000.0,
+          "amount": 5000.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 318750.0,
+        "cgst_2_5": 7968.75,
+        "sgst_2_5": 7968.75,
+        "invoice_total": 334687.5,
+        "advance_received_gst_paid_on_receipt": 100000.0,
+        "balance_due_exact": 234687.5,
+        "round_off": 0.5,
+        "balance_due": 234688
+      },
+      "notes": "Composite supply of outdoor catering at 5% without ITC (not at specified premises). Advance invoice/receipt voucher issued earlier; final invoice shows full value with advance adjusted."
+    },
+    {
+      "title": "Industrial canteen contractor monthly invoice, Pune (Chakan)",
+      "scale": "scale.medium",
+      "state": "state.MH",
+      "header": {
+        "invoice_no": "CAN/2627/11/031",
+        "client": "Auto-component factory (GSTIN 27…)",
+        "period": "Nov 2026 (22 working days)",
+        "sac": "996333"
+      },
+      "lines": [
+        {
+          "item": "Breakfast",
+          "qty": 3300,
+          "rate": 32.0,
+          "amount": 105600.0
+        },
+        {
+          "item": "Lunch",
+          "qty": 3960,
+          "rate": 68.0,
+          "amount": 269280.0
+        },
+        {
+          "item": "Tea/snacks",
+          "qty": 6600,
+          "rate": 12.0,
+          "amount": 79200.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 454080.0,
+        "cgst_2_5": 11352.0,
+        "sgst_2_5": 11352.0,
+        "invoice_total": 476784.0,
+        "tds_194C_2pct_on_value_excl_gst": 9081.6,
+        "net_receivable": 467702.4
+      },
+      "notes": "Canteen at 5% (verify); client's ITC on canteen blocked unless statutorily obligated (Factories Act canteen). TDS 194C on value excluding GST (it_2025 sec 393 — verify)."
+    }
+  ],
+  "edge_cases": [
+    "Two bills for same table: food bill (GST) and bar bill (VAT); totals must not be merged when validating tax.",
+    "Hotel restaurant crossing ₹7,500 test changes rate from 5% to 18% for the whole FY — same menu, different tax.",
+    "Service charge removed on request: reprinted bill with same KOTs and new bill no.; treat earlier as cancelled.",
+    "Aggregator orders: restaurant's POS may still show 5% GST lines though ECO pays — avoid double-counting in the restaurant's output tax.",
+    "Sealed cold drink served at table priced above MRP: taxed as restaurant service 5% (composite) by many POS; AARs differ — goods at 40% possible.",
+    "Ice-cream parlour vs dessert café: pre-made ice cream scoop = goods (5%, ITC available); sundae assembled and served at table may be restaurant service (5%, no ITC).",
+    "Cinema F&B bundled with ticket is composite supply at ticket rate; sold separately at 5% (verify).",
+    "Composition restaurant also selling packaged sweets: single composition rate on turnover (5%) — cannot charge GST on bill.",
+    "Dhaba bill with no item lines (only total): detection must rely on context (roti/dal words, plate counts).",
+    "Catering advance: GST paid on advance; final invoice nets advance — tax on advance must not be charged twice.",
+    "Weddings at banquet hall with in-house catering bundled with hall rent: composite supply — principal supply decides rate (often 18%) (verify).",
+    "Tips added on card slip after bill print: tip not part of taxable value; POS totals differ from bill total.",
+    "Happy-hour liquor discounts are on the VAT bill, not the GST bill.",
+    "Tax-inclusive menu with paise rounding: per-line back-calculation vs total back-calculation differs by a few paise."
+  ],
+  "related_verticals": [
+    "vert.hotels_hospitality",
+    "vert.liquor_alcobev",
+    "vert.dairy_poultry_fisheries_meat",
+    "vert.fmcg_distribution",
+    "vert.kirana_general_retail",
+    "vert.ecommerce_marketplace_seller",
+    "vert.advertising_media_events",
+    "vert.manpower_security_facility",
+    "vert.tobacco_pan_masala"
+  ],
+  "sources_to_verify": [
+    "CBIC GST 2.0 rate notifications (Sep 2025) for restaurant, catering, canteen, sweets, bakery, ice cream, beverages",
+    "Specified premises definition amendment effective 1 Apr 2025",
+    "CCPA guidelines on service charge (4 Jul 2022) and Delhi HC 2025 judgment/appeal status",
+    "FSSAI direction on licence number on bills (2021) and best-before for loose sweets (2020)",
+    "CBIC circular on ice-cream parlours (2021)",
+    "CBIC clarification on cinema F&B (55th GST Council, Dec 2024)",
+    "State VAT rates on liquor served in bars (MH, DL, GA, KA, TN, PY)",
+    "Supreme Court FHRAI v Union of India (2018) on MRP for water in hotels/restaurants",
+    "Income-tax Act 2025 sec 393 table entries for 194C/194O equivalents"
+  ]
+}

@@ -1,0 +1,6193 @@
+{
+  "id": "vert.kirana_general_retail",
+  "name": "Kirana, general stores and grocery retail (incl. supermarkets, PDS, dark stores, pan shops, dairy booths, fruit & veg vendors)",
+  "sector": "trading",
+  "summary": "Retail of groceries and daily needs to consumers: from an unregistered one-counter kirana writing a parchi and keeping an udhaar khata, through composition dealers issuing bills of supply, regular-GST stores printing thermal POS bills with mixed 0/5/18/40% lines, to regional and listed supermarket/hypermarket chains (member pricing, weighing-scale barcodes, loyalty, 'You saved ₹X'), quick-commerce dark stores, PDS fair price shops (NFSA ePoS with Aadhaar authentication), pan shops, milk booths and street fruit & vegetable vendors. Defining traits: loose items sold by weight in metric and traditional units (pao, chhatak, seer), packed items sold at or below MRP (tax-inclusive, back-calculated), several GST rates on one bill, round-off to the rupee, UPI-heavy tender, and running credit (khata) settled weekly, monthly or at harvest.",
+  "subsegments": [
+    {
+      "id": "vert.kirana_general_retail.unregistered_nano_shop",
+      "name": "Unregistered nano shop / gumti / village kirana (below GST threshold)",
+      "notes": "Turnover below ₹40 L goods threshold (₹20 L in special-category states, verify list). No GSTIN, no tax charged.",
+      "billing_specifics": [
+        "Hand-written parchi on a slip/notebook page, often no bill at all",
+        "Rates mentally computed, loose items by pao/kilo",
+        "Udhaar written in a khata notebook or Khatabook/OkCredit app",
+        "UPI QR (PhonePe/Paytm/GPay soundbox) as main tender after cash",
+        "No HSN, no tax, no bill number series; total often rounded down as goodwill ('chhutta nahi')"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.composition_kirana",
+      "name": "Composition-scheme kirana / general store",
+      "notes": "Opted for sec 10 composition: pays 1% (0.5% CGST + 0.5% SGST) of turnover of taxable goods from own pocket; cannot collect GST; no inter-state outward supply.",
+      "billing_specifics": [
+        "Issues bill of supply with legend 'composition taxable person, not eligible to collect tax on supplies'",
+        "Prints 'Composition Taxable Person' on signboard",
+        "No tax columns; price is MRP or loose rate",
+        "May skip bill for sales < ₹200 to unregistered customers who don't ask (Rule 49 proviso) — daily consolidated bill",
+        "Quarterly CMP-08 and annual GSTR-4"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.regular_kirana_store",
+      "name": "Regular-GST kirana / provision store / mini-mart",
+      "notes": "Registered regular taxpayer; mixed taxable (5/18/40) and exempt (0) goods on one bill.",
+      "billing_specifics": [
+        "Thermal POS bill from Vyapar/Marg/GoFrugal/Busy/Tally; or pre-printed carbon bill book",
+        "Invoice-cum-bill of supply allowed for mixed taxable + exempt supply to unregistered buyer (Rule 46A)",
+        "Rate-wise GST summary table at the foot; HSN 4-digit (AATO ≤ ₹5 cr)",
+        "Consolidated daily tax invoice for B2C sales < ₹200 if customer doesn't want a bill (Rule 46 proviso)",
+        "Small B2B sales to hotels/caterers/canteens on credit with GSTIN on bill"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.village_general_store",
+      "name": "Village general store (gaon ki dukan / haat-linked)",
+      "notes": "Sells grocery + agri sundries + stationery + cosmetics; customers are farmers and labourers.",
+      "billing_specifics": [
+        "Seasonal credit (fasli udhaar) settled at kharif/rabi harvest, sometimes in grain",
+        "Barter: grain/cotton/eggs exchanged for goods at the shop's rate (adla-badli)",
+        "Udhaar bhav: higher price for credit than for cash",
+        "Interest (byaj) on long-pending khata at 1.5–3%/month informally",
+        "Annual ledger closing at Diwali (Chopda pujan) / Poila Baisakh (Haalkhata) / Ugadi"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.supermarket_hypermarket",
+      "name": "Supermarket / hypermarket / grocery chain",
+      "notes": "Multi-lane POS, barcode on every SKU, private labels, in-store weighing of fresh produce and staples.",
+      "billing_specifics": [
+        "MRP vs selling price columns and 'You saved ₹X' total",
+        "Weighing-scale labels with EAN-13 restricted-circulation prefix 20–29 embedding price or weight",
+        "Combo/BxGy offers shown as a discount line or as zero-value free item",
+        "Member/club price for loyalty members",
+        "Loyalty points earned and redeemed, bank instant discount, coupons",
+        "Carry bag charged as separate taxable line",
+        "GST rate code letter per line (A=0%, B=5%, C=18%, D=40%) with rate-wise summary",
+        "Dynamic QR on B2C invoices if AATO > ₹500 cr",
+        "B2B (registered buyer) bills via e-invoice IRN if AATO > ₹5 cr"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.convenience_24x7",
+      "name": "Convenience / 24x7 / fuel-station mini-mart",
+      "notes": "Small footprint, impulse and ready-to-eat; chain-run or franchise.",
+      "billing_specifics": [
+        "POS bill; beverages incl. 40% aerated drinks",
+        "Ready-to-eat may be a restaurant-like supply (5% no ITC) if prepared and served — verify",
+        "Franchisee bills in its own GSTIN with franchisor's brand"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.wholesale_kirana",
+      "name": "Wholesale kirana / bazaar wholesaler to small retailers",
+      "notes": "Kirana in market areas (e.g., grain/kirana bazaars) that sells cases and bags to smaller shops, hotels and caterers; often also retail counter.",
+      "billing_specifics": [
+        "Rates per katta (25/30/50 kg bag), per case/dozen; dual price list cash vs credit",
+        "Hamali/loading added; 'net rate' with no scheme pass-through",
+        "Credit 7–30 days with weekly collection",
+        "B2B tax invoices to registered retailers; kacha estimate alongside for unregistered buyers"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.pds_fair_price_shop",
+      "name": "PDS fair price shop (ration shop)",
+      "notes": "Licensed under state PDS control orders and TPDS (Control) Order 2015; distributes NFSA and state-scheme commodities at fixed central/state issue prices (free under PMGKAY).",
+      "billing_specifics": [
+        "ePoS receipt after Aadhaar biometric/iris or OTP authentication of a family member",
+        "Entitlement per card type: AAY 35 kg/household/month; PHH 5 kg/person/month",
+        "Issue price ₹0 for NFSA grain under PMGKAY (from 1 Jan 2024 for five years — verify current)",
+        "State extra commodities (sugar, dal, oil, salt, kerosene) at state rates",
+        "One Nation One Ration Card portability transactions",
+        "Dealer earns per-quintal margin from government; FPS may also sell non-PDS items as a normal shop"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.cooperative_consumer_store",
+      "name": "Consumer cooperative stores (Sahakari Bhandar, Apna Bazar, Kendriya Bhandar, Triveni, Supplyco/Maveli)",
+      "notes": "Cooperative societies or state undertakings running grocery outlets, some with subsidised items.",
+      "billing_specifics": [
+        "Member discount/dividend; subsidised item limits per ration/member card",
+        "POS bills like supermarkets; GST registered as cooperative/PSU"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.dark_store_quick_commerce",
+      "name": "Dark store / quick commerce (10–30 minute delivery)",
+      "notes": "Inventory held in micro-warehouses; seller is either the platform's own inventory entity or a marketplace seller.",
+      "billing_specifics": [
+        "Two documents per order: seller's tax invoice for goods + platform's invoice for handling/delivery/small-cart/surge fees at 18%",
+        "Local delivery through ECO taxed under sec 9(5) from 22 Sep 2025 (verify)",
+        "GST TCS 0.5% and 194-O/393 TDS 0.1% on marketplace sellers' payouts",
+        "Item substitution and short-delivery refunds as credit notes / refunds",
+        "Delivery partner tip passed through without GST"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.pan_shop_tobacco",
+      "name": "Pan shop / pan-beedi-cigarette gumti / tobacconist",
+      "notes": "Sells cigarettes (40%), bidi (18%), pan masala (40%), betel leaf (0%), supari, mouth fresheners, soft drinks, small grocery.",
+      "billing_specifics": [
+        "Mostly no bill; loose cigarette sold per stick (pack MRP ÷ sticks + premium)",
+        "Cigarettes taxed on retail sale price from 1 Feb 2026; central excise / pan-masala cess embedded in MRP",
+        "COTPA display and age restrictions",
+        "Prepared paan (meetha/saada) priced per piece"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.dairy_booth",
+      "name": "Milk booth / dairy parlour (Amul, Mother Dairy, Nandini, Aavin, Verka, Sudha, Gokul, Milma, Saras, Sanchi, Vijaya)",
+      "notes": "Franchise/agent booths of cooperative or private dairies; milk 0%, butter/ghee/cheese/ice cream 5%.",
+      "billing_specifics": [
+        "Monthly milk card / coupon paid in advance",
+        "Crate/can deposit",
+        "Token (bulk vended) milk by litre",
+        "Booth earns margin per litre; usually unregistered or composition"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.fruit_vegetable_vendor",
+      "name": "Fruit & vegetable vendor (thela, mandi-side shop, sabzi mandi retail)",
+      "notes": "All fresh produce 0% GST; mostly unregistered; buys from APMC on commission.",
+      "billing_specifics": [
+        "Rates per kg, per pao, per dozen (bananas), per piece (coconut, watermelon by kg), per bunch/gaddi (greens)",
+        "Free dhaniya-mirchi with purchase",
+        "Evening markdown",
+        "Spring/electronic balance; no bill or a chit"
+      ]
+    },
+    {
+      "id": "vert.kirana_general_retail.whatsapp_home_delivery_kirana",
+      "name": "Phone/WhatsApp-order home-delivery kirana",
+      "notes": "Neighbourhood kirana taking orders by phone/WhatsApp; delivery boy collects cash/UPI.",
+      "billing_specifics": [
+        "Bill photo sent on WhatsApp; delivery charge waived above minimum order",
+        "Monthly account for regular households"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.retailer",
+    "role.wholesaler",
+    "role.distributor",
+    "role.sub_distributor",
+    "role.franchisee",
+    "role.cooperative_society",
+    "role.dealer",
+    "role.ecommerce_seller",
+    "role.ecommerce_operator",
+    "role.commission_agent"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.b2c_retail",
+    "chan.general_trade",
+    "chan.modern_trade",
+    "chan.quick_commerce",
+    "chan.tele_order",
+    "chan.social_commerce",
+    "chan.door_to_door",
+    "chan.subscription",
+    "chan.b2b_cash",
+    "chan.b2b_credit",
+    "chan.horeca"
+  ],
+  "billing_models": [
+    "bm.weight_based",
+    "bm.volume_based",
+    "bm.per_piece",
+    "bm.mrp_based",
+    "bm.running_account",
+    "bm.barter_exchange",
+    "bm.subscription",
+    "bm.prepaid_recharge",
+    "bm.free_of_cost",
+    "bm.consignment_sale",
+    "bm.commission"
+  ],
+  "hsn_sac": [
+    {
+      "code": "0701-0714",
+      "description": "Fresh/chilled vegetables (potato, onion, tomato, greens)",
+      "gst_rate_pct": 0,
+      "notes": "Dried/dehydrated vegetables 5%.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0801-0814",
+      "description": "Fresh fruits; coconuts fresh",
+      "gst_rate_pct": 0,
+      "notes": "Dried fruits/nuts (almond, cashew, raisins, dates) 5%.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0802 80",
+      "description": "Areca nut / supari",
+      "gst_rate_pct": 5,
+      "notes": "Scented/processed supari products may fall in 2106 — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "0401",
+      "description": "Fresh milk, pasteurised milk; UHT milk",
+      "gst_rate_pct": 0,
+      "notes": "UHT milk moved to nil in GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0403",
+      "description": "Curd, lassi, buttermilk",
+      "gst_rate_pct": 5,
+      "notes": "Loose/unpacked nil; pre-packaged & labelled 5% (from Jul 2022; unchanged in GST 2.0 — verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "0405",
+      "description": "Butter, ghee, dairy spreads",
+      "gst_rate_pct": 5,
+      "notes": "Reduced from 12% in GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0406",
+      "description": "Cheese; paneer",
+      "gst_rate_pct": 5,
+      "notes": "Pre-packaged paneer/chena nil in GST 2.0; cheese 5%.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0407",
+      "description": "Eggs (in shell)",
+      "gst_rate_pct": 0,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0713",
+      "description": "Pulses / dal",
+      "gst_rate_pct": 0,
+      "notes": "Loose nil; pre-packaged & labelled (≤25 kg) 5% — verify unchanged after GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1001-1008",
+      "description": "Wheat, rice, millets (jowar, bajra, ragi)",
+      "gst_rate_pct": 0,
+      "notes": "Loose nil; pre-packaged & labelled 5% — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1101-1106",
+      "description": "Atta, maida, besan, sooji",
+      "gst_rate_pct": 0,
+      "notes": "Loose nil; pre-packaged & labelled 5% — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1701",
+      "description": "Sugar (white/refined)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1701 (jaggery)",
+      "description": "Jaggery / gur, khandsari",
+      "gst_rate_pct": 0,
+      "notes": "Loose nil; pre-packaged & labelled 5% — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "2501",
+      "description": "Salt (common, iodised)",
+      "gst_rate_pct": 0,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0902",
+      "description": "Tea",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0901 / 2101",
+      "description": "Coffee beans/powder; instant coffee & extracts",
+      "gst_rate_pct": 5,
+      "notes": "Instant coffee 2101 cut from 18% to 5% in GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0904-0910",
+      "description": "Spices (chilli, turmeric, jeera, dhaniya, masala)",
+      "gst_rate_pct": 5,
+      "notes": "Fresh ginger/turmeric/green chilli in chapter 07/09 fresh form nil — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1507-1518",
+      "description": "Edible oils (mustard, groundnut, soyabean, sunflower, palm)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1904",
+      "description": "Cornflakes, muesli, puffed rice (branded)",
+      "gst_rate_pct": 5,
+      "notes": "Muri/poha/chira loose nil; branded cereal flakes 5% in GST 2.0 — verify for poha.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1905",
+      "description": "Biscuits, rusk, cakes, pastries",
+      "gst_rate_pct": 5,
+      "notes": "Cut from 18% in GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1905 (bread)",
+      "description": "Bread, roti, chapati, khakhra, paratha, pizza bread",
+      "gst_rate_pct": 0,
+      "notes": "Pizza bread, khakhra, chapati/roti nil in GST 2.0; parotta/paratha nil — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1902",
+      "description": "Pasta, noodles, vermicelli",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1704 / 1806",
+      "description": "Sugar confectionery, chocolates",
+      "gst_rate_pct": 5,
+      "notes": "Cut from 18% in GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2105",
+      "description": "Ice cream",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2106",
+      "description": "Namkeen, bhujia, mixtures, ready-to-eat snacks",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2106 90 20",
+      "description": "Pan masala",
+      "gst_rate_pct": 40,
+      "notes": "Plus Health Security se National Security Cess (outside GST) embedded in price.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2201",
+      "description": "Packaged drinking water (incl. 20 L jars)",
+      "gst_rate_pct": 5,
+      "notes": "Cut from 18% in GST 2.0 — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "2202",
+      "description": "Aerated / sugared / caffeinated beverages",
+      "gst_rate_pct": 40,
+      "notes": "Fruit-juice-based and plant-milk drinks 5% — verify borderline (carbonated fruit drinks 40%).",
+      "confidence": "verify"
+    },
+    {
+      "code": "2009 / 2202 99",
+      "description": "Fruit juices, fruit drinks (non-carbonated)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2402",
+      "description": "Cigarettes",
+      "gst_rate_pct": 40,
+      "notes": "From 1 Feb 2026 valued on retail sale price; central excise extra (embedded in MRP).",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2403",
+      "description": "Bidis; chewing/unmanufactured tobacco",
+      "gst_rate_pct": 18,
+      "notes": "Bidis 18%; chewing tobacco, zarda, khaini 40% (on RSP from 1 Feb 2026).",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1404 90 40",
+      "description": "Betel leaves (paan patta)",
+      "gst_rate_pct": 0,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3305",
+      "description": "Hair oil, shampoo",
+      "gst_rate_pct": 5,
+      "notes": "Cut from 18% in GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3306 / 9603",
+      "description": "Toothpaste, tooth powder; toothbrush",
+      "gst_rate_pct": 5,
+      "notes": "Cut from 18% in GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3401",
+      "description": "Toilet soap (bars)",
+      "gst_rate_pct": 5,
+      "notes": "Cut from 18% in GST 2.0; detergent bars/powders stay 18% — verify bar classification.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3402",
+      "description": "Detergents, washing powder, dishwash liquid, floor cleaner",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3307 / 3304",
+      "description": "Deodorant, perfume, cosmetics, talc",
+      "gst_rate_pct": 18,
+      "notes": "Talcum/face powder rate in GST 2.0 — verify (some toiletries 5%).",
+      "confidence": "verify"
+    },
+    {
+      "code": "3307 41",
+      "description": "Agarbatti, dhoop",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3605",
+      "description": "Safety matches",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "3406",
+      "description": "Candles",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "3808",
+      "description": "Mosquito coils, repellents, insecticides (household)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "4818",
+      "description": "Toilet paper, tissues, paper napkins",
+      "gst_rate_pct": 5,
+      "notes": "Cut in GST 2.0 — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "9619",
+      "description": "Sanitary napkins (nil); diapers, napkins for babies",
+      "gst_rate_pct": 0,
+      "notes": "Sanitary napkins nil; baby diapers 5% in GST 2.0 — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "4820 / 9609",
+      "description": "Exercise books, notebooks; pencils, crayons, erasers, sharpeners",
+      "gst_rate_pct": 0,
+      "notes": "Moved to nil in GST 2.0 — verify each item.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3923",
+      "description": "Plastic carry bags (≥120 micron where allowed)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "4819 / 6305",
+      "description": "Paper bags; jute/cotton carry bags",
+      "gst_rate_pct": 5,
+      "notes": "Paper bags/boxes and jute/cotton bags — rate after GST 2.0 to verify (paper packaging moved 12→5?).",
+      "confidence": "verify"
+    },
+    {
+      "code": "2710 19 (kerosene PDS)",
+      "description": "Kerosene sold through PDS",
+      "gst_rate_pct": 5,
+      "notes": "Non-PDS kerosene 18%.",
+      "confidence": "verify"
+    },
+    {
+      "code": "8506",
+      "description": "Dry cell batteries",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8539",
+      "description": "LED bulbs and lamps",
+      "gst_rate_pct": 18,
+      "notes": "Was 12%; rate after GST 2.0 to verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "996813 / 9968",
+      "description": "Local delivery services (quick commerce, home delivery)",
+      "gst_rate_pct": 18,
+      "notes": "Through an ECO: ECO pays under sec 9(5) from 22 Sep 2025 — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "998599 / 9985",
+      "description": "Handling/packing/platform fee by quick-commerce platform",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    }
+  ],
+  "header_fields": [
+    {
+      "id": "fld.kirana_general_retail.shop_name",
+      "name": "Shop / store name",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "store",
+          "shop",
+          "M/s",
+          "traders",
+          "stores",
+          "provision stores",
+          "general stores",
+          "kirana bhandar"
+        ],
+        "hi_latn": [
+          "kirana stor",
+          "bhandar",
+          "jaral store"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.seller_gstin",
+      "name": "Seller GSTIN (or absent/'unregistered')",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "GST No",
+          "GST IN"
+        ]
+      },
+      "validation": "15-char GSTIN; absent on parchi/nano bills",
+      "examples": [
+        "29ABCPK1234L1Z5"
+      ]
+    },
+    {
+      "id": "fld.kirana_general_retail.bill_type",
+      "name": "Bill type",
+      "type": "enum",
+      "required": true,
+      "enum": [
+        "tax_invoice",
+        "bill_of_supply",
+        "invoice_cum_bill_of_supply",
+        "cash_memo",
+        "pos_receipt",
+        "parchi_estimate",
+        "pds_epos_receipt",
+        "platform_fee_invoice"
+      ],
+      "aliases": {
+        "en": [
+          "tax invoice",
+          "bill of supply",
+          "cash memo",
+          "estimate",
+          "receipt"
+        ],
+        "hi_latn": [
+          "parchi",
+          "parcha",
+          "kacha bill",
+          "pakka bill",
+          "chitthi"
+        ],
+        "ta_latn": [
+          "bil",
+          "seettu"
+        ],
+        "bn_latn": [
+          "memo",
+          "cash memo"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.composition_legend",
+      "name": "Composition legend present",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "composition taxable person, not eligible to collect tax on supplies"
+        ]
+      },
+      "validation": "Must be printed when seller is composition; no tax lines allowed"
+    },
+    {
+      "id": "fld.kirana_general_retail.fssai_no",
+      "name": "FSSAI licence/registration number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FSSAI",
+          "FSSAI Lic No",
+          "FSSAI Reg No"
+        ]
+      },
+      "validation": "14 digits; first digit 1 = central licence, 2 = state licence/registration (verify)",
+      "examples": [
+        "21521012345678"
+      ]
+    },
+    {
+      "id": "fld.kirana_general_retail.bill_no",
+      "name": "Bill / receipt number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Bill No",
+          "Inv No",
+          "Receipt No",
+          "Txn No",
+          "Memo No"
+        ],
+        "hi_latn": [
+          "bill nambar",
+          "kramank"
+        ]
+      },
+      "validation": "≤16 chars, unique per FY for GST-registered; parchi may have none"
+    },
+    {
+      "id": "fld.kirana_general_retail.bill_datetime",
+      "name": "Bill date and time",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Date",
+          "Dt",
+          "Time"
+        ],
+        "hi_latn": [
+          "tarikh",
+          "dinank"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.counter_till",
+      "name": "Counter / till / POS terminal",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Till",
+          "Counter",
+          "POS",
+          "Lane",
+          "Terminal"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.cashier",
+      "name": "Cashier / user id",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Cashier",
+          "Operator",
+          "User",
+          "Billed by"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.store_code",
+      "name": "Store / outlet code (chains)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Store",
+          "Site",
+          "Outlet code",
+          "Plant"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.customer_mobile",
+      "name": "Customer mobile (loyalty / khata / QC)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Mobile",
+          "Ph",
+          "Cust Mob"
+        ]
+      },
+      "validation": "10 digits; often masked XXXXXX1234"
+    },
+    {
+      "id": "fld.kirana_general_retail.customer_name",
+      "name": "Customer name",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Name",
+          "Customer",
+          "Cust"
+        ],
+        "hi_latn": [
+          "naam",
+          "grahak"
+        ]
+      },
+      "validation": "Mandatory with address on B2C tax invoice ≥ ₹50,000 (Rule 46)"
+    },
+    {
+      "id": "fld.kirana_general_retail.buyer_gstin",
+      "name": "Buyer GSTIN (B2B sale)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Buyer GSTIN",
+          "Party GSTIN"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.loyalty_card_no",
+      "name": "Loyalty / member card number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Member ID",
+          "Club card",
+          "Loyalty No",
+          "Card No"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.points_balance",
+      "name": "Loyalty points opening/earned/closing",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Points earned",
+          "Points balance",
+          "Pts"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.total_items_qty",
+      "name": "Total items / total quantity",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Items",
+          "Total Qty",
+          "No. of items",
+          "Total pcs"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.total_saved",
+      "name": "Total saved vs MRP",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "You saved",
+          "Your savings",
+          "Total savings",
+          "Saved"
+        ],
+        "hi_latn": [
+          "aapki bachat",
+          "bachat"
+        ]
+      },
+      "validation": "= Σ (MRP − selling price) × qty (+ offer discounts)"
+    },
+    {
+      "id": "fld.kirana_general_retail.payment_mode",
+      "name": "Tender / payment mode split",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "cash",
+        "upi",
+        "card",
+        "wallet",
+        "khata_credit",
+        "loyalty_points",
+        "gift_voucher",
+        "coupon",
+        "barter_goods",
+        "cod"
+      ],
+      "aliases": {
+        "en": [
+          "Paid by",
+          "Tender",
+          "Mode"
+        ],
+        "hi_latn": [
+          "nakad",
+          "udhaar",
+          "khata"
+        ],
+        "ta_latn": [
+          "kadan",
+          "rokkam"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.upi_ref",
+      "name": "UPI transaction reference (RRN/UTR)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "UPI Ref",
+          "RRN",
+          "UTR",
+          "Txn ID"
+        ]
+      },
+      "validation": "12-digit RRN"
+    },
+    {
+      "id": "fld.kirana_general_retail.cash_tendered",
+      "name": "Cash tendered and change returned",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Tendered",
+          "Cash recd",
+          "Change",
+          "Balance returned"
+        ],
+        "hi_latn": [
+          "chhutta",
+          "wapas"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.khata_account",
+      "name": "Khata account name/number",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "A/c",
+          "Khata",
+          "Ledger"
+        ],
+        "hi_latn": [
+          "khata",
+          "bahi",
+          "udhaar khata"
+        ],
+        "gu_latn": [
+          "khatu",
+          "chopdo"
+        ],
+        "mr_latn": [
+          "udhari vahi"
+        ],
+        "bn_latn": [
+          "baki khata",
+          "dhaar khata"
+        ],
+        "ta_latn": [
+          "kadan kanakku"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.previous_balance",
+      "name": "Previous khata balance",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Prev Bal",
+          "Old Bal",
+          "Opening Bal",
+          "B/F"
+        ],
+        "hi_latn": [
+          "pichhla baki",
+          "purana udhaar",
+          "jama baki"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.amount_received",
+      "name": "Amount received against bill / khata",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Paid",
+          "Recd",
+          "Received"
+        ],
+        "hi_latn": [
+          "jama",
+          "diya"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.closing_balance",
+      "name": "Closing khata balance",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Balance",
+          "Bal Due",
+          "Net Due",
+          "C/F"
+        ],
+        "hi_latn": [
+          "baki",
+          "baaki",
+          "bakaya"
+        ],
+        "bn_latn": [
+          "baki"
+        ],
+        "ta_latn": [
+          "baakki",
+          "nilluvai"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.place_of_supply",
+      "name": "Place of supply",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "POS",
+          "Place of Supply",
+          "State"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.ration_card_no",
+      "name": "Ration card number (PDS)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RC No",
+          "Ration Card",
+          "Card No"
+        ],
+        "hi_latn": [
+          "rashan card"
+        ],
+        "ta_latn": [
+          "kudumba attai",
+          "smart card"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.ration_card_type",
+      "name": "Ration card category",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "AAY",
+        "PHH",
+        "NPHH",
+        "APL",
+        "BPL",
+        "state_priority",
+        "NPS",
+        "NPI",
+        "Annapurna"
+      ],
+      "aliases": {
+        "en": [
+          "Card type",
+          "Category",
+          "Antyodaya",
+          "Priority household"
+        ],
+        "ml_latn": [
+          "manja card",
+          "pink card",
+          "neela card",
+          "vella card"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.aadhaar_auth_ref",
+      "name": "Aadhaar authentication reference (masked) / auth mode",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Auth ID",
+          "UID token",
+          "Bio auth",
+          "OTP auth",
+          "Iris"
+        ]
+      },
+      "validation": "Aadhaar number must be masked (last 4 digits only)"
+    },
+    {
+      "id": "fld.kirana_general_retail.fps_id",
+      "name": "Fair price shop id / dealer code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FPS ID",
+          "Shop No",
+          "Dealer code"
+        ],
+        "hi_latn": [
+          "kotedar",
+          "rashan dukan"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.portability_flag",
+      "name": "ONORC portability transaction",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Portability",
+          "ONORC",
+          "Inter-state portability",
+          "Intra-state portability"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.order_id",
+      "name": "Quick-commerce / delivery order id",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Order ID",
+          "Order No"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.delivery_address",
+      "name": "Delivery address (home delivery / QC)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Ship to",
+          "Deliver to"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.dynamic_qr",
+      "name": "Dynamic QR code on B2C invoice",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Scan to pay",
+          "Dynamic QR"
+        ]
+      },
+      "validation": "Required on B2C invoices when AATO > ₹500 cr"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.kirana_general_retail.sl_no",
+      "name": "Serial number",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Sl",
+          "S.No",
+          "#"
+        ],
+        "hi_latn": [
+          "kram"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.item_name",
+      "name": "Item description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Item",
+          "Particulars",
+          "Description",
+          "Product"
+        ],
+        "hi_latn": [
+          "saman",
+          "maal",
+          "vivran"
+        ],
+        "gu_latn": [
+          "vigat"
+        ],
+        "ta_latn": [
+          "porul"
+        ],
+        "bn_latn": [
+          "bibaran",
+          "jinis"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.item_name_regional",
+      "name": "Item name in local language",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "local name"
+        ]
+      },
+      "examples": [
+        "चीनी",
+        "தேங்காய் எண்ணெய்",
+        "ডাল"
+      ]
+    },
+    {
+      "id": "fld.kirana_general_retail.barcode_ean",
+      "name": "Barcode (EAN-13 / EAN-8 / UPC)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EAN",
+          "Barcode",
+          "UPC",
+          "Item code"
+        ]
+      },
+      "validation": "EAN-13 check digit mod-10; prefix 890 = GS1 India; prefix 20–29 = in-store restricted circulation"
+    },
+    {
+      "id": "fld.kirana_general_retail.weighing_barcode",
+      "name": "Variable-measure (weighing-scale) barcode",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Scale label",
+          "PLU label",
+          "Weigh label"
+        ]
+      },
+      "validation": "EAN-13 starting 2x: 2 + flag digit + 5-digit PLU + 5-digit price (₹ with 2 decimals) or weight (g) + check digit; layout is store-configured",
+      "examples": [
+        "2100123045105"
+      ]
+    },
+    {
+      "id": "fld.kirana_general_retail.plu_code",
+      "name": "PLU / short item code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PLU",
+          "Code",
+          "SKU"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.hsn",
+      "name": "HSN code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HSN",
+          "HSN/SAC"
+        ]
+      },
+      "validation": "4 digits if AATO ≤ ₹5 cr; often omitted on POS by small stores (non-compliant)"
+    },
+    {
+      "id": "fld.kirana_general_retail.gst_rate",
+      "name": "GST rate %",
+      "type": "percent",
+      "required": false,
+      "enum": [
+        "0",
+        "5",
+        "18",
+        "40"
+      ],
+      "aliases": {
+        "en": [
+          "GST%",
+          "Tax%",
+          "Rate%"
+        ]
+      },
+      "validation": "Only 0/5/18/40 after 22 Sep 2025 (3/0.25 not expected in kirana)"
+    },
+    {
+      "id": "fld.kirana_general_retail.gst_rate_code",
+      "name": "Tax code letter on POS line",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Tax code",
+          "T",
+          "GST code"
+        ]
+      },
+      "validation": "Store-defined letters, e.g. A=0%, B=5%, C=18%, D=40%; map via summary table",
+      "examples": [
+        "A",
+        "B",
+        "C",
+        "*"
+      ]
+    },
+    {
+      "id": "fld.kirana_general_retail.loose_or_packed",
+      "name": "Loose vs pre-packaged flag",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "loose",
+        "pre_packaged_labelled",
+        "weighed_in_store"
+      ],
+      "aliases": {
+        "en": [
+          "loose",
+          "khula",
+          "packed"
+        ],
+        "hi_latn": [
+          "khula",
+          "khulla",
+          "packet wala"
+        ],
+        "ta_latn": [
+          "loose",
+          "uthiri"
+        ]
+      },
+      "validation": "Determines 0% vs 5% for cereals/pulses/flour/curd/jaggery"
+    },
+    {
+      "id": "fld.kirana_general_retail.qty",
+      "name": "Quantity (as billed)",
+      "type": "quantity",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Qty",
+          "Nos",
+          "Pcs",
+          "Wt"
+        ],
+        "hi_latn": [
+          "matra",
+          "nag"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.uom",
+      "name": "Unit of measure",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "unit.kilogram",
+        "unit.gram",
+        "unit.pao",
+        "unit.chhatak",
+        "unit.seer",
+        "unit.litre",
+        "unit.millilitre",
+        "unit.piece",
+        "unit.pack",
+        "unit.dozen",
+        "unit.bunch",
+        "unit.bottle",
+        "unit.bag",
+        "unit.katta",
+        "unit.tin_dabba",
+        "unit.box"
+      ],
+      "aliases": {
+        "en": [
+          "UOM",
+          "Unit",
+          "kg",
+          "gm",
+          "ltr",
+          "pc",
+          "pkt",
+          "doz"
+        ],
+        "hi_latn": [
+          "pav",
+          "paav",
+          "aadha kilo",
+          "kilo",
+          "dabba",
+          "packet"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.traditional_qty",
+      "name": "Quantity spoken in traditional units",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pao",
+          "half kilo",
+          "quarter"
+        ],
+        "hi_latn": [
+          "pav kilo",
+          "aadha",
+          "sawa kilo",
+          "dedh kilo",
+          "dhai kilo"
+        ],
+        "ta_latn": [
+          "kaal kilo",
+          "arai kilo",
+          "mukkal kilo"
+        ],
+        "te_latn": [
+          "pavu kilo",
+          "ara kilo"
+        ],
+        "bn_latn": [
+          "poa",
+          "adh kilo",
+          "chhatak"
+        ]
+      },
+      "validation": "pao=250 g, aadha=500 g, sawa=1.25 kg, dedh=1.5 kg, dhai=2.5 kg; chhatak≈50–62.5 g (old 1/16 seer); seer≈933 g (verify local usage)"
+    },
+    {
+      "id": "fld.kirana_general_retail.gross_weight",
+      "name": "Gross weight on scale",
+      "type": "quantity",
+      "required": false,
+      "unit": "unit.kilogram",
+      "aliases": {
+        "en": [
+          "Gross",
+          "G.Wt"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.tare_weight",
+      "name": "Tare (container/bag) weight",
+      "type": "quantity",
+      "required": false,
+      "unit": "unit.gram",
+      "aliases": {
+        "en": [
+          "Tare",
+          "T"
+        ],
+        "hi_latn": [
+          "dabba ka wajan",
+          "bori ka wajan"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.net_weight",
+      "name": "Net weight sold",
+      "type": "quantity",
+      "required": false,
+      "unit": "unit.kilogram",
+      "aliases": {
+        "en": [
+          "Net Wt",
+          "N.Wt",
+          "Wt"
+        ],
+        "hi_latn": [
+          "wajan",
+          "vazan",
+          "tol"
+        ],
+        "ta_latn": [
+          "edai"
+        ],
+        "bn_latn": [
+          "ojon"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.rate_per_kg",
+      "name": "Rate per kg / per litre (loose)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Rate/kg",
+          "Rs/kg",
+          "@",
+          "per kilo"
+        ],
+        "hi_latn": [
+          "bhav",
+          "bhaav",
+          "rate",
+          "kilo ka"
+        ],
+        "gu_latn": [
+          "bhaav"
+        ],
+        "mr_latn": [
+          "bhav",
+          "dar"
+        ],
+        "ta_latn": [
+          "vilai"
+        ],
+        "bn_latn": [
+          "dor",
+          "dam"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.unit_price",
+      "name": "Unit selling price (packed item)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Rate",
+          "Price",
+          "SP",
+          "Our price",
+          "Sale price"
+        ],
+        "hi_latn": [
+          "daam",
+          "keemat"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.mrp",
+      "name": "MRP (maximum retail price, incl. taxes)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MRP",
+          "M.R.P.",
+          "Max Retail Price",
+          "List price"
+        ]
+      },
+      "validation": "Selling price must be ≤ MRP"
+    },
+    {
+      "id": "fld.kirana_general_retail.member_price",
+      "name": "Member / club price",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Member price",
+          "Club price",
+          "Smart price",
+          "Special price"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.unit_sale_price",
+      "name": "Unit sale price printed on pack (₹ per kg/litre)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Unit sale price",
+          "USP",
+          "Price per kg"
+        ]
+      },
+      "validation": "Legal Metrology requirement on packages (verify effective date)"
+    },
+    {
+      "id": "fld.kirana_general_retail.discount_line",
+      "name": "Line discount / offer amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Disc",
+          "Offer",
+          "Promo",
+          "Less"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "chhut",
+          "kam"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.offer_code",
+      "name": "Offer / promotion id",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Promo",
+          "Offer ID",
+          "Scheme"
+        ]
+      },
+      "examples": [
+        "B2G1",
+        "COMBO99",
+        "MEMBER"
+      ]
+    },
+    {
+      "id": "fld.kirana_general_retail.free_flag",
+      "name": "Free item flag",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Free",
+          "FOC",
+          "Gift"
+        ],
+        "hi_latn": [
+          "muft",
+          "free mein"
+        ]
+      },
+      "validation": "Free items carry zero value; their value sits inside paid items"
+    },
+    {
+      "id": "fld.kirana_general_retail.line_saved",
+      "name": "Line saving vs MRP",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Saved",
+          "You save"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.taxable_value",
+      "name": "Taxable value",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Taxable",
+          "Taxable Amt",
+          "Value",
+          "Basic"
+        ]
+      },
+      "validation": "= inclusive amount × 100/(100+rate)"
+    },
+    {
+      "id": "fld.kirana_general_retail.cgst_amount",
+      "name": "CGST amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CGST"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.sgst_amount",
+      "name": "SGST/UTGST amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SGST",
+          "UTGST"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.line_amount",
+      "name": "Line amount (tax inclusive)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Amount",
+          "Amt",
+          "Value",
+          "Total"
+        ],
+        "hi_latn": [
+          "rakam",
+          "raqam",
+          "rupaye"
+        ],
+        "ta_latn": [
+          "thogai"
+        ],
+        "bn_latn": [
+          "taka",
+          "mulyo"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.category",
+      "name": "Department / category",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Dept",
+          "Category",
+          "Section"
+        ]
+      },
+      "examples": [
+        "Staples",
+        "F&V",
+        "Dairy",
+        "Personal care",
+        "Home care",
+        "Tobacco"
+      ]
+    },
+    {
+      "id": "fld.kirana_general_retail.expiry_or_best_before",
+      "name": "Best before / expiry (packaged)",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Best before",
+          "BB",
+          "Exp",
+          "Use by"
+        ]
+      },
+      "validation": "Rarely printed on bill; sale of expired food is an offence"
+    },
+    {
+      "id": "fld.kirana_general_retail.pds_commodity",
+      "name": "PDS commodity and scheme",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "wheat_nfsa",
+        "rice_nfsa",
+        "coarse_grain_nfsa",
+        "sugar_aay",
+        "wheat_state",
+        "rice_state",
+        "dal_state",
+        "oil_state",
+        "salt_state",
+        "kerosene_pds",
+        "atta_state"
+      ],
+      "aliases": {
+        "en": [
+          "Commodity",
+          "Scheme"
+        ],
+        "hi_latn": [
+          "gehun",
+          "chawal",
+          "cheeni",
+          "mitti ka tel"
+        ]
+      }
+    },
+    {
+      "id": "fld.kirana_general_retail.pds_entitlement_qty",
+      "name": "PDS entitlement quantity",
+      "type": "quantity",
+      "required": false,
+      "unit": "unit.kilogram",
+      "aliases": {
+        "en": [
+          "Entitlement",
+          "Allotted",
+          "Eligible"
+        ]
+      },
+      "validation": "AAY 35 kg/household; PHH 5 kg × members"
+    },
+    {
+      "id": "fld.kirana_general_retail.pds_issued_qty",
+      "name": "PDS quantity issued",
+      "type": "quantity",
+      "required": false,
+      "unit": "unit.kilogram",
+      "aliases": {
+        "en": [
+          "Issued",
+          "Lifted",
+          "Drawn"
+        ]
+      },
+      "validation": "≤ entitlement balance for the month"
+    },
+    {
+      "id": "fld.kirana_general_retail.pds_issue_price",
+      "name": "PDS issue price per kg",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CIP",
+          "Central issue price",
+          "Rate"
+        ]
+      },
+      "validation": "₹0 under PMGKAY for NFSA grain; state items at state rate"
+    },
+    {
+      "id": "fld.kirana_general_retail.tobacco_flag",
+      "name": "Tobacco / demerit item flag",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Tobacco",
+          "Cigarette",
+          "Pan masala"
+        ]
+      },
+      "validation": "40% (cigarettes, pan masala, chewing tobacco) or 18% (bidi); no sale to under-18"
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.kirana_general_retail.loose_item_value",
+      "name": "Loose item value (weight × rate)",
+      "kind": "base_value",
+      "description": "Value of loose goods weighed at the counter: grains, dal, sugar, oil, spices, vegetables, fruits.",
+      "aliases": {
+        "en": [
+          "loose",
+          "per kg",
+          "rate/kg",
+          "@ kg",
+          "wt x rate"
+        ],
+        "hi": [
+          "खुला",
+          "भाव"
+        ],
+        "hi_latn": [
+          "khula",
+          "khulla",
+          "kilo bhav",
+          "tol ke"
+        ],
+        "gu_latn": [
+          "chhutu",
+          "kilo na bhaav"
+        ],
+        "mr_latn": [
+          "sutta",
+          "kilo bhav"
+        ],
+        "ta_latn": [
+          "uthiri",
+          "kilo vilai"
+        ],
+        "te_latn": [
+          "loose",
+          "kilo dhara"
+        ],
+        "kn_latn": [
+          "loose",
+          "kg bele"
+        ],
+        "bn_latn": [
+          "khola",
+          "kilo dor"
+        ],
+        "ml_latn": [
+          "loose",
+          "kilo vila"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kg",
+          "@",
+          "/kg",
+          "loose",
+          "pao",
+          "wt"
+        ],
+        "regex": [
+          "(?i)\\d+(\\.\\d+)?\\s*(kg|kgs|gm|g)\\s*[x@×]\\s*\\d+",
+          "(?i)\\b(pa+v|pao|poa)\\b"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.net_weight",
+          "fld.kirana_general_retail.rate_per_kg"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_volume"
+        ],
+        "basis": "fld.kirana_general_retail.net_weight",
+        "formula": "round(net_weight_kg * rate_per_kg, 2); traditional: pao=0.25 kg, aadha=0.5, sawa=1.25, dedh=1.5, dhai=2.5",
+        "typical_range": {
+          "INR_per_kg": [
+            10,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Loose cereals, pulses, flour, jaggery, fresh produce nil; sugar, oil, spices, tea 5% even loose.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "qty kg × rate",
+        "pao/aadha written on parchi",
+        "single amount only"
+      ],
+      "edge_cases": [
+        "Shopkeeper rounds weight down/up to nearest 5–10 g; value check tolerance ±₹1",
+        "Rate quoted per 10 kg/maund at wholesale"
+      ]
+    },
+    {
+      "id": "chg.kirana_general_retail.packed_mrp_item_value",
+      "name": "Packed item value at selling price (≤ MRP, tax-inclusive)",
+      "kind": "base_value",
+      "description": "Pre-packaged branded goods sold per piece at MRP or a lower store price; GST is inside the price.",
+      "aliases": {
+        "en": [
+          "MRP item",
+          "packet",
+          "pkt",
+          "branded"
+        ],
+        "hi_latn": [
+          "packet wala",
+          "MRP pe"
+        ],
+        "ta_latn": [
+          "packet"
+        ],
+        "bn_latn": [
+          "packet"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mrp",
+          "pkt",
+          "pcs",
+          "nos"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.mrp",
+          "fld.kirana_general_retail.unit_price"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.back_calculated_from_mrp"
+        ],
+        "basis": "fld.kirana_general_retail.qty",
+        "formula": "qty * selling_price; taxable = qty*selling_price*100/(100+gst_rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Taxable value is back-calculated; MRP is a ceiling under Legal Metrology, not the tax base.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "printed_as": [
+        "qty × rate = amount",
+        "MRP column + SP column"
+      ]
+    },
+    {
+      "id": "chg.kirana_general_retail.weighing_barcode_item",
+      "name": "Weighing-scale barcode item (price/weight embedded)",
+      "kind": "base_value",
+      "description": "Fresh produce, loose staples, dry fruits, sweets weighed and labelled in-store; POS reads price (or weight) from an EAN-13 starting 2x.",
+      "aliases": {
+        "en": [
+          "weighed item",
+          "scale label",
+          "PLU item"
+        ],
+        "hi_latn": [
+          "taul ke label"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PLU",
+          "scale",
+          "kg"
+        ],
+        "regex": [
+          "\\b2[0-9]\\d{11}\\b"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.weighing_barcode",
+          "fld.kirana_general_retail.plu_code"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "price = int(digits[7:12])/100 (price-embedded) | weight_kg = int(digits[7:12])/1000 then × rate (weight-embedded)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Prefix 20–29 numbers are store-internal; never look them up in GS1 registry",
+        "Some stores embed weight (grams) not price — rate must come from item master"
+      ]
+    },
+    {
+      "id": "chg.kirana_general_retail.mrp_saving_you_saved",
+      "name": "'You saved ₹X' — MRP minus selling price",
+      "kind": "informational",
+      "description": "Printed summary of the difference between MRP and charged price plus offer discounts. Not a deduction from the total; the total already uses the selling price.",
+      "aliases": {
+        "en": [
+          "You saved",
+          "Your savings",
+          "Total savings",
+          "Savings",
+          "Saved"
+        ],
+        "hi": [
+          "आपकी बचत"
+        ],
+        "hi_latn": [
+          "aapki bachat",
+          "bachat"
+        ],
+        "ta_latn": [
+          "ungal semippu"
+        ],
+        "mr_latn": [
+          "tumchi bachat"
+        ],
+        "bn_latn": [
+          "apnar sanchay"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "you saved",
+          "savings",
+          "saved"
+        ],
+        "regex": [
+          "(?i)(you|total)\\s*sav(ed|ings)"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.mrp",
+          "fld.kirana_general_retail.total_saved"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "Σ (mrp - selling_price) * qty + Σ offer discounts (store-specific)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "footer line",
+        "per-line saving column"
+      ],
+      "edge_cases": [
+        "Never subtract 'You saved' again from the grand total",
+        "Loose items without MRP contribute 0 unless store has a 'market price' reference"
+      ]
+    },
+    {
+      "id": "chg.kirana_general_retail.member_price_discount",
+      "name": "Member / club price discount",
+      "kind": "discount",
+      "description": "Lower price for loyalty members (paid or free club). Shown as member price on line or 'Member savings'.",
+      "aliases": {
+        "en": [
+          "member price",
+          "club price",
+          "member savings",
+          "smart price",
+          "special member price"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "member",
+          "club"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.member_price",
+          "fld.kirana_general_retail.loyalty_card_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "qty * (regular_price - member_price)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Discount known at time of supply and shown on invoice → excluded from value (sec 15(3)(a)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales (net of discount)",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.combo_bxgy_offer",
+      "name": "Combo / Buy X Get Y offer",
+      "kind": "discount",
+      "description": "Multi-buy offers (Buy 2 Get 1, 3 for ₹99, combo pack). Either a discount line or a free unit at zero.",
+      "aliases": {
+        "en": [
+          "B2G1",
+          "BOGO",
+          "Buy 1 Get 1",
+          "combo",
+          "3 for 99",
+          "multibuy",
+          "mix and match"
+        ],
+        "hi_latn": [
+          "ek ke saath ek free",
+          "combo offer"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "b1g1",
+          "b2g1",
+          "bogo",
+          "combo",
+          "buy",
+          "get"
+        ],
+        "regex": [
+          "(?i)\\bb\\d+g\\d+\\b",
+          "(?i)buy\\s*\\d+\\s*get\\s*\\d+"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.offer_code",
+          "fld.kirana_general_retail.free_flag"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula",
+          "calc.per_piece"
+        ],
+        "formula": "free_units * unit_price  |  (Σ regular prices − combo price)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Single price for goods at different rates = mixed supply taxed at the highest rate (sec 8(b)) unless store prices components separately; free unit is not a separate supply (no sec 17(5)(h) reversal on goods sold as part of offer — CBIC circular 92/11/2019 — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Combo of 0% dal + 18% detergent at one price: highest-rate rule unless apportioned on bill"
+      ]
+    },
+    {
+      "id": "chg.kirana_general_retail.free_item_zero_value",
+      "name": "Free item (zero value line)",
+      "kind": "informational",
+      "description": "Free unit printed with qty and ₹0 (or MRP shown then 100% discount).",
+      "aliases": {
+        "en": [
+          "FREE",
+          "FOC",
+          "gift",
+          "free item"
+        ],
+        "hi_latn": [
+          "muft",
+          "free"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "free",
+          "foc",
+          "0.00"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.free_flag"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "0",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Value embedded in paid items; no separate GST.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.loyalty_points_earned",
+      "name": "Loyalty points earned",
+      "kind": "informational",
+      "description": "Points accrued on the bill (e.g., 1 point per ₹100). No GST on accrual.",
+      "aliases": {
+        "en": [
+          "points earned",
+          "pts earned",
+          "reward points",
+          "coins"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "points",
+          "pts"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.points_balance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal",
+          "calc.slab"
+        ],
+        "formula": "floor(eligible_amount / points_slab) * points_per_slab",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.bank_instant_discount",
+      "name": "Bank / card instant discount",
+      "kind": "discount",
+      "description": "Instant discount on specific bank card/UPI app at POS (e.g., 10% up to ₹150).",
+      "aliases": {
+        "en": [
+          "bank offer",
+          "instant discount",
+          "card offer",
+          "HDFC offer",
+          "UPI offer"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bank offer",
+          "instant discount",
+          "card offer"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal",
+          "calc.flat"
+        ],
+        "formula": "min(bill * pct/100, cap)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If the discount is shown on the invoice it reduces value; if the bank reimburses the store, that reimbursement may be consideration from a third party — verify per arrangement.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.manufacturer_coupon",
+      "name": "Manufacturer / brand coupon",
+      "kind": "discount",
+      "description": "On-pack or printed brand coupon accepted at the till; brand later reimburses the store.",
+      "aliases": {
+        "en": [
+          "coupon",
+          "brand coupon",
+          "₹10 off coupon",
+          "on-pack coupon"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "coupon",
+          "off"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "coupon_face_value",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Brand reimbursement is consideration received from a third party and arguably forms part of value (sec 15) — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.markdown_clearance",
+      "name": "Evening markdown / near-expiry clearance",
+      "kind": "discount",
+      "description": "Price cut on perishables late in the day or near best-before (bread, F&V, dairy).",
+      "aliases": {
+        "en": [
+          "markdown",
+          "clearance",
+          "price drop",
+          "near expiry"
+        ],
+        "hi_latn": [
+          "shaam ka bhav",
+          "saste mein"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "markdown",
+          "clearance",
+          "md"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.percent_of_line"
+        ],
+        "formula": "qty * (regular - markdown_price)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.bargain_discount",
+      "name": "Bargain / goodwill rounding discount (chhoot)",
+      "kind": "discount",
+      "description": "Informal reduction after haggling or to give round figure; small shops and vendors.",
+      "aliases": {
+        "en": [
+          "less",
+          "disc",
+          "round"
+        ],
+        "hi": [
+          "छूट",
+          "कम"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "chhut",
+          "kam kiya",
+          "chhod diya"
+        ],
+        "gu_latn": [
+          "ochhu",
+          "vatav"
+        ],
+        "mr_latn": [
+          "sut",
+          "kami"
+        ],
+        "ta_latn": [
+          "kazhivu",
+          "korachu"
+        ],
+        "te_latn": [
+          "thagginpu"
+        ],
+        "bn_latn": [
+          "kom",
+          "chhar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "less",
+          "chhoot",
+          "kam"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "manual",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Distinguish from chg.round_off: bargain can be ₹5–₹50; round-off < ₹1"
+      ]
+    },
+    {
+      "id": "chg.kirana_general_retail.staff_discount",
+      "name": "Staff / employee discount",
+      "kind": "discount",
+      "description": "Discount to store employees on own purchases.",
+      "aliases": {
+        "en": [
+          "staff disc",
+          "employee discount",
+          "associate discount"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "staff",
+          "employee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "bill * staff_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.tare_deduction",
+      "name": "Tare / container weight deduction",
+      "kind": "deduction",
+      "description": "Weight of bag, box or customer's container subtracted before pricing loose goods (oil, ghee, grains, sweets).",
+      "aliases": {
+        "en": [
+          "tare",
+          "less box",
+          "less bag"
+        ],
+        "hi_latn": [
+          "dabba kam",
+          "bori kam",
+          "khali wajan"
+        ],
+        "ta_latn": [
+          "dabba edai kazhithu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tare",
+          "less wt"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.gross_weight",
+          "fld.kirana_general_retail.tare_weight"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "net_weight = gross_weight - tare_weight; value effect = tare_kg * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Quantity adjustment, not a separate discount; charging for box weight at product rate is a Legal Metrology violation.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "Sweets sold with box weight included — common consumer complaint; flag if net = gross"
+      ]
+    },
+    {
+      "id": "chg.kirana_general_retail.udhaar_credit_entry",
+      "name": "Udhaar / khata credit (unpaid part of bill)",
+      "kind": "adjustment",
+      "description": "Part or all of the bill carried to the customer's running account.",
+      "aliases": {
+        "en": [
+          "credit",
+          "on account",
+          "due",
+          "balance"
+        ],
+        "hi": [
+          "उधार",
+          "खाता"
+        ],
+        "hi_latn": [
+          "udhaar",
+          "udhar",
+          "udhari",
+          "khate mein",
+          "likh do"
+        ],
+        "gu_latn": [
+          "udhar",
+          "khate"
+        ],
+        "mr_latn": [
+          "udhari",
+          "usne"
+        ],
+        "pa_latn": [
+          "udhaar",
+          "hisaab"
+        ],
+        "ta_latn": [
+          "kadan",
+          "kanakku"
+        ],
+        "te_latn": [
+          "appu",
+          "aruvu"
+        ],
+        "kn_latn": [
+          "saala",
+          "kadu"
+        ],
+        "ml_latn": [
+          "kadam",
+          "patt"
+        ],
+        "bn_latn": [
+          "dhaar",
+          "baki"
+        ],
+        "or_latn": [
+          "udhaar",
+          "baki"
+        ],
+        "as_latn": [
+          "baki"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "udhaar",
+          "udhar",
+          "credit",
+          "khata",
+          "baki"
+        ],
+        "regex": [
+          "(?i)\\b(udh?aa?r|udhari|baaki|baki|kadan)\\b"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.khata_account",
+          "fld.kirana_general_retail.previous_balance",
+          "fld.kirana_general_retail.closing_balance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "credit_amount = bill_total - amount_received; closing = previous_balance + bill_total - amount_received",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Credit does not change tax point; GST (if registered) due on invoice date.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.wholesaler"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sundry debtors",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.khata_payment_received",
+      "name": "Khata payment received (jama)",
+      "kind": "payment",
+      "description": "Customer pays against running account, often weekly/monthly or salary day.",
+      "aliases": {
+        "en": [
+          "received",
+          "paid",
+          "jama",
+          "payment"
+        ],
+        "hi": [
+          "जमा"
+        ],
+        "hi_latn": [
+          "jama",
+          "jamaa",
+          "diye",
+          "aaye"
+        ],
+        "gu_latn": [
+          "jama",
+          "aavya"
+        ],
+        "ta_latn": [
+          "varavu",
+          "katti"
+        ],
+        "bn_latn": [
+          "joma"
+        ],
+        "te_latn": [
+          "jama",
+          "kattinadi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "jama",
+          "received",
+          "paid",
+          "recd"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "amount actually received (cash/UPI)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sundry debtors",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.harvest_settlement",
+      "name": "Harvest-time (fasli) settlement of seasonal credit",
+      "kind": "payment",
+      "description": "Village store's credit given through the season is settled after kharif/rabi harvest, in cash or grain, sometimes with interest or a markup.",
+      "aliases": {
+        "en": [
+          "harvest settlement",
+          "season settlement",
+          "crop settlement"
+        ],
+        "hi_latn": [
+          "fasal par hisaab",
+          "fasli udhaar",
+          "kataai ke baad"
+        ],
+        "mr_latn": [
+          "hangami hisheb"
+        ],
+        "pa_latn": [
+          "fasal te hisaab"
+        ],
+        "te_latn": [
+          "pantta appu"
+        ],
+        "kn_latn": [
+          "bele saala"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fasal",
+          "harvest",
+          "season"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "settlement = Σ season credit + interest_or_markup − grain_value_received",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.barter_goods_received",
+      "name": "Barter — goods received in exchange (adla-badli)",
+      "kind": "payment",
+      "description": "Customer pays with grain, cotton, eggs or produce valued at the shop's rate.",
+      "aliases": {
+        "en": [
+          "barter",
+          "exchange goods",
+          "in kind"
+        ],
+        "hi_latn": [
+          "adla badli",
+          "anaj ke badle",
+          "dhaan ke badle"
+        ],
+        "or_latn": [
+          "dhana badala"
+        ],
+        "bn_latn": [
+          "bodol"
+        ],
+        "te_latn": [
+          "vadlu ki maarpidi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "barter",
+          "badle",
+          "exchange"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "produce_qty_kg * shop_buy_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "For a registered shop the barter is a supply for consideration; value at open market value (Valuation Rules 27). Produce bought from agriculturist nil/non-taxable — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.udhaar_bhav_markup",
+      "name": "Credit price markup (udhaar bhav)",
+      "kind": "charge",
+      "description": "Higher rate charged when goods are taken on credit versus cash.",
+      "aliases": {
+        "en": [
+          "credit price",
+          "credit rate"
+        ],
+        "hi_latn": [
+          "udhaar bhav",
+          "udhar ka rate"
+        ],
+        "gu_latn": [
+          "udhar bhaav"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "udhaar bhav",
+          "credit rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.per_unit"
+        ],
+        "formula": "qty * (credit_rate - cash_rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of the price of the goods.",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.khata_interest_byaj",
+      "name": "Interest on overdue khata (byaj)",
+      "kind": "charge",
+      "description": "Interest on long-pending dues, mainly in village stores and wholesale kirana.",
+      "aliases": {
+        "en": [
+          "interest",
+          "int on due"
+        ],
+        "hi": [
+          "ब्याज"
+        ],
+        "hi_latn": [
+          "byaj",
+          "biyaj",
+          "vyaj"
+        ],
+        "gu_latn": [
+          "vyaj"
+        ],
+        "mr_latn": [
+          "vyaj"
+        ],
+        "ta_latn": [
+          "vatti"
+        ],
+        "te_latn": [
+          "vaddi"
+        ],
+        "kn_latn": [
+          "baddi"
+        ],
+        "bn_latn": [
+          "sud"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "byaj",
+          "interest",
+          "vyaj"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_time"
+        ],
+        "formula": "overdue_balance * monthly_rate_pct/100 * months",
+        "typical_range": {
+          "pct_per_month": [
+            1,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Interest for delayed payment of consideration is part of value (sec 15(2)(d)) — taxable at the goods' rate for a registered seller; unregistered sellers no GST.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.upi_payment",
+      "name": "UPI payment (tender)",
+      "kind": "payment",
+      "description": "Payment by UPI QR/soundbox; zero MDR for P2M UPI.",
+      "aliases": {
+        "en": [
+          "UPI",
+          "GPay",
+          "PhonePe",
+          "Paytm",
+          "BHIM",
+          "QR"
+        ],
+        "hi_latn": [
+          "online",
+          "scan kiya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "upi",
+          "gpay",
+          "phonepe",
+          "paytm",
+          "rrn"
+        ],
+        "regex": [
+          "(?i)\\bupi\\b",
+          "\\b\\d{12}\\b"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.upi_ref"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "amount per UPI RRN",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.cash_change_returned",
+      "name": "Cash tendered / change returned",
+      "kind": "informational",
+      "description": "Cash given and balance returned (or toffee in lieu of coins).",
+      "aliases": {
+        "en": [
+          "tendered",
+          "change",
+          "balance returned"
+        ],
+        "hi_latn": [
+          "chhutta",
+          "wapas",
+          "baaki paise"
+        ],
+        "ta_latn": [
+          "chillarai"
+        ],
+        "bn_latn": [
+          "khuchro"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tendered",
+          "change"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.cash_tendered"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "change = cash_tendered - amount_due",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "Toffee/chocolate given in lieu of ₹1–2 change — not a sale line"
+      ]
+    },
+    {
+      "id": "chg.kirana_general_retail.gift_voucher_redemption",
+      "name": "Gift voucher / store credit redemption",
+      "kind": "payment",
+      "description": "Payment with store gift card, corporate voucher or return credit note.",
+      "aliases": {
+        "en": [
+          "gift voucher",
+          "GV",
+          "gift card",
+          "store credit",
+          "e-voucher"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "voucher",
+          "gv",
+          "gift card"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "voucher amount applied",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Vouchers are neither goods nor services (amended from 2024 — verify); GST is charged on the goods when redeemed.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.loyalty_points_tender",
+      "name": "Loyalty points redeemed as tender",
+      "kind": "payment",
+      "description": "Some chains treat points as a payment mode after tax rather than a discount before tax.",
+      "aliases": {
+        "en": [
+          "points redeemed",
+          "redeem",
+          "pts used"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "redeem",
+          "points"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.points_balance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "points_redeemed * value_per_point",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Treatment (tender vs discount reducing taxable value) is store policy and contested — verify; see chg.loyalty_redemption.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.home_delivery_charge",
+      "name": "Home delivery charge (neighbourhood kirana)",
+      "kind": "charge",
+      "description": "Flat delivery charge below a minimum order; waived above it.",
+      "aliases": {
+        "en": [
+          "delivery",
+          "home delivery",
+          "del chg"
+        ],
+        "hi_latn": [
+          "ghar pahunchane ka",
+          "delivery charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "delivery",
+          "del"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.minimum_charge"
+        ],
+        "formula": "if order < min_order: flat_fee else 0",
+        "typical_range": {
+          "INR": [
+            10,
+            50
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite supply with the goods; mixed-rate bills — taxed at principal supply rate (practice: highest/predominant rate) — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.qc_handling_fee",
+      "name": "Quick-commerce handling / packaging fee",
+      "kind": "charge",
+      "description": "Per-order handling fee charged by the platform.",
+      "aliases": {
+        "en": [
+          "handling fee",
+          "handling charge",
+          "packaging fee",
+          "processing fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "handling fee",
+          "handling charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "typical_range": {
+          "INR": [
+            2,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9985",
+        "itc": "available",
+        "notes": "Invoiced by platform entity, not the goods seller.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_operator"
+        ],
+        "scales": [
+          "scale.enterprise_listed",
+          "scale.large"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.qc_delivery_fee",
+      "name": "Quick-commerce delivery fee",
+      "kind": "charge",
+      "description": "Delivery fee per order, waived above a threshold.",
+      "aliases": {
+        "en": [
+          "delivery fee",
+          "delivery charges",
+          "delivery partner fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "delivery fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.minimum_charge"
+        ],
+        "formula": "if cart < free_delivery_threshold: fee else 0",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996813",
+        "notes": "Local delivery through an ECO: ECO liable under sec 9(5) from 22 Sep 2025 — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_operator"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.qc_small_cart_fee",
+      "name": "Small cart / low order value fee",
+      "kind": "charge",
+      "description": "Surcharge when cart value is below a minimum.",
+      "aliases": {
+        "en": [
+          "small cart fee",
+          "small order fee",
+          "low cart fee",
+          "minimum order fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "small cart",
+          "small order"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.minimum_charge",
+          "calc.flat"
+        ],
+        "formula": "if cart < min_cart: fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_operator"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.qc_surge_fee",
+      "name": "Surge / rain / late-night / high-demand fee",
+      "kind": "charge",
+      "description": "Dynamic fee in rain, peak hours or late night.",
+      "aliases": {
+        "en": [
+          "rain fee",
+          "surge fee",
+          "late night fee",
+          "high demand fee",
+          "weather fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rain fee",
+          "surge",
+          "late night"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_operator"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.qc_item_refund",
+      "name": "Item substitution / short delivery / damaged item refund",
+      "kind": "adjustment",
+      "description": "Refund for missing, substituted or damaged items after a QC order; issued as credit note by the seller.",
+      "aliases": {
+        "en": [
+          "refund",
+          "item missing",
+          "replacement",
+          "short delivered"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "refund",
+          "missing",
+          "credit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "refund = qty_short * unit_price (incl. GST)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Seller issues credit note reducing taxable value and output tax (sec 34).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.cooling_charge",
+      "name": "Cooling / chilling charge above MRP",
+      "kind": "charge",
+      "description": "Extra over MRP for chilled beverages or ice cream — not permitted.",
+      "aliases": {
+        "en": [
+          "cooling charge",
+          "chilling charge",
+          "thanda charge"
+        ],
+        "hi_latn": [
+          "thanda ka extra",
+          "cooling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cooling",
+          "chilled"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "selling_price - mrp",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Selling above MRP is an offence under Legal Metrology; flag as violation.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "Detection: unit_price > mrp on beverage lines"
+      ]
+    },
+    {
+      "id": "chg.kirana_general_retail.pds_issue_value",
+      "name": "PDS commodity issue value",
+      "kind": "base_value",
+      "description": "Value of ration commodities at central/state issue price.",
+      "aliases": {
+        "en": [
+          "issue price",
+          "CIP",
+          "ration price"
+        ],
+        "hi_latn": [
+          "rashan",
+          "kotedar rate"
+        ],
+        "ta_latn": [
+          "rasan",
+          "ration arisi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ration",
+          "nfsa",
+          "aay",
+          "phh",
+          "cip"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.pds_commodity",
+          "fld.kirana_general_retail.pds_issued_qty",
+          "fld.kirana_general_retail.pds_issue_price"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "issued_kg * issue_price_per_kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Sale of food grains under PDS is nil-rated/exempt; FPS receipts are not GST invoices. Earlier NFSA CIPs: rice ₹3, wheat ₹2, coarse grain ₹1 per kg.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.dealer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.pds_free_grain",
+      "name": "Free food grain under PMGKAY",
+      "kind": "informational",
+      "description": "NFSA grain issued free of cost; receipt shows ₹0.",
+      "aliases": {
+        "en": [
+          "free ration",
+          "PMGKAY",
+          "free grain"
+        ],
+        "hi_latn": [
+          "muft rashan",
+          "free anaj"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pmgkay",
+          "free",
+          "0.00"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "0",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Free from 1 Jan 2023; extended five years from 1 Jan 2024 — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.dealer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.fps_dealer_margin",
+      "name": "FPS dealer margin / commission (per quintal)",
+      "kind": "charge",
+      "description": "Margin paid by government to fair price shop dealers on grain distributed.",
+      "aliases": {
+        "en": [
+          "dealer margin",
+          "FPS commission",
+          "handling margin"
+        ],
+        "hi_latn": [
+          "kotedar commission",
+          "dealer margin"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "margin",
+          "per quintal",
+          "commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "quintals_distributed * margin_per_qtl",
+        "typical_range": {
+          "INR_per_qtl": [
+            70,
+            250
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Not on consumer receipt; billed to state food department. GST exemption for FPS commission — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.dealer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.loose_cigarette_stick",
+      "name": "Loose cigarette (per stick)",
+      "kind": "base_value",
+      "description": "Cigarette sold singly from a pack; price = pack MRP ÷ sticks, often rounded up.",
+      "aliases": {
+        "en": [
+          "loose cigarette",
+          "single",
+          "stick"
+        ],
+        "hi_latn": [
+          "khuli cigarette",
+          "ek sutta",
+          "single"
+        ],
+        "ta_latn": [
+          "single"
+        ],
+        "bn_latn": [
+          "khuchro cigarette"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cigarette",
+          "single",
+          "stick"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.tobacco_flag"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "ceil(pack_mrp / sticks_per_pack)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 40,
+        "hsn_sac": "2402",
+        "notes": "40% on retail sale price from 1 Feb 2026 (paid by manufacturer on RSP basis — verify trader-level mechanics); central excise embedded. Several states restrict loose cigarette sale — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Per-stick price above pack-MRP-per-stick is arguably above MRP"
+      ]
+    },
+    {
+      "id": "chg.kirana_general_retail.paan_per_piece",
+      "name": "Prepared paan (meetha / saada / with tobacco) per piece",
+      "kind": "base_value",
+      "description": "Betel-leaf preparation sold per piece.",
+      "aliases": {
+        "en": [
+          "paan",
+          "pan",
+          "beeda"
+        ],
+        "hi_latn": [
+          "meetha paan",
+          "saada paan",
+          "banarasi paan",
+          "beeda"
+        ],
+        "ta_latn": [
+          "vethalai paaku"
+        ],
+        "te_latn": [
+          "killi"
+        ],
+        "kn_latn": [
+          "beeda"
+        ],
+        "bn_latn": [
+          "khili paan"
+        ],
+        "mr_latn": [
+          "vida"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "paan",
+          "beeda",
+          "meetha"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Betel leaf alone nil; prepared paan classification (2106 at 18%? or as food preparation) and tobacco paan at 40% — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.milk_card_advance",
+      "name": "Monthly milk card / coupon advance",
+      "kind": "advance",
+      "description": "Customer prepays a month of daily milk at the booth; coupons or card issued.",
+      "aliases": {
+        "en": [
+          "milk card",
+          "monthly card",
+          "coupon",
+          "advance card"
+        ],
+        "hi_latn": [
+          "doodh card",
+          "mahine ka card"
+        ],
+        "kn_latn": [
+          "haalu card"
+        ],
+        "ta_latn": [
+          "paal attai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "milk card",
+          "monthly card",
+          "coupon"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume"
+        ],
+        "formula": "litres_per_day * days * card_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Fresh milk nil; advance for butter/ghee would be 5%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.token_milk",
+      "name": "Token / bulk-vended milk by litre",
+      "kind": "base_value",
+      "description": "Loose milk dispensed from a vending machine/booth against tokens or cash.",
+      "aliases": {
+        "en": [
+          "token milk",
+          "bulk milk",
+          "loose milk"
+        ],
+        "hi_latn": [
+          "token doodh",
+          "khula doodh"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "token",
+          "bulk milk"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume"
+        ],
+        "formula": "litres * rate_per_litre",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.free_dhaniya_mirchi",
+      "name": "Free coriander / green chilli with vegetables",
+      "kind": "informational",
+      "description": "Customary complimentary bunch of dhaniya/curry leaves/mirchi with a vegetable purchase.",
+      "aliases": {
+        "en": [
+          "free coriander"
+        ],
+        "hi_latn": [
+          "dhaniya mirchi free",
+          "upar se dhaniya"
+        ],
+        "ta_latn": [
+          "kariveppilai free"
+        ],
+        "mr_latn": [
+          "kothimbir free"
+        ],
+        "bn_latn": [
+          "fau dhone lonka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dhaniya free"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "0",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.cutting_cleaning_charge",
+      "name": "Cutting / peeling / cleaning charge (fruits, veg, coconut)",
+      "kind": "charge",
+      "description": "Charge for cutting jackfruit, peeling, coconut scraping, cleaning greens.",
+      "aliases": {
+        "en": [
+          "cutting charge",
+          "cleaning charge"
+        ],
+        "hi_latn": [
+          "katai",
+          "chhilai"
+        ],
+        "ml_latn": [
+          "chakka vettal"
+        ],
+        "ta_latn": [
+          "vettu kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cutting",
+          "cleaning"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Ancillary to supply of fresh produce (nil) if one transaction — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.recharge_bill_payment",
+      "name": "Mobile recharge / DTH / bill payment collected",
+      "kind": "reimbursement",
+      "description": "Kirana collects face value for prepaid recharge, DTH, electricity/water bill via distributor app; earns commission.",
+      "aliases": {
+        "en": [
+          "recharge",
+          "DTH",
+          "bill payment",
+          "BBPS"
+        ],
+        "hi_latn": [
+          "recharge",
+          "bijli bill"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "recharge",
+          "dth",
+          "bbps",
+          "bill pay"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "face value passed through; retailer margin = face_value * commission_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Telecom/DTH operator charges GST on the service; retailer's commission is taxable at 18% if registered — verify. Not part of grocery bill value.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.aeps_cash_withdrawal",
+      "name": "AePS / micro-ATM cash withdrawal (banking correspondent)",
+      "kind": "informational",
+      "description": "Kirana acting as bank correspondent pays cash to customer after Aadhaar-enabled withdrawal; earns commission from bank.",
+      "aliases": {
+        "en": [
+          "AePS",
+          "cash withdrawal",
+          "micro ATM"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "aeps",
+          "withdrawal",
+          "micro atm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Not a sale; BC commission is a service to the bank (GST per BC exemption rules — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.water_jar_deposit",
+      "name": "20 L water jar / gas-style can deposit",
+      "kind": "deposit",
+      "description": "Refundable deposit on returnable jars, milk crates, glass soda bottles.",
+      "aliases": {
+        "en": [
+          "jar deposit",
+          "bottle deposit",
+          "can deposit",
+          "crate deposit"
+        ],
+        "hi_latn": [
+          "jar ka deposit",
+          "bottle ke paise"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "deposit",
+          "jar"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "containers * deposit_per_container",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Refundable security deposit is not consideration until forfeited (sec 2(31) proviso).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.charity_roundup",
+      "name": "Round-up for charity at POS",
+      "kind": "informational",
+      "description": "Customer opts to round up to donate (chains).",
+      "aliases": {
+        "en": [
+          "round up",
+          "donate",
+          "charity"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "round up",
+          "donation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Collected on behalf of NGO; not store revenue.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.composition_no_tax_marker",
+      "name": "Composition — no tax charged marker",
+      "kind": "informational",
+      "description": "Bill of supply from composition dealer: price includes no separately charged GST; dealer pays 1% of taxable turnover himself.",
+      "aliases": {
+        "en": [
+          "composition taxable person",
+          "not eligible to collect tax",
+          "bill of supply"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "composition",
+          "bill of supply",
+          "not eligible to collect tax"
+        ],
+        "regex": [
+          "(?i)composition\\s+taxable\\s+person",
+          "(?i)bill\\s+of\\s+supply"
+        ],
+        "co_occurs_with": [
+          "fld.kirana_general_retail.composition_legend"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "dealer's own liability = 1% (0.5% CGST + 0.5% SGST) of turnover of taxable goods (traders); not shown on bill",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.kirana_general_retail.gst_rate_summary",
+      "name": "Rate-wise GST summary (tax breakup table)",
+      "kind": "informational",
+      "description": "Footer table: per rate taxable value, CGST, SGST — required logic for mixed-rate bills.",
+      "aliases": {
+        "en": [
+          "GST summary",
+          "tax summary",
+          "GST breakup",
+          "tax details"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gst summary",
+          "taxable",
+          "cgst",
+          "sgst"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "for each rate r: taxable_r = Σ line taxable; cgst_r = sgst_r = taxable_r * r/200",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.mrp",
+    "chg.base_price",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.quantity_discount",
+    "chg.scheme_discount",
+    "chg.special_discount",
+    "chg.festive_offer_discount",
+    "chg.coupon_discount",
+    "chg.loyalty_redemption",
+    "chg.free_goods",
+    "chg.sample_free",
+    "chg.carry_bag",
+    "chg.gift_wrapping",
+    "chg.delivery_charge",
+    "chg.platform_fee",
+    "chg.convenience_fee",
+    "chg.cod_fee",
+    "chg.card_surcharge",
+    "chg.tips_gratuity",
+    "chg.hamali_labour",
+    "chg.previous_balance",
+    "chg.advance_adjusted",
+    "chg.credit_note_adjusted",
+    "chg.deposit_refundable",
+    "chg.empty_return_credit",
+    "chg.late_payment_interest",
+    "chg.dharmada_charity",
+    "chg.round_off",
+    "chg.tax_inclusive_adjustment",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.compensation_cess_legacy",
+    "chg.gst_tcs",
+    "chg.tds_income_tax"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Normalise quantity",
+      "formula": "traditional → metric (pao 0.25 kg, aadha 0.5, sawa 1.25, dedh 1.5, dhai 2.5, chhatak ≈0.05–0.0625, seer ≈0.933 — verify local); net_weight = gross − tare",
+      "output": "net_qty"
+    },
+    {
+      "step": 2,
+      "name": "Loose line value",
+      "formula": "round(net_weight_kg × rate_per_kg, 2)",
+      "output": "loose_line_amount"
+    },
+    {
+      "step": 3,
+      "name": "Weighing-barcode line",
+      "formula": "price = EAN digits 8–12 ÷ 100 (price-embedded) or weight_g ÷ 1000 × rate (weight-embedded)",
+      "output": "scale_line_amount"
+    },
+    {
+      "step": 4,
+      "name": "Packed line value",
+      "formula": "qty × selling_price, where selling_price ≤ MRP (member price if member)",
+      "output": "packed_line_amount"
+    },
+    {
+      "step": 5,
+      "name": "Line offers",
+      "formula": "line_amount −= combo/BxGy/markdown discount; free units at 0",
+      "output": "net_line_amount"
+    },
+    {
+      "step": 6,
+      "name": "Back-calculate taxable value per line",
+      "formula": "taxable = round(net_line_amount × 100 / (100 + gst_rate), 2)",
+      "output": "taxable_value"
+    },
+    {
+      "step": 7,
+      "name": "Tax per line",
+      "formula": "cgst = sgst = round(taxable × gst_rate / 200, 2) (IGST = taxable × rate/100 only for inter-state, rare in kirana); some POS compute tax on rate-group totals instead — difference ≤ ₹0.05",
+      "output": "line_tax"
+    },
+    {
+      "step": 8,
+      "name": "Bill-level discounts",
+      "formula": "coupon/bank/staff discount apportioned pro-rata to lines (by taxable value) and steps 6–7 re-run; or treated as tender if policy",
+      "output": "adjusted_lines"
+    },
+    {
+      "step": 9,
+      "name": "Additional charges",
+      "formula": "+ carry bag (own rate, 18% plastic) + home delivery (follows principal) ; QC fees go on platform invoice",
+      "output": "charges_total"
+    },
+    {
+      "step": 10,
+      "name": "Rate-wise summary",
+      "formula": "for each rate: Σ taxable, Σ CGST, Σ SGST",
+      "output": "gst_summary"
+    },
+    {
+      "step": 11,
+      "name": "Grand total and round-off",
+      "formula": "gross = Σ net_line_amount + charges; round_off = round(gross) − gross (|x| < 1); payable = gross + round_off",
+      "output": "payable"
+    },
+    {
+      "step": 12,
+      "name": "You saved",
+      "formula": "Σ (MRP − selling_price) × qty + Σ offer discounts (informational)",
+      "output": "total_saved"
+    },
+    {
+      "step": 13,
+      "name": "Tender split",
+      "formula": "payable = cash + UPI + card + points/voucher + khata_credit; change = cash_tendered − cash_due",
+      "output": "tender"
+    },
+    {
+      "step": 14,
+      "name": "Khata update",
+      "formula": "closing_balance = previous_balance + payable − amount_received (+ byaj if charged)",
+      "output": "closing_balance"
+    },
+    {
+      "step": 15,
+      "name": "Composition dealer liability (off-bill)",
+      "formula": "quarterly tax = 1% × turnover of taxable goods (0.5% CGST + 0.5% SGST); nil-rated/exempt goods excluded for traders",
+      "output": "cmp08_tax"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Regular-GST seller, taxable goods; B2B always; B2C may be consolidated daily for sales < ₹200 if buyer doesn't ask (Rule 46 proviso)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "Composition dealer for every sale; regular seller for wholly exempt goods (loose rice, vegetables, milk)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.invoice_cum_bill_of_supply",
+      "when": "Regular seller supplying taxable + exempt goods to an unregistered buyer on one document (Rule 46A)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.pos_receipt",
+      "when": "Supermarkets/minimarts: thermal POS receipt that doubles as tax invoice",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "Small shops' printed cash memo book; doubles as invoice if GST particulars present",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "Unregistered nano shops' parchi, or informal estimate alongside a pakka bill",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "Running credit account per customer (notebook, Khatabook/OkCredit app, or ERP ledger)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "Advance received (milk card, bulk order advance) by registered seller",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_receipt",
+      "when": "Receipt for khata payment",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "Return/refund of goods (supermarket returns, QC missing item)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.refund_voucher",
+      "when": "Refund of advance where goods not supplied",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "Home delivery/stock movement between own stores without sale (same GSTIN)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.stock_transfer_challan",
+      "when": "Chain stores' transfer between outlets/warehouse",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.branch_transfer_invoice",
+      "when": "Inter-state transfer between distinct persons (different GSTINs) of a chain",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "B2B sales by sellers with AATO > ₹5 cr (B2C exempt from IRN)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "Inward stock purchases or inter-store transfers above the e-way bill threshold (not for counter sales)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.goods_receipt_note",
+      "when": "Chain store inward of supplier goods",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "Monthly statement to khata/household or hotel customers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.marketplace_settlement",
+      "when": "Quick-commerce/marketplace sellers' payout statements",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.purchase_bill_urd",
+      "when": "Buying fresh produce/eggs from unregistered farmers or vendors (no RCM on these goods)",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "Intra-state taxable sale by regular seller",
+      "notes": "Half of 5/18/40% rate"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "Intra-state taxable sale (states)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "Intra-state sale in UTs without legislature (Chandigarh, Ladakh, A&N, Lakshadweep, DNH&DD)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "Rare: inter-state supply (QC seller shipping across border towns, B2B inter-state)",
+      "notes": "Composition dealers cannot make inter-state outward supply"
+    },
+    {
+      "tax": "tax.gst.compensation_cess",
+      "when": "Legacy only: bills before 22 Sep 2025 (aerated drinks) / before 1 Feb 2026 (tobacco, pan masala)",
+      "notes": "Abolished for all goods from 1 Feb 2026"
+    },
+    {
+      "tax": "tax.excise.central_tobacco",
+      "when": "Embedded in cigarette/tobacco MRP from 1 Feb 2026",
+      "notes": "Not shown on retail bill"
+    },
+    {
+      "tax": "tax.cess.health_security_pan_masala",
+      "when": "Embedded in pan masala MRP",
+      "notes": "Outside GST; not shown on retail bill"
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "Marketplace/QC sellers: ECO collects 0.5% (0.25+0.25 or 0.5 IGST) on net taxable supplies",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194-O (1961) / section 393 (2025 Act, e-commerce operator entry — verify sl. no.) 0.1% on gross sales of marketplace sellers; 194Q/393 0.1% on large purchases by chains",
+      "notes": "it_1961: 194O, 194Q; it_2025: 393"
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "Registered shop renting premises from unregistered landlord (commercial property RCM from 10 Oct 2024; composition dealers carved out from Jan 2025 — verify)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.local.trade_licence",
+      "when": "Municipal trade licence fee for shops",
+      "notes": "Annual, not on bills"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.kirana_general_retail.composition_legend",
+      "name": "Composition dealer legend and bill of supply",
+      "applies_when": "Seller opted for composition (sec 10)",
+      "detail": "Bill of supply with 'composition taxable person, not eligible to collect tax on supplies'; signboard display; no tax collected; no inter-state outward supply; 1% on taxable turnover via CMP-08.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.kirana_general_retail.consolidated_small_bills",
+      "name": "Consolidated daily invoice/bill for sales < ₹200",
+      "applies_when": "B2C sales below ₹200 where buyer is unregistered and does not require a bill",
+      "detail": "Rule 46 proviso (tax invoice) and Rule 49 (bill of supply): one consolidated document at day end.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.kirana_general_retail.b2c_name_address_50k",
+      "name": "Recipient name/address on B2C bills ≥ ₹50,000",
+      "applies_when": "Unregistered recipient, value ≥ ₹50,000",
+      "detail": "Rule 46(e): name, address and state of recipient required.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.kirana_general_retail.dynamic_qr",
+      "name": "Dynamic QR on B2C invoices",
+      "applies_when": "AATO > ₹500 cr",
+      "detail": "B2C invoices must carry a dynamic QR code (UPI payment QR accepted).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.kirana_general_retail.einvoice_b2b",
+      "name": "E-invoice on B2B sales",
+      "applies_when": "AATO > ₹5 cr and buyer registered",
+      "detail": "IRN + signed QR; B2C exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.kirana_general_retail.fssai_on_bill",
+      "name": "FSSAI licence/registration number on cash memo/invoice",
+      "applies_when": "Every food business operator selling food",
+      "detail": "FSSA direction (2021) requires the 14-digit FSSAI number on bills/cash receipts; registration up to ₹12 L turnover, state licence above (verify thresholds).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.kirana_general_retail.legal_metrology_mrp",
+      "name": "No sale above MRP; MRP declarations on packages",
+      "applies_when": "All pre-packaged commodities",
+      "detail": "Legal Metrology Act 2009 and Packaged Commodities Rules 2011: MRP inclusive of all taxes; selling above MRP (incl. cooling charges) is an offence; unit sale price declaration on packages (from 2022 — verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.kirana_general_retail.weighing_scale_verification",
+      "name": "Weighing scale stamping/verification",
+      "applies_when": "Any shop using weights or electronic scales",
+      "detail": "Scales must be of approved model and periodically verified/stamped by the state Legal Metrology department (annual or biennial — verify per state); traditional unit weights (pao/seer) cannot be used as trade weights.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.kirana_general_retail.cotpa",
+      "name": "COTPA 2003 restrictions on tobacco sale",
+      "applies_when": "Shop selling cigarettes/bidi/tobacco",
+      "detail": "No sale to persons under 18; no sale within 100 yards of educational institutions; mandatory warning board; no advertisement at point of sale beyond permitted board. Gutka/flavoured chewing tobacco banned under food safety orders in most states.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.kirana_general_retail.plastic_carry_bag",
+      "name": "Plastic carry bag rules",
+      "applies_when": "Shop giving carry bags",
+      "detail": "Plastic Waste Management Rules: carry bags < 120 micron banned (from 31 Dec 2022); listed single-use plastics banned from 1 Jul 2022; several states ban all plastic carry bags; shopkeepers issuing carry bags to register with local body and pay plastic waste management fee — verify amount.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.kirana_general_retail.pds_control_order",
+      "name": "TPDS (Control) Order 2015 / state PDS orders",
+      "applies_when": "Fair price shop",
+      "detail": "Display entitlements, issue prices, stock and timings; issue only through ePoS with Aadhaar authentication; maintain stock register; ONORC portability; dealer margin per quintal.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.kirana_general_retail.shops_establishments",
+      "name": "Shops & Establishments registration and trade licence",
+      "applies_when": "Every shop",
+      "detail": "State S&E Act registration/intimation; municipal trade licence; display of licence.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.kirana_general_retail.cash_limit",
+      "name": "Cash receipt limit",
+      "applies_when": "Single receipt from a person",
+      "detail": "Cash receipt ≥ ₹2 L prohibited (269ST of 1961 Act; corresponding section in 2025 Act — verify); PAN for sale > ₹2 L.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.kirana_general_retail.price_display",
+      "name": "Price list display",
+      "applies_when": "Notified essential commodities / PDS",
+      "detail": "Some states require display of prices of essential commodities under Essential Commodities Act orders — verify per state.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.kirana_general_retail.hsn_on_bill",
+      "name": "HSN on invoices",
+      "applies_when": "Regular taxpayers",
+      "detail": "4-digit HSN mandatory on B2B invoices if AATO ≤ ₹5 cr (B2C optional below ₹5 cr); 6-digit above ₹5 cr.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "One-counter kirana/gumti/thela, turnover well below ₹40 L, unregistered. No bill or a hand-written parchi on a slip or the back of a cigarette carton: item, qty (pao/kilo/nag) and amount, total circled; no GSTIN, no tax, no bill number, no HSN. Udhaar kept in a red bahi/notebook or Khatabook/OkCredit app with SMS reminders; UPI QR soundbox for payments. Mental arithmetic; total rounded down ('chalo 590 de do'). Spring balance or stamped electronic scale. Village stores add barter and harvest settlement.",
+    "scale.micro": "Single shop ₹20 L–₹1.5 cr; registered either composition (bill of supply, no tax lines, legend) or regular. Pre-printed bill books with carbon copy or mobile billing apps (Vyapar, Khatabook billing, myBillBook) on a Bluetooth thermal printer. Prints shop name, GSTIN, FSSAI no, items, qty, rate, amount; often omits HSN and rate-wise summary; GST shown as one inclusive line or not at all. Day-end consolidated bill for small cash sales. Khata still dominant.",
+    "scale.small": "Established provision store/minimart ₹1.5–₹10 cr: barcode scanner + PC POS (Marg, GoFrugal, Busy, Tally Prime with POS, LOGIC ERP). Thermal bill with MRP/rate columns, tax code per line, rate-wise CGST/SGST summary, 'You saved', UPI/card split. Home delivery on WhatsApp orders; credit accounts for regular households and small hotels; B2B GST invoices to hotels/caterers. May cross ₹5 cr and start B2B e-invoicing.",
+    "scale.medium": "Regional supermarket chain (3–30 stores, ₹10–₹500 cr): retail ERP (Ginesys, GoFrugal, LOGIC, Retail Pro, Tally-integrated), central item master, weighing scales printing 2x barcodes, loyalty/member pricing, combo engine, bank offers, carry bag lines. B2B IRN for registered buyers. Separate GSTIN per state; branch transfer invoices between states.",
+    "scale.large": "Multi-state grocery/hypermarket chain (₹500 cr+): SAP/Oracle Retail with POS (e.g., multi-lane), dynamic QR on B2C bills, app loyalty and digital receipts by SMS/e-mail, private-label SKUs, subscription/club memberships, omnichannel orders (store pick-up, home delivery). Detailed tax table, store code, till, cashier, transaction id, points ledger.",
+    "scale.enterprise_listed": "Listed retailers and quick-commerce platforms: SAP S/4HANA retail or in-house platforms; per-order e-invoices/e-receipts; QC orders carry a seller invoice (inventory entity or marketplace seller) and a platform fee invoice (handling, delivery under 9(5), small-cart, surge); TCS/TDS reconciliation for marketplace sellers; dynamic QR; strong MRP/expiry controls; real-time price changes and personalised offers.",
+    "scale.government": "PDS fair price shops (private dealers or cooperatives licensed by the state) issue ePoS receipts from state PDS software (e.g., AePDS) after Aadhaar authentication; cooperative/state consumer stores (Kendriya Bhandar, Supplyco, Triveni, Sahakari Bhandar) run POS like supermarkets with subsidised SKUs."
+  },
+  "role_variations": {
+    "role.retailer": "Sells to consumers at MRP or below; prices tax-inclusive; mixed rates; khata credit; supermarkets add member price and loyalty. Same 1 kg packed sugar: ₹48 MRP, sold ₹46 with taxable 43.81 + 2.19 GST.",
+    "role.wholesaler": "Wholesale kirana sells cases/bags to small retailers, hotels and caterers: tax-exclusive rates per katta/case, cash vs credit rate lists, hamali/loading added, B2B tax invoices with buyer GSTIN; kacha estimate for unregistered buyers. Same sugar: 50 kg katta at ₹2,150 + 5% GST, no MRP mentioned.",
+    "role.distributor": "Retail+distributor combo: shop also holds a company distributorship (biscuits, oil) and bills sub-retailers at PTR with schemes and credit notes (see vert.fmcg_distribution), while its counter sells at MRP. Must keep two price lists and often two bill series.",
+    "role.sub_distributor": "Large kirana acting as sub-stockist for nearby villages: buys from distributor at PTSS-like rate, sells to village shops at PTR, delivers on van/two-wheeler; credit 7–15 days.",
+    "role.franchisee": "Franchise convenience store/dairy parlour bills in its own GSTIN with franchisor's POS and price list; franchise fee/royalty billed by franchisor at 18% separately.",
+    "role.cooperative_society": "Consumer cooperative/state store: member discounts, subsidised items with per-card limits, audited by cooperative department; GST as regular taxpayer.",
+    "role.dealer": "PDS fair price shop dealer: ePoS receipts at government issue price (₹0 for NFSA grain), margin per quintal from government; may run a side kirana with separate bills.",
+    "role.ecommerce_seller": "QC/marketplace seller's invoice to the consumer generated by platform on its behalf; subject to GST TCS 0.5% and 194-O/393 TDS 0.1%.",
+    "role.ecommerce_operator": "QC platform issues its own invoice for handling, delivery (9(5)), small-cart and surge fees at 18%; collects TCS from marketplace sellers.",
+    "role.commission_agent": "Kirana selling recharges/bill payments or acting as banking correspondent earns commission; not part of goods billing."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "Total plastic carry-bag ban (2018) — cloth/paper bags charged; kirana called 'kirana dukan'; credit 'udhari'; quarter kg 'pav kilo'; Sahakari Bhandar/Apna Bazar cooperative chains in Mumbai; Gokul/Mahananda/Amul booths; Gudi Padwa and Diwali ledger opening.",
+      "terms": [
+        "udhari",
+        "pav kilo",
+        "kirana dukan",
+        "pishvi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "'Kariyana ni dukan'; credit 'udhar'; ledger 'chopdo' with Chopda Pujan at Diwali; quarter kg 'pa kilo'; Amul parlours ubiquitous; plastic bags ≥120 micron sold for a fee; dry state — no liquor at kirana.",
+      "terms": [
+        "kariyana",
+        "chopdo",
+        "pa kilo",
+        "udhar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "'Kirana/pansari'; seer and pao still spoken; Saras dairy booths; village stores with harvest credit (rabi mustard/wheat); state free/annapurna food kits from time to time — verify.",
+      "terms": [
+        "pansari",
+        "seer",
+        "udhaar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "'Parchi' bills, 'kachcha bill'; FPS dealer called 'kotedar'; PHH entitlement split wheat:rice (e.g., 2 kg + 3 kg per person) — verify current ratio; Parag/Amul/Mother Dairy booths; heavy UPI soundbox use.",
+      "terms": [
+        "kotedar",
+        "parchi",
+        "kachcha bill",
+        "udhaar"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Sudha (COMFED) milk booths; 'udhaar'/'baki'; village barter of paddy for goods still seen; seasonal credit settled after paddy harvest.",
+      "terms": [
+        "sudha",
+        "baki",
+        "dhaan ke badle"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Mother Dairy booths with token (bulk-vended) milk and Safal F&V outlets; Kendriya Bhandar cooperative stores; plastic carry bags banned (2009 order and later — verify).",
+      "terms": [
+        "token doodh",
+        "safal"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CH",
+      "detail": "UT: CGST + UTGST on bills; PDS converted to direct cash transfer (DBT) in lieu of grain since 2015 — verify current status.",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "'Hatti'/kirana; 'udhaar', 'hisaab'; Verka booths; smart ration card and Atta-Dal scheme history; wheat-dominant PDS — verify current scheme.",
+      "terms": [
+        "hatti",
+        "hisaab",
+        "verka"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Vita booths; quick-commerce density in Gurugram; PDS with Aadhaar ePoS.",
+      "terms": [
+        "vita"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Special-category state: composition limit ₹75 L (verify); goods registration threshold — verify (₹40 L opted?).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Goods registration threshold ₹20 L (did not opt ₹40 L — verify); composition ₹1.5 cr — verify.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "UT with legislature: CGST+SGST; special-category composition limit — verify.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "'Mudir dokan'; credit 'dhaar'/'baki khata'; Haalkhata on Poila Baisakh — customers settle dues and the shop opens a new khata with sweets; 'poa' (250 g), 'chhatak'; Duare Ration door-step PDS delivery — verify status; Banglar Dairy/Mother Dairy Calcutta booths.",
+      "terms": [
+        "mudir dokan",
+        "haalkhata",
+        "baki khata",
+        "poa",
+        "chhatak",
+        "dhaar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "'Dokan', 'udhaar'/'baki'; state food security scheme alongside NFSA; Omfed booths; paddy barter in villages.",
+      "terms": [
+        "omfed",
+        "baki"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "'Dukan', 'baki'; special-category composition limit ₹75 L (verify); bihu-season settlements in villages.",
+      "terms": [
+        "baki"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MN",
+      "detail": "Goods registration threshold ₹20 L (special category) — verify; composition ₹75 L.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "Goods registration threshold ₹20 L — verify; composition ₹75 L.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.NL",
+      "detail": "Goods registration threshold ₹20 L — verify; composition ₹75 L.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Goods registration threshold ₹20 L — verify; composition ₹75 L.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AR",
+      "detail": "Goods registration threshold ₹20 L — verify; composition ₹75 L.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.ML",
+      "detail": "Goods registration threshold ₹20 L — verify; composition ₹75 L.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Goods registration threshold ₹20 L — verify; strict plastic restrictions.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "'Maligai kadai'; credit 'kadan'; 'kaal kilo' (¼), 'arai kilo' (½), 'mukkal kilo' (¾); universal PDS via TNCSC/cooperatives with free rice for rice cards and subsidised dal/oil; Aavin booths; plastic bag ban from 1 Jan 2019; 'Manjappai' cloth bag campaign.",
+      "terms": [
+        "maligai kadai",
+        "kadan",
+        "kaal kilo",
+        "arai kilo",
+        "manjappai",
+        "rasan kadai"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PY",
+      "detail": "UT with legislature; PDS rice partly replaced by DBT cash — verify; TN-style terms.",
+      "terms": [
+        "kadan"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "'Palacharakku kada'; ration card colours (yellow AAY, pink PHH, blue and white non-priority with different rice prices — verify); Supplyco/Maveli stores with subsidised items; Milma booths; 'patt' (credit book).",
+      "terms": [
+        "palacharakku kada",
+        "patt",
+        "maveli",
+        "milma"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "'Dinasi angadi'/'kirana angadi'; credit 'saala'; Nandini booths; Anna Bhagya rice (part grain, part DBT cash from 2023 — verify current); 'kaal kg', 'ardha kg'; Bengaluru QC density.",
+      "terms": [
+        "dinasi angadi",
+        "saala",
+        "nandini",
+        "kaal kg"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "'Kirana kottu'; 'appu' (credit); 'pavu kilo', 'ara kilo'; Vijaya dairy; fine rice (sanna biyyam) via PDS from 2025 — verify.",
+      "terms": [
+        "kirana kottu",
+        "appu",
+        "pavu kilo"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "'Kirana kottu', 'appu'; Vijaya/Heritage booths; mobile dispensing unit (MDU) door delivery of ration introduced 2021 — status verify.",
+      "terms": [
+        "appu",
+        "ara kilo"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Konkani terms; Goa Dairy booths; 'kirana'/'dukan'; tourist-area minimarts with higher MRP-only pricing.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Sanchi booths; kirana/pansari; seasonal soybean/wheat-harvest credit in villages.",
+      "terms": [
+        "sanchi",
+        "pansari"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Wide PDS coverage under state food security act with rice at ₹1/free and chana for tribal areas — verify.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Kirana/'dukaan'; Medha dairy; haat-based buying in tribal belts with barter.",
+      "terms": [
+        "medha",
+        "haat"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.LA",
+      "detail": "UT without legislature: CGST + UTGST.",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AN",
+      "detail": "UT without legislature: CGST + UTGST; island freight raises MRP-level selling prices (cannot exceed MRP).",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.LD",
+      "detail": "UT without legislature: CGST + UTGST; PDS via cooperative societies.",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DH",
+      "detail": "UT (DNH & DD): CGST + UTGST; DBT for PDS in DNH earlier — verify.",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "parchi",
+      "lang": "hi_latn",
+      "means": "fld.kirana_general_retail.bill_type"
+    },
+    {
+      "term": "kacha bill",
+      "lang": "hi_latn",
+      "means": "doc.estimate_kacha_bill"
+    },
+    {
+      "term": "pakka bill",
+      "lang": "hi_latn",
+      "means": "doc.tax_invoice"
+    },
+    {
+      "term": "udhaar",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.udhaar_credit_entry"
+    },
+    {
+      "term": "udhari",
+      "lang": "mr_latn",
+      "means": "chg.kirana_general_retail.udhaar_credit_entry"
+    },
+    {
+      "term": "kadan",
+      "lang": "ta_latn",
+      "means": "chg.kirana_general_retail.udhaar_credit_entry"
+    },
+    {
+      "term": "appu",
+      "lang": "te_latn",
+      "means": "chg.kirana_general_retail.udhaar_credit_entry"
+    },
+    {
+      "term": "saala",
+      "lang": "kn_latn",
+      "means": "chg.kirana_general_retail.udhaar_credit_entry"
+    },
+    {
+      "term": "dhaar",
+      "lang": "bn_latn",
+      "means": "chg.kirana_general_retail.udhaar_credit_entry"
+    },
+    {
+      "term": "baki",
+      "lang": "bn_latn",
+      "means": "fld.kirana_general_retail.closing_balance"
+    },
+    {
+      "term": "baaki",
+      "lang": "hi_latn",
+      "means": "fld.kirana_general_retail.closing_balance"
+    },
+    {
+      "term": "jama",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.khata_payment_received"
+    },
+    {
+      "term": "khata",
+      "lang": "hi_latn",
+      "means": "doc.ledger_khata"
+    },
+    {
+      "term": "bahi",
+      "lang": "hi_latn",
+      "means": "doc.ledger_khata"
+    },
+    {
+      "term": "chopdo",
+      "lang": "gu_latn",
+      "means": "doc.ledger_khata"
+    },
+    {
+      "term": "patt",
+      "lang": "ml_latn",
+      "means": "doc.ledger_khata"
+    },
+    {
+      "term": "haalkhata",
+      "lang": "bn_latn",
+      "means": "chg.kirana_general_retail.khata_payment_received"
+    },
+    {
+      "term": "pichhla baki",
+      "lang": "hi_latn",
+      "means": "fld.kirana_general_retail.previous_balance"
+    },
+    {
+      "term": "pao",
+      "lang": "hi_latn",
+      "means": "unit.pao"
+    },
+    {
+      "term": "pav",
+      "lang": "mr_latn",
+      "means": "unit.pao"
+    },
+    {
+      "term": "poa",
+      "lang": "bn_latn",
+      "means": "unit.pao"
+    },
+    {
+      "term": "kaal kilo",
+      "lang": "ta_latn",
+      "means": "unit.pao"
+    },
+    {
+      "term": "pavu kilo",
+      "lang": "te_latn",
+      "means": "unit.pao"
+    },
+    {
+      "term": "chhatak",
+      "lang": "bn_latn",
+      "means": "unit.chhatak"
+    },
+    {
+      "term": "seer",
+      "lang": "hi_latn",
+      "means": "unit.seer"
+    },
+    {
+      "term": "ser",
+      "lang": "hi_latn",
+      "means": "unit.seer"
+    },
+    {
+      "term": "bhav",
+      "lang": "hi_latn",
+      "means": "fld.kirana_general_retail.rate_per_kg"
+    },
+    {
+      "term": "dor",
+      "lang": "bn_latn",
+      "means": "fld.kirana_general_retail.rate_per_kg"
+    },
+    {
+      "term": "vilai",
+      "lang": "ta_latn",
+      "means": "fld.kirana_general_retail.rate_per_kg"
+    },
+    {
+      "term": "khula",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.loose_item_value"
+    },
+    {
+      "term": "uthiri",
+      "lang": "ta_latn",
+      "means": "chg.kirana_general_retail.loose_item_value"
+    },
+    {
+      "term": "sutta",
+      "lang": "mr_latn",
+      "means": "chg.kirana_general_retail.loose_item_value"
+    },
+    {
+      "term": "chhoot",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.bargain_discount"
+    },
+    {
+      "term": "vatav",
+      "lang": "gu_latn",
+      "means": "chg.kirana_general_retail.bargain_discount"
+    },
+    {
+      "term": "kazhivu",
+      "lang": "ta_latn",
+      "means": "chg.kirana_general_retail.bargain_discount"
+    },
+    {
+      "term": "byaj",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.khata_interest_byaj"
+    },
+    {
+      "term": "vatti",
+      "lang": "ta_latn",
+      "means": "chg.kirana_general_retail.khata_interest_byaj"
+    },
+    {
+      "term": "vaddi",
+      "lang": "te_latn",
+      "means": "chg.kirana_general_retail.khata_interest_byaj"
+    },
+    {
+      "term": "adla badli",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.barter_goods_received"
+    },
+    {
+      "term": "fasli udhaar",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.harvest_settlement"
+    },
+    {
+      "term": "chhutta",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.cash_change_returned"
+    },
+    {
+      "term": "aapki bachat",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.mrp_saving_you_saved"
+    },
+    {
+      "term": "kotedar",
+      "lang": "hi_latn",
+      "means": "fld.kirana_general_retail.fps_id"
+    },
+    {
+      "term": "rashan",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.pds_issue_value"
+    },
+    {
+      "term": "muft rashan",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.pds_free_grain"
+    },
+    {
+      "term": "thaila",
+      "lang": "hi_latn",
+      "means": "chg.carry_bag"
+    },
+    {
+      "term": "pishvi",
+      "lang": "mr_latn",
+      "means": "chg.carry_bag"
+    },
+    {
+      "term": "manjappai",
+      "lang": "ta_latn",
+      "means": "chg.carry_bag"
+    },
+    {
+      "term": "doodh card",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.milk_card_advance"
+    },
+    {
+      "term": "beeda",
+      "lang": "kn_latn",
+      "means": "chg.kirana_general_retail.paan_per_piece"
+    },
+    {
+      "term": "khili",
+      "lang": "bn_latn",
+      "means": "chg.kirana_general_retail.paan_per_piece"
+    },
+    {
+      "term": "ek sutta",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.loose_cigarette_stick"
+    },
+    {
+      "term": "dabba kam",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.tare_deduction"
+    },
+    {
+      "term": "upar se dhaniya",
+      "lang": "hi_latn",
+      "means": "chg.kirana_general_retail.free_dhaniya_mirchi"
+    },
+    {
+      "term": "maligai kadai",
+      "lang": "ta_latn",
+      "means": "vert.kirana_general_retail"
+    },
+    {
+      "term": "mudir dokan",
+      "lang": "bn_latn",
+      "means": "vert.kirana_general_retail"
+    },
+    {
+      "term": "kirana kottu",
+      "lang": "te_latn",
+      "means": "vert.kirana_general_retail"
+    },
+    {
+      "term": "dinasi angadi",
+      "lang": "kn_latn",
+      "means": "vert.kirana_general_retail"
+    },
+    {
+      "term": "palacharakku kada",
+      "lang": "ml_latn",
+      "means": "vert.kirana_general_retail"
+    },
+    {
+      "term": "kariyana",
+      "lang": "gu_latn",
+      "means": "vert.kirana_general_retail"
+    },
+    {
+      "term": "pansari",
+      "lang": "hi_latn",
+      "means": "vert.kirana_general_retail"
+    },
+    {
+      "term": "hatti",
+      "lang": "pa_latn",
+      "means": "vert.kirana_general_retail"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "You saved / Your savings with MRP and SP columns",
+      "Bill of Supply + composition taxable person legend",
+      "kg × rate lines for atta/dal/chawal/cheeni",
+      "pao / pav / poa / kaal kilo quantities",
+      "udhaar / baki / khata / previous balance on a retail slip",
+      "ration card + AAY/PHH + ePoS + kg issued",
+      "handling fee + delivery fee + small cart fee (quick commerce)",
+      "EAN-13 starting 21/22/23 with price on produce lines",
+      "mixed 0/5/18/40 rate summary on one B2C bill"
+    ],
+    "medium": [
+      "FSSAI no on a retail bill",
+      "Member price / club price",
+      "carry bag line",
+      "loyalty points earned",
+      "UPI RRN + small ticket (< ₹2,000)",
+      "items like atta, chawal, dal, cheeni, tel, sabun, chai patti"
+    ],
+    "weak": [
+      "MRP",
+      "Qty",
+      "Round off",
+      "Cash/UPI",
+      "Thank you visit again"
+    ],
+    "hsn_prefixes": [
+      "07",
+      "08",
+      "0401",
+      "0403",
+      "0405",
+      "0406",
+      "0407",
+      "0713",
+      "0902",
+      "0901",
+      "0904",
+      "0909",
+      "0910",
+      "1001",
+      "1006",
+      "1008",
+      "1101",
+      "1106",
+      "1507",
+      "1508",
+      "1512",
+      "1514",
+      "1515",
+      "1701",
+      "1704",
+      "1806",
+      "1902",
+      "1904",
+      "1905",
+      "2105",
+      "2106",
+      "2201",
+      "2202",
+      "2501",
+      "3305",
+      "3306",
+      "3307",
+      "3401",
+      "3402",
+      "3808",
+      "4818",
+      "9603",
+      "9619",
+      "2402",
+      "2403",
+      "1404"
+    ],
+    "units": [
+      "unit.kilogram",
+      "unit.gram",
+      "unit.pao",
+      "unit.chhatak",
+      "unit.seer",
+      "unit.litre",
+      "unit.millilitre",
+      "unit.piece",
+      "unit.pack",
+      "unit.dozen",
+      "unit.bunch",
+      "unit.bottle",
+      "unit.katta",
+      "unit.bag"
+    ],
+    "negative": [
+      "Batch + Expiry + Schedule H / Rx (pharma)",
+      "IMEI / serial no (electronics)",
+      "HUID / purity (jewellery)",
+      "PTR/PTS/PTD columns with scheme free qty (FMCG distribution)",
+      "Room no / covers / table no (hotel/restaurant)",
+      "LR no / vehicle no freight lines (transport)",
+      "commission/fixed fee to seller (marketplace fee invoice)"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.kirana_general_retail.packed_line_math",
+      "check": "line_amount = qty × unit_price − line_discount (±₹0.05)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.loose_line_math",
+      "check": "loose line_amount ≈ net_weight_kg × rate_per_kg (±₹1.00; shops round weight/amount)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.kirana_general_retail.sp_le_mrp",
+      "check": "unit_price ≤ MRP for every packed line (selling above MRP incl. 'cooling charge' is a Legal Metrology offence)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.back_calc",
+      "check": "taxable_value = line_amount × 100/(100+gst_rate) (±₹0.02 per line)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.cgst_eq_sgst",
+      "check": "cgst_amount = sgst_amount = taxable × rate/200 (±₹0.01 per line; ±₹0.05 per rate group)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.summary_ties",
+      "check": "Σ rate-summary taxable + tax = Σ line amounts of taxable lines; Σ summary = invoice totals (±₹0.05)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.grand_total",
+      "check": "grand_total = Σ line_amount + charges − bill discounts + round_off; |round_off| < ₹1",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.allowed_rates",
+      "check": "gst_rate ∈ {0,5,18,40} for bills dated ≥ 22 Sep 2025; 12/28 only on earlier bills; 3%/0.25% not expected in grocery",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.kirana_general_retail.no_cess_after_feb26",
+      "check": "No compensation cess on bills dated ≥ 1 Feb 2026; tobacco at 28%+cess allowed only up to 31 Jan 2026",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.composition_no_tax",
+      "check": "If composition legend / bill of supply: no CGST/SGST/IGST amounts may appear; legend text must be present",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.unregistered_no_tax",
+      "check": "If no GSTIN printed: no GST amount may be charged (collecting tax without registration)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.loose_rate_check",
+      "check": "Line flagged loose (cereal/pulse/flour/curd/jaggery) should be 0%; pre-packaged labelled 5% — warn on mismatch",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.kirana_general_retail.weigh_barcode",
+      "check": "EAN-13 2x barcode: valid mod-10 check digit and embedded price (or weight × rate) equals line amount (±₹0.01)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.you_saved",
+      "check": "total_saved ≈ Σ (MRP − selling price) × qty + offer discounts (±₹1)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.kirana_general_retail.free_zero",
+      "check": "Free item lines carry ₹0 value and no tax",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.khata_balance",
+      "check": "closing_balance = previous_balance + bill_total − amount_received (exact to ₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.tender_sum",
+      "check": "Σ tenders (cash+UPI+card+points+voucher+khata credit) = payable; change = cash_tendered − cash_due ≥ 0",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.pds_entitlement",
+      "check": "PDS issued_qty ≤ entitlement (AAY 35 kg/household; PHH 5 kg × members) for the month; NFSA grain price = 0 under PMGKAY (verify period)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.b2c_50k_name",
+      "check": "B2C invoice ≥ ₹50,000 must show recipient name, address, state",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.kirana_general_retail.cash_2l",
+      "check": "Cash received ≥ ₹2,00,000 from one person in a transaction/day → violation flag",
+      "severity": "error"
+    },
+    {
+      "id": "rule.kirana_general_retail.fssai_present",
+      "check": "Food bills from registered FBO should carry 14-digit FSSAI number",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.kirana_general_retail.mixed_single_price",
+      "check": "Combo of goods at different rates sold at one price without apportionment → tax at highest rate (sec 8(b))",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.kirana_general_retail.qc_fee_invoice",
+      "check": "QC platform fees (handling/delivery/small cart/surge) taxed at 18% on a document from the platform's GSTIN, not the goods seller's",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.kirana_general_retail.date_time",
+      "check": "Bill date ≤ today; time present on POS bills; bill numbers unique per FY per GSTIN",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.kirana_general_retail.hsn_digits",
+      "check": "If AATO > ₹5 cr, 6-digit HSN expected on B2B lines",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Nano village kirana hand-written parchi with udhaar (unregistered)",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "header": {
+        "shop_name": "Gupta Kirana, Ramnagar (Barabanki)",
+        "seller_gstin": null,
+        "bill_type": "parchi_estimate",
+        "bill_no": null,
+        "bill_datetime": "2026-12-14",
+        "customer_name": "Ramesh (khata pg 37)",
+        "previous_balance": 640.0
+      },
+      "lines": [
+        {
+          "item": "Atta chakki (khula)",
+          "qty": "5 kg",
+          "rate": 34,
+          "amount": 170
+        },
+        {
+          "item": "Cheeni",
+          "qty": "1 kg",
+          "rate": 44,
+          "amount": 44
+        },
+        {
+          "item": "Sarson tel 1 L pouch (MRP 170)",
+          "qty": "1",
+          "rate": 165,
+          "amount": 165
+        },
+        {
+          "item": "Arhar dal (khuli)",
+          "qty": "1 kg",
+          "rate": 140,
+          "amount": 140
+        },
+        {
+          "item": "Parle-G ₹10",
+          "qty": "4",
+          "rate": 10,
+          "amount": 40
+        },
+        {
+          "item": "Haldi",
+          "qty": "1 pao (0.25 kg)",
+          "rate": 120,
+          "amount": 30
+        },
+        {
+          "item": "Machis",
+          "qty": "2",
+          "rate": 2,
+          "amount": 4
+        }
+      ],
+      "totals": {
+        "bill_total": 593.0,
+        "gst": 0,
+        "previous_balance": 640.0,
+        "total_due": 1233.0,
+        "paid_upi": 500.0,
+        "closing_balance": 733.0
+      },
+      "notes": "No GSTIN, no tax, no bill number; slip says 'kul 593, purana 640, jama 500 (PhonePe), baki 733'. Shopkeeper writes the same in the khata notebook. Haldi: 0.25 kg × ₹120 = ₹30."
+    },
+    {
+      "title": "Composition kirana bill of supply, Pune",
+      "scale": "scale.micro",
+      "state": "state.MH",
+      "header": {
+        "shop_name": "Shree Ganesh Provision Stores",
+        "seller_gstin": "27ABCPD4321K1Z8",
+        "bill_type": "bill_of_supply",
+        "composition_legend": "Composition taxable person, not eligible to collect tax on supplies",
+        "fssai_no": "21521000000000",
+        "bill_no": "BS/26-27/01842",
+        "bill_datetime": "2026-12-15 19:42"
+      },
+      "lines": [
+        {
+          "item": "Kolam rice (loose)",
+          "qty": "2 kg",
+          "rate": 60,
+          "amount": 120.0
+        },
+        {
+          "item": "Toor dal 1 kg pkt (MRP 165)",
+          "qty": 1,
+          "rate": 160,
+          "amount": 160.0
+        },
+        {
+          "item": "Sunflower oil 1 L pouch (MRP 155)",
+          "qty": 1,
+          "rate": 150,
+          "amount": 150.0
+        },
+        {
+          "item": "Bath soap 100 g (MRP 38)",
+          "qty": 4,
+          "rate": 35,
+          "amount": 140.0
+        },
+        {
+          "item": "Tea 250 g (MRP 135)",
+          "qty": 1,
+          "rate": 130,
+          "amount": 130.0
+        },
+        {
+          "item": "Onion",
+          "qty": "2 kg",
+          "rate": 30,
+          "amount": 60.0
+        },
+        {
+          "item": "Cloth bag (kapdi pishvi)",
+          "qty": 1,
+          "rate": 10,
+          "amount": 10.0
+        }
+      ],
+      "totals": {
+        "total": 770.0,
+        "tax_shown": 0,
+        "paid_cash": 500.0,
+        "paid_upi": 270.0,
+        "you_saved": 27.0
+      },
+      "notes": "No tax columns. Saved = (165−160)+(155−150)+4×(38−35)+(135−130) = 5+5+12+5 = 27 (loose items have no MRP). Dealer's own composition liability (off-bill): 1% of taxable goods 160+150+140+130+10 = 590 → ₹5.90 (₹2.95 CGST + ₹2.95 SGST) in CMP-08; rice and onion are exempt and excluded. Plastic bags banned in MH, so cloth bag sold."
+    },
+    {
+      "title": "Regular-GST provision store thermal bill with 0/5/18/40% lines, Bengaluru",
+      "scale": "scale.small",
+      "state": "state.KA",
+      "header": {
+        "shop_name": "Sri Lakshmi Super Store",
+        "seller_gstin": "29AAKFS1234M1ZQ",
+        "bill_type": "invoice_cum_bill_of_supply",
+        "fssai_no": "21222000000000",
+        "bill_no": "SLS2627-004517",
+        "bill_datetime": "2026-12-15 10:05",
+        "counter_till": "C1",
+        "place_of_supply": "29-Karnataka"
+      },
+      "lines": [
+        {
+          "item": "Sona masoori rice (loose)",
+          "hsn": "1006",
+          "code": "A",
+          "qty": "5 kg",
+          "rate": 62.0,
+          "mrp": null,
+          "amount": 310.0,
+          "gst_rate": 0,
+          "taxable": 310.0,
+          "cgst": 0,
+          "sgst": 0
+        },
+        {
+          "item": "Toor dal 1 kg pre-packaged",
+          "hsn": "0713",
+          "code": "B",
+          "qty": 1,
+          "rate": 168.0,
+          "mrp": 180.0,
+          "amount": 168.0,
+          "gst_rate": 5,
+          "taxable": 160.0,
+          "cgst": 4.0,
+          "sgst": 4.0
+        },
+        {
+          "item": "Sunflower oil 1 L",
+          "hsn": "1512",
+          "code": "B",
+          "qty": 1,
+          "rate": 157.5,
+          "mrp": 165.0,
+          "amount": 157.5,
+          "gst_rate": 5,
+          "taxable": 150.0,
+          "cgst": 3.75,
+          "sgst": 3.75
+        },
+        {
+          "item": "Butter 100 g",
+          "hsn": "0405",
+          "code": "B",
+          "qty": 1,
+          "rate": 58.0,
+          "mrp": 58.0,
+          "amount": 58.0,
+          "gst_rate": 5,
+          "taxable": 55.24,
+          "cgst": 1.38,
+          "sgst": 1.38
+        },
+        {
+          "item": "Nandini toned milk 1 L",
+          "hsn": "0401",
+          "code": "A",
+          "qty": 2,
+          "rate": 46.0,
+          "mrp": 46.0,
+          "amount": 92.0,
+          "gst_rate": 0,
+          "taxable": 92.0,
+          "cgst": 0,
+          "sgst": 0
+        },
+        {
+          "item": "Detergent powder 1 kg",
+          "hsn": "3402",
+          "code": "C",
+          "qty": 1,
+          "rate": 140.0,
+          "mrp": 145.0,
+          "amount": 140.0,
+          "gst_rate": 18,
+          "taxable": 118.64,
+          "cgst": 10.68,
+          "sgst": 10.68
+        },
+        {
+          "item": "Cola 750 ml",
+          "hsn": "2202",
+          "code": "D",
+          "qty": 1,
+          "rate": 42.0,
+          "mrp": 42.0,
+          "amount": 42.0,
+          "gst_rate": 40,
+          "taxable": 30.0,
+          "cgst": 6.0,
+          "sgst": 6.0
+        },
+        {
+          "item": "Toothpaste 200 g",
+          "hsn": "3306",
+          "code": "B",
+          "qty": 1,
+          "rate": 126.0,
+          "mrp": 135.0,
+          "amount": 126.0,
+          "gst_rate": 5,
+          "taxable": 120.0,
+          "cgst": 3.0,
+          "sgst": 3.0
+        }
+      ],
+      "totals": {
+        "gst_summary": [
+          {
+            "rate": 0,
+            "taxable": 402.0,
+            "cgst": 0,
+            "sgst": 0
+          },
+          {
+            "rate": 5,
+            "taxable": 485.24,
+            "cgst": 12.13,
+            "sgst": 12.13
+          },
+          {
+            "rate": 18,
+            "taxable": 118.64,
+            "cgst": 10.68,
+            "sgst": 10.68
+          },
+          {
+            "rate": 40,
+            "taxable": 30.0,
+            "cgst": 6.0,
+            "sgst": 6.0
+          }
+        ],
+        "taxable_total": 1035.88,
+        "cgst_total": 28.81,
+        "sgst_total": 28.81,
+        "gross": 1093.5,
+        "round_off": 0.5,
+        "net_payable": 1094.0,
+        "you_saved": 33.5,
+        "paid_upi": 1094.0,
+        "items": 8,
+        "qty": 9
+      },
+      "notes": "Back-calc: 168/1.05 = 160.00; 58/1.05 = 55.238 → 55.24; 140/1.18 = 118.644 → 118.64; 42/1.40 = 30.00. Saved = (180−168)+(165−157.5)+(145−140)+(135−126) = 33.50. Exempt + taxable to an unregistered buyer on one invoice-cum-bill of supply (Rule 46A)."
+    },
+    {
+      "title": "Supermarket chain POS bill with weighing barcodes, member price, B2G1, carry bag and points tender, Ahmedabad",
+      "scale": "scale.medium",
+      "state": "state.GJ",
+      "header": {
+        "shop_name": "Navrang Supermart Pvt Ltd — Satellite store",
+        "seller_gstin": "24AAHCN5678P1Z2",
+        "bill_type": "pos_receipt",
+        "fssai_no": "10022021000000",
+        "bill_no": "S014T03-118265",
+        "bill_datetime": "2026-12-13 18:21",
+        "store_code": "S014",
+        "counter_till": "T03",
+        "cashier": "EMP2231",
+        "customer_mobile": "XXXXXX4821",
+        "loyalty_card_no": "NVR-00938412"
+      },
+      "lines": [
+        {
+          "item": "Tomato (weighed)",
+          "barcode": "2100123045105",
+          "qty": "0.902 kg",
+          "rate": 50.0,
+          "amount": 45.1,
+          "gst_rate": 0,
+          "taxable": 45.1
+        },
+        {
+          "item": "Potato (weighed)",
+          "barcode": "2100118064005",
+          "qty": "2.000 kg",
+          "rate": 32.0,
+          "amount": 64.0,
+          "gst_rate": 0,
+          "taxable": 64.0
+        },
+        {
+          "item": "Soyabean oil 5 L jar",
+          "qty": 1,
+          "mrp": 799.0,
+          "regular_price": 735.0,
+          "member_price": 693.0,
+          "amount": 693.0,
+          "gst_rate": 5,
+          "taxable": 660.0,
+          "cgst": 16.5,
+          "sgst": 16.5
+        },
+        {
+          "item": "Cookies 75 g (Buy 2 Get 1)",
+          "qty": 3,
+          "mrp": 30.0,
+          "offer": "B2G1 −30.00",
+          "amount": 60.0,
+          "gst_rate": 5,
+          "taxable": 57.14,
+          "cgst": 1.43,
+          "sgst": 1.43
+        },
+        {
+          "item": "Antiseptic soap 4×125 g",
+          "qty": 1,
+          "mrp": 260.0,
+          "amount": 220.0,
+          "gst_rate": 5,
+          "taxable": 209.52,
+          "cgst": 5.24,
+          "sgst": 5.24
+        },
+        {
+          "item": "Toilet cleaner 1 L",
+          "qty": 1,
+          "mrp": 239.0,
+          "amount": 199.0,
+          "gst_rate": 18,
+          "taxable": 168.64,
+          "cgst": 15.18,
+          "sgst": 15.18
+        },
+        {
+          "item": "UHT toned milk 1 L tetra",
+          "qty": 2,
+          "mrp": 75.0,
+          "amount": 150.0,
+          "gst_rate": 0,
+          "taxable": 150.0
+        },
+        {
+          "item": "Carry bag (plastic ≥120 µ)",
+          "hsn": "3923",
+          "qty": 1,
+          "rate": 6.0,
+          "amount": 6.0,
+          "gst_rate": 18,
+          "taxable": 5.08,
+          "cgst": 0.46,
+          "sgst": 0.46
+        }
+      ],
+      "totals": {
+        "gst_summary": [
+          {
+            "rate": 0,
+            "taxable": 259.1,
+            "cgst": 0,
+            "sgst": 0
+          },
+          {
+            "rate": 5,
+            "taxable": 926.66,
+            "cgst": 23.17,
+            "sgst": 23.17
+          },
+          {
+            "rate": 18,
+            "taxable": 173.72,
+            "cgst": 15.64,
+            "sgst": 15.64
+          }
+        ],
+        "taxable_total": 1359.48,
+        "cgst_total": 38.81,
+        "sgst_total": 38.81,
+        "gross": 1437.1,
+        "round_off": -0.1,
+        "net_payable": 1437.0,
+        "tender": {
+          "loyalty_points": "200 pts = 50.00",
+          "upi": 1387.0
+        },
+        "you_saved": 216.0,
+        "points_earned": 13
+      },
+      "notes": "Weighing barcode 21|00123|04510|5: flag 1, PLU 00123, price ₹45.10 (0.902 kg × ₹50). Member price 693 vs regular 735 (member saving 42). B2G1: third pack free shown as −30 discount. Saved = (799−693)+(90−60)+(260−220)+(239−199) = 106+30+40+40 = 216. Points treated as tender after tax (store policy; alternative is a pre-tax discount reducing taxable value — verify). Carry bag 6/1.18 = 5.08 + 0.46 + 0.46."
+    },
+    {
+      "title": "Quick-commerce order: seller invoice + platform fee invoice, Gurugram",
+      "scale": "scale.enterprise_listed",
+      "state": "state.HR",
+      "header": {
+        "order_id": "QC-7731920045",
+        "bill_datetime": "2026-12-15 22:47",
+        "seller_invoice": {
+          "seller": "Dark-store seller entity",
+          "seller_gstin": "06AAXCS0000A1Z1",
+          "bill_no": "HR-DS12-2627-998314"
+        },
+        "platform_invoice": {
+          "issuer": "QC platform entity",
+          "gstin": "06AAXCP0000B1Z3",
+          "bill_no": "PF-2627-HR-5541209"
+        },
+        "delivery_address": "Sector 56, Gurugram"
+      },
+      "lines": [
+        {
+          "doc": "seller",
+          "item": "Toned milk 500 ml",
+          "qty": 2,
+          "rate": 28.0,
+          "amount": 56.0,
+          "gst_rate": 0,
+          "taxable": 56.0
+        },
+        {
+          "doc": "seller",
+          "item": "Bread 400 g",
+          "qty": 1,
+          "rate": 50.0,
+          "amount": 50.0,
+          "gst_rate": 0,
+          "taxable": 50.0
+        },
+        {
+          "doc": "seller",
+          "item": "Eggs (6)",
+          "qty": 1,
+          "rate": 54.0,
+          "amount": 54.0,
+          "gst_rate": 0,
+          "taxable": 54.0
+        },
+        {
+          "doc": "seller",
+          "item": "Potato chips ₹20",
+          "qty": 2,
+          "rate": 20.0,
+          "amount": 40.0,
+          "gst_rate": 5,
+          "taxable": 38.1,
+          "cgst": 0.95,
+          "sgst": 0.95
+        },
+        {
+          "doc": "platform",
+          "item": "Handling fee",
+          "sac": "9985",
+          "amount": 11.0,
+          "gst_rate": 18,
+          "taxable": 9.32,
+          "cgst": 0.84,
+          "sgst": 0.84
+        },
+        {
+          "doc": "platform",
+          "item": "Delivery fee (cart below free-delivery threshold)",
+          "sac": "996813",
+          "amount": 30.0,
+          "gst_rate": 18,
+          "taxable": 25.42,
+          "cgst": 2.29,
+          "sgst": 2.29
+        },
+        {
+          "doc": "none",
+          "item": "Delivery partner tip",
+          "amount": 20.0,
+          "gst_rate": null
+        }
+      ],
+      "totals": {
+        "seller_invoice_total": 200.0,
+        "seller_taxable": 198.1,
+        "seller_gst": 1.9,
+        "platform_invoice_total": 41.0,
+        "platform_taxable": 34.74,
+        "platform_gst": 6.26,
+        "tip": 20.0,
+        "order_total_paid": 261.0
+      },
+      "notes": "Delivery fee via ECO taxed under sec 9(5) from 22 Sep 2025 (verify) — platform pays. If the seller is a marketplace seller, ECO deducts TCS 0.5% on 198.10 (₹0.99) and 194-O/393 TDS 0.1% on 200.00 (₹0.20) in settlement. Tip passed to rider, no GST."
+    },
+    {
+      "title": "PDS ePoS receipt — PHH card, free NFSA grain, Lucknow",
+      "scale": "scale.government",
+      "state": "state.UP",
+      "header": {
+        "fps_id": "FPS-LKO-0412",
+        "bill_type": "pds_epos_receipt",
+        "ration_card_no": "XXXXXXXX7712",
+        "ration_card_type": "PHH",
+        "members": 4,
+        "aadhaar_auth_ref": "Bio-auth success, UID xxxx-xxxx-3391",
+        "portability_flag": false,
+        "bill_datetime": "2026-12-08 11:14"
+      },
+      "lines": [
+        {
+          "commodity": "wheat_nfsa",
+          "entitlement_kg": 8,
+          "issued_kg": 8,
+          "issue_price": 0.0,
+          "amount": 0.0
+        },
+        {
+          "commodity": "rice_nfsa",
+          "entitlement_kg": 12,
+          "issued_kg": 12,
+          "issue_price": 0.0,
+          "amount": 0.0
+        }
+      ],
+      "totals": {
+        "total_issued_kg": 20,
+        "amount_payable": 0.0
+      },
+      "notes": "PHH 5 kg × 4 members = 20 kg; UP wheat:rice split shown as 2:3 per person — verify current ratio. Free under PMGKAY (verify period). Not a GST document; dealer claims margin per quintal from the state."
+    },
+    {
+      "title": "Kolkata sabzi vendor — spoken units, no bill",
+      "scale": "scale.nano",
+      "state": "state.WB",
+      "header": {
+        "shop_name": "Bazar thela (Gariahat)",
+        "bill_type": "parchi_estimate",
+        "payment_mode": "upi"
+      },
+      "lines": [
+        {
+          "item": "Aloo",
+          "qty": "1 kg",
+          "rate": 30,
+          "amount": 30.0
+        },
+        {
+          "item": "Peyaj",
+          "qty": "1 kg",
+          "rate": 40,
+          "amount": 40.0
+        },
+        {
+          "item": "Begun",
+          "qty": "1 poa (0.25 kg)",
+          "rate": 60,
+          "amount": 15.0
+        },
+        {
+          "item": "Lau (bottle gourd)",
+          "qty": "1 piece",
+          "rate": 35,
+          "amount": 35.0
+        },
+        {
+          "item": "Dhone pata + lonka",
+          "qty": "1 bunch",
+          "rate": 0,
+          "amount": 0.0,
+          "note": "free with purchase"
+        }
+      ],
+      "totals": {
+        "total": 120.0,
+        "gst": 0,
+        "paid_upi": 120.0
+      },
+      "notes": "All fresh produce nil-rated; vendor unregistered. Customer's UPI payment note says 'sabji'. 1 poa = 250 g."
+    }
+  ],
+  "edge_cases": [
+    "Loose vs pre-packaged: the same toor dal is 0% loose and 5% when pre-packaged and labelled; stores that weigh and seal in-house bags may wrongly or rightly treat them as pre-packaged — verify definition (Legal Metrology pre-packaged commodity ≤ 25 kg).",
+    "Mixed supply: gift hamper/combo (dal 5% + detergent 18% + cola 40%) at one price is taxed at the highest rate (40%) unless items are priced separately on the bill.",
+    "Tobacco timeline: cigarettes billed 28% + compensation cess until 31 Jan 2026, 40% on retail sale price from 1 Feb 2026 — bills around the date must be checked by date; aerated drinks moved to 40% on 22 Sep 2025.",
+    "Old MRP stock after GST 2.0 rate cuts: packs with pre-22 Sep 2025 MRP may carry a revised MRP sticker; selling at old higher MRP after a rate cut is profiteering-sensitive.",
+    "'You saved' must not be subtracted from the grand total; some OCR pipelines double-count it.",
+    "POS rounding: tax computed per line vs per rate group can differ by a few paise; allow ±₹0.05 at bill level.",
+    "Weighing barcodes (prefix 20–29) are store-internal; the same number means different items in different chains; some embed weight not price.",
+    "Composition dealer printing 'GST included' or a tax line is non-compliant; treat the bill as bill of supply with zero tax.",
+    "Unregistered parchi with 'GST 5%' written by hand: illegal collection — flag; amount still the consideration.",
+    "Udhaar settled at harvest partly in grain (barter): bill value and receipt value differ; record goods received at shop's buying rate.",
+    "Quick commerce: two documents for one order from different GSTINs; the consumer's card statement shows one amount (plus tip).",
+    "Loyalty points as tender vs discount changes taxable value; check store's printed summary to decide.",
+    "Carry bag charge with store logo: consumer commissions have ordered refunds (store advertising at customer's cost) — still widely billed; treat as separate taxable line.",
+    "Cooling charge or price above MRP at tourist spots/railway stations: Legal Metrology violation; flag even if customer paid.",
+    "PDS dealer selling rationed items at extra 'handling' rupee per kg: illegal; ePoS receipt shows ₹0 while customer paid cash.",
+    "Kirana also selling LPG cylinders, mobile recharge, AePS cash — these are not grocery sales and must not be mixed into GST turnover lines.",
+    "Bills in two languages (Hindi item names + English totals) and regional numerals (e.g., Gujarati/Bengali digits) on hand-written parchis.",
+    "Free goods received by the shop from distributor schemes are not shown on consumer bills; the shop may sell them at MRP — free goods' tax was handled upstream."
+  ],
+  "related_verticals": [
+    "vert.fmcg_distribution",
+    "vert.tobacco_pan_masala",
+    "vert.dairy_poultry_fisheries_meat",
+    "vert.agri_mandi_apmc",
+    "vert.ecommerce_marketplace_seller",
+    "vert.food_beverage_restaurants",
+    "vert.cosmetics_personal_care",
+    "vert.stationery_books_toys_gifts",
+    "vert.pharma_medical_distribution",
+    "vert.government_supply_b2g",
+    "vert.utilities_electricity_water_telecom",
+    "vert.financial_services_nbfc",
+    "vert.petroleum_fuel_gas"
+  ],
+  "sources_to_verify": [
+    "CBIC rate notifications 09/2025-CTR onwards (GST 2.0 schedules) — loose vs pre-packaged food, toiletries, stationery, packaged water, tissue, diapers",
+    "CGST Rules 46, 46A, 49 (invoice, invoice-cum-bill of supply, bill of supply, consolidated < ₹200)",
+    "CGST Act sec 8 (mixed supply), sec 10 (composition), sec 9(5) notification for local delivery via ECO (Sep 2025)",
+    "Legal Metrology Act 2009; Legal Metrology (Packaged Commodities) Rules 2011 and 2022 amendments (unit sale price, MRP)",
+    "FSSAI direction on displaying FSSAI number on cash receipts/invoices (2021)",
+    "Plastic Waste Management Rules 2016 and 2021/2022 amendments; state plastic-ban notifications",
+    "COTPA 2003 and state notifications on loose cigarettes",
+    "National Food Security Act 2013; TPDS (Control) Order 2015; PMGKAY extension (Cabinet decision Nov 2023)",
+    "State PDS portals for entitlements and issue prices (UP, TN, KL, KA, TS, WB, CG)",
+    "GS1 India — restricted circulation numbers (prefix 20–29) for variable measure items",
+    "Notification 10/2019-CT on ₹40 L threshold and states that did not opt",
+    "Income-tax Act 2025 section 393 table entry for e-commerce operator TDS (sl. no.)"
+  ]
+}

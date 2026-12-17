@@ -1,0 +1,3993 @@
+{
+  "id": "vert.packers_movers",
+  "name": "Packers and movers – household, office and vehicle relocation",
+  "sector": "services",
+  "summary": "Billing for relocation of household goods, offices and vehicles: from a tempo owner with three labourers doing a local shift on a cash parchi, to registered packers issuing quotes, consignment notes and itemised bills for inter-city moves (packing, loading, transport, unloading, unpacking, dismantling, AC/electrician work, car/bike carriage, storage, transit insurance), to corporate relocation companies billing employers. Core issues: GST classification (GTA at 5%/18% vs 18% packing service; exemption when a GTA serves an unregistered individual), insurance as pure-agent vs own cover, e-way bill exemption for used household effects, employer/IBA claim documentation, TDS for corporate payers.",
+  "subsegments": [
+    {
+      "id": "vert.packers_movers.local_tempo",
+      "name": "Local tempo shifting (informal)",
+      "notes": "Tempo/Tata Ace owner + labour, intra-city.",
+      "billing_specifics": [
+        "Lump sum for vehicle + per labour; packing material extra",
+        "Floor charges; cash/UPI; no GST; kacha parchi or nothing"
+      ]
+    },
+    {
+      "id": "vert.packers_movers.household_intercity",
+      "name": "Household inter-city relocation",
+      "notes": "Registered packers with own/hired trucks.",
+      "billing_specifics": [
+        "Quote by house size/CFT and distance; dedicated vs shared truck",
+        "Itemised bill: packing, loading, transport, unloading, unpacking, insurance %",
+        "GR/consignment note issued → GTA question; many charge 18%"
+      ]
+    },
+    {
+      "id": "vert.packers_movers.corporate_relocation",
+      "name": "Corporate / employee relocation",
+      "notes": "Billed to employer; entitlement-based.",
+      "billing_specifics": [
+        "Billed to employer GSTIN → RCM 5% if GTA or 18% forward",
+        "Entitlement caps (truck size, km, car carriage) per policy",
+        "TDS 194C by employer"
+      ]
+    },
+    {
+      "id": "vert.packers_movers.office_relocation",
+      "name": "Office / commercial relocation",
+      "notes": "Weekend moves, IT assets.",
+      "billing_specifics": [
+        "Per workstation/trip/man-day, crate rental, IT packing, weekend surcharge",
+        "E-way bill needed for office assets (not household effects)"
+      ]
+    },
+    {
+      "id": "vert.packers_movers.vehicle_carrier",
+      "name": "Car & bike carriers",
+      "notes": "Multi-car carriers, closed containers.",
+      "billing_specifics": [
+        "Per vehicle by segment & distance; open vs closed",
+        "Vehicle condition report; insurance on IDV"
+      ]
+    },
+    {
+      "id": "vert.packers_movers.storage",
+      "name": "Household storage",
+      "notes": "Short/long-term storage in warehouse.",
+      "billing_specifics": [
+        "Per CFT/month or per container/month; in/out handling; 18%"
+      ]
+    },
+    {
+      "id": "vert.packers_movers.aggregator_platform",
+      "name": "Online relocation aggregators",
+      "notes": "App/marketplace booking with partner movers.",
+      "billing_specifics": [
+        "Platform fee/convenience fee 18%; partner bills customer or platform bills as principal",
+        "Fixed-price quotes, protection plans"
+      ]
+    },
+    {
+      "id": "vert.packers_movers.international",
+      "name": "International relocation (household effects)",
+      "notes": "Door-to-door with ocean/air legs.",
+      "billing_specifics": [
+        "Origin services + ocean/air freight + destination services; transfer of residence customs rules (baggage rules) – see ocean/air verticals"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.service_provider",
+    "role.transporter",
+    "role.aggregator",
+    "role.broker",
+    "role.sub_contractor",
+    "role.pure_agent"
+  ],
+  "typical_channels": [
+    "chan.b2c_retail",
+    "chan.b2b_credit",
+    "chan.tele_order",
+    "chan.d2c_website",
+    "chan.marketplace",
+    "chan.b2g_tender"
+  ],
+  "hsn_sac": [
+    {
+      "code": "996791",
+      "description": "Goods transport agency services (mover issuing consignment note)",
+      "gst_rate_pct": 5,
+      "notes": "5% RCM/forward without ITC or 18% with ITC; exempt to unregistered individuals.",
+      "confidence": "verify"
+    },
+    {
+      "code": "996511",
+      "description": "Road transport of goods incl. household & office furniture",
+      "gst_rate_pct": 5,
+      "notes": "SAC description explicitly mentions household & office furniture; rate as per GTA/non-GTA status.",
+      "confidence": "verify"
+    },
+    {
+      "code": "998540",
+      "description": "Packaging services",
+      "gst_rate_pct": 18,
+      "notes": "Used by movers treating the package as packing service.",
+      "confidence": "verify"
+    },
+    {
+      "code": "996729",
+      "description": "Other storage and warehousing",
+      "gst_rate_pct": 18,
+      "notes": "Household storage.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996719",
+      "description": "Other cargo handling (loading/unloading)",
+      "gst_rate_pct": 18,
+      "notes": "Standalone labour.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "997133",
+      "description": "Accident and health / general insurance – transit (marine) insurance by insurer",
+      "gst_rate_pct": 18,
+      "notes": "Insurer's premium; passed through.",
+      "confidence": "verify"
+    },
+    {
+      "code": "998729",
+      "description": "Maintenance/repair & installation of other goods (AC installation etc.)",
+      "gst_rate_pct": 18,
+      "notes": "Add-on services.",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.package",
+    "bm.per_trip",
+    "bm.per_km",
+    "bm.volume_based",
+    "bm.per_piece",
+    "bm.time_based",
+    "bm.percentage_of_value",
+    "bm.contract_rate"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.packers_movers.quote_no",
+      "name": "Quotation / estimate number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "quotation no",
+          "estimate no",
+          "quote ref",
+          "survey ref"
+        ],
+        "hi_latn": [
+          "quotation",
+          "kotation"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.survey_date",
+      "name": "Pre-move survey date / mode",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "survey date",
+          "video survey",
+          "physical survey"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.gr_no",
+      "name": "Consignment note / GR / LR / docket no",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "GR No",
+          "LR No",
+          "consignment note",
+          "CN No",
+          "docket",
+          "bilty"
+        ],
+        "hi_latn": [
+          "bilty",
+          "builty"
+        ]
+      },
+      "validation": "Presence makes the mover a GTA for GST; IBA-approved/claim submissions usually need it."
+    },
+    {
+      "id": "fld.packers_movers.invoice_no",
+      "name": "Bill / invoice number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "bill no",
+          "invoice no"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.move_date",
+      "name": "Packing / loading date and delivery date",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "shifting date",
+          "move date",
+          "packing date",
+          "delivery date"
+        ],
+        "hi_latn": [
+          "shifting ki tarikh"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.customer",
+      "name": "Customer (individual / employer / company)",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "customer",
+          "client",
+          "shipper",
+          "name"
+        ]
+      },
+      "validation": "If employer pays, bill to employer GSTIN (RCM implications)."
+    },
+    {
+      "id": "fld.packers_movers.customer_type",
+      "name": "Customer type",
+      "type": "enum",
+      "enum": [
+        "individual_unregistered",
+        "employee_reimbursed",
+        "company_registered",
+        "govt_dept",
+        "bank_employee_iba",
+        "defence_personnel"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "self",
+          "company paid",
+          "corporate",
+          "govt employee",
+          "defence"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.customer_gstin",
+      "name": "Customer GSTIN (if company)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN"
+        ]
+      },
+      "validation": "GSTIN regex; absent for individuals."
+    },
+    {
+      "id": "fld.packers_movers.origin_address",
+      "name": "Origin address, floor, lift",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "from address",
+          "pickup address",
+          "origin",
+          "floor",
+          "lift available"
+        ],
+        "hi_latn": [
+          "purana ghar",
+          "kahan se",
+          "manzil"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.destination_address",
+      "name": "Destination address, floor, lift",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "to address",
+          "drop address",
+          "destination"
+        ],
+        "hi_latn": [
+          "naya ghar",
+          "kahan tak"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.distance_km",
+      "name": "Distance (km)",
+      "type": "quantity",
+      "unit": "unit.kilometre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "distance",
+          "km"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.move_type",
+      "name": "Move type",
+      "type": "enum",
+      "enum": [
+        "local_intra_city",
+        "inter_city",
+        "international",
+        "office_relocation",
+        "vehicle_only",
+        "storage_only",
+        "part_load_shared"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "local shifting",
+          "intercity",
+          "domestic relocation",
+          "office shifting",
+          "car transport",
+          "part load"
+        ],
+        "hi_latn": [
+          "ghar shifting",
+          "saman shifting",
+          "local shifting"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.house_size",
+      "name": "House / office size",
+      "type": "enum",
+      "enum": [
+        "1RK",
+        "1BHK",
+        "2BHK",
+        "3BHK",
+        "4BHK",
+        "villa",
+        "office_small",
+        "office_large"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "1 BHK",
+          "2 BHK",
+          "3 BHK",
+          "villa",
+          "seats"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.total_volume",
+      "name": "Total volume (CFT)",
+      "type": "quantity",
+      "unit": "unit.cubic_foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CFT",
+          "volume",
+          "cubic feet",
+          "load size"
+        ]
+      },
+      "validation": "Typical: 1BHK 300–450 cft, 2BHK 500–750, 3BHK 800–1,200 (common practice)."
+    },
+    {
+      "id": "fld.packers_movers.vehicle",
+      "name": "Vehicle type & number / dedicated vs shared",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "truck",
+          "vehicle",
+          "container truck",
+          "dedicated",
+          "shared",
+          "14 ft",
+          "17 ft",
+          "20 ft",
+          "32 ft"
+        ],
+        "hi_latn": [
+          "gaadi",
+          "tempo",
+          "chhota hathi"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.declared_value",
+      "name": "Declared value of goods (for insurance)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "declared value",
+          "value of goods",
+          "insured value",
+          "IDV"
+        ],
+        "hi_latn": [
+          "saman ki keemat"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.insurance_option",
+      "name": "Insurance / risk option",
+      "type": "enum",
+      "enum": [
+        "none_owners_risk",
+        "transit_insurance_insurer",
+        "carrier_risk_cover",
+        "comprehensive_incl_storage"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "insurance",
+          "transit insurance",
+          "owner's risk",
+          "carrier's risk"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.inventory_ref",
+      "name": "Inventory list / packing list reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "inventory list",
+          "packing list",
+          "item list"
+        ]
+      },
+      "validation": "Itemised list signed at origin; basis for claims."
+    },
+    {
+      "id": "fld.packers_movers.employer_policy_ref",
+      "name": "Employer relocation policy / approval ref",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "transfer order",
+          "relocation approval",
+          "entitlement"
+        ]
+      },
+      "validation": "Govt/bank/PSU entitlement by grade (truck size/ CFT / km) – verify norms."
+    },
+    {
+      "id": "fld.packers_movers.gst_payable_by",
+      "name": "GST payable by",
+      "type": "enum",
+      "enum": [
+        "customer_rcm",
+        "mover_forward_5",
+        "mover_forward_18",
+        "exempt_unregistered_individual",
+        "mover_18_packing_service"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST payable by",
+          "RCM",
+          "GST @18%"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.ewaybill_status",
+      "name": "E-way bill status",
+      "type": "enum",
+      "enum": [
+        "not_required_household_effects",
+        "generated",
+        "required_commercial_goods"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "e-way bill",
+          "EWB"
+        ]
+      },
+      "validation": "Used personal and household effects are exempt from e-way bill (rule 138(14) annexure – verify); office goods/new goods need EWB."
+    },
+    {
+      "id": "fld.packers_movers.payment_mode_terms",
+      "name": "Advance / balance terms",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "advance",
+          "balance at delivery",
+          "payment terms"
+        ],
+        "hi_latn": [
+          "advance",
+          "baki delivery pe"
+        ]
+      }
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.packers_movers.item_category",
+      "name": "Item category",
+      "type": "enum",
+      "enum": [
+        "furniture",
+        "electronics",
+        "appliances",
+        "kitchen",
+        "clothes_books",
+        "fragile_glass_crockery",
+        "vehicle",
+        "plants",
+        "it_assets",
+        "office_furniture",
+        "piano_antique",
+        "others"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "category",
+          "room"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.item_desc",
+      "name": "Item description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "item",
+          "article",
+          "description"
+        ],
+        "hi_latn": [
+          "saman",
+          "saamaan"
+        ]
+      },
+      "examples": [
+        "3-seater sofa",
+        "double door fridge",
+        "Activa"
+      ]
+    },
+    {
+      "id": "fld.packers_movers.qty",
+      "name": "Quantity",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty",
+          "nos",
+          "pcs"
+        ],
+        "hi_latn": [
+          "nag"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.cartons",
+      "name": "Number of cartons / packages",
+      "type": "quantity",
+      "unit": "unit.carton",
+      "required": false,
+      "aliases": {
+        "en": [
+          "cartons",
+          "boxes",
+          "packages",
+          "pkgs"
+        ],
+        "hi_latn": [
+          "dabbe",
+          "peti"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.packing_type",
+      "name": "Packing type",
+      "type": "enum",
+      "enum": [
+        "bubble_wrap",
+        "corrugated_roll",
+        "carton",
+        "wooden_crate",
+        "stretch_film",
+        "foam",
+        "blanket_wrap",
+        "anti_static",
+        "none"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "packing",
+          "bubble",
+          "crate",
+          "corrugation"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.item_cft",
+      "name": "Item volume (CFT)",
+      "type": "quantity",
+      "unit": "unit.cubic_foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CFT",
+          "volume"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.item_value",
+      "name": "Declared value per item",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "value",
+          "declared value"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.condition_remarks",
+      "name": "Pre-existing condition remarks",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "condition",
+          "remarks",
+          "scratches",
+          "dent"
+        ]
+      },
+      "validation": "Recorded at packing to defend damage claims"
+    },
+    {
+      "id": "fld.packers_movers.dismantle_flag",
+      "name": "Dismantling/reassembly required",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "dismantle",
+          "assemble",
+          "fitting"
+        ],
+        "hi_latn": [
+          "kholna-jodna"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.floor_no",
+      "name": "Floor (origin/destination) and lift",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "floor",
+          "lift",
+          "stairs"
+        ],
+        "hi_latn": [
+          "manzil",
+          "sidhi"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.vehicle_details",
+      "name": "Vehicle details (for car/bike carriage)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "car model",
+          "reg no",
+          "bike model",
+          "RC"
+        ]
+      },
+      "validation": "Registration no., RC copy, odometer, fuel level, dents photo"
+    },
+    {
+      "id": "fld.packers_movers.rate",
+      "name": "Rate",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "charges"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.rate_basis",
+      "name": "Rate basis",
+      "type": "enum",
+      "enum": [
+        "lump_sum",
+        "per_cft",
+        "per_km",
+        "per_truck",
+        "per_item",
+        "per_carton",
+        "per_labour_day",
+        "per_floor",
+        "per_month",
+        "pct_of_value"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "lump sum",
+          "per cft",
+          "per item",
+          "per floor"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.amount",
+      "name": "Amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "total"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.labour_count",
+      "name": "Labour count × days",
+      "type": "quantity",
+      "unit": "unit.person",
+      "required": false,
+      "aliases": {
+        "en": [
+          "labour",
+          "helpers",
+          "manpower"
+        ],
+        "hi_latn": [
+          "mazdoor",
+          "palledar",
+          "labour"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.storage_days",
+      "name": "Storage days / months",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "storage days",
+          "storage months"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.damage_reported",
+      "name": "Damage reported at delivery",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "damage",
+          "breakage",
+          "missing"
+        ],
+        "hi_latn": [
+          "toot",
+          "tuta",
+          "gayab"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.claim_amount",
+      "name": "Claim amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "claim",
+          "claim amount"
+        ]
+      }
+    },
+    {
+      "id": "fld.packers_movers.gst_rate_line",
+      "name": "GST rate applied",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %"
+        ]
+      },
+      "validation": "0 / 5 / 18 depending on classification"
+    },
+    {
+      "id": "fld.packers_movers.line_hsn_sac",
+      "name": "SAC on line",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SAC"
+        ]
+      },
+      "examples": [
+        "996791",
+        "998540"
+      ]
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.packers_movers.transportation",
+      "name": "Transportation charges (truck)",
+      "kind": "base_value",
+      "description": "Truck freight for the move – lump sum by truck size & distance, per km, or per CFT in shared trucks.",
+      "aliases": {
+        "en": [
+          "transportation charges",
+          "freight",
+          "truck charges",
+          "vehicle charges",
+          "transport charges"
+        ],
+        "hi": [
+          "भाड़ा",
+          "गाड़ी भाड़ा"
+        ],
+        "hi_latn": [
+          "bhada",
+          "gaadi bhada",
+          "truck ka bhada",
+          "kiraya"
+        ],
+        "mr_latn": [
+          "gadi bhade"
+        ],
+        "kn_latn": [
+          "lorry baadige"
+        ],
+        "ta_latn": [
+          "vandi vaadagai"
+        ],
+        "te_latn": [
+          "kiraya"
+        ],
+        "bn_latn": [
+          "gari bhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transportation",
+          "freight",
+          "truck",
+          "vehicle charges"
+        ],
+        "regex": [
+          "(?i)transport(ation)?\\s*(chg|charges?)",
+          "(?i)\\bbha+da\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_trip",
+          "calc.per_distance",
+          "calc.per_volume"
+        ],
+        "basis": "fld.packers_movers.distance_km",
+        "formula": "dedicated: truck_rate(size, km) | shared: cft * rate_per_cft | km * rate_per_km",
+        "typical_range": {
+          "INR_17ft_1000km": [
+            28000,
+            45000
+          ],
+          "INR_per_cft_shared_long_haul": [
+            25,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996791",
+        "notes": "Classification disputed: (a) mover issuing a consignment note = GTA → whole composite move (packing+transport) at GTA rates: 5% RCM/forward or 18% forward with ITC; GTA service to an unregistered individual is exempt; (b) many movers treat the package as 'packing & moving' and charge 18% on everything; AAR rulings differ – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Relocation Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.packers_movers.packing_labour_material",
+      "name": "Packing charges (labour + material)",
+      "kind": "charge",
+      "description": "Packing of household/office goods incl. cartons, bubble wrap, corrugated rolls, tape, stretch film.",
+      "aliases": {
+        "en": [
+          "packing charges",
+          "packing",
+          "packing & material",
+          "wrapping charges"
+        ],
+        "hi": [
+          "पैकिंग"
+        ],
+        "hi_latn": [
+          "packing",
+          "paiking",
+          "packing kharcha",
+          "bandhai"
+        ],
+        "mr_latn": [
+          "packing"
+        ],
+        "ta_latn": [
+          "packing"
+        ],
+        "bn_latn": [
+          "packing khoroch"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "packing",
+          "bubble wrap",
+          "carton",
+          "packaging"
+        ],
+        "regex": [
+          "(?i)packing\\s*(chg|charges?|&\\s*material)?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_volume",
+          "calc.per_piece"
+        ],
+        "formula": "lump sum | cft * rate | items * rate",
+        "typical_range": {
+          "pct_of_transport": [
+            30,
+            60
+          ],
+          "INR_2BHK_lump": [
+            8000,
+            18000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "998540",
+        "notes": "Classification disputed: (a) mover issuing a consignment note = GTA → whole composite move (packing+transport) at GTA rates: 5% RCM/forward or 18% forward with ITC; GTA service to an unregistered individual is exempt; (b) many movers treat the package as 'packing & moving' and charge 18% on everything; AAR rulings differ – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.packing_material_separate",
+      "name": "Packing material (separately itemised)",
+      "kind": "charge",
+      "description": "Cartons, bubble rolls, corrugated sheets, foam, stretch film billed per unit.",
+      "aliases": {
+        "en": [
+          "packing material",
+          "cartons",
+          "bubble roll",
+          "corrugated sheet",
+          "stretch film",
+          "tape"
+        ],
+        "hi_latn": [
+          "dabba",
+          "gatta",
+          "bubble",
+          "patti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "material",
+          "carton",
+          "bubble",
+          "corrugated"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_unit"
+        ],
+        "formula": "Σ units * unit_price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of composite service; if sold standalone, goods rates (corrugated boxes/cartons 5% after GST 2.0, plastic film 18% – verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.wooden_crating",
+      "name": "Wooden crating",
+      "kind": "charge",
+      "description": "Custom wooden crates for TVs, glass tops, idols, artwork, marble.",
+      "aliases": {
+        "en": [
+          "wooden crate",
+          "crating",
+          "wooden box",
+          "pallet crate"
+        ],
+        "hi_latn": [
+          "lakdi ki peti",
+          "crate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "crate",
+          "crating",
+          "wooden"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_volume"
+        ],
+        "formula": "crates * rate | cft * rate_per_cft",
+        "typical_range": {
+          "INR_per_crate": [
+            800,
+            4000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.loading",
+      "name": "Loading charges",
+      "kind": "charge",
+      "description": "Labour for carrying and loading into the truck.",
+      "aliases": {
+        "en": [
+          "loading",
+          "loading charges",
+          "labour loading"
+        ],
+        "hi_latn": [
+          "ladai",
+          "laadai",
+          "chadhai",
+          "palledari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "loading",
+          "ladai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "labour * rate | lump",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.unloading",
+      "name": "Unloading charges",
+      "kind": "charge",
+      "description": "Unloading at destination and placing in rooms.",
+      "aliases": {
+        "en": [
+          "unloading",
+          "unloading charges"
+        ],
+        "hi_latn": [
+          "utrai",
+          "utaarai",
+          "utarvai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "unloading",
+          "utrai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "labour * rate | lump",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.unpacking_rearrangement",
+      "name": "Unpacking & rearrangement",
+      "kind": "charge",
+      "description": "Unpacking cartons, placing items, debris removal.",
+      "aliases": {
+        "en": [
+          "unpacking",
+          "unpacking & rearranging",
+          "unpack",
+          "rearrangement"
+        ],
+        "hi_latn": [
+          "kholna",
+          "saman jamana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "unpacking",
+          "rearrang"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "lump",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.dismantle_reassemble",
+      "name": "Furniture dismantling & reassembly",
+      "kind": "charge",
+      "description": "Beds, wardrobes, modular furniture, dining tables.",
+      "aliases": {
+        "en": [
+          "dismantling",
+          "reassembly",
+          "carpentry",
+          "fitting",
+          "assembly"
+        ],
+        "hi_latn": [
+          "kholna jodna",
+          "carpenter kharcha",
+          "mistri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dismantl",
+          "reassembl",
+          "carpenter"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "items * rate",
+        "typical_range": {
+          "INR_per_item": [
+            300,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.ac_uninstall_install",
+      "name": "AC uninstallation & installation",
+      "kind": "charge",
+      "description": "Split/window AC removal and re-fitting; gas top-up extra.",
+      "aliases": {
+        "en": [
+          "AC installation",
+          "AC uninstallation",
+          "AC fitting",
+          "gas filling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "AC",
+          "split AC",
+          "gas"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "units * rate (+ gas refill at actuals)",
+        "typical_range": {
+          "INR_per_split_AC": [
+            1200,
+            2500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Often by third-party technician; 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.electrician_plumber",
+      "name": "Electrician / plumber / TV-mount / chandelier",
+      "kind": "charge",
+      "description": "Handyman services at origin/destination.",
+      "aliases": {
+        "en": [
+          "electrician",
+          "plumber",
+          "TV mounting",
+          "geyser",
+          "chandelier",
+          "RO fitting"
+        ],
+        "hi_latn": [
+          "bijli wala",
+          "nal wala",
+          "mistri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "electrician",
+          "plumber",
+          "mount",
+          "geyser"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "jobs * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.floor_charges",
+      "name": "Floor / no-lift carrying charges",
+      "kind": "charge",
+      "description": "Extra per floor where no lift or bulky items via stairs.",
+      "aliases": {
+        "en": [
+          "floor charges",
+          "staircase charges",
+          "no lift charges",
+          "per floor"
+        ],
+        "hi_latn": [
+          "manzil charge",
+          "seedhi charge",
+          "upar chadhai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "floor",
+          "stairs",
+          "no lift"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "floors_above_ground * rate_per_floor (origin + destination)",
+        "typical_range": {
+          "INR_per_floor": [
+            200,
+            1000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.long_carry_shuttle",
+      "name": "Long carry / shuttle vehicle charges",
+      "kind": "charge",
+      "description": "Truck cannot reach door (narrow lanes, no-entry hours) – carrying distance or a small shuttle vehicle.",
+      "aliases": {
+        "en": [
+          "long carry",
+          "shuttle",
+          "shifting to small vehicle",
+          "no entry shuttle"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "long carry",
+          "shuttle",
+          "transshipment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_trip"
+        ],
+        "formula": "trips * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.crane_hoisting",
+      "name": "Crane / rope hoisting charges",
+      "kind": "charge",
+      "description": "Hoisting sofas/fridges via balcony using ropes or crane.",
+      "aliases": {
+        "en": [
+          "hoisting",
+          "rope hoisting",
+          "crane",
+          "balcony lifting"
+        ],
+        "hi_latn": [
+          "rassi se upar",
+          "crane"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hoist",
+          "rope",
+          "crane"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "per item | hours * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.car_carrier",
+      "name": "Car transportation (car carrier / closed container)",
+      "kind": "base_value",
+      "description": "Car moved on multi-car carrier (open) or single closed container; incl. loading ramp.",
+      "aliases": {
+        "en": [
+          "car transport",
+          "car carrier",
+          "car shifting",
+          "vehicle transportation",
+          "closed car carrier"
+        ],
+        "hi_latn": [
+          "gaadi shifting",
+          "car bhejna"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "car transport",
+          "car carrier",
+          "car shifting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_trip",
+          "calc.per_distance"
+        ],
+        "formula": "rate(car_segment, km, open|closed)",
+        "typical_range": {
+          "INR_hatchback_1000km_open": [
+            9000,
+            16000
+          ],
+          "INR_closed_container_premium_pct": [
+            30,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996791",
+        "notes": "Car carriers issuing consignment note are GTA (5% RCM/forward or 18% with ITC); to unregistered individual GTA service exempt; many bill 18% – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.bike_transport",
+      "name": "Two-wheeler transport",
+      "kind": "base_value",
+      "description": "Bike/scooter packing and carriage.",
+      "aliases": {
+        "en": [
+          "bike transport",
+          "two wheeler shifting",
+          "bike packing"
+        ],
+        "hi_latn": [
+          "bike bhejna",
+          "gaadi packing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bike",
+          "two wheeler",
+          "scooter",
+          "activa"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_trip",
+          "calc.flat"
+        ],
+        "formula": "packing + carriage",
+        "typical_range": {
+          "INR_1000km": [
+            3500,
+            8000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Classification disputed: (a) mover issuing a consignment note = GTA → whole composite move (packing+transport) at GTA rates: 5% RCM/forward or 18% forward with ITC; GTA service to an unregistered individual is exempt; (b) many movers treat the package as 'packing & moving' and charge 18% on everything; AAR rulings differ – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Bikes by rail parcel (Indian Railways) is an alternative with different charges/GST."
+      ]
+    },
+    {
+      "id": "chg.packers_movers.transit_insurance",
+      "name": "Transit insurance (% of declared value)",
+      "kind": "reimbursement",
+      "description": "Insurance premium for declared value of goods; 1–3% common for household goods; policy by an insurer.",
+      "aliases": {
+        "en": [
+          "transit insurance",
+          "insurance",
+          "goods insurance",
+          "marine insurance",
+          "risk coverage"
+        ],
+        "hi_latn": [
+          "bima",
+          "insurance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "insurance",
+          "transit insurance",
+          "declared value"
+        ],
+        "regex": [
+          "(?i)(transit\\s*)?insurance\\s*@?\\s*\\d+(\\.\\d+)?\\s*%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "basis": "fld.packers_movers.declared_value",
+        "formula": "declared_value * pct/100",
+        "typical_range": {
+          "pct_of_declared_value": [
+            1,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Insurer's premium carries 18% GST; if mover collects and remits at actuals with policy in customer's name it is a pure-agent reimbursement (no further GST); a mover's own 'insurance' (self-cover) is not insurance – it is a carrier's-risk charge taxable with the move.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.carrier_risk_cover",
+      "name": "Carrier's risk / damage-protection charge (mover's own cover)",
+      "kind": "charge",
+      "description": "Mover's in-house liability cover (not an insurance policy) priced as % of declared value.",
+      "aliases": {
+        "en": [
+          "carrier risk",
+          "damage protection",
+          "safety cover",
+          "risk charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "carrier risk",
+          "protection",
+          "risk cover"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "declared_value * pct/100",
+        "typical_range": {
+          "pct_of_declared_value": [
+            0.5,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.storage_household",
+      "name": "Storage of household goods (per month)",
+      "kind": "charge",
+      "description": "Warehouse storage between move-out and move-in, per CFT/month or per container/month.",
+      "aliases": {
+        "en": [
+          "storage",
+          "warehouse storage",
+          "storage per month",
+          "godown storage"
+        ],
+        "hi_latn": [
+          "godown mein rakhna",
+          "storage kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "storage",
+          "per month",
+          "warehouse"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.per_time"
+        ],
+        "formula": "cft * rate_per_cft_month * months | container * rate",
+        "typical_range": {
+          "INR_per_cft_month": [
+            5,
+            15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996729",
+        "notes": "Storage 18% (separate supply if not incidental to transport).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.warehouse_handling",
+      "name": "Warehouse in/out handling",
+      "kind": "charge",
+      "description": "Handling into and out of storage plus re-delivery.",
+      "aliases": {
+        "en": [
+          "warehouse handling",
+          "in-out handling",
+          "redelivery from storage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "handling",
+          "in-out"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "lump",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.local_shifting_package",
+      "name": "Local shifting package (intra-city)",
+      "kind": "base_value",
+      "description": "All-inclusive intra-city package by house size (tempo/truck + labour + basic packing).",
+      "aliases": {
+        "en": [
+          "local shifting",
+          "local move package",
+          "within city shifting",
+          "house shifting package"
+        ],
+        "hi_latn": [
+          "ghar shifting",
+          "local shifting",
+          "saman shifting"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "local shifting",
+          "within city",
+          "package"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "package_rate(house_size, km_band)",
+        "typical_range": {
+          "INR_1BHK": [
+            5000,
+            12000
+          ],
+          "INR_2BHK": [
+            8000,
+            20000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Classification disputed: (a) mover issuing a consignment note = GTA → whole composite move (packing+transport) at GTA rates: 5% RCM/forward or 18% forward with ITC; GTA service to an unregistered individual is exempt; (b) many movers treat the package as 'packing & moving' and charge 18% on everything; AAR rulings differ – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.part_load_shared",
+      "name": "Part-load / shared truck charge",
+      "kind": "base_value",
+      "description": "Shared truck for small moves priced per CFT or per item with longer transit.",
+      "aliases": {
+        "en": [
+          "part load",
+          "shared truck",
+          "per CFT",
+          "groupage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "part load",
+          "shared",
+          "per cft"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min_cft, cft) * rate_per_cft",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Classification disputed: (a) mover issuing a consignment note = GTA → whole composite move (packing+transport) at GTA rates: 5% RCM/forward or 18% forward with ITC; GTA service to an unregistered individual is exempt; (b) many movers treat the package as 'packing & moving' and charge 18% on everything; AAR rulings differ – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.diy_box_rental",
+      "name": "DIY / self-pack box & crate rental",
+      "kind": "charge",
+      "description": "Customer self-packs using rented plastic crates or purchased boxes; mover only transports.",
+      "aliases": {
+        "en": [
+          "box rental",
+          "crate rental",
+          "self pack",
+          "DIY packing kit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DIY",
+          "self pack",
+          "crate rental",
+          "box rental"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_time"
+        ],
+        "formula": "crates * days * rate | kits * price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Rental of crates 18%; sale of boxes at goods rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.fragile_special_handling",
+      "name": "Fragile / special item handling (piano, antiques, idols, aquarium)",
+      "kind": "charge",
+      "description": "Specialised packing and handling of high-value or fragile items.",
+      "aliases": {
+        "en": [
+          "fragile handling",
+          "piano moving",
+          "antique packing",
+          "special handling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "piano",
+          "antique",
+          "fragile",
+          "special handling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "items * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.plant_pet_relocation",
+      "name": "Plant / pet relocation add-on",
+      "kind": "charge",
+      "description": "Plants carried with care; pets via pet-relocation partner (cages, vet certificate).",
+      "aliases": {
+        "en": [
+          "plants",
+          "pet relocation",
+          "pet transport"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "plants",
+          "pet",
+          "dog",
+          "cat"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "items * rate | package",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.it_asset_packing",
+      "name": "IT asset / workstation packing (office moves)",
+      "kind": "charge",
+      "description": "Anti-static packing of desktops, servers, monitors; labelling and seat mapping.",
+      "aliases": {
+        "en": [
+          "IT packing",
+          "workstation packing",
+          "server packing",
+          "anti-static packing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "workstation",
+          "IT asset",
+          "server",
+          "anti-static"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "workstations * rate",
+        "typical_range": {
+          "INR_per_workstation": [
+            250,
+            600
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.labour_manpower_day",
+      "name": "Labour / manpower per day",
+      "kind": "charge",
+      "description": "Packers/helpers per man-day (office moves, extra labour).",
+      "aliases": {
+        "en": [
+          "labour charges",
+          "manpower",
+          "helpers",
+          "per man day"
+        ],
+        "hi_latn": [
+          "mazdoori",
+          "majduri",
+          "labour",
+          "palledar"
+        ],
+        "mr_latn": [
+          "hamali"
+        ],
+        "ta_latn": [
+          "coolie"
+        ],
+        "kn_latn": [
+          "coolie",
+          "hamali"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "labour",
+          "manpower",
+          "helper",
+          "man day"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "formula": "men * days * rate",
+        "typical_range": {
+          "INR_per_man_day": [
+            700,
+            1200
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.crate_rental_office",
+      "name": "Crate rental (office moves)",
+      "kind": "charge",
+      "description": "Plastic moving crates rented per crate per day.",
+      "aliases": {
+        "en": [
+          "crate rental",
+          "moving crates"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "crate rental",
+          "crates"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_time"
+        ],
+        "formula": "crates * days * rate",
+        "typical_range": {
+          "INR_per_crate_day": [
+            10,
+            25
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.weekend_holiday_surcharge",
+      "name": "Weekend / holiday / night surcharge",
+      "kind": "charge",
+      "description": "Surcharge for moves on weekends, holidays or night shifts (office moves).",
+      "aliases": {
+        "en": [
+          "weekend surcharge",
+          "holiday surcharge",
+          "night shift"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "weekend",
+          "holiday",
+          "night"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.flat"
+        ],
+        "formula": "labour_amount * pct/100",
+        "typical_range": {
+          "pct": [
+            10,
+            25
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.waiting_detention",
+      "name": "Waiting / detention of truck",
+      "kind": "charge",
+      "description": "Truck held because new house not ready, society permission delayed.",
+      "aliases": {
+        "en": [
+          "waiting charges",
+          "detention",
+          "halting"
+        ],
+        "hi_latn": [
+          "rukai",
+          "halting",
+          "intezaar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "waiting",
+          "detention",
+          "halting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "days * rate_per_day",
+        "typical_range": {
+          "INR_per_day": [
+            1500,
+            3500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.toll_permit",
+      "name": "Toll / state permit / entry charges",
+      "kind": "reimbursement",
+      "description": "Highway toll and interstate entry costs (often included in transportation).",
+      "aliases": {
+        "en": [
+          "toll",
+          "toll tax",
+          "permit",
+          "entry charges"
+        ],
+        "hi_latn": [
+          "toll tax",
+          "naka",
+          "chungi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "toll",
+          "permit",
+          "entry"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.flat"
+        ],
+        "formula": "actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Mover's own cost – part of taxable value; only pure agent if rule 33 met.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.society_move_fee",
+      "name": "Society / RWA move-in-move-out fee",
+      "kind": "reimbursement",
+      "description": "Fee charged by housing society for shifting (lift use, guard), paid on customer's behalf.",
+      "aliases": {
+        "en": [
+          "society charges",
+          "RWA fee",
+          "move in fee",
+          "lift charges",
+          "NOC fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "society",
+          "RWA",
+          "move-in",
+          "NOC"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Society's liability; can be pure-agent reimbursement if paid on behalf and shown at actuals. Mumbai/Bengaluru societies commonly levy (verify GST on RWA charges > ₹7,500/month per member is separate).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.survey_charge",
+      "name": "Survey / estimation charge",
+      "kind": "charge",
+      "description": "Usually free; some charge for physical survey refundable on booking.",
+      "aliases": {
+        "en": [
+          "survey charge",
+          "estimation charge",
+          "visit charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "survey",
+          "visit charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.cancellation_charge",
+      "name": "Cancellation / rescheduling charge",
+      "kind": "charge",
+      "description": "Forfeiture of advance or fixed fee on cancellation.",
+      "aliases": {
+        "en": [
+          "cancellation",
+          "rescheduling",
+          "booking forfeit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cancellation",
+          "reschedul",
+          "forfeit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "advance retained | pct of quote",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Forfeited advance for cancellation treated as consideration for tolerating an act – GST view evolving (CBIC 2024 circular on LD – verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.debris_disposal",
+      "name": "Packing debris / waste disposal",
+      "kind": "charge",
+      "description": "Removal of packing waste after unpacking.",
+      "aliases": {
+        "en": [
+          "debris removal",
+          "waste disposal",
+          "garbage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "debris",
+          "waste",
+          "garbage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.booking_advance",
+      "name": "Booking advance",
+      "kind": "advance",
+      "description": "Advance paid at booking (10–30%).",
+      "aliases": {
+        "en": [
+          "advance",
+          "booking amount",
+          "token"
+        ],
+        "hi_latn": [
+          "advance",
+          "bayana",
+          "token"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "booking",
+          "token"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "pct * quote",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "GST on advance for services is payable at receipt (time of supply) if mover is registered on forward charge.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.damage_claim_settlement",
+      "name": "Damage / loss claim settlement",
+      "kind": "deduction",
+      "description": "Deduction or compensation for items damaged/lost; via insurer claim or mover's direct settlement.",
+      "aliases": {
+        "en": [
+          "damage claim",
+          "claim settlement",
+          "breakage compensation",
+          "loss claim"
+        ],
+        "hi_latn": [
+          "nuksan",
+          "toot-phoot",
+          "harjana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "claim",
+          "damage",
+          "breakage",
+          "missing"
+        ],
+        "co_occurs_with": [
+          "fld.packers_movers.damage_reported"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "repair cost | depreciated value of item (per policy terms)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Compensation, not consideration (verify); insurer settles under policy with excess/deductible.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.gst_rcm_legend",
+      "name": "GST under RCM (company customer)",
+      "kind": "tax",
+      "description": "Mover as GTA billing a registered company: GST 5% payable by recipient under reverse charge.",
+      "aliases": {
+        "en": [
+          "reverse charge",
+          "RCM",
+          "GST payable by recipient"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reverse charge",
+          "RCM"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable_value * 5/100 paid by recipient",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "rcm",
+        "rate_pct": 5,
+        "hsn_sac": "996791",
+        "notes": "Applies only if mover is a GTA (issues consignment note) and has not opted forward charge.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.gst_forward_18",
+      "name": "GST charged by mover (18%)",
+      "kind": "tax",
+      "description": "Mover charges 18% CGST+SGST/IGST on the package (packing-service view or GTA 18% option).",
+      "aliases": {
+        "en": [
+          "GST @18%",
+          "CGST 9%",
+          "SGST 9%",
+          "IGST 18%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "GST",
+          "CGST",
+          "SGST",
+          "IGST"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable_value * 18/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "POS for transport of goods: registered recipient's location; unregistered → place where goods handed over (sec 12(8)).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.packers_movers.tds_194c",
+      "name": "TDS by company customer (194C / s.393)",
+      "kind": "tax_withholding",
+      "description": "Company paying a mover deducts 1%/2%.",
+      "aliases": {
+        "en": [
+          "TDS",
+          "TDS 194C"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TDS",
+          "194C",
+          "393"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "value_excl_gst * (1|2)/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194C; it_2025: s.393 Table – contractor payments (verify sl. no.). Individual customers (non-business) do not deduct.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.packing_material",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.insurance_transit",
+    "chg.toll",
+    "chg.detention",
+    "chg.installation",
+    "chg.service_charge",
+    "chg.convenience_fee",
+    "chg.platform_fee",
+    "chg.advance_adjusted",
+    "chg.reimbursement_pure_agent",
+    "chg.damage_deduction",
+    "chg.special_discount",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.tds_income_tax"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Survey & volume",
+      "formula": "total_cft = Σ item_cft (or house-size norm); choose truck where capacity ≥ total_cft",
+      "output": "total_volume"
+    },
+    {
+      "step": 2,
+      "name": "Transportation",
+      "formula": "dedicated: truck_rate(size, distance) | shared: max(min_cft, cft) × rate_per_cft",
+      "output": "transport"
+    },
+    {
+      "step": 3,
+      "name": "Packing",
+      "formula": "lump sum or cft × rate + crates + special items",
+      "output": "packing"
+    },
+    {
+      "step": 4,
+      "name": "Labour & handling",
+      "formula": "loading + unloading + floors × rate + long carry + hoisting + unpacking",
+      "output": "handling"
+    },
+    {
+      "step": 5,
+      "name": "Add-ons",
+      "formula": "dismantle/reassemble + AC + electrician + car/bike carriage + plants/pets",
+      "output": "addons"
+    },
+    {
+      "step": 6,
+      "name": "Storage",
+      "formula": "cft × rate_per_cft_month × months + in/out handling",
+      "output": "storage"
+    },
+    {
+      "step": 7,
+      "name": "Risk",
+      "formula": "insurer premium = declared_value × pct (pure agent) | carrier-risk cover = declared_value × pct (taxable)",
+      "output": "risk"
+    },
+    {
+      "step": 8,
+      "name": "Surcharges & waiting",
+      "formula": "weekend % + waiting days × rate",
+      "output": "surcharges"
+    },
+    {
+      "step": 9,
+      "name": "Taxable value",
+      "formula": "transport + packing + handling + addons + storage + taxable risk + surcharges − discount",
+      "output": "taxable_value"
+    },
+    {
+      "step": 10,
+      "name": "GST",
+      "formula": "classification: GTA→ RCM 5% (company) / exempt (unregistered individual) / forward 5% or 18% ; non-GTA packing view → 18%; POS: registered recipient state else handover state",
+      "output": "gst"
+    },
+    {
+      "step": 11,
+      "name": "Total",
+      "formula": "taxable_value + gst + pure-agent items (insurance, society fee) ± round_off",
+      "output": "invoice_total"
+    },
+    {
+      "step": 12,
+      "name": "Settlement",
+      "formula": "balance = invoice_total − booking_advance; employer: − TDS",
+      "output": "balance"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.quotation",
+      "when": "After survey – itemised estimate",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "Inventory list signed by customer at origin (condition remarks)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.consignment_note",
+      "when": "GR/LR issued by mover for transport (GTA status)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "Same as GR for household moves",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Registered mover – final bill",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "Exempt GTA service to unregistered individual / composition mover",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "Booking advance",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.insurance_policy",
+      "when": "Transit insurance certificate from insurer",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "Office/new goods > threshold (household effects exempt – verify)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.pod",
+      "when": "Delivery receipt signed by customer with damage remarks",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.insurance_claim_invoice",
+      "when": "Claim for damage",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_receipt",
+      "when": "Informal local moves",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "Nano tempo movers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "Employer deducts TDS",
+      "mandatory": false
+    }
+  ],
+  "document_flows": [
+    {
+      "name": "Household inter-city move",
+      "flow": [
+        "doc.quotation",
+        "doc.receipt_voucher",
+        "doc.packing_list",
+        "doc.consignment_note",
+        "doc.insurance_policy",
+        "doc.pod",
+        "doc.tax_invoice"
+      ],
+      "notes": "Bill often issued at loading with balance collected before unloading."
+    },
+    {
+      "name": "Corporate relocation",
+      "flow": [
+        "doc.quotation",
+        "doc.packing_list",
+        "doc.consignment_note",
+        "doc.pod",
+        "doc.tax_invoice",
+        "doc.tds_certificate"
+      ]
+    },
+    {
+      "name": "Local tempo move",
+      "flow": [
+        "doc.estimate_kacha_bill",
+        "doc.cash_receipt"
+      ]
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.rcm",
+      "when": "GTA mover → registered company customer (not opted forward)",
+      "notes": "5%"
+    },
+    {
+      "tax": "tax.gst.cgst",
+      "when": "Forward charge, intra-state POS",
+      "notes": "2.5% or 9%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "Forward charge, intra-state POS",
+      "notes": "2.5% or 9%"
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "Forward charge, POS in another state (registered recipient elsewhere)",
+      "notes": "5% or 18%"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Company/firm customers",
+      "notes": "it_1961: 194C; it_2025: s.393 Table (verify)"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.packers_movers.gta_status",
+      "name": "GTA classification of mover",
+      "applies_when": "Mover issues consignment note/GR",
+      "detail": "Classification disputed: (a) mover issuing a consignment note = GTA → whole composite move (packing+transport) at GTA rates: 5% RCM/forward or 18% forward with ITC; GTA service to an unregistered individual is exempt; (b) many movers treat the package as 'packing & moving' and charge 18% on everything; AAR rulings differ – verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.packers_movers.ewb_household",
+      "name": "E-way bill exemption for household effects",
+      "applies_when": "Used personal & household effects",
+      "detail": "Listed as exempt from e-way bill in rule 138(14) annexure (verify); new goods/office assets need EWB with value.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.packers_movers.insurance_intermediary",
+      "name": "Insurance via licensed insurer/agent",
+      "applies_when": "Mover offering transit insurance",
+      "detail": "Only IRDAI-licensed insurers issue policies; mover acting as corporate agent/POSP needs licence; else must not sell 'insurance' as its own product.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.packers_movers.iba_approval",
+      "name": "IBA-approved / employer-empanelled movers",
+      "applies_when": "Bank/PSU/govt employees claiming relocation",
+      "detail": "Claims need GST invoice, consignment note, truck no., distance; entitlement by grade/CFT (verify IBA/govt norms).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.packers_movers.common_carrier",
+      "name": "Common carrier registration",
+      "applies_when": "Movers operating as common carriers",
+      "detail": "Carriage by Road Act 2007 registration and consignment note (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.packers_movers.consumer_protection",
+      "name": "Consumer protection & fake-mover fraud",
+      "applies_when": "B2C moves",
+      "detail": "Written quote, itemised bill, GSTIN; fraudulent 'packers' holding goods hostage → consumer forum/police; verify GSTIN on portal.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.packers_movers.msme_45_days",
+      "name": "MSME 45-day payment",
+      "applies_when": "Udyam-registered mover billing a business",
+      "detail": "Payment within 45 days; interest & 43B(h) (verify 2025 Act).",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Tempo owner + labour team in a city: verbal/WhatsApp quote, lump sum for tempo and per-labour charge, packing material bought on the spot, floor charges; cash/UPI; no GST, no bill or a kacha parchi.",
+    "scale.micro": "Local packers & movers office with 1–3 trucks and hired vehicles: printed quotation and GR book, itemised bill, insurance '3%' collected; GST registered (often 18% on all) or below threshold; Justdial/online leads; frequent misclassification.",
+    "scale.small": "Regional mover with branches (Bengaluru–Pune–Hyderabad–Chennai corridor): survey app, consignment notes, tie-up with insurer, car carrier partners, storage godown; GST invoices; employer billing with RCM.",
+    "scale.medium": "Multi-city relocation company and online aggregators: CRM quotes, video surveys, fixed-price packages, protection plans, partner network, GST forward 18%, e-invoice for B2B above threshold.",
+    "scale.large": "National corporate relocation & office-move specialists: rate contracts with employers, entitlement engines, weekend IT moves, multi-GSTIN, SLA penalties.",
+    "scale.enterprise_listed": "Listed logistics groups offering relocation as a segment (and international movers): consolidated billing, Ind-AS revenue on delivery, insurer master policies."
+  },
+  "role_variations": {
+    "role.service_provider": "Mover billing the package; decides GTA vs packing-service classification.",
+    "role.transporter": "Truck owner/GTA hired by the mover for the transport leg (GTA-to-GTA or exempt hire to GTA).",
+    "role.aggregator": "Platform taking booking/convenience fee (18%) or acting as principal mover.",
+    "role.broker": "Lead broker passing jobs to movers for commission (18%).",
+    "role.sub_contractor": "Local labour/packing contractors at origin/destination.",
+    "role.pure_agent": "Mover paying society fees/insurer premium on customer's behalf at actuals."
+  },
+  "state_variations": [
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru – highest relocation volumes (IT transfers); Bengaluru–Pune/Hyderabad/Chennai corridors; society move-in fees and lift booking; 'baadige', 'hamali'.",
+      "terms": [
+        "baadige",
+        "hamali"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Mumbai/Pune: society NOC and move-in/out fees, restricted truck entry hours in Mumbai, mathadi workers in notified areas may demand loading; long carry common in old buildings.",
+      "terms": [
+        "mathadi",
+        "society NOC"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Headload workers' union historically insisted on loading/unloading household goods ('nokkukooli' – banned, verify); movers budget union labour.",
+      "terms": [
+        "nokkukooli",
+        "chumattu kooli"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Delhi/NCR: Gurugram/Noida mover clusters; no-entry hours for trucks; ECC on commercial vehicle entry.",
+      "terms": [
+        "ECC"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Gurugram – large number of mover offices; many fake-mover complaints (verify GSTIN).",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad IT relocations; Gachibowli corridor.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Chennai; coolie/union labour at some localities; Chennai–Bengaluru moves.",
+      "terms": [
+        "coolie"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata narrow lanes – long carry/shuttle; 'kuli' labour.",
+      "terms": [
+        "kuli"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Ahmedabad/Vadodara; local tempo shifting culture.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Noida/Lucknow; defence and govt employee transfers.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Guwahati gateway for NE moves; ILP for NE states (AR, NL, MZ, MN) for crew; higher rates and transit times.",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Winter road closures; security checks; special rates; defence relocations.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.LA",
+      "detail": "Seasonal access; very high rates.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AN",
+      "detail": "Moves via ship from Chennai/Kolkata – sea freight and port handling added.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Tourism-season truck restrictions on some roads (verify).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Hill routes – smaller trucks, shuttle charges.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Hill routes – smaller trucks, shuttle charges.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CH",
+      "detail": "Tricity moves; Chandigarh Transport Area movers.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "NRI and defence household moves; Ludhiana movers.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Jaipur movers; long-distance to Gujarat/Delhi.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Bhopal/Indore govt transfers.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Visakhapatnam/Vijayawada; navy/defence moves.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OT",
+      "detail": "Not applicable.",
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "ghar shifting / saman shifting",
+      "lang": "hi_latn",
+      "means": "chg.packers_movers.local_shifting_package"
+    },
+    {
+      "term": "bhada / gaadi bhada",
+      "lang": "hi_latn",
+      "means": "chg.packers_movers.transportation"
+    },
+    {
+      "term": "ladai / chadhai",
+      "lang": "hi_latn",
+      "means": "chg.packers_movers.loading"
+    },
+    {
+      "term": "utrai",
+      "lang": "hi_latn",
+      "means": "chg.packers_movers.unloading"
+    },
+    {
+      "term": "manzil charge",
+      "lang": "hi_latn",
+      "means": "chg.packers_movers.floor_charges"
+    },
+    {
+      "term": "kholna-jodna",
+      "lang": "hi_latn",
+      "means": "chg.packers_movers.dismantle_reassemble"
+    },
+    {
+      "term": "mistri",
+      "lang": "hi_latn",
+      "means": "chg.packers_movers.dismantle_reassemble"
+    },
+    {
+      "term": "bima",
+      "lang": "hi_latn",
+      "means": "chg.packers_movers.transit_insurance"
+    },
+    {
+      "term": "bayana / token",
+      "lang": "hi_latn",
+      "means": "chg.packers_movers.booking_advance"
+    },
+    {
+      "term": "palledar / mazdoor",
+      "lang": "hi_latn",
+      "means": "chg.packers_movers.labour_manpower_day"
+    },
+    {
+      "term": "lakdi ki peti",
+      "lang": "hi_latn",
+      "means": "chg.packers_movers.wooden_crating"
+    },
+    {
+      "term": "hamali",
+      "lang": "kn_latn",
+      "means": "chg.packers_movers.labour_manpower_day"
+    },
+    {
+      "term": "coolie",
+      "lang": "ta_latn",
+      "means": "chg.packers_movers.labour_manpower_day"
+    },
+    {
+      "term": "nokkukooli",
+      "lang": "ml_latn",
+      "means": "chg.packers_movers.labour_manpower_day",
+      "note": "not billable informal union demand"
+    },
+    {
+      "term": "rukai",
+      "lang": "hi_latn",
+      "means": "chg.packers_movers.waiting_detention"
+    },
+    {
+      "term": "bilty / GR",
+      "lang": "hi_latn",
+      "means": "doc.consignment_note"
+    },
+    {
+      "term": "saman list",
+      "lang": "hi_latn",
+      "means": "doc.packing_list"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "packers and movers",
+      "household goods shifting",
+      "packing + loading + transportation + unloading + unpacking",
+      "transit insurance 3% of declared value",
+      "car carrier",
+      "1BHK/2BHK/3BHK",
+      "dismantling & reassembly",
+      "IBA approved"
+    ],
+    "medium": [
+      "floor charges",
+      "bubble wrap",
+      "wooden crating",
+      "AC installation",
+      "storage per month",
+      "declared value",
+      "GR no"
+    ],
+    "weak": [
+      "shifting",
+      "relocation",
+      "truck",
+      "labour"
+    ],
+    "hsn_prefixes": [
+      "996791",
+      "996511",
+      "998540",
+      "996729"
+    ],
+    "units": [
+      "unit.cubic_foot",
+      "unit.trip",
+      "unit.kilometre",
+      "unit.piece",
+      "unit.carton",
+      "unit.month",
+      "unit.person"
+    ],
+    "regex": {
+      "house_size": "(?i)\\b[1-5]\\s*-?\\s*(BHK|RK)\\b",
+      "insurance_pct": "(?i)insurance\\s*@?\\s*\\d(\\.\\d+)?\\s*%",
+      "truck_size": "(?i)\\b(14|17|19|20|22|24|32)\\s*(ft|feet|')\\b",
+      "gr_no": "(?i)\\b(?:G\\.?R|L\\.?R|C\\.?N)\\s*(?:no\\.?)?\\s*[:\\-]?\\s*[A-Z0-9/\\-]{3,15}"
+    },
+    "negative": [
+      "per MT",
+      "TBB",
+      "cement",
+      "steel coils",
+      "container freight station",
+      "airway bill"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.packers_movers.insurance_pct",
+      "check": "insurance = declared_value × pct/100 (1–3% typical); flag if > 5% or declared value missing",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.packers_movers.line_sum",
+      "check": "Σ line amounts = taxable subtotal (± ₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.packers_movers.gst_class_consistent",
+      "check": "If GR/consignment note present and customer registered: GST either RCM 5% legend or forward 5%/18%; not both RCM legend and tax charged",
+      "severity": "error"
+    },
+    {
+      "id": "rule.packers_movers.unregistered_individual",
+      "check": "Customer individual unregistered + mover is GTA → GTA service exempt (flag if 5% charged); 18% packing-service view possible – classify",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.packers_movers.volume_truck_fit",
+      "check": "total_volume ≤ truck capacity (14ft≈350–400, 17ft≈600–700, 20ft≈900–1,000, 32ft≈1,800–2,000 cft) – common practice",
+      "severity": "info"
+    },
+    {
+      "id": "rule.packers_movers.pos_rule",
+      "check": "Registered recipient → POS = recipient state; unregistered → origin (handover) state",
+      "severity": "error"
+    },
+    {
+      "id": "rule.packers_movers.advance_adjusted",
+      "check": "balance = total − booking_advance (advance shown with GST if registered forward-charge mover)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.packers_movers.pure_agent_lines",
+      "check": "Society fee / insurer premium outside taxable value only if at actuals with supporting document",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.packers_movers.floor_charge",
+      "check": "floor_charges = floors_without_lift × rate_per_floor",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.packers_movers.gstin_valid",
+      "check": "Mover GSTIN valid and active (fake-mover check)",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Local tempo shift – Lucknow 1BHK (informal, no GST)",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "header": {
+        "document": "kacha parchi / WhatsApp message",
+        "move_type": "local_intra_city",
+        "house_size": "1BHK",
+        "vehicle": "Tata Ace (chhota hathi)",
+        "origin_floor": "2nd, no lift",
+        "gst": "none (unregistered)"
+      },
+      "lines": [
+        {
+          "charge": "chg.packers_movers.transportation",
+          "desc": "Tempo 12 km",
+          "amount": 3500
+        },
+        {
+          "charge": "chg.packers_movers.labour_manpower_day",
+          "desc": "3 mazdoor × ₹800",
+          "qty": 3,
+          "rate": 800,
+          "amount": 2400
+        },
+        {
+          "charge": "chg.packers_movers.packing_material_separate",
+          "desc": "Boxes, tape, bubble roll",
+          "amount": 1200
+        },
+        {
+          "charge": "chg.packers_movers.floor_charges",
+          "desc": "2nd floor no lift – ₹300 × 2 floors",
+          "qty": 2,
+          "rate": 300,
+          "amount": 600
+        }
+      ],
+      "totals": {
+        "total": 7700,
+        "advance_upi": 1000,
+        "balance_cash": 6700,
+        "gst": 0
+      },
+      "notes": "No consignment note, unregistered; customer individual. Paid by UPI/cash."
+    },
+    {
+      "title": "2BHK Bengaluru → Pune household move, individual customer, 18% on package + insurer pass-through",
+      "scale": "scale.small",
+      "state": "state.KA",
+      "header": {
+        "invoice_no": "BLR/PM/26-27/0457",
+        "gr_no": "BLR-7721",
+        "customer_type": "individual_unregistered (employer reimburses)",
+        "distance_km": 840,
+        "total_volume_cft": 650,
+        "vehicle": "17 ft dedicated",
+        "declared_value": 500000,
+        "gst_payable_by": "mover_18_packing_service",
+        "ewaybill_status": "not_required_household_effects"
+      },
+      "lines": [
+        {
+          "charge": "chg.packers_movers.transportation",
+          "desc": "17 ft dedicated truck 840 km (toll incl.)",
+          "amount": 32000
+        },
+        {
+          "charge": "chg.packers_movers.packing_labour_material",
+          "desc": "Packing labour + material",
+          "amount": 14500
+        },
+        {
+          "charge": "chg.packers_movers.loading",
+          "amount": 3000
+        },
+        {
+          "charge": "chg.packers_movers.unloading",
+          "amount": 3000
+        },
+        {
+          "charge": "chg.packers_movers.unpacking_rearrangement",
+          "amount": 3500
+        },
+        {
+          "charge": "chg.packers_movers.dismantle_reassemble",
+          "desc": "Bed + wardrobe + dining",
+          "amount": 2000
+        },
+        {
+          "charge": "chg.packers_movers.ac_uninstall_install",
+          "desc": "1 split AC",
+          "amount": 1800
+        },
+        {
+          "charge": "chg.packers_movers.car_carrier",
+          "desc": "Hatchback, closed carrier",
+          "amount": 14000
+        },
+        {
+          "charge": "chg.packers_movers.transit_insurance",
+          "desc": "3% × ₹5,00,000 – insurer policy in customer's name (premium ₹12,712 + GST ₹2,288)",
+          "amount": 15000,
+          "pure_agent": true
+        }
+      ],
+      "totals": {
+        "taxable_value": 73800,
+        "cgst_9": 6642,
+        "sgst_9": 6642,
+        "pure_agent_reimbursement": 15000,
+        "invoice_total": 102084
+      },
+      "notes": "Unregistered customer → POS = place goods handed over (KA) → CGST+SGST. Alternative view: mover issuing GR is a GTA and service to an unregistered individual is exempt; many movers nonetheless charge 18% – classification marked verify."
+    },
+    {
+      "title": "Corporate relocation Gurugram → Hyderabad billed to employer (GTA, RCM 5%)",
+      "scale": "scale.medium",
+      "state": "state.HR",
+      "header": {
+        "invoice_no": "GGN/REL/26-27/1189",
+        "gr_no": "GGN-55102",
+        "customer": "IT company (GSTIN 36…)",
+        "customer_type": "company_registered",
+        "employer_policy_ref": "Grade M2 – 3BHK, 32 ft, car",
+        "gst_payable_by": "customer_rcm"
+      },
+      "lines": [
+        {
+          "charge": "chg.packers_movers.transportation",
+          "desc": "Composite move package incl. packing, loading, transport (32 ft), unloading, unpacking",
+          "amount": 85000
+        },
+        {
+          "charge": "chg.packers_movers.car_carrier",
+          "desc": "Sedan, open carrier",
+          "amount": 16000
+        },
+        {
+          "charge": "chg.packers_movers.waiting_detention",
+          "desc": "Truck held 1 day (flat not ready)",
+          "amount": 2500
+        }
+      ],
+      "totals": {
+        "taxable_value": 103500,
+        "gst_on_bill": 0,
+        "invoice_total": 103500,
+        "rcm_igst_5pct_by_employer": 5175,
+        "tds_194c_2pct": 2070,
+        "net_paid": 101430
+      },
+      "notes": "Legend 'GST payable by recipient under reverse charge'. Supplier HR, registered recipient TS → POS TS → employer pays IGST ₹5,175 under RCM. Insurance arranged under employer's master policy (not on bill)."
+    },
+    {
+      "title": "Office relocation Mumbai (intra-city), forward charge 18% – 120 workstations",
+      "scale": "scale.large",
+      "state": "state.MH",
+      "header": {
+        "invoice_no": "MUM/OFF/26-27/0076",
+        "customer": "financial services firm (GSTIN 27…)",
+        "move_type": "office_relocation",
+        "ewaybill_status": "generated (office assets – delivery challan + EWB)",
+        "gst_payable_by": "mover_forward_18"
+      },
+      "lines": [
+        {
+          "charge": "chg.packers_movers.transportation",
+          "desc": "6 trips × 20 ft × ₹9,500",
+          "amount": 57000
+        },
+        {
+          "charge": "chg.packers_movers.it_asset_packing",
+          "desc": "120 workstations × ₹350",
+          "amount": 42000
+        },
+        {
+          "charge": "chg.packers_movers.dismantle_reassemble",
+          "desc": "120 desks × ₹250",
+          "amount": 30000
+        },
+        {
+          "charge": "chg.packers_movers.crate_rental_office",
+          "desc": "300 crates × 7 days × ₹15",
+          "amount": 31500
+        },
+        {
+          "charge": "chg.packers_movers.labour_manpower_day",
+          "desc": "20 men × 2 days × ₹900",
+          "amount": 36000
+        },
+        {
+          "charge": "chg.packers_movers.weekend_holiday_surcharge",
+          "desc": "10% of labour",
+          "amount": 3600
+        },
+        {
+          "charge": "chg.packers_movers.carrier_risk_cover",
+          "desc": "0.25% × ₹80,00,000 (mover's own cover)",
+          "amount": 20000
+        }
+      ],
+      "totals": {
+        "taxable_value": 220100,
+        "cgst_9": 19809,
+        "sgst_9": 19809,
+        "invoice_total": 259718,
+        "tds_194c_2pct": 4402,
+        "net_receivable": 255316
+      },
+      "notes": "Mover's own risk cover is not an insurer policy → taxable with the service. E-invoice IRN generated (mover AATO > ₹5 cr). Mathadi labour at building may be required in some Mumbai areas."
+    }
+  ],
+  "edge_cases": [
+    "Mover issues a GR but bills 18% 'packing & moving' – if it is a GTA, 18% forward is valid only with Annexure V option; otherwise 5% RCM (company) or exempt (individual).",
+    "Individual customer reimbursed by employer: invoice in employee's name → unregistered recipient; employer cannot claim ITC; employer RCM does not apply.",
+    "'Insurance 3%' collected by a mover with no insurer policy is not insurance – it is a carrier-risk charge and taxable; claims depend on mover's goodwill.",
+    "Used household effects exempt from e-way bill, but new appliances bought for the move (with invoice) or office goods need e-way bill (verify).",
+    "Car carriage: separate GR per vehicle; vehicle documents (RC, insurance) travel; GST on car carriage follows GTA rules.",
+    "Fake movers (no GSTIN or someone else's GSTIN) inflate charges at destination and hold goods – validate GSTIN and address before payment.",
+    "Society move-in fees collected by mover and passed at actuals – pure agent; if bundled in 'handling' they become taxable.",
+    "Storage between moves billed monthly – 18% storage even if transport leg is RCM/exempt (separate supply when contracted separately).",
+    "International household moves: export/import of personal effects under baggage/transfer of residence rules; origin services in India taxable, ocean/air freight treatment differs – see ocean/air verticals.",
+    "Damage claim settled by reducing bill vs paying compensation – reduce taxable value only if it is a price reduction agreed before/at invoicing (credit note).",
+    "Cancellation charges / forfeited advance – GST treatment debated (consideration for tolerating an act); mark verify.",
+    "Defence/govt transfers often reimbursed per km per CFT entitlement; bills must show truck no., distance, CFT – mismatch leads to claim rejection."
+  ],
+  "related_verticals": [
+    "vert.road_transport_gta",
+    "vert.warehousing_cold_storage_3pl",
+    "vert.ocean_shipping_freight_forwarding",
+    "vert.air_freight_cargo",
+    "vert.rail_freight_multimodal",
+    "vert.repair_maintenance_amc",
+    "vert.financial_services_nbfc"
+  ],
+  "sources_to_verify": [
+    "CBIC Notifications 11/2017-CTR (GTA rates incl. GST 2.0 changes), 12/2017-CTR (GTA to unregistered persons exemption) and 13/2017-CTR (RCM)",
+    "AAR rulings on classification of packers & movers services (GTA vs packing services) – conflicting",
+    "Rule 138(14) CGST Rules annexure – e-way bill exemption for used personal and household effects",
+    "Rule 33 CGST Rules – pure agent conditions for insurance/society fees",
+    "IGST Act sec 12(8) – place of supply for transport of goods",
+    "IBA / government (GFR/TA rules) norms on transfer TA – truck size/CFT/km entitlements",
+    "Income-tax Act 2025 section 393 table – contractor payments",
+    "CBIC 2024 circular on liquidated damages/cancellation charges"
+  ]
+}

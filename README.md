@@ -5,6 +5,7 @@ Monorepo for NeuralInc's open-source npm packages, published under the `@neurali
 | Package | Description |
 | --- | --- |
 | [`@neuralinc1/code-runner`](packages/code-runner) | Run and judge user code (JavaScript, Python, C++, Java) entirely in the browser. |
+| [`@neuralinc1/india-billing-dictionary`](packages/india-billing-dictionary) | Machine-readable dictionary of Indian billing (GST/TDS/TCS, 55 industries, states, documents, units, trade terms) with detection and lookup helpers. GPL-3.0-or-later. |
 
 ## Working in this repo
 

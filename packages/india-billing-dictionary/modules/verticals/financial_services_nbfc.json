@@ -1,0 +1,4354 @@
+{
+  "id": "vert.financial_services_nbfc",
+  "name": "Banking, NBFC lending, gold loans, microfinance, chit funds, forex, broking, insurance distribution, payments, pawnbroking",
+  "sector": "services",
+  "summary": "Financial-services billing is mostly statements, not invoices: interest (exempt under entry 27 of Notification 12/2017-CT(R), except credit-card interest) sits beside taxable fees at 18% (processing, documentation, foreclosure, bank service charges, brokerage, MDR). Specific valuation rules apply: money changers (Rule 32(2) slabs), stock brokers (contract note with STT and stamp duty outside GST), insurance (individual life & health exempt from 22 Sep 2025; general/group 18%; agent commission under RCM), chit funds (GST only on foreman's commission — rate verify). RBI's penal-charges framework (2024) and the Dec 2024 GST clarification remove GST from penal charges (verify). Gold loans and pawnbrokers price by weight/purity with LTV caps and state-law interest ceilings; nano pawnbrokers and money-lenders keep pawn tickets and ledgers only.",
+  "subsegments": [
+    {
+      "id": "vert.financial_services_nbfc.nbfc_retail_lending",
+      "name": "NBFC / bank retail & MSME loans",
+      "notes": "Personal, business, LAP, vehicle, consumer durable, BNPL.",
+      "billing_specifics": [
+        "KFS with APR before sanction",
+        "Upfront deductions (PF+GST, docs, insurance, stamp, BPI)",
+        "Monthly EMI with principal/interest split",
+        "Fee invoices at 18% (often monthly consolidated)",
+        "Penal charges per RBI framework",
+        "Foreclosure letter with charges"
+      ]
+    },
+    {
+      "id": "vert.financial_services_nbfc.gold_loan",
+      "name": "Gold loan NBFCs & bank gold loans",
+      "notes": "Muthoot, Manappuram-type; banks; coop banks.",
+      "billing_specifics": [
+        "Pledge/pawn ticket with gross/net wt, purity, rate per gram, LTV",
+        "Appraisal charges 18%",
+        "Scheme-based interest slabs with rebate",
+        "Auction after notice; surplus refund"
+      ]
+    },
+    {
+      "id": "vert.financial_services_nbfc.microfinance",
+      "name": "Microfinance (JLG/SHG)",
+      "notes": "NBFC-MFIs, SFBs.",
+      "billing_specifics": [
+        "Weekly/fortnightly collection sheets at centre meetings",
+        "Processing fee ~1% + GST",
+        "Group credit-life insurance premium (18%)",
+        "Loan card (passbook) in local language"
+      ]
+    },
+    {
+      "id": "vert.financial_services_nbfc.chit_fund",
+      "name": "Registered chit funds",
+      "notes": "Shriram, Margadarsi, KSFE (Kerala govt), local registered chits; unregistered 'bhishi' in MH.",
+      "billing_specifics": [
+        "Monthly subscription less dividend",
+        "Auction with bid discount",
+        "Foreman commission (≤7%) taxable",
+        "Prize money against surety"
+      ]
+    },
+    {
+      "id": "vert.financial_services_nbfc.money_changer",
+      "name": "FFMCs / AD Cat-II money changers",
+      "notes": "Thomas Cook, airport counters, local FFMCs.",
+      "billing_specifics": [
+        "Encashment/purchase certificate",
+        "GST on Rule 32(2) value not on full amount",
+        "LRS TCS for remittances/cards",
+        "PAN & passport KYC"
+      ]
+    },
+    {
+      "id": "vert.financial_services_nbfc.stock_broker",
+      "name": "Stock & commodity brokers / depository participants",
+      "notes": "Full-service and discount brokers.",
+      "billing_specifics": [
+        "Contract note within 24 h of trade (SEBI format)",
+        "Brokerage + exchange txn + SEBI fee + IPFT + GST 18%",
+        "STT and stamp duty shown separately (non-GST)",
+        "DP charges on sell",
+        "Global/annual P&L statements"
+      ]
+    },
+    {
+      "id": "vert.financial_services_nbfc.mf_distributor",
+      "name": "Mutual fund distributors (ARN holders)",
+      "notes": "Individuals to national distributors.",
+      "billing_specifics": [
+        "Monthly commission statement from AMC/CAMS/KFin",
+        "Self-invoice to AMC with GST if registered",
+        "TDS 194H"
+      ]
+    },
+    {
+      "id": "vert.financial_services_nbfc.insurance_distribution",
+      "name": "Insurance agents, POSPs, brokers, corporate agents",
+      "notes": "",
+      "billing_specifics": [
+        "Agent: commission statement, RCM by insurer",
+        "Broker: tax invoice to insurer at 18%",
+        "Bank/NBFC corporate agents: verify RCM vs forward"
+      ]
+    },
+    {
+      "id": "vert.financial_services_nbfc.insurer_premium",
+      "name": "Insurance premium receipts/invoices",
+      "notes": "Life, health, general insurers.",
+      "billing_specifics": [
+        "Individual life/health premium exempt (22 Sep 2025)",
+        "Motor OD+TP+PA with NCB, 18%",
+        "Group policies 18%",
+        "Premium receipt doubles as tax invoice"
+      ]
+    },
+    {
+      "id": "vert.financial_services_nbfc.bank_charges",
+      "name": "Banks — account & transaction charges",
+      "notes": "",
+      "billing_specifics": [
+        "Charges debited in passbook with GST lines",
+        "Monthly/quarterly GST invoice on request or in statement",
+        "ATM interchange beyond free limit"
+      ]
+    },
+    {
+      "id": "vert.financial_services_nbfc.payment_aggregator",
+      "name": "Payment aggregators / gateways / POS acquirers",
+      "notes": "",
+      "billing_specifics": [
+        "Settlement report: gross, MDR, GST on MDR, net",
+        "Zero MDR on RuPay debit & UPI P2M",
+        "Monthly tax invoice for fees",
+        "Chargeback / refund adjustments"
+      ]
+    },
+    {
+      "id": "vert.financial_services_nbfc.pawnbroker",
+      "name": "Licensed pawnbrokers / money-lenders",
+      "notes": "Marwari/Gujarati/Chettiar traditions; licensed under state Acts.",
+      "billing_specifics": [
+        "Pawn ticket in local language with article description",
+        "Interest per month, capped by state",
+        "Redemption period (often 12 months) then auction notice",
+        "Mostly cash; GST-unregistered (interest exempt)"
+      ]
+    },
+    {
+      "id": "vert.financial_services_nbfc.coop_credit_society",
+      "name": "Co-operative credit societies / PACS / urban coop banks",
+      "notes": "",
+      "billing_specifics": [
+        "Share capital & thrift deposits",
+        "Interest exempt",
+        "Admission fees/services to members taxable post sec 7(1)(aa) (verify)",
+        "Passbook entries"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.service_provider",
+    "role.commission_agent",
+    "role.broker",
+    "role.aggregator",
+    "role.cooperative_society",
+    "role.auctioneer"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.door_to_door",
+    "chan.d2c_website",
+    "chan.b2b_credit",
+    "chan.tele_order",
+    "chan.dealer_network",
+    "chan.auction"
+  ],
+  "hsn_sac": [
+    {
+      "code": "997112",
+      "description": "Deposit services (bank account services)",
+      "gst_rate_pct": 18,
+      "notes": "Interest on deposits exempt",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "997113",
+      "description": "Credit-granting services incl. loan fees, credit cards",
+      "gst_rate_pct": 18,
+      "notes": "Interest exempt (entry 27); credit-card interest 18%",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997114",
+      "description": "Financial leasing",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "997119",
+      "description": "Other financial services (chit fund foreman, coop services)",
+      "gst_rate_pct": 18,
+      "notes": "Chit fund rate post GST 2.0 — verify (12% earlier)",
+      "confidence": "verify"
+    },
+    {
+      "code": "997131",
+      "description": "Life insurance services",
+      "gst_rate_pct": 0,
+      "notes": "Individual policies exempt from 22 Sep 2025; group 18%",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997132",
+      "description": "Accident and health insurance",
+      "gst_rate_pct": 0,
+      "notes": "Individual exempt; group 18%",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997133",
+      "description": "Motor vehicle insurance",
+      "gst_rate_pct": 18,
+      "notes": "Goods-carriage TP concessional — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "997136",
+      "description": "Other property insurance",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "997152",
+      "description": "Brokerage and related securities & commodities services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997154",
+      "description": "Trust and custody (depository) services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "997157",
+      "description": "Foreign exchange services",
+      "gst_rate_pct": 18,
+      "notes": "Value per Rule 32(2)",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997158",
+      "description": "Financial transaction processing & clearing (PA/PG, MDR)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "997161",
+      "description": "Insurance brokerage and agency",
+      "gst_rate_pct": 18,
+      "notes": "Agents under RCM",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7113",
+      "description": "Auctioned gold jewellery",
+      "gst_rate_pct": 3,
+      "notes": "",
+      "confidence": "statutory"
+    }
+  ],
+  "billing_models": [
+    "bm.emi_instalment",
+    "bm.percentage_of_value",
+    "bm.commission",
+    "bm.running_account",
+    "bm.weight_based",
+    "bm.auction",
+    "bm.subscription",
+    "bm.contract_rate"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.financial_services_nbfc.entity_type",
+      "name": "Regulated entity type",
+      "type": "enum",
+      "enum": [
+        "bank",
+        "nbfc_icc",
+        "nbfc_mfi",
+        "hfc",
+        "gold_loan_nbfc",
+        "chit_fund",
+        "ffmc_money_changer",
+        "stock_broker",
+        "mf_distributor",
+        "insurance_agent",
+        "insurer",
+        "payment_aggregator",
+        "pawnbroker",
+        "coop_credit_society",
+        "money_lender"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "entity",
+          "RE type"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.rbi_sebi_licence_no",
+      "name": "Regulator registration no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CoR no",
+          "SEBI reg no",
+          "IRDAI licence",
+          "ARN",
+          "FFMC licence",
+          "pawnbroker licence"
+        ]
+      },
+      "examples": [
+        "N-13.0xxxx",
+        "INZ000xxxxxx",
+        "ARN-12345"
+      ]
+    },
+    {
+      "id": "fld.financial_services_nbfc.loan_account_no",
+      "name": "Loan account number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LAN",
+          "loan a/c no",
+          "agreement no",
+          "contract no"
+        ]
+      },
+      "examples": [
+        "PL0012345678"
+      ]
+    },
+    {
+      "id": "fld.financial_services_nbfc.customer_pan",
+      "name": "Customer PAN",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PAN"
+        ]
+      },
+      "validation": "AAAAA9999A"
+    },
+    {
+      "id": "fld.financial_services_nbfc.ucc",
+      "name": "Unique client code (broker)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "UCC",
+          "client code",
+          "client ID"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.contract_note_no",
+      "name": "Contract note no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CN no",
+          "contract note"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.trade_date",
+      "name": "Trade date / settlement no.",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "trade date",
+          "settlement no",
+          "T day"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.policy_no",
+      "name": "Policy number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "policy no",
+          "certificate no",
+          "COI"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.policy_period",
+      "name": "Policy period",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "period of insurance",
+          "from-to"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.statement_period",
+      "name": "Statement period",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "statement from",
+          "period"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.kfs_apr",
+      "name": "Annual percentage rate (KFS)",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "APR",
+          "annualised rate",
+          "all-in cost"
+        ]
+      },
+      "validation": "KFS mandatory for retail & MSME loans from 1 Oct 2024; APR includes all fees except contingent charges"
+    },
+    {
+      "id": "fld.financial_services_nbfc.place_of_supply",
+      "name": "Place of supply",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "POS",
+          "state"
+        ]
+      },
+      "validation": "financial services: location of recipient on records (sec 12(12)/(13) IGST); broker often IGST"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.financial_services_nbfc.product_type",
+      "name": "Loan / product type",
+      "type": "enum",
+      "enum": [
+        "personal_loan",
+        "business_loan",
+        "lap",
+        "home_loan",
+        "vehicle_loan",
+        "consumer_durable",
+        "gold_loan",
+        "mfi_jlg",
+        "credit_card",
+        "bnpl",
+        "chit",
+        "forex",
+        "equity_delivery",
+        "equity_intraday",
+        "fno",
+        "mutual_fund",
+        "life_insurance",
+        "health_insurance",
+        "motor_insurance",
+        "general_insurance",
+        "bank_account",
+        "pawn"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "product",
+          "scheme"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.sanctioned_amount",
+      "name": "Sanctioned amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "sanction",
+          "loan amount",
+          "limit"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.disbursed_amount",
+      "name": "Net disbursed amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "disbursed",
+          "net disbursal",
+          "amount credited"
+        ]
+      },
+      "validation": "= sanctioned - upfront deductions"
+    },
+    {
+      "id": "fld.financial_services_nbfc.roi_pct",
+      "name": "Rate of interest % p.a.",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ROI",
+          "interest rate",
+          "rate"
+        ]
+      },
+      "examples": [
+        10.5,
+        14,
+        24
+      ]
+    },
+    {
+      "id": "fld.financial_services_nbfc.rate_type",
+      "name": "Fixed / floating",
+      "type": "enum",
+      "enum": [
+        "fixed",
+        "floating",
+        "flat",
+        "reducing"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "rate type"
+        ]
+      },
+      "validation": "flat-rate quotes must be converted to reducing APR in KFS"
+    },
+    {
+      "id": "fld.financial_services_nbfc.tenure_months",
+      "name": "Tenure (months)",
+      "type": "quantity",
+      "unit": "unit.month",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tenure",
+          "term",
+          "months"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.emi",
+      "name": "EMI amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EMI",
+          "instalment"
+        ]
+      },
+      "validation": "EMI = P*r*(1+r)^n/((1+r)^n-1), r=ROI/1200 (±₹1)"
+    },
+    {
+      "id": "fld.financial_services_nbfc.emi_date",
+      "name": "EMI due date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "due date",
+          "EMI date",
+          "cycle date"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.principal_component",
+      "name": "Principal component",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "principal"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.interest_component",
+      "name": "Interest component",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "interest"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.outstanding_principal",
+      "name": "Principal outstanding",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "POS",
+          "outstanding",
+          "balance principal"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.dpd",
+      "name": "Days past due",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DPD",
+          "overdue days",
+          "bucket"
+        ]
+      },
+      "validation": "SMA-0 1-30, SMA-1 31-60, SMA-2 61-90, NPA > 90"
+    },
+    {
+      "id": "fld.financial_services_nbfc.bounce_count",
+      "name": "EMI bounce count",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bounces",
+          "returns"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.gross_weight_g",
+      "name": "Gold gross weight (g)",
+      "type": "quantity",
+      "unit": "unit.gram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "gross wt",
+          "GW"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.net_weight_g",
+      "name": "Gold net weight (g)",
+      "type": "quantity",
+      "unit": "unit.gram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "net wt",
+          "NW"
+        ]
+      },
+      "validation": "net <= gross; stones/lac deducted"
+    },
+    {
+      "id": "fld.financial_services_nbfc.purity_karat",
+      "name": "Gold purity",
+      "type": "enum",
+      "unit": "unit.karat",
+      "enum": [
+        "24K",
+        "22K",
+        "20K",
+        "18K"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "karat",
+          "purity",
+          "carat"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.rate_per_gram",
+      "name": "Loan rate per gram / gold valuation rate",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "per gram",
+          "rate/gm",
+          "appraised rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.ltv_pct",
+      "name": "Loan-to-value %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LTV",
+          "margin"
+        ]
+      },
+      "validation": "RBI cap 75% for gold loans; tiered higher LTV for small-ticket under 2025 directions (verify)"
+    },
+    {
+      "id": "fld.financial_services_nbfc.chit_value",
+      "name": "Chit value",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "chit amount",
+          "chit value",
+          "sala"
+        ],
+        "ta_latn": [
+          "chit thogai"
+        ],
+        "te_latn": [
+          "chit paata"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.chit_subscription",
+      "name": "Monthly subscription",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "instalment",
+          "kist",
+          "subscription"
+        ],
+        "hi_latn": [
+          "kist",
+          "bhishi hapta"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.chit_ticket_no",
+      "name": "Chit ticket / group no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ticket no",
+          "group",
+          "member no"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.auction_discount",
+      "name": "Auction bid discount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bid",
+          "discount",
+          "kasar"
+        ]
+      },
+      "validation": "<= statutory max discount % of chit value (Chit Funds Act — verify cap)"
+    },
+    {
+      "id": "fld.financial_services_nbfc.currency_code",
+      "name": "Foreign currency",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "currency",
+          "FCY"
+        ]
+      },
+      "examples": [
+        "USD",
+        "AED",
+        "EUR"
+      ]
+    },
+    {
+      "id": "fld.financial_services_nbfc.fcy_units",
+      "name": "Foreign currency units",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "units",
+          "amount FCY"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.exchange_rate",
+      "name": "Buy/sell rate",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rate",
+          "exchange rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.rbi_reference_rate",
+      "name": "RBI / FBIL reference rate",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "reference rate",
+          "RBI rate",
+          "FBIL"
+        ]
+      },
+      "validation": "used for Rule 32(2)(a) value"
+    },
+    {
+      "id": "fld.financial_services_nbfc.isin",
+      "name": "ISIN / scrip / contract",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ISIN",
+          "scrip",
+          "symbol",
+          "contract"
+        ]
+      },
+      "examples": [
+        "INE002A01018"
+      ]
+    },
+    {
+      "id": "fld.financial_services_nbfc.trade_side",
+      "name": "Buy / sell",
+      "type": "enum",
+      "enum": [
+        "buy",
+        "sell"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "B/S",
+          "side"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.trade_qty",
+      "name": "Trade quantity",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "qty",
+          "shares",
+          "lots"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.trade_price",
+      "name": "Trade price",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "price",
+          "WAP",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.exchange_segment",
+      "name": "Exchange / segment",
+      "type": "enum",
+      "enum": [
+        "NSE_CM",
+        "BSE_CM",
+        "NSE_FO",
+        "BSE_FO",
+        "MCX",
+        "NCDEX",
+        "NSE_CDS"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "exchange",
+          "segment"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.sum_insured",
+      "name": "Sum insured / IDV",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SI",
+          "IDV",
+          "cover"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.policy_type",
+      "name": "Policy type",
+      "type": "enum",
+      "enum": [
+        "individual_life",
+        "individual_health",
+        "family_floater",
+        "group_life",
+        "group_health",
+        "motor_od",
+        "motor_tp",
+        "fire",
+        "marine",
+        "travel",
+        "credit_life_group"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "plan type"
+        ]
+      },
+      "validation": "individual life/health exempt from 22 Sep 2025; group 18%"
+    },
+    {
+      "id": "fld.financial_services_nbfc.card_network",
+      "name": "Card / payment network",
+      "type": "enum",
+      "enum": [
+        "rupay_debit",
+        "upi_p2m",
+        "visa_debit",
+        "mastercard_debit",
+        "credit_card",
+        "amex",
+        "netbanking",
+        "wallet"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "network",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "fld.financial_services_nbfc.mdr_pct",
+      "name": "MDR %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MDR",
+          "discount rate",
+          "TDR"
+        ]
+      },
+      "validation": "0 for RuPay debit & BHIM-UPI P2M (PSS Act s.10A / IT s.269SU)"
+    },
+    {
+      "id": "fld.financial_services_nbfc.txn_amount",
+      "name": "Transaction amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "txn value"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.financial_services_nbfc.loan_interest",
+      "name": "Interest on loan",
+      "kind": "base_value",
+      "description": "Interest on EMI/term/demand loans by banks, NBFCs, HFCs, MFIs, coop societies.",
+      "aliases": {
+        "en": [
+          "interest",
+          "ROI",
+          "interest component",
+          "int"
+        ],
+        "hi": [
+          "ब्याज"
+        ],
+        "hi_latn": [
+          "byaj",
+          "vyaj",
+          "sood"
+        ],
+        "gu_latn": [
+          "vyaj"
+        ],
+        "mr_latn": [
+          "vyaj"
+        ],
+        "ta_latn": [
+          "vatti"
+        ],
+        "te_latn": [
+          "vaddi"
+        ],
+        "kn_latn": [
+          "baddi"
+        ],
+        "bn_latn": [
+          "sud"
+        ],
+        "ml_latn": [
+          "palisa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "interest",
+          "int.",
+          "roi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula",
+          "calc.percent_of_base"
+        ],
+        "basis": "fld.financial_services_nbfc.outstanding_principal",
+        "formula": "outstanding_principal * ROI/100 * days/365 (daily reducing) | EMI split",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Notification 12/2017-CT(R) entry 27: interest/discount on loans, advances, deposits exempt (credit-card interest excluded).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Business borrowers deduct 194A TDS (10%) on interest paid to NBFCs (banks exempt) — it_2025 s.393 (verify)."
+      ]
+    },
+    {
+      "id": "chg.financial_services_nbfc.broken_period_interest",
+      "name": "Broken-period / pre-EMI interest",
+      "kind": "base_value",
+      "description": "Interest from disbursal to first EMI cycle date; deducted upfront or added to first EMI.",
+      "aliases": {
+        "en": [
+          "broken period interest",
+          "BPI",
+          "pre-EMI interest",
+          "gap interest"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "broken period",
+          "bpi",
+          "pre-emi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "principal * ROI/100 * gap_days/365",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Notification 12/2017-CT(R) entry 27: interest/discount on loans, advances, deposits exempt (credit-card interest excluded).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.penal_interest_legacy",
+      "name": "Additional / overdue interest on delayed EMI",
+      "kind": "base_value",
+      "description": "Interest on overdue instalments; RBI penal charges framework (from 1 Jan 2024) requires 'penal charges' not added to the rate for new loans.",
+      "aliases": {
+        "en": [
+          "overdue interest",
+          "additional interest",
+          "penal interest",
+          "default interest"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "overdue interest",
+          "penal interest",
+          "additional interest"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "overdue_amount * rate/100 * days/365",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Circular 102/21/2019-GST: additional interest on delayed EMI is exempt as interest; fixed late fee is not. RBI 'Fair Lending Practice – Penal Charges in Loan Accounts' (Aug 2023) — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.processing_fee",
+      "name": "Loan processing fee",
+      "kind": "charge",
+      "description": "Upfront fee for appraisal/processing, % of loan with min/max; deducted from disbursal.",
+      "aliases": {
+        "en": [
+          "processing fee",
+          "PF",
+          "processing charges",
+          "admin fee",
+          "upfront fee"
+        ],
+        "hi_latn": [
+          "processing fees",
+          "file charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "processing fee",
+          "processing charge",
+          "pf",
+          "admin fee"
+        ],
+        "co_occurs_with": [
+          "chg.emi_processing_fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "basis": "fld.financial_services_nbfc.sanctioned_amount",
+        "formula": "max(min_fee, sanctioned * pf_pct/100) capped at max_fee",
+        "typical_range": {
+          "pct": [
+            0.5,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.login_fee",
+      "name": "Login / application fee",
+      "kind": "charge",
+      "description": "Non-refundable fee at application (LAP/home loans), adjusted in processing fee.",
+      "aliases": {
+        "en": [
+          "login fee",
+          "application fee",
+          "file login charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "login fee",
+          "application fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat (₹1,000-10,000)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.documentation_charges",
+      "name": "Documentation charges",
+      "kind": "charge",
+      "description": "Agreement/document preparation fee.",
+      "aliases": {
+        "en": [
+          "documentation charges",
+          "doc charges",
+          "documentation fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "documentation",
+          "doc charges"
+        ],
+        "co_occurs_with": [
+          "chg.documentation_fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.valuation_legal_fee",
+      "name": "Valuation / technical / legal verification fee",
+      "kind": "charge",
+      "description": "Property valuation, legal title search, technical inspection (LAP/home loan).",
+      "aliases": {
+        "en": [
+          "valuation fee",
+          "technical fee",
+          "legal fee",
+          "title search",
+          "vetting charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "valuation",
+          "technical",
+          "legal verification",
+          "title search"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.actuals"
+        ],
+        "formula": "flat or actual empanelled-valuer cost",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "notes": "If valuer invoices borrower directly, lender is not supplier.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.stamp_duty_loan",
+      "name": "Stamp duty on loan agreement / MoD",
+      "kind": "reimbursement",
+      "description": "State stamp duty on loan agreement, hypothecation, mortgage by deposit of title deeds; collected from borrower and paid to state.",
+      "aliases": {
+        "en": [
+          "stamp duty",
+          "e-stamp",
+          "franking"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stamp duty",
+          "e-stamp",
+          "franking"
+        ],
+        "co_occurs_with": [
+          "chg.stamp_duty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.percent_of_base"
+        ],
+        "formula": "state rate * loan amount (often capped)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Pure agent (Rule 33) — excluded from value. Rates vary by state (e.g., MoD in Maharashtra 0.3% capped) — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.cersai_charges",
+      "name": "CERSAI registration charges",
+      "kind": "reimbursement",
+      "description": "Fee for registering security interest on CERSAI, recovered from borrower.",
+      "aliases": {
+        "en": [
+          "CERSAI",
+          "CERSAI charges",
+          "security interest registration"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cersai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "per registration (₹50/₹100 + GST by CERSAI)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "notes": "Many lenders recover with GST as their own charge; pure-agent treatment possible if conditions met. Verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.nach_mandate_charges",
+      "name": "NACH / e-mandate / repayment swap charges",
+      "kind": "charge",
+      "description": "Mandate registration, swap of repayment instrument, PDC swap.",
+      "aliases": {
+        "en": [
+          "NACH charges",
+          "mandate charges",
+          "swap charges",
+          "ECS charges",
+          "PDC swap"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "nach",
+          "mandate",
+          "swap",
+          "ecs"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per event",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.emi_bounce_charge",
+      "name": "EMI / cheque / NACH bounce charges",
+      "kind": "charge",
+      "description": "Flat fee per dishonoured EMI instrument (₹350-750).",
+      "aliases": {
+        "en": [
+          "bounce charges",
+          "cheque return charges",
+          "dishonour charges",
+          "NACH return",
+          "ECS bounce"
+        ],
+        "hi_latn": [
+          "bounce charge",
+          "cheque wapas"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bounce",
+          "dishonour",
+          "return charges",
+          "nach return"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "basis": "fld.financial_services_nbfc.bounce_count",
+        "formula": "flat per bounce",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "rate_pct": 18,
+        "notes": "CBIC Circular 178/10/2022-GST: fine/penalty for cheque dishonour is not consideration → no GST; Dec 2024 clarification that RBI-framework penal charges by REs are not taxable (verify circular no.). Many lenders still levy 18% — flag.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.penal_charges",
+      "name": "Penal charges (RBI framework)",
+      "kind": "charge",
+      "description": "Flat penal charge for non-compliance of loan terms (delay, covenant breach) — not capitalised, no interest on it.",
+      "aliases": {
+        "en": [
+          "penal charges",
+          "late payment charges",
+          "LPC",
+          "default charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "penal charge",
+          "late payment charge",
+          "lpc"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "per KFS schedule; reasonable & proportionate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "rate_pct": 18,
+        "notes": "GST Council 55th meeting recommended no GST on penal charges levied by RBI-regulated entities; CBIC circular (Dec 2024/Jan 2025 — verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.foreclosure_charges",
+      "name": "Foreclosure / pre-closure charges",
+      "kind": "charge",
+      "description": "Fee on full prepayment (2-5% of outstanding) — prohibited on floating-rate loans to individuals (non-business) and, under RBI 2025 directions, many MSE loans sanctioned from 1 Jan 2026 (verify).",
+      "aliases": {
+        "en": [
+          "foreclosure charges",
+          "pre-closure",
+          "prepayment penalty",
+          "FC charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "foreclosure",
+          "pre-closure",
+          "preclosure",
+          "prepayment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "basis": "fld.financial_services_nbfc.outstanding_principal",
+        "formula": "outstanding_principal * fc_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "notes": "Most lenders charge 18%; Circular 178/10/2022 discussion and rulings differ — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.part_prepayment_charges",
+      "name": "Part-prepayment charges",
+      "kind": "charge",
+      "description": "Fee on part prepayment above free limit.",
+      "aliases": {
+        "en": [
+          "part prepayment",
+          "part payment charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "part prepayment",
+          "part payment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "prepaid_amount * pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.statement_noc_charges",
+      "name": "Statement / duplicate NOC / document retrieval charges",
+      "kind": "charge",
+      "description": "Duplicate statement, amortisation schedule, NOC, list of documents, original document retrieval.",
+      "aliases": {
+        "en": [
+          "statement charges",
+          "duplicate NOC",
+          "foreclosure letter",
+          "document retrieval",
+          "SOA charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "statement charge",
+          "noc",
+          "document retrieval",
+          "duplicate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per request",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.repossession_collection",
+      "name": "Repossession / collection / legal charges",
+      "kind": "charge",
+      "description": "Recovery costs debited to borrower (repossession agency, legal notice, SARFAESI).",
+      "aliases": {
+        "en": [
+          "repossession charges",
+          "collection charges",
+          "legal charges",
+          "recovery charges",
+          "parking charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "repossession",
+          "collection charge",
+          "legal charge",
+          "recovery"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.flat"
+        ],
+        "formula": "actual cost recovered",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "notes": "Recovery agent services to banks/NBFCs are under RCM (lender pays). Debit to borrower — verify GST treatment.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.insurance_premium_crosssell",
+      "name": "Insurance premium funded / collected with loan",
+      "kind": "reimbursement",
+      "description": "Credit-life / health / asset insurance premium collected and remitted to insurer; often funded into loan.",
+      "aliases": {
+        "en": [
+          "insurance",
+          "credit shield",
+          "loan protection",
+          "insurance premium"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "insurance premium",
+          "credit shield",
+          "loan protect",
+          "life cover"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "premium as per insurer COI (incl. insurer's GST)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Lender is not supplier; insurer charges GST — 18% on group credit-life; individual life/health policies exempt from 22 Sep 2025.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.insurance_commission_corporate_agent",
+      "name": "Insurance commission earned (corporate agent / bank)",
+      "kind": "base_value",
+      "description": "Commission from insurer to bank/NBFC as corporate agent.",
+      "aliases": {
+        "en": [
+          "insurance commission",
+          "corporate agency commission",
+          "bancassurance fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "insurance commission",
+          "corporate agent",
+          "bancassurance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "premium * IRDAI commission % (EoM framework 2023)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "hsn_sac": "997161",
+        "itc": "available",
+        "notes": "RCM applies to services by insurance agents to insurers — whether corporate agents fall within it: verify; banks frequently pay forward charge.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.commission_agent"
+        ],
+        "scales": [],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.dsa_commission",
+      "name": "DSA / connector payout",
+      "kind": "base_value",
+      "description": "Commission paid by lender to direct selling agents/connectors.",
+      "aliases": {
+        "en": [
+          "DSA payout",
+          "connector fee",
+          "sourcing commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dsa",
+          "connector",
+          "payout"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "disbursed * payout_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "hsn_sac": "997119",
+        "itc": "available",
+        "notes": "RCM on DSA services (other than body corporate/firm/LLP) to banks/NBFCs; corporate DSAs forward charge. TDS 194H 2% (→ s.393).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.gold_appraisal_charge",
+      "name": "Gold appraisal / valuation charge",
+      "kind": "charge",
+      "description": "Fee for appraising pledged gold (purity/weight testing).",
+      "aliases": {
+        "en": [
+          "appraisal charges",
+          "valuation charges",
+          "assaying fee",
+          "touch testing"
+        ],
+        "ml_latn": [
+          "mathippu charge"
+        ],
+        "ta_latn": [
+          "mathippeedu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "appraisal",
+          "valuation charge",
+          "assay"
+        ],
+        "co_occurs_with": [
+          "fld.financial_services_nbfc.net_weight_g"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "flat per packet | pct of loan",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.gold_loan_interest_slab",
+      "name": "Gold loan interest (scheme slab / rebate)",
+      "kind": "base_value",
+      "description": "Scheme rates rising with tenure/LTV; rebate if paid monthly.",
+      "aliases": {
+        "en": [
+          "gold loan interest",
+          "scheme interest",
+          "interest rebate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gold loan",
+          "scheme",
+          "rebate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.formula"
+        ],
+        "basis": "fld.financial_services_nbfc.ltv_pct",
+        "formula": "principal * slab_rate(days, LTV)/100 * days/365 - rebate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Notification 12/2017-CT(R) entry 27: interest/discount on loans, advances, deposits exempt (credit-card interest excluded).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.gold_auction_sale",
+      "name": "Auction of pledged gold (default)",
+      "kind": "base_value",
+      "description": "Lender auctions ornaments after notice; surplus refunded to borrower, shortfall recovered.",
+      "aliases": {
+        "en": [
+          "auction",
+          "gold auction",
+          "public auction",
+          "auction proceeds"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "auction",
+          "auction notice",
+          "surplus"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "auction_price; surplus = price - (principal+interest+charges)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 3,
+        "hsn_sac": "7113",
+        "itc": "available",
+        "notes": "Sale of repossessed goods by lender is a supply of goods (3%). Rule 32(6) valuation for repossessed goods sold to unregistered buyers — applicability to pledged gold: verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.auction_notice_charges",
+      "name": "Auction notice / advertisement charges",
+      "kind": "charge",
+      "description": "Registered-post notices, newspaper ads recovered from borrower.",
+      "aliases": {
+        "en": [
+          "notice charges",
+          "auction notice",
+          "advertisement charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "notice charge",
+          "advertisement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual cost",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.mfi_processing_fee",
+      "name": "Microfinance processing fee",
+      "kind": "charge",
+      "description": "JLG/SHG loan processing fee (~1%).",
+      "aliases": {
+        "en": [
+          "processing fee",
+          "MFI fee",
+          "loan fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "processing fee",
+          "jlg",
+          "group loan"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "loan * 1%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "notes": "RBI MFI Directions 2022: pricing disclosed via fact sheet; no prepayment penalty on microfinance loans.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.credit_card_finance_charges",
+      "name": "Credit card finance charges / interest",
+      "kind": "base_value",
+      "description": "Interest on revolving balance (3-3.75% p.m.).",
+      "aliases": {
+        "en": [
+          "finance charges",
+          "interest",
+          "revolving interest"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "finance charge",
+          "revolving"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "avg_daily_balance * monthly_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "notes": "Credit-card interest is excluded from the interest exemption → 18%.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.credit_card_fees",
+      "name": "Credit card fees (annual, late, cash advance, over-limit, forex markup)",
+      "kind": "charge",
+      "description": "Card fee schedule items.",
+      "aliases": {
+        "en": [
+          "annual fee",
+          "late payment fee",
+          "cash advance fee",
+          "over limit fee",
+          "forex markup",
+          "fuel surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "annual fee",
+          "late fee",
+          "cash advance",
+          "overlimit",
+          "markup"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base",
+          "calc.slab"
+        ],
+        "formula": "per schedule (late fee by balance slab)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.chit_subscription",
+      "name": "Chit subscription (instalment)",
+      "kind": "payment",
+      "description": "Member's periodic contribution — not consideration for a service.",
+      "aliases": {
+        "en": [
+          "subscription",
+          "instalment",
+          "kist",
+          "chit amount"
+        ],
+        "hi_latn": [
+          "kist",
+          "bishi",
+          "bhishi"
+        ],
+        "ta_latn": [
+          "chit kattu"
+        ],
+        "te_latn": [
+          "chit kattu"
+        ],
+        "ml_latn": [
+          "kuri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "subscription",
+          "instalment",
+          "kist"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "basis": "fld.financial_services_nbfc.chit_subscription",
+        "formula": "chit_value / members - dividend",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Cash / Bank / Receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.chit_foreman_commission",
+      "name": "Foreman's commission",
+      "kind": "base_value",
+      "description": "Commission retained by foreman from the prize/discount each instalment; Chit Funds Act cap raised to 7% by 2019 amendment.",
+      "aliases": {
+        "en": [
+          "foreman commission",
+          "commission",
+          "company commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "foreman",
+          "commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "basis": "fld.financial_services_nbfc.chit_value",
+        "formula": "chit_value * commission_pct/100 (<= 7%)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997119",
+        "itc": "available",
+        "notes": "Pre-22 Sep 2025: 12%. Post GST 2.0 rate for chit fund services — verify (18% assumed). ITC position under old 12% entry was restricted.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.chit_dividend",
+      "name": "Dividend (share of discount)",
+      "kind": "informational",
+      "description": "Discount less foreman commission, distributed equally to members; reduces next subscription.",
+      "aliases": {
+        "en": [
+          "dividend",
+          "labham",
+          "share of discount"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dividend",
+          "share of discount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "(auction_discount - foreman_commission) / members",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Memo (no ledger)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.chit_prize_amount",
+      "name": "Prize amount (to winning bidder)",
+      "kind": "payment",
+      "description": "Chit value less bid discount paid to auction winner (against security).",
+      "aliases": {
+        "en": [
+          "prize amount",
+          "prized money",
+          "bid amount payable"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "prize amount",
+          "prized"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "basis": "fld.financial_services_nbfc.auction_discount",
+        "formula": "chit_value - auction_discount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Cash / Bank / Receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.forex_exchange_value",
+      "name": "Money-changing — value of supply (Rule 32(2))",
+      "kind": "base_value",
+      "description": "Taxable value of currency exchange: (a) |rate - RBI ref rate| × units; or (b) optional slab: 1% of gross up to ₹1 L (min ₹250); ₹1,000 + 0.5% of amount over ₹1 L up to ₹10 L; ₹5,000 + 0.1% over ₹10 L, max ₹60,000.",
+      "aliases": {
+        "en": [
+          "exchange",
+          "currency exchange",
+          "money changing",
+          "forex"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "forex",
+          "currency",
+          "money changer",
+          "rbi reference"
+        ],
+        "co_occurs_with": [
+          "fld.financial_services_nbfc.currency_code",
+          "fld.financial_services_nbfc.fcy_units"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula",
+          "calc.slab"
+        ],
+        "basis": "fld.financial_services_nbfc.rbi_reference_rate",
+        "formula": "(a) abs(rate - ref_rate) * units | (b) slab on gross INR",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997157",
+        "itc": "available",
+        "notes": "CGST Rule 32(2); where RBI ref rate unavailable under (a), 1% of gross INR. Option (b) once chosen applies for the FY.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.forex_card_fees",
+      "name": "Forex card issuance / reload / remittance fee",
+      "kind": "charge",
+      "description": "Card issue, reload, wire-transfer, SWIFT fees.",
+      "aliases": {
+        "en": [
+          "card issuance fee",
+          "reload fee",
+          "remittance charges",
+          "SWIFT charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "issuance",
+          "reload",
+          "swift",
+          "remittance fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997157",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.lrs_tcs",
+      "name": "TCS on LRS remittance / forex purchase",
+      "kind": "tax_withholding",
+      "description": "TCS on foreign remittance under LRS above threshold (education/medical lower rates); 206C(1G) → s.394.",
+      "aliases": {
+        "en": [
+          "TCS",
+          "TCS on LRS",
+          "tax collected at source"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tcs",
+          "lrs"
+        ],
+        "co_occurs_with": [
+          "chg.tcs_income_tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "(remittance - ₹10 L threshold) * rate (20% general; 5% education/medical; nil for education loan)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 206C(1G); it_2025: 394 Table (verify sl. no.). Rates/threshold per Finance Act 2025; Budget 2026-27 changes — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes / TDS receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.brokerage",
+      "name": "Brokerage",
+      "kind": "base_value",
+      "description": "Broker's fee per trade: % of turnover or flat per order (discount brokers ₹20/order; delivery often ₹0).",
+      "aliases": {
+        "en": [
+          "brokerage",
+          "brok",
+          "commission"
+        ],
+        "gu_latn": [
+          "dalali"
+        ],
+        "hi_latn": [
+          "dalali"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "brokerage",
+          "brok."
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "basis": "fld.financial_services_nbfc.trade_price",
+        "formula": "min(turnover * brok_pct/100, flat_cap) per order",
+        "typical_range": {
+          "pct_delivery_fullservice": [
+            0.1,
+            0.5
+          ],
+          "INR_per_order_discount": [
+            0,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997152",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.exchange_txn_charges",
+      "name": "Exchange transaction charges",
+      "kind": "charge",
+      "description": "Exchange fee passed through by broker; uniform flat rates per segment since 1 Oct 2024 (e.g., NSE cash ~0.00297% — verify).",
+      "aliases": {
+        "en": [
+          "exchange transaction charges",
+          "ETC",
+          "txn charges",
+          "turnover charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "exchange transaction",
+          "txn charges",
+          "turnover charges"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "turnover * etc_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "997152",
+        "itc": "available",
+        "notes": "Included in GST base by brokers.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.sebi_turnover_fee",
+      "name": "SEBI turnover fee",
+      "kind": "charge",
+      "description": "₹10 per crore of turnover (0.0001%).",
+      "aliases": {
+        "en": [
+          "SEBI fee",
+          "SEBI turnover fees"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sebi fee",
+          "sebi turnover"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "turnover * 10 / 1e7",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "997152",
+        "itc": "available",
+        "notes": "GST charged on it by brokers.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.ipft_clearing_charges",
+      "name": "IPFT / clearing charges",
+      "kind": "charge",
+      "description": "Investor Protection Fund Trust charge (₹10/crore NSE) and clearing member charges.",
+      "aliases": {
+        "en": [
+          "IPFT",
+          "clearing charges",
+          "investor protection"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ipft",
+          "clearing charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "turnover * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "997152",
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.stt",
+      "name": "Securities Transaction Tax (STT) / CTT",
+      "kind": "tax",
+      "description": "Central levy on securities trades: delivery 0.1% buy & sell; intraday 0.025% sell; options 0.1% of premium sell; futures 0.02% sell (rates per Finance (No.2) Act 2024; Budget 2026-27 changes — verify). CTT 0.01% on non-agri commodity futures.",
+      "aliases": {
+        "en": [
+          "STT",
+          "securities transaction tax",
+          "CTT"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stt",
+          "ctt",
+          "securities transaction tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "basis": "fld.financial_services_nbfc.exchange_segment",
+        "formula": "turnover * stt_rate(segment, side)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Not part of GST base.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes (output)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.stamp_duty_securities",
+      "name": "Stamp duty on securities (buyer)",
+      "kind": "tax",
+      "description": "Collected centrally by exchanges since 1 Jul 2020: delivery 0.015%, intraday & futures 0.002%/0.003%, options 0.003% of premium — buyer only.",
+      "aliases": {
+        "en": [
+          "stamp duty",
+          "stamp charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stamp duty"
+        ],
+        "co_occurs_with": [
+          "chg.stamp_duty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "buy_turnover * stamp_rate(segment)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Indian Stamp Act as amended 2019/2020 — rates verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes (output)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.dp_charges",
+      "name": "DP charges (demat debit on sell)",
+      "kind": "charge",
+      "description": "Depository participant charge per scrip sold (CDSL/NSDL fee + DP fee).",
+      "aliases": {
+        "en": [
+          "DP charges",
+          "demat charges",
+          "depository charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dp charge",
+          "demat"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per ISIN per sell day",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997154",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.delayed_payment_charges_broker",
+      "name": "Delayed payment / MTF interest (broker)",
+      "kind": "charge",
+      "description": "Interest on debit balance / margin trading funding (12-18% p.a.).",
+      "aliases": {
+        "en": [
+          "DPC",
+          "delayed payment charges",
+          "MTF interest",
+          "interest on debit balance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dpc",
+          "delayed payment",
+          "mtf"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "debit_balance * rate/100 * days/365",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997152",
+        "itc": "available",
+        "notes": "Brokers generally charge GST treating it as charge, not interest on loan — MTF interest exemption view possible. Verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.call_trade_squareoff",
+      "name": "Call & trade / auto square-off charges",
+      "kind": "charge",
+      "description": "Dealer-assisted order, RMS auto square-off fees.",
+      "aliases": {
+        "en": [
+          "call and trade",
+          "auto square off",
+          "RMS square off"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "call & trade",
+          "square off",
+          "call and trade"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per order (₹20-50)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997152",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.mf_distributor_commission",
+      "name": "Mutual fund distributor commission (trail / upfront)",
+      "kind": "base_value",
+      "description": "Trail commission from AMC to ARN holder.",
+      "aliases": {
+        "en": [
+          "trail commission",
+          "brokerage from AMC",
+          "MFD commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "trail",
+          "arn",
+          "amc commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "AUM * trail_pct/100 / 12 per month",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997152",
+        "itc": "available",
+        "notes": "Forward charge (distributor pays if registered; below ₹20 L exempt from registration). No RCM for MF distributors. TDS 194H 2% by AMC (→ s.393).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.commission_agent"
+        ],
+        "scales": [],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.insurance_agent_commission",
+      "name": "Insurance agent commission",
+      "kind": "base_value",
+      "description": "Commission to individual agents (POSP/agent) from insurer.",
+      "aliases": {
+        "en": [
+          "agent commission",
+          "insurance commission",
+          "POSP payout"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "agent commission",
+          "posp"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "premium * commission %",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "hsn_sac": "997161",
+        "itc": "available",
+        "notes": "RCM — insurer pays GST on services of insurance agents (Notification 13/2017-CT(R)). Agent's statement shows no GST. TDS 194D (→ s.393, verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.commission_agent"
+        ],
+        "scales": [],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.insurance_broker_fee",
+      "name": "Insurance broker remuneration",
+      "kind": "base_value",
+      "description": "IRDAI-licensed broker's remuneration from insurer.",
+      "aliases": {
+        "en": [
+          "broker remuneration",
+          "brokerage",
+          "reward"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "broker remuneration",
+          "insurance broker"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "premium * %",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997161",
+        "itc": "available",
+        "notes": "Forward charge (brokers not under agent RCM).",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.premium_individual_life_health",
+      "name": "Premium — individual life / health insurance",
+      "kind": "base_value",
+      "description": "Individual life (term, endowment, ULIP), individual health, family floater, senior citizen policies and their reinsurance.",
+      "aliases": {
+        "en": [
+          "premium",
+          "term plan",
+          "health policy",
+          "mediclaim",
+          "family floater"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "premium",
+          "term",
+          "mediclaim",
+          "health insurance",
+          "family floater"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "basis": "fld.financial_services_nbfc.policy_type",
+        "formula": "premium per insurer table",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Exempt from 22 Sep 2025 (GST 2.0). Insurer loses ITC on related inputs.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.premium_general_insurance",
+      "name": "Premium — general / group insurance",
+      "kind": "base_value",
+      "description": "Motor OD, fire, marine, travel, group health/life, commercial lines.",
+      "aliases": {
+        "en": [
+          "premium",
+          "OD premium",
+          "fire premium",
+          "group mediclaim",
+          "travel insurance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "premium",
+          "own damage",
+          "fire",
+          "marine",
+          "group health"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "basis": "fld.financial_services_nbfc.sum_insured",
+        "formula": "sum_insured * rate - discounts (NCB)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997136",
+        "itc": "available",
+        "notes": "Group policies remain 18% (verify any GST 2.0 change).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.premium_motor_tp",
+      "name": "Premium — motor third-party liability",
+      "kind": "base_value",
+      "description": "IRDAI-notified TP premium by vehicle class.",
+      "aliases": {
+        "en": [
+          "TP premium",
+          "third party",
+          "liability premium",
+          "Act only"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "third party",
+          "tp premium",
+          "liability"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "IRDAI TP table[cc/kW, vehicle type]",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997133",
+        "itc": "available",
+        "notes": "TP for goods carriages had a concessional rate (12% pre-GST 2.0) — now 5%? verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.ncb_discount",
+      "name": "No-claim bonus (NCB) discount",
+      "kind": "discount",
+      "description": "20-50% discount on OD premium for claim-free years.",
+      "aliases": {
+        "en": [
+          "NCB",
+          "no claim bonus"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ncb",
+          "no claim"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "od_premium * ncb_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.bank_account_charges",
+      "name": "Bank account / service charges",
+      "kind": "charge",
+      "description": "Non-maintenance of minimum balance, cheque book, DD/PO commission, SMS alerts, IMPS, debit-card annual fee, locker rent, cash handling.",
+      "aliases": {
+        "en": [
+          "service charges",
+          "MAB charges",
+          "min balance charges",
+          "cheque book charges",
+          "SMS charges",
+          "locker rent",
+          "debit card fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "service charge",
+          "mab",
+          "min bal",
+          "chq book",
+          "sms chg",
+          "locker rent",
+          "dc fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.slab"
+        ],
+        "formula": "per bank tariff",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997112",
+        "itc": "available",
+        "notes": "Banks levy 18%; free services to customers maintaining balance are not taxed (CBIC clarification — verify).",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.atm_interchange_fee",
+      "name": "ATM transaction charges beyond free limit",
+      "kind": "charge",
+      "description": "Per transaction beyond free ATM uses (₹23 max from 1 May 2025 per RBI).",
+      "aliases": {
+        "en": [
+          "ATM charges",
+          "ATM txn fee",
+          "interchange"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "atm",
+          "atm charges"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "excess_txns * ₹23 + GST",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997112",
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.mdr",
+      "name": "Merchant discount rate (MDR) — PA / acquirer",
+      "kind": "deduction",
+      "description": "Fee deducted from merchant settlement for card/wallet/netbanking; zero on RuPay debit & BHIM-UPI P2M.",
+      "aliases": {
+        "en": [
+          "MDR",
+          "TDR",
+          "discount rate",
+          "PG charges",
+          "gateway fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mdr",
+          "tdr",
+          "pg charges",
+          "gateway fee"
+        ],
+        "co_occurs_with": [
+          "fld.financial_services_nbfc.card_network"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "basis": "fld.financial_services_nbfc.mdr_pct",
+        "formula": "txn_amount * mdr_pct/100 (+18% GST); 0 for RuPay debit/UPI P2M",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997158",
+        "itc": "available",
+        "notes": "Zero MDR mandate: PSS Act s.10A / IT Act s.269SU (from 1 Jan 2020). Acquiring-bank exemption for settlement ≤ ₹2,000 per card txn (entry 34) — applicability to PAs debated — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.pawn_interest",
+      "name": "Pawnbroker interest (per month)",
+      "kind": "base_value",
+      "description": "Interest on pledge, usually per month with part-month counted as full month or min 15 days; capped by state Money-Lenders/Pawnbrokers Acts.",
+      "aliases": {
+        "en": [
+          "vatti",
+          "byaj",
+          "interest per month",
+          "pawn interest"
+        ],
+        "ta_latn": [
+          "vatti",
+          "adagu"
+        ],
+        "hi_latn": [
+          "byaj",
+          "girvi"
+        ],
+        "gu_latn": [
+          "vyaj",
+          "girvi"
+        ],
+        "mwr_latn": [
+          "byaj",
+          "girvi"
+        ],
+        "te_latn": [
+          "vaddi",
+          "kuduva"
+        ],
+        "kn_latn": [
+          "baddi",
+          "adavu"
+        ],
+        "ml_latn": [
+          "palisa",
+          "panayam"
+        ],
+        "mr_latn": [
+          "vyaj",
+          "gahan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "vatti",
+          "byaj",
+          "per month",
+          "pawn"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula",
+          "calc.slab"
+        ],
+        "formula": "loan * monthly_rate * months (part month rounding per state rules)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Notification 12/2017-CT(R) entry 27: interest/discount on loans, advances, deposits exempt (credit-card interest excluded). Interest caps notified by state govts — verify current caps.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.pawn_ticket_charges",
+      "name": "Pawn ticket / form charges",
+      "kind": "charge",
+      "description": "Small fee for pawn ticket/packet.",
+      "aliases": {
+        "en": [
+          "ticket charges",
+          "form charges",
+          "packet charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ticket",
+          "packet charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat (₹5-50)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "notes": "State Acts often prohibit charges beyond permitted interest — verify; nano pawnbrokers are unregistered for GST.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [],
+        "scales": [
+          "scale.nano"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.coop_share_capital",
+      "name": "Co-operative society share capital / thrift deposit",
+      "kind": "deposit",
+      "description": "Share money and compulsory thrift deposits of members.",
+      "aliases": {
+        "en": [
+          "share capital",
+          "share money",
+          "thrift deposit",
+          "compulsory deposit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "share capital",
+          "thrift",
+          "share money"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per bye-laws",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Capital contribution — not a supply.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Deposits received (liability)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.coop_admission_fee",
+      "name": "Co-operative admission / membership fee",
+      "kind": "charge",
+      "description": "Entrance/admission fee and service charges to members.",
+      "aliases": {
+        "en": [
+          "admission fee",
+          "entrance fee",
+          "membership fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "admission fee",
+          "entrance fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997119",
+        "itc": "available",
+        "notes": "Post sec 7(1)(aa) (retrospective from 1 Jul 2017), services by a society to members are supply; small societies below threshold unregistered. Verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.financial_services_nbfc.loan_disbursal_deduction_summary",
+      "name": "Upfront deductions from disbursal",
+      "kind": "deduction",
+      "description": "Processing fee + GST, documentation, insurance, stamp duty, BPI deducted before crediting borrower.",
+      "aliases": {
+        "en": [
+          "deductions",
+          "net disbursal",
+          "less charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "net disbursal",
+          "deductions"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "basis": "fld.financial_services_nbfc.disbursed_amount",
+        "formula": "sanctioned - (PF+GST) - doc - insurance - stamp - BPI",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.emi_processing_fee",
+    "chg.documentation_fee",
+    "chg.stamp_duty",
+    "chg.late_payment_interest",
+    "chg.bank_charges",
+    "chg.card_surcharge",
+    "chg.brokerage_commission",
+    "chg.reimbursement_pure_agent",
+    "chg.convenience_fee",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.utgst",
+    "chg.tds_income_tax",
+    "chg.tcs_income_tax",
+    "chg.round_off",
+    "chg.previous_balance"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "EMI",
+      "formula": "r = ROI/1200; EMI = P*r*(1+r)^n / ((1+r)^n - 1)",
+      "output": "emi"
+    },
+    {
+      "step": 2,
+      "name": "Amortisation",
+      "formula": "interest_k = outstanding_{k-1} * r; principal_k = EMI - interest_k; outstanding_k = outstanding_{k-1} - principal_k",
+      "output": "schedule"
+    },
+    {
+      "step": 3,
+      "name": "Upfront fees & GST",
+      "formula": "PF = clamp(P*pf%, min, max); GST 18% on PF, documentation, valuation; stamp duty/CERSAI as pass-through",
+      "output": "upfront_charges"
+    },
+    {
+      "step": 4,
+      "name": "Net disbursal",
+      "formula": "P - PF - GST - doc - insurance - stamp - BPI(if deducted)",
+      "output": "net_disbursal"
+    },
+    {
+      "step": 5,
+      "name": "APR (KFS)",
+      "formula": "IRR of cash flows: +net_disbursal at t0, -EMI each month → APR = monthly IRR * 12",
+      "output": "apr"
+    },
+    {
+      "step": 6,
+      "name": "Gold loan eligibility",
+      "formula": "net_weight_g * rate_per_gram(purity) * LTV%",
+      "output": "max_loan"
+    },
+    {
+      "step": 7,
+      "name": "Forex taxable value",
+      "formula": "Rule 32(2)(a): |rate - RBI_ref| * units; or (b): gross≤1L → max(1%,₹250); 1L-10L → 1000 + 0.5%*(gross-1L); >10L → min(5000 + 0.1%*(gross-10L), 60000); GST 18%",
+      "output": "forex_gst"
+    },
+    {
+      "step": 8,
+      "name": "Contract note",
+      "formula": "per trade: brokerage; ETC = turnover*rate; SEBI = turnover*1e-6; STT by segment/side; stamp on buy; GST 18% on (brokerage + ETC + SEBI + IPFT + clearing); net obligation = buy value - sell value + all charges",
+      "output": "net_obligation"
+    },
+    {
+      "step": 9,
+      "name": "Chit auction",
+      "formula": "dividend_per_member = (discount - foreman_commission)/members; net subscription = chit_value/members - dividend; prize = chit_value - discount; GST on foreman_commission",
+      "output": "chit_month"
+    },
+    {
+      "step": 10,
+      "name": "Insurance premium",
+      "formula": "(OD - NCB) + TP + PA + add-ons; GST 18% (general) / nil (individual life/health)",
+      "output": "premium_total"
+    },
+    {
+      "step": 11,
+      "name": "PA settlement",
+      "formula": "net = gross - sum(MDR) - 18% GST on MDR - refunds - chargebacks",
+      "output": "settlement"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.statement_of_account",
+      "when": "loan SOA/repayment schedule, broker ledger, chit passbook, PA settlement",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "fees (processing, brokerage, MDR); bank charges (consolidated monthly invoice allowed for banks/NBFCs — Rule 54(2))",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "EMI/premium receipt; advance fees",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.insurance_policy",
+      "when": "policy schedule with premium breakup",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.cash_receipt",
+      "when": "pawnbroker/MFI collection receipts",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "pawnbroker/money-lender registers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "insurer self-invoices for agent commission under RCM; lender for DSA RCM",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "194A on NBFC interest, 194H/194D on commission",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tcs_certificate",
+      "when": "LRS TCS",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "fee reversals, chargebacks",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.hundi",
+      "when": "traditional indigenous credit instrument (rare)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "additional charges after invoice",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "fees intra-state",
+      "notes": "Financial institutions often centralise and use IGST based on recipient location"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "fees intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state recipient; broker/insurer national billing",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "insurance agent commission, DSA (non-corporate), recovery agents, business facilitators/correspondents to banks",
+      "notes": "Recipient (insurer/bank/NBFC) pays"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194A on interest to NBFCs (banks exempt), 194H commission, 194D insurance commission, 194A on deposits",
+      "notes": "it_1961 → it_2025 s.393 (verify sl. no.)"
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "LRS remittance/forex card loads beyond threshold",
+      "notes": "206C(1G) → s.394"
+    },
+    {
+      "tax": "tax.state.stamp_duty",
+      "when": "loan agreements/mortgage; securities stamp via exchanges",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.financial_services_nbfc.kfs",
+      "name": "Key Fact Statement (KFS) & APR",
+      "applies_when": "all retail and MSME term loans by REs from 1 Oct 2024",
+      "detail": "Standard KFS with APR, fee schedule; charges not in KFS cannot be levied without consent.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.financial_services_nbfc.penal_charges",
+      "name": "RBI penal charges framework",
+      "applies_when": "loans by banks/NBFCs (new loans from 1 Jan 2024; existing from renewal / 1 Apr 2024)",
+      "detail": "Penal charges, not penal interest; no capitalisation; disclosed in KFS.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.financial_services_nbfc.prepayment_directions",
+      "name": "Pre-payment charge restrictions",
+      "applies_when": "floating-rate loans to individuals (non-business); RBI 2025 directions for loans sanctioned from 1 Jan 2026 (incl. MSE)",
+      "detail": "No foreclosure/prepayment charges in covered cases — verify scope.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.financial_services_nbfc.gold_loan_directions",
+      "name": "RBI gold loan norms",
+      "applies_when": "lending against gold",
+      "detail": "LTV cap 75% (tiered higher for small loans under 2025 directions — verify), valuation at 30-day average of IBJA 22K rate, auction notice and surplus refund within prescribed days.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.financial_services_nbfc.mfi_directions",
+      "name": "RBI Microfinance Directions 2022",
+      "applies_when": "collateral-free loans to households with income ≤ ₹3 L",
+      "detail": "Repayment ≤ 50% of household income; no prepayment penalty; pricing policy; fact sheet.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.financial_services_nbfc.chit_funds_act",
+      "name": "Chit Funds Act 1982 & state rules",
+      "applies_when": "chit business",
+      "detail": "Registration of each chit; security deposit by foreman; commission cap 7% (2019 amendment); max discount cap (verify); state registrar filings.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.financial_services_nbfc.sebi_contract_note",
+      "name": "SEBI contract note & charges disclosure",
+      "applies_when": "stock brokers",
+      "detail": "Contract note within 24 h; uniform exchange charges since 1 Oct 2024 must be passed on as-is ('true to label').",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.financial_services_nbfc.ffmc_rules",
+      "name": "FEMA / RBI Master Direction for money changing",
+      "applies_when": "FFMC / AD Cat-II",
+      "detail": "Encashment certificates, cash limits for foreign currency purchase, KYC/PAN.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.financial_services_nbfc.zero_mdr",
+      "name": "Zero MDR on RuPay debit & BHIM-UPI",
+      "applies_when": "merchant acquiring",
+      "detail": "PSS Act s.10A and IT Act s.269SU — no MDR on prescribed modes.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.financial_services_nbfc.pawnbroker_licence",
+      "name": "State Money-Lenders / Pawnbrokers licence",
+      "applies_when": "pawnbroking and private money-lending",
+      "detail": "Annual licence, registers, pawn tickets in prescribed form, interest caps, auction procedure.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.financial_services_nbfc.gst_consolidated_invoice",
+      "name": "Consolidated invoice for banks/NBFCs (Rule 54(2))",
+      "applies_when": "banking company / financial institution incl. NBFC",
+      "detail": "May issue tax invoice or any document in lieu (statement) — need not be serially numbered and may omit recipient address.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.financial_services_nbfc.itc_50pct",
+      "name": "50% ITC option (sec 17(4))",
+      "applies_when": "banks, FIs, NBFCs",
+      "detail": "May avail 50% of eligible ITC every month instead of Rule 42 apportionment.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Village pawnbroker / money-lender / bhishi organiser: pawn ticket book, khata, cash; interest per month (2-3% common in informal market, often above legal caps); no GST registration (interest exempt).",
+    "scale.micro": "Single-branch coop credit society, local chit company, small FFMC, sub-broker/MFD/insurance agent: passbooks, receipts, commission statements; GST only on fee income if over threshold.",
+    "scale.small": "Small NBFCs (base layer), regional gold-loan firms: loan software (LMS), consolidated fee invoices, CERSAI filings.",
+    "scale.medium": "Middle-layer NBFCs/HFCs/MFIs: KFS automation, penal charge framework, 50% ITC option, multi-state IGST/CGST billing, co-lending statements.",
+    "scale.large": "Upper-layer NBFCs, private banks, large brokers & insurers: e-invoicing not applicable to banks/NBFCs/insurers (exempted class — verify), GST ISD, monthly consolidated statements.",
+    "scale.enterprise_listed": "Listed banks/NBFCs/insurers/brokers/PAs: Ind AS 109 EIR (fees amortised in effective interest), segment-wise GST, RCM self-invoicing on agents.",
+    "scale.government": "Public sector banks, LIC, PSU general insurers, state finance corporations, KSFE (Kerala chits), India Post (savings/PLI): same GST rules; post office savings interest exempt."
+  },
+  "role_variations": {
+    "role.service_provider": "Lender/insurer/broker billing fees to customers.",
+    "role.commission_agent": "MF distributor (forward charge), insurance agent (RCM), DSA (RCM if non-corporate).",
+    "role.broker": "Stock/insurance broker — forward charge 18%.",
+    "role.aggregator": "Payment aggregator — MDR deduction & settlement.",
+    "role.cooperative_society": "Members' share capital, thrift; admission fees taxable post 7(1)(aa).",
+    "role.auctioneer": "Gold auction by lender or appointed auctioneer; auctioneer commission 18%."
+  },
+  "state_variations": [
+    {
+      "state": "state.TN",
+      "detail": "Tamil Nadu Pawnbrokers Act 1943 — licence, pawn ticket in Tamil/English, interest ceiling notified by govt (verify current); TN Prohibition of Charging Exorbitant Interest Act 2003 (anti-kandhu vatti).",
+      "terms": [
+        "adagu kadai",
+        "vatti",
+        "kandhu vatti",
+        "meter vatti"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Karnataka Money Lenders and Pawn Brokers Act 1961 — interest caps notified (verify current); Karnataka Microfinance (Prevention of Coercive Actions) Ordinance/Act 2025 — verify.",
+      "terms": [
+        "adavu",
+        "baddi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Kerala Money Lenders Act 1958 — max interest linked to bank rate (verify); KSFE (govt chit fund) 'kuri'; Kerala Prohibition of Charging Exorbitant Interest Act 2012 ('Operation Kubera').",
+      "terms": [
+        "kuri",
+        "panayam",
+        "palisa"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Maharashtra Money-Lending (Regulation) Act 2014 — govt-notified max rates for secured/unsecured loans (verify); 'bhishi' informal chits common; MH stamp duty on loan/MoD.",
+      "terms": [
+        "bhishi",
+        "sawkar",
+        "gahan"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Gujarat Money Lenders Act 2011 — licence & rate caps (verify); Gujarati 'girvi' shops.",
+      "terms": [
+        "girvi",
+        "vyaj"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "AP Pawnbrokers Act 1943 / AP Money Lenders Act; AP Microfinance Institutions (Regulation) Act 2011 legacy; Margadarsi chit funds.",
+      "terms": [
+        "kuduva",
+        "vaddi",
+        "chit"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Telangana: same lineage as AP Acts; chit funds widespread.",
+      "terms": [
+        "chit",
+        "vaddi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Bengal Money-Lenders Act 1940; chit fund/collective-scheme history (Saradha) — WB Protection of Interest of Depositors Act 2013.",
+      "terms": [
+        "sud",
+        "bandhak"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Punjab Registration of Money-Lenders Act 1938 (also applied in HR/DL/HP historically) — verify current.",
+      "terms": [
+        "byaj",
+        "girvi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Rajasthan Money Lenders Act (verify year); Marwari 'byaj' & 'girvi' tradition; hundi legacy.",
+      "terms": [
+        "byaj",
+        "girvi",
+        "hundi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Delhi: Punjab Registration of Money-Lenders Act 1938 as extended (verify); stamp duty on loan documents via e-stamp.",
+      "terms": [
+        "girvi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "UP Regulation of Money-Lending Act (verify); MFI reach high in eastern UP.",
+      "terms": [
+        "byaj",
+        "girvi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Odisha Money Lenders Act 1939 (verify); MFI-heavy.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Assam Micro Finance Institutions (Regulation of Money Lending) Act 2020.",
+      "terms": [],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "byaj / sood",
+      "lang": "hi_latn",
+      "means": "chg.financial_services_nbfc.loan_interest"
+    },
+    {
+      "term": "vatti",
+      "lang": "ta_latn",
+      "means": "chg.financial_services_nbfc.pawn_interest"
+    },
+    {
+      "term": "vaddi",
+      "lang": "te_latn",
+      "means": "chg.financial_services_nbfc.loan_interest"
+    },
+    {
+      "term": "girvi",
+      "lang": "hi_latn",
+      "means": "chg.financial_services_nbfc.pawn_interest"
+    },
+    {
+      "term": "adagu",
+      "lang": "ta_latn",
+      "means": "chg.financial_services_nbfc.pawn_interest"
+    },
+    {
+      "term": "panayam",
+      "lang": "ml_latn",
+      "means": "chg.financial_services_nbfc.pawn_interest"
+    },
+    {
+      "term": "kuri",
+      "lang": "ml_latn",
+      "means": "chg.financial_services_nbfc.chit_subscription"
+    },
+    {
+      "term": "bhishi",
+      "lang": "mr_latn",
+      "means": "chg.financial_services_nbfc.chit_subscription"
+    },
+    {
+      "term": "kist",
+      "lang": "hi_latn",
+      "means": "fld.financial_services_nbfc.chit_subscription"
+    },
+    {
+      "term": "dalali",
+      "lang": "hi_latn",
+      "means": "chg.financial_services_nbfc.brokerage"
+    },
+    {
+      "term": "kasar (chit)",
+      "lang": "mr_latn",
+      "means": "fld.financial_services_nbfc.auction_discount"
+    },
+    {
+      "term": "mathippu",
+      "lang": "ml_latn",
+      "means": "chg.financial_services_nbfc.gold_appraisal_charge"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "loan account no",
+      "EMI",
+      "processing fee",
+      "foreclosure",
+      "KFS",
+      "APR",
+      "pawn ticket",
+      "net weight + LTV",
+      "contract note",
+      "STT",
+      "SEBI turnover fees",
+      "exchange transaction charges",
+      "chit value",
+      "foreman commission",
+      "RBI reference rate",
+      "MDR",
+      "premium",
+      "IDV",
+      "NCB"
+    ],
+    "medium": [
+      "interest",
+      "principal",
+      "DPD",
+      "bounce",
+      "brokerage",
+      "ARN",
+      "policy no",
+      "UCC",
+      "settlement"
+    ],
+    "weak": [
+      "charges",
+      "fee",
+      "balance"
+    ],
+    "hsn_prefixes": [
+      "9971",
+      "99711",
+      "99713",
+      "99715",
+      "99716",
+      "997113",
+      "997152",
+      "997157",
+      "997161"
+    ],
+    "units": [
+      "unit.gram",
+      "unit.month",
+      "unit.day",
+      "unit.karat"
+    ],
+    "negative": [
+      "jewellery sale with making charges (see jewellery)",
+      "freight",
+      "per kg rate for goods",
+      "room tariff"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.financial_services_nbfc.emi_formula",
+      "check": "EMI = P*r*(1+r)^n/((1+r)^n-1) within ±₹1",
+      "severity": "error"
+    },
+    {
+      "id": "rule.financial_services_nbfc.no_gst_on_interest",
+      "check": "no GST on loan interest lines (except credit-card finance charges)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.financial_services_nbfc.pf_gst",
+      "check": "GST on processing fee = 18% (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.financial_services_nbfc.net_disbursal",
+      "check": "net_disbursal = sanctioned - sum(upfront deductions) (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.financial_services_nbfc.penal_no_gst",
+      "check": "penal/bounce charges carrying GST after Dec 2024 clarification ⇒ warn (verify)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.financial_services_nbfc.gold_ltv",
+      "check": "loan <= net_weight * rate_per_gram * LTV cap",
+      "severity": "error"
+    },
+    {
+      "id": "rule.financial_services_nbfc.forex_value",
+      "check": "GST base for money changing = Rule 32(2) value, not gross INR; slab (b) min ₹250 / max ₹60,000",
+      "severity": "error"
+    },
+    {
+      "id": "rule.financial_services_nbfc.cn_gst_base",
+      "check": "contract-note GST = 18% × (brokerage + ETC + SEBI fee + IPFT/clearing); STT & stamp duty excluded (±₹0.05)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.financial_services_nbfc.chit_dividend",
+      "check": "dividend × members + foreman commission = auction discount (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.financial_services_nbfc.individual_policy_exempt",
+      "check": "individual life/health premium after 22 Sep 2025 with GST ⇒ error",
+      "severity": "error"
+    },
+    {
+      "id": "rule.financial_services_nbfc.zero_mdr",
+      "check": "MDR on RuPay debit / UPI P2M must be 0",
+      "severity": "error"
+    },
+    {
+      "id": "rule.financial_services_nbfc.agent_rcm",
+      "check": "individual insurance agent commission statement should not charge GST (RCM by insurer)",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "NBFC personal loan ₹5 L, Pune — disbursal advice + KFS + fee invoice",
+      "scale": "scale.medium",
+      "state": "state.MH",
+      "header": {
+        "document": "doc.tax_invoice",
+        "loan_account_no": "PL00MH2612xxxx",
+        "date": "2026-11-18",
+        "roi_pct": 14.0,
+        "tenure_months": 36,
+        "rate_type": "fixed, reducing"
+      },
+      "lines": [
+        {
+          "desc": "Processing fee 2%",
+          "sac": "997113",
+          "amount": 10000.0,
+          "gst_18": 1800.0
+        },
+        {
+          "desc": "Documentation charges",
+          "sac": "997113",
+          "amount": 1500,
+          "gst_18": 270.0
+        },
+        {
+          "desc": "Stamp duty (Maharashtra e-stamp, pass-through)",
+          "amount": 500,
+          "gst": 0
+        },
+        {
+          "desc": "Group credit-life premium (insurer invoice, incl. insurer GST)",
+          "amount": 6000,
+          "gst": "in insurer's invoice"
+        },
+        {
+          "desc": "Broken-period interest 12 days (exempt)",
+          "amount": 2301.37,
+          "gst": 0
+        }
+      ],
+      "totals": {
+        "sanctioned": 500000,
+        "fee_gst_total": 2070.0,
+        "cgst": 1035.0,
+        "sgst": 1035.0,
+        "net_disbursal": 477628.63,
+        "emi": 17088.81,
+        "emi1_interest": 5833.33,
+        "emi1_principal": 11255.48
+      },
+      "notes": "Fee invoice shows only PF and documentation with GST; stamp & insurance pass-through. APR in KFS (higher than 14% because of fees) computed as IRR of net disbursal vs EMIs."
+    },
+    {
+      "title": "Gold loan, Thrissur Kerala — pledge, appraisal, closure after 92 days",
+      "scale": "scale.large",
+      "state": "state.KL",
+      "header": {
+        "document": "doc.statement_of_account",
+        "pledge_no": "TSR/GL/2608/1123",
+        "pledge_date": "2026-08-20",
+        "closure_date": "2026-11-20",
+        "purity": "22K",
+        "valuation_rate_per_g_22k": 9000,
+        "note": "valuation rate illustrative (lender-notified 30-day average)"
+      },
+      "lines": [
+        {
+          "article": "2 bangles + 1 chain (22K)",
+          "gross_weight_g": 41.2,
+          "net_weight_g": 38.6,
+          "value": 347400.0,
+          "ltv_cap_75pct": 260550.0
+        },
+        {
+          "desc": "Loan sanctioned",
+          "amount": 250000
+        },
+        {
+          "desc": "Appraisal charge",
+          "sac": "997113",
+          "amount": 500,
+          "gst_18": 90.0
+        },
+        {
+          "desc": "Interest 12% p.a. × 92 days (exempt)",
+          "amount": 7561.64
+        }
+      ],
+      "totals": {
+        "loan": 250000,
+        "appraisal_with_gst": 590.0,
+        "net_disbursed": 249410.0,
+        "closure_payment": 257561.64,
+        "gst_total": 90.0
+      },
+      "notes": "Interest exempt; only appraisal charge taxable. Loan ≤ 75% LTV cap."
+    },
+    {
+      "title": "FFMC sells USD 1,000 to traveller, Connaught Place Delhi — Rule 32(2) both options",
+      "scale": "scale.small",
+      "state": "state.DL",
+      "header": {
+        "document": "doc.tax_invoice",
+        "invoice_no": "CP/FX/26-27/2219",
+        "date": "2026-12-10",
+        "customer_pan": "AAAPxxxxxQ",
+        "purpose": "private visit (LRS)"
+      },
+      "lines": [
+        {
+          "currency": "USD",
+          "units": 1000,
+          "sell_rate": 88.5,
+          "rbi_reference_rate": 88.0,
+          "gross_inr": 88500.0
+        }
+      ],
+      "totals": {
+        "option_a_value": 500.0,
+        "option_a_gst_18": 90.0,
+        "option_a_customer_pays": 88590.0,
+        "option_b_value_1pct": 885.0,
+        "option_b_gst_18": 159.3,
+        "option_b_customer_pays": 88659.3,
+        "lrs_tcs": 0,
+        "tcs_note": "below ₹10 L LRS threshold (verify Budget 2026-27)"
+      },
+      "notes": "Dealer uses one option for the whole FY. GST is on the deemed value, not on ₹88,500. CGST/SGST halves."
+    },
+    {
+      "title": "Full-service broker contract note — equity delivery buy ₹2 L + sell ₹1.5 L (client in Mumbai)",
+      "scale": "scale.large",
+      "state": "state.MH",
+      "header": {
+        "document": "doc.tax_invoice",
+        "variant": "contract note cum tax invoice",
+        "contract_note_no": "CN/NSE/26/7788123",
+        "trade_date": "2026-12-11",
+        "ucc": "MUM12345",
+        "exchange_segment": "NSE_CM"
+      },
+      "lines": [
+        {
+          "isin": "INE002A01018",
+          "side": "buy",
+          "qty": 160,
+          "price": 1250.0,
+          "value": 200000,
+          "brokerage_0_25pct": 500.0
+        },
+        {
+          "isin": "INE467B01029",
+          "side": "sell",
+          "qty": 40,
+          "price": 3750.0,
+          "value": 150000,
+          "brokerage_0_25pct": 375.0
+        }
+      ],
+      "totals": {
+        "brokerage": 875.0,
+        "exchange_txn_charges_0_00297pct": 10.4,
+        "sebi_fee": 0.35,
+        "gst_18_on_brok_etc_sebi": 159.44,
+        "igst_or_cgst_sgst": "CGST/SGST 9%+9% (intra-state)",
+        "stt_0_1pct_both_sides": 350.0,
+        "stamp_duty_0_015pct_buy": 30.0,
+        "net_amount_payable_by_client": 51425.19
+      },
+      "notes": "Exchange/STT/stamp rates illustrative as of 2024-25 — verify current. STT and stamp outside GST."
+    },
+    {
+      "title": "Registered chit, Chennai — month-12 auction statement (₹5 L × 50 members)",
+      "scale": "scale.small",
+      "state": "state.TN",
+      "header": {
+        "document": "doc.tax_invoice",
+        "variant": "auction statement + foreman commission invoice",
+        "chit_group": "CHN-A50-05",
+        "auction_month": 12
+      },
+      "lines": [
+        {
+          "desc": "Chit value",
+          "amount": 500000
+        },
+        {
+          "desc": "Winning bid discount",
+          "amount": 75000
+        },
+        {
+          "desc": "Foreman commission 5% of chit value",
+          "sac": "997119",
+          "amount": 25000.0,
+          "gst_rate": 18,
+          "gst": 4500.0
+        },
+        {
+          "desc": "Dividend per member",
+          "amount": 1000.0
+        }
+      ],
+      "totals": {
+        "prize_amount_to_winner": 425000,
+        "dividend_pool": 50000.0,
+        "net_subscription_per_member": 9000.0,
+        "gst_on_commission": 4500.0,
+        "gst_note": "18% assumed post GST 2.0 (was 12%) — verify; who bears GST per bye-laws/contract"
+      },
+      "notes": "Subscriptions are not consideration; only foreman's commission is taxable. Discount cap per Chit Funds Act — verify."
+    },
+    {
+      "title": "Neighbourhood pawnbroker (adagu kadai), Madurai — pawn ticket & redemption",
+      "scale": "scale.nano",
+      "state": "state.TN",
+      "header": {
+        "document": "doc.cash_receipt",
+        "variant": "pawn ticket (Tamil/English)",
+        "ticket_no": "1287",
+        "date": "2026-08-02",
+        "registered_gst": false
+      },
+      "lines": [
+        {
+          "article": "gold ear studs pair + small chain",
+          "gross_weight_g": 6.1,
+          "loan": 20000,
+          "interest_rate_per_month_pct": 1.25
+        },
+        {
+          "desc": "Interest 4 months (part month counted full)",
+          "amount": 1000.0
+        }
+      ],
+      "totals": {
+        "redemption_amount": 21000.0,
+        "gst": 0,
+        "paid": "cash"
+      },
+      "notes": "Interest exempt; licensed under TN Pawnbrokers Act; state interest cap must be checked (verify)."
+    }
+  ],
+  "edge_cases": [
+    "Flat-rate loan quoted by dealer finance (e.g., 7% flat) is ~13% reducing — KFS APR must show reducing equivalent.",
+    "Processing fee refunded on loan cancellation before disbursal: credit note to reverse GST.",
+    "Gold loan renewed by paying only interest: new pawn ticket; no fresh appraisal charge in many schemes.",
+    "Gold auction surplus not claimed by borrower: held as liability; unclaimed after years — verify treatment.",
+    "Chit subscriber defaults after taking prize: penal interest on overdue subscription — exempt as interest? verify.",
+    "Money changer buying USD from tourist below RBI reference rate: value = (ref - buy rate) × units; if ref rate unavailable (exotic currency) use 1% of gross.",
+    "Broker charges GST as IGST for clients in other states; clients' place of supply = address on records.",
+    "Group credit-life premium collected by MFI from borrowers: insurer's 18% GST embedded; MFI's commission from insurer (corporate agent) — RCM? verify.",
+    "Bank debits 'GST' on ATM charges in passbook as separate line — reconcile charge + GST.",
+    "PA debits MDR on credit card at 1.9% + 18% GST; RuPay credit card on UPI attracts MDR (not covered by zero-MDR mandate — verify).",
+    "Pawnbroker charging 3% per month in a state capping at ~1.5%: legal non-compliance flag (not GST).",
+    "Co-lending (bank 80% + NBFC 20%): borrower sees one EMI; servicing fee between lenders is taxable 18%.",
+    "Credit card EMI conversion: interest exempt? No — credit card interest excluded from exemption → 18% (verify for card EMI)."
+  ],
+  "related_verticals": [
+    "vert.jewellery_bullion",
+    "vert.travel_tourism_ticketing",
+    "vert.automobile_dealership_service",
+    "vert.consumer_electronics_mobile",
+    "vert.rent_leasing_property",
+    "vert.ecommerce_marketplace_seller"
+  ],
+  "sources_to_verify": [
+    "Notification 12/2017-CT(R) entries 27 and 34",
+    "GST 2.0 notifications — insurance exemption (individual life/health) and chit fund rate",
+    "CGST Rules 32(2), 32(6), 33, 54(2)",
+    "CBIC Circular 102/21/2019-GST (additional interest)",
+    "CBIC Circular 178/10/2022-GST (cheque dishonour, LD)",
+    "CBIC clarification on penal charges (Dec 2024/Jan 2025)",
+    "RBI KFS circular (Apr 2024), Penal Charges circular (Aug 2023), Pre-payment Charges Directions 2025",
+    "RBI gold loan directions 2025",
+    "SEBI circular on uniform exchange charges (Oct 2024)",
+    "STT / stamp duty rates after Budget 2026-27",
+    "TCS on LRS thresholds/rates after Budget 2026-27",
+    "State Money-Lenders / Pawnbrokers Acts and notified interest caps",
+    "Chit Funds (Amendment) Act 2019"
+  ]
+}

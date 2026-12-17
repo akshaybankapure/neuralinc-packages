@@ -1,0 +1,6284 @@
+{
+  "id": "vert.furniture_home_furnishing",
+  "name": "Furniture, home furnishing, carpets and home textiles",
+  "sector": "mixed",
+  "summary": "Ready and custom furniture (wood, metal, cane), modular kitchens and wardrobes, mattresses and bedding, curtains/blinds, carpets/dhurries and home textiles — from a labour-only mistri writing a parchi to listed manufacturers and omni-channel chains. Billing spans per piece, per seat, per sq ft, per running ft, per cft, per metre and per day; the big classification forks are goods (9401/9403 18%, made-ups 5%/18% by per-piece value, carpets 5%) versus works contract (built-in at site, 18%, POS = site), and composite (delivery/assembly follow furniture) versus mixed (single-price combos at highest rate).",
+  "subsegments": [
+    {
+      "id": "vert.furniture_home_furnishing.custom_carpentry",
+      "name": "Custom on-site carpentry (mistri / sutar / thachar)",
+      "notes": "Labour-only or material+labour carpentry at the customer site; dominant at nano/micro scale.",
+      "billing_specifics": [
+        "Rates per sq ft of front elevation, per running ft, per piece or per day (dihadi); \"theka\" lump sum common",
+        "Material either bought by customer (labour-only bill) or by carpenter (material + labour, often with 10-15% margin on material)",
+        "Installed and fixed to wall = works contract 18% (SAC 9954); unregistered karigars below Rs 20 L issue kacha parchi",
+        "B2B / builder payer deducts TDS 194C (1961) / 393 contractor payments (2025)"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.readymade_furniture_retail",
+      "name": "Ready furniture showrooms and markets",
+      "notes": "Kirti Nagar, Bowbazar, Kartarpur, Jodhpur — sofas, beds, dining, almirahs from stock or made to order.",
+      "billing_specifics": [
+        "Per piece / per set price; sofas per seat; bargained discount on invoice",
+        "Delivery, carrying-to-floor and assembly bundled (composite, 18%)",
+        "Booking advance + balance on delivery; \"with bill / without bill\" price difference is a classic informal signal",
+        "Branded chains print MRP-like tags, EMI, exchange offers"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.modular_kitchen_wardrobe",
+      "name": "Modular kitchens, wardrobes and interiors",
+      "notes": "Factory-made carcasses (HDHMR/BWP) with branded hardware, installed at site by interior firms and kitchen studios.",
+      "billing_specifics": [
+        "Kitchens per running ft (base, wall, loft separately) + accessories per piece + countertop per rft",
+        "Wardrobes per sq ft of front area; shutter upgrades per sq ft",
+        "Milestone billing (10/50/40); GST on advances because classified as works contract service",
+        "Design fee often adjusted against order; 3D quote number on invoice"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.mattress_bedding",
+      "name": "Mattresses, pillows and bedding",
+      "notes": "Spring, foam, coir and latex mattresses; branded (MRP) and local (size grid).",
+      "billing_specifics": [
+        "Size-grid pricing (L x W x thickness inches); custom size surcharge",
+        "Exchange offers for old mattress; free pillows bundle",
+        "Online D2C brands bill via marketplace with TCS 0.5% and TDS 194O",
+        "Legal Metrology: MRP and metric dimensions on pack"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.curtains_blinds",
+      "name": "Curtains, blinds and soft furnishing",
+      "notes": "Furnishing shops that sell fabric, stitch curtains and fit tracks/blinds.",
+      "billing_specifics": [
+        "Fabric per metre at panna; panels = track width x fullness / fabric width",
+        "Stitching per panel or per metre by pleat type; lining extra",
+        "Tracks/rods per rft and fitting charge (18%) vs curtains (5% if <= Rs 2,500 per piece)",
+        "Blinds per sq ft with minimum billable area"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.carpets_rugs_dhurries",
+      "name": "Carpets, rugs and dhurries",
+      "notes": "Hand-knotted (Bhadohi, Kashmir, Jaipur, Agra), tufted, flat-woven dhurries (Panipat, Jaipur, Warangal), jamakkalam (Bhavani).",
+      "billing_specifics": [
+        "Per sq ft (domestic) or per sq m/sq ft in USD (export); quality by knots (e.g. 9/40)",
+        "Weavers paid per sq ft of weaving (job work, 5% textile job work if registered)",
+        "Ch 57 at 5% (verify)",
+        "Exports under LUT with CEPC RCMC, GI/Kaleen labels"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.upholstery_repair",
+      "name": "Upholstery, sofa repair and re-polishing",
+      "notes": "Re-covering sofas, foam replacement, cane re-weaving, re-polishing at home.",
+      "billing_specifics": [
+        "Labour per seat + fabric per metre + foam",
+        "Repair service 18% when registered; usually unregistered and cash",
+        "Pickup/drop charges"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.handicraft_export_furniture",
+      "name": "Handicraft and export furniture",
+      "notes": "Jodhpur, Saharanpur, Hoshiarpur, Mysore, Sankheda, Channapatna clusters; mango/acacia/sheesham export ranges.",
+      "billing_specifics": [
+        "FOB pricing per piece in USD/EUR, CBM per item drives container loading",
+        "Export packing, fumigation/ISPM-15, EPCH RCMC; phytosanitary for timber",
+        "Domestic sales of notified handicrafts may qualify for 5% (verify list)"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.office_institutional",
+      "name": "Office, institutional and school furniture",
+      "notes": "Workstations, ergonomic chairs, hospital beds, school benches, hostel furniture; B2B, GeM and tenders.",
+      "billing_specifics": [
+        "Rate contracts; BOQ-wise invoices; installation included",
+        "E-invoice, e-way bill (multiple vehicles), TDS 194Q / GST TDS 2% for government buyers",
+        "BIS QCO compliance for chairs/tables/storage (verify)",
+        "Retention money and LD clauses in government contracts"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.home_textiles_madeups",
+      "name": "Home textiles and made-ups",
+      "notes": "Bed linen, towels, blankets, cushion covers, kitchen linen — Panipat, Karur, Solapur, Erode, Bhiwandi.",
+      "billing_specifics": [
+        "Per piece/set with per-piece value test for 5% vs 18%",
+        "Wholesale by dozen/set; freight on invoice allocated across rate buckets",
+        "Exporters (Karur, Panipat) on LUT"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.cane_bamboo_furniture",
+      "name": "Cane, bamboo and rattan furniture",
+      "notes": "Assam, Tripura, Manipur, Kerala, Bareilly cane furniture; mudha stools.",
+      "billing_specifics": [
+        "Per piece; often artisans/self-help groups",
+        "Bamboo/cane/rattan furniture at 5% under GST 2.0 (verify)",
+        "Special-category state thresholds in the North East"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.steel_furniture",
+      "name": "Steel almirahs and metal furniture",
+      "notes": "Godrej-type steel cupboards, racks, cots, school furniture from small fabricators.",
+      "billing_specifics": [
+        "Per piece by gauge and height (e.g. 78 in, 22 gauge)",
+        "9403 18%",
+        "Local fabricators bill per kg of sheet + labour for B2B racks"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.online_d2c_furniture",
+      "name": "Online / D2C furniture and mattress brands",
+      "notes": "Pepperfry/Urban Ladder/Wakefit/IKEA-style sellers on own site and marketplaces.",
+      "billing_specifics": [
+        "Flat-pack with free assembly; delivery slots; no-cost EMI",
+        "Marketplace settlement with GST TCS 0.5% and TDS 194O (393 under 2025 Act)",
+        "Returns/cancellations by credit note"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.furniture_rental",
+      "name": "Furniture and appliance rental",
+      "notes": "Monthly rental subscriptions for homes/offices; tent-house and event furniture hire.",
+      "billing_specifics": [
+        "Monthly rent 18% (rate of like goods); refundable deposit",
+        "Damage charges on return taxable",
+        "B2B tenant TDS 194I(b) 10% on furniture rent (verify mapping in 2025 Act)"
+      ]
+    },
+    {
+      "id": "vert.furniture_home_furnishing.interior_turnkey",
+      "name": "Interior design and turnkey contracting",
+      "notes": "Designers/contractors doing complete homes/offices incl. false ceiling, painting, electrical and carpentry.",
+      "billing_specifics": [
+        "Design fee (lump/per sq ft/%) + execution as works contract",
+        "PMC fee %; pure-agent recovery only if rule 33 conditions met",
+        "BOCW cess may apply to large building works (verify)"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.manufacturer",
+    "role.contract_manufacturer",
+    "role.job_worker",
+    "role.wholesaler",
+    "role.distributor",
+    "role.dealer",
+    "role.retailer",
+    "role.franchisee",
+    "role.contractor",
+    "role.sub_contractor",
+    "role.exporter",
+    "role.importer",
+    "role.ecommerce_seller",
+    "role.d2c_brand",
+    "role.brand_owner",
+    "role.rental_provider",
+    "role.repairer",
+    "role.govt_supplier",
+    "role.institutional_supplier",
+    "role.service_provider"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.b2c_retail",
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.dealer_network",
+    "chan.marketplace",
+    "chan.d2c_website",
+    "chan.social_commerce",
+    "chan.exhibition_fair",
+    "chan.export",
+    "chan.import",
+    "chan.institutional",
+    "chan.gem_portal",
+    "chan.b2g_tender",
+    "chan.subscription",
+    "chan.branch_transfer"
+  ],
+  "hsn_sac": [
+    {
+      "code": "9401",
+      "description": "Seats and sofas (incl. office chairs 940130, upholstered 940161/71)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9401 (bamboo/cane/rattan)",
+      "description": "Seats of bamboo, cane, rattan",
+      "gst_rate_pct": 5,
+      "notes": "GST 2.0 concession for bamboo/cane/rattan furniture",
+      "confidence": "verify"
+    },
+    {
+      "code": "9403",
+      "description": "Other furniture: wooden, metal, plastic; office/kitchen/bedroom furniture",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "940382/940383",
+      "description": "Furniture of bamboo / rattan",
+      "gst_rate_pct": 5,
+      "notes": "verify GST 2.0 entry",
+      "confidence": "verify"
+    },
+    {
+      "code": "9404",
+      "description": "Mattresses, mattress supports, quilts, pillows, cushions",
+      "gst_rate_pct": 18,
+      "notes": "Confirm GST 2.0 rate for mattresses and filled bedding; cotton quilts may have value-linked rate",
+      "confidence": "verify"
+    },
+    {
+      "code": "9405",
+      "description": "Lamps and lighting fittings",
+      "gst_rate_pct": 18,
+      "notes": "Decor lighting sold by furnishing stores",
+      "confidence": "verify"
+    },
+    {
+      "code": "4407",
+      "description": "Sawn timber",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "4410/4411/4412",
+      "description": "Particle board, MDF/HDHMR, plywood",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "4418",
+      "description": "Builders' joinery (doors, windows, frames)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "4420",
+      "description": "Wood marquetry/inlay, caskets, statuettes (handicraft)",
+      "gst_rate_pct": 5,
+      "notes": "Handicraft entry — only for handmade notified items",
+      "confidence": "verify"
+    },
+    {
+      "code": "4421",
+      "description": "Other articles of wood",
+      "gst_rate_pct": 5,
+      "notes": "Handicraft/wooden articles concession (verify scope)",
+      "confidence": "verify"
+    },
+    {
+      "code": "5701",
+      "description": "Carpets, knotted",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "5702",
+      "description": "Carpets woven (dhurries, kelims, jamakkalam)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "5703",
+      "description": "Tufted carpets",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "5705",
+      "description": "Other carpets (mats, namda/felt where classified here)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "6301",
+      "description": "Blankets and travelling rugs",
+      "gst_rate_pct": 5,
+      "notes": "18% if value per piece > Rs 2,500 (verify threshold for made-ups)",
+      "confidence": "verify"
+    },
+    {
+      "code": "6302",
+      "description": "Bed linen, table linen, toilet and kitchen linen (towels)",
+      "gst_rate_pct": 5,
+      "notes": "18% if value per piece > Rs 2,500 (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "6303",
+      "description": "Curtains, drapes, interior blinds, valances",
+      "gst_rate_pct": 5,
+      "notes": "18% if value per piece > Rs 2,500 (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "6304",
+      "description": "Other furnishing articles (bedspreads, cushion covers)",
+      "gst_rate_pct": 5,
+      "notes": "18% if value per piece > Rs 2,500 (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "5208-5516 / 5407",
+      "description": "Woven fabrics (curtain, upholstery)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8302",
+      "description": "Base-metal furniture fittings, hinges, handles, channels",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7009",
+      "description": "Mirrors",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "6802",
+      "description": "Worked granite/marble (countertops)",
+      "gst_rate_pct": 18,
+      "notes": "Check GST 2.0 changes for marble/granite blocks and slabs",
+      "confidence": "verify"
+    },
+    {
+      "code": "9954",
+      "description": "Works contract / construction services (built-in furniture, interiors)",
+      "gst_rate_pct": 18,
+      "notes": "6-digit SAC (e.g. 995468 finishing services) to be confirmed",
+      "confidence": "verify"
+    },
+    {
+      "code": "998391",
+      "description": "Interior design services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "9987",
+      "description": "Repair/maintenance (re-upholstery, furniture repair)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "9988",
+      "description": "Job work: textile (stitching, weaving) 5%; other furniture job work 18%",
+      "gst_rate_pct": 5,
+      "notes": "5% for textile job work only; furniture/wood job work 18% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "9973",
+      "description": "Rental of furniture without operator",
+      "gst_rate_pct": 18,
+      "notes": "Same rate as supply of like goods",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.per_piece",
+    "bm.area_based",
+    "bm.length_based",
+    "bm.volume_based",
+    "bm.time_based",
+    "bm.milestone",
+    "bm.mrp_based",
+    "bm.cost_plus",
+    "bm.contract_rate",
+    "bm.job_work_conversion",
+    "bm.emi_instalment",
+    "bm.barter_exchange",
+    "bm.package",
+    "bm.lease_rental",
+    "bm.subscription",
+    "bm.running_account"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.furniture_home_furnishing.order_type",
+      "name": "Order type",
+      "type": "enum",
+      "enum": [
+        "ready_stock",
+        "made_to_order",
+        "custom_on_site",
+        "modular_factory_made",
+        "repair_reupholstery",
+        "rental",
+        "export_order"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "order type",
+          "ready",
+          "custom made",
+          "made to order",
+          "MTO"
+        ],
+        "hi_latn": [
+          "order banwana",
+          "ready maal",
+          "banake dena"
+        ]
+      },
+      "validation": "custom_on_site + material by supplier + fixed to wall => works contract (SAC 9954, 18%); ready_stock => goods HSN 94xx"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.quotation_no",
+      "name": "Quotation / design reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "quote no",
+          "quotation no",
+          "design ref",
+          "BOQ ref",
+          "estimate no"
+        ],
+        "hi_latn": [
+          "estimate number",
+          "kotation"
+        ]
+      },
+      "examples": [
+        "QT/KIT/2526/0412",
+        "HL-BLR-88213"
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.site_address",
+      "name": "Site / installation address",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "site address",
+          "installation address",
+          "delivery address",
+          "flat no"
+        ],
+        "hi_latn": [
+          "site ka pata"
+        ]
+      },
+      "validation": "For works contract on immovable property, place of supply = state of site (IGST sec 12(3)/13(4)); compare state with supplier GSTIN state"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.site_state",
+      "name": "Site state (place of supply)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "place of supply",
+          "POS",
+          "site state"
+        ]
+      },
+      "examples": [
+        "29-Karnataka",
+        "07-Delhi"
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.measurement_date",
+      "name": "Site measurement date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "measurement date",
+          "site visit",
+          "naap date"
+        ],
+        "hi_latn": [
+          "naap",
+          "naap lena"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.material_supplied_by",
+      "name": "Material supplied by",
+      "type": "enum",
+      "enum": [
+        "supplier",
+        "customer",
+        "mixed"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "material by",
+          "customer material",
+          "labour only",
+          "with material"
+        ],
+        "hi_latn": [
+          "maal aapka",
+          "sirf majduri",
+          "material sahit",
+          "labour rate",
+          "theka with material"
+        ]
+      },
+      "validation": "customer => labour-only service (no material value); supplier => goods or works contract"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.delivery_date",
+      "name": "Promised delivery date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "delivery date",
+          "dispatch date",
+          "expected delivery"
+        ],
+        "hi_latn": [
+          "delivery tareekh"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.installation_date",
+      "name": "Installation / handover date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "installation date",
+          "handover",
+          "fitting date"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.floor_and_lift",
+      "name": "Delivery floor and lift availability",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "floor",
+          "lift available",
+          "no lift",
+          "staircase"
+        ],
+        "hi_latn": [
+          "manzil",
+          "lift nahi",
+          "seedhi"
+        ]
+      },
+      "examples": [
+        "4th floor, no lift",
+        "G+12 service lift"
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.warranty_period",
+      "name": "Warranty period",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "warranty",
+          "guarantee",
+          "termite warranty"
+        ],
+        "hi_latn": [
+          "guarantee",
+          "warranty saal"
+        ]
+      },
+      "examples": [
+        "10 yr hardware, 5 yr carcass",
+        "Mattress 7 yr manufacturing defect"
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.payment_terms",
+      "name": "Payment milestones / terms",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "payment terms",
+          "milestone",
+          "booking amount",
+          "balance on delivery"
+        ],
+        "hi_latn": [
+          "advance",
+          "baki delivery pe",
+          "bayana"
+        ]
+      },
+      "examples": [
+        "10% booking, 50% on design sign-off, 40% before dispatch",
+        "30 days credit, 2% CD in 7 days"
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.finance_scheme",
+      "name": "Finance / EMI scheme",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EMI",
+          "no cost EMI",
+          "finance",
+          "Bajaj",
+          "consumer durable loan",
+          "zero down payment"
+        ],
+        "hi_latn": [
+          "kisht",
+          "kist"
+        ]
+      },
+      "examples": [
+        "Bajaj Finserv 6/0 no-cost",
+        "HDFC CC 9 m EMI"
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.emi_tenure_months",
+      "name": "EMI tenure (months)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tenure",
+          "months",
+          "EMI months"
+        ]
+      },
+      "examples": [
+        6,
+        9,
+        12
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.booking_advance",
+      "name": "Booking advance received",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "advance",
+          "booking amount",
+          "token"
+        ],
+        "hi_latn": [
+          "bayana",
+          "advance",
+          "token paisa"
+        ],
+        "mr_latn": [
+          "isar"
+        ],
+        "gu_latn": [
+          "bana",
+          "advance"
+        ],
+        "ta_latn": [
+          "munpanam"
+        ]
+      },
+      "validation": "Goods: no GST on advance (notf. 66/2017-CT, verify); works contract/services: GST due on advance, receipt voucher required"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.salesperson",
+      "name": "Salesperson / designer",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sales exec",
+          "designer",
+          "consultant",
+          "SE"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.transporter_vehicle",
+      "name": "Transporter / vehicle no.",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "vehicle no",
+          "tempo no",
+          "LR no",
+          "transporter"
+        ],
+        "hi_latn": [
+          "gaadi number",
+          "tempo"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.eway_bill_no",
+      "name": "E-way bill number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EWB",
+          "e-way bill",
+          "EWB no"
+        ]
+      },
+      "validation": "12 digits; required when consignment value > Rs 50,000 inter-state or above state intra-state limit"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.export_buyer_po",
+      "name": "Export buyer PO / LC ref",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "buyer PO",
+          "LC no",
+          "order sheet",
+          "proforma ref"
+        ]
+      }
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.furniture_home_furnishing.item_description",
+      "name": "Item description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "description",
+          "particulars",
+          "item"
+        ],
+        "hi_latn": [
+          "vivran",
+          "saman"
+        ],
+        "gu_latn": [
+          "vigat"
+        ]
+      },
+      "examples": [
+        "3+1+1 sofa set sheesham, velvet",
+        "L-shaped kitchen base units 14 rft",
+        "Bonnell spring mattress 72x60x8 in"
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.product_category",
+      "name": "Product category",
+      "type": "enum",
+      "enum": [
+        "sofa_seating",
+        "bed",
+        "dining",
+        "wardrobe_storage",
+        "modular_kitchen",
+        "office_furniture",
+        "outdoor_cane_bamboo",
+        "mattress",
+        "pillow_quilt_cushion",
+        "curtain_blind",
+        "bed_bath_linen",
+        "carpet_rug_dhurrie",
+        "upholstery_fabric",
+        "hardware_fitting",
+        "decor_handicraft",
+        "service_labour"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "category",
+          "product group"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.wood_species",
+      "name": "Wood species",
+      "type": "enum",
+      "enum": [
+        "teak",
+        "sheesham",
+        "mango",
+        "acacia",
+        "rubberwood",
+        "rosewood",
+        "walnut",
+        "sal",
+        "neem",
+        "pine",
+        "meranti",
+        "engineered_wood",
+        "none"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "wood",
+          "timber",
+          "solid wood"
+        ],
+        "hi_latn": [
+          "sagwan",
+          "sagon",
+          "sheesham",
+          "shisham",
+          "aam ki lakdi",
+          "babool"
+        ],
+        "ta_latn": [
+          "thekku",
+          "rosewood"
+        ],
+        "ml_latn": [
+          "thekku",
+          "eetti",
+          "plavu"
+        ],
+        "bn_latn": [
+          "segun",
+          "shal"
+        ],
+        "mr_latn": [
+          "sagwan"
+        ]
+      },
+      "validation": "\"teak finish\" or \"sheesham polish\" on engineered board is a finish, not a species; flag if rate per cft is absent but species claimed"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.board_material",
+      "name": "Board / carcass material",
+      "type": "enum",
+      "enum": [
+        "solid_wood",
+        "mr_ply",
+        "bwr_ply",
+        "bwp_marine_ply",
+        "mdf",
+        "hdhmr",
+        "particle_board",
+        "wpc",
+        "metal",
+        "aluminium",
+        "cane",
+        "bamboo",
+        "plastic"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "carcass",
+          "board",
+          "plywood",
+          "ply grade",
+          "BWP",
+          "MR",
+          "HDHMR",
+          "MDF",
+          "pre-lam"
+        ],
+        "hi_latn": [
+          "ply",
+          "patla",
+          "takhta",
+          "board"
+        ]
+      },
+      "examples": [
+        "18 mm BWP IS:710",
+        "18 mm HDHMR pre-lam"
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.board_thickness_mm",
+      "name": "Board thickness (mm)",
+      "type": "number",
+      "unit": "unit.millimetre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "thickness",
+          "mm",
+          "thk"
+        ]
+      },
+      "validation": "typical 6/9/12/16/18/19/25 mm",
+      "examples": [
+        18,
+        12
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.finish",
+      "name": "Finish / shutter finish",
+      "type": "enum",
+      "enum": [
+        "laminate",
+        "acrylic",
+        "pu_matt",
+        "pu_gloss",
+        "duco",
+        "veneer",
+        "melamine_polish",
+        "lacquer",
+        "membrane_pvc",
+        "glass",
+        "natural_oil",
+        "distressed_antique"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "finish",
+          "polish",
+          "shutter",
+          "sunmica",
+          "laminate"
+        ],
+        "hi_latn": [
+          "polish",
+          "sunmica",
+          "mica",
+          "raangai"
+        ],
+        "ta_latn": [
+          "polish",
+          "mica"
+        ],
+        "bn_latn": [
+          "palish"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.laminate_code",
+      "name": "Laminate / fabric shade code",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "shade no",
+          "laminate no",
+          "design code",
+          "swatch"
+        ]
+      },
+      "examples": [
+        "Merino 21245 SF",
+        "Greenlam 5521 HG"
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.length",
+      "name": "Length",
+      "type": "quantity",
+      "unit": "unit.foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "L",
+          "length",
+          "width of unit"
+        ],
+        "hi_latn": [
+          "lambai"
+        ]
+      },
+      "validation": "convert mm/inch to ft before area; 1 ft = 304.8 mm"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.width_or_height",
+      "name": "Width / height",
+      "type": "quantity",
+      "unit": "unit.foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "W",
+          "H",
+          "height",
+          "width"
+        ],
+        "hi_latn": [
+          "chaudai",
+          "unchai"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.depth",
+      "name": "Depth",
+      "type": "quantity",
+      "unit": "unit.inch",
+      "required": false,
+      "aliases": {
+        "en": [
+          "D",
+          "depth"
+        ],
+        "hi_latn": [
+          "gehrai"
+        ]
+      },
+      "validation": "kitchen base 22-24 in, wall 12-14 in, wardrobe 22-24 in"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.area_sqft",
+      "name": "Area (sq ft)",
+      "type": "quantity",
+      "unit": "unit.sq_foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sq ft",
+          "sqft",
+          "sft",
+          "area"
+        ],
+        "hi_latn": [
+          "sq fit",
+          "square foot",
+          "sqr feet"
+        ],
+        "ta_latn": [
+          "sathura adi"
+        ],
+        "kn_latn": [
+          "chadara adi"
+        ]
+      },
+      "validation": "area_sqft = length_ft * height_ft (front elevation for wardrobes/shutters) ±0.05; carpets: length*width"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.running_ft",
+      "name": "Running feet",
+      "type": "quantity",
+      "unit": "unit.running_foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rft",
+          "r.ft",
+          "running ft",
+          "linear ft",
+          "RFT"
+        ],
+        "hi_latn": [
+          "running",
+          "rning feet"
+        ],
+        "ta_latn": [
+          "running adi"
+        ]
+      },
+      "validation": "kitchen: base and wall counted separately; corner counted once (2 ft deduction convention varies)"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.volume_cft",
+      "name": "Timber volume (cft)",
+      "type": "quantity",
+      "unit": "unit.cubic_foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "cft",
+          "cu ft",
+          "cubic feet",
+          "hoppus cft"
+        ],
+        "hi_latn": [
+          "ghan fut",
+          "cft"
+        ]
+      },
+      "validation": "sawn: L(ft)*W(in)*T(in)/144; round log hoppus: (girth_in/4)^2*L_ft/144"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.seats",
+      "name": "Number of seats",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "seater",
+          "3+1+1",
+          "3+2",
+          "L-shape 6 seater",
+          "seats"
+        ],
+        "hi_latn": [
+          "seat"
+        ]
+      },
+      "validation": "\"3+1+1\" = 5 seats; per-seat rate x seats = line value"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.fabric_metres",
+      "name": "Fabric quantity (m)",
+      "type": "quantity",
+      "unit": "unit.metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mtr",
+          "metres",
+          "meter",
+          "yds"
+        ],
+        "hi_latn": [
+          "meter",
+          "gaj"
+        ],
+        "ta_latn": [
+          "meter"
+        ]
+      },
+      "validation": "1 yard = 0.9144 m; upholstery 3-seater ~ 6-8 m at 54 in panna"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.fabric_width_in",
+      "name": "Fabric width (panna)",
+      "type": "number",
+      "unit": "unit.inch",
+      "required": false,
+      "aliases": {
+        "en": [
+          "width",
+          "panna",
+          "panha"
+        ],
+        "hi_latn": [
+          "panna",
+          "panha",
+          "arz"
+        ]
+      },
+      "validation": "curtain fabrics 48/54 in; sheeting 90/108 in; seamless curtain 118 in",
+      "examples": [
+        48,
+        54,
+        108,
+        118
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.curtain_panels",
+      "name": "Curtain panels (nos)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "panels",
+          "parts",
+          "pieces",
+          "pairs"
+        ],
+        "hi_latn": [
+          "parde",
+          "patti",
+          "pees"
+        ]
+      },
+      "validation": "panels = ceil(track_width * fullness / usable fabric width); fullness 1.5-2.5"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.pleat_type",
+      "name": "Pleat / stitching style",
+      "type": "enum",
+      "enum": [
+        "eyelet",
+        "american_pleat",
+        "pinch_pleat",
+        "box_pleat",
+        "rod_pocket",
+        "ripple_fold",
+        "roman_blind",
+        "roller_blind",
+        "zebra_blind",
+        "tab_top"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "pleat",
+          "eyelet",
+          "ring",
+          "pinch",
+          "American pleat",
+          "stitching type"
+        ],
+        "hi_latn": [
+          "ring wala",
+          "chunnat",
+          "plate"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.drop_height_ft",
+      "name": "Curtain drop / height",
+      "type": "quantity",
+      "unit": "unit.foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "drop",
+          "height",
+          "length of curtain"
+        ],
+        "hi_latn": [
+          "lambai"
+        ]
+      },
+      "examples": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.mattress_size_in",
+      "name": "Mattress size (L x W x T inches)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "size",
+          "72x36",
+          "78x72",
+          "single",
+          "double",
+          "queen",
+          "king"
+        ],
+        "hi_latn": [
+          "gadda size",
+          "naap"
+        ]
+      },
+      "validation": "standard lengths 72/75/78 in; widths 30/36/48/60/66/70/72 in; thickness 4-12 in; Legal Metrology needs metric on pack (cm)",
+      "examples": [
+        "72x60x8",
+        "78x72x10"
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.mattress_type",
+      "name": "Mattress construction",
+      "type": "enum",
+      "enum": [
+        "bonnell_spring",
+        "pocket_spring",
+        "pu_foam",
+        "memory_foam",
+        "hr_foam",
+        "latex",
+        "rubberised_coir",
+        "coir",
+        "cotton_gadda",
+        "orthopaedic"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "spring",
+          "foam",
+          "coir",
+          "ortho",
+          "latex"
+        ],
+        "hi_latn": [
+          "rui ka gadda",
+          "coir",
+          "foam"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.foam_density",
+      "name": "Foam density (kg/m3)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "density",
+          "D",
+          "32D",
+          "40D"
+        ],
+        "hi_latn": [
+          "density"
+        ]
+      },
+      "examples": [
+        23,
+        32,
+        40,
+        50
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.knots_per_sq_in",
+      "name": "Knot count (carpet)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "KPSI",
+          "knots",
+          "knots per sq inch",
+          "9/40",
+          "10/10 quality"
+        ],
+        "hi_latn": [
+          "gaanth",
+          "kaleen quality"
+        ],
+        "ur_latn": [
+          "gireh"
+        ]
+      },
+      "validation": "hand-knotted 30-400 kpsi; Bhadohi quality written as 5/40, 9/40 etc.; tufted rugs have no knots — flag if both \"tufted\" and kpsi"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.handmade_flag",
+      "name": "Handmade / handloom / handicraft",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "handmade",
+          "hand knotted",
+          "handloom",
+          "hand tufted",
+          "handcrafted",
+          "handicraft"
+        ],
+        "hi_latn": [
+          "hath ka bana",
+          "haathkargha"
+        ]
+      },
+      "validation": "concessional handicraft rate only for notified handicraft items made by hand (verify list)"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.hardware_brand",
+      "name": "Hardware brand / spec",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "hardware",
+          "hinges",
+          "channel",
+          "tandem",
+          "soft close"
+        ],
+        "hi_latn": [
+          "fitting",
+          "kabza",
+          "kabje",
+          "channel"
+        ]
+      },
+      "examples": [
+        "Hettich Sensys soft-close",
+        "Hafele",
+        "Ebco",
+        "Blum Tandembox",
+        "local"
+      ]
+    },
+    {
+      "id": "fld.furniture_home_furnishing.hsn_sac",
+      "name": "HSN / SAC",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "SAC",
+          "HSN code"
+        ]
+      },
+      "validation": "4 digits if AATO <= 5 cr, 6 digits above; 94xx goods, 57xx carpets, 63xx made-ups, 9954 works contract"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.qty",
+      "name": "Quantity",
+      "type": "quantity",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty",
+          "nos",
+          "pcs",
+          "quantity",
+          "set"
+        ],
+        "hi_latn": [
+          "nag",
+          "adad",
+          "sankhya"
+        ],
+        "gu_latn": [
+          "nang"
+        ],
+        "mr_latn": [
+          "nag"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.uom",
+      "name": "Unit of measure",
+      "type": "enum",
+      "enum": [
+        "unit.piece",
+        "unit.set",
+        "unit.pair",
+        "unit.sq_foot",
+        "unit.sq_metre",
+        "unit.running_foot",
+        "unit.metre",
+        "unit.cubic_foot",
+        "unit.sheet",
+        "unit.day"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "unit",
+          "UOM",
+          "per"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.rate",
+      "name": "Rate",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "price",
+          "rate per sqft",
+          "rate/rft",
+          "per seat",
+          "per mtr"
+        ],
+        "hi_latn": [
+          "bhav",
+          "dar",
+          "rate"
+        ],
+        "gu_latn": [
+          "bhav"
+        ],
+        "ta_latn": [
+          "vilai"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.mrp",
+      "name": "MRP (packaged mattress/linen)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MRP",
+          "max retail price",
+          "list price"
+        ]
+      },
+      "validation": "selling price must not exceed MRP on pre-packaged goods"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.line_discount",
+      "name": "Line discount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "disc",
+          "discount",
+          "less"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "kam",
+          "discount"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.taxable_value",
+      "name": "Taxable value",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "taxable value",
+          "amount",
+          "value"
+        ],
+        "hi_latn": [
+          "rakam",
+          "kul"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.value_per_piece",
+      "name": "Transaction value per piece (made-ups)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "value per piece",
+          "per piece value"
+        ]
+      },
+      "validation": "made-ups (ch 63) and similar: taxable_value/qty <= 2500 => 5%, else 18% (verify threshold coverage)"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "enum": [
+        "0",
+        "5",
+        "18",
+        "40"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "GST %",
+          "tax rate",
+          "IGST %"
+        ]
+      },
+      "validation": "post 22 Sep 2025 slabs; 12/28 invalid on new invoices"
+    },
+    {
+      "id": "fld.furniture_home_furnishing.warranty_years",
+      "name": "Warranty (years)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "warranty",
+          "yrs"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.colour",
+      "name": "Colour / upholstery",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "colour",
+          "color",
+          "shade"
+        ],
+        "hi_latn": [
+          "rang"
+        ]
+      }
+    },
+    {
+      "id": "fld.furniture_home_furnishing.sku",
+      "name": "SKU / model code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SKU",
+          "model",
+          "article no",
+          "design no"
+        ],
+        "hi_latn": [
+          "design number"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.furniture_home_furnishing.piece_price",
+      "name": "Furniture piece price",
+      "kind": "base_value",
+      "description": "Price per article of ready furniture (sofa, bed, table, almirah).",
+      "aliases": {
+        "en": [
+          "price",
+          "rate",
+          "unit price",
+          "per pc"
+        ],
+        "hi_latn": [
+          "daam",
+          "bhav",
+          "keemat"
+        ],
+        "gu_latn": [
+          "kimat",
+          "bhav"
+        ],
+        "mr_latn": [
+          "kimmat"
+        ],
+        "ta_latn": [
+          "vilai"
+        ],
+        "bn_latn": [
+          "dam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rate",
+          "price",
+          "nos",
+          "pcs"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_unit"
+        ],
+        "basis": "fld.furniture_home_furnishing.qty",
+        "formula": "qty * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9401/9403",
+        "notes": "Wooden/metal/plastic furniture 18%; notified handicraft or bamboo/cane furniture 5% (verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      },
+      "printed_as": [
+        "separate line"
+      ]
+    },
+    {
+      "id": "chg.furniture_home_furnishing.per_seat_rate",
+      "name": "Sofa per-seat rate",
+      "kind": "base_value",
+      "description": "Sofas quoted per seat; \"3+1+1\" = 5 seats; corner seat of L-shape often priced as 1.5 seat.",
+      "aliases": {
+        "en": [
+          "per seat",
+          "per seater",
+          "seat rate"
+        ],
+        "hi_latn": [
+          "seat ka rate",
+          "per seat"
+        ],
+        "ta_latn": [
+          "seat ku"
+        ],
+        "bn_latn": [
+          "seat proti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per seat",
+          "seater",
+          "3+1+1",
+          "3+2"
+        ],
+        "regex": [
+          "(?i)\\b\\d\\s*\\+\\s*\\d(\\s*\\+\\s*\\d)?\\b",
+          "(?i)per\\s*seat"
+        ],
+        "co_occurs_with": [
+          "fld.furniture_home_furnishing.seats",
+          "fld.furniture_home_furnishing.fabric_metres"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "basis": "fld.furniture_home_furnishing.seats",
+        "formula": "seats * rate_per_seat (+ corner_seats * corner_rate)",
+        "typical_range": {
+          "INR_per_seat": [
+            3500,
+            45000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9401",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "Corner/lounger seat priced separately; \"puffy\"/ottoman not counted as seat."
+      ]
+    },
+    {
+      "id": "chg.furniture_home_furnishing.area_rate_all_inclusive",
+      "name": "All-inclusive per sq ft rate (wardrobe/TV unit/panelling)",
+      "kind": "base_value",
+      "description": "Built-in wardrobes, TV units, panelling quoted on front elevation area including board, laminate, basic hardware and labour.",
+      "aliases": {
+        "en": [
+          "per sq ft",
+          "per sqft",
+          "psf",
+          "sft rate",
+          "with material"
+        ],
+        "hi_latn": [
+          "square feet ka rate",
+          "sq fit",
+          "material sahit"
+        ],
+        "ta_latn": [
+          "sq ft ku",
+          "sathura adi"
+        ],
+        "kn_latn": [
+          "sq ft ge"
+        ],
+        "te_latn": [
+          "sq ft ki"
+        ],
+        "mr_latn": [
+          "chaurus foot"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sq ft",
+          "sqft",
+          "sft",
+          "psf"
+        ],
+        "regex": [
+          "(?i)\\b(sq\\.?\\s*ft|sqft|sft|psf)\\b"
+        ],
+        "co_occurs_with": [
+          "fld.furniture_home_furnishing.area_sqft",
+          "fld.furniture_home_furnishing.board_material"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area"
+        ],
+        "basis": "fld.furniture_home_furnishing.area_sqft",
+        "formula": "length_ft * height_ft * rate_psf",
+        "typical_range": {
+          "INR_per_sqft": [
+            900,
+            4500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9954 / 9403",
+        "notes": "If fixed to the building at site with supplier material = works contract (sec 2(119)), SAC 9954, 18%; recipient ITC blocked u/s 17(5)(c)/(d) unless used for further works contract/plant & machinery. Factory-made loose units delivered and assembled = goods 9403 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.sub_contractor",
+          "role.service_provider",
+          "role.manufacturer",
+          "role.contract_manufacturer"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "North India: sq ft of front; some Chennai/Kerala carpenters quote \"per sq ft of board used\" (sheet area) which is ~2.5-3x front area."
+      ]
+    },
+    {
+      "id": "chg.furniture_home_furnishing.running_ft_rate",
+      "name": "Running foot rate (modular kitchen / loft)",
+      "kind": "base_value",
+      "description": "Modular kitchen base, wall and loft units quoted per running foot of length; tall units per piece.",
+      "aliases": {
+        "en": [
+          "rft",
+          "r.ft",
+          "running ft",
+          "per running foot",
+          "linear ft"
+        ],
+        "hi_latn": [
+          "running feet",
+          "rning"
+        ],
+        "ta_latn": [
+          "running adi"
+        ],
+        "kn_latn": [
+          "running adi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rft",
+          "running",
+          "r.ft",
+          "linear"
+        ],
+        "regex": [
+          "(?i)\\br\\.?\\s*f(ee)?t\\b",
+          "(?i)running\\s*f(ee|oo)?t"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length"
+        ],
+        "basis": "fld.furniture_home_furnishing.running_ft",
+        "formula": "running_ft * rate_per_rft (base, wall, loft separately)",
+        "typical_range": {
+          "INR_per_rft_base": [
+            1500,
+            6000
+          ],
+          "INR_per_rft_wall": [
+            1200,
+            4500
+          ],
+          "INR_per_rft_loft": [
+            700,
+            2500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9403 / 9954",
+        "notes": "If fixed to the building at site with supplier material = works contract (sec 2(119)), SAC 9954, 18%; recipient ITC blocked u/s 17(5)(c)/(d) unless used for further works contract/plant & machinery.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.sub_contractor",
+          "role.service_provider",
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.timber_cft",
+      "name": "Solid timber value (per cft)",
+      "kind": "base_value",
+      "description": "Solid wood furniture or door frames priced on timber cft plus labour; sawmills sell per cft.",
+      "aliases": {
+        "en": [
+          "cft",
+          "cubic feet",
+          "timber",
+          "wood cost"
+        ],
+        "hi_latn": [
+          "lakdi",
+          "ghan fut",
+          "cft rate",
+          "sagwan cft"
+        ],
+        "ta_latn": [
+          "maram",
+          "cft"
+        ],
+        "ml_latn": [
+          "thadi",
+          "cft"
+        ],
+        "bn_latn": [
+          "kath"
+        ],
+        "mr_latn": [
+          "lakud"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cft",
+          "cu ft",
+          "timber",
+          "teak",
+          "sagwan"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume"
+        ],
+        "basis": "fld.furniture_home_furnishing.volume_cft",
+        "formula": "cft * rate_per_cft; cft = L_ft*W_in*T_in/144",
+        "typical_range": {
+          "INR_per_cft_teak": [
+            3500,
+            9000
+          ],
+          "INR_per_cft_sal_hardwood": [
+            1500,
+            3500
+          ],
+          "INR_per_cft_rubberwood": [
+            900,
+            1800
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "4407",
+        "notes": "Sawn timber 4407 18%; when built into furniture follows furniture rate. Forest-depot purchases may attract income-tax TCS on forest produce (206C -> 394).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Purchases / Sales",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.carpentry_material",
+      "name": "Material cost (ply, laminate, board, adhesive)",
+      "kind": "base_value",
+      "description": "Material component when carpenter bills material + labour separately (common in custom work).",
+      "aliases": {
+        "en": [
+          "material",
+          "ply",
+          "laminate",
+          "board",
+          "raw material"
+        ],
+        "hi_latn": [
+          "maal",
+          "saaman",
+          "material kharcha",
+          "ply sunmica fevicol"
+        ],
+        "mr_latn": [
+          "saman"
+        ],
+        "ta_latn": [
+          "saman",
+          "material"
+        ],
+        "bn_latn": [
+          "maal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "material",
+          "ply",
+          "sheets",
+          "laminate",
+          "sunmica"
+        ],
+        "co_occurs_with": [
+          "fld.furniture_home_furnishing.board_material",
+          "fld.furniture_home_furnishing.board_thickness_mm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.actuals"
+        ],
+        "formula": "sum(sheets * rate_per_sheet) + laminate + adhesive + misc",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "In works contract the material is part of a single composite service at 18%; separate material line does not create a separate goods supply.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.sub_contractor",
+          "role.service_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.carpentry_labour",
+      "name": "Carpentry labour",
+      "kind": "charge",
+      "description": "Labour of carpenter: per sq ft, per piece, per day (dihadi) or lump sum (theka).",
+      "aliases": {
+        "en": [
+          "labour",
+          "labour charges",
+          "carpentry",
+          "workmanship"
+        ],
+        "hi": [
+          "मजदूरी",
+          "बढ़ईगिरी"
+        ],
+        "hi_latn": [
+          "majduri",
+          "mazdoori",
+          "labour",
+          "theka",
+          "dihadi"
+        ],
+        "mr_latn": [
+          "majuri",
+          "sutarkam"
+        ],
+        "gu_latn": [
+          "majuri",
+          "suthar kaam"
+        ],
+        "ta_latn": [
+          "kooli",
+          "thachar kooli"
+        ],
+        "te_latn": [
+          "kooli",
+          "vadrangi kooli"
+        ],
+        "kn_latn": [
+          "kooli",
+          "badagi kelasa"
+        ],
+        "ml_latn": [
+          "kooli",
+          "aashari pani"
+        ],
+        "bn_latn": [
+          "mojuri",
+          "mistri khoroch"
+        ],
+        "pa_latn": [
+          "dihadi",
+          "mistri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "labour",
+          "majduri",
+          "theka",
+          "dihadi",
+          "workmanship"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_piece",
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "area_sqft * labour_psf | days * daily_wage | lump sum",
+        "typical_range": {
+          "INR_per_sqft_labour": [
+            100,
+            350
+          ],
+          "INR_per_day_carpenter": [
+            700,
+            1500
+          ],
+          "INR_per_day_helper": [
+            450,
+            800
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9954 / 9987",
+        "notes": "Labour-only on customer material: service 18% (not \"job work\" unless principal is a registered person). Unregistered karigar below threshold: no GST. B2B payer deducts TDS 194C (it_1961) / 393(1) Table contractor payments (it_2025, verify sl. no.).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.sub_contractor",
+          "role.service_provider",
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Direct Income / Labour",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Kacha bills show only \"majduri\" lump sum; helper wages often a separate line."
+      ]
+    },
+    {
+      "id": "chg.furniture_home_furnishing.karigar_piece_rate",
+      "name": "Karigar piece-rate labour (workshop)",
+      "kind": "charge",
+      "description": "Workshop owner pays carpenter/polisher per article (e.g. per sofa frame, per bed); appears in job-work bills between workshops.",
+      "aliases": {
+        "en": [
+          "piece rate",
+          "per piece labour",
+          "contract labour"
+        ],
+        "hi_latn": [
+          "nag ki majduri",
+          "per peace",
+          "theka per nag"
+        ],
+        "pa_latn": [
+          "peace rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "piece rate",
+          "per piece labour",
+          "frame labour"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces * labour_per_piece",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9988",
+        "notes": "Job work on furniture (not textile) at 18% (verify); textile job work 5%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker",
+          "role.sub_contractor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.mattress_size_price",
+      "name": "Mattress size-based price",
+      "kind": "base_value",
+      "description": "Mattress price from size grid (L x W x thickness); custom sizes priced per sq inch or next-size-up.",
+      "aliases": {
+        "en": [
+          "mattress",
+          "size",
+          "single",
+          "double",
+          "queen",
+          "king"
+        ],
+        "hi_latn": [
+          "gadda",
+          "gadde ka rate"
+        ],
+        "mr_latn": [
+          "gadi"
+        ],
+        "ta_latn": [
+          "methai"
+        ],
+        "te_latn": [
+          "paruvu"
+        ],
+        "kn_latn": [
+          "hasige"
+        ],
+        "ml_latn": [
+          "metha"
+        ],
+        "bn_latn": [
+          "tosok",
+          "gadi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mattress",
+          "72x",
+          "78x",
+          "queen",
+          "king"
+        ],
+        "regex": [
+          "(?i)\\b(72|75|78)\\s*[x\\*]\\s*(30|36|48|60|66|70|72)(\\s*[x\\*]\\s*\\d{1,2})?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_area"
+        ],
+        "basis": "fld.furniture_home_furnishing.mattress_size_in",
+        "formula": "grid_price(L,W,T) | L_in*W_in*rate_per_sq_in",
+        "typical_range": {
+          "INR_per_piece": [
+            2500,
+            150000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9404",
+        "notes": "Mattresses 9404 18% (verify GST 2.0 entry). Coir mattresses: check if coir-products concession applies (verify). MRP-based for branded packed mattresses.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.manufacturer",
+          "role.contract_manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.carpet_per_sqft",
+      "name": "Carpet / rug / dhurrie per sq ft",
+      "kind": "base_value",
+      "description": "Hand-knotted, tufted and flat-woven carpets and dhurries priced per sq ft (or sq m for export).",
+      "aliases": {
+        "en": [
+          "carpet",
+          "rug",
+          "dhurrie",
+          "durrie",
+          "per sq ft"
+        ],
+        "hi_latn": [
+          "kaleen",
+          "qaleen",
+          "dari",
+          "durri",
+          "galicha",
+          "shatranji"
+        ],
+        "ur_latn": [
+          "qaleen"
+        ],
+        "mr_latn": [
+          "galicha",
+          "satranji"
+        ],
+        "bn_latn": [
+          "galicha",
+          "shatranchi"
+        ],
+        "ta_latn": [
+          "jamakkalam",
+          "kambalam"
+        ],
+        "te_latn": [
+          "dhurrie",
+          "jamkhana"
+        ],
+        "kn_latn": [
+          "jamakhana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "carpet",
+          "rug",
+          "dhurrie",
+          "kaleen",
+          "kpsi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_piece"
+        ],
+        "basis": "fld.furniture_home_furnishing.area_sqft",
+        "formula": "length_ft * width_ft * rate_psf",
+        "typical_range": {
+          "INR_per_sqft_hand_knotted": [
+            250,
+            6000
+          ],
+          "INR_per_sqft_tufted": [
+            90,
+            450
+          ],
+          "INR_per_sqft_dhurrie": [
+            40,
+            250
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "5701/5702/5703/5705",
+        "notes": "Carpets and textile floor coverings ch 57 at 5% (verify for machine-made). Exports under LUT zero-rated.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.curtain_fabric",
+      "name": "Curtain / upholstery fabric",
+      "kind": "base_value",
+      "description": "Fabric per metre for curtains, upholstery; sold by metre at fabric width (panna).",
+      "aliases": {
+        "en": [
+          "fabric",
+          "cloth",
+          "curtain cloth",
+          "upholstery fabric",
+          "per mtr"
+        ],
+        "hi_latn": [
+          "kapda",
+          "parde ka kapda",
+          "meter"
+        ],
+        "gu_latn": [
+          "kapad"
+        ],
+        "mr_latn": [
+          "kapad"
+        ],
+        "ta_latn": [
+          "thuni",
+          "thuni meter"
+        ],
+        "bn_latn": [
+          "kapor"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fabric",
+          "mtr",
+          "meter",
+          "cloth",
+          "panna"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length"
+        ],
+        "basis": "fld.furniture_home_furnishing.fabric_metres",
+        "formula": "metres * rate_per_m",
+        "typical_range": {
+          "INR_per_m": [
+            150,
+            3500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "5208-5516 / 5407 / 6006",
+        "notes": "Fabric sold as fabric: 5%. If shop stitches and delivers finished curtains, the whole supply becomes made-up curtains (6303) — fabric follows principal.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.made_up_piece",
+      "name": "Made-up home textile (bed sheet, cushion cover, towel, quilt)",
+      "kind": "base_value",
+      "description": "Ready made-ups priced per piece/set; GST depends on value per piece.",
+      "aliases": {
+        "en": [
+          "bedsheet",
+          "bed sheet",
+          "cushion cover",
+          "towel",
+          "quilt",
+          "comforter",
+          "blanket",
+          "dohar"
+        ],
+        "hi_latn": [
+          "chadar",
+          "chaddar",
+          "takiya cover",
+          "razai",
+          "dohar",
+          "kambal",
+          "tauliya"
+        ],
+        "ta_latn": [
+          "bedsheet",
+          "porvai",
+          "thalaiyanai urai"
+        ],
+        "bn_latn": [
+          "chador",
+          "kantha",
+          "lep"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bedsheet",
+          "cushion cover",
+          "towel",
+          "quilt",
+          "dohar",
+          "blanket"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "qty * rate; rate_pct = 5 if taxable/qty <= 2500 else 18",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "6301/6302/6304",
+        "notes": "5% if transaction value per piece <= Rs 2,500 else 18% (verify that GST 2.0 threshold covers ch 63 made-ups). Quilts/pillows filled (9404) follow 9404 rate (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.loft_unit",
+      "name": "Loft unit",
+      "kind": "charge",
+      "description": "Storage loft above wardrobe/kitchen; quoted per sq ft or rft at a lower rate than main unit.",
+      "aliases": {
+        "en": [
+          "loft",
+          "top loft",
+          "overhead"
+        ],
+        "hi_latn": [
+          "loft",
+          "tand",
+          "taand",
+          "parchhati",
+          "mala"
+        ],
+        "mr_latn": [
+          "mala",
+          "potmala"
+        ],
+        "gu_latn": [
+          "majlo",
+          "loft"
+        ],
+        "ta_latn": [
+          "loft",
+          "paran"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "loft",
+          "taand",
+          "parchhati"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_length"
+        ],
+        "formula": "loft_sqft * loft_rate",
+        "typical_range": {
+          "INR_per_sqft": [
+            500,
+            1800
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.sub_contractor",
+          "role.service_provider",
+          "role.manufacturer",
+          "role.contract_manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.hardware_extra",
+      "name": "Hardware & fittings extra",
+      "kind": "charge",
+      "description": "Hinges, channels, handles, locks, lift-ups charged extra or upgrade over basic hardware.",
+      "aliases": {
+        "en": [
+          "hardware",
+          "fittings",
+          "hinges",
+          "channels",
+          "handles",
+          "soft close"
+        ],
+        "hi_latn": [
+          "fitting",
+          "kabza",
+          "kabje",
+          "handle",
+          "chitkani",
+          "tala"
+        ],
+        "mr_latn": [
+          "bijagri"
+        ],
+        "gu_latn": [
+          "misagra"
+        ],
+        "ta_latn": [
+          "kirai",
+          "hinge"
+        ],
+        "bn_latn": [
+          "kobja"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hardware",
+          "hinges",
+          "channel",
+          "soft close",
+          "Hettich",
+          "Hafele",
+          "Ebco"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.actuals",
+          "calc.flat"
+        ],
+        "formula": "qty * rate per pair/set | actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "8302",
+        "notes": "Sold with furniture/works contract: follows principal (18%). Over-the-counter: 8302 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "printed_as": [
+        "separate line",
+        "included in sq ft rate"
+      ]
+    },
+    {
+      "id": "chg.furniture_home_furnishing.kitchen_accessories",
+      "name": "Kitchen accessories (baskets, tandem, carousel, pull-outs)",
+      "kind": "charge",
+      "description": "Per-piece add-ons over running-foot price.",
+      "aliases": {
+        "en": [
+          "accessories",
+          "tandem box",
+          "basket",
+          "magic corner",
+          "carousel",
+          "pull out",
+          "bottle pull out",
+          "cutlery tray"
+        ],
+        "hi_latn": [
+          "tokri",
+          "basket",
+          "accessory"
+        ],
+        "ta_latn": [
+          "basket"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tandem",
+          "carousel",
+          "magic corner",
+          "pull out",
+          "basket",
+          "accessories"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "sum(qty_i * rate_i)",
+        "typical_range": {
+          "INR_per_piece": [
+            1500,
+            60000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.countertop",
+      "name": "Countertop (granite / quartz / solid surface)",
+      "kind": "charge",
+      "description": "Kitchen countertop per rft (2 ft depth) or per sq ft, including edge polish and cut-outs.",
+      "aliases": {
+        "en": [
+          "countertop",
+          "counter top",
+          "granite",
+          "quartz",
+          "platform",
+          "Corian"
+        ],
+        "hi_latn": [
+          "patthar",
+          "granite slab",
+          "platform"
+        ],
+        "ta_latn": [
+          "granite",
+          "kal"
+        ],
+        "mr_latn": [
+          "otta"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "countertop",
+          "granite",
+          "quartz",
+          "platform"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length",
+          "calc.per_area"
+        ],
+        "formula": "rft * rate | sqft * rate + cutouts * rate_cutout",
+        "typical_range": {
+          "INR_per_rft": [
+            600,
+            4500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "6802 / 6810",
+        "notes": "Separately supplied granite slab: 6802 rate (verify GST 2.0 rate for granite/marble slabs).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.shutter_upgrade",
+      "name": "Finish / shutter upgrade",
+      "kind": "charge",
+      "description": "Upgrade from basic laminate to acrylic, PU, glass, veneer, duco; per sq ft differential.",
+      "aliases": {
+        "en": [
+          "upgrade",
+          "acrylic",
+          "PU finish",
+          "glass shutter",
+          "profile shutter",
+          "veneer upgrade"
+        ],
+        "hi_latn": [
+          "upgrade",
+          "acrylic",
+          "PU polish"
+        ],
+        "ta_latn": [
+          "acrylic"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "acrylic",
+          "PU",
+          "duco",
+          "glass shutter",
+          "upgrade"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area"
+        ],
+        "formula": "shutter_sqft * (upgrade_rate - base_rate)",
+        "typical_range": {
+          "INR_per_sqft": [
+            150,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.polish_charge",
+      "name": "Polish / finishing",
+      "kind": "charge",
+      "description": "Melamine, PU, lacquer, French polish, duco on solid wood or veneer, per sq ft of surface.",
+      "aliases": {
+        "en": [
+          "polish",
+          "finishing",
+          "melamine",
+          "PU",
+          "duco",
+          "lacquer"
+        ],
+        "hi_latn": [
+          "polish",
+          "polis",
+          "raangai",
+          "kalai"
+        ],
+        "ta_latn": [
+          "polish",
+          "varnish"
+        ],
+        "bn_latn": [
+          "palish",
+          "barnish"
+        ],
+        "mr_latn": [
+          "polish"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "polish",
+          "melamine",
+          "PU",
+          "duco",
+          "lacquer"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.flat"
+        ],
+        "formula": "surface_sqft * polish_rate",
+        "typical_range": {
+          "INR_per_sqft": [
+            35,
+            350
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Polisher billing a carpenter or customer separately: service 18% (polisher below threshold — no GST).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.veneer_inlay",
+      "name": "Veneer / inlay / carving work",
+      "kind": "charge",
+      "description": "Decorative veneer, wood inlay (Hoshiarpur, Mysore), hand carving (Saharanpur) charged extra per sq ft or per piece.",
+      "aliases": {
+        "en": [
+          "veneer",
+          "inlay",
+          "carving",
+          "handcarved",
+          "jaali"
+        ],
+        "hi_latn": [
+          "nakkashi",
+          "nakashi",
+          "khudai",
+          "jaali",
+          "manabbat"
+        ],
+        "pa_latn": [
+          "jadai",
+          "inlay"
+        ],
+        "kn_latn": [
+          "kettane"
+        ],
+        "ur_latn": [
+          "naqqashi",
+          "kandakari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "carving",
+          "inlay",
+          "veneer",
+          "nakkashi",
+          "jaali"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_piece"
+        ],
+        "formula": "sqft * rate | per piece lump",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Notified handicraft articles (e.g. wood inlay/carved articles 4420) may qualify for 5% handicraft rate — not machine-made furniture (verify list).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.glass_mirror",
+      "name": "Glass / mirror",
+      "kind": "charge",
+      "description": "Table tops, shutters, dressing mirrors per sq ft with edge polish/bevelling.",
+      "aliases": {
+        "en": [
+          "glass",
+          "mirror",
+          "toughened glass",
+          "bevel"
+        ],
+        "hi_latn": [
+          "sheesha",
+          "kaanch",
+          "aaina"
+        ],
+        "ta_latn": [
+          "kannadi"
+        ],
+        "bn_latn": [
+          "kach",
+          "ayna"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "glass",
+          "mirror",
+          "toughened",
+          "bevel"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area"
+        ],
+        "formula": "sqft * rate + edge_rft * edge_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "7007/7009",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.edge_banding",
+      "name": "Edge banding / beading",
+      "kind": "charge",
+      "description": "PVC edge band or wooden beading per rft; often hidden in sq ft rate.",
+      "aliases": {
+        "en": [
+          "edge band",
+          "edge banding",
+          "beading",
+          "lipping"
+        ],
+        "hi_latn": [
+          "patti",
+          "beading",
+          "kinara patti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "edge band",
+          "beading",
+          "lipping"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length"
+        ],
+        "formula": "rft * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.wastage_allowance",
+      "name": "Material wastage allowance",
+      "kind": "charge",
+      "description": "Percentage added on sheet material for cutting wastage (5-15%) in cost-plus carpentry quotes.",
+      "aliases": {
+        "en": [
+          "wastage",
+          "cutting waste",
+          "extra sheets"
+        ],
+        "hi_latn": [
+          "wastage",
+          "kat-pit",
+          "bekar maal"
+        ],
+        "ta_latn": [
+          "wastage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "wastage",
+          "extra sheet"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "material_value * wastage_pct/100",
+        "typical_range": {
+          "pct": [
+            5,
+            15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.sub_contractor",
+          "role.service_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.anti_termite_treatment",
+      "name": "Anti-termite / seasoning treatment",
+      "kind": "charge",
+      "description": "Chemical treatment, kiln seasoning of solid wood or ply; termite warranty.",
+      "aliases": {
+        "en": [
+          "anti termite",
+          "termite treatment",
+          "seasoning",
+          "kiln dried",
+          "borer treatment"
+        ],
+        "hi_latn": [
+          "deemak dawai",
+          "dimak",
+          "seasoning"
+        ],
+        "ta_latn": [
+          "karayan marundhu"
+        ],
+        "mr_latn": [
+          "vaalvi aushadh"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "termite",
+          "seasoning",
+          "deemak",
+          "kiln"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_volume",
+          "calc.flat"
+        ],
+        "formula": "sqft or cft * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.upholstery_labour",
+      "name": "Upholstery labour (per seat)",
+      "kind": "charge",
+      "description": "Upholsterer charge per seat for new sofa or re-upholstery; fabric extra.",
+      "aliases": {
+        "en": [
+          "upholstery",
+          "upholstery labour",
+          "stitching",
+          "re-upholstery"
+        ],
+        "hi_latn": [
+          "gaddi banwai",
+          "sofa majduri",
+          "kapda chadhai"
+        ],
+        "bn_latn": [
+          "gadi"
+        ],
+        "ta_latn": [
+          "sofa velai"
+        ],
+        "mr_latn": [
+          "gadi kaam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "upholstery",
+          "per seat",
+          "recover",
+          "re-upholstery"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "seats * labour_per_seat",
+        "typical_range": {
+          "INR_per_seat": [
+            600,
+            3500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9987 / 9954",
+        "notes": "Repair/re-upholstery of customer sofa = repair service 18% (SAC 9987, verify 6-digit).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.repairer",
+          "role.service_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.foam_cushion",
+      "name": "Foam / cushion filling",
+      "kind": "charge",
+      "description": "Foam by density and thickness, fibre filling, springs for sofa or cushions.",
+      "aliases": {
+        "en": [
+          "foam",
+          "cushion",
+          "fibre filling",
+          "HR foam",
+          "springs"
+        ],
+        "hi_latn": [
+          "foam",
+          "gaddi",
+          "rui",
+          "fibre"
+        ],
+        "ta_latn": [
+          "foam"
+        ],
+        "bn_latn": [
+          "foam",
+          "tula"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "foam",
+          "density",
+          "cushion",
+          "fibre"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_volume"
+        ],
+        "formula": "pieces * rate | L*W*T * rate_per_cu_in",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "3921/9404",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.curtain_stitching",
+      "name": "Curtain stitching",
+      "kind": "charge",
+      "description": "Per panel or per metre stitching by pleat type (eyelet, American pleat, pinch, ripple).",
+      "aliases": {
+        "en": [
+          "stitching",
+          "stitching charges",
+          "per panel",
+          "pleating"
+        ],
+        "hi_latn": [
+          "silai",
+          "silayi",
+          "parda silai"
+        ],
+        "gu_latn": [
+          "silai"
+        ],
+        "mr_latn": [
+          "shivan"
+        ],
+        "ta_latn": [
+          "thaiyal",
+          "thaiyal kooli"
+        ],
+        "te_latn": [
+          "kuttu"
+        ],
+        "kn_latn": [
+          "holige"
+        ],
+        "ml_latn": [
+          "thayyal"
+        ],
+        "bn_latn": [
+          "selai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stitching",
+          "silai",
+          "pleat",
+          "eyelet",
+          "per panel"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_length"
+        ],
+        "formula": "panels * rate_per_panel | metres * rate_per_m",
+        "typical_range": {
+          "INR_per_panel": [
+            150,
+            900
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "6303 / 9988",
+        "notes": "With shop fabric: part of made-up curtain (6303; 5% if per-piece value <= 2,500). On customer fabric: tailoring service (5%, verify). Job work for registered principal: textile job work 5%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.curtain_lining",
+      "name": "Curtain lining / blackout",
+      "kind": "charge",
+      "description": "Lining fabric per metre plus extra stitching.",
+      "aliases": {
+        "en": [
+          "lining",
+          "blackout",
+          "astar"
+        ],
+        "hi_latn": [
+          "astar",
+          "lining"
+        ],
+        "ur_latn": [
+          "astar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lining",
+          "blackout",
+          "astar"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length"
+        ],
+        "formula": "metres * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.track_rod",
+      "name": "Curtain track / rod / brackets",
+      "kind": "charge",
+      "description": "Aluminium tracks, MS/SS rods, brackets, finials, per running ft or per set.",
+      "aliases": {
+        "en": [
+          "track",
+          "rod",
+          "curtain rod",
+          "channel",
+          "bracket",
+          "finial",
+          "motorised track"
+        ],
+        "hi_latn": [
+          "parda rod",
+          "rod",
+          "patti",
+          "bracket"
+        ],
+        "ta_latn": [
+          "rod"
+        ],
+        "mr_latn": [
+          "rod"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "track",
+          "rod",
+          "bracket",
+          "finial"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length",
+          "calc.per_piece"
+        ],
+        "formula": "rft * rate + brackets * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "8302 / 7610 / 7326",
+        "notes": "Separately priced rods are a separate supply at 18% even on a curtain invoice; at a single price with curtains it becomes mixed supply at highest rate (18%).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.blinds_per_sqft",
+      "name": "Blinds per sq ft",
+      "kind": "base_value",
+      "description": "Roller, zebra, roman, venetian, wooden blinds per sq ft with minimum area.",
+      "aliases": {
+        "en": [
+          "blinds",
+          "roller blind",
+          "zebra",
+          "roman blind",
+          "venetian"
+        ],
+        "hi_latn": [
+          "chik",
+          "blind"
+        ],
+        "ta_latn": [
+          "blind"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "blind",
+          "roller",
+          "zebra",
+          "venetian"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(area_sqft, min_sqft) * rate",
+        "typical_range": {
+          "INR_per_sqft": [
+            90,
+            900
+          ],
+          "min_sqft": [
+            10,
+            16
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "6303 / 3925 / 7610",
+        "notes": "Textile roller blinds may be 6303 (5% if <= 2,500 per piece); PVC/aluminium/wooden blinds 18% (verify classification).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.custom_size_surcharge",
+      "name": "Custom size surcharge",
+      "kind": "charge",
+      "description": "Non-standard mattress, sofa or bed size: % or flat over nearest standard size.",
+      "aliases": {
+        "en": [
+          "custom size",
+          "non standard",
+          "special size",
+          "made to measure"
+        ],
+        "hi_latn": [
+          "naap se",
+          "special size"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "custom size",
+          "special size",
+          "non standard"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "base * pct/100 | flat",
+        "typical_range": {
+          "pct": [
+            5,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.design_fee",
+      "name": "Design / 3D rendering fee",
+      "kind": "charge",
+      "description": "Interior design fee: per sq ft of carpet area, lump sum, or % of project; often adjustable against order.",
+      "aliases": {
+        "en": [
+          "design fee",
+          "3D design",
+          "rendering",
+          "consultation",
+          "design charges"
+        ],
+        "hi_latn": [
+          "design charge"
+        ],
+        "ta_latn": [
+          "design charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "design fee",
+          "3D",
+          "rendering",
+          "consultation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_area",
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "lump | carpet_sqft * rate | project_value * pct/100",
+        "typical_range": {
+          "pct_of_project": [
+            5,
+            15
+          ],
+          "INR_per_sqft": [
+            50,
+            300
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998391",
+        "notes": "Interior design service 18%. If adjusted against later order, credit by reducing works-contract value (do not reverse tax on design invoice unless credit note).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.site_measurement_fee",
+      "name": "Site measurement / visit fee",
+      "kind": "charge",
+      "description": "Fee for site visit and measurement, refundable/adjustable on order.",
+      "aliases": {
+        "en": [
+          "measurement charges",
+          "site visit",
+          "visit charges"
+        ],
+        "hi_latn": [
+          "naap charge",
+          "visit charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "measurement",
+          "site visit",
+          "visit charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "typical_range": {
+          "INR": [
+            199,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.assembly_fitting",
+      "name": "Assembly / fitting",
+      "kind": "charge",
+      "description": "Assembly of flat-pack/knock-down furniture, wall mounting, fitting at site.",
+      "aliases": {
+        "en": [
+          "assembly",
+          "fitting",
+          "installation",
+          "fixing",
+          "wall mounting"
+        ],
+        "hi_latn": [
+          "fitting",
+          "jodna",
+          "lagwai",
+          "fitting charge"
+        ],
+        "mr_latn": [
+          "bassavne"
+        ],
+        "ta_latn": [
+          "fitting"
+        ],
+        "bn_latn": [
+          "fitting"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "assembly",
+          "fitting",
+          "installation",
+          "fixing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_piece",
+          "calc.percent_of_line"
+        ],
+        "formula": "flat | per piece | % of product value",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Naturally bundled with furniture supply => composite, principal (furniture) rate. Assembly by third-party technician billed separately: 18%. Rod fitting on curtain bill: 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "printed_as": [
+        "FREE",
+        "separate line"
+      ]
+    },
+    {
+      "id": "chg.furniture_home_furnishing.floor_carrying",
+      "name": "Floor / staircase carrying charge",
+      "kind": "charge",
+      "description": "Extra labour per floor where no lift, or hoisting by rope through balcony.",
+      "aliases": {
+        "en": [
+          "floor charges",
+          "carrying",
+          "staircase",
+          "no lift",
+          "hoisting"
+        ],
+        "hi_latn": [
+          "chadhai",
+          "upar chadhana",
+          "manzil charge",
+          "palledari"
+        ],
+        "mr_latn": [
+          "hamali"
+        ],
+        "ta_latn": [
+          "eetru kooli"
+        ],
+        "bn_latn": [
+          "tola"
+        ],
+        "gu_latn": [
+          "chadhamani"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "floor",
+          "no lift",
+          "carrying",
+          "chadhai",
+          "hoisting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "floors_above_ground * rate_per_floor * items",
+        "typical_range": {
+          "INR_per_floor_item": [
+            100,
+            500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.old_furniture_removal",
+      "name": "Old furniture / mattress removal or dismantling",
+      "kind": "charge",
+      "description": "Dismantling existing wardrobe/kitchen, disposal of old mattress or sofa.",
+      "aliases": {
+        "en": [
+          "dismantling",
+          "removal",
+          "disposal",
+          "uninstall"
+        ],
+        "hi_latn": [
+          "purana hatana",
+          "todna",
+          "dismantle"
+        ],
+        "ta_latn": [
+          "pirippu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dismantling",
+          "removal",
+          "disposal",
+          "old"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_area"
+        ],
+        "formula": "flat | sqft * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.old_furniture_exchange",
+      "name": "Old furniture / mattress exchange credit",
+      "kind": "adjustment",
+      "description": "Exchange value of customer old mattress/sofa deducted from bill.",
+      "aliases": {
+        "en": [
+          "exchange",
+          "exchange offer",
+          "old for new",
+          "buyback"
+        ],
+        "hi_latn": [
+          "purana do naya lo",
+          "exchange"
+        ],
+        "ta_latn": [
+          "exchange"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "exchange",
+          "old mattress",
+          "buyback"
+        ],
+        "co_occurs_with": [
+          "chg.exchange_buyback"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "payable = invoice_total - exchange_value",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Old goods are consideration in kind: GST is on the full price of the new item before exchange (sec 15). Purchase of old item from unregistered consumer: no RCM.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "Many shops wrongly show exchange as discount and charge GST on net — flag."
+      ]
+    },
+    {
+      "id": "chg.furniture_home_furnishing.display_piece_discount",
+      "name": "Display / floor-model discount",
+      "kind": "discount",
+      "description": "Discount on display piece, discontinued design, minor dent/scratch.",
+      "aliases": {
+        "en": [
+          "display piece",
+          "floor model",
+          "clearance",
+          "as is"
+        ],
+        "hi_latn": [
+          "display ka maal",
+          "shoroom piece"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "display piece",
+          "floor model",
+          "clearance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.flat"
+        ],
+        "formula": "line_value * pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Pre-supply discount on invoice reduces taxable value (sec 15(3)(a)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.no_cost_emi_discount",
+      "name": "No-cost EMI discount (interest subvention)",
+      "kind": "discount",
+      "description": "Retailer discount equal to the financier interest so customer pays only product price in EMIs.",
+      "aliases": {
+        "en": [
+          "no cost EMI",
+          "zero interest",
+          "interest subvention",
+          "EMI discount",
+          "0% EMI"
+        ],
+        "hi_latn": [
+          "bina byaj kisht",
+          "zero byaj"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "no cost emi",
+          "subvention",
+          "zero interest",
+          "emi discount"
+        ],
+        "co_occurs_with": [
+          "chg.emi_processing_fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "product_price - (financed_principal); typically 3-12% of price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Shown on invoice before supply: reduces taxable value. If paid to financier separately (subvention deducted from disbursal), it is an expense with financier GST 18%, not an invoice discount.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.free_bundle",
+      "name": "Free bundled items (cushions, pillows, protector)",
+      "kind": "discount",
+      "description": "Free pillows with mattress, free cushions with sofa, free mattress protector.",
+      "aliases": {
+        "en": [
+          "free",
+          "complimentary",
+          "free pillows",
+          "combo free"
+        ],
+        "hi_latn": [
+          "muft",
+          "free",
+          "saath mein"
+        ],
+        "ta_latn": [
+          "ilavasam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "free",
+          "complimentary",
+          "combo"
+        ],
+        "co_occurs_with": [
+          "chg.free_goods"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "value 0; cost absorbed",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Free item supplied with a priced item is part of the single supply (not gift under Sch I); if combo is a single price for differently rated goods => mixed supply at highest rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.booking_advance",
+      "name": "Booking advance",
+      "kind": "advance",
+      "description": "Advance at order booking (10-50%); balance before delivery.",
+      "aliases": {
+        "en": [
+          "advance",
+          "booking amount",
+          "token",
+          "deposit"
+        ],
+        "hi_latn": [
+          "bayana",
+          "advance",
+          "peshgi"
+        ],
+        "mr_latn": [
+          "isar",
+          "aagau"
+        ],
+        "gu_latn": [
+          "bana",
+          "upad"
+        ],
+        "ta_latn": [
+          "munpanam",
+          "advance"
+        ],
+        "bn_latn": [
+          "agrim",
+          "bayna"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "booking",
+          "token",
+          "bayana"
+        ],
+        "co_occurs_with": [
+          "chg.advance_adjusted"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "invoice_total * pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Goods: no GST on advance (verify notification). Works contract/services: GST on advance at receipt — issue receipt voucher; adjust on final invoice.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.milestone_billing",
+      "name": "Milestone / stage payment",
+      "kind": "payment",
+      "description": "Interior and works-contract stage bills: design sign-off, production, delivery, handover.",
+      "aliases": {
+        "en": [
+          "milestone",
+          "stage payment",
+          "running bill",
+          "RA bill"
+        ],
+        "hi_latn": [
+          "kisht",
+          "stage payment"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "milestone",
+          "stage",
+          "RA bill",
+          "running bill"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "contract_value * stage_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Each stage invoice taxable at 18% when due/received (time of supply services).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.sub_contractor",
+          "role.service_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.storage_holding",
+      "name": "Storage / holding charges for delayed delivery",
+      "kind": "charge",
+      "description": "Charged when customer delays taking delivery beyond grace period.",
+      "aliases": {
+        "en": [
+          "storage",
+          "holding charges",
+          "godown charges",
+          "warehousing"
+        ],
+        "hi_latn": [
+          "godown kiraya",
+          "rakhne ka charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "storage",
+          "holding",
+          "godown"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "days_beyond_grace * rate_per_day",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.cancellation_forfeiture",
+      "name": "Cancellation / advance forfeiture",
+      "kind": "adjustment",
+      "description": "Forfeit of booking advance or restocking fee on cancelled custom order.",
+      "aliases": {
+        "en": [
+          "cancellation charges",
+          "forfeit",
+          "restocking fee",
+          "non refundable"
+        ],
+        "hi_latn": [
+          "advance zabt",
+          "cancel charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cancellation",
+          "forfeit",
+          "restocking",
+          "non-refundable"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "advance * forfeit_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Whether forfeiture is consideration for a supply is contested; see CBIC circular on liquidated damages (178/10/2022-GST, verify). Custom item already made = supply of goods.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.rental_monthly",
+      "name": "Furniture rental (monthly)",
+      "kind": "base_value",
+      "description": "Furniture/appliance rental subscription per month (Furlenco/RentoMojo style, local tent/furniture hire).",
+      "aliases": {
+        "en": [
+          "rent",
+          "rental",
+          "monthly rent",
+          "subscription",
+          "hire"
+        ],
+        "hi_latn": [
+          "kiraya",
+          "bhada"
+        ],
+        "mr_latn": [
+          "bhade"
+        ],
+        "ta_latn": [
+          "vaadagai"
+        ],
+        "bn_latn": [
+          "bhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rental",
+          "per month",
+          "subscription",
+          "kiraya"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "months * monthly_rent",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9973",
+        "notes": "Rental of goods without operator: same rate as supply of the goods (18% furniture). B2B payer TDS on furniture rent: 194I(b) 10% (it_1961) / 393 rent (it_2025, verify sl. no.). Refundable deposit not taxable until adjusted/forfeited.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.rental_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.rental_deposit",
+      "name": "Refundable rental deposit",
+      "kind": "deposit",
+      "description": "Security deposit on rented furniture; refunded on return less damages.",
+      "aliases": {
+        "en": [
+          "security deposit",
+          "refundable deposit",
+          "caution money"
+        ],
+        "hi_latn": [
+          "jamanat",
+          "security"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "security deposit",
+          "refundable"
+        ],
+        "co_occurs_with": [
+          "chg.deposit_refundable"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "1-2 months rent",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not consideration until applied to damages/forfeited — then taxable.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.rental_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.export_packing",
+      "name": "Export packing & fumigation",
+      "kind": "charge",
+      "description": "Wooden crates/cartons with ISPM-15 heat treatment or fumigation for export furniture/handicrafts.",
+      "aliases": {
+        "en": [
+          "export packing",
+          "fumigation",
+          "ISPM 15",
+          "heat treatment",
+          "crating",
+          "seaworthy packing"
+        ],
+        "hi_latn": [
+          "packing",
+          "fumigation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fumigation",
+          "ISPM",
+          "crating",
+          "export packing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.per_container",
+          "calc.flat"
+        ],
+        "formula": "cbm * rate | per container",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 0,
+        "notes": "Part of export value (FOB). Zero-rated under LUT; fumigation agency bills 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.turnkey_management_fee",
+      "name": "Turnkey / project management fee",
+      "kind": "charge",
+      "description": "Interior contractor fee as % of project for coordinating civil, electrical, carpentry vendors.",
+      "aliases": {
+        "en": [
+          "PMC",
+          "project management",
+          "turnkey fee",
+          "supervision"
+        ],
+        "hi_latn": [
+          "supervision",
+          "dekh-rekh"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PMC",
+          "project management",
+          "turnkey",
+          "supervision"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "project_value * pct/100",
+        "typical_range": {
+          "pct": [
+            8,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9954 / 998391",
+        "notes": "Pure-agent treatment only if vendor bills are in client name and actual cost recovered (rule 33).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.rate_difference_grade",
+      "name": "Board grade / spec rate difference",
+      "kind": "adjustment",
+      "description": "Debit/credit note when MR ply supplied instead of BWP, or spec changed after order.",
+      "aliases": {
+        "en": [
+          "rate difference",
+          "spec change",
+          "grade difference",
+          "RD"
+        ],
+        "hi_latn": [
+          "rate farak",
+          "bhav antar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rate difference",
+          "grade",
+          "spec change"
+        ],
+        "co_occurs_with": [
+          "chg.rate_difference"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_area"
+        ],
+        "formula": "sqft * (rate_new - rate_old)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Issue debit/credit note against original invoice (sec 34).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.furniture_home_furnishing.transit_damage_replacement",
+      "name": "Transit damage / replacement deduction",
+      "kind": "deduction",
+      "description": "Dealer deducts value of damaged pieces or claims replacement from manufacturer.",
+      "aliases": {
+        "en": [
+          "damage",
+          "breakage",
+          "transit damage",
+          "replacement"
+        ],
+        "hi_latn": [
+          "tootfoot",
+          "tuta-phuta",
+          "kharab maal"
+        ],
+        "gu_latn": [
+          "tutfut"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "damage",
+          "breakage",
+          "tootfoot"
+        ],
+        "co_occurs_with": [
+          "chg.damage_deduction"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "value of damaged items",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Supplier credit note reduces tax; buyer debit note alone does not reduce supplier liability.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.mrp",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.quantity_discount",
+    "chg.scheme_discount",
+    "chg.special_discount",
+    "chg.festive_offer_discount",
+    "chg.coupon_discount",
+    "chg.free_goods",
+    "chg.rate_difference",
+    "chg.turnover_discount",
+    "chg.freight_outward",
+    "chg.freight_inward",
+    "chg.packing_forwarding",
+    "chg.insurance_transit",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.delivery_charge",
+    "chg.installation",
+    "chg.exchange_buyback",
+    "chg.extended_warranty",
+    "chg.emi_processing_fee",
+    "chg.card_surcharge",
+    "chg.late_payment_interest",
+    "chg.round_off",
+    "chg.advance_adjusted",
+    "chg.credit_note_adjusted",
+    "chg.deposit_refundable",
+    "chg.damage_deduction",
+    "chg.retention_money",
+    "chg.liquidated_damages",
+    "chg.security_deposit_deduction",
+    "chg.platform_fee",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.tcs_income_tax",
+    "chg.gst_tds",
+    "chg.gst_tcs"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Normalise dimensions",
+      "formula": "ft = mm/304.8 = in/12; area_sqft = L_ft*H_ft (front) or L*W (carpet); 1 sq m = 10.7639 sq ft; cft = L_ft*W_in*T_in/144",
+      "output": "area_sqft / running_ft / volume_cft"
+    },
+    {
+      "step": 2,
+      "name": "Line base value",
+      "formula": "per piece: qty*rate | per seat: seats*rate | per sq ft: area*rate | per rft: rft*rate | per metre: m*rate | per day: days*wage",
+      "output": "line_gross"
+    },
+    {
+      "step": 3,
+      "name": "Cost build-up (custom work only)",
+      "formula": "material = sum(sheets*rate)*(1+wastage_pct/100) + hardware + laminate; labour = area*labour_psf; quote = material*(1+margin) + labour",
+      "output": "line_gross"
+    },
+    {
+      "step": 4,
+      "name": "Add-ons per line",
+      "formula": "loft + accessories + countertop + shutter_upgrade + polish + carving + glass",
+      "output": "line_gross_with_addons"
+    },
+    {
+      "step": 5,
+      "name": "Line discount",
+      "formula": "line_taxable = line_gross - line_discount (display piece, festive, trade)",
+      "output": "line_taxable"
+    },
+    {
+      "step": 6,
+      "name": "Invoice-level discount and charges allocation",
+      "formula": "allocate invoice discount, freight, packing, delivery, floor-carrying pro-rata by line_taxable (composite: follow principal rate)",
+      "output": "line_taxable_final"
+    },
+    {
+      "step": 7,
+      "name": "Rate determination",
+      "formula": "furniture 18; bamboo/cane 5 (verify); made-ups: 5 if line_taxable_final/qty <= 2500 else 18; carpets 5; works contract 18; single price for mixed rates => highest",
+      "output": "gst_rate per line"
+    },
+    {
+      "step": 8,
+      "name": "GST",
+      "formula": "intra: cgst = sgst = taxable*rate/200; inter or works contract site in other state: igst = taxable*rate/100 (POS = site for immovable property)",
+      "output": "tax per bucket"
+    },
+    {
+      "step": 9,
+      "name": "Invoice total and round-off",
+      "formula": "total = sum(taxable)+sum(tax); round_off = round(total) - total",
+      "output": "invoice_total"
+    },
+    {
+      "step": 10,
+      "name": "Settlement",
+      "formula": "payable = invoice_total - advances_received - exchange_value - credit_notes; EMI: financier pays (price - down payment - subvention)",
+      "output": "balance_payable"
+    },
+    {
+      "step": 11,
+      "name": "Withholding by payer",
+      "formula": "TDS 194C 1%/2% (contract) or 194Q 0.1% (goods) on value excl. GST; govt buyer GST TDS 2% on taxable value of contract > 2.5 L",
+      "output": "net_receivable"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.quotation",
+      "when": "custom/modular/interior work after measurement; BOQ with sq ft/rft rates",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "unregistered carpenters, market shops quoting \"without bill\" price",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.proforma_invoice",
+      "when": "B2B/export orders before advance; EMI financier approval",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.sales_order",
+      "when": "made-to-order furniture booking with specs and delivery date",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "advance received — mandatory for works contract/services (GST on advance)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "every taxable supply by a regular registered person",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "composition dealers; exempt supplies",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "small unregistered shops for B2C",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "goods sent for assembly/approval, transfer to site without sale, job work return",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.job_work_challan",
+      "when": "board/fabric sent to polisher, upholsterer, weaver (sec 143)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "consignment > Rs 50,000 inter-state or above state intra-state limit",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "B2B invoices if AATO > Rs 5 cr",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "goods sent by transporter (Panipat/Jodhpur/Kartarpur dispatches)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.pod",
+      "when": "delivery sign-off; damages noted at delivery",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.work_order",
+      "when": "corporate/builder interior contracts",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.measurement_book",
+      "when": "government/large contracts: measured quantities (sq ft, rft) per RA bill",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.running_account_bill",
+      "when": "stage billing in interior/turnkey projects",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.warranty_card",
+      "when": "mattresses, modular kitchens, office chairs (gas lift)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.job_card",
+      "when": "repair/re-upholstery and service complaints",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "returns, post-sale discounts, damage settlement",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "spec upgrade/rate difference after invoice",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.export_invoice",
+      "when": "export of furniture, carpets, handicrafts",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "exports and bulk B2B dispatches (CBM per item)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.certificate_of_origin",
+      "when": "exports needing preferential tariff or buyer demand",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.shipping_bill",
+      "when": "export clearance",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.gem_contract",
+      "when": "government purchase on GeM",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.marketplace_settlement",
+      "when": "online sellers reconciling TCS/TDS/commission",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "wholesale credit with dealers/carpenters",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.transit_pass",
+      "when": "movement of timber where state forest rules require (verify species/state)",
+      "mandatory": true
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state supply",
+      "notes": "Half of 5/18%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state supply",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "intra-UT (Chandigarh, J&K is a UT with legislature: SGST — check)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state, imports, SEZ; works contract where site state differs from supplier state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "rare: GTA freight (5% RCM option), legal services, renting by unregistered landlord of showroom",
+      "notes": "No RCM on purchase of old furniture from consumers"
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "government/PSU buyer on contract value > Rs 2.5 L",
+      "notes": "2% (1+1 or IGST 2)"
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "sales through e-commerce operators",
+      "notes": "0.5%"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "contract (194C -> 393), purchase of goods (194Q -> 393, 0.1%), e-commerce (194O -> 393), furniture rent (194I(b) 10% -> 393)",
+      "notes": "Give both it_1961 and it_2025 refs; verify 2025 Act table sl. nos."
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "purchase of timber/forest produce under forest lease or auction (206C(1) 2.5% -> 394)",
+      "notes": "Furniture is not in the notified luxury-goods TCS list (verify)"
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "imported furniture, mattresses, fittings, boards",
+      "notes": "Furniture BCD has been high (around 25%) — verify current tariff after Budget 2026-27"
+    },
+    {
+      "tax": "tax.customs.sws",
+      "when": "imports",
+      "notes": "10% of BCD unless exempted (verify)"
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "imports",
+      "notes": "At applicable GST rate on assessable value + BCD + SWS"
+    },
+    {
+      "tax": "tax.customs.anti_dumping",
+      "when": "specific boards/fittings from specified countries (e.g. MDF, glass, hinges — verify DGTR status)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.forest.transit_fee",
+      "when": "timber movement under state forest transit rules",
+      "notes": "Rates/species vary by state"
+    },
+    {
+      "tax": "tax.local.trade_licence",
+      "when": "municipal trade licence for showroom, sawmill, workshop",
+      "notes": ""
+    },
+    {
+      "tax": "tax.cess.bocw",
+      "when": "building works contracts where BOCW cess applies (large interior fit-outs)",
+      "notes": "1% of construction cost; applicability to interiors — verify"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.furniture_home_furnishing.works_contract_classification",
+      "name": "Works contract vs supply of goods",
+      "applies_when": "Built-in/fixed furniture, modular kitchens, wardrobes, panelling installed at site",
+      "detail": "Sec 2(119): transfer of property in goods in execution of a contract for immovable property = works contract service, 18%. Place of supply = location of property. Recipient ITC blocked u/s 17(5)(c)/(d). Loose furniture and factory modules merely placed/assembled = goods. Classification disputes common; keep contract terms and installation method on record.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.made_up_threshold",
+      "name": "Per-piece value threshold for made-ups",
+      "applies_when": "Curtains, bed linen, blankets, cushion covers (ch 63)",
+      "detail": "5% if sale value per piece <= Rs 2,500, else 18%; apply on transaction value per piece after discount. Confirm the GST 2.0 entry wording covers made-ups and how sets are counted.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.handicraft_rate",
+      "name": "Handicraft concessional rate eligibility",
+      "applies_when": "Carved/inlaid wood articles, handmade carpets, cane/bamboo items",
+      "detail": "Concessional 5% only for items listed as handicrafts and predominantly made by hand; machine-made \"handicraft-look\" furniture is 18%. Keep artisan/job-work records.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.bis_furniture_qco",
+      "name": "BIS Quality Control Order for furniture",
+      "applies_when": "Office/home chairs, tables/desks, storage units, beds as notified",
+      "detail": "Furniture QCO notified BIS standards (e.g. IS 17631/17632/17633/17635 — verify) with phased effective dates and MSME relaxations; BIS licence/ISI mark required once in force; imports also covered.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.legal_metrology",
+      "name": "Legal Metrology (Packaged Commodities)",
+      "applies_when": "Pre-packed mattresses, pillows, home textiles sold at retail",
+      "detail": "MRP, net quantity/dimensions in metric units, manufacturer/packer details, month of manufacture, consumer care; selling above MRP is an offence.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.forest_transit",
+      "name": "Timber transit pass and sawmill licence",
+      "applies_when": "Purchase/movement of timber, sawmills, wood-based units",
+      "detail": "State forest acts require transit passes for specified species and licensed sawmills/wood-based industries; teak/sandalwood/rosewood restrictions; imported timber needs phytosanitary clearance.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.export_rcmc_ispm15",
+      "name": "Export registrations and packaging norms",
+      "applies_when": "Furniture/handicraft/carpet exporters",
+      "detail": "IEC, RCMC from EPCH (handicrafts/furniture) or CEPC (carpets); ISPM-15 treated wood packaging; buyers may require FSC/VRIKSH timber legality and EU deforestation-regulation due diligence.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.gi_labels",
+      "name": "Geographical Indication / craft labels",
+      "applies_when": "Bhadohi carpets, Kashmir hand-knotted carpets, Saharanpur wood craft, Hoshiarpur inlay, Mysore rosewood inlay, Channapatna toys, Sankheda furniture, Warangal durries, Bhavani jamakkalam",
+      "detail": "Only authorised users may use GI name; labels/QR used in export and premium retail.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.eway_bill_bulky",
+      "name": "E-way bill for furniture consignments",
+      "applies_when": "Value > Rs 50,000 inter-state or above state intra-state limit",
+      "detail": "Generate before movement incl. to customer site and to job worker; furniture moved by shop tempo also needs Part B; delivery to site in another state: IGST + e-way bill.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.e_invoice",
+      "name": "E-invoicing",
+      "applies_when": "AATO > Rs 5 cr, B2B",
+      "detail": "IRN + QR on B2B invoices and credit/debit notes; B2C exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.tds_contractor",
+      "name": "Income-tax TDS on carpentry/interior contracts",
+      "applies_when": "Payer is a business with audit or company/firm, contract payments above limits",
+      "detail": "194C (it_1961) / section 393 table — contractor payments (it_2025, verify sl. no.): 1% individual/HUF, 2% others; Rs 30k single / Rs 1 L aggregate. Purchase of goods: 194Q -> 393 at 0.1% above Rs 50 L for buyers > Rs 10 cr turnover.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.gst_tds_govt",
+      "name": "GST TDS by government buyers",
+      "applies_when": "Govt/PSU contracts > Rs 2.5 L",
+      "detail": "Deduct 2% under sec 51 on taxable value; supplier claims credit in electronic cash ledger.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.msme_45_day",
+      "name": "MSME 45-day payment",
+      "applies_when": "Supplier is a micro/small enterprise (Udyam)",
+      "detail": "Buyer must pay within 45 days (agreed) or 15 days; interest 3x bank rate; IT disallowance 43B(h) for buyers.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.composition_limits",
+      "name": "Composition scheme limits",
+      "applies_when": "Small furniture traders/manufacturers",
+      "detail": "1% goods composition up to Rs 1.5 cr (75 L special category); bill of supply with mandatory legend; no inter-state outward supply — cannot sell to buyers in other states; works-contract providers usually cannot use goods composition (services composition 6% up to Rs 50 L — verify eligibility).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.furniture_home_furnishing.cash_limit_pan",
+      "name": "Cash receipt limit and PAN",
+      "applies_when": "High-value sales",
+      "detail": "No cash receipt >= Rs 2 L from one person per transaction/event (269ST, 1961 Act; corresponding 2025 Act provision — verify); PAN for sale > Rs 2 L.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "One carpenter/upholsterer/curtain tailor or a one-room furniture shop. No GST registration; quotes \"per sq fit\" or \"theka\" on WhatsApp; bills on a parchi or notebook (\"hisab\") listing items with LxW, rate and kul; advance (bayana) noted; customer buys material separately from hardware shop. No HSN, no tax, cash/UPI. Helper dihadi and \"chai-pani\" sometimes listed. Rates bargained and final amount rounded down.",
+    "scale.micro": "Small showroom or workshop with GSTIN (often composition at 1% if no inter-state sales). Bills in Vyapar/Khatabook/Tally on A5 or thermal printer; prints item, qty, rate, discount, GST % and 4-digit HSN; delivery free or flat; maintains \"with bill\" and \"kacha\" rate lists. Curtain shops issue one invoice mixing 5% curtains and 18% rods.",
+    "scale.small": "Regional furniture showroom/manufacturer (Kirti Nagar, Kartarpur, Bowbazar) on Tally/Busy/Marg: tax invoice with HSN, salesman, delivery date, booking advance, e-way bill above limits; sells B2C and to dealers; uses job workers (polish, upholstery) under job-work challans; may run EMI via Bajaj/HDFC counters.",
+    "scale.medium": "Interior/modular kitchen firm or mattress manufacturer with multiple outlets: ERP (Zoho, ERPNext, Tally Prime + add-ons, Marg ERP); 3D-design quote numbers, stage invoices with receipt vouchers, works-contract SAC; e-invoice once AATO > 5 cr; dealer schemes, credit notes; online marketplace channel with TCS reconciliation.",
+    "scale.large": "National manufacturer/brand (office furniture, mattresses, home textiles exporter): SAP B1/S4, Oracle, Microsoft Dynamics; 6-digit HSN, e-invoice IRN/QR, multi-vehicle e-way bills, distributor/dealer price lists with trade/turnover discounts, branch transfers with tax invoices between GSTINs, BIS QCO licences, warranty registration, export division on LUT.",
+    "scale.enterprise_listed": "Listed furniture/mattress/home-textile companies and large-format retailers (Godrej Interio-type, IKEA India-type, listed mattress and home-textile exporters): SAP S/4HANA, POS integrated with ERP, MRP-labelled SKUs, omni-channel (stores, D2C site, marketplaces), no-cost EMI and exchange programmes, IND-AS revenue recognition for installation/warranty, extensive credit-note automation, related-party branch transfers, segment reporting."
+  },
+  "role_variations": {
+    "role.manufacturer": "Bills dealers per piece/set at dealer price list less trade/scheme discounts, freight on invoice, 18% (or 5% bamboo/handicraft/made-ups); B2C direct sales from factory outlets with MRP/tag price; issues job-work challans to polishers/upholsterers.",
+    "role.contract_manufacturer": "Makes for brands (D2C/online) at agreed per-piece conversion or full-supply price; brand supplies designs, sometimes boards/fabric (job work).",
+    "role.job_worker": "Polisher, upholsterer, weaver, carver working on principal's material: bills labour only per piece/sq ft/seat; textile job work (weaving carpets, stitching made-ups) 5%, wood/furniture job work 18% (verify); returns goods under challan.",
+    "role.wholesaler": "Market wholesalers (Kirti Nagar back-lanes, Panipat, Karur) sell per dozen/set/piece to retailers on credit (30-60 days), freight to-pay, rate lists per design no., cash discount via credit note.",
+    "role.distributor": "Brand distributors of mattresses/hardware/laminate: dealer price list, schemes, quantity slabs, display support; secondary sales invoices.",
+    "role.dealer": "Branded furniture/mattress dealers bill consumers at tag price/MRP less offers, add delivery/assembly, run EMI and exchange; claim scheme credit notes from brand.",
+    "role.retailer": "Shows MRP/tag price, bargained discount on invoice, booking advance + balance, delivery & floor charges, free cushions/pillows; consumer cannot claim ITC; small retailers often composition.",
+    "role.contractor": "Interior/carpentry contractor bills works contract at 18% with POS = site; stage/RA bills, retention, TDS 194C/393 deducted by business clients.",
+    "role.sub_contractor": "Carpenter gang or kitchen installer billing the main contractor per sq ft/rft labour; TDS 194C; often unregistered.",
+    "role.exporter": "FOB/CIF USD invoices under LUT, packing list with CBM, export packing/fumigation; carpets with quality/knots and sizes per bale.",
+    "role.ecommerce_seller": "Sells flat-pack/mattresses on marketplaces; invoice generated by platform tools; TCS 0.5% and TDS 194O/393 deducted; returns via credit notes.",
+    "role.rental_provider": "Monthly rental invoices at 18% + refundable deposit; damage/early-closure charges; B2B tenants deduct TDS on furniture rent.",
+    "role.repairer": "Re-upholstery/repair: labour per seat + fabric + foam; job card; mostly unregistered/cash.",
+    "role.govt_supplier": "GeM/tender: rate-contract prices, BIS compliance, installation included, GST TDS 2%, LD and retention deductions, delivery to multiple consignees with separate invoices.",
+    "role.retailer+role.wholesaler": "Combo shop (very common in furniture markets and furnishing bazaars): same sofa billed to a walk-in at tag price less bargain and to a small-town dealer at wholesale rate without delivery; two price columns in billing software; B2B invoices carry buyer GSTIN for ITC; composition not possible if they sell inter-state."
+  },
+  "state_variations": [
+    {
+      "state": "state.DL",
+      "detail": "Kirti Nagar (Asia-scale timber & furniture market), Panchkuian Road (ready furniture), Amar Colony/Lajpat Nagar furnishings, Chawri Bazar fabric; \"with bill / without bill\" pricing, per-seat sofas; delivery by tempo to NCR (Gurugram/Noida inter-state => IGST + e-way bill).",
+      "terms": [
+        "kacha bill",
+        "pakka bill",
+        "per seat",
+        "sq fit",
+        "chadhai"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Jodhpur export furniture cluster (sheesham/mango/acacia, antique/distressed finish, iron-wood combo) billing FOB per piece; Jaipur hand-knotted carpets and cotton dhurries; Barmer/Bikaner carved furniture; Kishangarh marble used for table tops; Shekhawati painted furniture.",
+      "terms": [
+        "antique finish",
+        "sheesham",
+        "dari",
+        "FOB",
+        "CBM"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Saharanpur wood carving (GI) per piece/carving charge; Bhadohi-Mirzapur hand-knotted carpets (GI) — weavers paid per sq ft, exporters on LUT; Agra carpets & dhurries; Bareilly cane/bamboo furniture; Lucknow/Kanpur badhai carpenters with kacha parchi.",
+      "terms": [
+        "badhai",
+        "nakkashi",
+        "kaleen",
+        "gaanth",
+        "shatranji",
+        "theka"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Kartarpur (Jalandhar) wooden furniture market (solid sheesham, bulk dispatch to north India); Hoshiarpur wood inlay (GI) per piece; Ludhiana blankets/quilts (with HR Panipat) — value-per-piece test.",
+      "terms": [
+        "Kartarpur furniture",
+        "inlay",
+        "mistri",
+        "dihadi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Panipat: home furnishings, dhurries, recycled-yarn blankets, made-ups for domestic and export; per piece/set and per kg yarn; Yamunanagar plywood/veneer hub (board purchases by carpenters across north India).",
+      "terms": [
+        "Panipat maal",
+        "dohar",
+        "kambal",
+        "set",
+        "ply"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Kashmir hand-knotted carpets (silk/wool, GI), namda felt rugs, gabba, walnut-wood carving (GI), papier-mache furniture; priced per sq ft with knots per sq inch; tourist retail with shipping to buyer's home state (IGST, courier).",
+      "terms": [
+        "qaleen",
+        "gireh",
+        "namda",
+        "gabba",
+        "khatamband"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru modular kitchen/interior startups and studios (per rft/sq ft, milestone billing, works contract); Mysore rosewood inlay (GI); Channapatna lacquerware toys/furniture (GI) at artisan scale; Karnataka uses \"rft\" and \"sq ft\"; carpenters \"badagi\".",
+      "terms": [
+        "rft",
+        "sq ft",
+        "badagi",
+        "kooli",
+        "inlay"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Teak/rosewood furniture (Nilambur teak GI), traditional aashari carpentry with timber per cft; Perumbavoor plywood hub; Alappuzha coir mats/mattresses (coir board); timber depot auctions with forest TCS.",
+      "terms": [
+        "aashari",
+        "thekku",
+        "eetti",
+        "cft",
+        "coir"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Karur home textiles (bed/kitchen linen, export), Bhavani jamakkalam (GI) by weight/size, Chennai modular kitchens and T. Nagar furnishing shops; carpenters \"thachar\"; Madurai/Kallakurichi wood carving.",
+      "terms": [
+        "thachar",
+        "jamakkalam",
+        "kooli",
+        "running adi",
+        "sathura adi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Mumbai: Lohar Chawl (hardware, lighting, fittings wholesale), Oshiwara/Jogeshwari antique & furniture markets, Sakinaka/Kurla workshops, Ulhasnagar low-cost furniture; Pune office-furniture manufacturing; sutar carpenters; society rules make floor/lift charges common; works contract heavy in builder fit-outs.",
+      "terms": [
+        "sutar",
+        "mala (loft)",
+        "hamali",
+        "potmala",
+        "ply"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata Bowbazar (B.B. Ganguly Street) furniture market, Burrabazar furnishing fabrics; mistri/chhutor carpenters; Madurkathi mats (GI) and kantha quilts — value per piece check.",
+      "terms": [
+        "chhutor mistri",
+        "galicha",
+        "shatranchi",
+        "kantha",
+        "lep"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Sankheda lacquered teak furniture (GI); Gandhidham/Kandla timber import hub (per cft, hoppus measure for logs); Ahmedabad and Rajkot furniture/hardware markets; suthar carpenters; strong textile linkage for curtains (Ahmedabad fabric).",
+      "terms": [
+        "suthar",
+        "majuri",
+        "hoppus",
+        "kandla timber",
+        "bana (advance)"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad furniture markets and interior firms (works contract per sq ft/rft); Warangal durries (GI) per sq ft; Nirmal craft furniture/toys (GI); vadrangi carpenters.",
+      "terms": [
+        "vadrangi",
+        "durrie",
+        "sq ft",
+        "kooli"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Etikoppaka/Kondapalli lacquer toys (artisan scale); Eluru hand-made carpets (verify GI); Vijayawada furniture markets.",
+      "terms": [
+        "vadrangi",
+        "jamkhana"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Gwalior hand-made carpets (verify GI status); Indore/Bhopal furniture markets; teak from central India forest depots (timber auctions with TCS).",
+      "terms": [
+        "badhai",
+        "dari",
+        "sagon"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Cane and bamboo furniture by artisans/SHGs (bamboo/cane 5%, verify); special-category registration threshold Rs 20 L for goods.",
+      "terms": [
+        "bet (cane)",
+        "baanh (bamboo)"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Bamboo/cane furniture and handicrafts; special-category state thresholds (services Rs 10 L).",
+      "terms": [
+        "bamboo",
+        "cane"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MN",
+      "detail": "Cane/bamboo furniture and handloom furnishing; special-category thresholds.",
+      "terms": [
+        "cane",
+        "phanek-style furnishing"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Goan colonial/rosewood furniture and restoration workshops (Margao, Mapusa); restoration billed as repair service.",
+      "terms": [
+        "restoration",
+        "rosewood"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Bastar wood and wrought-iron craft at artisan scale; sal/teak timber depots.",
+      "terms": [
+        "dhokra (not furniture)",
+        "sal"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Cuttack/Bhubaneswar furniture markets; cane work; Sambalpuri furnishing fabrics feed curtain/upholstery trade.",
+      "terms": [
+        "mistri"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Patna furniture markets, sikki grass craft (light); carpenters billing kacha parchi.",
+      "terms": [
+        "badhai",
+        "mistri"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CH",
+      "detail": "Chandigarh furniture market (sector-based); UT => UTGST on intra-UT sales.",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "badhai",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.carpentry_labour",
+      "notes": "carpenter (UP/Bihar)"
+    },
+    {
+      "term": "sutar",
+      "lang": "mr_latn",
+      "means": "chg.furniture_home_furnishing.carpentry_labour",
+      "notes": "carpenter (MH)"
+    },
+    {
+      "term": "suthar",
+      "lang": "gu_latn",
+      "means": "chg.furniture_home_furnishing.carpentry_labour",
+      "notes": "carpenter (GJ/RJ)"
+    },
+    {
+      "term": "thachar",
+      "lang": "ta_latn",
+      "means": "chg.furniture_home_furnishing.carpentry_labour"
+    },
+    {
+      "term": "aashari",
+      "lang": "ml_latn",
+      "means": "chg.furniture_home_furnishing.carpentry_labour"
+    },
+    {
+      "term": "vadrangi",
+      "lang": "te_latn",
+      "means": "chg.furniture_home_furnishing.carpentry_labour"
+    },
+    {
+      "term": "badagi",
+      "lang": "kn_latn",
+      "means": "chg.furniture_home_furnishing.carpentry_labour"
+    },
+    {
+      "term": "chhutor mistri",
+      "lang": "bn_latn",
+      "means": "chg.furniture_home_furnishing.carpentry_labour"
+    },
+    {
+      "term": "dihadi",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.carpentry_labour",
+      "notes": "daily wage"
+    },
+    {
+      "term": "theka",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.carpentry_labour",
+      "notes": "lump-sum contract"
+    },
+    {
+      "term": "majduri",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.carpentry_labour"
+    },
+    {
+      "term": "sunmica / mica",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.carpentry_material",
+      "notes": "generic for decorative laminate"
+    },
+    {
+      "term": "kabza / kabje",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.hardware_extra",
+      "notes": "hinges"
+    },
+    {
+      "term": "taand / parchhati",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.loft_unit"
+    },
+    {
+      "term": "mala / potmala",
+      "lang": "mr_latn",
+      "means": "chg.furniture_home_furnishing.loft_unit"
+    },
+    {
+      "term": "sagwan / sagon",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.timber_cft",
+      "notes": "teak"
+    },
+    {
+      "term": "thekku",
+      "lang": "ml_latn",
+      "means": "chg.furniture_home_furnishing.timber_cft",
+      "notes": "teak"
+    },
+    {
+      "term": "gadda",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.mattress_size_price"
+    },
+    {
+      "term": "methai",
+      "lang": "ta_latn",
+      "means": "chg.furniture_home_furnishing.mattress_size_price"
+    },
+    {
+      "term": "kaleen / qaleen / galicha",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.carpet_per_sqft"
+    },
+    {
+      "term": "dari / durri / shatranji",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.carpet_per_sqft"
+    },
+    {
+      "term": "jamakkalam",
+      "lang": "ta_latn",
+      "means": "chg.furniture_home_furnishing.carpet_per_sqft"
+    },
+    {
+      "term": "gireh / gaanth",
+      "lang": "ur_latn",
+      "means": "fld.furniture_home_furnishing.knots_per_sq_in"
+    },
+    {
+      "term": "parda",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.curtain_fabric"
+    },
+    {
+      "term": "silai",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.curtain_stitching"
+    },
+    {
+      "term": "astar",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.curtain_lining"
+    },
+    {
+      "term": "panna",
+      "lang": "hi_latn",
+      "means": "fld.furniture_home_furnishing.fabric_width_in"
+    },
+    {
+      "term": "chadar / chaddar",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.made_up_piece"
+    },
+    {
+      "term": "razai / dohar / kambal",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.made_up_piece"
+    },
+    {
+      "term": "chadhai / palledari",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.floor_carrying"
+    },
+    {
+      "term": "bayana",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.booking_advance"
+    },
+    {
+      "term": "isar",
+      "lang": "mr_latn",
+      "means": "chg.furniture_home_furnishing.booking_advance"
+    },
+    {
+      "term": "nakkashi / khudai",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.veneer_inlay"
+    },
+    {
+      "term": "deemak dawai",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.anti_termite_treatment"
+    },
+    {
+      "term": "kiraya",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.rental_monthly"
+    },
+    {
+      "term": "tootfoot",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.transit_damage_replacement"
+    },
+    {
+      "term": "rft / running",
+      "lang": "en",
+      "means": "chg.furniture_home_furnishing.running_ft_rate"
+    },
+    {
+      "term": "sq fit / sft",
+      "lang": "hi_latn",
+      "means": "chg.furniture_home_furnishing.area_rate_all_inclusive"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "modular kitchen",
+      "wardrobe + sq ft",
+      "rft / running ft with base/wall/loft",
+      "3+1+1 / 3+2 sofa",
+      "per seat",
+      "BWP / MR ply / HDHMR",
+      "Hettich / Hafele / Ebco / Blum",
+      "mattress 72x36 / 78x72",
+      "curtain stitching / pleat / eyelet",
+      "knots per sq inch / 9/40 quality",
+      "dhurrie / kaleen",
+      "works contract + installation at site"
+    ],
+    "medium": [
+      "sq ft with laminate",
+      "loft / taand",
+      "polish / melamine / PU",
+      "fabric metres + panna",
+      "cft teak",
+      "delivery & assembly",
+      "floor charges no lift",
+      "exchange old mattress",
+      "no cost EMI",
+      "HSN 9401/9403/9404/5701/6302/6303"
+    ],
+    "weak": [
+      "sq ft",
+      "nos",
+      "set",
+      "polish",
+      "fitting"
+    ],
+    "hsn_prefixes": [
+      "9401",
+      "9403",
+      "9404",
+      "9405",
+      "4407",
+      "4410",
+      "4411",
+      "4412",
+      "4418",
+      "4420",
+      "4421",
+      "5701",
+      "5702",
+      "5703",
+      "5705",
+      "6301",
+      "6302",
+      "6303",
+      "6304",
+      "8302",
+      "7009",
+      "9954",
+      "998391",
+      "9973"
+    ],
+    "units": [
+      "unit.sq_foot",
+      "unit.running_foot",
+      "unit.cubic_foot",
+      "unit.hoppus_cft",
+      "unit.piece",
+      "unit.set",
+      "unit.pair",
+      "unit.metre",
+      "unit.sq_metre",
+      "unit.sheet",
+      "unit.inch",
+      "unit.foot",
+      "unit.day"
+    ],
+    "negative": [
+      "HUID",
+      "per gram / rate per 10 g",
+      "taka / grey fabric per metre without stitching (textiles)",
+      "brass (sand unit)",
+      "cement bags",
+      "MRP per strip",
+      "per km freight only",
+      "tiles per box (hardware/tiles vertical)",
+      "plywood sheets only without labour (hardware/plywood vertical)"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.furniture_home_furnishing.area_calc",
+      "check": "area_sqft = length_ft * width_or_height_ft (±0.05 sq ft) after mm/inch conversion; line amount = area_sqft * rate (±Rs 1)",
+      "severity": "error",
+      "fields": [
+        "fld.furniture_home_furnishing.area_sqft",
+        "fld.furniture_home_furnishing.length",
+        "fld.furniture_home_furnishing.width_or_height"
+      ]
+    },
+    {
+      "id": "rule.furniture_home_furnishing.running_ft_calc",
+      "check": "line amount = running_ft * rate (±Rs 1); base, wall and loft lines must each have running_ft; sum of wall/base rft should not exceed kitchen perimeter",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.seats_calc",
+      "check": "seats parsed from \"a+b+c\" = a+b+c; per-seat line amount = seats * rate (±Rs 1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.cft_calc",
+      "check": "sawn timber cft = L_ft * W_in * T_in / 144 (±0.01); hoppus cft = (girth_in/4)^2 * L_ft / 144",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.madeup_rate_threshold",
+      "check": "for 6301-6304 lines: if taxable_value/qty > 2500 then gst_rate must be 18 else 5 (threshold coverage for made-ups — verify)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.hsn_rate_match",
+      "check": "gst_rate consistent with HSN: 9401/9403/9404/8302/7009/4412/9954 => 18; 57xx => 5; bamboo/cane/handicraft 5 only with handmade_flag (verify); 12 or 28 invalid after 22 Sep 2025",
+      "severity": "error"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.works_contract_flag",
+      "check": "if material_supplied_by=supplier and installed/fixed at site (kitchen, wardrobe, panelling) then SAC 9954 at 18% and place of supply = site state; invoices showing 9403 + \"fixing at site\" => warn for classification",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.pos_igst",
+      "check": "POS state != supplier state => IGST only; POS = supplier state => CGST = SGST = taxable*rate/200 each (±Rs 0.01 per line)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.tax_arith",
+      "check": "sum(taxable)+sum(tax)+round_off = invoice_total (±Rs 1); |round_off| <= 0.99",
+      "severity": "error"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.mattress_size",
+      "check": "mattress length in {72,75,78} in and width in {30,36,42,48,60,66,70,72} in, thickness 4-12 in; else flag custom size (should carry custom size surcharge or per-sq-in rate)",
+      "severity": "info"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.curtain_fabric_qty",
+      "check": "fabric_metres ≈ panels * (drop_ft*0.3048 + 0.3 m hem/header allowance) (±10%); panels ≈ ceil(track_width_in * fullness / fabric_width_in) with fullness 1.5-2.5",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.carpet_area_units",
+      "check": "carpet sq m * 10.7639 = sq ft (±0.5%); size string \"8x10\" => 80 sq ft; rate per sq ft within typical band for construction type",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.exchange_value_gst",
+      "check": "exchange/old-item value must not reduce taxable value; taxable value = price of new item before exchange deduction",
+      "severity": "error"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.advance_gst_services",
+      "check": "works-contract invoices: tax already paid on advance receipt vouchers must be adjusted, not charged twice; goods invoices: no GST on advance",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.composition_no_tax",
+      "check": "if supplier is composition: doc = bill of supply, no CGST/SGST/IGST lines, legend present, no inter-state outward supply",
+      "severity": "error"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.ewaybill_required",
+      "check": "consignment value > 50,000 (inter-state) or > state intra-state limit and no e-way bill number => warn",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.hsn_digits",
+      "check": "HSN 4 digits if AATO <= 5 cr, 6 digits above; B2B e-invoice requires valid HSN",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.tds_base",
+      "check": "TDS 194C/194Q computed on value excluding GST when GST shown separately; 194C 1%/2%; 194Q 0.1%",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.furniture_home_furnishing.mrp_ceiling",
+      "check": "pre-packed mattress/linen: selling price per unit <= MRP",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Kacha parchi of a labour-only carpenter (badhai), Lucknow",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "header": {
+        "doc": "doc.estimate_kacha_bill",
+        "issuer": "Ramesh Vishwakarma, furniture mistri (unregistered, mobile no. only)",
+        "customer": "Mrs. Srivastava, Gomti Nagar",
+        "gstin": null,
+        "material_supplied_by": "customer",
+        "written_in": "Hindi on a parchi pad, partly Hinglish"
+      },
+      "lines": [
+        {
+          "desc": "Wardrobe 7 ft x 8 ft labour (customer ply & sunmica)",
+          "calc": "7 x 8 = 56 sq ft x 180",
+          "qty": 56,
+          "uom": "unit.sq_foot",
+          "rate": 180,
+          "amount": 10080
+        },
+        {
+          "desc": "Loft 7 ft x 2 ft labour",
+          "calc": "14 sq ft x 120",
+          "qty": 14,
+          "uom": "unit.sq_foot",
+          "rate": 120,
+          "amount": 1680
+        },
+        {
+          "desc": "Double bed with box (theka labour)",
+          "qty": 1,
+          "uom": "unit.piece",
+          "rate": 6500,
+          "amount": 6500
+        },
+        {
+          "desc": "Helper dihadi 2 din",
+          "qty": 2,
+          "uom": "unit.day",
+          "rate": 700,
+          "amount": 1400
+        }
+      ],
+      "totals": {
+        "kul_majduri": 19660,
+        "less_advance_bayana": 5000,
+        "balance": 14660,
+        "settled_after_bargain": 14500,
+        "kam_kiya_discount": 160,
+        "gst": 0,
+        "payment": "cash / UPI to personal account"
+      },
+      "notes": "Printed as \"Hisab: almari 56 sq fit x 180 = 10080, taand 14 x 120 = 1680, palang box theka 6500, helper 2 din 1400, kul 19660, bayana 5000 mila, baki 14660 -> 14500 final\". Service below Rs 20 L threshold => no GST; no HSN/SAC; customer bought ply/sunmica/Fevicol/kabze herself on a Kanpur-road hardware shop bill."
+    },
+    {
+      "title": "Kirti Nagar furniture showroom, B2C tax invoice (Delhi)",
+      "scale": "scale.small",
+      "state": "state.DL",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "software": "Busy / Tally",
+        "invoice_no": "KN/25-26/1187",
+        "place_of_supply": "07-Delhi",
+        "customer_type": "cust.b2c_consumer",
+        "floor_and_lift": "3rd floor, no lift"
+      },
+      "lines": [
+        {
+          "desc": "Sheesham 3+1+1 sofa set, velvet upholstery",
+          "hsn": "9401",
+          "qty": 1,
+          "uom": "unit.set",
+          "rate": 58000,
+          "disc_pct": 5,
+          "gst": 18,
+          "amount": 58000.0,
+          "discount": 2900.0,
+          "taxable": 55100.0
+        },
+        {
+          "desc": "Centre table sheesham with glass top",
+          "hsn": "9403",
+          "qty": 1,
+          "uom": "unit.piece",
+          "rate": 12500,
+          "disc_pct": 5,
+          "gst": 18,
+          "amount": 12500.0,
+          "discount": 625.0,
+          "taxable": 11875.0
+        },
+        {
+          "desc": "Delivery & carrying to 3rd floor (no lift)",
+          "hsn": "9401",
+          "qty": 1,
+          "uom": "unit.unit_generic",
+          "rate": 2100,
+          "gst": 18,
+          "note": "composite with furniture => principal rate",
+          "amount": 2100.0,
+          "taxable": 2100.0
+        }
+      ],
+      "totals": {
+        "taxable_by_rate": {
+          "18%": 69075.0
+        },
+        "cgst_18": 6216.75,
+        "sgst_18": 6216.75,
+        "total_taxable": 69075.0,
+        "total_tax": 12433.5,
+        "gross_total": 81508.5,
+        "round_off": -0.5,
+        "invoice_total": 81508.0,
+        "less_booking_advance": 20000,
+        "balance_on_delivery": 61508.0
+      },
+      "notes": "Discount 5% shown on invoice before supply => reduces value. Advance on goods: no GST at receipt (verify). Below Delhi intra-state e-way bill limit (see 06_states). Cushions given free (part of single supply)."
+    },
+    {
+      "title": "Modular kitchen + wardrobes, works contract invoice (Bengaluru interior firm)",
+      "scale": "scale.medium",
+      "state": "state.KA",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "sac": "9954 (works contract, verify 6-digit)",
+        "software": "Zoho Books / ERPNext",
+        "place_of_supply": "29-Karnataka (site)",
+        "e_invoice": "not required (AATO < 5 cr) — check",
+        "payment_terms": "10% booking, 50% production, 40% before installation"
+      },
+      "lines": [
+        {
+          "desc": "Kitchen base units, 18 mm BWP ply, laminate",
+          "qty": 14,
+          "uom": "unit.running_foot",
+          "rate": 2200,
+          "disc_pct": 10,
+          "gst": 18,
+          "amount": 30800.0,
+          "discount": 3080.0,
+          "taxable": 27720.0
+        },
+        {
+          "desc": "Kitchen wall units",
+          "qty": 10,
+          "uom": "unit.running_foot",
+          "rate": 1800,
+          "disc_pct": 10,
+          "gst": 18,
+          "amount": 18000.0,
+          "discount": 1800.0,
+          "taxable": 16200.0
+        },
+        {
+          "desc": "Kitchen loft units",
+          "qty": 10,
+          "uom": "unit.running_foot",
+          "rate": 900,
+          "disc_pct": 10,
+          "gst": 18,
+          "amount": 9000.0,
+          "discount": 900.0,
+          "taxable": 8100.0
+        },
+        {
+          "desc": "Tall unit (pantry) with pull-out",
+          "qty": 1,
+          "uom": "unit.piece",
+          "rate": 32000,
+          "disc_pct": 10,
+          "gst": 18,
+          "amount": 32000.0,
+          "discount": 3200.0,
+          "taxable": 28800.0
+        },
+        {
+          "desc": "Acrylic shutter upgrade",
+          "qty": 48,
+          "uom": "unit.sq_foot",
+          "rate": 350,
+          "disc_pct": 10,
+          "gst": 18,
+          "amount": 16800.0,
+          "discount": 1680.0,
+          "taxable": 15120.0
+        },
+        {
+          "desc": "Quartz countertop (2 ft depth)",
+          "qty": 14,
+          "uom": "unit.running_foot",
+          "rate": 1250,
+          "gst": 18,
+          "amount": 17500.0,
+          "taxable": 17500.0
+        },
+        {
+          "desc": "Tandem drawers (Hettich)",
+          "qty": 3,
+          "uom": "unit.piece",
+          "rate": 6500,
+          "gst": 18,
+          "amount": 19500.0,
+          "taxable": 19500.0
+        },
+        {
+          "desc": "Corner carousel",
+          "qty": 1,
+          "uom": "unit.piece",
+          "rate": 14000,
+          "gst": 18,
+          "amount": 14000.0,
+          "taxable": 14000.0
+        },
+        {
+          "desc": "Wardrobes 2 nos 8 ft x 7 ft (front area 112 sq ft), HDHMR + laminate",
+          "qty": 112,
+          "uom": "unit.sq_foot",
+          "rate": 1450,
+          "disc_pct": 10,
+          "gst": 18,
+          "amount": 162400.0,
+          "discount": 16240.0,
+          "taxable": 146160.0
+        },
+        {
+          "desc": "Installation, transport, site cleaning",
+          "qty": 1,
+          "uom": "unit.unit_generic",
+          "rate": 0,
+          "gst": 18,
+          "amount": 0.0,
+          "taxable": 0.0
+        }
+      ],
+      "totals": {
+        "taxable_by_rate": {
+          "18%": 293100.0
+        },
+        "cgst_18": 26379.0,
+        "sgst_18": 26379.0,
+        "total_taxable": 293100.0,
+        "total_tax": 52758.0,
+        "gross_total": 345858.0,
+        "round_off": 0.0,
+        "invoice_total": 345858.0,
+        "advance_received_incl_gst_booking": 50000.0,
+        "advance_received_incl_gst_production_stage": 150000.0,
+        "balance_payable": 145858.0
+      },
+      "notes": "Built-in kitchen and wardrobes fixed to walls with supplier material => works contract at 18%; GST on advances already paid via receipt vouchers / stage invoices — final invoice shows full value and adjusts tax already discharged (avoid double tax). Customer cannot take ITC (17(5)(d)) even if business."
+    },
+    {
+      "title": "Office furniture manufacturer to corporate, inter-state, e-invoice (Pune to Hyderabad)",
+      "scale": "scale.large",
+      "state": "state.MH",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "irn": "e-invoice IRN + QR (AATO > 5 cr)",
+        "eway_bill": "Part A by supplier, Part B 2 vehicles",
+        "software": "SAP Business One / Oracle",
+        "po_ref": "PO/FAC/2026/4471",
+        "place_of_supply": "36-Telangana",
+        "customer_type": "cust.b2b_registered",
+        "hsn_digits": 6
+      },
+      "lines": [
+        {
+          "desc": "Ergonomic mesh chair, height adjustable",
+          "hsn": "940130",
+          "qty": 120,
+          "uom": "unit.piece",
+          "rate": 8400,
+          "disc_pct": 12,
+          "gst": 18,
+          "amount": 1008000.0,
+          "discount": 120960.0,
+          "taxable": 887040.0
+        },
+        {
+          "desc": "Linear workstation 1200x600, metal frame",
+          "hsn": "940310",
+          "qty": 60,
+          "uom": "unit.piece",
+          "rate": 18500,
+          "disc_pct": 12,
+          "gst": 18,
+          "amount": 1110000.0,
+          "discount": 133200.0,
+          "taxable": 976800.0
+        },
+        {
+          "desc": "Mobile pedestal 3-drawer",
+          "hsn": "940310",
+          "qty": 60,
+          "uom": "unit.piece",
+          "rate": 6200,
+          "disc_pct": 12,
+          "gst": 18,
+          "amount": 372000.0,
+          "discount": 44640.0,
+          "taxable": 327360.0
+        },
+        {
+          "desc": "Installation & cable management (composite with goods)",
+          "hsn": "940310",
+          "qty": 1,
+          "uom": "unit.unit_generic",
+          "rate": 60000,
+          "gst": 18,
+          "amount": 60000.0,
+          "taxable": 60000.0
+        },
+        {
+          "desc": "Freight Pune to Hyderabad (2 x 32 ft containers)",
+          "hsn": "940310",
+          "qty": 1,
+          "uom": "unit.unit_generic",
+          "rate": 35000,
+          "gst": 18,
+          "amount": 35000.0,
+          "taxable": 35000.0
+        }
+      ],
+      "totals": {
+        "taxable_by_rate": {
+          "18%": 2286200.0
+        },
+        "igst_18": 411516.0,
+        "total_taxable": 2286200.0,
+        "total_tax": 411516.0,
+        "gross_total": 2697716.0,
+        "round_off": 0.0,
+        "invoice_total": 2697716.0,
+        "tds_194q_by_buyer_0_1pct": 2286.2,
+        "net_receivable_after_tds": 2695429.8
+      },
+      "notes": "Trade discount 12% on invoice. Freight and installation included in value (sec 15). Buyer (turnover > 10 cr, purchases > 50 L) deducts TDS 194Q (it_1961) / section 393 purchase of goods (it_2025, verify sl. no.) at 0.1% on value excluding GST — shown here assuming the 50 L threshold already crossed. Payment within 45 days if supplier is MSE (Udyam)."
+    },
+    {
+      "title": "Panipat home-furnishing wholesaler to Kochi retailer, multi-rate made-ups (inter-state)",
+      "scale": "scale.small",
+      "state": "state.HR",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "software": "Marg / Tally",
+        "place_of_supply": "32-Kerala",
+        "eway_bill": "required (> Rs 50,000 inter-state)",
+        "transport": "LR via Panipat-Kochi road transporter, to-pay freight recovered on invoice"
+      },
+      "lines": [
+        {
+          "desc": "Double bedsheet with 2 pillow covers, cotton 144 TC (set)",
+          "hsn": "6302",
+          "qty": 200,
+          "uom": "unit.set",
+          "rate": 850,
+          "gst": 5,
+          "amount": 170000.0,
+          "taxable": 172705.68,
+          "allocated": {
+            "freight": 2705.68
+          }
+        },
+        {
+          "desc": "Mink blanket double ply (per piece value > 2,500)",
+          "hsn": "6301",
+          "qty": 40,
+          "uom": "unit.piece",
+          "rate": 2750,
+          "gst": 18,
+          "amount": 110000.0,
+          "taxable": 111750.73,
+          "allocated": {
+            "freight": 1750.73
+          }
+        },
+        {
+          "desc": "Cushion covers 16x16 in",
+          "hsn": "6304",
+          "qty": 500,
+          "uom": "unit.piece",
+          "rate": 120,
+          "gst": 5,
+          "amount": 60000.0,
+          "taxable": 60954.95,
+          "allocated": {
+            "freight": 954.95
+          }
+        },
+        {
+          "desc": "Handloom cotton dhurrie 4x6 ft (24 sq ft @ 95)",
+          "hsn": "5702",
+          "qty": 30,
+          "uom": "unit.piece",
+          "rate": 2280,
+          "gst": 5,
+          "amount": 68400.0,
+          "taxable": 69488.64,
+          "allocated": {
+            "freight": 1088.64
+          }
+        }
+      ],
+      "totals": {
+        "taxable_by_rate": {
+          "5%": 303149.27,
+          "18%": 111750.73
+        },
+        "igst_5": 15157.46,
+        "igst_18": 20115.13,
+        "total_taxable": 414900.0,
+        "total_tax": 35272.59,
+        "gross_total": 450172.59,
+        "round_off": 0.41,
+        "invoice_total": 450173.0,
+        "cash_discount_note": "2% CD if paid within 7 days — given later by credit note; reduces value only if agreed upfront and ITC reversed by buyer (sec 15(3)(b))"
+      },
+      "notes": "Freight Rs 6,500 charged on invoice is allocated pro-rata to lines (forms part of value of each supply). Blanket at 2,750 per piece crosses the 2,500 per-piece threshold => 18% (verify that threshold covers made-ups); allocated freight could push a line near 2,500 over — per-piece test should use transaction value per piece (practice varies, verify)."
+    },
+    {
+      "title": "Curtain and furnishing shop, T. Nagar Chennai (micro, regular GST)",
+      "scale": "scale.micro",
+      "state": "state.TN",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "software": "Vyapar",
+        "place_of_supply": "33-Tamil Nadu",
+        "hsn_digits": 4
+      },
+      "lines": [
+        {
+          "desc": "Made-up curtains: 8 panels American pleat (fabric 24 m @ 450 + lining 24 m @ 120 + stitching 8 x 250), value per panel 1,960",
+          "hsn": "6303",
+          "qty": 8,
+          "uom": "unit.piece",
+          "rate": 1960,
+          "gst": 5,
+          "amount": 15680.0,
+          "taxable": 15680.0
+        },
+        {
+          "desc": "Aluminium curtain track with runners",
+          "hsn": "7610",
+          "qty": 16,
+          "uom": "unit.running_foot",
+          "rate": 180,
+          "gst": 18,
+          "amount": 2880.0,
+          "taxable": 2880.0
+        },
+        {
+          "desc": "Track fitting (drilling, brackets)",
+          "hsn": "7610",
+          "qty": 1,
+          "uom": "unit.unit_generic",
+          "rate": 1200,
+          "gst": 18,
+          "amount": 1200.0,
+          "taxable": 1200.0
+        }
+      ],
+      "totals": {
+        "taxable_by_rate": {
+          "5%": 15680.0,
+          "18%": 4080.0
+        },
+        "cgst_5": 392.0,
+        "sgst_5": 392.0,
+        "cgst_18": 367.2,
+        "sgst_18": 367.2,
+        "total_taxable": 19760.0,
+        "total_tax": 1518.4,
+        "gross_total": 21278.4,
+        "round_off": -0.4,
+        "invoice_total": 21278.0
+      },
+      "notes": "Curtains billed as finished made-ups: fabric, lining and stitching merged into per-panel value (1,960 <= 2,500 => 5%). Track and fitting are separately priced => separate supply at 18%. If the shop billed fabric 5% + stitching separately on customer fabric, stitching = tailoring service (verify rate)."
+    },
+    {
+      "title": "Bhadohi carpet exporter, export invoice under LUT (zero-rated)",
+      "scale": "scale.medium",
+      "state": "state.UP",
+      "header": {
+        "doc": "doc.export_invoice",
+        "terms": "FOB Nhava Sheva",
+        "lut": "LUT ARN quoted; \"Supply meant for export under LUT without payment of IGST\"",
+        "currency": "USD",
+        "exchange_rate": "88.0 (illustrative; use CBIC notified customs rate for shipping bill)",
+        "rcmc": "CEPC member"
+      },
+      "lines": [
+        {
+          "desc": "Hand-knotted wool carpet 8x10 ft, 9/40 quality",
+          "hsn": "5701",
+          "qty": 12,
+          "uom": "unit.piece",
+          "rate_usd": 1120.0,
+          "amount_usd": 13440.0,
+          "amount_inr": 1182720.0
+        },
+        {
+          "desc": "Hand-woven flat-weave dhurrie 5x8 ft",
+          "hsn": "5702",
+          "qty": 60,
+          "uom": "unit.piece",
+          "rate_usd": 130.0,
+          "amount_usd": 7800.0,
+          "amount_inr": 686400.0
+        }
+      ],
+      "totals": {
+        "fob_usd": 21240.0,
+        "fob_inr": 1869120.0,
+        "igst": 0,
+        "docs": [
+          "doc.packing_list",
+          "doc.certificate_of_origin",
+          "doc.shipping_bill",
+          "doc.ebrc"
+        ]
+      },
+      "notes": "Carpet rate per sq ft x size: 80 sq ft x USD 14 = USD 1,120 per carpet. Packing list gives bale-wise sizes and weights; buyers often want GoodWeave/child-labour-free labels. Zero-rated: refund of accumulated ITC or export under LUT."
+    }
+  ],
+  "edge_cases": [
+    "Modular kitchen: factory-made modules delivered and screwed together but fixed to wall — goods (9403) or works contract (9954)? AARs differ; contract wording and permanence decide. Rate is 18% either way but POS, ITC eligibility of recipient and advance-tax timing differ.",
+    "Labour-only carpentry on customer's material for an unregistered homeowner is not \"job work\" (needs a registered principal) — it is a construction/repair service; unregistered karigar below Rs 20 L charges no GST.",
+    "Bedroom combo at a single price (bed 18% + mattress 18% + bedsheet 5% + pillows) is a mixed supply taxed at the highest rate (18%) unless items are separately priced on the invoice.",
+    "Made-up per-piece test: a \"bedsheet set\" (1 sheet + 2 pillow covers) is usually treated as one piece when sold as one unit; discounts on invoice can bring a 2,700 curtain to 2,450 (5%) — post-sale credit-note discounts do not retro-change the rate (verify).",
+    "Exchange offers: shops often deduct old-mattress value and charge GST on the net — wrong; GST is on full price; exchange value is consideration in kind.",
+    "No-cost EMI: if the subvention is deducted by the financier from disbursal and not shown on invoice, the invoice value stays at full price; the subvention is a finance cost with GST charged by the NBFC.",
+    "Display/second-hand furniture: dealers in used furniture buying from consumers may use margin scheme (rule 32(5)) only if no ITC claimed and goods sold as such or after minor processing.",
+    "Furniture rental: monthly rent 18%; refundable deposit not taxable until forfeited/adjusted; business tenants deduct TDS under 194I(b) at 10% (furniture is grouped with land/building) — map to section 393 rent row (verify).",
+    "Timber bought at forest depot auction: buyer pays TCS on forest produce (206C(1), 2.5%; section 394 under 2025 Act) besides GST; transit pass needed to move logs.",
+    "Advance forfeited on cancellation of a custom sofa already cut and upholstered: supplier may deliver/sell goods (supply) or treat as compensation — taxability contested (see CBIC LD circular, verify).",
+    "Interior project spanning two states (office in Gurugram, supplier in Delhi): works contract on immovable property => POS Haryana => IGST; supplier may not need Haryana registration for this but must ensure customer's GSTIN state is irrelevant to POS.",
+    "Carpets: Kashmir silk carpet sold to a tourist and shipped to Mumbai — POS is delivery location (Maharashtra) => IGST, not the shop's state; carpet shops often wrongly charge CGST/SGST.",
+    "Unit confusion: north Indian quotes \"per sq ft of front\", Chennai/Kerala carpenters may quote per sq ft of board consumed; kitchen \"rft\" sometimes counts corner twice — normalise before benchmarking rates.",
+    "Grade substitution: MR ply supplied instead of BWP — customer withholds payment; supplier should issue credit note for rate difference rather than a \"less\" line on next bill.",
+    "Bamboo/cane and handicraft 5% concessions are often over-claimed for machine-finished furniture; detection: handmade_flag false + 5% on 9403 => flag.",
+    "Online mattress sale returned within trial period (100-night trial): credit note within time limit (30 Nov of next FY); marketplace TCS reverses only if return is in the same reporting cycle."
+  ],
+  "related_verticals": [
+    "vert.hardware_paints_sanitary_tiles_plywood",
+    "vert.textiles_apparel",
+    "vert.construction_contracting_real_estate",
+    "vert.timber_forest_produce",
+    "vert.import_export_trade",
+    "vert.ecommerce_marketplace_seller",
+    "vert.equipment_rental_hire",
+    "vert.repair_maintenance_amc",
+    "vert.government_supply_b2g",
+    "vert.financial_services_nbfc",
+    "vert.packers_movers",
+    "vert.manufacturing_job_work",
+    "vert.stationery_books_toys_gifts",
+    "vert.consumer_electronics_mobile",
+    "vert.rent_leasing_property"
+  ],
+  "sources_to_verify": [
+    "CBIC GST rate notifications 09/2025-CTR onward (GST 2.0) — entries for 9401/9403/9404, bamboo/cane furniture, ch 57, ch 63 value threshold, handicraft list",
+    "CGST Act sec 2(30) composite, 2(74) mixed, 2(119) works contract, 15 value, 17(5)(c)/(d) blocked credit; IGST Act sec 12(3)/13(4) place of supply for immovable property",
+    "CGST Rules 32(5) margin scheme, 33 pure agent, 138 e-way bill; state intra-state e-way bill limits (06_states)",
+    "CBIC circular on liquidated damages/forfeiture (178/10/2022-GST — verify applicability)",
+    "BIS Furniture Quality Control Order and IS 17631/17632/17633/17635 — verify current effective dates",
+    "Legal Metrology (Packaged Commodities) Rules — mattresses, home textiles",
+    "Income-tax Act 2025 section 393 tables (194C, 194I, 194O, 194Q equivalents) and section 394 (206C(1) forest produce)",
+    "Customs Tariff ch 44/57/63/94 BCD after Budget 2026-27; DGTR anti-dumping on MDF/particle board/hinges/glass",
+    "GI Registry entries: Bhadohi carpets, Kashmir hand-knotted carpets, Saharanpur wood craft, Hoshiarpur wood inlay, Mysore rosewood inlay, Channapatna toys, Sankheda furniture, Warangal durries, Bhavani jamakkalam, Nilambur teak",
+    "State forest transit rules and sawmill licensing; EPCH/CEPC export procedures"
+  ]
+}

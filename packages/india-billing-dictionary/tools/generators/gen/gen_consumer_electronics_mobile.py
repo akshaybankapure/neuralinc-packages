@@ -1,0 +1,271 @@
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from helpers import *
+from ce_b import *
+from ce_ex import EX
+
+UNIVERSAL = ["chg.base_price", "chg.mrp", "chg.trade_discount", "chg.cash_discount", "chg.quantity_discount", "chg.scheme_discount",
+             "chg.special_discount", "chg.festive_offer_discount", "chg.coupon_discount", "chg.loyalty_redemption", "chg.free_goods",
+             "chg.rate_difference", "chg.turnover_discount", "chg.freight_outward", "chg.packing_forwarding", "chg.insurance_transit",
+             "chg.delivery_charge", "chg.installation", "chg.convenience_fee", "chg.cod_fee", "chg.card_surcharge", "chg.round_off",
+             "chg.advance_adjusted", "chg.credit_note_adjusted", "chg.exchange_buyback", "chg.extended_warranty", "chg.amc",
+             "chg.emi_processing_fee", "chg.late_payment_interest", "chg.gift_wrapping", "chg.sample_free", "chg.damage_deduction",
+             "chg.shortage_deduction", "chg.cgst", "chg.sgst", "chg.utgst", "chg.igst", "chg.compensation_cess_legacy",
+             "chg.tds_income_tax", "chg.tcs_income_tax", "chg.gst_tds", "chg.gst_tcs", "chg.tax_inclusive_adjustment"]
+
+ORDER = [
+ step(1, "Line gross", "B2C: qty * unit_price_incl_gst (MOP/selling price). B2B: qty * DP (tax-exclusive)", "line_gross"),
+ step(2, "Pre-supply discounts on invoice", "line_gross - counter_discount - brand_offer_discount - no_cost_emi_discount - exchange_bonus(if shown as discount) - coupon (sec 15(3)(a))", "line_net"),
+ step(3, "Taxable value per line", "B2C: line_net / (1 + gst_rate/100) rounded to paise; B2B: line_net (already exclusive) - on-invoice sell-in scheme", "taxable_value"),
+ step(4, "Add-on lines", "installation, copper pipe (metres * rate), stand, stabiliser, extended warranty, damage plan, delivery beyond limit — each its own taxable value at 18% (or follows principal if composite)", "addon_taxable"),
+ step(5, "Margin-scheme lines (used/refurbished)", "margin = max(0, selling_price - purchase_price); taxable = margin/1.18; gst = margin - taxable; customer sees selling_price only", "margin_taxable"),
+ step(6, "GST", "intra-state: CGST = SGST/UTGST = taxable * rate/2 each (paise); inter-state/branch transfer: IGST = taxable * rate", "gst_amounts"),
+ step(7, "Invoice total and round-off", "Σ taxable + Σ GST; round to nearest rupee via round-off (±0.50)", "invoice_total"),
+ step(8, "Tenders after tax", "invoice_total - bank_instant_discount(if bank-funded, tender method) - exchange_value_old_device - gift_voucher - advance_booking - down_payment - finance_amount - card/UPI/cash = 0", "balance_due"),
+ step(9, "Dealer-side finance settlement (off-invoice)", "net_disbursement = finance_amount - DBD (dealer subvention) ; MBD settled between NBFC and brand", "dealer_receipt"),
+ step(10, "Post-sale channel adjustments (B2B)", "price_protection = Σ stock_qty * (old_DP - new_DP); sell-out payout = Σ activations * rate; slab payout; less MOP penalties → GST CN only if 15(3)(b) conditions met else financial CN", "credit_notes"),
+ step(11, "Withholding at payment (not on invoice)", "buyer TDS 0.1% on purchases > ₹50 L (194Q / 2025 Act sec 393) if buyer turnover > ₹10 cr; ECO: GST TCS 0.5% (sec 52) + TDS 0.1% (194-O / 393) on online sales", "net_receivable"),
+]
+
+DOCS = [
+ doc("doc.tax_invoice", "every taxable sale by a registered dealer (B2C and B2B)"),
+ doc("doc.pos_receipt", "LFR/chain POS print — must still carry all tax-invoice particulars", False),
+ doc("doc.bill_of_supply", "composition dealer (accessory shops in small towns) — legend 'composition taxable person'", False),
+ doc("doc.estimate_kacha_bill", "informal cash sales by unregistered stalls / grey market", False),
+ doc("doc.e_invoice_irn", "B2B invoices and credit/debit notes when supplier AATO > ₹5 cr"),
+ doc("doc.e_way_bill", "consignment value > ₹50,000 inter-state; intra-state per state limit; branch transfers and demo-unit movement too"),
+ doc("doc.delivery_challan", "DOA/warranty replacement movement, demo units, goods sent for installation before billing, approval"),
+ doc("doc.stock_transfer_challan", "intra-state stock transfer between own stores (same GSTIN)", False),
+ doc("doc.branch_transfer_invoice", "inter-state transfer to own other-state warehouse (distinct person, IGST)", False),
+ doc("doc.credit_note", "sales return, price protection, sell-in/sell-out schemes (GST or financial)"),
+ doc("doc.debit_note", "MOP-violation penalty, short-billing, scheme reversal", False),
+ doc("doc.receipt_voucher", "pre-booking advance for launches", False),
+ doc("doc.refund_voucher", "advance refunded when order cancelled", False),
+ doc("doc.purchase_bill_urd", "buying old/used devices from consumers (exchange or outright)"),
+ doc("doc.warranty_card", "brand warranty; date of purchase from invoice; e-warranty via IMEI activation", False),
+ doc("doc.job_card", "installation / demo / repair ticket by ASP", False),
+ doc("doc.proforma_invoice", "for NBFC loan sanction (DO) and corporate POs", False),
+ doc("doc.purchase_order", "LFR and corporate purchases from distributors", False),
+ doc("doc.goods_receipt_note", "LFR/warehouse receiving with serial scan", False),
+ doc("doc.statement_of_account", "scheme payout statement and ledger confirmation from distributor/brand", False),
+ doc("doc.tds_certificate", "TDS 194Q / 194-O deductions", False),
+ doc("doc.packing_list", "IMEI/serial annexure per carton for B2B dispatches", False),
+ doc("doc.bill_of_entry", "importers of phones/components (customs)", False),
+ doc("doc.gem_contract", "supplies through GeM", False),
+]
+
+TAXES = [
+ tax("tax.gst.cgst", "intra-state sale", "18% total for practically all devices/accessories after 22 Sep 2025"),
+ tax("tax.gst.sgst", "intra-state sale in a state or UT with legislature (DL, PY, JK)"),
+ tax("tax.gst.utgst", "intra-state sale in UTs without legislature (CH, LD, AN, DH, LA)"),
+ tax("tax.gst.igst", "inter-state sale, branch transfer, import, SEZ"),
+ tax("tax.gst.compensation_cess", "legacy only — no cess on electronics; appears only on old documents", "Compensation cess abolished for all goods from 1 Feb 2026."),
+ tax("tax.gst.tcs_sec52", "sales through e-commerce operators", "0.5% on net taxable supplies, collected by marketplace"),
+ tax("tax.gst.tds_sec51", "supplies to govt/PSU when contract value > ₹2.5 L", "2% (1% CGST + 1% SGST or 2% IGST)"),
+ tax("tax.it.tds", "buyer with turnover > ₹10 cr purchasing > ₹50 L/FY from one seller (194Q → 2025 Act sec 393, verify table sl. no.); 194-O 0.1% on marketplace sales", "it_1961: 194Q / 194O; it_2025: 393(1) Table — purchase of goods / e-commerce (verify sl. nos.)"),
+ tax("tax.it.tcs", "TCS on notified luxury goods > ₹10 L (list includes home-theatre systems — verify) under 206C(1F) → 2025 Act sec 394", "Rare in this vertical; 206C(1H) omitted from 1 Apr 2025."),
+ tax("tax.customs.bcd", "imports of phones, TVs panels, components", "BCD rates on phones/PCBA/chargers were cut in Budget 2024 — verify current rates"),
+ tax("tax.customs.sws", "imports (10% of BCD where applicable)"),
+ tax("tax.customs.igst_import", "imports — 18%"),
+]
+
+COMPLIANCE = [
+ comp(M("imei_registration"), "IMEI registration and anti-tampering", "manufacturers/importers of mobile phones",
+      "Every IMEI must be registered on DoT's Indian Counterfeited Device Restriction (ICDR) portal before sale/import (from 1 Jan 2023); tampering with IMEI is an offence (Prevention of Tampering of the Mobile Device Equipment Identification Number Rules, 2017 / Telecommunications Act 2023).", "verify"),
+ comp(M("ceir_used_check"), "CEIR / KYM check for used phones", "dealers buying or selling second-hand phones",
+      "Check IMEI on CEIR (Sanchar Saathi) / KYM to ensure the device is not reported lost/stolen/blacklisted; keep seller ID. Newer telecom cyber-security rules propose mandatory database checks for used-device dealers — verify status.", "verify"),
+ comp(M("bis_crs"), "BIS Compulsory Registration Scheme (CRS)", "mobile phones, chargers/adaptors, power banks, LED TVs, laptops, monitors, smart watches, etc.",
+      "Notified electronics must carry BIS R-number and 'IS xxxx' marking; selling unregistered goods is prohibited.", "statutory"),
+ comp(M("bee_star_label"), "BEE star label", "ACs, refrigerators, TVs, washing machines, geysers and other notified appliances",
+      "Mandatory energy label; star rating and label year printed on product and often on invoice/description.", "statutory"),
+ comp(M("legal_metrology"), "Legal Metrology (Packaged Commodities) declarations", "all packaged electronics",
+      "MRP inclusive of all taxes, month/year of manufacture, country of origin, net quantity, customer-care details on pack; sale above MRP prohibited.", "statutory"),
+ comp(M("epr_ewaste"), "E-waste EPR registration and targets", "producers, importers, brand owners (and refurbishers register as such)",
+      "E-Waste (Management) Rules, 2022: register on CPCB EPR portal, meet collection targets via registered recyclers; retailers may host take-back points.", "statutory"),
+ comp(M("gst_invoice_particulars"), "GST invoice particulars and serial capture", "all registered sellers",
+      "Invoice no. ≤ 16 chars, HSN (4/6 digits by AATO), place of supply; IMEI/serial not legally mandatory on the invoice but required by brands for warranty and by NBFCs for loans; LFRs print it.", "common_practice"),
+ comp(M("einvoice_ewb"), "E-invoice and e-way bill", "B2B sales by sellers with AATO > ₹5 cr; consignments above limits",
+      "IRN within 30 days if AATO ≥ ₹10 cr; e-way bill per invoice/consignment (serials not required on EWB but goods description and HSN are).", "statutory"),
+ comp(M("no_cost_emi_disclosure"), "Zero-interest EMI disclosure", "retailers/brands advertising 'no-cost EMI'",
+      "RBI has stated 0% interest schemes are not truly interest-free; processing fee and interest borne by others must be disclosed transparently — verify current RBI guidance and consumer-protection advertising guidelines.", "verify"),
+ comp(M("sim_dealer_kyc"), "SIM / POS agent registration", "mobile shops selling SIM cards",
+      "DoT rules require point-of-sale agents for SIMs to be registered and verified by the telco; bulk SIM sales restricted — verify current circular.", "verify"),
+ comp(M("consumer_protection_warranty"), "Consumer protection — warranty, returns, e-commerce rules", "all B2C sellers",
+      "Defective goods cannot be refused under 'no return' notices; e-commerce sellers must show country of origin, return/warranty policy (Consumer Protection (E-Commerce) Rules, 2020).", "statutory"),
+ comp(M("cash_limits"), "Cash receipt and PAN limits", "high-value cash sales",
+      "Cash ≥ ₹2 L from one person in a day/transaction prohibited (269ST / corresponding 2025 Act provision); PAN/Form 60 for sale > ₹2 L.", "statutory"),
+]
+
+SCALES = {
+ "scale.nano": "Accessory kiosk / used-phone stall / repair-cum-recharge counter: unregistered (< ₹40 L goods), handwritten parchi or WhatsApp image of a notebook page; prices round figures, bargaining 'less ₹50'; IMEI written only for phones; no HSN, no tax; UPI QR printed at counter; recharge and SIM income dominate. Some take 'pakka bill' from a registered friend-dealer when the customer insists.",
+ "scale.micro": "Single mobile/appliance shop, registered regular (sometimes composition for accessory-only shops). Vyapar / myBillBook / Marg / Busy / Tally on a desktop with thermal or A5 printer. Prints GSTIN, HSN 4-digit, IMEI 1/2 under item, tax-inclusive rate, CGST/SGST summary, 'Goods once sold will not be taken back' (legally weak for defects). Finance via NBFC promoters sitting in the shop; DO number written in. Exchange mostly netted as 'less exchange' (incorrectly before tax) — a common parsing trap.",
+ "scale.small": "2-5 store mobile chain or town's leading appliance dealer: Marg / GoFrugal / Busy / Logic ERP with serial tracking, scheme management and NBFC integrations; separate invoices for installation by ASP; prints MRP, MOP, 'You saved', salesperson code, finance scheme, IMEIs; e-way bill for inter-branch transfers; gets brand CNs monthly and reconciles in Excel.",
+ "scale.medium": "Regional distributor (RDS) or 10-50 store regional chain: Tally + brand DMS or GoFrugal/Logic/Ginesys/LS Retail; e-invoice for B2B; IMEI annexure upload to brand portal; DP price list masters with effective dates for price protection; channel finance; claim management for schemes; 194Q TDS handling.",
+ "scale.large": "National LFR chains, national distributors: SAP S/4 or Oracle Retail with POS (SAP CAR, LS Central); store-wise invoice series; bank-offer engines, no-cost EMI subvention, loyalty, extended-warranty SKUs, delivery/installation scheduling; GST returns per state GSTIN; serial scanned at GRN and at sale; e-invoice for corporate B2B; prints QR, return policy, warranty terms.",
+ "scale.enterprise_listed": "Listed brands, EMS contract manufacturers and listed retail chains: SAP/Oracle with IRN APIs, ICDR IMEI registration, EPR portal filings, PLI scheme reporting, branch transfers across 20+ state GSTINs, price-protection CN automation linked to invoice lines, IND-AS 115 variable consideration for schemes (estimated at sale), segment-wise disclosures.",
+}
+
+ROLES = {
+ "role.brand_owner": "Bills national distributor/RDS at distributor price (e.g. phone with MOP ₹26,999 incl → ~₹21,150 + 18% IGST/CGST+SGST); sets DP, MOP and MRP; issues price protection, sell-in and sell-out CNs; branch-transfers stock to state warehouses with IGST.",
+ "role.importer": "Imports finished phones/TVs (BCD + SWS + IGST on bill of entry), registers IMEIs on ICDR before clearance, then bills like a brand.",
+ "role.manufacturer": "EMS/contract manufacturer bills the brand ex-factory (job work or outright sale); PLI-linked; 18% on goods, job-work charges 18% (electronics job work not in 5% list — verify).",
+ "role.contract_manufacturer": "Bills brand owner for manufactured goods or conversion; serials/IMEIs assigned per brand allocation.",
+ "role.c_and_f_agent": "Holds brand stock on consignment; bills brand only for C&F commission/handling (18%), dispatches against brand invoices — never sells in own name.",
+ "role.distributor": "Same phone: buys ~₹21,150 + GST, bills retailer at DP ₹21,800 + 18% = ₹25,724 with IMEIs; passes sell-in scheme on-invoice; passes price protection down; e-invoice + EWB.",
+ "role.sub_distributor": "Tier-3 town sub-dealer buying from RDS at DP less 0.5-1%, billing small retailers at DP; thinner documentation, often same-day cash.",
+ "role.dealer": "Appliance dealer: buys from brand branch/distributor at dealer price; sells B2C at MOP incl; earns via schemes, NBFC payouts, installation margins.",
+ "role.retailer": "Same phone sold to consumer at ₹26,999 incl (taxable ₹22,880.51 + CGST ₹2,059.25 + SGST ₹2,059.24); front margin ~₹1,080 before back-end schemes; prints IMEIs, finance and exchange tenders.",
+ "role.franchisee": "Brand exclusive store run by franchisee: buys from brand/distributor, bills consumer in own GSTIN with brand-prescribed POS template; gets store-rent/branding support via CN or own invoice.",
+ "role.ecommerce_seller": "Marketplace seller: invoice generated by marketplace in seller's name with warehouse-state GSTIN; bank offers as tender; TCS/TDS deducted in settlement.",
+ "role.repairer": "Brand ASP/independent repairer bills installation, demo, repairs (18%, SAC 9987) — see vert.repair_maintenance_amc.",
+ "role.trader_stockist": "Grey-market/parallel trader: buys surplus/cross-territory stock in cash; may bill with GST but often without IMEI annexure; brands penalise origin dealers via MOP/territory penalties.",
+ "role.institutional_supplier": "Corporate/govt bulk orders at contract rate, tax-exclusive pricing, PO numbers, e-invoice, GeM CRAC, GST TDS for govt.",
+ "role.govt_supplier": "GeM/CSD orders: contract number on invoice; GST TDS 2% when > ₹2.5 L; CSD canteen pricing per URC rate lists (verify).",
+ "role.commission_agent": "NBFC/insurer/telco agents earning commission on loans, damage plans, recharges — bill commission 18% to principal above threshold.",
+}
+
+STATES = [
+ sv("state.DL", "Gaffar Market (Karol Bagh) for mobiles/accessories/grey imports and Nehru Place for IT: cash kacha parchis, 'bill wala' vs 'bina bill' pricing (bill adds ~18%), refurbished and 'first copy' (counterfeit) risk.", ["pakka bill", "kacha bill", "bina bill", "first copy", "master copy"]),
+ sv("state.MH", "Mumbai Lamington Road (IT/electronics), Manish Market & Heera Panna (accessories/imports); Bhiwandi warehouses serve West India brands; Gudi Padwa and Diwali offer peaks; EMI called 'hapta'.", ["hapta", "juna phone", "badli"]),
+ sv("state.GJ", "Ahmedabad Relief Road / Surat electronics markets; Navratri-Diwali season; Gujarati invoices from Tally; 'hapta' instalments; strong distributor networks with cash discounts for same-day payment.", ["hapta", "vatav", "bhav"]),
+ sv("state.TN", "Chennai Ritchie Street (components, accessories) and Burma Bazaar (imported/grey); Aadi month (Jul-Aug) 'Aadi offer/Aadi thallupadi' discount season and Pongal sales; Sriperumbudur-Oragadam EMS/phone manufacturing cluster; Tamil terms 'thavanai' (instalment), 'thallupadi' (discount).", ["Aadi thallupadi", "thavanai", "maatru"]),
+ sv("state.KL", "Onam is the biggest appliance/phone season (Onam offers, gold-coin gifts, 'Onam bumper'); strong regional mobile/appliance chains; Gulf-returnee imported phones; Kerala Flood Cess 1% appeared on bills Aug 2019-Jul 2021 (legacy, now ended).", ["Onam offer", "kizhivu", "Gulf phone"], "verify"),
+ sv("state.KA", "Bengaluru SP Road (electronics/components) and organised chains; Ugadi and Dasara sales; phone assembly at Devanahalli/Kolar region; Kannada 'kanthu' for instalment.", ["kanthu", "riyayati"], "verify"),
+ sv("state.TS", "Hyderabad Jagdish Market and Chenoy Trade Centre (CTC) for mobiles/accessories; Sankranti/Dasara sales; Telugu 'vaayidha' (instalment).", ["vaayidha", "CTC"]),
+ sv("state.AP", "Sri City / Tirupati region AC and electronics manufacturing; Sankranti season; Telugu terms as TS.", ["vaayidha"], "verify"),
+ sv("state.WB", "Kolkata Chandni Chowk electronics market; Durga Puja is the peak season ('Puja offer'); Bengali 'kisti' (instalment), 'chhar' (discount).", ["Puja offer", "kisti", "chhar"]),
+ sv("state.OD", "Raja festival and Durga Puja offers; Odia terms; cash-heavy appliance sales in smaller towns.", ["Raja offer"], "verify"),
+ sv("state.AS", "Bohag (Rongali) Bihu and Durga Puja sales; Guwahati Fancy Bazar trade; long transit from Kolkata/NCR hubs so landed costs higher.", ["Bihu offer"], "verify"),
+ sv("state.UP", "Noida/Greater Noida is India's largest mobile manufacturing cluster; Lucknow Naza Market, Kanpur and Varanasi mobile markets; heavy NBFC finance; Hindi 'kist'.", ["kist", "Naza"], "verify"),
+ sv("state.HR", "Gurugram/Manesar brand offices & warehouses; NCR distribution hub for North India; branch-transfer invoices from HR to other states.", []),
+ sv("state.PB", "High NBFC penetration and NRI-driven premium phone demand; Punjabi 'kishtan'; Diwali/Baisakhi offers.", ["kishtan"], "verify"),
+ sv("state.RJ", "Neemrana/Bhiwadi AC & appliance plants; AC/cooler season from March; Marwari traders in distribution.", [], "verify"),
+ sv("state.BR", "Cash-dominant small-town sales; coolers/fans season; NBFC zero-down-payment schemes popular; Chhath/Diwali offers.", [], "verify"),
+ sv("state.CH", "Union territory without legislature: intra-UT sales show CGST + UTGST (not SGST).", ["UTGST"], "statutory"),
+ sv("state.LA", "UTGST on intra-UT sales; long winter transport closures and high freight; limited ASP coverage so installation billed with travel charges.", ["UTGST"], "verify"),
+ sv("state.AN", "UTGST; sea freight from Chennai/Kolkata adds landed cost; dealers often charge delivery/freight separately.", ["UTGST"], "verify"),
+ sv("state.LD", "UTGST; very small market supplied from Kochi; freight surcharge common.", ["UTGST"], "verify"),
+ sv("state.DH", "UTGST; Daman-Silvassa industrial belt — B2B appliance/IT supply to factories.", ["UTGST"], "verify"),
+ sv("state.MN", "Special-category: lower GST registration threshold for goods (₹20 L) and composition limit ₹75 L; supply via Guwahati; Moreh border trade risk of undocumented phones.", [], "verify"),
+ sv("state.MZ", "Special-category thresholds (₹20 L goods); supply via Guwahati/Silchar.", [], "verify"),
+ sv("state.NL", "Special-category thresholds (₹20 L goods); Dimapur is the trading hub.", [], "verify"),
+ sv("state.TR", "Special-category thresholds (₹20 L goods); supply via Guwahati and Bangladesh corridor; Agartala retail.", [], "verify"),
+ sv("state.GA", "Tourist and NRI demand; Konkani/Marathi terms; organised chains dominate Panaji/Margao.", [], "verify"),
+ sv("state.JK", "Composition limit ₹75 L for special-category (verify J&K status); winter freight; Jammu/Srinagar distributors.", [], "verify"),
+]
+
+TERMS = [
+ rt("pakka bill", "hi_latn", F("bill_type")), rt("kacha bill", "hi_latn", F("bill_type")), rt("bina bill", "hi_latn", F("bill_type")),
+ rt("kist", "hi_latn", C("in_house_instalment_interest")), rt("kisht", "hi_latn", F("emi_scheme")), rt("hapta", "mr_latn", F("emi_scheme")),
+ rt("hapta", "gu_latn", F("emi_scheme")), rt("thavanai", "ta_latn", F("emi_scheme")), rt("vaayidha", "te_latn", F("emi_scheme")),
+ rt("kisti", "bn_latn", F("emi_scheme")), rt("file charge", "en", "chg.emi_processing_fee"), rt("DP", "en", F("down_payment")),
+ rt("DP", "en", F("dealer_price")), rt("NLC", "en", C("dealer_price_dp")), rt("MOP", "en", C("mop_reference")),
+ rt("badli", "hi_latn", C("exchange_value_old_device")), rt("adla badli", "hi_latn", C("exchange_value_old_device")),
+ rt("maatru", "ta_latn", C("exchange_value_old_device")), rt("bodol", "bn_latn", C("exchange_value_old_device")),
+ rt("purana phone", "hi_latn", C("used_device_margin_value")), rt("second hand", "en", C("used_device_margin_value")),
+ rt("TG", "en", C("accessory_line")), rt("kawar", "hi_latn", C("accessory_line")), rt("seal pack", "hi_latn", F("box_condition")),
+ rt("dabba pack", "hi_latn", F("box_condition")), rt("demo piece", "en", C("open_box_demo_discount")),
+ rt("tamba pipe", "hi_latn", C("copper_pipe_extra")), rt("gas bharai", "hi_latn", C("installation_extras")),
+ rt("lagwai", "hi_latn", C("installation_standard")), rt("fitting", "en", C("installation_standard")),
+ rt("chhoot", "hi_latn", C("counter_discount")), rt("thallupadi", "ta_latn", C("counter_discount")), rt("chhar", "bn_latn", C("counter_discount")),
+ rt("PD", "en", C("price_protection_credit")), rt("RD", "hi_latn", C("price_protection_credit")),
+ rt("activation scheme", "en", C("sell_out_support")), rt("tertiary", "en", C("sell_out_support")),
+ rt("ISD", "en", C("promoter_salary_support")), rt("DOA", "en", C("doa_replacement")), rt("DBD", "en", C("dealer_subvention_dbd")),
+ rt("MBD", "en", C("dealer_subvention_dbd")), rt("NCEMI", "en", C("no_cost_emi_discount")), rt("bina byaj kist", "hi_latn", C("no_cost_emi_discount")),
+ rt("balance dalna", "hi_latn", C("recharge_commission")), rt("bayana", "hi_latn", C("advance_booking_preorder")),
+]
+
+DETECT = {
+ "strong": ["IMEI", "IMEI 1 / IMEI 2", "IMEI1", "S/N with model code", "MOP", "No Cost EMI", "Bank Instant Discount", "DO No / Loan No with financier name",
+            "Exchange value", "copper pipe", "IDU/ODU serial", "star rating + Ton", "DOA", "price protection", "sell-out / activation scheme", "Rule 32(5) margin scheme", "BIS R-"],
+ "medium": ["8GB+128GB", "5G", "inverter", "inch / cm screen", "litres (fridge)", "kg (washing machine)", "tempered glass", "back cover", "stabilizer",
+            "extended warranty", "installation", "down payment", "DP", "NLC", "Bajaj / HDB / Home Credit / TVS Credit", "smart TV", "warranty 12 months"],
+ "weak": ["charger", "cable", "earphone", "remote", "18%", "Nos", "model no", "colour"],
+ "hsn_prefixes": ["8517", "8471", "8473", "8415", "8418", "8422", "8443", "8450", "8414", "8421", "8508", "8509", "8516", "8504", "8507", "8518",
+                  "8519", "8521", "8523", "8525", "8528", "8544", "9504", "9987", "9971"],
+ "units": ["unit.piece", "unit.set", "unit.pair", "unit.box", "unit.carton", "unit.metre", "unit.foot", "unit.month"],
+ "negative": ["batch no + expiry date (pharma/FMCG)", "per kg rate for loose goods", "making charges / purity (jewellery)", "meter / than (textiles)",
+              "room rent / IPD", "freight per km (transport)", "e-waste scrap per kg sold to recycler (scrap vertical)"],
+}
+
+RULES = [
+ rule(R("imei_format"), "Each IMEI is exactly 15 digits and passes the Luhn check; IMEI 2 ≠ IMEI 1; both share the first 8 digits (TAC) in most dual-SIM phones (warn if not)."),
+ rule(R("imei_count"), "For HSN 8517 13/14 lines: count(IMEI pairs) = qty (B2C) or = qty in annexure (B2B)."),
+ rule(R("imei_unique"), "An IMEI/serial must not appear on two outward sale invoices without an intervening return/credit note.", "error"),
+ rule(R("serial_count"), "Serial-tracked items (TV, AC, fridge, laptop): count(serials) = qty; split AC has both indoor and outdoor serials.", "warn"),
+ rule(R("price_le_mrp"), "Selling price incl. GST per unit ≤ MRP (Legal Metrology).", "error"),
+ rule(R("dp_mop_mrp_order"), "DP (excl) * 1.18 < MOP ≤ MRP; retailer margin on MOP typically 3-8% for phones, 8-20% for appliances (warn outside).", "warn"),
+ rule(R("back_calc"), "Tax-inclusive lines: |taxable + GST - incl_price_after_discount| ≤ ₹0.01 per line; taxable = incl/1.18 ± ₹0.01.", "error"),
+ rule(R("rate_18"), "HSN chapters 84/85 consumer goods on invoices dated ≥ 22 Sep 2025 should be 18%; 28% indicates legacy rate or wrong master (AC, TV > 32\", dishwasher, monitor).", "warn"),
+ rule(R("no_cess"), "Compensation cess must be 0 on any invoice dated ≥ 1 Feb 2026 (and should be absent on electronics anyway).", "error"),
+ rule(R("exchange_after_tax"), "Exchange value of old device should be a tender after GST, not a pre-tax discount; if 'less exchange' appears above the taxable value, flag possible under-valuation.", "warn"),
+ rule(R("bank_offer_consistency"), "Bank instant discount: either a tender (taxable on full price) or a line discount — not both; tender total must equal invoice total.", "warn"),
+ rule(R("tender_balance"), "Σ tenders (cash, UPI, card, finance amount, down payment, exchange, bank instant discount as tender, vouchers, advance) = invoice total ± ₹1.", "error"),
+ rule(R("finance_fields"), "If finance amount > 0: financier name and DO/loan number present; down payment + finance amount ≤ invoice total.", "warn"),
+ rule(R("margin_scheme"), "Margin-scheme invoice: no ITC claimed on purchase; margin = max(0, SP - PP); no GST charged on full value; legend present.", "warn"),
+ rule(R("hsn_digits"), "HSN ≥ 4 digits if AATO ≤ ₹5 cr, ≥ 6 digits above; B2B by AATO > ₹5 cr must carry IRN.", "warn"),
+ rule(R("ewb_threshold"), "Inter-state consignment > ₹50,000 (or intra-state above the state limit) needs an e-way bill number.", "warn"),
+ rule(R("doa_window"), "DOA replacement date - original invoice date ≤ brand DOA window (commonly 7-15 days; verify per brand); DOA replacement carries ₹0 value or a matching CN.", "warn"),
+ rule(R("price_protection_qty"), "Price-protection CN quantity per model ≤ quantity invoiced to that party and unsold as on effective date; amount = qty * (old DP - new DP).", "error"),
+ rule(R("cn_time_limit"), "GST credit notes (returns, price protection, schemes) issued no later than 30 Nov following the FY of the invoice.", "error"),
+ rule(R("cash_limit"), "Cash tender from one customer < ₹2,00,000; PAN required when sale value > ₹2 L.", "error"),
+ rule(R("installation_rate"), "Installation/copper pipe/stand/EW lines at 18%; ₹0 standard installation allowed.", "info"),
+ rule(R("free_gift_zero"), "Free gift lines carry ₹0 value and no GST; if valued, check combo apportionment.", "info"),
+ rule(R("composition_no_tax"), "Bill of supply by composition dealer shows no GST and carries the composition legend; inter-state outward sales not allowed.", "error"),
+]
+
+EDGE = [
+ "Dual-SIM phone bills with only IMEI 1 printed — accept but warn; e-SIM-only phones may have IMEI + EID.",
+ "'DP' means dealer price on B2B bills but down payment on retail finance bills — resolve by document type and presence of financier fields.",
+ "Exchange value netted before tax by small shops understates GST; parser should recompute taxable on full price and flag the gap.",
+ "Bank instant discount reversed on return: refund equals what the customer actually paid; bank recovers its discount — CN value still equals the original invoice value.",
+ "Price drop announced after a retailer has sold the unit: retailer is not eligible for protection on sold stock; IMEI activation date decides eligibility.",
+ "Invoices dated 1-21 Sep 2025 for ACs/TVs > 32\"/dishwashers carry 28%; from 22 Sep 2025, 18% — returns of pre-change invoices must be credited at the original 28%.",
+ "Combo 'phone + free earbuds': earbuds at ₹0 is fine if one price; if earbuds have their own MRP and are later returned, refund apportionment needed.",
+ "AC sold in one state, installed by brand ASP from the same state — installation invoice comes from ASP, not the retailer; customer has two bills.",
+ "Refurbished phones bought from a registered seller with GST: margin scheme unavailable if ITC claimed; dealer must charge 18% on full price.",
+ "Grey-market phones (imported in baggage or cross-border) lack ICDR IMEI registration and Indian warranty; they may be blocked on networks — flag non-Indian TAC / absent BIS R-number.",
+ "NBFC disburses net of DBD: dealer's bank receipt < finance amount; reconcile difference to subvention expense, not to customer short-payment.",
+ "Sell-out payouts arriving as financial CNs without GST from brand — distributor should not reduce its output GST; passing them to retailers likewise without GST.",
+ "Demo units moved to stores on delivery challan and later sold as 'display piece' — need a tax invoice at the discounted price at sale.",
+ "Laptop with bundled OS licence: single price; separate software line only if the licence is sold separately.",
+ "TV wall-mount 'free' but installer charges ₹499 for wall drilling directly to the customer — off-invoice informal charge.",
+ "Same IMEI appears on a buyback purchase voucher and later on a margin-scheme sale invoice — valid chain, not a duplicate sale.",
+]
+
+SOURCES = [
+ "CBIC rate notifications effective 22 Sep 2025 (GST 2.0) for chapters 84/85 — confirm entries for ACs, TVs, monitors, dishwashers, lead-acid batteries, LED lamps",
+ "CGST Rule 32(5) — margin scheme for second-hand goods (tax-inclusive margin computation)",
+ "CGST Act sec 15(3) and sec 34 — discounts, credit notes; CBIC clarifications on post-sale discounts and price protection (2023)",
+ "CBIC clarification on warranty replacements (no GST on free replacement) and on liquidated damages / penalties",
+ "Treatment of no-cost EMI and NBFC subvention (DBD/MBD) — CBIC/AAR positions",
+ "RBI guidance on zero-interest EMI schemes and processing-fee disclosure",
+ "DoT ICDR IMEI registration requirement; Telecommunications Act 2023; Telecom Cyber Security Rules (used-device IMEI checks)",
+ "BIS CRS list of notified electronics (Electronics and IT Goods (Requirement of Compulsory Registration) Order)",
+ "BEE standards & labelling — notified appliances and current label tables",
+ "E-Waste (Management) Rules, 2022 — EPR obligations, CPCB portal",
+ "Income-tax Act 2025 sec 393/394 tables — sl. nos. for 194Q, 194-O, 206C(1F) equivalents; CBDT luxury goods notification (home theatre systems)",
+ "Customs tariff — BCD on mobile phones, PCBA, chargers after Budget 2024/2025/2026",
+ "State e-way bill intra-state limits and any state rules for specific electronics (06_states)",
+]
+
+RELATED = ["vert.repair_maintenance_amc", "vert.ecommerce_marketplace_seller", "vert.financial_services_nbfc", "vert.it_software_saas",
+           "vert.optical_watches_accessories", "vert.solar_renewable_energy", "vert.import_export_trade", "vert.government_supply_b2g",
+           "vert.utilities_electricity_water_telecom", "vert.equipment_rental_hire", "vert.steel_metals_scrap", "vert.courier_express_parcel",
+           "vert.warehousing_cold_storage_3pl", "vert.fmcg_distribution", "vert.manufacturing_job_work"]
+
+data = dict(META)
+data.update({
+ "subsegments": SUBSEGMENTS, "hsn_sac": HSN, "header_fields": HEADER, "line_item_fields": LINES, "charge_elements": CHARGES,
+ "uses_universal_charges": UNIVERSAL, "computation_order": ORDER, "documents": DOCS, "taxes": TAXES, "compliance": COMPLIANCE,
+ "scale_variations": SCALES, "role_variations": ROLES, "state_variations": STATES, "regional_terms": TERMS,
+ "detection_signals": DETECT, "validation_rules": RULES, "example_invoices": EX, "edge_cases": EDGE,
+ "related_verticals": RELATED, "sources_to_verify": SOURCES,
+})
+# reorder keys per §7
+keys = ["id", "name", "sector", "summary", "subsegments", "typical_roles", "typical_channels", "hsn_sac", "billing_models", "header_fields",
+        "line_item_fields", "charge_elements", "uses_universal_charges", "computation_order", "documents", "taxes", "compliance",
+        "scale_variations", "role_variations", "state_variations", "regional_terms", "detection_signals", "validation_rules",
+        "example_invoices", "edge_cases", "related_verticals", "sources_to_verify"]
+data = {k: data[k] for k in keys}
+sys.exit(write("consumer_electronics_mobile", data))

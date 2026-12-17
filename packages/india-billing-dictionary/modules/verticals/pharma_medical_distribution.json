@@ -1,0 +1,5496 @@
+{
+  "id": "vert.pharma_medical_distribution",
+  "name": "Pharmaceuticals, medical devices & medicine distribution",
+  "sector": "mixed",
+  "summary": "Manufacturer / loan licensee → C&F → super stockist → stockist → sub-stockist/wholesaler → retail chemist/hospital/e-pharmacy chain. Every drug line carries batch, expiry and MRP; trade is priced off MRP via PTR (≈ MRP ex-GST − 20%) and PTS (≈ PTR − 10%), with free-quantity schemes, expiry/breakage credit notes, DPCO/NPPA price caps and drug-licence numbers on every B2B bill. Retail bills are MRP-inclusive with % discount, loose-strip sales and prescription details for Schedule H/H1/X. Most medicines and devices 5% under GST 2.0; notified life-saving drugs nil; supplements/cosmetics often 18%.",
+  "subsegments": [
+    {
+      "id": "vert.pharma_medical_distribution.formulation_manufacturer",
+      "name": "Formulation manufacturers (own licence, Form 25/28)",
+      "notes": "Bill C&F (stock transfer) and stockists at PTS; export separately.",
+      "billing_specifics": [
+        "Stock transfer to own C&F depots in other states is a taxable supply between distinct persons (IGST) at a value per valuation rules (often PTS or cost+10%).",
+        "Invoice prints batch, mfg, exp, MRP, PTS, PTR, scheme, DL nos, e-invoice IRN/QR.",
+        "DPCO price list (Form V — verify) issued to dealers on price change."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.loan_licence_third_party",
+      "name": "Loan-licence / third-party (P2P) contract manufacturing",
+      "notes": "Brand owner (loan licensee, Form 25A) gets goods made at a contract manufacturer's plant (Baddi, Haridwar, Sikkim, Gujarat).",
+      "billing_specifics": [
+        "P2P: contract manufacturer sells finished goods to brand owner at agreed rate per strip/bottle (goods, 5%).",
+        "Job work: brand owner supplies API/packing; contract manufacturer bills conversion charges (SAC 9988, rate verify) under a job-work challan.",
+        "Label: 'Mfd by X, Mktd by Y'; loan licence number printed."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.pcd_franchise",
+      "name": "PCD pharma franchise companies",
+      "notes": "Propaganda-cum-distribution: franchisee gets monopoly for a district, buys at low PTS with wide MRP.",
+      "billing_specifics": [
+        "Very high MRP-to-PTS spread (MRP − 70–85%).",
+        "Visual aids, MR bags, gifts billed separately.",
+        "Often small manufacturers/traders on Tally/Marg."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.cf_agent",
+      "name": "Carrying & forwarding (C&F/CFA) agents",
+      "notes": "Hold company stock (company's additional place of business) and raise invoices to stockists on the company's GSTIN; bill the company their commission.",
+      "billing_specifics": [
+        "Sales invoice is in the company's name and GSTIN (C&F address as APOB).",
+        "C&F's own invoice: commission % of dispatch value + reimbursements, 18%.",
+        "Expiry/breakage returns from stockists collected and destroyed under company authorisation."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.stockist_distributor",
+      "name": "Stockists / distributors / super stockists (Form 20B/21B)",
+      "notes": "Core of general trade; 1 stockist per company per town or several.",
+      "billing_specifics": [
+        "Bill retailers at PTR with company schemes passed on (free qty), TD, CD.",
+        "Credit 15–30 days; weekly collection by salesman.",
+        "Software: Marg ERP dominant; also Busy, Tally+add-ons, GoFrugal, EasySol, SwilERP, Ezee (verify vendor names)."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.trade_wholesale_market",
+      "name": "Cash wholesale pharma markets",
+      "notes": "Bhagirath Palace (Delhi), Bagree Market (Kolkata), Govind Mitra Road (Patna), Aminabad (Lucknow) — cash-and-carry wholesalers sell below PTR.",
+      "billing_specifics": [
+        "'Net rate' bills (PTR minus 5–15%) with scheme converted to rate.",
+        "Short-dated stock trade at deep discount.",
+        "Same-day dispatch by bus/courier parcels to small towns."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.retail_chemist",
+      "name": "Retail chemists / medical stores (Form 20/21)",
+      "notes": "From one-counter village 'medical hall' to standalone urban pharmacies.",
+      "billing_specifics": [
+        "MRP-based, tax-inclusive, % discount; loose strips.",
+        "Patient & doctor details for H/H1/X; H1 register.",
+        "Composition (1%) common for small chemists — bill of supply, no GST shown."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.pharmacy_chain",
+      "name": "Organised pharmacy chains & franchise pharmacies",
+      "notes": "National/regional chains, franchise models, Jan Aushadhi Kendras.",
+      "billing_specifics": [
+        "POS with loyalty points, membership, private-label generics with 'you saved'.",
+        "Central purchase from companies at PTS-like rates (bypass stockist) or via distributors.",
+        "Back-margins & display fees invoiced to brands (18%)."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.hospital_pharmacy",
+      "name": "Hospital / in-house pharmacies",
+      "notes": "Pharmacy billed to IPD folio or sold OPD; see vert.healthcare_hospitals_diagnostics.",
+      "billing_specifics": [
+        "Drugs & consumables used during IPD are part of composite healthcare service (exempt) when billed in the hospital bill.",
+        "OPD counter sales are taxable supplies of goods (5%).",
+        "Institutional rate contracts with distributors."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.e_pharmacy",
+      "name": "Online pharmacies / e-pharmacy marketplaces",
+      "notes": "Marketplace (licensed chemist sells via ECO) or inventory model.",
+      "billing_specifics": [
+        "Seller chemist invoice generated by platform; ECO collects TCS 0.5% (sec 52) and TDS 194-O (393).",
+        "Rx upload/teleconsult; cold-chain delivery.",
+        "Draft e-pharmacy rules not yet notified (verify current status)."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.medical_devices_surgicals",
+      "name": "Medical devices, surgicals & diagnostics",
+      "notes": "Surgical dealers, implant distributors, diagnostic kit/reagent suppliers, equipment rental.",
+      "billing_specifics": [
+        "Lot/serial/UDI capture; implant stickers.",
+        "Stents/knee implants price-capped.",
+        "Medical Devices Rules 2017 licensing (registration for sale — verify)."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.ayush",
+      "name": "Ayurvedic, Siddha, Unani & Homoeopathic",
+      "notes": "Ayush manufacturers bill at MRP less flat %; homoeopathy dilutions sold by potency.",
+      "billing_specifics": [
+        "Units: churna by gram, asava/arishta by ml bottle, homoeo dilutions 30 ml/100 ml/450 ml, globules by dram.",
+        "Homoeo sale licence Form 20C/20D; Ayurvedic sale generally licence-free (state rules vary — verify).",
+        "Classical vs proprietary Ayurvedic; GST 5% (verify)."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.nutraceutical",
+      "name": "Nutraceuticals / health supplements (FSSAI)",
+      "notes": "Sold through chemists under FSSAI licence, not drug licence.",
+      "billing_specifics": [
+        "FSSAI number on invoice.",
+        "HSN 2106 / 1901 / 2202 — rates vary 5%/18% (verify per item).",
+        "Often higher retail margins (25–35%)."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.veterinary",
+      "name": "Veterinary medicines & feed supplements",
+      "notes": "Vet distributors and agrovet shops.",
+      "billing_specifics": [
+        "Drug licence needed for vet drugs.",
+        "Feed supplements under different HSN (2309) — rate differs.",
+        "Bulk packs (1 L, 5 kg) and dairy-cooperative channel."
+      ]
+    },
+    {
+      "id": "vert.pharma_medical_distribution.institutional_govt",
+      "name": "Institutional & government supply",
+      "notes": "State medical services corporations (TNMSC, KMSCL, RMSCL, BMSICL etc.), CGHS, ESIC, Railways, GeM.",
+      "billing_specifics": [
+        "Rate-contract price; GST TDS 2%; delivery to district warehouses.",
+        "'Govt supply — not for sale' over-printing on packs.",
+        "Liquidated damages for late supply; testing by empanelled labs."
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.manufacturer",
+    "role.contract_manufacturer",
+    "role.job_worker",
+    "role.brand_owner",
+    "role.importer",
+    "role.c_and_f_agent",
+    "role.super_stockist",
+    "role.distributor",
+    "role.sub_distributor",
+    "role.wholesaler",
+    "role.retailer",
+    "role.franchisee",
+    "role.franchisor",
+    "role.institutional_supplier",
+    "role.govt_supplier",
+    "role.ecommerce_seller",
+    "role.ecommerce_operator",
+    "role.d2c_brand",
+    "role.rental_provider"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.b2c_retail",
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.general_trade",
+    "chan.institutional",
+    "chan.b2g_tender",
+    "chan.gem_portal",
+    "chan.marketplace",
+    "chan.d2c_website",
+    "chan.quick_commerce",
+    "chan.tele_order",
+    "chan.door_to_door",
+    "chan.dealer_network",
+    "chan.branch_transfer",
+    "chan.export",
+    "chan.import"
+  ],
+  "hsn_sac": [
+    {
+      "code": "3003",
+      "description": "Medicaments (not in measured doses) — bulk formulations, Ayush bulk",
+      "gst_rate_pct": 5,
+      "notes": "Most drugs moved/remained at 5% under GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3004",
+      "description": "Medicaments in measured doses / retail packs (allopathic, Ayurvedic, Unani, Siddha, homoeopathic, veterinary)",
+      "gst_rate_pct": 5,
+      "notes": "Ayush medicaments moved from 12% to 5% (verify).",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3004",
+      "description": "Notified life-saving drugs, specified cancer / rare-disease drugs",
+      "gst_rate_pct": 0,
+      "notes": "Nil rate for notified list (33 additional drugs per GST 2.0 reports) — verify exact list against the rate notification.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3002",
+      "description": "Vaccines, antisera, blood fractions, immunological products",
+      "gst_rate_pct": 5,
+      "notes": "Human blood and its components: nil (verify).",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3005",
+      "description": "Wadding, gauze, bandages, dressings, adhesive plasters",
+      "gst_rate_pct": 5,
+      "notes": "Moved from 12% to 5% (verify).",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3006",
+      "description": "Pharmaceutical goods — sutures, blood-grouping reagents, first-aid kits, ostomy appliances, gel preparations",
+      "gst_rate_pct": 5,
+      "notes": "Rates within 3006 vary; contraceptives may be nil — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3822",
+      "description": "Diagnostic / laboratory reagents and kits",
+      "gst_rate_pct": 5,
+      "notes": "Reduced to 5% under GST 2.0 (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "9018",
+      "description": "Medical, surgical, dental, veterinary instruments & apparatus (syringes, catheters, BP monitors, glucometers, stents)",
+      "gst_rate_pct": 5,
+      "notes": "Moved from 12% to 5% (verify sub-headings).",
+      "confidence": "verify"
+    },
+    {
+      "code": "9019",
+      "description": "Mechano-therapy, oxygen therapy, nebulisers, CPAP/BiPAP",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "9021",
+      "description": "Orthopaedic appliances, splints, implants, hearing aids",
+      "gst_rate_pct": 5,
+      "notes": "Some hearing aids/parts may be nil — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "9022",
+      "description": "X-ray / radiology apparatus",
+      "gst_rate_pct": 5,
+      "notes": "Believed covered by medical-equipment reduction — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "9025",
+      "description": "Clinical thermometers",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "4015",
+      "description": "Surgical / examination rubber gloves",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "4014",
+      "description": "Rubber contraceptives (condoms)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "9619",
+      "description": "Sanitary napkins, tampons",
+      "gst_rate_pct": 0,
+      "notes": "Nil since 2018.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2106",
+      "description": "Food supplements / nutraceuticals / protein preparations (FSSAI)",
+      "gst_rate_pct": 18,
+      "notes": "GST 2.0 moved many 2106 items to 5%; check specific item — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1901",
+      "description": "Infant food / malt-based food preparations",
+      "gst_rate_pct": 5,
+      "notes": "Verify per product.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3306",
+      "description": "Toothpaste, dental preparations (sold at chemists)",
+      "gst_rate_pct": 5,
+      "notes": "Reduced to 5% under GST 2.0 (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "3304",
+      "description": "Cosmetics, sunscreen, skin care (OTC derma)",
+      "gst_rate_pct": 18,
+      "notes": "Medicated vs cosmetic classification disputes common.",
+      "confidence": "verify"
+    },
+    {
+      "code": "2804",
+      "description": "Medical-grade oxygen",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "8713",
+      "description": "Wheelchairs / carriages for disabled",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2941",
+      "description": "Antibiotics — bulk APIs",
+      "gst_rate_pct": 18,
+      "notes": "Chapter 29 APIs generally 18% (verify any concessional list).",
+      "confidence": "verify"
+    },
+    {
+      "code": "9967",
+      "description": "C&F / storage & warehousing / cargo handling services",
+      "gst_rate_pct": 18,
+      "notes": "C&F agent commission SAC verify (996719/996729).",
+      "confidence": "verify"
+    },
+    {
+      "code": "9988",
+      "description": "Job work / contract manufacturing of pharmaceutical products",
+      "gst_rate_pct": 5,
+      "notes": "Rate after GST 2.0 — verify (was 12%).",
+      "confidence": "verify"
+    },
+    {
+      "code": "9983",
+      "description": "Testing & analysis, display/visibility services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "9993",
+      "description": "Human health services (teleconsultation)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt healthcare by clinical establishment / authorised practitioner.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9973",
+      "description": "Leasing/rental of medical equipment",
+      "gst_rate_pct": 5,
+      "notes": "Same rate as goods leased — verify.",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.mrp_based",
+    "bm.per_piece",
+    "bm.contract_rate",
+    "bm.running_account",
+    "bm.free_of_cost",
+    "bm.job_work_conversion",
+    "bm.commission",
+    "bm.lease_rental",
+    "bm.consignment_sale"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.pharma_medical_distribution.seller_drug_licence_no",
+      "name": "Seller drug licence number(s)",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "D.L. No",
+          "DL No",
+          "Drug Lic No",
+          "D/L",
+          "20B/21B",
+          "20/21",
+          "Lic No"
+        ],
+        "hi": [
+          "औषधि लाइसेंस"
+        ],
+        "hi_latn": [
+          "dawa license",
+          "DL number"
+        ]
+      },
+      "validation": "Wholesale: Form 20B (non-Schedule C/C1) + 21B (Schedule C/C1); retail: Form 20 + 21; homoeopathic retail 20C, wholesale 20D; restricted licence 20A; Schedule X retail 20F / wholesale 20G (verify forms for your state portal). Format is state-specific e.g. 'MH-PZ5-123456', 'UP3220B000123', 'KA-B12-20B-1234'.",
+      "examples": [
+        "20B-MH-PZ5-123456 / 21B-MH-PZ5-123457",
+        "UP/32/20B/2021/1234",
+        "RLF20MH2023000123"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.buyer_drug_licence_no",
+      "name": "Buyer (retailer/stockist/hospital) drug licence number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Party DL No",
+          "Customer DL",
+          "DL No.",
+          "Buyer D.L."
+        ]
+      },
+      "validation": "Mandatory on B2B sale of drugs: seller may sell only to licensed person (Drugs Rules r.65). Must not be expired; Schedule X sales need 20F/20G licence.",
+      "examples": [
+        "20-KA-B12-4567 / 21-KA-B12-4568"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.pharmacist_name_reg",
+      "name": "Registered pharmacist name and registration no.",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Pharmacist",
+          "Reg. Pharmacist",
+          "Comp. person",
+          "Competent person",
+          "RPh"
+        ]
+      },
+      "validation": "Retail sale must be made under supervision of a registered pharmacist (Pharmacy Act 1948); wholesale needs a competent person.",
+      "examples": [
+        "Ramesh Jadhav, MSPC 123456"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.patient_name",
+      "name": "Patient name",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Patient",
+          "Pt. Name",
+          "Name of patient",
+          "Mr/Mrs"
+        ],
+        "hi": [
+          "मरीज़ का नाम"
+        ],
+        "hi_latn": [
+          "mareez",
+          "marij"
+        ],
+        "ta_latn": [
+          "noyali"
+        ]
+      },
+      "validation": "Required on retail bill for Schedule H/H1/X drugs; H1 register records it.",
+      "examples": [
+        "Sunita Patil"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.patient_age_sex",
+      "name": "Patient age / sex",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Age/Sex",
+          "Age",
+          "Sex"
+        ]
+      },
+      "examples": [
+        "54/F"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.patient_address_phone",
+      "name": "Patient address / mobile",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Address",
+          "Mob",
+          "Contact"
+        ]
+      },
+      "validation": "Mobile often captured by chains for loyalty / refill reminders."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.doctor_name",
+      "name": "Prescribing doctor name",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Dr.",
+          "Doctor",
+          "Ref. By",
+          "Prescribed by",
+          "Consultant",
+          "Rx by"
+        ],
+        "hi_latn": [
+          "daktar",
+          "doctor sahab"
+        ]
+      },
+      "examples": [
+        "Dr. A. Kulkarni"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.doctor_reg_no",
+      "name": "Doctor registration number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Reg. No.",
+          "Regd No",
+          "MCI/NMC Reg",
+          "State Medical Council No",
+          "Dr Reg"
+        ]
+      },
+      "validation": "State Medical Council / NMC registration; AYUSH doctors carry state AYUSH board numbers. Required for H1 register and Schedule X.",
+      "examples": [
+        "MMC 2009/03/1234",
+        "KMC 45678"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.prescription_ref",
+      "name": "Prescription number / date",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Rx No",
+          "Prescription No",
+          "Parcha",
+          "OPD slip no"
+        ],
+        "hi": [
+          "पर्चा",
+          "नुस्खा"
+        ],
+        "hi_latn": [
+          "parcha",
+          "parchi",
+          "nuskha"
+        ],
+        "ur_latn": [
+          "nuskha"
+        ]
+      },
+      "validation": "Schedule X: duplicate prescription retained by chemist (verify retention period)."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.ipd_uhid",
+      "name": "Hospital IP no. / UHID / bed no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "UHID",
+          "IP No",
+          "MRD No",
+          "Bed No",
+          "Reg No"
+        ]
+      },
+      "validation": "Hospital/in-house pharmacy indents billed to patient's IPD account."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.salesman_mr",
+      "name": "Salesman / MR / route",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "S/Man",
+          "Salesman",
+          "MR",
+          "Route",
+          "Beat",
+          "Area"
+        ]
+      },
+      "examples": [
+        "Ravi / Route 4 - Aminabad"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.credit_days_due",
+      "name": "Credit days / due date",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Due Date",
+          "Cr Days",
+          "Credit Period",
+          "Payment terms"
+        ],
+        "hi_latn": [
+          "udhaar din",
+          "mudat"
+        ]
+      },
+      "examples": [
+        "21 days",
+        "Due 06-01-2027"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.party_po_no",
+      "name": "Party order no. / indent no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Order No",
+          "Indent No",
+          "PO No",
+          "Ord. Ref",
+          "App order id"
+        ]
+      }
+    },
+    {
+      "id": "fld.pharma_medical_distribution.bill_type",
+      "name": "Bill type",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "cash",
+        "credit",
+        "cash_memo",
+        "challan",
+        "sample",
+        "branch_transfer",
+        "free_scheme_bill",
+        "replacement"
+      ],
+      "aliases": {
+        "en": [
+          "Cash/Credit",
+          "CASH MEMO",
+          "CREDIT BILL",
+          "Tax Invoice"
+        ]
+      }
+    },
+    {
+      "id": "fld.pharma_medical_distribution.fssai_licence_no",
+      "name": "FSSAI licence no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FSSAI Lic No",
+          "FSSAI Reg"
+        ]
+      },
+      "validation": "14 digits; required when nutraceuticals / health supplements / infant food are sold."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.narcotic_licence_no",
+      "name": "NDPS / Schedule X / psychotropic licence no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "NDPS Lic",
+          "Narcotic Lic",
+          "Form 20F",
+          "Form 20G"
+        ]
+      },
+      "validation": "Needed when bill contains NDPS-controlled or Schedule X drugs (state rules differ — verify)."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.cases_boxes",
+      "name": "No. of cases / boxes, weight",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Cases",
+          "Ctn",
+          "Boxes",
+          "Parcel",
+          "Peti"
+        ],
+        "hi_latn": [
+          "peti",
+          "dibba"
+        ]
+      },
+      "examples": [
+        "3 cases, 1 thermocol (cold)"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.transport_cold_chain",
+      "name": "Transport / cold chain details",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Transport",
+          "LR No",
+          "Courier",
+          "Cold chain",
+          "Temp logger"
+        ]
+      },
+      "examples": [
+        "Gati LR 554321, 2-8°C ice-gel box"
+      ]
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.pharma_medical_distribution.product_name",
+      "name": "Product / brand name",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Product",
+          "Item",
+          "Description",
+          "Particulars",
+          "Medicine",
+          "Drug name"
+        ],
+        "hi": [
+          "दवा"
+        ],
+        "hi_latn": [
+          "dawa",
+          "dawai",
+          "davai"
+        ],
+        "bn_latn": [
+          "oshudh"
+        ],
+        "ta_latn": [
+          "marunthu"
+        ],
+        "te_latn": [
+          "mandu"
+        ],
+        "ml_latn": [
+          "marunnu"
+        ],
+        "kn_latn": [
+          "aushadhi"
+        ]
+      },
+      "examples": [
+        "Pantoprazole 40mg Tab",
+        "Amoxyclav 625 Tab"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.composition",
+      "name": "Composition / generic (salt) name",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Salt",
+          "Generic",
+          "Content",
+          "Composition",
+          "Molecule"
+        ]
+      },
+      "examples": [
+        "Amoxycillin 500mg + Clavulanic acid 125mg"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.strength",
+      "name": "Strength",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Str",
+          "mg",
+          "Potency"
+        ]
+      },
+      "validation": "Homoeopathy: potency 6X/30C/200C/1M/Q (mother tincture).",
+      "examples": [
+        "650 mg",
+        "40 IU/ml",
+        "30C"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.dosage_form",
+      "name": "Dosage form",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "tablet",
+        "capsule",
+        "syrup",
+        "suspension",
+        "injection",
+        "vial",
+        "ampoule",
+        "infusion",
+        "ointment",
+        "cream",
+        "gel",
+        "drops",
+        "inhaler",
+        "rotacap",
+        "powder",
+        "sachet",
+        "suppository",
+        "pessary",
+        "lotion",
+        "spray",
+        "churna",
+        "bhasma",
+        "vati",
+        "asava_arishta",
+        "taila",
+        "ghrita",
+        "avaleha",
+        "majoon",
+        "khamira",
+        "arq",
+        "globules",
+        "mother_tincture",
+        "dilution",
+        "biochemic",
+        "device",
+        "surgical"
+      ],
+      "aliases": {
+        "en": [
+          "Form",
+          "Type",
+          "TAB",
+          "CAP",
+          "SYP",
+          "INJ",
+          "OINT",
+          "DRP"
+        ],
+        "hi_latn": [
+          "goli",
+          "sui",
+          "peene ki dawa"
+        ],
+        "ta_latn": [
+          "maathirai",
+          "oosi"
+        ],
+        "te_latn": [
+          "billa",
+          "injection"
+        ],
+        "ml_latn": [
+          "gulika"
+        ],
+        "kn_latn": [
+          "maatre"
+        ]
+      },
+      "examples": [
+        "TAB",
+        "INJ",
+        "SYP"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.pack",
+      "name": "Packing / pack size",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Pack",
+          "Pkg",
+          "Packing",
+          "Unit",
+          "Pk",
+          "Size"
+        ]
+      },
+      "validation": "Formats: '10's', '1x10', '15 TAB', '10x10' (box of 10 strips), '200 ML', '30 GM', '1 VIAL'. Pack size drives per-unit (loose) price.",
+      "examples": [
+        "10's",
+        "1x15",
+        "200ml",
+        "10x10"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.manufacturer",
+      "name": "Manufacturer / marketer (Mfr / Mkt)",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Mfr",
+          "Mfg by",
+          "Company",
+          "Co.",
+          "Mkt by",
+          "Comp"
+        ]
+      },
+      "validation": "Loan-licence products show 'Mfd by <contract mfr> / Mktd by <brand owner>'.",
+      "examples": [
+        "SUN",
+        "CIPLA",
+        "MANKIND"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.hsn",
+      "name": "HSN code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "HSN/SAC",
+          "HSN Code"
+        ]
+      },
+      "validation": "3003/3004 drugs, 3002 vaccines/biologicals, 3005 dressings, 3006 pharma goods, 9018/9021 devices, 3822 diagnostic reagents, 4015 gloves, 2106 nutraceuticals. 4 digits if AATO ≤ ₹5 cr else 6.",
+      "examples": [
+        "30049099",
+        "3004",
+        "300220"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.batch_no",
+      "name": "Batch number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Batch",
+          "B.No",
+          "Btch",
+          "Lot",
+          "Lot No",
+          "B/N"
+        ]
+      },
+      "validation": "Mandatory on every drug line (wholesale and retail) for recall traceability; devices use lot/serial/UDI.",
+      "examples": [
+        "PTB2405A",
+        "GT24117"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.mfg_date",
+      "name": "Manufacturing date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Mfg",
+          "MFD",
+          "Mfg Dt",
+          "DOM"
+        ]
+      },
+      "validation": "Usually MM/YY; ≤ bill date.",
+      "examples": [
+        "03/26"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.expiry_date",
+      "name": "Expiry date",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Exp",
+          "Expiry",
+          "Exp Dt",
+          "Use before",
+          "E/D"
+        ],
+        "hi_latn": [
+          "expiry",
+          "ekspairy",
+          "date"
+        ]
+      },
+      "validation": "Printed MM/YY = last day of that month. Must be > bill date; most retailers refuse < 3–6 months residual shelf life.",
+      "examples": [
+        "02/28",
+        "11/27"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.mrp",
+      "name": "MRP (incl. GST)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "MRP",
+          "M.R.P.",
+          "Max Retail Price",
+          "Rate (MRP)"
+        ],
+        "hi_latn": [
+          "printed rate",
+          "chhapa rate"
+        ]
+      },
+      "validation": "Per pack; inclusive of all taxes; selling above MRP prohibited. Scheduled formulations: MRP ≤ NPPA ceiling price + GST."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.ptr",
+      "name": "PTR — price to retailer (excl. GST)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PTR",
+          "P.T.R",
+          "Rate",
+          "Retailer price",
+          "Trade price",
+          "TP"
+        ]
+      },
+      "validation": "≈ MRP/(1+GST%) × 0.80 for branded non-scheduled; × 0.84 for NPPA-scheduled (16% retail margin)."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.pts",
+      "name": "PTS — price to stockist (excl. GST)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PTS",
+          "P.T.S",
+          "Stockist price",
+          "PTD",
+          "Distributor price",
+          "Billing rate"
+        ]
+      },
+      "validation": "≈ PTR × 0.90 (10% stockist margin); scheduled ≈ PTR × 0.92 (8%)."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.rate",
+      "name": "Billed rate per pack",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Rate",
+          "Net Rate",
+          "Sale Rate",
+          "Price"
+        ],
+        "hi_latn": [
+          "bhav",
+          "rate"
+        ]
+      },
+      "validation": "Wholesale: PTR (or negotiated 'net rate'); C&F/company: PTS; retail: MRP (tax inclusive)."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.qty",
+      "name": "Billed quantity (packs)",
+      "type": "quantity",
+      "required": true,
+      "unit": "unit.strip",
+      "aliases": {
+        "en": [
+          "Qty",
+          "Quantity",
+          "Nos",
+          "Units"
+        ],
+        "hi_latn": [
+          "nag",
+          "patta",
+          "patti"
+        ]
+      },
+      "examples": [
+        "10",
+        "2"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.free_qty",
+      "name": "Free / bonus quantity",
+      "type": "quantity",
+      "required": false,
+      "unit": "unit.strip",
+      "aliases": {
+        "en": [
+          "Free",
+          "Fr",
+          "Bonus",
+          "Sch Qty",
+          "F.Qty",
+          "Deal"
+        ],
+        "hi_latn": [
+          "free",
+          "muft",
+          "bonus"
+        ],
+        "gu_latn": [
+          "free maal"
+        ]
+      },
+      "validation": "Valued at zero; GST not charged on free qty that is part of the same supply (CBIC Circ. 92/11/2019-GST).",
+      "examples": [
+        "1",
+        "5"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.scheme",
+      "name": "Scheme text",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Scheme",
+          "Sch",
+          "Deal",
+          "Offer",
+          "Bonus scheme"
+        ]
+      },
+      "examples": [
+        "10+1",
+        "10+2",
+        "20+5",
+        "Half scheme 5+½",
+        "Sch 6%"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.loose_qty",
+      "name": "Loose units (tabs/caps) sold from a strip",
+      "type": "quantity",
+      "required": false,
+      "unit": "unit.tablet",
+      "aliases": {
+        "en": [
+          "Loose",
+          "Tabs",
+          "Cut strip"
+        ],
+        "hi_latn": [
+          "khula",
+          "khulla",
+          "chhutta",
+          "goli"
+        ],
+        "ta_latn": [
+          "udhiri"
+        ]
+      },
+      "validation": "Retail only; rate = MRP ÷ pack size × loose qty.",
+      "examples": [
+        "5"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.discount_pct",
+      "name": "Discount % on line",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Disc%",
+          "Dis%",
+          "D%",
+          "TD%",
+          "Less%"
+        ],
+        "hi_latn": [
+          "kam",
+          "discount",
+          "chhoot"
+        ]
+      },
+      "examples": [
+        "10",
+        "15",
+        "2.5"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.taxable_value",
+      "name": "Taxable value",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Taxable",
+          "Taxable Amt",
+          "Net Amt",
+          "Amount",
+          "Value"
+        ]
+      }
+    },
+    {
+      "id": "fld.pharma_medical_distribution.gst_rate",
+      "name": "GST rate %",
+      "type": "percent",
+      "required": true,
+      "aliases": {
+        "en": [
+          "GST%",
+          "Tax%",
+          "IGST%",
+          "C+S%"
+        ]
+      },
+      "validation": "Post 22-Sep-2025: 0 (notified life-saving), 5 (most drugs/devices/Ayush), 18 (some cosmetics, supplements, APIs) — no 12%.",
+      "examples": [
+        "5",
+        "0",
+        "18"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.schedule",
+      "name": "Drug schedule / category",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "OTC",
+        "G",
+        "H",
+        "H1",
+        "X",
+        "C",
+        "C1",
+        "NDPS",
+        "K",
+        "E1_ayurvedic",
+        "non_drug"
+      ],
+      "aliases": {
+        "en": [
+          "Sch",
+          "Schedule",
+          "Rx",
+          "H1",
+          "NRx",
+          "Narcotic"
+        ]
+      },
+      "validation": "H1 → H1 register; X → Schedule X register + duplicate Rx; NDPS → state NDPS records; C/C1 → needs Form 21/21B."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.product_class",
+      "name": "Product class",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "allopathic_branded",
+        "allopathic_generic",
+        "jan_aushadhi",
+        "ayurvedic",
+        "unani",
+        "siddha",
+        "homoeopathic",
+        "nutraceutical_fssai",
+        "medical_device",
+        "surgical_consumable",
+        "diagnostic_reagent",
+        "veterinary",
+        "cosmetic_otc",
+        "baby_care"
+      ],
+      "aliases": {
+        "en": [
+          "Category",
+          "Type",
+          "Div"
+        ]
+      },
+      "validation": "Drives licence (DL vs FSSAI vs MD), GST rate and margin norms."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.storage",
+      "name": "Storage condition",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "room_temp_below_25",
+        "below_30",
+        "cold_2_8",
+        "frozen_minus_20",
+        "protect_from_light"
+      ],
+      "aliases": {
+        "en": [
+          "Storage",
+          "Store at",
+          "2-8°C",
+          "Cold",
+          "Fridge item"
+        ],
+        "hi_latn": [
+          "fridge wala"
+        ]
+      },
+      "validation": "Cold-chain items (insulin, vaccines, some biologicals, eye drops) flag cold-pack charge and shorter return acceptance."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.dpco_flag",
+      "name": "DPCO scheduled formulation (NLEM) flag",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DPCO",
+          "NLEM",
+          "Scheduled",
+          "Price controlled",
+          "NPPA"
+        ]
+      },
+      "validation": "True → MRP must not exceed NPPA ceiling price + GST."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.ceiling_price",
+      "name": "NPPA ceiling price per unit (excl. GST)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Ceiling price",
+          "CP",
+          "NPPA price"
+        ]
+      }
+    },
+    {
+      "id": "fld.pharma_medical_distribution.barcode_gtin",
+      "name": "Barcode / GTIN / QR (Schedule H2)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Barcode",
+          "EAN",
+          "GTIN",
+          "QR",
+          "UPC"
+        ]
+      },
+      "validation": "Top-300 brands carry QR with unique product ID (verify current list/scope)."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.udi_serial",
+      "name": "Device UDI / serial / lot",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Serial No",
+          "Sr No",
+          "UDI",
+          "Lot No",
+          "Implant sticker"
+        ]
+      },
+      "validation": "Stents/orthopaedic implants: sticker with lot & MRP pasted on hospital bill."
+    },
+    {
+      "id": "fld.pharma_medical_distribution.rack_location",
+      "name": "Rack / shelf location",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Rack",
+          "Shelf",
+          "Loc",
+          "Bin"
+        ]
+      },
+      "examples": [
+        "A-12"
+      ]
+    },
+    {
+      "id": "fld.pharma_medical_distribution.near_expiry_flag",
+      "name": "Near-expiry / short-dated flag",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "NE",
+          "Short expiry",
+          "Near exp",
+          "SDS"
+        ],
+        "hi_latn": [
+          "date wala maal",
+          "short date"
+        ]
+      }
+    },
+    {
+      "id": "fld.pharma_medical_distribution.return_reason",
+      "name": "Return reason (credit-note lines)",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "expired",
+        "near_expiry",
+        "breakage",
+        "leakage",
+        "damage_in_transit",
+        "wrong_supply",
+        "short_supply",
+        "salable_return",
+        "recall",
+        "price_revision"
+      ],
+      "aliases": {
+        "en": [
+          "Reason",
+          "Ret. Type",
+          "Exp/Brk"
+        ],
+        "hi_latn": [
+          "tootfoot",
+          "expiry maal"
+        ]
+      }
+    },
+    {
+      "id": "fld.pharma_medical_distribution.line_amount",
+      "name": "Line amount (incl. tax for retail)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Amount",
+          "Amt",
+          "Total",
+          "Net"
+        ],
+        "hi_latn": [
+          "rakam"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.pharma_medical_distribution.mrp_inclusive",
+      "name": "MRP (tax-inclusive maximum retail price)",
+      "kind": "informational",
+      "description": "Printed MRP per pack, inclusive of GST. Retail chemists bill at MRP less discount; wholesale bills print MRP for reference only.",
+      "aliases": {
+        "en": [
+          "MRP",
+          "M.R.P.",
+          "Max retail price",
+          "printed price"
+        ],
+        "hi": [
+          "एमआरपी",
+          "छपी कीमत"
+        ],
+        "hi_latn": [
+          "em-ar-pee",
+          "chhapi kimat",
+          "printed rate"
+        ],
+        "ta_latn": [
+          "adhigapatcha vilai"
+        ],
+        "bn_latn": [
+          "dam",
+          "MRP"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "MRP",
+          "M.R.P",
+          "incl. of all taxes"
+        ],
+        "regex": [
+          "(?i)\\bm\\.?r\\.?p\\.?\\b"
+        ],
+        "co_occurs_with": [
+          "fld.pharma_medical_distribution.batch_no",
+          "fld.pharma_medical_distribution.expiry_date"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "taxable_ex_gst = MRP / (1 + gst_rate/100)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Informational on wholesale bills; on retail bills MRP×qty less discount is the tax-inclusive consideration that is back-calculated.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "printed_as": [
+        "MRP column",
+        "MRP/strip"
+      ]
+    },
+    {
+      "id": "chg.pharma_medical_distribution.ptr_value",
+      "name": "Goods value at PTR (price to retailer)",
+      "kind": "base_value",
+      "description": "Base value on stockist/wholesaler → retailer invoice: qty × PTR (excl. GST).",
+      "aliases": {
+        "en": [
+          "PTR",
+          "P.T.R.",
+          "Rate",
+          "Trade price",
+          "TP",
+          "Retailer rate"
+        ],
+        "hi_latn": [
+          "retailer bhav",
+          "PTR rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PTR",
+          "P.T.R",
+          "trade price"
+        ],
+        "regex": [
+          "(?i)\\bp\\.?t\\.?r\\.?\\b"
+        ],
+        "co_occurs_with": [
+          "fld.pharma_medical_distribution.mrp",
+          "fld.pharma_medical_distribution.free_qty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.back_calculated_from_mrp"
+        ],
+        "basis": "fld.pharma_medical_distribution.qty",
+        "formula": "qty × PTR;  PTR ≈ MRP/(1+g) × 0.80 (non-scheduled), × 0.84 (DPCO scheduled)",
+        "typical_range": {
+          "ptr_pct_of_mrp_ex_gst": [
+            70,
+            84
+          ],
+          "generic_ptr_pct": [
+            20,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "3004",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.wholesaler",
+          "role.super_stockist"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      },
+      "printed_as": [
+        "Rate column = PTR",
+        "PTR + MRP both shown"
+      ]
+    },
+    {
+      "id": "chg.pharma_medical_distribution.pts_value",
+      "name": "Goods value at PTS / PTD (price to stockist)",
+      "kind": "base_value",
+      "description": "Base value on company / C&F → stockist invoice: qty × PTS.",
+      "aliases": {
+        "en": [
+          "PTS",
+          "P.T.S.",
+          "PTD",
+          "Stockist rate",
+          "Distributor price",
+          "Billing rate",
+          "Invoice rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PTS",
+          "P.T.S",
+          "PTD",
+          "stockist price"
+        ],
+        "regex": [
+          "(?i)\\bp\\.?t\\.?[sd]\\.?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "basis": "fld.pharma_medical_distribution.qty",
+        "formula": "qty × PTS;  PTS ≈ PTR × 0.90 (scheduled ≈ PTR × 0.92)",
+        "typical_range": {
+          "pts_pct_of_ptr": [
+            88,
+            92
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "3004",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.c_and_f_agent",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.retail_mrp_value",
+      "name": "Retail value at MRP (tax-inclusive)",
+      "kind": "base_value",
+      "description": "Chemist counter: qty × MRP (or loose units × MRP/pack size); GST is inside.",
+      "aliases": {
+        "en": [
+          "Amount",
+          "MRP value",
+          "Total"
+        ],
+        "hi_latn": [
+          "kul rakam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "amount",
+          "mrp"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp",
+          "calc.per_unit"
+        ],
+        "formula": "gross_incl = Σ qty×MRP;  taxable = (gross_incl − discount)/(1+g)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "3004",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.loose_unit_price",
+      "name": "Loose (cut-strip) unit price",
+      "kind": "base_value",
+      "description": "Sale of part of a strip: tabs × (MRP ÷ tabs per pack), rounded to paise; many shops round up to the next 50 paise/₹1 (should not exceed MRP pro-rata).",
+      "aliases": {
+        "en": [
+          "Loose",
+          "per tab",
+          "cut strip",
+          "loose tab"
+        ],
+        "hi": [
+          "खुली गोली"
+        ],
+        "hi_latn": [
+          "khuli goli",
+          "khulla",
+          "chhutta"
+        ],
+        "ta_latn": [
+          "udhiri maathirai"
+        ],
+        "te_latn": [
+          "vidi billalu"
+        ],
+        "bn_latn": [
+          "khucro"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "loose",
+          "per tab",
+          "cut strip"
+        ],
+        "regex": [
+          "(?i)\\b\\d+\\s*tabs?\\s*@"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "basis": "fld.pharma_medical_distribution.loose_qty",
+        "formula": "loose_qty × MRP_pack / units_per_pack",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Rounding up beyond pro-rata MRP is technically selling above MRP.",
+        "Pack '10x10' means 10 strips of 10; loose divisor is 10, not 100."
+      ]
+    },
+    {
+      "id": "chg.pharma_medical_distribution.free_qty_scheme",
+      "name": "Free goods / bonus quantity scheme (10+1, 20+5)",
+      "kind": "discount",
+      "description": "Bonus packs supplied with billed quantity; printed in Free column at zero value. Effective rate = rate × qty/(qty+free).",
+      "aliases": {
+        "en": [
+          "Free",
+          "Bonus",
+          "Scheme",
+          "Deal",
+          "Sch Qty",
+          "10+1",
+          "F.Qty"
+        ],
+        "hi": [
+          "मुफ़्त",
+          "बोनस"
+        ],
+        "hi_latn": [
+          "free",
+          "muft",
+          "bonus",
+          "skeem"
+        ],
+        "gu_latn": [
+          "free maal"
+        ],
+        "mr_latn": [
+          "free"
+        ],
+        "ta_latn": [
+          "free",
+          "ilavasam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "free",
+          "bonus",
+          "scheme",
+          "deal",
+          "+1"
+        ],
+        "regex": [
+          "\\b\\d{1,3}\\s*\\+\\s*\\d{1,3}\\b",
+          "(?i)\\bfree\\s*qty\\b"
+        ],
+        "co_occurs_with": [
+          "fld.pharma_medical_distribution.free_qty",
+          "fld.pharma_medical_distribution.scheme"
+        ],
+        "negative_keywords": [
+          "free delivery",
+          "sugar free",
+          "alcohol free"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.formula"
+        ],
+        "basis": "fld.pharma_medical_distribution.qty",
+        "formula": "free_qty = floor(qty / scheme_buy) × scheme_get;  value printed 0;  effective_rate = rate × qty/(qty+free)",
+        "typical_range": {
+          "scheme_ratio": [
+            "10+1",
+            "10+2",
+            "12+1",
+            "20+5",
+            "5+1 (launch)"
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "itc": "available",
+        "notes": "No GST on free qty given as part of the same supply and ITC on it need not be reversed (CBIC Circular 92/11/2019-GST). Stand-alone free supply without purchase (e.g. samples) is not covered — see physician sample.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.c_and_f_agent",
+          "role.super_stockist",
+          "role.distributor",
+          "role.wholesaler",
+          "role.retailer"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "Free column",
+        "'Sch 10+1' text",
+        "Bonus row with 0 value"
+      ],
+      "edge_cases": [
+        "Some software (Marg 'Half scheme') bills 5+½ — fractional free is accumulated across lines.",
+        "Retailers often ask for scheme converted into discount % ('scheme in rate')."
+      ]
+    },
+    {
+      "id": "chg.pharma_medical_distribution.scheme_in_value",
+      "name": "Scheme converted to value / rate (net-rate deal)",
+      "kind": "discount",
+      "description": "Instead of free packs, the bonus is passed as a % off the PTR ('scheme in value'), e.g. 10+1 ≈ 9.09%.",
+      "aliases": {
+        "en": [
+          "Scheme disc",
+          "Sch%",
+          "Scheme in value",
+          "Net rate",
+          "SchDisc"
+        ],
+        "hi_latn": [
+          "skeem ka discount",
+          "net bhav"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "scheme disc",
+          "sch%",
+          "scheme value"
+        ],
+        "regex": [
+          "(?i)sch(eme)?\\s*(disc|%|amt)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.formula"
+        ],
+        "formula": "disc = qty × rate × free/(qty+free)",
+        "typical_range": {
+          "pct": [
+            4,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Shown on the invoice before tax → reduces taxable value (sec 15(3)(a)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.c_and_f_agent",
+          "role.super_stockist",
+          "role.distributor",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.retailer_trade_discount",
+      "name": "Trade discount on PTR (TD / special rate)",
+      "kind": "discount",
+      "description": "Extra % below PTR given by stockists/wholesale markets to retailers (competition, prompt payment, generic lines).",
+      "aliases": {
+        "en": [
+          "TD",
+          "Disc",
+          "Dis%",
+          "Less",
+          "Special disc",
+          "Spl rate"
+        ],
+        "hi_latn": [
+          "kam",
+          "chhoot",
+          "discount"
+        ],
+        "gu_latn": [
+          "vatav"
+        ],
+        "mr_latn": [
+          "sut"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "disc",
+          "td",
+          "less"
+        ],
+        "regex": [
+          "(?i)\\b(td|disc|dis)\\s*%?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "qty × rate × disc%",
+        "typical_range": {
+          "pct_branded": [
+            0,
+            5
+          ],
+          "pct_generic": [
+            20,
+            80
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Pre-supply discount on invoice → excluded from taxable value.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.counter_discount_patient",
+      "name": "Counter discount to patient (% off MRP)",
+      "kind": "discount",
+      "description": "Retail chemists give 5–20% off MRP (chains advertise 15–25%; generics up to 50–80%).",
+      "aliases": {
+        "en": [
+          "Discount",
+          "Disc",
+          "Less",
+          "% off",
+          "You saved"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "discount",
+          "kam karo"
+        ],
+        "ta_latn": [
+          "thallupadi"
+        ],
+        "te_latn": [
+          "discount"
+        ],
+        "bn_latn": [
+          "chhar"
+        ],
+        "mr_latn": [
+          "sawalat",
+          "sut"
+        ],
+        "gu_latn": [
+          "vatav"
+        ],
+        "ml_latn": [
+          "kizhivu"
+        ],
+        "kn_latn": [
+          "riyayiti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "discount",
+          "% off",
+          "you saved"
+        ],
+        "regex": [
+          "(?i)(disc|discount)\\s*@?\\s*\\d+(\\.\\d+)?\\s*%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "basis": "chg.pharma_medical_distribution.retail_mrp_value",
+        "formula": "disc = gross_mrp × pct",
+        "typical_range": {
+          "pct": [
+            0,
+            25
+          ],
+          "generic_pct": [
+            30,
+            80
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Reduces tax-inclusive consideration; GST back-calculated on net.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.senior_citizen_discount",
+      "name": "Senior citizen / staff / doctor discount",
+      "kind": "discount",
+      "description": "Additional % for seniors, hospital staff, doctors' families or regular 'monthly' patients.",
+      "aliases": {
+        "en": [
+          "Sr. citizen disc",
+          "Staff disc",
+          "Doctor disc",
+          "Monthly patient"
+        ],
+        "hi_latn": [
+          "buzurg chhoot"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "senior",
+          "sr citizen",
+          "staff disc"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "typical_range": {
+          "pct": [
+            2,
+            10
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.near_expiry_discount",
+      "name": "Near-expiry / short-dated stock discount",
+      "kind": "discount",
+      "description": "Heavy discount to clear stock with < 3–6 months shelf life; often sold to nursing homes/cash wholesalers.",
+      "aliases": {
+        "en": [
+          "Short expiry",
+          "NE disc",
+          "Near exp",
+          "Clearance"
+        ],
+        "hi_latn": [
+          "date wala maal",
+          "short date discount"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "near expiry",
+          "short expiry",
+          "short dated"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "typical_range": {
+          "pct": [
+            20,
+            70
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.wholesaler",
+          "role.distributor",
+          "role.retailer"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Selling within 1 month of expiry or after expiry is an offence; system must block expired batch."
+      ]
+    },
+    {
+      "id": "chg.pharma_medical_distribution.institutional_rate_discount",
+      "name": "Institutional / hospital / tender rate",
+      "kind": "discount",
+      "description": "Contract rate for hospitals, nursing homes, government (rate contract, GeM, state medical corporations) — often far below PTR.",
+      "aliases": {
+        "en": [
+          "Inst. rate",
+          "Hospital rate",
+          "RC rate",
+          "Tender rate",
+          "Contract price"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hospital rate",
+          "rate contract",
+          "tender"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual",
+          "calc.percent_of_line"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.institutional_supplier",
+          "role.govt_supplier",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.expiry_return_credit",
+      "name": "Expiry return credit note",
+      "kind": "adjustment",
+      "description": "Retailer → stockist → company returns of expired goods, credited at PTR/PTS (or replaced). GST either reversed via credit note or the return treated as fresh supply (Circ. 72/46/2018-GST).",
+      "aliases": {
+        "en": [
+          "Expiry",
+          "Exp return",
+          "Exp CN",
+          "Date expiry claim",
+          "Expiry claim"
+        ],
+        "hi": [
+          "एक्सपायरी"
+        ],
+        "hi_latn": [
+          "expiry maal",
+          "date nikla",
+          "ekspairy"
+        ],
+        "ta_latn": [
+          "expiry return"
+        ],
+        "bn_latn": [
+          "expiry ferot"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "expiry",
+          "exp return",
+          "expired"
+        ],
+        "regex": [
+          "(?i)exp(iry)?\\.?\\s*(ret(urn)?|cn|claim)"
+        ],
+        "co_occurs_with": [
+          "fld.pharma_medical_distribution.return_reason",
+          "fld.pharma_medical_distribution.batch_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.percent_of_line"
+        ],
+        "formula": "returned_qty × PTR (or × PTS) × acceptance% (often 100% of PTR up to a cap; some companies 50–80% or replacement only)",
+        "typical_range": {
+          "cap_pct_of_purchases": [
+            1,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Option A: returning party issues a tax invoice (fresh supply). Option B: original supplier issues GST credit note under sec 34 within the time limit (30 Nov of next FY) — after that, financial CN without GST. Circular 72/46/2018-GST.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.c_and_f_agent",
+          "role.super_stockist",
+          "role.distributor",
+          "role.wholesaler",
+          "role.retailer"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "Credit note",
+        "Less: Expiry CN adjusted"
+      ],
+      "edge_cases": [
+        "Expired goods returned years later → past sec 34 deadline → CN without GST.",
+        "Retailer under composition cannot issue a tax invoice for return."
+      ]
+    },
+    {
+      "id": "chg.pharma_medical_distribution.breakage_claim",
+      "name": "Breakage / leakage / damage claim",
+      "kind": "adjustment",
+      "description": "Broken vials/bottles, leaking syrups, crushed cartons — claimed by retailer on stockist and stockist on transporter/company.",
+      "aliases": {
+        "en": [
+          "Breakage",
+          "Brk",
+          "Leakage",
+          "Damage claim",
+          "Breakage CN"
+        ],
+        "hi_latn": [
+          "tootfoot",
+          "toot-phoot",
+          "tuta",
+          "leakage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "breakage",
+          "brk",
+          "leakage",
+          "damage"
+        ],
+        "regex": [
+          "(?i)\\bbr(ea)?k(age)?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty × PTR",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Usually a GST credit note if within sec 34 period; transit damage on insured goods: claim from insurer (outside GST).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.c_and_f_agent",
+          "role.super_stockist",
+          "role.distributor",
+          "role.wholesaler",
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.salable_return_credit",
+      "name": "Salable / market return (goods return)",
+      "kind": "adjustment",
+      "description": "Non-moving but in-date goods returned (GR) and resold; credited at billed net rate.",
+      "aliases": {
+        "en": [
+          "GR",
+          "Goods return",
+          "Sales return",
+          "S/R",
+          "Market return",
+          "Salable return"
+        ],
+        "hi_latn": [
+          "maal wapsi",
+          "wapas"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sales return",
+          "goods return",
+          "s/r"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "returned_qty × net_billed_rate (free qty proportionally reversed)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.c_and_f_agent",
+          "role.super_stockist",
+          "role.distributor",
+          "role.wholesaler",
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.price_revision_credit",
+      "name": "Price revision / NPPA price-cut credit (rate difference)",
+      "kind": "adjustment",
+      "description": "When NPPA reduces a ceiling price or company cuts MRP, stockists/retailers are compensated for old-MRP stock by credit note or re-labelling.",
+      "aliases": {
+        "en": [
+          "Rate diff",
+          "RD",
+          "Price diff",
+          "Price protection",
+          "MRP change credit"
+        ],
+        "hi_latn": [
+          "rate farak",
+          "bhav antar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rate diff",
+          "price difference",
+          "price revision"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "stock_qty_on_date × (old_PTR − new_PTR)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Post-supply discount: GST credit note only if sec 15(3)(b) conditions met (agreed/known at supply, linked to invoices, recipient reverses ITC); else commercial CN without GST.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.c_and_f_agent",
+          "role.super_stockist",
+          "role.distributor",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.dpco_overcharge_recovery",
+      "name": "DPCO overcharging recovery (NPPA demand)",
+      "kind": "informational",
+      "description": "Amount charged above notified ceiling price + GST, recoverable by NPPA with interest under DPCO 2013 para 14 (verify para).",
+      "aliases": {
+        "en": [
+          "Overcharging",
+          "NPPA demand",
+          "DPCO recovery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "overcharging",
+          "NPPA"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "Σ qty × (MRP_charged − (ceiling + GST))",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.cash_discount_prompt",
+      "name": "Cash discount for prompt payment (CD)",
+      "kind": "discount",
+      "description": "1–3% if paid within 7/15 days or on 'cash' bills; usually settled by credit note at month end.",
+      "aliases": {
+        "en": [
+          "CD",
+          "C.D.",
+          "Cash disc",
+          "Prompt payment disc"
+        ],
+        "hi_latn": [
+          "nakad chhoot",
+          "cash discount"
+        ],
+        "gu_latn": [
+          "rokad vatav"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cd",
+          "cash disc"
+        ],
+        "regex": [
+          "(?i)\\bc\\.?d\\.?\\s*@?\\s*\\d"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "typical_range": {
+          "pct": [
+            0.5,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "On invoice → reduces value. Post-invoice CN → sec 15(3)(b) conditions else no GST reduction.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.c_and_f_agent",
+          "role.super_stockist",
+          "role.distributor",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.target_incentive_cn",
+      "name": "Target / quarterly incentive credit note",
+      "kind": "discount",
+      "description": "Company → stockist turnover/target incentive, growth bonus; stockist → retailer purchase target.",
+      "aliases": {
+        "en": [
+          "Target incentive",
+          "QPS",
+          "Turnover disc",
+          "TOT",
+          "Annual bonus"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "target",
+          "incentive",
+          "turnover"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.percent_of_subtotal"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Usually financial CN without GST unless pre-agreed and invoice-linked (sec 15(3)(b)).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.c_and_f_agent",
+          "role.super_stockist",
+          "role.distributor",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.physician_sample",
+      "name": "Physician sample (Not for sale)",
+      "kind": "informational",
+      "description": "Free samples to doctors marked 'Physician's sample — not to be sold'. Billed on zero-value challan; ITC on samples must be reversed (sec 17(5)(h)); UCPMP 2024 restricts quantity/value.",
+      "aliases": {
+        "en": [
+          "Physician sample",
+          "PS",
+          "Not for sale",
+          "Sample",
+          "Doctor sample"
+        ],
+        "hi_latn": [
+          "sample"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "physician sample",
+          "not for sale",
+          "sample"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "itc": "reverse",
+        "notes": "Gift/free sample not in course of furtherance with consideration — no GST output; ITC blocked u/s 17(5)(h). Circular 92/11/2019-GST.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.cold_chain_packing",
+      "name": "Cold-chain packing (thermocol box, gel packs, data logger)",
+      "kind": "charge",
+      "description": "Charged on insulin, vaccines, biologicals, some eye drops when shipped to retailers/hospitals or online patients.",
+      "aliases": {
+        "en": [
+          "Cold pack",
+          "Thermocol",
+          "Ice pack",
+          "Cold chain chg",
+          "Gel pack"
+        ],
+        "hi_latn": [
+          "barf ka dabba",
+          "thermocol"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cold chain",
+          "ice pack",
+          "thermocol",
+          "gel pack"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "typical_range": {
+          "INR_per_box": [
+            50,
+            400
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite supply — takes the principal drug's rate (5%) when billed with goods.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.c_and_f_agent",
+          "role.super_stockist",
+          "role.distributor",
+          "role.wholesaler",
+          "role.retailer",
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.home_delivery_fee",
+      "name": "Home delivery fee (chemist / e-pharmacy)",
+      "kind": "charge",
+      "description": "Delivery charge below free-delivery threshold; local chemists often free within area.",
+      "aliases": {
+        "en": [
+          "Delivery",
+          "Delivery chg",
+          "Shipping",
+          "Home delivery"
+        ],
+        "hi_latn": [
+          "ghar pahunchane ka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "delivery charge",
+          "shipping"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.slab"
+        ],
+        "typical_range": {
+          "INR": [
+            0,
+            99
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite with medicines → 5%; billed separately by a logistics partner → 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.ecommerce_seller",
+          "role.ecommerce_operator"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.e_pharmacy_platform_fee",
+      "name": "E-pharmacy platform / handling / packaging fee",
+      "kind": "charge",
+      "description": "Platform's own fee to the customer (handling, packaging, small-cart fee).",
+      "aliases": {
+        "en": [
+          "Platform fee",
+          "Handling fee",
+          "Packaging fee",
+          "Small cart fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "platform fee",
+          "handling fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "typical_range": {
+          "INR": [
+            5,
+            49
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9985",
+        "itc": "available",
+        "notes": "Platform's own service — 18%, invoiced by the ECO, not the seller chemist.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_operator"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.teleconsult_fee",
+      "name": "Tele-consultation / e-prescription fee",
+      "kind": "charge",
+      "description": "Doctor consultation bundled by e-pharmacy for Rx generation.",
+      "aliases": {
+        "en": [
+          "Doctor consultation",
+          "Teleconsult",
+          "e-Rx fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "consultation",
+          "teleconsult"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "9993",
+        "notes": "Healthcare services by a clinical establishment/authorised medical practitioner exempt; if platform charges its own facilitation fee → 18% (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_operator",
+          "role.service_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.injection_admin_fee",
+      "name": "Injection / nebulisation / BP-sugar check fee at chemist",
+      "kind": "charge",
+      "description": "Small fee for administering an injection, glucose test or BP check at the counter.",
+      "aliases": {
+        "en": [
+          "Injection fee",
+          "Sui lagai",
+          "Sugar test",
+          "BP check"
+        ],
+        "hi_latn": [
+          "sui lagwai",
+          "sugar check"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "injection charges",
+          "sugar test"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "typical_range": {
+          "INR": [
+            10,
+            100
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "If by a qualified nurse/clinic → healthcare exempt; by a chemist without clinical setup the classification is unclear (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.equipment_rental",
+      "name": "Medical equipment rental (oxygen concentrator, wheelchair, hospital bed, BiPAP)",
+      "kind": "charge",
+      "description": "Monthly/daily rent of medical devices by surgical shops.",
+      "aliases": {
+        "en": [
+          "Rent",
+          "Rental",
+          "Hire",
+          "Per day rent"
+        ],
+        "hi_latn": [
+          "kiraya",
+          "bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rent",
+          "rental",
+          "per day"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "typical_range": {
+          "INR_per_month": [
+            1500,
+            12000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9973",
+        "notes": "Leasing/renting of goods takes the same rate as supply of those goods (devices 5%) — verify item rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.rental_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.cylinder_deposit",
+      "name": "Refundable deposit (oxygen cylinder / equipment)",
+      "kind": "deposit",
+      "description": "Security deposit refunded on return; not consideration until forfeited.",
+      "aliases": {
+        "en": [
+          "Deposit",
+          "Security",
+          "SD",
+          "Cylinder deposit"
+        ],
+        "hi_latn": [
+          "jamaa",
+          "zamanat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "deposit",
+          "security"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "typical_range": {
+          "INR": [
+            2000,
+            15000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Taxable only if adjusted/forfeited.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.rental_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.cf_commission",
+      "name": "C&F agent commission / handling fee",
+      "kind": "charge",
+      "description": "C&F (carrying & forwarding) agent's invoice to the company: % of sales value dispatched, plus fixed warehouse fee.",
+      "aliases": {
+        "en": [
+          "C&F commission",
+          "CFA charges",
+          "Handling commission",
+          "C and F fees"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "c&f",
+          "cfa",
+          "commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "typical_range": {
+          "pct_of_dispatch_value": [
+            1.5,
+            4
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9967",
+        "itc": "available",
+        "notes": "Service by C&F to principal — 18%. TDS 194H (2%) → 393 table 'commission' under IT Act 2025 (verify sl. no.); some treat it as 194C.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Commission income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.cf_reimbursements",
+      "name": "C&F reimbursements (freight, octroi-era LBT, courier, stationery)",
+      "kind": "reimbursement",
+      "description": "Actual expenses recovered by C&F from principal.",
+      "aliases": {
+        "en": [
+          "Reimbursement",
+          "Freight reimb",
+          "Exp reimb"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reimbursement",
+          "actuals"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Unless pure-agent conditions (rule 33) are met, reimbursements form part of the C&F service value at 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.loan_licence_conversion",
+      "name": "Loan-licence / contract manufacturing conversion charge",
+      "kind": "charge",
+      "description": "Contract manufacturer's charge to brand owner (loan licensee) for manufacturing on customer-owned materials (job work) or full P2P supply.",
+      "aliases": {
+        "en": [
+          "Conversion charges",
+          "Job charges",
+          "Manufacturing charges",
+          "Loan licence charges",
+          "P2P rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "conversion",
+          "job work",
+          "loan licence"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.formula"
+        ],
+        "typical_range": {
+          "INR_per_1000_tabs": [
+            80,
+            600
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Job work on pharma products (SAC 9988): rate after GST 2.0 believed 5% — verify. If contract manufacturer supplies goods with own materials (P2P), it is a supply of goods at 5%/drug rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contract_manufacturer",
+          "role.job_worker",
+          "role.manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.analytical_testing",
+      "name": "Analytical testing / stability study charges",
+      "kind": "charge",
+      "description": "Third-party lab testing of batches (CoA), stability, microbiology.",
+      "aliases": {
+        "en": [
+          "Testing charges",
+          "Analysis charges",
+          "CoA charges",
+          "Lab charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "testing",
+          "analysis"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9983",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contract_manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.brand_royalty",
+      "name": "Brand licence / royalty / technology fee",
+      "kind": "charge",
+      "description": "Brand owner charges franchisee (PCD/third-party) for use of brand or formulation dossier.",
+      "aliases": {
+        "en": [
+          "Royalty",
+          "Brand fee",
+          "Technical know-how",
+          "Franchise fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "royalty",
+          "brand fee",
+          "franchise fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9973",
+        "notes": "Licensing of IP — 18% (verify SAC 997331/997339). TDS 194J → 393 (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.franchisor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.pcd_franchise_fee",
+      "name": "PCD pharma franchise monopoly / onboarding fee",
+      "kind": "charge",
+      "description": "Propaganda-cum-distribution (PCD) companies charge a franchisee a security/monopoly fee for district rights and print visual aids.",
+      "aliases": {
+        "en": [
+          "PCD franchise",
+          "Monopoly rights",
+          "Franchise security",
+          "Visual aid charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pcd",
+          "monopoly",
+          "franchise"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "If a refundable deposit → not taxable until forfeited. Promotional material billed separately → own rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.franchisor",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.promotional_material",
+      "name": "Promotional inputs (visual aids, gifts, LBL) recovered",
+      "kind": "charge",
+      "description": "Cost of literature, visual aids, reminder gifts recovered from PCD franchisee or stockist.",
+      "aliases": {
+        "en": [
+          "VA charges",
+          "Promotional material",
+          "Literature",
+          "Gift items"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "visual aid",
+          "promotional"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_unit"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Rate as per item (printed matter 5%/18%). Gifts to doctors restricted by UCPMP and disallowed for income-tax (sec 37 explanation / CBDT circular 5/2012 — verify under 2025 Act).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.franchisor",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.doctor_benefit_tds",
+      "name": "TDS on benefit/perquisite to doctors or retailers (194R)",
+      "kind": "tax_withholding",
+      "description": "Free goods, trips, gifts > ₹20,000 per year to a business/professional (doctor, retailer) attract 10% TDS (194R → 393 under IT Act 2025).",
+      "aliases": {
+        "en": [
+          "194R",
+          "TDS on perquisite",
+          "Benefit TDS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194R",
+          "perquisite"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "typical_range": {
+          "pct": [
+            10,
+            10
+          ],
+          "threshold_INR_pa": [
+            20000,
+            20000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194R; it_2025: 393 table — benefit or perquisite of business (verify sl. no.). Trade-scheme free goods/discounts on invoice are generally excluded (CBDT circular 12/2022 — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.tds_194q_purchase",
+      "name": "TDS on purchase of goods 0.1% (194Q)",
+      "kind": "tax_withholding",
+      "description": "Large stockists/chains (turnover > ₹10 cr) deduct 0.1% on purchases from a supplier above ₹50 L in the FY.",
+      "aliases": {
+        "en": [
+          "194Q",
+          "TDS 0.1%",
+          "TDS on purchase"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194Q",
+          "tds 0.1"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "basis": "chg.pharma_medical_distribution.pts_value",
+        "formula": "0.1% × (purchase value excl. GST above ₹50 L)",
+        "typical_range": {
+          "pct": [
+            0.1,
+            0.1
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194Q; it_2025: 393 table — purchase of goods (verify sl. no.).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.super_stockist",
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.gst_tds_govt_supply",
+      "name": "GST TDS 2% on supply to government hospitals / medical corporations",
+      "kind": "tax_withholding",
+      "description": "Govt departments, PSUs and notified bodies deduct 1% CGST + 1% SGST (or 2% IGST) when contract value > ₹2.5 L.",
+      "aliases": {
+        "en": [
+          "GST TDS",
+          "TDS u/s 51",
+          "2% TDS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gst tds",
+          "section 51"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "typical_range": {
+          "pct": [
+            2,
+            2
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Sec 51 CGST Act; taxable value excl. GST.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.govt_supplier",
+          "role.institutional_supplier"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.cheque_return_charges",
+      "name": "Cheque bounce / return charges",
+      "kind": "charge",
+      "description": "Penalty debited to retailer for dishonoured cheque, plus bank charges.",
+      "aliases": {
+        "en": [
+          "Chq return",
+          "Bounce charges",
+          "Cheque return chg"
+        ],
+        "hi_latn": [
+          "cheque bounce"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cheque return",
+          "bounce"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "typical_range": {
+          "INR": [
+            200,
+            750
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Penalty/damages for dishonour: CBIC Circular 178/10/2022 treats such penal charges as not consideration for supply (verify applicability).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.ayush_bulk_discount",
+      "name": "Ayurvedic/homoeopathic distributor discount on MRP",
+      "kind": "discount",
+      "description": "Ayush companies bill distributors and retailers at MRP less a flat % (e.g. MRP −30%/−40%) rather than PTR.",
+      "aliases": {
+        "en": [
+          "Less on MRP",
+          "MRP less",
+          "Disc on MRP"
+        ],
+        "hi_latn": [
+          "MRP se kam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "less on mrp",
+          "mrp less"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "rate_ex_gst = MRP×(1−disc%)/(1+g)",
+        "typical_range": {
+          "retailer_pct": [
+            20,
+            30
+          ],
+          "distributor_pct": [
+            30,
+            45
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.wholesaler",
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.jan_aushadhi_margin",
+      "name": "Jan Aushadhi Kendra (PMBJP) margin & incentive",
+      "kind": "informational",
+      "description": "PMBI supplies generics to Kendras at MRP less trade margin (~20%); separate monthly incentive on purchases (verify current rates).",
+      "aliases": {
+        "en": [
+          "PMBJP",
+          "Jan Aushadhi",
+          "BPPI margin",
+          "Kendra incentive"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "jan aushadhi",
+          "pmbjp",
+          "pmbi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "typical_range": {
+          "retail_margin_pct": [
+            20,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.franchisee",
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.tmr_trade_margin_cap",
+      "name": "Trade margin cap (NPPA trade margin rationalisation)",
+      "kind": "informational",
+      "description": "Notified non-scheduled anti-cancer drugs: trade margin capped at 30% (MRP vs price to stockist) — MRP must be re-fixed accordingly.",
+      "aliases": {
+        "en": [
+          "TMR",
+          "Trade margin cap",
+          "NPPA TMR"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "trade margin",
+          "tmr"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "MRP_ex_gst ≤ PTS × 1.30",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.implant_mrp_cap",
+      "name": "Device / implant ceiling price cap (stents, knee implants)",
+      "kind": "informational",
+      "description": "Coronary stents and orthopaedic knee implants are price-capped by NPPA; hospital bills must not exceed cap + GST.",
+      "aliases": {
+        "en": [
+          "Stent price",
+          "Implant MRP",
+          "Ceiling price"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stent",
+          "implant",
+          "ceiling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.importer",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.bpm_display_fee",
+      "name": "OTC display / visibility fee charged by chains",
+      "kind": "charge",
+      "description": "Pharmacy chains charge brands for gondola/end-cap display of OTC & wellness products.",
+      "aliases": {
+        "en": [
+          "Display fee",
+          "Visibility",
+          "Shelf rental",
+          "Listing fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "display",
+          "visibility",
+          "listing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9983",
+        "notes": "Service by chain to brand — 18% (SAC verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.generic_price_disclosure",
+      "name": "Generic alternative / savings line on retail bill",
+      "kind": "informational",
+      "description": "Some chains/Jan Aushadhi print 'You saved ₹X vs branded' or MRP vs selling price.",
+      "aliases": {
+        "en": [
+          "You saved",
+          "Savings",
+          "Saved"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "you saved",
+          "savings"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "Σ MRP×qty − amount paid",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.membership_fee",
+      "name": "Pharmacy membership / health-card fee",
+      "kind": "charge",
+      "description": "Paid membership giving extra discount/free delivery (chains and e-pharmacies).",
+      "aliases": {
+        "en": [
+          "Membership",
+          "Plus membership",
+          "Health card",
+          "Care plan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "membership"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.ecommerce_operator"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.pharma_medical_distribution.recall_credit",
+      "name": "Product recall / NSQ (not of standard quality) credit",
+      "kind": "adjustment",
+      "description": "Batch recalled by CDSCO/state regulator or company; full credit at billed rate including free qty value adjustment.",
+      "aliases": {
+        "en": [
+          "Recall",
+          "NSQ",
+          "Batch recall",
+          "Withdrawn batch"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "recall",
+          "nsq",
+          "not of standard quality"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Credit note with GST if within sec 34 period.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.c_and_f_agent",
+          "role.super_stockist",
+          "role.distributor",
+          "role.wholesaler",
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.mrp",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.scheme_discount",
+    "chg.free_goods",
+    "chg.special_discount",
+    "chg.rate_difference",
+    "chg.turnover_discount",
+    "chg.freight_outward",
+    "chg.insurance_transit",
+    "chg.delivery_charge",
+    "chg.packing_forwarding",
+    "chg.cod_fee",
+    "chg.platform_fee",
+    "chg.convenience_fee",
+    "chg.coupon_discount",
+    "chg.loyalty_redemption",
+    "chg.sample_free",
+    "chg.damage_deduction",
+    "chg.shortage_deduction",
+    "chg.credit_note_adjusted",
+    "chg.previous_balance",
+    "chg.late_payment_interest",
+    "chg.bank_charges",
+    "chg.card_surcharge",
+    "chg.deposit_refundable",
+    "chg.round_off",
+    "chg.reimbursement_pure_agent",
+    "chg.brokerage_commission",
+    "chg.testing_inspection",
+    "chg.liquidated_damages",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.gst_tcs",
+    "chg.tax_inclusive_adjustment"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Resolve price points",
+      "formula": "MRP_ex = MRP/(1+g); PTR = MRP_ex × (0.80 | 0.84 scheduled | negotiated); PTS = PTR × (0.90 | 0.92)",
+      "output": "ptr, pts"
+    },
+    {
+      "step": 2,
+      "name": "Billed rate",
+      "formula": "rate = PTS (company/C&F→stockist) | PTR (stockist→retailer) | net_rate (cash wholesale) | MRP (retail, tax-inclusive)",
+      "output": "rate"
+    },
+    {
+      "step": 3,
+      "name": "Line goods value",
+      "formula": "wholesale: qty × rate;  retail: qty × MRP + loose_qty × MRP/pack_size",
+      "output": "goods_value"
+    },
+    {
+      "step": 4,
+      "name": "Free quantity",
+      "formula": "free_qty = floor(qty/buy) × get; value 0; effective_rate = rate × qty/(qty+free)",
+      "output": "free_qty"
+    },
+    {
+      "step": 5,
+      "name": "On-invoice discounts",
+      "formula": "scheme_in_value + TD% + special/near-expiry/institutional discount (wholesale on goods_value; retail % on MRP value)",
+      "output": "line_discount"
+    },
+    {
+      "step": 6,
+      "name": "Taxable value",
+      "formula": "wholesale: goods_value − line_discount + composite charges (cold-chain pack, freight if billed);  retail: (MRP_value − discount)/(1+g)",
+      "output": "taxable_value"
+    },
+    {
+      "step": 7,
+      "name": "GST",
+      "formula": "intra: CGST = SGST = taxable × g/2 (per line or rate-wise summary, paise);  inter: IGST = taxable × g;  composition: no tax shown",
+      "output": "gst"
+    },
+    {
+      "step": 8,
+      "name": "Bill-level cash discount",
+      "formula": "if printed on invoice: CD% × taxable before GST (reduces value); else settled by later credit note",
+      "output": "cd"
+    },
+    {
+      "step": 9,
+      "name": "Adjust credit notes / previous balance",
+      "formula": "net = invoice_total − expiry/breakage CN adjusted + previous balance (not part of taxable value)",
+      "output": "net_receivable"
+    },
+    {
+      "step": 10,
+      "name": "Round-off",
+      "formula": "round(total) − total, ±0.50",
+      "output": "round_off"
+    },
+    {
+      "step": 11,
+      "name": "Withholding (outside invoice)",
+      "formula": "GST TDS 2% (govt) on taxable; TDS 194Q/393 0.1% by buyer; ECO TCS 0.5% + 194-O 0.1% on online sales",
+      "output": "receivable_after_withholding"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "every B2B sale by regular-registered seller; retail sale by regular chemist",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "composition chemists (1%) and sale of nil-rated/exempt items only",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.invoice_cum_bill_of_supply",
+      "when": "bill mixing taxable and nil-rated drugs to unregistered patient",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "retail cash sale; nano/unregistered stores' carbon memo books",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.pos_receipt",
+      "when": "chains/POS counters",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "informal estimate/slip for khata customers, non-compliant",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.prescription",
+      "when": "Schedule H/H1/X/NDPS sale at retail; Rx copy retained for X",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.purchase_order",
+      "when": "retailer/stockist order via salesman app, phone or WhatsApp; institutional PO",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "physician samples, stock sent on approval, goods for testing, job-work",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.job_work_challan",
+      "when": "loan-licence materials sent to contract manufacturer",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.stock_transfer_challan",
+      "when": "intra-state depot movement under same GSTIN",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.branch_transfer_invoice",
+      "when": "company → C&F depot in another state (distinct person)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "AATO > ₹5 cr — all B2B invoices and credit/debit notes",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "consignment > ₹50,000 inter-state (state limits intra-state)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "transport by road",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.courier_docket",
+      "when": "parcel dispatch to small towns, online orders",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "CoA per batch from manufacturer; institutional supplies",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "expiry/breakage/salable returns, schemes, price revision, CD",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "retailer's debit for short supply/claims; rate difference recovery",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.goods_receipt_note",
+      "when": "chains/hospitals GRN against PO",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "monthly outstanding statement to retailers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "village stores' patient credit book",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "collections by salesman",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.gem_contract",
+      "when": "government purchases through GeM",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.marketplace_settlement",
+      "when": "e-pharmacy seller payouts",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "194Q/194H/194J TDS certificates",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "import of devices/APIs",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "institutional/export consignments",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state supply",
+      "notes": "Usually 2.5% (on 5% items); 9% on 18% items."
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state supply",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "intra-UT supply (Chandigarh, DNH&DD, Ladakh, A&N, Lakshadweep)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state supply incl. company→C&F depot in another state, online orders shipped inter-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "supply to govt hospitals, PSUs, state medical corporations > ₹2.5 L contract",
+      "notes": "2%"
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "sale through e-pharmacy marketplace",
+      "notes": "0.5% collected by ECO"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194Q 0.1% purchase of goods; 194H/194C on C&F commission; 194J on testing/royalty; 194R on benefits to doctors/retailers; 194-O on e-commerce",
+      "notes": "IT Act 2025: all in section 393 tables (verify sl. nos.)."
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "import of devices, APIs, life-saving drugs (some exempt from BCD — verify)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "imports — IGST at the goods' rate",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.pharma_medical_distribution.drug_sale_licence",
+      "name": "Drug sale licence (Form 20/21 retail, 20B/21B wholesale, 20C/20D homoeo, 20F/20G Schedule X — verify)",
+      "applies_when": "any sale/stocking of drugs",
+      "detail": "Licence number must be printed on invoices/cash memos; sale only to licensed buyers or against prescription (Drugs & Cosmetics Rules 1945, r.65). Licence validity is perpetual subject to retention fee (verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.registered_pharmacist",
+      "name": "Registered pharmacist / competent person",
+      "applies_when": "retail (pharmacist) and wholesale (competent person)",
+      "detail": "Pharmacy Act 1948; dispensing under supervision of registered pharmacist; name on bill in some states.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.retail_sale_record",
+      "name": "Retail sale record & cash/credit memo (r.65)",
+      "applies_when": "sale of Schedule H/C/C1 drugs",
+      "detail": "Record: patient name/address, prescriber name/address, drug, qty, batch, manufacturer; prescription stamped 'dispensed' (verify detail).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.schedule_h1_register",
+      "name": "Schedule H1 register",
+      "applies_when": "H1 drugs (3rd/4th-gen antibiotics, anti-TB, certain habit-forming drugs)",
+      "detail": "Separate register: patient name & address, prescriber name & address, drug name & quantity; retained 3 years; open to inspection.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.schedule_x",
+      "name": "Schedule X controls",
+      "applies_when": "psychotropics in Schedule X",
+      "detail": "Separate licence, duplicate prescription kept (2 years — verify), stock register, locked storage.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.ndps",
+      "name": "NDPS Act / Rules — narcotic & psychotropic substances",
+      "applies_when": "codeine syrups, tramadol, morphine etc.",
+      "detail": "State NDPS rules: licences, Form-wise records, quantity limits per patient (Punjab and others impose additional restrictions — verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.dpco_ceiling",
+      "name": "DPCO 2013 / NPPA ceiling price & MRP rules",
+      "applies_when": "scheduled (NLEM) formulations; non-scheduled price increase",
+      "detail": "MRP ≤ ceiling + GST; annual WPI revision from 1 April; non-scheduled MRP increase ≤ 10% in 12 months; price list to dealers and display at retail (verify form).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.tmr",
+      "name": "Trade Margin Rationalisation",
+      "applies_when": "notified anti-cancer and other drugs, specified devices",
+      "detail": "Trade margin capped (30% for 42 anti-cancer drugs, 2019 order — verify current list).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.device_rules",
+      "name": "Medical Devices Rules 2017",
+      "applies_when": "import/manufacture/sale of notified devices (all devices regulated in phases since 2022–23)",
+      "detail": "Manufacturing/import licence; sale/stocking registration for devices (verify current requirement and form MD-42).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.schedule_h2_qr",
+      "name": "QR code / unique product identification (Schedule H2) and API QR",
+      "applies_when": "top-300 brands; APIs",
+      "detail": "QR/barcode carrying UPI code, generic name, brand, manufacturer, batch, mfg/exp, licence no. (verify scope and dates).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.ucpmp",
+      "name": "Uniform Code for Pharmaceutical Marketing Practices 2024",
+      "applies_when": "pharma companies, MRs, samples",
+      "detail": "Limits on free samples (quantity/value), no gifts/travel to doctors; samples must be marked 'not for sale' (verify enforcement).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.fssai",
+      "name": "FSSAI licence for nutraceuticals/infant food",
+      "applies_when": "chemist selling supplements",
+      "detail": "Separate FSSAI registration/licence; number on bill.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.legal_metrology",
+      "name": "Legal Metrology (Packaged Commodities) — MRP, net qty, mfr details",
+      "applies_when": "all pre-packed goods",
+      "detail": "Selling above MRP prohibited; re-stickering only as permitted after price revisions (verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.schedule_m_gmp",
+      "name": "Revised Schedule M (GMP)",
+      "applies_when": "manufacturers incl. MSMEs",
+      "detail": "Revised GMP compliance timeline extended for MSMEs (verify current deadline).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.expired_disposal",
+      "name": "Disposal of expired / NSQ drugs",
+      "applies_when": "all trade levels",
+      "detail": "Destroyed under Bio-Medical Waste rules/approved agencies; destruction certificate supports ITC reversal decisions.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.gst_einvoice_eway",
+      "name": "E-invoice and e-way bill",
+      "applies_when": "AATO > ₹5 cr; consignments above thresholds",
+      "detail": "IRN/QR on B2B invoices and CNs; EWB for movement incl. returns to C&F.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.msme_45_days",
+      "name": "MSME 45-day payment (43B(h))",
+      "applies_when": "buyers purchasing from Udyam micro/small stockists/manufacturers",
+      "detail": "Unpaid beyond 45 days disallowed for income tax in that year.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.pharma_medical_distribution.cold_chain",
+      "name": "Cold-chain storage (2–8 °C) for biologicals/insulin/vaccines",
+      "applies_when": "Schedule C/C1 items",
+      "detail": "Refrigerator with temperature log; Form 21/21B licence condition.",
+      "confidence": "common_practice"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Village 'medical hall' or one-counter chemist, often owner + licence-holding pharmacist (sometimes a rented licence). Turnover < ₹40 L → unregistered under GST, or composition 1% (bill of supply with legend). Pre-printed carbon cash-memo book with DL no.; writes item, qty, amount only — batch/expiry/doctor usually omitted; loose tablets priced by mental rounding; 'udhaar' in a khata settled monthly or at harvest. Buys from district stockist on 7–15 day credit with schemes, returns expiry once a year.",
+    "scale.micro": "Urban standalone chemist on Marg ERP/GoFrugal/Vyapar-type pharmacy software with thermal printer; prints batch, exp, MRP, 5–15% discount, patient & doctor name, GST summary; HSN 4-digit. WhatsApp orders and local free delivery. Often composition if turnover < ₹1.5 cr and no inter-state sales.",
+    "scale.small": "Stockists/wholesalers (₹5–50 cr) on Marg/Busy/Tally: A4/A5 invoices with DL nos of both parties, PTR, MRP, scheme, free, TD, GST slab summary, salesman, route, due date; daily van/bike delivery; expiry claims monthly; e-invoice once AATO > ₹5 cr.",
+    "scale.medium": "Super stockists, C&F agents, regional distributors and 20–200-store chains: Tally/Marg + order apps, e-invoice + e-way bill, batch-wise FIFO/FEFO, credit control, scheme reconciliation with company claim portals, 194Q handling.",
+    "scale.large": "National distributors and large chains: SAP/Oracle or specialised retail ERP; central DC, PTS-level buying, private label, loyalty and membership, back-margin invoices; hundreds of GSTINs/APOBs.",
+    "scale.enterprise_listed": "Listed pharma manufacturers: SAP S/4HANA with batch management, serialisation/track-and-trace for exports, e-invoice at source, C&F network invoicing on company GSTIN, NPPA price compliance module, DMS for secondary sales visibility, CRM for MR sample accounting under UCPMP.",
+    "scale.government": "State medical services corporations and govt hospitals buy via tenders/rate contracts; supplier invoices carry GST TDS deduction, 'Govt supply not for sale' marking, and LD deductions."
+  },
+  "role_variations": {
+    "role.manufacturer": "Bills C&F (stock transfer/branch invoice) and stockists at PTS; prints MRP, PTR, PTS; schemes as free qty; issues expiry CNs to stockists; physician samples on zero-value challan with ITC reversal.",
+    "role.contract_manufacturer": "Bills brand owner per strip/bottle (P2P goods) or conversion charges (job work); batch records and CoA attached.",
+    "role.brand_owner": "Loan licensee/marketer: buys from contract manufacturer, sells via C&F/stockists exactly as a manufacturer; label 'Mktd by'.",
+    "role.c_and_f_agent": "Dispatches company stock and raises invoices in the company's name; separately bills its own commission (18%) + reimbursements.",
+    "role.super_stockist": "Buys at PTS (less extra 2–4%) and sells to sub-stockists at PTS+ margin in rural belts; schemes passed down.",
+    "role.distributor": "Stockist: buys at PTS, sells at PTR to retailers; margin ≈10% of PTR (8% scheduled) plus scheme/CD.",
+    "role.sub_distributor": "Sub-stockist in small towns: buys from stockist at PTR − 3–5%, sells at PTR.",
+    "role.wholesaler": "Cash market wholesaler: 'net rate' below PTR, scheme folded into rate, deals in short-dated stock.",
+    "role.retailer": "Sells at MRP less discount; same SKU at MRP ₹223 bought at PTR ₹169.90 + 5% GST = ₹178.40 → 20% gross margin on MRP before discount.",
+    "role.franchisee": "Franchise pharmacy/Jan Aushadhi Kendra buys from franchisor at fixed margin on MRP and bills on franchisor's POS.",
+    "role.institutional_supplier": "Hospital/government supply at contract rate below PTR; CoA and GST TDS.",
+    "role.ecommerce_seller": "Licensed chemist selling on e-pharmacy: invoice auto-generated with Rx reference; TCS/TDS deducted from payout.",
+    "role.importer": "Imports devices/APIs; bills distributors with MRP fixed on landed cost; NPPA rules for devices."
+  },
+  "state_variations": [
+    {
+      "state": "state.DL",
+      "detail": "Bhagirath Palace (Chandni Chowk) — very large wholesale pharma market; cash/net-rate bills, parcels to UP/Haryana/Uttarakhand by bus.",
+      "terms": [
+        "Bhagirath Palace",
+        "net rate",
+        "parcel"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata Bagree Market / Mehta Building (Canning Street) wholesale hub supplying eastern & NE India; Bengali patient bills; strong homoeopathy retail.",
+      "terms": [
+        "Bagree Market",
+        "oshudh",
+        "homoeo"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Govind Mitra Road (Patna) wholesale; many unregistered/composition village medical halls; seasonal credit.",
+      "terms": [
+        "GM Road",
+        "medical hall"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Aminabad (Lucknow) and Kanpur wholesale markets; large rural chemist base; FSDA UP drug licences format 'UP32…20B' (verify).",
+      "terms": [
+        "Aminabad",
+        "dawa bazaar"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Baddi–Barotiwala–Nalagarh: major formulation hub (loan-licence/third-party); nearly all sales inter-state (IGST), heavy e-way bill traffic to Punjab/Haryana/Delhi.",
+      "terms": [
+        "Baddi",
+        "third party",
+        "P2P"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Haridwar/Selaqui/Rudrapur (SIDCUL) pharma and Ayurvedic units; contract manufacturing.",
+      "terms": [
+        "Haridwar",
+        "SIDCUL"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Pharma units set up under past area-based incentives; outward supplies IGST to rest of India.",
+      "terms": [
+        "Sikkim unit"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Ahmedabad/Vadodara/Ankleshwar manufacturing & API; Gujarat FDCA licensing; Gujarati invoice terms (dava, vatav).",
+      "terms": [
+        "dava",
+        "vatav"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "FDA Maharashtra strict on H1/Schedule X records and pharmacist presence; Bhiwandi C&F/warehouse hub; Marathi terms (aushadh, sut).",
+      "terms": [
+        "aushadh",
+        "sut",
+        "Bhiwandi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad bulk-drug (API) and vaccine cluster (Genome Valley); cold-chain distribution.",
+      "terms": [
+        "bulk drug",
+        "API"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Visakhapatnam pharma city (API); Telugu terms mandu/billa.",
+      "terms": [
+        "mandu",
+        "billa"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "TNMSC state procurement; Siddha medicines; 'marunthu kadai' (medical shop), 'maathirai' (tablet).",
+      "terms": [
+        "marunthu kadai",
+        "maathirai"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Ayurveda manufacturers (Kottakkal, Thrissur); KMSCL procurement; Karunya / Neethi (Consumerfed) community pharmacies sell at discounted rates (verify current scheme names).",
+      "terms": [
+        "marunnu",
+        "gulika",
+        "Neethi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Free medicine scheme through RMSCL in govt hospitals reduces private retail of generics near hospitals (verify current scheme name).",
+      "terms": [
+        "nishulk dawa"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Free drug distribution via OSMCL (Niramaya — verify).",
+      "terms": [
+        "Niramaya"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CG",
+      "detail": "State-run generic medical stores scheme (Shri Dhanwantari — verify status).",
+      "terms": [
+        "Dhanwantari"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Additional restrictions/inspections on sale of tramadol, codeine syrups and other habit-forming drugs; quantity caps per chemist (verify).",
+      "terms": [
+        "nasha dawa"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Pharma manufacturing (Verna and others); Konkani/Marathi terms.",
+      "terms": [
+        "vokot (kok, medicine)"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Indore/Pithampur pharma SEZ — SEZ supplies zero-rated (LUT).",
+      "terms": [
+        "Pithampur",
+        "SEZ"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru distributors; Kannada 'aushadhi angadi' (medical shop), 'maatre' (tablet).",
+      "terms": [
+        "aushadhi angadi",
+        "maatre"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Higher reliance on stockists from Punjab/Delhi; winter stock-up; inter-state IGST purchases.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Guwahati wholesale serves NE states; supplies to special-category states with lower registration thresholds (verify which).",
+      "terms": [
+        "oxudh"
+      ],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "dawa",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.ptr_value"
+    },
+    {
+      "term": "dawai",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.retail_mrp_value"
+    },
+    {
+      "term": "goli",
+      "lang": "hi_latn",
+      "means": "fld.pharma_medical_distribution.dosage_form"
+    },
+    {
+      "term": "patta",
+      "lang": "hi_latn",
+      "means": "fld.pharma_medical_distribution.qty"
+    },
+    {
+      "term": "patti",
+      "lang": "hi_latn",
+      "means": "fld.pharma_medical_distribution.qty"
+    },
+    {
+      "term": "khulla",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.loose_unit_price"
+    },
+    {
+      "term": "khuli goli",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.loose_unit_price"
+    },
+    {
+      "term": "parcha",
+      "lang": "hi_latn",
+      "means": "fld.pharma_medical_distribution.prescription_ref"
+    },
+    {
+      "term": "nuskha",
+      "lang": "ur_latn",
+      "means": "fld.pharma_medical_distribution.prescription_ref"
+    },
+    {
+      "term": "sui",
+      "lang": "hi_latn",
+      "means": "fld.pharma_medical_distribution.dosage_form"
+    },
+    {
+      "term": "muft",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.free_qty_scheme"
+    },
+    {
+      "term": "skeem",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.free_qty_scheme"
+    },
+    {
+      "term": "date wala maal",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.near_expiry_discount"
+    },
+    {
+      "term": "expiry maal",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.expiry_return_credit"
+    },
+    {
+      "term": "tootfoot",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.breakage_claim"
+    },
+    {
+      "term": "maal wapsi",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.salable_return_credit"
+    },
+    {
+      "term": "chhoot",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.counter_discount_patient"
+    },
+    {
+      "term": "nakad chhoot",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.cash_discount_prompt"
+    },
+    {
+      "term": "rate farak",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.price_revision_credit"
+    },
+    {
+      "term": "oshudh",
+      "lang": "bn_latn",
+      "means": "chg.pharma_medical_distribution.retail_mrp_value"
+    },
+    {
+      "term": "chhar",
+      "lang": "bn_latn",
+      "means": "chg.pharma_medical_distribution.counter_discount_patient"
+    },
+    {
+      "term": "marunthu",
+      "lang": "ta_latn",
+      "means": "chg.pharma_medical_distribution.retail_mrp_value"
+    },
+    {
+      "term": "maathirai",
+      "lang": "ta_latn",
+      "means": "fld.pharma_medical_distribution.dosage_form"
+    },
+    {
+      "term": "thallupadi",
+      "lang": "ta_latn",
+      "means": "chg.pharma_medical_distribution.counter_discount_patient"
+    },
+    {
+      "term": "mandu",
+      "lang": "te_latn",
+      "means": "chg.pharma_medical_distribution.retail_mrp_value"
+    },
+    {
+      "term": "billa",
+      "lang": "te_latn",
+      "means": "fld.pharma_medical_distribution.dosage_form"
+    },
+    {
+      "term": "marunnu",
+      "lang": "ml_latn",
+      "means": "chg.pharma_medical_distribution.retail_mrp_value"
+    },
+    {
+      "term": "gulika",
+      "lang": "ml_latn",
+      "means": "fld.pharma_medical_distribution.dosage_form"
+    },
+    {
+      "term": "kizhivu",
+      "lang": "ml_latn",
+      "means": "chg.pharma_medical_distribution.counter_discount_patient"
+    },
+    {
+      "term": "aushadhi",
+      "lang": "kn_latn",
+      "means": "chg.pharma_medical_distribution.retail_mrp_value"
+    },
+    {
+      "term": "maatre",
+      "lang": "kn_latn",
+      "means": "fld.pharma_medical_distribution.dosage_form"
+    },
+    {
+      "term": "aushadh",
+      "lang": "mr_latn",
+      "means": "chg.pharma_medical_distribution.retail_mrp_value"
+    },
+    {
+      "term": "sut",
+      "lang": "mr_latn",
+      "means": "chg.pharma_medical_distribution.counter_discount_patient"
+    },
+    {
+      "term": "dava",
+      "lang": "gu_latn",
+      "means": "chg.pharma_medical_distribution.retail_mrp_value"
+    },
+    {
+      "term": "vatav",
+      "lang": "gu_latn",
+      "means": "chg.pharma_medical_distribution.retailer_trade_discount"
+    },
+    {
+      "term": "free maal",
+      "lang": "gu_latn",
+      "means": "chg.pharma_medical_distribution.free_qty_scheme"
+    },
+    {
+      "term": "davaai",
+      "lang": "pa_latn",
+      "means": "chg.pharma_medical_distribution.retail_mrp_value"
+    },
+    {
+      "term": "net rate",
+      "lang": "en",
+      "means": "chg.pharma_medical_distribution.scheme_in_value"
+    },
+    {
+      "term": "half scheme",
+      "lang": "en",
+      "means": "chg.pharma_medical_distribution.free_qty_scheme"
+    },
+    {
+      "term": "PS / physician sample",
+      "lang": "en",
+      "means": "chg.pharma_medical_distribution.physician_sample"
+    },
+    {
+      "term": "barf ka dabba",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.cold_chain_packing"
+    },
+    {
+      "term": "jamaa",
+      "lang": "hi_latn",
+      "means": "chg.pharma_medical_distribution.cylinder_deposit"
+    },
+    {
+      "term": "udhaar",
+      "lang": "hi_latn",
+      "means": "doc.ledger_khata"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "D.L. No / DL No 20B/21B / Form 20/21",
+      "Batch + Exp + MRP columns together",
+      "PTR / PTS",
+      "Schedule H / H1 / Rx / 'To be sold by retail on the prescription'",
+      "Mfg / Mkt by",
+      "Free / Sch 10+1 next to Batch",
+      "Physician sample not for sale",
+      "Dr. Reg No + patient name"
+    ],
+    "medium": [
+      "TAB / CAP / SYP / INJ / OINT abbreviations",
+      "pack 10's / 1x10 / 1x15",
+      "HSN 3004",
+      "expiry return / breakage CN",
+      "chemist & druggist",
+      "medical stores / medical hall / pharmacy"
+    ],
+    "weak": [
+      "strip",
+      "ml",
+      "mg",
+      "MRP",
+      "discount %"
+    ],
+    "hsn_prefixes": [
+      "3001",
+      "3002",
+      "3003",
+      "3004",
+      "3005",
+      "3006",
+      "3822",
+      "9018",
+      "9019",
+      "9021",
+      "9022",
+      "9025",
+      "4015",
+      "4014",
+      "2106",
+      "2936",
+      "2941"
+    ],
+    "units": [
+      "unit.strip",
+      "unit.tablet",
+      "unit.vial",
+      "unit.bottle",
+      "unit.tube",
+      "unit.box",
+      "unit.pack",
+      "unit.piece",
+      "unit.millilitre",
+      "unit.gram",
+      "unit.milligram"
+    ],
+    "negative": [
+      "HUID / karat",
+      "per kg loose grain",
+      "making charges",
+      "freight per km",
+      "room rent per day (→ hospital)",
+      "consultation + room + OT (→ hospital bill)",
+      "carry bag + mixed grocery (→ kirana)"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.pharma_medical_distribution.expiry_after_bill",
+      "check": "expiry_date (end of MM/YY month) > invoice date; sale of expired batch blocked",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.residual_shelf_life",
+      "check": "expiry_date − invoice_date ≥ 90 days for trade sales unless near_expiry_flag/near-expiry discount present",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.mfg_before_exp",
+      "check": "mfg_date ≤ invoice_date and mfg_date < expiry_date; shelf life ≤ 60 months",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.batch_present",
+      "check": "batch_no non-empty on every drug/device line (product_class not in non_drug)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.ptr_le_mrp_ex",
+      "check": "PTR ≤ MRP/(1+gst) (+0.01) ; PTS ≤ PTR",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.ptr_band",
+      "check": "PTR / (MRP/(1+g)) within 0.70–0.86 for branded allopathic; outside → generic/PCD/negotiated (info only)",
+      "severity": "info"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.retail_price_le_mrp",
+      "check": "retail selling price per unit (after rounding) ≤ MRP per unit (+0.01); loose price ≤ MRP×loose/pack_size + 0.50 rounding tolerance",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.mrp_back_calc",
+      "check": "retail: taxable + CGST + SGST = Σ(MRP×qty) − discount ± ₹0.05 per line; total ± ₹1 incl. round-off",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.wholesale_arith",
+      "check": "taxable = qty × rate − discount ± ₹0.05; GST = taxable × rate ± ₹0.02 per line (or rate-wise summary ± ₹0.10)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.free_qty_zero_value",
+      "check": "free_qty lines carry value 0 and no GST; free_qty/qty ratio consistent with scheme text (e.g. 10+1 → ≤ 0.10)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.gst_slab_valid",
+      "check": "gst_rate ∈ {0, 5, 18} for invoices dated ≥ 22-09-2025 (12% → legacy rate error); 0% only for notified drugs/exempt items",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.dpco_ceiling",
+      "check": "if dpco_flag: MRP per unit ≤ ceiling_price × (1+g) (+0.01)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.h1_details",
+      "check": "retail line with schedule H1/X/NDPS → patient_name, doctor_name and doctor_reg_no present",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.buyer_dl_b2b",
+      "check": "B2B drug invoice → buyer_drug_licence_no and seller_drug_licence_no present; Schedule X/NDPS line → buyer holds X/NDPS licence",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.composition_no_tax",
+      "check": "composition seller: no CGST/SGST shown, legend 'composition taxable person, not eligible to collect tax' present, no inter-state sales",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.cn_time_limit",
+      "check": "GST credit note for return/discount must be issued by 30 Nov of FY following the original invoice FY; later → CN without GST",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.cn_links_invoice",
+      "check": "expiry/breakage CN lines reference original invoice no./batch; returned qty ≤ billed qty+free",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.eway_threshold",
+      "check": "inter-state consignment value > ₹50,000 (incl. GST, excl. exempt) → e-way bill number present",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.hsn_digits",
+      "check": "HSN ≥ 4 digits (6 if AATO > ₹5 cr); HSN 3003/3004/3002/3005/3006/9018/9021 consistent with product_class",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.ptr_pts_margin",
+      "check": "TMR-notified drug: MRP/(1+g) ≤ PTS × 1.30",
+      "severity": "error"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.cold_chain_flag",
+      "check": "storage = cold_2_8 and shipment by road/courier → cold_chain_packing or transport_cold_chain mentioned",
+      "severity": "info"
+    },
+    {
+      "id": "rule.pharma_medical_distribution.ndps_qty",
+      "check": "NDPS/codeine-containing items: quantity per retail bill within state limits (state table)",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Retail chemist counter bill with H1 drug, Pune (Marg-type thermal print)",
+      "scale": "scale.micro",
+      "state": "state.MH",
+      "header": {
+        "seller": "Shree Samarth Medical & General Stores, Kothrud, Pune",
+        "gstin": "27ABCPJ1234K1Z5",
+        "registration": "gstreg.regular",
+        "fld.pharma_medical_distribution.seller_drug_licence_no": "20-MH-PZ5-123456 / 21-MH-PZ5-123457",
+        "fld.pharma_medical_distribution.pharmacist_name_reg": "R. Jadhav, MSPC 123456",
+        "invoice_no": "CS/2526/04812",
+        "date": "2026-12-16",
+        "doc": "doc.tax_invoice",
+        "fld.pharma_medical_distribution.patient_name": "Sunita Patil",
+        "fld.pharma_medical_distribution.patient_age_sex": "54/F",
+        "fld.pharma_medical_distribution.doctor_name": "Dr. A. Kulkarni",
+        "fld.pharma_medical_distribution.doctor_reg_no": "MMC 2009/03/1234",
+        "payment": "UPI"
+      },
+      "lines": [
+        {
+          "product": "Paracetamol 650mg Tab",
+          "pack": "15's",
+          "schedule": "OTC/H (verify)",
+          "batch": "PCM2511A",
+          "exp": "10/28",
+          "mrp": 30.91,
+          "qty": 2,
+          "gst": 5,
+          "hsn": "3004",
+          "gross_mrp_value": 61.82,
+          "discount": 6.18,
+          "net_incl": 55.64,
+          "taxable_value": 52.99,
+          "cgst": 1.32,
+          "sgst": 1.33
+        },
+        {
+          "product": "Azithromycin 500mg Tab",
+          "pack": "3's",
+          "schedule": "H1",
+          "batch": "AZ25092",
+          "exp": "08/27",
+          "mrp": 71.0,
+          "qty": 1,
+          "gst": 5,
+          "hsn": "3004",
+          "gross_mrp_value": 71.0,
+          "discount": 7.1,
+          "net_incl": 63.9,
+          "taxable_value": 60.86,
+          "cgst": 1.52,
+          "sgst": 1.52
+        },
+        {
+          "product": "Pantoprazole 40mg Tab",
+          "pack": "15's",
+          "schedule": "H",
+          "batch": "PT24117",
+          "exp": "11/27",
+          "mrp": 155.0,
+          "qty": 1,
+          "gst": 5,
+          "hsn": "3004",
+          "gross_mrp_value": 155.0,
+          "discount": 15.5,
+          "net_incl": 139.5,
+          "taxable_value": 132.86,
+          "cgst": 3.32,
+          "sgst": 3.32
+        },
+        {
+          "product": "Cetirizine 10mg Tab (loose)",
+          "pack": "10's",
+          "schedule": "H",
+          "batch": "CT26013",
+          "exp": "12/28",
+          "mrp": 19.5,
+          "per_pack": 10,
+          "loose": 5,
+          "gst": 5,
+          "hsn": "3004",
+          "gross_mrp_value": 9.75,
+          "discount": 0.98,
+          "net_incl": 8.77,
+          "taxable_value": 8.35,
+          "cgst": 0.21,
+          "sgst": 0.21
+        }
+      ],
+      "totals": {
+        "gross": 297.57,
+        "disc": 29.76,
+        "taxable": 255.06,
+        "cgst": 6.37,
+        "sgst": 6.38,
+        "net_payable_before_round": 267.81,
+        "round_off": 0.19,
+        "bill_total": 268.0
+      },
+      "notes": "Bill is MRP-inclusive: taxable = (MRP×qty − 10% discount)/1.05; CGST/SGST 2.5% each back-calculated per line. Loose cetirizine = 5 × 19.50/10. Azithromycin (H1) entry also made in H1 register with patient, doctor and quantity. HSN 4-digit (AATO ≤ ₹5 cr)."
+    },
+    {
+      "title": "Stockist (20B/21B) → retail chemist credit invoice, Lucknow — PTR, 10+1 scheme, cold chain, mixed 5%/18%",
+      "scale": "scale.small",
+      "state": "state.UP",
+      "header": {
+        "seller": "Awadh Pharma Distributors, Aminabad, Lucknow",
+        "gstin": "09AAKFA4321M1Z2",
+        "fld.pharma_medical_distribution.seller_drug_licence_no": "UP3220B000123 / UP3221B000124",
+        "fld.pharma_medical_distribution.buyer_drug_licence_no": "UP3220000456 / UP3221000457",
+        "fld.pharma_medical_distribution.fssai_licence_no": "12725999000123",
+        "buyer": "New Life Medicos, Indira Nagar",
+        "buyer_gstin": "09BXYPS9876L1Z1",
+        "invoice_no": "APD/25-26/7741",
+        "date": "2026-12-16",
+        "fld.pharma_medical_distribution.credit_days_due": "21 days (due 06-01-2027)",
+        "fld.pharma_medical_distribution.salesman_mr": "Ravi / Route 4",
+        "doc": "doc.tax_invoice"
+      },
+      "lines": [
+        {
+          "product": "Amoxycillin+Clav 625 Tab",
+          "pack": "1x10",
+          "mfr": "ABC Pharma",
+          "hsn": "30042019",
+          "batch": "AC25061",
+          "exp": "05/27",
+          "mrp": 223.0,
+          "rate": 169.9,
+          "qty": 10,
+          "free": 1,
+          "scheme": "10+1",
+          "disc": 0,
+          "gst": 5,
+          "goods_value": 1699.0,
+          "discount": 0.0,
+          "taxable_value": 1699.0,
+          "free_value": 0.0,
+          "cgst": 42.48,
+          "sgst": 42.48,
+          "line_total": 1783.96
+        },
+        {
+          "product": "Pantoprazole 40mg Tab",
+          "pack": "1x15",
+          "mfr": "XYZ Labs",
+          "hsn": "30049099",
+          "batch": "PT24117",
+          "exp": "11/27",
+          "mrp": 155.0,
+          "rate": 118.1,
+          "qty": 20,
+          "free": 2,
+          "scheme": "10+1",
+          "disc": 2,
+          "gst": 5,
+          "goods_value": 2362.0,
+          "discount": 47.24,
+          "taxable_value": 2314.76,
+          "free_value": 0.0,
+          "cgst": 57.87,
+          "sgst": 57.87,
+          "line_total": 2430.5
+        },
+        {
+          "product": "Insulin Glargine 100IU/ml 3ml cartridge",
+          "pack": "1 cart",
+          "mfr": "Bio Co",
+          "hsn": "30043110",
+          "batch": "IG2608C",
+          "exp": "06/27",
+          "mrp": 650.0,
+          "rate": 495.24,
+          "qty": 5,
+          "free": 0,
+          "disc": 0,
+          "gst": 5,
+          "storage": "cold_2_8",
+          "goods_value": 2476.2,
+          "discount": 0.0,
+          "taxable_value": 2476.2,
+          "free_value": 0.0,
+          "cgst": 61.91,
+          "sgst": 61.91,
+          "line_total": 2600.02
+        },
+        {
+          "product": "Nitrile examination gloves (M)",
+          "pack": "100's box",
+          "mfr": "Safe Gloves",
+          "hsn": "40151900",
+          "batch": "NG2510",
+          "exp": "09/30",
+          "mrp": 450.0,
+          "rate": 300.0,
+          "qty": 4,
+          "free": 0,
+          "disc": 0,
+          "gst": 5,
+          "goods_value": 1200.0,
+          "discount": 0.0,
+          "taxable_value": 1200.0,
+          "free_value": 0.0,
+          "cgst": 30.0,
+          "sgst": 30.0,
+          "line_total": 1260.0
+        },
+        {
+          "product": "Whey protein health supplement 200 g (FSSAI)",
+          "pack": "200 g jar",
+          "mfr": "NutriWell",
+          "hsn": "21069099",
+          "batch": "WP2611",
+          "exp": "10/27",
+          "mrp": 499.0,
+          "rate": 338.31,
+          "qty": 3,
+          "free": 0,
+          "disc": 0,
+          "gst": 18,
+          "goods_value": 1014.93,
+          "discount": 0.0,
+          "taxable_value": 1014.93,
+          "free_value": 0.0,
+          "cgst": 91.34,
+          "sgst": 91.34,
+          "line_total": 1197.61
+        }
+      ],
+      "totals": {
+        "goods_value": 8752.13,
+        "discount": 47.24,
+        "taxable": 8854.89,
+        "cgst": 287.34,
+        "sgst": 287.34,
+        "igst": 0.0,
+        "free_qty_mrp_value": 533.0,
+        "gst_summary": [
+          {
+            "rate_pct": 5,
+            "taxable": 7839.96,
+            "cgst": 196.0,
+            "sgst": 196.0
+          },
+          {
+            "rate_pct": 18,
+            "taxable": 1014.93,
+            "cgst": 91.34,
+            "sgst": 91.34
+          }
+        ],
+        "invoice_value_before_round": 9429.57,
+        "round_off": 0.43,
+        "invoice_total": 9430.0
+      },
+      "notes": "PTR = MRP/(1+GST)×0.80 (gloves at 70%): Amoxyclav 169.9, Pantoprazole 118.1, Insulin 495.24, protein (18%) 338.31. Free packs valued 0, no GST (Circ. 92/11/2019-GST). Cold-chain packing ₹150 taxed at the insulin's 5% as part of composite supply. GST computed on rate-wise summary. Supplement rate 18% marked verify. Under ₹50,000 → no e-way bill. CD 1% for payment within 7 days settled later by credit note (no GST reduction unless sec 15(3)(b) met)."
+    },
+    {
+      "title": "Manufacturer (Baddi, HP) → distributor (Ludhiana, PB): PTS invoice, IGST, e-invoice + e-way bill",
+      "scale": "scale.medium",
+      "state": "state.HP",
+      "header": {
+        "seller": "Himalaya Formulations Pvt Ltd, Baddi (Solan)",
+        "gstin": "02AACCH5678P1ZQ",
+        "manufacturing_licence": "MNB/12/345 (Form 25) — format illustrative",
+        "buyer": "Punjab Medical Agencies, Ludhiana",
+        "buyer_gstin": "03AAFFP2468Q1Z9",
+        "fld.pharma_medical_distribution.buyer_drug_licence_no": "20B-LDH-1234 / 21B-LDH-1235",
+        "place_of_supply": "03-Punjab",
+        "invoice_no": "HF/2627/INV/03311",
+        "date": "2026-12-16",
+        "irn": "64-char hash (IRP)",
+        "ack_no": "1326xxxxxxxx",
+        "e_way_bill": "EWB 3812 xxxx xxxx, ~250 km → valid 2 days",
+        "transporter": "LR 778812",
+        "doc": "doc.tax_invoice"
+      },
+      "lines": [
+        {
+          "product": "Paracetamol 650mg Tab (NLEM, DPCO scheduled)",
+          "pack": "1x15",
+          "hsn": "300490",
+          "batch": "P6B26112",
+          "mfg": "11/26",
+          "exp": "10/29",
+          "mrp": 30.91,
+          "ptr": 24.73,
+          "rate": 22.75,
+          "qty": 2000,
+          "free": 0,
+          "gst": 5,
+          "goods_value": 45500.0,
+          "discount": 0.0,
+          "taxable_value": 45500.0,
+          "free_value": 0.0,
+          "igst": 2275.0,
+          "line_total": 47775.0
+        },
+        {
+          "product": "Cefixime 200mg Tab",
+          "pack": "1x10",
+          "hsn": "300420",
+          "batch": "CF26115",
+          "mfg": "11/26",
+          "exp": "10/28",
+          "mrp": 109.0,
+          "ptr": 83.05,
+          "rate": 74.75,
+          "qty": 1000,
+          "free": 100,
+          "scheme": "10+1",
+          "gst": 5,
+          "goods_value": 74750.0,
+          "discount": 0.0,
+          "taxable_value": 74750.0,
+          "free_value": 0.0,
+          "igst": 3737.5,
+          "line_total": 78487.5
+        },
+        {
+          "product": "Ambroxol+Levosalbutamol+Guaiphenesin syrup 100ml",
+          "pack": "100 ml",
+          "hsn": "300490",
+          "batch": "AL26098",
+          "mfg": "09/26",
+          "exp": "08/28",
+          "mrp": 120.0,
+          "ptr": 91.43,
+          "rate": 82.29,
+          "qty": 600,
+          "free": 60,
+          "scheme": "10+1",
+          "gst": 5,
+          "goods_value": 49374.0,
+          "discount": 0.0,
+          "taxable_value": 49374.0,
+          "free_value": 0.0,
+          "igst": 2468.7,
+          "line_total": 51842.7
+        }
+      ],
+      "totals": {
+        "goods_value": 169624.0,
+        "discount": 0.0,
+        "taxable": 169624.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 8481.2,
+        "free_qty_mrp_value": 18100.0,
+        "gst_summary": [
+          {
+            "rate_pct": 5,
+            "taxable": 169624.0,
+            "igst": 8481.2
+          }
+        ],
+        "invoice_value_before_round": 178105.2,
+        "round_off": -0.2,
+        "invoice_total": 178105.0
+      },
+      "notes": "Paracetamol is scheduled: PTR = 30.91/1.05×0.84 = 24.73, PTS = PTR×0.92 = 22.75. Others: PTR = MRP/1.05×0.80, PTS = PTR×0.90. 10% bonus on cefixime and syrup at zero value. IGST 5% (inter-state). AATO > ₹5 cr → e-invoice/IRN + 6-digit HSN. If buyer's turnover > ₹10 cr and purchases from seller exceed ₹50 L in FY, buyer deducts 0.1% TDS (194Q / 393) on value excl. GST."
+    },
+    {
+      "title": "Stockist credit note to retailer for expiry + breakage returns, Kolkata (Bagree Market)",
+      "scale": "scale.small",
+      "state": "state.WB",
+      "header": {
+        "seller": "Bagree Pharma Distributors, Canning Street, Kolkata",
+        "gstin": "19AAGFB1357R1Z4",
+        "buyer": "Maa Tara Medical Hall, Howrah",
+        "buyer_gstin": "19CQWPS2468N1Z6",
+        "credit_note_no": "CN/26-27/0219",
+        "date": "2026-12-16",
+        "doc": "doc.credit_note"
+      },
+      "lines": [
+        {
+          "product": "Azithromycin 500mg Tab",
+          "pack": "3's",
+          "hsn": "3004",
+          "batch": "AZ24071",
+          "exp": "10/26",
+          "mrp": 71.0,
+          "rate": 54.1,
+          "qty": 6,
+          "gst": 5,
+          "reason": "expired",
+          "against_invoice": "BPD/25-26/2210 dt 12-11-2025",
+          "goods_value": 324.6,
+          "discount": 0.0,
+          "taxable_value": 324.6,
+          "free_value": 0.0,
+          "cgst": 8.12,
+          "sgst": 8.12,
+          "line_total": 340.84
+        },
+        {
+          "product": "Cough syrup 100 ml",
+          "pack": "100 ml",
+          "hsn": "3004",
+          "batch": "CS25033",
+          "exp": "02/28",
+          "mrp": 98.0,
+          "rate": 74.67,
+          "qty": 4,
+          "gst": 5,
+          "reason": "breakage",
+          "against_invoice": "BPD/26-27/1450 dt 02-12-2026",
+          "goods_value": 298.68,
+          "discount": 0.0,
+          "taxable_value": 298.68,
+          "free_value": 0.0,
+          "cgst": 7.47,
+          "sgst": 7.47,
+          "line_total": 313.62
+        }
+      ],
+      "totals": {
+        "goods_value": 623.28,
+        "discount": 0.0,
+        "taxable": 623.28,
+        "cgst": 15.58,
+        "sgst": 15.58,
+        "igst": 0.0,
+        "free_qty_mrp_value": 0.0,
+        "gst_summary": [
+          {
+            "rate_pct": 5,
+            "taxable": 623.28,
+            "cgst": 15.58,
+            "sgst": 15.58
+          }
+        ],
+        "invoice_value_before_round": 654.44,
+        "round_off": -0.44,
+        "invoice_total": 654.0
+      },
+      "notes": "Credit at PTR. Expired azithromycin was supplied in FY 2025-26 → GST credit note allowed only up to 30 Nov 2026; this CN is dated 16 Dec 2026, so that line should be a financial credit note WITHOUT GST (or retailer issues a tax invoice treating the return as a supply — Circ. 72/46/2018-GST). Breakage line is current-FY → CN with GST valid. Shown here with GST on both to illustrate the error the validator must flag (rule.pharma_medical_distribution.cn_time_limit)."
+    },
+    {
+      "title": "Village medical store handwritten cash memo, unregistered under GST, Samastipur (Bihar)",
+      "scale": "scale.nano",
+      "state": "state.BR",
+      "header": {
+        "seller": "Jai Maa Durga Medical Hall, Rosera",
+        "fld.pharma_medical_distribution.seller_drug_licence_no": "BR/SMP/20-21/2019/0456 (format illustrative)",
+        "gstin": null,
+        "registration": "gstreg.unregistered",
+        "doc": "doc.cash_memo",
+        "memo_no": "143 (pre-printed carbon book)",
+        "date": "16/12/26",
+        "fld.pharma_medical_distribution.patient_name": "Ramesh Yadav (khata no. 27)",
+        "payment": "₹200 cash + ₹55 udhaar in khata"
+      },
+      "lines": [
+        {
+          "product": "ORS sachet (WHO formula)",
+          "qty": 4,
+          "mrp": 21.0,
+          "gst": 0,
+          "note": "handwritten 'ORS 4 x 21'",
+          "gross_mrp_value": 84.0,
+          "discount": 0.0,
+          "net_incl": 84.0,
+          "taxable_value": 84.0,
+          "cgst": 0.0,
+          "sgst": 0.0
+        },
+        {
+          "product": "Paracetamol 500 Tab 10's",
+          "qty": 2,
+          "mrp": 12.5,
+          "gst": 0,
+          "gross_mrp_value": 25.0,
+          "discount": 0.0,
+          "net_incl": 25.0,
+          "taxable_value": 25.0,
+          "cgst": 0.0,
+          "sgst": 0.0
+        },
+        {
+          "product": "Pantoprazole 40 (loose 5 goli of 15's)",
+          "mrp": 155.0,
+          "per_pack": 15,
+          "loose": 5,
+          "gst": 0,
+          "note": "written as 52 (pro-rata 51.67)",
+          "gross_mrp_value": 51.67,
+          "discount": 0.0,
+          "net_incl": 51.67,
+          "taxable_value": 51.67,
+          "cgst": 0.0,
+          "sgst": 0.0
+        },
+        {
+          "product": "Cough syrup 100 ml",
+          "qty": 1,
+          "mrp": 98.0,
+          "gst": 0,
+          "gross_mrp_value": 98.0,
+          "discount": 0.0,
+          "net_incl": 98.0,
+          "taxable_value": 98.0,
+          "cgst": 0.0,
+          "sgst": 0.0
+        }
+      ],
+      "totals": {
+        "gross": 258.67,
+        "disc": 0.0,
+        "taxable": 258.67,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "net_payable_before_round": 258.67,
+        "round_off": 0.33,
+        "bill_total": 259.0
+      },
+      "written_total_before_kam": 259,
+      "kam_discount": 4,
+      "amount_settled": 255,
+      "notes": "No GST charged or shown (turnover below ₹40 L). Shopkeeper wrote loose pantoprazole as ₹52 (above pro-rata ₹51.67), totalled ₹259, then gave '₹4 kam' to settle at ₹255 — the system should detect mental rounding and khata split. No batch/expiry printed (non-compliant with Drugs Rules but common); DL number is pre-printed on the memo book."
+    }
+  ],
+  "edge_cases": [
+    "Same SKU, two MRPs in stock after an NPPA price cut — bill must pick batch-wise MRP; old-MRP stock may need re-labelling and a price-revision CN from the company.",
+    "Scheme '10+1' on a 15-strip order: free = 1 (floor), but many ERPs give 1.5 under 'half scheme' and carry forward the fraction.",
+    "Retail bill mixing nil-rated life-saving drug, 5% medicines and 18% cosmetic/supplement — GST back-calc must be per line, not on the bill total.",
+    "Hospital in-house pharmacy: drugs consumed during IPD are part of exempt healthcare (no GST charged to patient, ITC not available), but OPD counter sales are taxable 5% — same pharmacy, two treatments.",
+    "Expired goods returned after the sec 34 deadline: supplier gives financial CN without GST; retailer must not reduce output tax; company may replace goods instead — GST treatment of free replacement against the original consideration: verify.",
+    "Composition chemist returning expiry to stockist cannot issue a tax invoice; stockist's credit note is the only route.",
+    "C&F invoices carry the company's name and GSTIN, not the C&F's — do not classify C&F address as the seller.",
+    "Loose tablet sale rounded up (₹51.67 → ₹52) technically exceeds pro-rata MRP; nano shops do this routinely and then give 'kam' on the total.",
+    "Physician samples moving on delivery challans to MRs (no invoice) — ITC reversal needed; must not be read as sales.",
+    "Ayurvedic proprietary medicine vs cosmetic (e.g. herbal hair oil, toothpowder) classification changes the GST rate and licence requirement.",
+    "Insulin pen device (9018?) vs insulin cartridge (3004) — both 5% but different HSN; cold-chain packing billed with them.",
+    "Stent/implant on a hospital bill above NPPA cap + GST is an overcharge, even if the hospital calls the excess 'procedure charges'.",
+    "PCD franchise invoices show MRP ₹150 against PTS ₹25 — the PTR band check must not flag these as errors (class = PCD/generic).",
+    "Online order shipped from another state's warehouse → IGST although customer and platform are local.",
+    "Govt supply packs over-printed 'Govt supply — not for sale' found on a retail bill → diversion flag."
+  ],
+  "related_verticals": [
+    "vert.healthcare_hospitals_diagnostics",
+    "vert.fmcg_distribution",
+    "vert.cosmetics_personal_care",
+    "vert.ecommerce_marketplace_seller",
+    "vert.kirana_general_retail",
+    "vert.manufacturing_job_work",
+    "vert.import_export_trade",
+    "vert.warehousing_cold_storage_3pl",
+    "vert.courier_express_parcel",
+    "vert.government_supply_b2g",
+    "vert.dairy_poultry_fisheries_meat",
+    "vert.agri_inputs",
+    "vert.optical_watches_accessories"
+  ],
+  "sources_to_verify": [
+    "CBIC GST rate notifications (GST 2.0, effective 22 Sep 2025) — 3002/3003/3004/3005/3006/3822/9018–9022 rates and nil-rated drug list",
+    "CBIC Circular 92/11/2019-GST — sales promotion schemes (free goods, samples, discounts)",
+    "CBIC Circular 72/46/2018-GST — return of time-expired drugs",
+    "Drugs and Cosmetics Act 1940 & Rules 1945 — Forms 20/21/20A/20B/21B/20C/20D/20F/20G, r.65, Schedules H, H1, X, C/C1, H2",
+    "Drugs (Prices Control) Order 2013, NLEM 2022, NPPA ceiling price notifications and Form V price list",
+    "NPPA trade margin rationalisation orders (anti-cancer drugs 2019) and stent/knee-implant price caps",
+    "Medical Devices Rules 2017 and CDSCO notices on sale registration",
+    "Pharmacy Act 1948",
+    "NDPS Act 1985 and state NDPS rules (Punjab, others)",
+    "Uniform Code for Pharmaceutical Marketing Practices 2024",
+    "Income-tax Act 2025 section 393 table (194Q/194H/194J/194R/194-O equivalents)",
+    "AIOCD expiry-return and trade-margin guidelines (industry practice)",
+    "PMBI / PMBJP Kendra margin and incentive circulars"
+  ]
+}

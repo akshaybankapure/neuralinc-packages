@@ -1,0 +1,4998 @@
+{
+  "id": "vert.mining_coal_minerals",
+  "name": "Mining, coal and minerals (major and minor minerals, contract mining)",
+  "sector": "mixed",
+  "summary": "Billing of coal, lignite, iron ore, bauxite, limestone and other major minerals and of minor minerals (stone, gravel, murram, sand) from pit-head to buyer, plus mining support services. Price per tonne by grade/quality (GCV bands G1-G17 for coal; Fe% for iron ore) plus statutory recoveries (royalty, DMF, NMET, state cesses, transit-pass fees) that sit inside GST taxable value; quality adjustments after sampling (grade slippage, moisture, ash, Fe); TCS 1% on coal/lignite/iron ore. Ranges from a village tractor-trolley murram supplier with a kacha chitthi to CIL subsidiaries issuing e-invoices with FSA grade-slippage credit notes.",
+  "subsegments": [
+    {
+      "id": "vert.mining_coal_minerals.coal_linkage_fsa",
+      "name": "Coal under linkage / FSA (CIL, SCCL)",
+      "notes": "Power and non-regulated-sector consumers with fuel supply agreements.",
+      "billing_specifics": [
+        "Notified price by grade and sector",
+        "Sizing, STC, EFC, RLS add-ons per tonne",
+        "Royalty 14% + DMF 30% + NMET 2% (verify)",
+        "Provisional invoice then grade slippage CN/DN after third-party sampling",
+        "Rail (RR, rake-wise) or road (truck-wise EWB) dispatch",
+        "Monthly reconciliation, ACQ / trigger levels, compensation for short supply/short lifting"
+      ]
+    },
+    {
+      "id": "vert.mining_coal_minerals.coal_eauction",
+      "name": "Coal e-auctions and traders",
+      "notes": "Spot / special forward / exclusive / single-window auctions; traders resell to kilns, small industries.",
+      "billing_specifics": [
+        "Auction price = notified/reserve + premium",
+        "EMD and lifting period; forfeiture for non-lifting",
+        "Platform service charges billed separately",
+        "Trader resale invoices: one rate per tonne incl. statutory recoveries + freight FOR",
+        "TCS 1% on resale to non-manufacturers"
+      ]
+    },
+    {
+      "id": "vert.mining_coal_minerals.commercial_captive_coal",
+      "name": "Captive and commercial coal blocks / MDOs",
+      "notes": "Private block owners and mine developer-operators.",
+      "billing_specifics": [
+        "Revenue share % to state (RCM on miner - verify)",
+        "Price discovered by own auction or contract",
+        "MDO bills per BCM OB and per tonne coal, diesel escalation"
+      ]
+    },
+    {
+      "id": "vert.mining_coal_minerals.lignite",
+      "name": "Lignite (NLC, GMDC, RSMML etc.)",
+      "notes": "",
+      "billing_specifics": [
+        "Per tonne, royalty ad valorem (verify rate)",
+        "Mostly to pit-head power plants and nearby industry; TCS applies unless consumed in manufacture"
+      ]
+    },
+    {
+      "id": "vert.mining_coal_minerals.iron_ore",
+      "name": "Iron ore (lumps, fines, CLO, pellets)",
+      "notes": "NMDC, OMC, merchant and auctioned mines in OD, CG, KA, JH, GA.",
+      "billing_specifics": [
+        "Monthly price lists by Fe grade and size",
+        "WMT/DMT conversion",
+        "Fe premium/penalty, SiO2/Al2O3 penalty",
+        "Royalty 15% of IBM ASP + DMF + NMET (verify)",
+        "Export duty by grade (verify)",
+        "TCS 1%"
+      ]
+    },
+    {
+      "id": "vert.mining_coal_minerals.bauxite_limestone_other_major",
+      "name": "Bauxite, limestone, dolomite, manganese, chromite",
+      "notes": "",
+      "billing_specifics": [
+        "Bauxite royalty linked to LME aluminium price x metal content (verify)",
+        "Limestone royalty per tonne (verify)",
+        "Chemistry-based penalties (Al2O3, SiO2, MgO, CaO)",
+        "GST 5% on ores (verify)"
+      ]
+    },
+    {
+      "id": "vert.mining_coal_minerals.minor_minerals_quarry",
+      "name": "Minor minerals: stone, gravel, murram, ordinary earth, sand",
+      "notes": "State-regulated quarry leases and permits.",
+      "billing_specifics": [
+        "Rate per tonne / cum / brass / trip",
+        "State royalty + DMF + transit pass per load",
+        "Weighbridge or measured trolley volume",
+        "GST 5% on stone/sand/gravel",
+        "Village suppliers unregistered, kacha chitthi"
+      ]
+    },
+    {
+      "id": "vert.mining_coal_minerals.crushers_processing",
+      "name": "Stone crushers and processing",
+      "notes": "Overlaps vert.cement_building_materials for aggregate sales.",
+      "billing_specifics": [
+        "Boulders in by tonne, aggregate out by tonne/brass",
+        "Job crushing charge per tonne (verify job work rate)"
+      ]
+    },
+    {
+      "id": "vert.mining_coal_minerals.mining_services",
+      "name": "Mining support services (OB removal, drilling, blasting, transport, sampling)",
+      "notes": "",
+      "billing_specifics": [
+        "RA-style monthly bills on surveyed quantities",
+        "Diesel escalation, explosive recovery",
+        "GST 18% (verify), TDS 194C/393, retention"
+      ]
+    },
+    {
+      "id": "vert.mining_coal_minerals.imported_coal",
+      "name": "Imported coal trading",
+      "notes": "Indonesian/Australian/South African/US coal at ports.",
+      "billing_specifics": [
+        "Price on GAR/NAR basis with pro-rata GCV adjustment",
+        "Customs duty + IGST on BoE",
+        "Port handling, stevedoring, rake/road dispatch",
+        "High-sea sales"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.manufacturer",
+    "role.principal",
+    "role.trader_stockist",
+    "role.dealer",
+    "role.wholesaler",
+    "role.retailer",
+    "role.contractor",
+    "role.sub_contractor",
+    "role.transporter",
+    "role.auctioneer",
+    "role.importer",
+    "role.exporter",
+    "role.job_worker"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.auction",
+    "chan.institutional",
+    "chan.b2g_tender",
+    "chan.export",
+    "chan.import",
+    "chan.walk_in_counter"
+  ],
+  "hsn_sac": [
+    {
+      "code": "2701",
+      "description": "Coal; briquettes and similar solid fuels from coal",
+      "gst_rate_pct": 18,
+      "notes": "5% + Rs 400/t compensation cess until 21 Sep 2025; 18% and no cess from 22 Sep 2025 under GST 2.0",
+      "confidence": "verify"
+    },
+    {
+      "code": "2702",
+      "description": "Lignite",
+      "gst_rate_pct": 18,
+      "notes": "Moved with coal under GST 2.0 - verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "2703",
+      "description": "Peat",
+      "gst_rate_pct": 18,
+      "notes": "Verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "2704",
+      "description": "Coke and semi-coke of coal / lignite",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2601",
+      "description": "Iron ores and concentrates, incl. roasted pyrites",
+      "gst_rate_pct": 5,
+      "notes": "Pellets 2601 12 - verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "2602",
+      "description": "Manganese ores",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2606",
+      "description": "Aluminium ores (bauxite)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2610",
+      "description": "Chromium ores",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2521",
+      "description": "Limestone flux; limestone used for lime/cement",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2518",
+      "description": "Dolomite",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2505",
+      "description": "Natural sands",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2517",
+      "description": "Pebbles, gravel, broken or crushed stone, macadam",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2516",
+      "description": "Granite, sandstone and other building stone, crude/roughly trimmed",
+      "gst_rate_pct": 5,
+      "notes": "Was 12% for some blocks before GST 2.0 - verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "2515",
+      "description": "Marble, travertine blocks crude/roughly trimmed",
+      "gst_rate_pct": 5,
+      "notes": "Verify post GST 2.0",
+      "confidence": "verify"
+    },
+    {
+      "code": "2530",
+      "description": "Mineral substances n.e.s. (earth, murram, laterite)",
+      "gst_rate_pct": 5,
+      "notes": "Classification of murram/ordinary earth varies - verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "9973",
+      "description": "Grant of mining rights / licensing (royalty, premium to state)",
+      "gst_rate_pct": 18,
+      "notes": "Paid by lessee under RCM; litigation after 2024 SC ruling - verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "998621",
+      "description": "Support services to coal mining (OB removal, extraction)",
+      "gst_rate_pct": 18,
+      "notes": "Verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "998622",
+      "description": "Support services to other mining",
+      "gst_rate_pct": 18,
+      "notes": "Verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "998346",
+      "description": "Technical testing and analysis services",
+      "gst_rate_pct": 18,
+      "notes": "Third-party sampling",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996511",
+      "description": "Road transport of goods (GTA)",
+      "gst_rate_pct": 5,
+      "notes": "5% no ITC (RCM or forward) or 18% with ITC option",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996711",
+      "description": "Cargo handling services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    }
+  ],
+  "billing_models": [
+    "bm.weight_based",
+    "bm.volume_based",
+    "bm.per_trip",
+    "bm.auction",
+    "bm.contract_rate",
+    "bm.running_account",
+    "bm.job_work_conversion"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.mining_coal_minerals.lease_no",
+      "name": "Mining lease / quarry lease no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ML no",
+          "lease no",
+          "quarry lease",
+          "patta no"
+        ],
+        "hi_latn": [
+          "patta"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.ibm_registration",
+      "name": "IBM registration no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IBM regn",
+          "IBM/"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.fsa_no",
+      "name": "FSA / long-term agreement no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FSA",
+          "fuel supply agreement",
+          "linkage"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.do_number",
+      "name": "Delivery order / sale order no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DO no",
+          "sale order",
+          "release order"
+        ],
+        "hi_latn": [
+          "DO"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.auction_lot_no",
+      "name": "E-auction scheme / lot / event no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "auction no",
+          "event no",
+          "lot no"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.buyer_sector",
+      "name": "Buyer sector",
+      "type": "enum",
+      "enum": [
+        "power (regulated)",
+        "CPP",
+        "steel",
+        "sponge iron",
+        "cement",
+        "aluminium",
+        "fertiliser",
+        "brick kiln",
+        "trader",
+        "others NRS"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "sector",
+          "consumer category"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.tcs_declaration",
+      "name": "TCS exemption declaration on file",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "27C",
+          "Form 27C",
+          "declaration for manufacture"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.siding",
+      "name": "Siding / loading point",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "siding",
+          "loading point",
+          "depot"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.sampling_agency",
+      "name": "Sampling agency",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "TPS agency",
+          "sampling agency",
+          "CIMFR"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.invoice_basis",
+      "name": "Invoice basis",
+      "type": "enum",
+      "enum": [
+        "provisional (pending analysis)",
+        "final",
+        "supplementary"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "provisional",
+          "final"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.district",
+      "name": "Mine district",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "district",
+          "zila"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.royalty_challan",
+      "name": "Royalty paid challan / pass book",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "royalty challan",
+          "pass book"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.buyer_pan",
+      "name": "Buyer PAN",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PAN"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.ewb_no",
+      "name": "E-way bill no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EWB",
+          "e-way bill"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.price_notification_ref",
+      "name": "Price notification reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "price notification",
+          "price circular"
+        ]
+      }
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.mining_coal_minerals.mineral",
+      "name": "Mineral / product",
+      "type": "enum",
+      "enum": [
+        "coal",
+        "washed coal",
+        "lignite",
+        "coke",
+        "iron ore lumps",
+        "iron ore fines",
+        "CLO",
+        "pellets",
+        "bauxite",
+        "limestone",
+        "dolomite",
+        "manganese ore",
+        "chromite",
+        "building stone/boulder",
+        "gravel",
+        "murram",
+        "ordinary earth",
+        "sand",
+        "laterite",
+        "granite block",
+        "marble block"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "material",
+          "item",
+          "description",
+          "mineral"
+        ],
+        "hi_latn": [
+          "khanij",
+          "maal"
+        ],
+        "hi": [
+          "खनिज"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.grade",
+      "name": "Coal grade (G1-G17) / ore grade",
+      "type": "enum",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16",
+        "G17",
+        "Fe 65+",
+        "Fe 63-65",
+        "Fe 62-63",
+        "Fe 60-62",
+        "Fe 58-60",
+        "below Fe 58"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "grade",
+          "GCV grade",
+          "class"
+        ],
+        "hi_latn": [
+          "grade",
+          "darja"
+        ]
+      },
+      "validation": "Coal: G1 > 7000 kcal/kg; G2..G17 in 300 kcal bands down to 2201-2500 (G17).",
+      "examples": [
+        "G11",
+        "G13"
+      ]
+    },
+    {
+      "id": "fld.mining_coal_minerals.declared_grade",
+      "name": "Declared grade of mine/seam",
+      "type": "enum",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16",
+        "G17"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "declared grade",
+          "notified grade"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.gcv_kcal_kg",
+      "name": "Gross calorific value",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GCV",
+          "kcal/kg",
+          "CV",
+          "calorific value",
+          "UHV"
+        ]
+      },
+      "validation": "2201-7500 for graded coal; ungraded below 2201",
+      "examples": [
+        "4450",
+        "5600 GAR"
+      ]
+    },
+    {
+      "id": "fld.mining_coal_minerals.gcv_basis",
+      "name": "GCV basis",
+      "type": "enum",
+      "enum": [
+        "EM (equilibrated moisture, CIL grading)",
+        "ADB",
+        "ARB",
+        "GAR",
+        "NAR"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "basis",
+          "GAR",
+          "NAR",
+          "ADB",
+          "ARB"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.analysed_gcv",
+      "name": "Analysed GCV (third-party/referee)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "analysed GCV",
+          "TPS GCV",
+          "referee GCV"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.ash_pct",
+      "name": "Ash %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ash",
+          "ash content",
+          "A%"
+        ],
+        "hi_latn": [
+          "raakh"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.total_moisture_pct",
+      "name": "Total moisture %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "TM",
+          "total moisture",
+          "moisture"
+        ],
+        "hi_latn": [
+          "nami"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.vm_pct",
+      "name": "Volatile matter %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "VM",
+          "volatile matter"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.sulphur_pct",
+      "name": "Sulphur %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "S",
+          "TS",
+          "sulphur"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.fe_pct",
+      "name": "Fe %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Fe",
+          "iron content",
+          "Fe(T)"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.sio2_pct",
+      "name": "SiO2 %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "silica",
+          "SiO2"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.al2o3_pct",
+      "name": "Al2O3 %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "alumina",
+          "Al2O3"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.size_mm",
+      "name": "Size",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "size",
+          "mm",
+          "ROM",
+          "steam",
+          "slack",
+          "lumps",
+          "fines"
+        ]
+      },
+      "examples": [
+        "-100 mm",
+        "ROM",
+        "-10 mm fines",
+        "10-40 mm"
+      ]
+    },
+    {
+      "id": "fld.mining_coal_minerals.source_mine",
+      "name": "Colliery / mine / quarry",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "colliery",
+          "mine",
+          "OCP",
+          "UG mine",
+          "quarry",
+          "khadan"
+        ],
+        "hi_latn": [
+          "khadan",
+          "khan"
+        ],
+        "hi": [
+          "खदान"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.subsidiary",
+      "name": "Coal company / subsidiary",
+      "type": "enum",
+      "enum": [
+        "ECL",
+        "BCCL",
+        "CCL",
+        "NCL",
+        "WCL",
+        "SECL",
+        "MCL",
+        "NEC",
+        "SCCL",
+        "NLC",
+        "captive/commercial"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "company",
+          "subsidiary"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.dispatch_mode",
+      "name": "Dispatch mode",
+      "type": "enum",
+      "enum": [
+        "road",
+        "rail",
+        "belt/conveyor",
+        "MGR",
+        "RCR (rail-cum-road)",
+        "barge",
+        "tractor-trolley"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "mode",
+          "despatch mode"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.gross_wt_t",
+      "name": "Gross weight",
+      "type": "quantity",
+      "unit": "unit.metric_ton",
+      "required": false,
+      "aliases": {
+        "en": [
+          "gross",
+          "loaded weight"
+        ],
+        "hi_latn": [
+          "bhara vajan"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.tare_wt_t",
+      "name": "Tare weight",
+      "type": "quantity",
+      "unit": "unit.metric_ton",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tare",
+          "empty weight"
+        ],
+        "hi_latn": [
+          "khali vajan"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.net_qty_t",
+      "name": "Net quantity (tonnes)",
+      "type": "quantity",
+      "unit": "unit.metric_ton",
+      "required": true,
+      "aliases": {
+        "en": [
+          "net",
+          "qty",
+          "quantity MT",
+          "net wt"
+        ],
+        "hi_latn": [
+          "shuddh vajan",
+          "net"
+        ]
+      },
+      "validation": "gross - tare (±0.02 t per vehicle)"
+    },
+    {
+      "id": "fld.mining_coal_minerals.qty_wmt",
+      "name": "Quantity WMT",
+      "type": "quantity",
+      "unit": "unit.metric_ton",
+      "required": false,
+      "aliases": {
+        "en": [
+          "WMT",
+          "wet MT"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.qty_dmt",
+      "name": "Quantity DMT",
+      "type": "quantity",
+      "unit": "unit.metric_ton",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DMT",
+          "dry MT"
+        ]
+      },
+      "validation": "= WMT*(1-moisture/100)"
+    },
+    {
+      "id": "fld.mining_coal_minerals.qty_brass_cum",
+      "name": "Quantity in brass / cum / trip (minor minerals)",
+      "type": "quantity",
+      "unit": "unit.brass",
+      "required": false,
+      "aliases": {
+        "en": [
+          "brass",
+          "cum",
+          "cft",
+          "trip",
+          "trolley"
+        ],
+        "hi_latn": [
+          "brass",
+          "trolley",
+          "fera",
+          "khep"
+        ],
+        "mr_latn": [
+          "brass",
+          "khep"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.rate_per_t",
+      "name": "Rate per tonne",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "price/MT",
+          "Rs/t"
+        ],
+        "hi_latn": [
+          "bhav",
+          "dar"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.royalty_rate",
+      "name": "Royalty rate",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "royalty rate",
+          "royalty %",
+          "royalty/t"
+        ]
+      },
+      "examples": [
+        "14%",
+        "15% of ASP",
+        "Rs 90/t"
+      ]
+    },
+    {
+      "id": "fld.mining_coal_minerals.royalty_amount",
+      "name": "Royalty amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "royalty"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.dmf_amount",
+      "name": "DMF amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DMF"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.nmet_amount",
+      "name": "NMET amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "NMET"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.stc_distance_band",
+      "name": "STC distance band",
+      "type": "enum",
+      "enum": [
+        "0-3 km",
+        "3-10 km",
+        "10-20 km",
+        ">20 km"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "STC band",
+          "lead"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.vehicle_no",
+      "name": "Truck / tipper no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "truck no",
+          "vehicle no",
+          "gaadi no"
+        ],
+        "hi_latn": [
+          "gaadi number"
+        ]
+      },
+      "validation": "Indian registration format e.g. JH10AB1234"
+    },
+    {
+      "id": "fld.mining_coal_minerals.rake_no",
+      "name": "Rake / wagon / RR no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rake no",
+          "RR no",
+          "wagon no",
+          "BOXN"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.etp_no",
+      "name": "Transit pass / e-TP / e-rawanna no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "e-TP no",
+          "rawanna no",
+          "permit no",
+          "MM11 no",
+          "e-challan no"
+        ],
+        "hi_latn": [
+          "rawanna number"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.bcm_qty",
+      "name": "Bank cubic metres (OB)",
+      "type": "quantity",
+      "unit": "unit.cubic_metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "BCM",
+          "OB qty"
+        ]
+      }
+    },
+    {
+      "id": "fld.mining_coal_minerals.hsn",
+      "name": "HSN",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HSN",
+          "HSN code"
+        ]
+      },
+      "examples": [
+        "2701",
+        "2601",
+        "2517"
+      ]
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.mining_coal_minerals.basic_price",
+      "name": "Basic / notified price of mineral",
+      "kind": "base_value",
+      "description": "Price per tonne by grade and size: CIL/SCCL notified price for the GCV grade (separate lists for regulated power and non-regulated sector, verify current structure), auction-discovered price, IBM-linked/merchant price for iron ore, or rate per tonne/brass/cum/trip for minor minerals.",
+      "aliases": {
+        "en": [
+          "basic price",
+          "base price",
+          "notified price",
+          "pit head price",
+          "run of mine price",
+          "ROM price",
+          "rate per MT",
+          "rate/t",
+          "basic value"
+        ],
+        "hi": [
+          "मूल मूल्य",
+          "कोयले का दाम",
+          "भाव"
+        ],
+        "hi_latn": [
+          "mool mulya",
+          "koyla bhav",
+          "bhav",
+          "rate",
+          "dar"
+        ],
+        "bn_latn": [
+          "dam",
+          "koylar dam"
+        ],
+        "or_latn": [
+          "dara",
+          "koila dara"
+        ],
+        "te_latn": [
+          "boggu dhara",
+          "dhara"
+        ],
+        "mr_latn": [
+          "kolsa bhav",
+          "dar"
+        ],
+        "kn_latn": [
+          "kallidalu bele",
+          "dara"
+        ],
+        "ta_latn": [
+          "vilai",
+          "nilakkari vilai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "basic price",
+          "notified price",
+          "pit head",
+          "rom price",
+          "rate/mt",
+          "basic value",
+          "grade price"
+        ],
+        "regex": [
+          "(?i)basic\\s*(price|value)",
+          "(?i)notified\\s*price",
+          "(?i)pit\\s*head",
+          "(?i)\\bG\\s?1[0-7]\\b|\\bG\\s?[1-9]\\b"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.grade",
+          "fld.mining_coal_minerals.gcv_kcal_kg",
+          "fld.mining_coal_minerals.net_qty_t"
+        ],
+        "negative_keywords": [
+          "share price",
+          "basic salary"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_volume",
+          "calc.per_trip",
+          "calc.per_unit"
+        ],
+        "basis": "fld.mining_coal_minerals.net_qty_t",
+        "formula": "qty_t * notified_price(grade,size,sector)  |  qty_brass * rate_per_brass  |  trips * rate_per_trip",
+        "typical_range": {
+          "coal_INR_per_t": [
+            700,
+            6000
+          ],
+          "iron_ore_fines_INR_per_wmt": [
+            2500,
+            7000
+          ],
+          "stone_boulder_INR_per_t": [
+            250,
+            900
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "2701",
+        "itc": "available",
+        "notes": "Coal/lignite 18% from 22 Sep 2025 (was 5% + Rs 400/t compensation cess) - verify; iron ore, bauxite, limestone, stone, sand, gravel 5%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal",
+          "role.trader_stockist",
+          "role.dealer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales - minerals",
+        "side": "cr"
+      },
+      "printed_as": [
+        "Basic price per MT",
+        "Basic value",
+        "Rate"
+      ],
+      "edge_cases": [
+        "Price list revisions are prospective from a notified date; DOs issued before revision may be billed at old price for the lifting period - check DO terms."
+      ]
+    },
+    {
+      "id": "chg.mining_coal_minerals.auction_premium",
+      "name": "E-auction / bid premium over notified price",
+      "kind": "charge",
+      "description": "Premium bid above the reserve (usually notified price, or notified price + % for some windows) in spot / special forward / exclusive / single-window e-auctions; billed per tonne lifted.",
+      "aliases": {
+        "en": [
+          "auction premium",
+          "bid premium",
+          "premium over notified price",
+          "e-auction price",
+          "reserve price premium"
+        ],
+        "hi_latn": [
+          "premium",
+          "boli",
+          "bid rate"
+        ],
+        "hi": [
+          "बोली प्रीमियम"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "premium",
+          "e-auction",
+          "bid price",
+          "reserve price",
+          "spot auction",
+          "forward auction"
+        ],
+        "regex": [
+          "(?i)(e-?)?auction\\s*premium",
+          "(?i)bid\\s*(price|premium)"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.auction_lot_no",
+          "fld.mining_coal_minerals.do_number"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.percent_of_base"
+        ],
+        "formula": "qty_t * (bid_price - notified_price)  |  basic_value * premium_pct/100",
+        "typical_range": {
+          "pct_over_notified": [
+            0,
+            300
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "2701",
+        "notes": "Part of price, so in taxable value and royalty base where royalty is ad valorem on invoice price (verify for each mineral).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal",
+          "role.trader_stockist",
+          "role.dealer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "Premium",
+        "Auction price - notified price"
+      ]
+    },
+    {
+      "id": "chg.mining_coal_minerals.royalty",
+      "name": "Royalty on mineral",
+      "kind": "charge",
+      "description": "Statutory royalty payable by the lessee to the state (major minerals: MMDR Act second schedule; minor minerals: state rules). Coal 14% ad valorem on run-of-mine price on invoice excl. taxes and levies (verify); iron ore 15% of IBM average sale price by state and grade (verify); minor minerals at Rs per tonne / cum / brass set by state. Recovered from the buyer as a separate line and included in GST taxable value.",
+      "aliases": {
+        "en": [
+          "royalty",
+          "royalty charges",
+          "mineral royalty",
+          "seigniorage",
+          "seigniorage fee",
+          "royality",
+          "royalti"
+        ],
+        "hi": [
+          "रॉयल्टी",
+          "स्वामित्व शुल्क"
+        ],
+        "hi_latn": [
+          "royalty",
+          "rayalti",
+          "swamitva shulk"
+        ],
+        "mr": [
+          "स्वामित्व धन",
+          "रॉयल्टी"
+        ],
+        "mr_latn": [
+          "swamitva dhan",
+          "royalty"
+        ],
+        "te_latn": [
+          "seignorage",
+          "royalty"
+        ],
+        "ta_latn": [
+          "urimai kattanam",
+          "royalty"
+        ],
+        "kn_latn": [
+          "rajadhana",
+          "royalty"
+        ],
+        "or_latn": [
+          "royalty"
+        ],
+        "gu_latn": [
+          "royalty",
+          "rayalti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "royalty",
+          "seigniorage",
+          "seignorage",
+          "swamitva",
+          "royality"
+        ],
+        "regex": [
+          "(?i)roy[a]?lt?[iy]",
+          "(?i)seign[i]?or[a]?ge"
+        ],
+        "co_occurs_with": [
+          "chg.mining_coal_minerals.dmf_contribution",
+          "chg.mining_coal_minerals.nmet_contribution"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_weight",
+          "calc.per_volume",
+          "calc.per_trip"
+        ],
+        "basis": "chg.mining_coal_minerals.basic_price",
+        "formula": "coal: basic_price_per_t * 14% * qty  |  iron ore: IBM_ASP(state,grade) * 15% * qty  |  minor: qty * state_rate (per t/cum/brass)",
+        "typical_range": {
+          "coal_pct": [
+            14,
+            14
+          ],
+          "iron_ore_pct_of_ASP": [
+            15,
+            15
+          ],
+          "minor_mineral_INR_per_t": [
+            30,
+            600
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "2701",
+        "notes": "On the sale invoice royalty is a levy under a non-GST law, so it is added to the value (sec 15(2)(a)) and taxed at the mineral's rate. Separately, the lessee pays GST under RCM (18%, SAC 9973) on royalty to the state for grant of mining rights; that RCM levy has been litigated after the 2024 Supreme Court nine-judge ruling that royalty is not a tax - verify current position.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal",
+          "role.trader_stockist",
+          "role.dealer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Duties & taxes recovered / Sales",
+        "side": "cr"
+      },
+      "printed_as": [
+        "Royalty",
+        "Royalty @14%",
+        "Seigniorage fee"
+      ],
+      "edge_cases": [
+        "Trader resale: royalty already paid by the miner is inside the trader's purchase price; traders rarely show it again - if shown, treat as part of price.",
+        "Minor mineral buyers sometimes pay royalty directly at state check posts or through royalty collection contractors (RJ) - then not on supplier's bill."
+      ]
+    },
+    {
+      "id": "chg.mining_coal_minerals.dmf_contribution",
+      "name": "District Mineral Foundation (DMF) contribution",
+      "kind": "charge",
+      "description": "Contribution to the DMF of the district: 30% of royalty for major-mineral leases granted before 12 Jan 2015 and 10% for leases granted by auction after that (verify); minor-mineral DMF % set by each state.",
+      "aliases": {
+        "en": [
+          "DMF",
+          "district mineral foundation",
+          "DMF contribution",
+          "DMFT"
+        ],
+        "hi": [
+          "जिला खनिज संस्थान",
+          "डीएमएफ"
+        ],
+        "hi_latn": [
+          "DMF",
+          "zila khanij nidhi",
+          "jila khanij"
+        ],
+        "or_latn": [
+          "DMF"
+        ],
+        "te_latn": [
+          "DMF"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dmf",
+          "district mineral foundation",
+          "dmft"
+        ],
+        "regex": [
+          "(?i)\\bdmf[t]?\\b",
+          "(?i)district\\s*mineral\\s*foundation"
+        ],
+        "co_occurs_with": [
+          "chg.mining_coal_minerals.royalty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "basis": "chg.mining_coal_minerals.royalty",
+        "formula": "royalty * 30%  (pre-12 Jan 2015 lease)  |  royalty * 10% (auctioned lease)",
+        "typical_range": {
+          "pct_of_royalty": [
+            10,
+            30
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Shown on CIL/SCCL and merchant-miner invoices and added to taxable value. Whether DMF itself attracts GST under RCM as consideration for mining rights is disputed - verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "DMF @30% of royalty",
+        "DMF"
+      ]
+    },
+    {
+      "id": "chg.mining_coal_minerals.nmet_contribution",
+      "name": "National Mineral Exploration Trust (NMET) contribution",
+      "kind": "charge",
+      "description": "2% of royalty paid to the NMET for major minerals (verify); recovered from the buyer.",
+      "aliases": {
+        "en": [
+          "NMET",
+          "national mineral exploration trust",
+          "NMET @2%"
+        ],
+        "hi_latn": [
+          "NMET"
+        ],
+        "hi": [
+          "राष्ट्रीय खनिज अन्वेषण न्यास"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "nmet",
+          "mineral exploration trust"
+        ],
+        "regex": [
+          "(?i)\\bnmet\\b"
+        ],
+        "co_occurs_with": [
+          "chg.mining_coal_minerals.royalty",
+          "chg.mining_coal_minerals.dmf_contribution"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "basis": "chg.mining_coal_minerals.royalty",
+        "formula": "royalty * 2%",
+        "typical_range": {
+          "pct_of_royalty": [
+            2,
+            2
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.sizing_charge",
+      "name": "Sizing / crushing charges",
+      "kind": "charge",
+      "description": "Extra per tonne for crushed/sized coal (e.g. -100 mm, -250 mm) over ROM; also for screened/calibrated iron ore and crushed limestone.",
+      "aliases": {
+        "en": [
+          "sizing charges",
+          "crushing charges",
+          "crushed coal charge",
+          "sized coal extra",
+          "screening charges"
+        ],
+        "hi_latn": [
+          "crushing",
+          "sizing",
+          "todai"
+        ],
+        "hi": [
+          "क्रशिंग शुल्क"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sizing",
+          "crushing charge",
+          "crushed coal",
+          "-100 mm",
+          "-250 mm",
+          "screening"
+        ],
+        "regex": [
+          "(?i)sizing\\s*(chg|charges?)",
+          "(?i)-\\s?(100|250)\\s?mm"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.size_mm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qty_t * sizing_rate_per_t",
+        "typical_range": {
+          "INR_per_t": [
+            50,
+            200
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Part of the price of the goods (composite with coal).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.surface_transport_charge",
+      "name": "Surface transportation charges (STC)",
+      "kind": "charge",
+      "description": "Charge for carrying coal from pit/face to the dispatch point/siding, levied per tonne by distance band (e.g. 0-3 km, 3-10 km, 10-20 km - verify current bands and rates).",
+      "aliases": {
+        "en": [
+          "STC",
+          "surface transportation charges",
+          "surface transport charge",
+          "pit to siding transport"
+        ],
+        "hi_latn": [
+          "STC",
+          "dhulai"
+        ],
+        "hi": [
+          "सतही परिवहन शुल्क"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stc",
+          "surface transportation",
+          "surface transport"
+        ],
+        "regex": [
+          "(?i)\\bstc\\b",
+          "(?i)surface\\s*transport"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.stc_distance_band"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.per_weight"
+        ],
+        "formula": "qty_t * STC_rate(distance_band_km)",
+        "typical_range": {
+          "INR_per_t": [
+            20,
+            150
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Inside the mine lease; part of the price of coal, not a GTA service.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.evacuation_facilitation_charge",
+      "name": "Evacuation facilitation charge (EFC)",
+      "kind": "charge",
+      "description": "Per-tonne charge (about Rs 50/t at CIL - verify) to fund first-mile connectivity / mechanised loading projects; applied to dispatches from notified mines.",
+      "aliases": {
+        "en": [
+          "EFC",
+          "evacuation facilitation charge",
+          "evacuation facilitation charges"
+        ],
+        "hi_latn": [
+          "EFC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "efc",
+          "evacuation facilitation"
+        ],
+        "regex": [
+          "(?i)\\befc\\b",
+          "(?i)evacuation\\s*facilit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qty_t * EFC_rate",
+        "typical_range": {
+          "INR_per_t": [
+            50,
+            50
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.rapid_loading_charge",
+      "name": "Rapid loading system / silo loading charges",
+      "kind": "charge",
+      "description": "Per-tonne charge for loading through rapid loading system (RLS)/silo under first-mile connectivity projects.",
+      "aliases": {
+        "en": [
+          "rapid loading charges",
+          "RLS charges",
+          "silo loading charges",
+          "FMC charges"
+        ],
+        "hi_latn": [
+          "silo loading"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rapid loading",
+          "rls",
+          "silo",
+          "first mile connectivity"
+        ],
+        "regex": [
+          "(?i)rapid\\s*loading",
+          "(?i)\\brls\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qty_t * rls_rate",
+        "typical_range": {
+          "INR_per_t": [
+            20,
+            120
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.washery_charge",
+      "name": "Washing / beneficiation charges (washed coal premium)",
+      "kind": "charge",
+      "description": "Price uplift for washed or beneficiated coal (lower ash) or washing charge billed by a washery operator on customer coal (job work).",
+      "aliases": {
+        "en": [
+          "washing charges",
+          "washery charges",
+          "beneficiation charges",
+          "washed coal premium",
+          "washed coal price"
+        ],
+        "hi_latn": [
+          "dhulai coal",
+          "washery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "washery",
+          "washed coal",
+          "beneficiation",
+          "washing charges"
+        ],
+        "regex": [
+          "(?i)wash(ed|ery|ing)\\s*(coal|charges?)",
+          "(?i)beneficiat"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.ash_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "washed_qty_t * washing_rate  (job work)  |  qty * washed_price",
+        "typical_range": {
+          "INR_per_t_job_work": [
+            200,
+            700
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Sale of washed coal: goods at coal rate. Washing of customer-owned coal is job work (SAC 9988) - rate after GST 2.0 for residual job work: verify (likely 18%). Middlings/rejects sold separately at coal rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal",
+          "role.job_worker"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Washery yields: raw coal input vs washed + middlings + rejects; check yield % before accepting the washed qty."
+      ]
+    },
+    {
+      "id": "chg.mining_coal_minerals.siding_loading_charge",
+      "name": "Siding / rake loading charges",
+      "kind": "charge",
+      "description": "Loading of rakes at siding (pay loader / manual), siding maintenance, shunting; for road dispatches - payloader loading into trucks.",
+      "aliases": {
+        "en": [
+          "siding charges",
+          "rake loading charges",
+          "loading at siding",
+          "payloader charges",
+          "pay loader loading"
+        ],
+        "hi": [
+          "लोडिंग चार्ज"
+        ],
+        "hi_latn": [
+          "loading",
+          "chadhai",
+          "rake loading",
+          "lading"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "siding",
+          "rake loading",
+          "payloader",
+          "pay loader",
+          "loading charges"
+        ],
+        "regex": [
+          "(?i)(rake|siding)\\s*loading",
+          "(?i)pay\\s*loader"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.rake_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_trip",
+          "calc.per_container"
+        ],
+        "formula": "qty_t * loading_rate  |  rakes * per_rake",
+        "typical_range": {
+          "INR_per_t": [
+            10,
+            80
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Loading by seller before dispatch is ancillary to the supply - follows principal. Loading by a separate handling contractor billed to the buyer: cargo handling 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal",
+          "role.trader_stockist",
+          "role.dealer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.state_mineral_cess",
+      "name": "State mineral / mineral-bearing land cess",
+      "kind": "tax",
+      "description": "State levies per tonne on minerals or mineral-bearing land enacted after the Supreme Court (2024) upheld state power to tax mineral rights - e.g. Jharkhand Mineral Bearing Lands Cess Act 2024 (rates per tonne by mineral - verify), other states considering/levying similar cesses; older environment/infrastructure cesses in some states (verify).",
+      "aliases": {
+        "en": [
+          "mineral cess",
+          "mineral bearing land cess",
+          "MBL cess",
+          "state cess on coal",
+          "khanij upkar",
+          "environment cess",
+          "development cess"
+        ],
+        "hi": [
+          "खनिज उपकर",
+          "पर्यावरण उपकर",
+          "विकास उपकर"
+        ],
+        "hi_latn": [
+          "khanij upkar",
+          "paryavaran upkar",
+          "vikas upkar",
+          "cess"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mineral cess",
+          "mineral bearing land",
+          "upkar",
+          "environment cess",
+          "development cess"
+        ],
+        "regex": [
+          "(?i)mineral\\s*bearing\\s*land",
+          "(?i)(khanij|paryavaran|vikas)\\s*upkar",
+          "(?i)state\\s*cess"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.percent_of_base"
+        ],
+        "formula": "qty_t * cess_rate_per_t(state, mineral)",
+        "typical_range": {
+          "INR_per_t": [
+            0,
+            450
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "A non-GST state levy charged by the supplier is part of value for GST (sec 15(2)(a)) - verify each state's levy and who bears it.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": [
+          "state.JH",
+          "state.OD",
+          "state.CG",
+          "state.MP",
+          "state.WB",
+          "state.TS"
+        ]
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.forest_green_cess",
+      "name": "Forest / green / environment levy per tonne",
+      "kind": "tax",
+      "description": "Forest transit fee or green levy on minerals moving from forest areas (state forest rules) or green tax at mine/district level.",
+      "aliases": {
+        "en": [
+          "forest transit fee",
+          "green cess",
+          "green tax",
+          "forest cess",
+          "van shulk"
+        ],
+        "hi": [
+          "वन शुल्क",
+          "हरित उपकर"
+        ],
+        "hi_latn": [
+          "van shulk",
+          "harit upkar",
+          "jungle fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "forest transit fee",
+          "green cess",
+          "green tax",
+          "forest cess"
+        ],
+        "regex": [
+          "(?i)(forest|green)\\s*(cess|tax|fee)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_trip"
+        ],
+        "formula": "qty_t * levy_rate  |  trips * per_vehicle_fee"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Recovered statutory levy - in taxable value of the mineral.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.clean_energy_cess_legacy",
+      "name": "Clean energy cess / GST compensation cess Rs 400 per tonne on coal (historic)",
+      "kind": "tax",
+      "description": "Coal carried clean energy cess (to 30 Jun 2017) and then GST compensation cess Rs 400/t on coal, lignite, peat; removed with GST 2.0 from 22 Sep 2025 (verify) and compensation cess abolished for all goods from 1 Feb 2026. Appears only on old bills, debit/credit notes for old supplies, and arrears.",
+      "aliases": {
+        "en": [
+          "compensation cess",
+          "comp cess",
+          "GST cess",
+          "cess @400/t",
+          "clean energy cess",
+          "clean environment cess"
+        ],
+        "hi_latn": [
+          "cess",
+          "upkar 400"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "compensation cess",
+          "comp cess",
+          "400/t",
+          "clean energy cess",
+          "clean environment cess"
+        ],
+        "regex": [
+          "(?i)comp(ensation)?\\.?\\s*cess",
+          "(?i)clean\\s*(energy|environment)\\s*cess"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qty_t * 400 (supplies up to 21 Sep 2025, verify)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "rate_pct": 0,
+        "notes": "Flag any current-dated coal bill showing Rs 400/t cess as an error; credit notes for pre-reform supplies may still reverse it.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.grade_slippage_adjustment",
+      "name": "Grade slippage credit / grade upgradation debit",
+      "kind": "adjustment",
+      "description": "After joint/third-party sampling, if analysed GCV falls in a lower grade than declared, seller issues a credit note for price difference (declared grade price - analysed grade price) x qty, plus consequential royalty/DMF/NMET/GST; if higher, a debit note may be raised where the agreement allows.",
+      "aliases": {
+        "en": [
+          "grade slippage",
+          "grade variance",
+          "grade difference credit",
+          "slippage credit note",
+          "quality variance"
+        ],
+        "hi_latn": [
+          "grade farak",
+          "grade slippage"
+        ],
+        "hi": [
+          "ग्रेड अंतर"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "grade slippage",
+          "grade variance",
+          "slippage",
+          "analysed grade",
+          "declared grade"
+        ],
+        "regex": [
+          "(?i)grade\\s*(slippage|variance|difference)"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.declared_grade",
+          "fld.mining_coal_minerals.analysed_gcv"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula",
+          "calc.per_weight"
+        ],
+        "formula": "qty_t * (price(declared_grade) - price(analysed_grade)) ; then royalty, DMF, NMET and GST recomputed on the difference"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Issued as credit/debit note (sec 34) referring to original invoices; GST and TCS adjusted. Credit note deadline 30 Nov of next FY.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "Grade slippage credit note",
+        "Quality CN"
+      ],
+      "edge_cases": [
+        "Referee sample may override first analysis; CN issued only after referee result.",
+        "Coal grade declared per mine/seam by Coal Controller - slippage is against that declared grade."
+      ]
+    },
+    {
+      "id": "chg.mining_coal_minerals.moisture_correction",
+      "name": "Excess moisture correction (quantity / value)",
+      "kind": "deduction",
+      "description": "Where total moisture exceeds the agreed baseline (FSA or contract) the billed quantity or price is corrected; imported coal and iron ore move to dry basis.",
+      "aliases": {
+        "en": [
+          "moisture correction",
+          "excess moisture deduction",
+          "moisture adjustment",
+          "wet weight correction",
+          "TM correction"
+        ],
+        "hi": [
+          "नमी कटौती"
+        ],
+        "hi_latn": [
+          "nami katauti",
+          "pani katauti",
+          "geela"
+        ],
+        "bn_latn": [
+          "jol katti"
+        ],
+        "or_latn": [
+          "pani katti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "moisture",
+          "total moisture",
+          "tm%",
+          "excess moisture",
+          "wet"
+        ],
+        "regex": [
+          "(?i)(total|excess)\\s*moisture",
+          "(?i)\\bTM\\s*%?"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.total_moisture_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "corrected_qty = qty * (100 - TM_actual)/(100 - TM_baseline)  when TM_actual > TM_baseline"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Reduces quantity or value; taxable value follows. Seasonal (monsoon) baselines differ in some FSAs - verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.ash_penalty",
+      "name": "Ash penalty / ash bonus",
+      "kind": "adjustment",
+      "description": "Washed or imported coal contracts give a price penalty (or bonus) per % ash above (or below) the guaranteed level; rejection above a cap.",
+      "aliases": {
+        "en": [
+          "ash penalty",
+          "ash bonus",
+          "ash adjustment",
+          "excess ash deduction"
+        ],
+        "hi_latn": [
+          "raakh katauti",
+          "ash katauti"
+        ],
+        "hi": [
+          "राख कटौती"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ash penalty",
+          "ash bonus",
+          "excess ash",
+          "ash%"
+        ],
+        "regex": [
+          "(?i)ash\\s*(penalty|bonus|adjust)"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.ash_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "qty_t * penalty_per_pct * max(0, ash_actual - ash_guaranteed)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.gcv_price_adjustment",
+      "name": "GCV-linked price adjustment (pro-rata calorific value)",
+      "kind": "adjustment",
+      "description": "Imported/traded coal priced on a base GCV (GAR/NAR/ADB); final price = base price x actual GCV / base GCV, with rejection band (e.g. below 5% of base).",
+      "aliases": {
+        "en": [
+          "GCV adjustment",
+          "calorific value adjustment",
+          "pro-rata GCV",
+          "kcal adjustment",
+          "CV adjustment",
+          "NAR adjustment",
+          "GAR adjustment"
+        ],
+        "hi_latn": [
+          "kcal farak",
+          "GCV farak"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gcv adjustment",
+          "kcal",
+          "calorific",
+          "pro rata",
+          "gar",
+          "nar"
+        ],
+        "regex": [
+          "(?i)gcv\\s*adj",
+          "(?i)\\b(GAR|NAR|ADB|ARB)\\b"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.gcv_kcal_kg",
+          "fld.mining_coal_minerals.gcv_basis"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "qty_t * base_price * (actual_GCV/base_GCV - 1)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.trader_stockist",
+          "role.dealer",
+          "role.wholesaler",
+          "role.importer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.sulphur_penalty",
+      "name": "Sulphur / volatile matter penalty",
+      "kind": "adjustment",
+      "description": "Penalty for sulphur above guarantee (imported and NE coal) or VM outside band for coking/sponge-iron use.",
+      "aliases": {
+        "en": [
+          "sulphur penalty",
+          "TS penalty",
+          "VM penalty"
+        ],
+        "hi_latn": [
+          "gandhak katauti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sulphur",
+          "ts%",
+          "vm penalty"
+        ],
+        "regex": [
+          "(?i)sul(ph|f)ur\\s*penalty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "qty_t * penalty_per_0.1pct * max(0, S_actual - S_guarantee)/0.1"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.extraneous_matter_deduction",
+      "name": "Stones / shale / oversize deduction",
+      "kind": "deduction",
+      "description": "Deduction for stones, shale and oversize lumps (> 250 mm) found at buyer's end, by joint inspection; quantity reduced or price cut.",
+      "aliases": {
+        "en": [
+          "stone deduction",
+          "shale deduction",
+          "extraneous matter",
+          "oversize deduction",
+          "boulder deduction"
+        ],
+        "hi_latn": [
+          "patthar katauti",
+          "pathar",
+          "shale katauti"
+        ],
+        "hi": [
+          "पत्थर कटौती"
+        ],
+        "bn_latn": [
+          "pathor katti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stone",
+          "shale",
+          "extraneous",
+          "oversize",
+          "boulders"
+        ],
+        "regex": [
+          "(?i)(stone|shale|extraneous)\\s*(deduction|matter|picking)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.percent_of_base"
+        ],
+        "formula": "picked_qty_t * price  |  value * agreed_pct"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.third_party_sampling_charge",
+      "name": "Third-party sampling & analysis charges",
+      "kind": "charge",
+      "description": "Fees of the notified third-party agency (e.g. CIMFR or empanelled agencies under FSA) for sampling at loading/unloading end; FSAs typically share the cost between seller and buyer (verify).",
+      "aliases": {
+        "en": [
+          "third party sampling",
+          "TPS charges",
+          "sampling charges",
+          "analysis charges",
+          "CIMFR charges",
+          "referee analysis fee"
+        ],
+        "hi_latn": [
+          "sampling",
+          "namuna jaanch"
+        ],
+        "hi": [
+          "नमूना जांच शुल्क"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "third party sampling",
+          "tps",
+          "sampling charges",
+          "cimfr",
+          "referee"
+        ],
+        "regex": [
+          "(?i)third\\s*party\\s*sampl",
+          "(?i)\\bcimfr\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.actuals"
+        ],
+        "formula": "buyer_share% * agency_fee  |  qty_t * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998346",
+        "notes": "Billed by the agency to the parties as a testing service at 18%; if seller recovers the buyer's share on the coal invoice it follows principal, if recovered at actuals as pure agent (agency bills in buyer's name) it is outside value.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.fe_grade_adjustment",
+      "name": "Fe content premium / penalty (iron ore)",
+      "kind": "adjustment",
+      "description": "Iron ore priced on base Fe% (e.g. 62% fines, 65% lumps); price changes per 1% Fe (pro rata to fractions) above/below base; rejection below a floor.",
+      "aliases": {
+        "en": [
+          "Fe premium",
+          "Fe penalty",
+          "Fe adjustment",
+          "iron content adjustment",
+          "grade escalation"
+        ],
+        "hi_latn": [
+          "Fe farak",
+          "loha pratishat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fe premium",
+          "fe penalty",
+          "fe adjustment",
+          "fe%",
+          "fe content"
+        ],
+        "regex": [
+          "(?i)\\bfe\\s*(premium|penalty|adj)",
+          "(?i)\\bfe\\s*\\d{2}(\\.\\d)?\\s*%"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.fe_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "qty * rate_per_1pct_fe * (Fe_actual - Fe_base)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "2601",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal",
+          "role.trader_stockist",
+          "role.dealer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.silica_alumina_penalty",
+      "name": "Silica / alumina / phosphorus penalty (iron ore, bauxite, limestone)",
+      "kind": "adjustment",
+      "description": "Penalty per % of SiO2 + Al2O3 above guarantee (iron ore); reactive silica / Al2O3 band pricing for bauxite; MgO/SiO2 for limestone in cement/steel contracts.",
+      "aliases": {
+        "en": [
+          "silica penalty",
+          "alumina penalty",
+          "SiO2 penalty",
+          "Al2O3 penalty",
+          "phosphorus penalty",
+          "MgO penalty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "silica",
+          "alumina",
+          "sio2",
+          "al2o3",
+          "mgo",
+          "phosphorus"
+        ],
+        "regex": [
+          "(?i)(sio2|al2o3|silica|alumina)\\s*penalty"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.sio2_pct",
+          "fld.mining_coal_minerals.al2o3_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "qty * penalty_rate * max(0, impurity_actual - guarantee)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.dmt_conversion",
+      "name": "Wet to dry metric tonne conversion",
+      "kind": "adjustment",
+      "description": "Iron ore / manganese / imported coal quantity converted from wet metric tonnes (WMT) to dry (DMT) using moisture of the sample; price per DMT.",
+      "aliases": {
+        "en": [
+          "DMT",
+          "dry metric tonne",
+          "WMT to DMT",
+          "moisture deduction",
+          "dry basis"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dmt",
+          "wmt",
+          "dry metric",
+          "wet metric"
+        ],
+        "regex": [
+          "(?i)\\b(d|w)mt\\b"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.qty_wmt",
+          "fld.mining_coal_minerals.qty_dmt"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "DMT = WMT * (1 - moisture_pct/100)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.lump_size_premium",
+      "name": "Lump / CLO / screened size premium",
+      "kind": "charge",
+      "description": "Calibrated lump ore (CLO, 5-18 / 10-40 mm) or screened lumps carry a premium over fines; sized limestone/dolomite for steel plants.",
+      "aliases": {
+        "en": [
+          "CLO premium",
+          "lump premium",
+          "calibrated lump ore",
+          "screened lumps",
+          "size premium"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "clo",
+          "lump",
+          "calibrated",
+          "screened",
+          "5-18 mm",
+          "10-40 mm"
+        ],
+        "regex": [
+          "(?i)\\bclo\\b",
+          "(?i)\\d{1,2}\\s?-\\s?\\d{2}\\s?mm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qty * size_premium_per_t"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.export_duty_iron_ore",
+      "name": "Export duty on iron ore / pellets",
+      "kind": "tax",
+      "description": "Customs export duty on iron ore lumps/fines by Fe grade and on pellets; rates changed several times (2022 increase, Nov 2022 rollback) - verify current schedule.",
+      "aliases": {
+        "en": [
+          "export duty",
+          "EXP duty",
+          "customs export duty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "export duty"
+        ],
+        "regex": [
+          "(?i)export\\s*duty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "FOB_value * export_duty_pct(grade)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Customs levy on shipping bill; exports are zero-rated for GST (LUT or IGST refund).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter",
+          "role.merchant_exporter"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.eauction_service_charge",
+      "name": "E-auction platform service charges",
+      "kind": "charge",
+      "description": "Per-tonne or per-lot service fee charged to successful bidders by the auction platform (MSTC, mjunction etc.) for coal / iron ore e-auctions.",
+      "aliases": {
+        "en": [
+          "e-auction service charges",
+          "auction service fee",
+          "platform charges",
+          "MSTC charges",
+          "mjunction charges",
+          "coaljunction"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "service charges",
+          "mstc",
+          "mjunction",
+          "auction fee",
+          "platform fee"
+        ],
+        "regex": [
+          "(?i)(e-?auction|platform)\\s*service"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "booked_qty_t * fee_per_t  |  value * fee_pct"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998599",
+        "notes": "Separate service invoice by the platform (support services, 18%); not part of coal invoice.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.auctioneer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.emd_forfeiture",
+      "name": "EMD forfeiture / non-lifting penalty",
+      "kind": "adjustment",
+      "description": "Earnest money / security forfeited when e-auction or DO quantity is not lifted within validity; partial forfeiture pro rata to unlifted quantity.",
+      "aliases": {
+        "en": [
+          "EMD forfeiture",
+          "forfeited EMD",
+          "non-lifting penalty",
+          "unlifted quantity penalty",
+          "short lifting"
+        ],
+        "hi_latn": [
+          "EMD japt",
+          "jabti"
+        ],
+        "hi": [
+          "जब्ती"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "emd forfeit",
+          "non-lifting",
+          "unlifted",
+          "short lifting",
+          "forfeiture"
+        ],
+        "regex": [
+          "(?i)(emd|security)\\s*forfeit",
+          "(?i)non[-\\s]?lifting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "unlifted_qty/booked_qty * EMD"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Forfeiture of EMD for breach is in the nature of liquidated damages; CBIC circular (2022) on LDs / forfeiture says no GST where it is not consideration for tolerating an act - verify each case.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.emd_deposit",
+      "name": "Earnest money / performance security deposit",
+      "kind": "deposit",
+      "description": "EMD paid when bidding; adjusted against coal value or refunded; FSA buyers give security deposit / bank guarantee.",
+      "aliases": {
+        "en": [
+          "EMD",
+          "earnest money deposit",
+          "security deposit",
+          "performance security",
+          "bid security"
+        ],
+        "hi_latn": [
+          "bayana",
+          "dharohar"
+        ],
+        "hi": [
+          "धरोहर राशि",
+          "बयाना"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "emd",
+          "earnest money",
+          "security deposit",
+          "bid security"
+        ],
+        "regex": [
+          "(?i)\\bemd\\b",
+          "(?i)earnest\\s*money"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight"
+        ],
+        "formula": "booked_qty_t * EMD_per_t"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Deposit - not consideration until adjusted; GST arises when adjusted against supply.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.rail_freight",
+      "name": "Railway freight (siding to destination)",
+      "kind": "charge",
+      "description": "Indian Railways freight for coal/ore rakes as per RR (class-wise rate per tonne by distance + busy season / development surcharge as applicable); normally paid by buyer; where seller sells FOR destination it is part of price.",
+      "aliases": {
+        "en": [
+          "railway freight",
+          "rail freight",
+          "RR freight",
+          "freight as per RR",
+          "busy season surcharge",
+          "development surcharge"
+        ],
+        "hi": [
+          "रेल भाड़ा"
+        ],
+        "hi_latn": [
+          "rail bhada",
+          "RR bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "railway freight",
+          "rr freight",
+          "busy season",
+          "development surcharge",
+          "rake freight"
+        ],
+        "regex": [
+          "(?i)rail(way)?\\s*freight",
+          "(?i)\\bRR\\s*(no|freight)"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.rake_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_container"
+        ],
+        "formula": "chargeable_wt_t * class_rate(distance) * (1 + surcharges)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "FOR-destination sale: composite supply, taxed at coal rate. Buyer-paid freight: Railways levy GST on goods transport (5% for most goods - verify for coal), not on the coal invoice.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.road_transport_bhada",
+      "name": "Road freight / truck bhada (mine to buyer)",
+      "kind": "charge",
+      "description": "Truck / tipper (hywa) freight per tonne or per trip; arranged by trader or buyer; for small minor-mineral suppliers included in delivered rate.",
+      "aliases": {
+        "en": [
+          "freight",
+          "transport",
+          "truck bhada",
+          "lorry hire",
+          "cartage",
+          "tipper charges",
+          "hywa charges"
+        ],
+        "hi": [
+          "भाड़ा",
+          "गाड़ी भाड़ा"
+        ],
+        "hi_latn": [
+          "bhada",
+          "bhaada",
+          "gadi bhada",
+          "kiraya"
+        ],
+        "mr_latn": [
+          "bhade",
+          "gaadi bhade"
+        ],
+        "te_latn": [
+          "kirayi",
+          "lorry kirayi"
+        ],
+        "ta_latn": [
+          "vandi vadagai",
+          "lorry vaadagai"
+        ],
+        "kn_latn": [
+          "baadige",
+          "lorry baadige"
+        ],
+        "bn_latn": [
+          "bhara",
+          "gari bhara"
+        ],
+        "or_latn": [
+          "bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "freight",
+          "bhada",
+          "cartage",
+          "lorry hire",
+          "tipper",
+          "hywa",
+          "transport"
+        ],
+        "regex": [
+          "(?i)\\bbha+da\\b",
+          "(?i)(truck|lorry|tipper|hywa|hyva)\\s*(hire|freight|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_trip",
+          "calc.per_distance"
+        ],
+        "formula": "qty_t * rate_per_t  |  trips * rate_per_trip  |  t * km * rate_per_tkm"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "Delivered (FOR) sale: freight is part of composite supply at mineral's rate (coal 18%, stone/sand 5%). GTA billing to buyer separately: 5% RCM/forward or 18% with ITC. Individual truck owner (non-GTA) hiring: exempt.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.e_pass_fee",
+      "name": "Transit pass / e-TP / e-rawanna fee",
+      "kind": "charge",
+      "description": "Fee per transit pass or per tonne for generating the mineral transit permit on state portal (e-TP, e-rawanna, e-permit, MM-11, ISTP) where charged separately from royalty.",
+      "aliases": {
+        "en": [
+          "e-TP fee",
+          "transit pass fee",
+          "e-rawanna",
+          "rawanna",
+          "e-pass",
+          "MM11",
+          "permit fee",
+          "dispatch permit fee"
+        ],
+        "hi": [
+          "रवन्ना",
+          "अभिवहन पास"
+        ],
+        "hi_latn": [
+          "rawanna",
+          "ravanna",
+          "e-rawanna",
+          "abhivahan pass",
+          "pass"
+        ],
+        "mr_latn": [
+          "vahatuk pass",
+          "e-pass"
+        ],
+        "te_latn": [
+          "way bill",
+          "transit form"
+        ],
+        "kn_latn": [
+          "MDP",
+          "permit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "e-tp",
+          "transit pass",
+          "rawanna",
+          "e-pass",
+          "mm11",
+          "permit fee"
+        ],
+        "regex": [
+          "(?i)e-?\\s?tp\\b",
+          "(?i)ra[v|w]anna",
+          "(?i)\\bmm-?11\\b"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.etp_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_trip",
+          "calc.per_weight"
+        ],
+        "formula": "passes * fee  |  qty * fee_per_t"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "Statutory fee recovered on the supply invoice is part of value.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.istp_fee",
+      "name": "Inter-state transit pass (ISTP) fee",
+      "kind": "charge",
+      "description": "Fee charged by the destination state for minerals entering from another state (e.g. UP ISTP on sand/stone/boulders from MP/HR/UK/RJ/BR/JH - verify; some other states have similar import permits).",
+      "aliases": {
+        "en": [
+          "ISTP",
+          "inter state transit pass",
+          "ISTP fee",
+          "import pass fee"
+        ],
+        "hi_latn": [
+          "ISTP",
+          "bahar ka pass"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "istp",
+          "inter state transit pass"
+        ],
+        "regex": [
+          "(?i)\\bistp\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_trip"
+        ],
+        "formula": "qty_t * istp_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "Paid by transporter/buyer; if seller pays and recovers, include in value.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": [
+          "state.UP",
+          "state.BR",
+          "state.DL",
+          "state.HR"
+        ]
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.crusher_processing",
+      "name": "Crushing of boulders into aggregate / M-sand (job work at crusher)",
+      "kind": "charge",
+      "description": "Crusher charges per tonne/brass when a contractor brings own boulders, or the crusher product price premium over boulders.",
+      "aliases": {
+        "en": [
+          "crushing charges",
+          "crusher charges",
+          "job crushing"
+        ],
+        "hi_latn": [
+          "crusher",
+          "pisai",
+          "todai"
+        ],
+        "mr_latn": [
+          "khadi kranching"
+        ],
+        "kn_latn": [
+          "jelly crushing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "crushing",
+          "crusher",
+          "job crushing"
+        ],
+        "regex": [
+          "(?i)crush(ing|er)\\s*charges?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_volume"
+        ],
+        "formula": "qty_t * crushing_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9988",
+        "notes": "Job work on customer's boulders: SAC 9988 - verify rate after GST 2.0. Sale of crushed aggregate: 5% (2517).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.overburden_removal",
+      "name": "Overburden removal (OBR) - contract mining",
+      "kind": "base_value",
+      "description": "MDO / raising contractor's charge per BCM (bank cubic metre) of overburden removed, measured by survey; often with lead/lift slabs.",
+      "aliases": {
+        "en": [
+          "OB removal",
+          "overburden removal",
+          "OBR",
+          "per BCM",
+          "hiring of HEMM"
+        ],
+        "hi_latn": [
+          "OB hatana",
+          "mitti hatana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "overburden",
+          "obr",
+          "bcm",
+          "ob removal"
+        ],
+        "regex": [
+          "(?i)\\bobr?\\b",
+          "(?i)\\bbcm\\b",
+          "(?i)over\\s*burden"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.bcm_qty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.slab"
+        ],
+        "formula": "BCM_surveyed * rate_per_BCM(lead,lift)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998622",
+        "notes": "Support services to mining (SAC 9986) at 18% - verify. TDS 194C / 393. Measurement by joint survey each month (RA-style bills).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.sub_contractor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.coal_raising_charge",
+      "name": "Coal extraction / raising charge (MDO)",
+      "kind": "base_value",
+      "description": "Per-tonne rate for extraction and delivery of coal to the owner's stockyard/siding by a mine developer-cum-operator (MDO) or raising contractor.",
+      "aliases": {
+        "en": [
+          "coal raising",
+          "extraction charges",
+          "MDO charges",
+          "mining charges per tonne"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "raising",
+          "extraction",
+          "mdo",
+          "mine developer"
+        ],
+        "regex": [
+          "(?i)\\bmdo\\b",
+          "(?i)coal\\s*raising"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "coal_t * raising_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998621",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.diesel_escalation",
+      "name": "Diesel / HSD price escalation",
+      "kind": "adjustment",
+      "description": "Price variation in mining/transport contracts linked to HSD price at a reference depot (e.g. IOCL retail/bulk price) vs base month; component % of rate.",
+      "aliases": {
+        "en": [
+          "diesel escalation",
+          "HSD escalation",
+          "fuel price variation",
+          "PVC diesel"
+        ],
+        "hi_latn": [
+          "diesel badhotri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "diesel escalation",
+          "hsd",
+          "price variation",
+          "fuel variation"
+        ],
+        "regex": [
+          "(?i)(diesel|hsd)\\s*escalation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "work_value * diesel_component% * (HSD_current - HSD_base)/HSD_base"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.explosives_recovery",
+      "name": "Explosives / blasting cost recovery",
+      "kind": "reimbursement",
+      "description": "Recovery of explosives issued by owner to contractor (or charged by contractor) per kg / per BCM blasted.",
+      "aliases": {
+        "en": [
+          "explosive recovery",
+          "blasting material",
+          "explosives cost"
+        ],
+        "hi_latn": [
+          "barood",
+          "blasting"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "explosive",
+          "blasting"
+        ],
+        "regex": [
+          "(?i)explosive"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.actuals"
+        ],
+        "formula": "kg_issued * issue_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.revenue_share_to_state",
+      "name": "Revenue share / auction premium payable to state (commercial & auctioned mines)",
+      "kind": "informational",
+      "description": "Commercial coal blocks and auctioned major-mineral leases pay the state a % of value of dispatched mineral (bid %) or per-tonne premium, monthly. Cost to miner; may be built into price but not a separate statutory line on buyer invoice.",
+      "aliases": {
+        "en": [
+          "revenue share",
+          "auction premium to state",
+          "monthly premium",
+          "% of value of estimated resources",
+          "upfront payment"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "revenue share",
+          "auction premium",
+          "monthly premium"
+        ],
+        "regex": [
+          "(?i)revenue\\s*share"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "value_of_dispatched_mineral * bid_pct"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "notes": "Consideration for grant of mining rights - GST RCM 18% payable by the miner (verify). Not shown to buyer.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.stockyard_handling",
+      "name": "Stockyard / depot handling and storage",
+      "kind": "charge",
+      "description": "Coal traders and depots charge handling, stacking, re-loading and storage per tonne at the yard (Dhanbad, Katni, Raipur yards).",
+      "aliases": {
+        "en": [
+          "yard handling",
+          "stockyard charges",
+          "depot charges",
+          "plot rent",
+          "storage"
+        ],
+        "hi_latn": [
+          "yard charge",
+          "plot bhada",
+          "godam bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "yard",
+          "stockyard",
+          "depot charges",
+          "plot rent"
+        ],
+        "regex": [
+          "(?i)(stock\\s*)?yard\\s*(handling|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_time"
+        ],
+        "formula": "qty_t * rate_per_t  |  t * days * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Ancillary to the coal sale when charged by the seller; standalone storage service 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.trader_stockist",
+          "role.dealer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.transit_loss_allowance",
+      "name": "Normal transit loss allowance",
+      "kind": "deduction",
+      "description": "Rail/road transit loss allowed within a normative % (e.g. 0.5-1% by distance, verify per contract); excess shortage recovered from transporter or seller.",
+      "aliases": {
+        "en": [
+          "transit loss",
+          "normative loss",
+          "allowable shortage",
+          "handling loss"
+        ],
+        "hi_latn": [
+          "ghatti",
+          "kami",
+          "safar ghata"
+        ],
+        "hi": [
+          "घटती"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transit loss",
+          "shortage",
+          "normative",
+          "ghatti"
+        ],
+        "regex": [
+          "(?i)transit\\s*loss"
+        ],
+        "co_occurs_with": [
+          "fld.mining_coal_minerals.net_qty_t"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.formula"
+        ],
+        "formula": "excess_short_t = max(0, dispatched_t - received_t - dispatched_t*allow_pct)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Normal loss: no adjustment, ITC on dispatched qty. Excess recovered via debit note on seller/transporter.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.tcs_mineral",
+      "name": "TCS on coal / lignite / iron ore 1%",
+      "kind": "tax_withholding",
+      "description": "Seller collects 1% income-tax TCS on sale of coal, lignite or iron ore (sec 206C(1) of the 1961 Act; sec 394 table of the Income-tax Act 2025 from 1 Apr 2026). Not collected if the buyer uses the goods for manufacturing/processing (not trading) and furnishes the declaration (Form 27C or the 2025-Act equivalent - verify form).",
+      "aliases": {
+        "en": [
+          "TCS",
+          "TCS @1%",
+          "tax collected at source",
+          "206C",
+          "TCS u/s 206C(1)",
+          "TCS 394"
+        ],
+        "hi_latn": [
+          "TCS"
+        ],
+        "hi": [
+          "स्रोत पर कर संग्रह"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tcs",
+          "206c",
+          "tax collected at source",
+          "394"
+        ],
+        "regex": [
+          "(?i)\\btcs\\b",
+          "(?i)206\\s?c"
+        ],
+        "co_occurs_with": [
+          "chg.mining_coal_minerals.basic_price"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "invoice_value_incl_gst * 1%  (0 if buyer's 27C declaration on file)",
+        "typical_range": {
+          "pct": [
+            1,
+            1
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Income-tax, outside GST value. Base practice: amount payable including GST (verify for 206C(1)/394). Higher rate if buyer has no PAN (206CC equivalent).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.principal",
+          "role.trader_stockist",
+          "role.dealer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "TCS payable",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Lignite/coal sold to a power utility that consumes it (manufacture of electricity) - declaration usually filed, no TCS.",
+        "Coal for brick kilns and trading resellers: TCS applies."
+      ]
+    },
+    {
+      "id": "chg.mining_coal_minerals.minor_mineral_dmf",
+      "name": "DMF on minor minerals (state-specific)",
+      "kind": "charge",
+      "description": "State minor mineral rules levy DMF (often 10% or 30% of royalty, or Rs per tonne) on quarry dispatches - verify per state.",
+      "aliases": {
+        "en": [
+          "DMF minor mineral",
+          "DMF fund",
+          "khanij nyas"
+        ],
+        "hi_latn": [
+          "DMF",
+          "khanij nyas"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dmf"
+        ],
+        "regex": [
+          "(?i)\\bdmf\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_weight"
+        ],
+        "formula": "royalty * state_pct"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.mining_coal_minerals.household_coal_retail",
+      "name": "Household / dhaba coal retail (per kg / quintal)",
+      "kind": "base_value",
+      "description": "Small coal depots (koyla tal) sell coal/charcoal to dhabas, ironing shops, households and smiths per kg, per quintal or per bori.",
+      "aliases": {
+        "en": [
+          "coal per kg",
+          "koyla per kilo",
+          "coal bori"
+        ],
+        "hi": [
+          "कोयला"
+        ],
+        "hi_latn": [
+          "koyla",
+          "koila",
+          "koyala",
+          "patthar koyla",
+          "steam koyla"
+        ],
+        "bn": [
+          "কয়লা"
+        ],
+        "bn_latn": [
+          "koyla"
+        ],
+        "or_latn": [
+          "koila"
+        ],
+        "te_latn": [
+          "boggu"
+        ],
+        "ta_latn": [
+          "nilakkari"
+        ],
+        "mr": [
+          "कोळसा"
+        ],
+        "mr_latn": [
+          "kolsa"
+        ],
+        "gu_latn": [
+          "kolso"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "koyla",
+          "coal",
+          "per kg",
+          "bori",
+          "quintal"
+        ],
+        "regex": [
+          "(?i)ko[yi]la"
+        ],
+        "negative_keywords": [
+          "lakdi ka koyla",
+          "charcoal",
+          "wood charcoal"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_unit"
+        ],
+        "formula": "kg * rate_per_kg  |  bori * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Mostly unregistered below threshold; registered depots charge coal rate (18% post 2.0 - verify). Wood charcoal (4402) belongs to timber/forest produce.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.freight_outward",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.weighment",
+    "chg.demurrage",
+    "chg.detention",
+    "chg.quality_deduction",
+    "chg.shortage_deduction",
+    "chg.testing_inspection",
+    "chg.rate_difference",
+    "chg.cash_discount",
+    "chg.late_payment_interest",
+    "chg.advance_adjusted",
+    "chg.security_deposit_deduction",
+    "chg.retention_money",
+    "chg.liquidated_damages",
+    "chg.toll",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.compensation_cess_legacy",
+    "chg.tcs_income_tax",
+    "chg.tds_income_tax",
+    "chg.credit_note_adjusted",
+    "chg.previous_balance"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Net quantity",
+      "formula": "net_t = gross_t - tare_t (weighbridge); DMT = WMT*(1-TM/100) where priced dry; minor minerals: brass/cum/trips",
+      "output": "net_qty"
+    },
+    {
+      "step": 2,
+      "name": "Basic value",
+      "formula": "net_qty * notified_or_contract_price(grade, size, sector)",
+      "output": "basic_value"
+    },
+    {
+      "step": 3,
+      "name": "Auction premium",
+      "formula": "net_qty * (bid_price - reserve_price)",
+      "output": "premium"
+    },
+    {
+      "step": 4,
+      "name": "Quality adjustments known at billing",
+      "formula": "Fe/ash/GCV/moisture adjustments per contract formulae (if final invoice)",
+      "output": "quality_adj"
+    },
+    {
+      "step": 5,
+      "name": "Per-tonne add-ons",
+      "formula": "net_qty * (sizing + STC(band) + EFC + RLS + loading)",
+      "output": "addons"
+    },
+    {
+      "step": 6,
+      "name": "Royalty",
+      "formula": "coal: basic_price*14%*qty | iron ore: ASP*15%*qty | minor: qty*state_rate  (verify rates)",
+      "output": "royalty"
+    },
+    {
+      "step": 7,
+      "name": "DMF and NMET",
+      "formula": "DMF = royalty*30% or 10%; NMET = royalty*2%",
+      "output": "dmf_nmet"
+    },
+    {
+      "step": 8,
+      "name": "State levies / pass fees",
+      "formula": "state cess per t + e-TP / ISTP fees",
+      "output": "levies"
+    },
+    {
+      "step": 9,
+      "name": "Freight (FOR sales)",
+      "formula": "qty * freight_rate or rail freight per RR",
+      "output": "freight"
+    },
+    {
+      "step": 10,
+      "name": "Taxable value",
+      "formula": "basic + premium + quality_adj + addons + royalty + dmf_nmet + levies + freight",
+      "output": "taxable_value"
+    },
+    {
+      "step": 11,
+      "name": "GST",
+      "formula": "taxable_value * rate (coal/lignite 18%, ores and minor minerals 5% - verify); CGST+SGST intra / IGST inter",
+      "output": "gst"
+    },
+    {
+      "step": 12,
+      "name": "Invoice value",
+      "formula": "taxable_value + gst",
+      "output": "invoice_value"
+    },
+    {
+      "step": 13,
+      "name": "TCS",
+      "formula": "coal/lignite/iron ore: invoice_value * 1% unless manufacturing declaration; else 0",
+      "output": "tcs"
+    },
+    {
+      "step": 14,
+      "name": "Round off",
+      "formula": "round(invoice_value + tcs) - (invoice_value + tcs)",
+      "output": "grand_total"
+    },
+    {
+      "step": 15,
+      "name": "Post-analysis CN/DN",
+      "formula": "grade slippage / moisture / short receipt adjustments via credit or debit note, recomputing royalty, DMF, NMET, GST and TCS",
+      "output": "adjustment_notes"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "every taxable sale by a registered miner/trader",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "AATO > Rs 5 cr",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "movement > Rs 50,000 inter-state (state intra limits vary); one per truck; rail - RR number on EWB",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.royalty_pass",
+      "when": "every dispatch of a mineral from a lease - e-TP / e-rawanna / e-permit / MM-11 / e-challan from state portal; carried with vehicle",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.transit_pass",
+      "when": "forest-area movement or inter-state transit pass (ISTP) where required",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.weighbridge_slip",
+      "when": "every road dispatch; at mine and at receiving end",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.railway_receipt",
+      "when": "rake dispatches",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.sales_order",
+      "when": "delivery order / sale order against FSA or e-auction allocation",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "sampling and analysis report (third-party/referee) - basis for grade/quality adjustment",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "grade slippage, moisture, short supply, price revision",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "grade upgradation, price increase with retrospective effect allowed by contract",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "when a GTA carries the goods",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tcs_certificate",
+      "when": "quarterly to buyers from whom TCS was collected",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "miner pays RCM on royalty/revenue share to the state",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.running_account_bill",
+      "when": "OB removal / mining contracts",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.measurement_book",
+      "when": "survey quantities for OB/coal raised",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "village minor-mineral suppliers, unregistered",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "imported coal",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.shipping_bill",
+      "when": "iron ore export",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.gate_pass",
+      "when": "exit from mine/colliery",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.loading_slip",
+      "when": "colliery loading point slip with truck no. and DO no.",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state, imports",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.compensation_cess",
+      "when": "coal/lignite supplies up to 21 Sep 2025 (Rs 400/t); none after - verify",
+      "notes": "historic only; abolished for all goods 1 Feb 2026"
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "lessee on royalty / revenue share / premium paid to state for mining rights; GTA under RCM option",
+      "notes": "verify current status of RCM on royalty"
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "sale of coal, lignite, iron ore - 1% (206C(1) / 394)",
+      "notes": "skip with manufacturing declaration"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194C/393 on mining, transport and loading contracts; 194Q/393 on purchases above Rs 50 L by buyers with turnover > Rs 10 cr (not where TCS already collected)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.mining.royalty",
+      "when": "every dispatch",
+      "notes": ""
+    },
+    {
+      "tax": "tax.mining.dmf",
+      "when": "major minerals 30%/10% of royalty; minor per state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.mining.nmet",
+      "when": "major minerals 2% of royalty",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "imported coal / ores",
+      "notes": "verify current BCD"
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "imported coal",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.export_duty",
+      "when": "iron ore / pellet exports by grade - verify",
+      "notes": ""
+    },
+    {
+      "tax": "tax.state.green_tax",
+      "when": "state environment/green levies on minerals where enacted - verify",
+      "notes": ""
+    },
+    {
+      "tax": "tax.forest.transit_fee",
+      "when": "minerals moving through/out of forest areas in some states",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.mining_coal_minerals.transit_pass",
+      "name": "Mineral transit pass with every load",
+      "applies_when": "any transport of a mineral from a lease/stockyard",
+      "detail": "MMDR Act sec 4(1A) and state rules: no transport without a valid pass; e-TP/e-rawanna generated on state portal records qty, vehicle, destination; mismatch = illegal mining penalty and seizure.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.mining_coal_minerals.ibm_registration",
+      "name": "IBM registration for traders, stockists, exporters, end-users",
+      "applies_when": "trading, storing, exporting or end-using minerals",
+      "detail": "Mineral Conservation & Development Rules 2017 require registration with the Indian Bureau of Mines and monthly/annual returns (verify forms).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.mining_coal_minerals.royalty_payment",
+      "name": "Royalty, DMF, NMET payment and returns",
+      "applies_when": "lessees",
+      "detail": "Monthly payment to state; DMF to district trust; NMET to trust; rates by mineral - verify current schedules.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.mining_coal_minerals.grade_declaration",
+      "name": "Coal grade declaration and third-party sampling",
+      "applies_when": "CIL/SCCL and commercial coal sales",
+      "detail": "Mine/seam grades declared annually by Coal Controller's Organisation; FSA sampling by empanelled third-party agencies (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.mining_coal_minerals.tcs_returns",
+      "name": "TCS collection, deposit, quarterly return, certificates",
+      "applies_when": "sellers of coal, lignite, iron ore",
+      "detail": "Collect at 1%; deposit by 7th of next month; quarterly TCS statement; certificates to buyers; keep buyer declarations for manufacturing use.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.mining_coal_minerals.eway_bill",
+      "name": "E-way bill per vehicle and Part-B update",
+      "applies_when": "consignment > Rs 50,000 (state intra limits vary)",
+      "detail": "Vehicle number mandatory; validity 1 day per 200 km; transhipment needs Part-B update.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.mining_coal_minerals.legal_metrology_weighbridge",
+      "name": "Weighbridge verification",
+      "applies_when": "all weighbridges used for billing",
+      "detail": "Weighbridges stamped/verified under Legal Metrology Act; slip number on invoice.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.mining_coal_minerals.environment_clearance_cap",
+      "name": "EC / CTO production cap",
+      "applies_when": "all mines",
+      "detail": "Dispatch cannot exceed environment clearance capacity; portals block e-TP beyond permitted quantity.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.mining_coal_minerals.gst_rcm_royalty",
+      "name": "GST RCM on royalty / mining rights",
+      "applies_when": "lessees",
+      "detail": "Self-invoice and pay RCM 18% on royalty/premium (SAC 9973) - pending litigation; verify current position before relying.",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Tractor-trolley or single tipper owner supplying murram, stone, sand or bricks-earth in a village; per trip or per trolley rate including loading and bhada; handwritten kacha chitthi in Hindi/Marathi; unregistered; royalty pass (rawanna/e-TP) bought from the lessee per trip or not at all. Household coal depots sell koyla per kg/bori in cash.",
+    "scale.micro": "Coal trader in Dhanbad/Asansol/Katni/Raipur/Nagpur with a yard, buys e-auction coal and sells truck lots; billing software (Tally/Busy), one-line rate per tonne, freight FOR, GST 18% and TCS 1%; e-way bill per truck; ledger with baaki and interest.",
+    "scale.small": "Quarry lessees and crusher owners; tax invoice with rate per tonne/brass, royalty and DMF lines, transit pass number and weighbridge slip on each bill; GST 5%; small washery job workers; transport contractors to collieries billing per tonne-km.",
+    "scale.medium": "Regional coal traders/importers, washery operators, mid-size merchant miners, OB-removal contractors; e-invoicing; quality-linked contracts (GCV/ash/moisture), provisional and final invoices, monthly RA bills with diesel escalation, TDS/TCS reconciliation.",
+    "scale.large": "Merchant iron-ore miners, commercial coal block owners, cement/steel captive mines; SAP; price lists monthly by grade; e-permit integration with state portal; DMT conversion and assay-based final invoices; RCM on royalty and revenue share; export documentation.",
+    "scale.enterprise_listed": "CIL and subsidiaries, NMDC, NLC India, Vedanta, Hindalco, large steel/aluminium groups: notified price lists, FSA and auction systems, e-invoice per truck/rake, third-party sampling with grade-slippage credit notes, rake-wise RR billing, TCS at scale with declaration management, ACQ performance incentives/penalties."
+  },
+  "role_variations": {
+    "role.manufacturer": "Miner/lessee: invoices basic price + statutory recoveries (royalty, DMF, NMET, cess, pass fees) + add-ons; pays royalty and RCM; collects TCS.",
+    "role.principal": "Owner of a captive/commercial block who engages an MDO; receives MDO's RA bills, sells coal itself.",
+    "role.trader_stockist": "Buys at auction or from miners, resells with margin, usually as an all-in rate per tonne + freight; collects TCS on coal/iron ore; IBM registration.",
+    "role.dealer": "Coal dealer / sub-dealer supplying small industries and kilns; credit sales with baaki ledger.",
+    "role.retailer": "Koyla depot selling per kg/quintal/bori to households, dhabas, ironing shops; usually unregistered.",
+    "role.contractor": "OB removal, raising, loading, transport contractors: RA bills per BCM/tonne/tonne-km, GST 18%, TDS 194C/393, retention and penalties.",
+    "role.transporter": "Truck owners/GTA carrying coal: freight per tonne or per trip, shortage deduction beyond normative loss.",
+    "role.auctioneer": "E-auction platform: service charges per tonne/lot to bidders.",
+    "role.importer": "Imported coal: GAR/NAR price with GCV adjustment, BoE duties, port charges built into domestic sale rate.",
+    "role.job_worker": "Washery or crusher processing customer-owned material: job charge per tonne; yield reconciliation."
+  },
+  "state_variations": [
+    {
+      "state": "state.JH",
+      "detail": "Coal from CCL (Ranchi, Hazaribagh), BCCL (Dhanbad/Jharia), parts of ECL; Dhanbad is the coal-trader hub. Mineral transit e-challan via the state's integrated mines & minerals system (JIMMS - verify). Jharkhand Mineral Bearing Lands Cess Act 2024 levies cess per tonne on coal and other minerals (verify rates and commencement). Sand through state agency (JSMDC) / ghats.",
+      "terms": [
+        "Dhanbad",
+        "Jharia",
+        "JIMMS"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Coal from MCL (Talcher, Ib Valley); iron ore and manganese in Keonjhar, Sundargarh, Joda-Barbil; OMC and many post-2020 auctioned mines (DMF 10%, premium to state). Transit permits via state integrated mines system (i3MS - verify). Odisha local term 'koila'.",
+      "terms": [
+        "koila",
+        "i3MS"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Coal from SECL (Korba, Gevra, Dipka, Kusmunda); iron ore NMDC Bailadila; limestone for cement. Online mineral transit pass (Khanij Online e-TP - verify). Any state levy per tonne on coal must be checked - past informal per-tonne levies were illegal.",
+      "terms": [
+        "e-TP",
+        "Khanij Online"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Coal from NCL (Singrauli) and WCL (Pench, Kanhan); minor minerals (gitti, murram, sand) with e-TP from state mining portal (eKhanij - verify); sand through state sand policy (contractor-run units).",
+      "terms": [
+        "rawanna",
+        "murram",
+        "gitti"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Coal from ECL (Raniganj, Asansol); Asansol/Durgapur coal traders; sand via state e-challan system (verify). Bengali 'koyla'/'bali'.",
+      "terms": [
+        "koyla",
+        "bali"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "SCCL (Singareni Collieries, state-centre company) sells under its own price notifications and FSAs; sand through state-run portal (TGMDC sand sale system - verify).",
+      "terms": [
+        "Singareni",
+        "boggu"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Coal from WCL (Nagpur, Chandrapur, Yavatmal); minor minerals on MahaKhanij portal with e-pass; sand and stone sold per brass (100 cft); state sand policy changed several times (govt depot sale - verify current).",
+      "terms": [
+        "brass",
+        "khadi",
+        "murum",
+        "vaalu"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Iron ore in Ballari-Hosapete-Sandur and Chitradurga; past SC-monitored e-auction sales (verify current regime); minor minerals with mineral dispatch permits; stone sold per tonne or per load, 'jelly' for aggregate.",
+      "terms": [
+        "jelly",
+        "MDP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Iron ore (low grade, export oriented) - mining resumed through auctioned leases after the 2018 halt; barge and truck movement; export duty sensitive.",
+      "terms": [
+        "barge"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Minor minerals (sandstone, marble Makrana/Rajsamand, granite, masonry stone, bajri) with e-rawanna; royalty collected at check posts by royalty collection contractors in many areas; lignite (Barmer, Bikaner).",
+      "terms": [
+        "e-rawanna",
+        "bajri",
+        "ERCC"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Lignite (GMDC); limestone, bauxite (Kutch); minor minerals royalty per MT with online transit pass (verify system name).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Lignite at Neyveli (NLC India); granite blocks; minor mineral transit permits issued by district Geology & Mining; sand from state-run quarries/depots.",
+      "terms": [
+        "manal",
+        "jalli"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Sand under free-sand policy (consumer pays loading/transport/seigniorage - verify current); APMDC barytes; limestone.",
+      "terms": [
+        "isuka"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Minerals entering from MP, RJ, UK, HR, BR need ISTP (inter-state transit pass) on the state portal in addition to source-state pass; local e-MM11 for in-state sand/morrum (verify).",
+      "terms": [
+        "ISTP",
+        "MM-11",
+        "morrum"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Sand (balu) via state e-challan regime and seasonal bans (Jun-Sep NGT monsoon ban); stone imported from JH with transit papers (verify).",
+      "terms": [
+        "balu",
+        "e-challan"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.ML",
+      "detail": "Coal (high sulphur) - rat-hole mining banned by NGT; scientific mining leases approved recently (verify); transport challans under court supervision.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AS",
+      "detail": "NEC (North Eastern Coalfields) Margherita - small volumes; high-sulphur coal.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Sand/gravel through public and commercial mining sites with notified pit-head rates per cft/tonne (verify current policy).",
+      "terms": [
+        "reta",
+        "bajri"
+      ],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "koyla",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.basic_price"
+    },
+    {
+      "term": "koila",
+      "lang": "or_latn",
+      "means": "chg.mining_coal_minerals.basic_price"
+    },
+    {
+      "term": "boggu",
+      "lang": "te_latn",
+      "means": "chg.mining_coal_minerals.basic_price"
+    },
+    {
+      "term": "nilakkari",
+      "lang": "ta_latn",
+      "means": "chg.mining_coal_minerals.basic_price"
+    },
+    {
+      "term": "kolsa",
+      "lang": "mr_latn",
+      "means": "chg.mining_coal_minerals.basic_price"
+    },
+    {
+      "term": "kolso",
+      "lang": "gu_latn",
+      "means": "chg.mining_coal_minerals.basic_price"
+    },
+    {
+      "term": "kallidalu",
+      "lang": "kn_latn",
+      "means": "chg.mining_coal_minerals.basic_price"
+    },
+    {
+      "term": "rawanna",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.e_pass_fee"
+    },
+    {
+      "term": "e-rawanna",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.e_pass_fee"
+    },
+    {
+      "term": "abhivahan pass",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.e_pass_fee"
+    },
+    {
+      "term": "swamitva",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.royalty"
+    },
+    {
+      "term": "swamitva dhan",
+      "lang": "mr_latn",
+      "means": "chg.mining_coal_minerals.royalty"
+    },
+    {
+      "term": "seigniorage",
+      "lang": "en",
+      "means": "chg.mining_coal_minerals.royalty"
+    },
+    {
+      "term": "bhada",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.road_transport_bhada"
+    },
+    {
+      "term": "baadige",
+      "lang": "kn_latn",
+      "means": "chg.mining_coal_minerals.road_transport_bhada"
+    },
+    {
+      "term": "vadagai",
+      "lang": "ta_latn",
+      "means": "chg.mining_coal_minerals.road_transport_bhada"
+    },
+    {
+      "term": "khep",
+      "lang": "hi_latn",
+      "means": "fld.mining_coal_minerals.qty_brass_cum"
+    },
+    {
+      "term": "fera",
+      "lang": "hi_latn",
+      "means": "fld.mining_coal_minerals.qty_brass_cum"
+    },
+    {
+      "term": "trolley",
+      "lang": "hi_latn",
+      "means": "fld.mining_coal_minerals.qty_brass_cum"
+    },
+    {
+      "term": "brass",
+      "lang": "mr_latn",
+      "means": "fld.mining_coal_minerals.qty_brass_cum"
+    },
+    {
+      "term": "khadan",
+      "lang": "hi_latn",
+      "means": "fld.mining_coal_minerals.source_mine"
+    },
+    {
+      "term": "hywa",
+      "lang": "hi_latn",
+      "means": "fld.mining_coal_minerals.vehicle_no"
+    },
+    {
+      "term": "murum",
+      "lang": "mr_latn",
+      "means": "fld.mining_coal_minerals.mineral"
+    },
+    {
+      "term": "morrum",
+      "lang": "hi_latn",
+      "means": "fld.mining_coal_minerals.mineral"
+    },
+    {
+      "term": "gitti",
+      "lang": "hi_latn",
+      "means": "fld.mining_coal_minerals.mineral"
+    },
+    {
+      "term": "jelly",
+      "lang": "kn_latn",
+      "means": "fld.mining_coal_minerals.mineral"
+    },
+    {
+      "term": "jalli",
+      "lang": "ta_latn",
+      "means": "fld.mining_coal_minerals.mineral"
+    },
+    {
+      "term": "bajri",
+      "lang": "hi_latn",
+      "means": "fld.mining_coal_minerals.mineral"
+    },
+    {
+      "term": "balu",
+      "lang": "hi_latn",
+      "means": "fld.mining_coal_minerals.mineral"
+    },
+    {
+      "term": "vaalu",
+      "lang": "mr_latn",
+      "means": "fld.mining_coal_minerals.mineral"
+    },
+    {
+      "term": "manal",
+      "lang": "ta_latn",
+      "means": "fld.mining_coal_minerals.mineral"
+    },
+    {
+      "term": "isuka",
+      "lang": "te_latn",
+      "means": "fld.mining_coal_minerals.mineral"
+    },
+    {
+      "term": "maralu",
+      "lang": "kn_latn",
+      "means": "fld.mining_coal_minerals.mineral"
+    },
+    {
+      "term": "nami katauti",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.moisture_correction"
+    },
+    {
+      "term": "patthar katauti",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.extraneous_matter_deduction"
+    },
+    {
+      "term": "ghatti",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.transit_loss_allowance"
+    },
+    {
+      "term": "upkar",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.state_mineral_cess"
+    },
+    {
+      "term": "kanta",
+      "lang": "hi_latn",
+      "means": "chg.weighment"
+    },
+    {
+      "term": "chadhai",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.siding_loading_charge"
+    },
+    {
+      "term": "bayana",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.emd_deposit"
+    },
+    {
+      "term": "jabti",
+      "lang": "hi_latn",
+      "means": "chg.mining_coal_minerals.emd_forfeiture"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "royalty + DMF + NMET lines",
+      "G1-G17 grade with GCV kcal/kg",
+      "STC / sizing / EFC per tonne",
+      "e-TP / rawanna / transit pass no.",
+      "DO no. + colliery name",
+      "WMT/DMT with Fe%",
+      "TCS 206C(1) on coal/iron ore",
+      "grade slippage credit note"
+    ],
+    "medium": [
+      "ash%, total moisture%",
+      "rake no / RR",
+      "per brass / per trip murram",
+      "mine lease no.",
+      "third-party sampling"
+    ],
+    "weak": [
+      "per MT",
+      "weighbridge slip",
+      "tipper/hywa",
+      "bhada"
+    ],
+    "hsn_prefixes": [
+      "2701",
+      "2702",
+      "2703",
+      "2704",
+      "2601",
+      "2602",
+      "2606",
+      "2610",
+      "2521",
+      "2518",
+      "2505",
+      "2516",
+      "2517",
+      "2530",
+      "9973",
+      "998621",
+      "998622"
+    ],
+    "units": [
+      "unit.metric_ton",
+      "unit.quintal",
+      "unit.kilogram",
+      "unit.brass",
+      "unit.cubic_metre",
+      "unit.cubic_foot",
+      "unit.trip",
+      "unit.truckload",
+      "unit.bag"
+    ],
+    "negative": [
+      "per bag 50 kg cement",
+      "OPC 53",
+      "TMT",
+      "charcoal / lakdi ka koyla (wood charcoal - timber vertical)",
+      "coal tar paint",
+      "activated carbon",
+      "share/stock 'Coal India' in broker contract note"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.mining_coal_minerals.coal_grade_band",
+      "check": "grade = G1 if GCV > 7000 else 'G' + (floor((7000 - GCV)/300) + 2) for 2201 <= GCV <= 7000; ungraded below 2201. Declared grade on invoice must match GCV band of declared seam; analysed grade drives slippage.",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.mining_coal_minerals.royalty_coal",
+      "check": "royalty ≈ basic_price_per_t * 14% * qty for coal (±Rs 1 per tonne) - rate verify",
+      "severity": "warn",
+      "tolerance": "Rs 1/t"
+    },
+    {
+      "id": "rule.mining_coal_minerals.dmf_pct",
+      "check": "dmf_amount ∈ {royalty*0.30, royalty*0.10} (±Rs 1)",
+      "severity": "warn",
+      "tolerance": "Rs 1"
+    },
+    {
+      "id": "rule.mining_coal_minerals.nmet_pct",
+      "check": "nmet_amount = royalty * 0.02 (±Rs 1)",
+      "severity": "warn",
+      "tolerance": "Rs 1"
+    },
+    {
+      "id": "rule.mining_coal_minerals.net_weight",
+      "check": "net_qty_t = gross_wt_t - tare_wt_t (±0.02 t per vehicle)",
+      "severity": "error",
+      "tolerance": "0.02 t"
+    },
+    {
+      "id": "rule.mining_coal_minerals.dmt",
+      "check": "qty_dmt = qty_wmt * (1 - total_moisture_pct/100) (±0.01 t)",
+      "severity": "error",
+      "tolerance": "0.01 t"
+    },
+    {
+      "id": "rule.mining_coal_minerals.moisture_correction",
+      "check": "if TM_actual > TM_base: corrected_qty = qty*(100-TM_actual)/(100-TM_base); corrected_qty <= qty",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.mining_coal_minerals.gcv_prorata",
+      "check": "imported coal: adj_price = base_price * actual_GCV/base_GCV within rejection band (e.g. ±5-10%)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.mining_coal_minerals.fe_adjust",
+      "check": "fe_adjustment = qty * rate_per_1pct * (Fe_actual - Fe_base); sign negative when Fe_actual < Fe_base",
+      "severity": "error"
+    },
+    {
+      "id": "rule.mining_coal_minerals.taxable_value_includes_levies",
+      "check": "taxable_value = basic + premium + addons + royalty + DMF + NMET + state levies + freight(FOR) (±Rs 1); royalty must not sit below the GST line",
+      "severity": "error",
+      "tolerance": "Rs 1"
+    },
+    {
+      "id": "rule.mining_coal_minerals.gst_rate",
+      "check": "HSN 2701/2702 at 18%; 2601/2606/2505/2517 at 5%; 9986 services 18% (post 22 Sep 2025, verify); flag 5% + Rs 400/t cess on coal bills dated on/after 22 Sep 2025",
+      "severity": "error"
+    },
+    {
+      "id": "rule.mining_coal_minerals.tcs",
+      "check": "coal/lignite/iron ore sale: tcs = 1% * invoice_value (±Rs 1) unless tcs_declaration = true; no TCS on stone/sand/limestone",
+      "severity": "warn",
+      "tolerance": "Rs 1"
+    },
+    {
+      "id": "rule.mining_coal_minerals.transit_pass_present",
+      "check": "every mineral dispatch line has etp_no; etp quantity >= billed quantity; vehicle_no matches EWB",
+      "severity": "error"
+    },
+    {
+      "id": "rule.mining_coal_minerals.truck_payload",
+      "check": "net_qty_t per truck <= legal payload for axle config (e.g. 10-wheeler ~16-19 t, 12-wheeler ~21-25 t, 14/16-wheeler ~25-31 t) - overloading flag",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.mining_coal_minerals.eway_bill",
+      "check": "invoice_value > Rs 50,000 and road movement => EWB number present",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.mining_coal_minerals.brass_conversion",
+      "check": "1 brass = 100 cft = 2.832 cum; sand ~4.5 t/brass, aggregate ~4.0-4.5 t/brass (density dependent, informational)",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "CIL subsidiary road sale of G11 coal to sponge-iron plant (FSA, intra-state)",
+      "scale": "scale.enterprise_listed",
+      "state": "state.CG",
+      "header": {
+        "seller": "Coal subsidiary area office, Korba (illustrative)",
+        "doc": "doc.tax_invoice",
+        "irn": "e-invoice IRN + QR",
+        "fsa_no": "FSA/NRS/xxxx",
+        "do_number": "DO/2026-27/1182",
+        "buyer_sector": "sponge iron",
+        "tcs_declaration": true,
+        "invoice_basis": "provisional (pending analysis)",
+        "dispatch_mode": "road",
+        "e_way_bill": "one EWB per truck (25 trucks x 40 t)"
+      },
+      "lines": [
+        {
+          "item": "ROM coal G11 (declared), -100 mm crushed",
+          "hsn": "2701",
+          "qty_t": 1000.0,
+          "rate": 2200.0,
+          "amount": 2200000.0
+        },
+        {
+          "item": "Sizing charges",
+          "rate_per_t": 87,
+          "amount": 87000.0
+        },
+        {
+          "item": "Surface transportation charges (3-10 km band)",
+          "rate_per_t": 57,
+          "amount": 57000.0
+        },
+        {
+          "item": "Evacuation facilitation charge",
+          "rate_per_t": 50,
+          "amount": 50000.0
+        },
+        {
+          "item": "Royalty @14% of basic price",
+          "amount": 308000.0
+        },
+        {
+          "item": "DMF @30% of royalty",
+          "amount": 92400.0
+        },
+        {
+          "item": "NMET @2% of royalty",
+          "amount": 6160.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 2800560.0,
+        "cgst_9": 252050.4,
+        "sgst_9": 252050.4,
+        "invoice_value": 3304660.8,
+        "tcs": 0.0,
+        "tcs_note": "buyer's manufacturing declaration on file - no TCS",
+        "amount_payable": 3304660.8
+      },
+      "notes": "All prices illustrative, not the current notified price list. GST 18% on coal post GST 2.0 (verify); no compensation cess after 22 Sep 2025. Grade slippage CN may follow after third-party analysis (see the grade slippage credit note example that follows)."
+    },
+    {
+      "title": "Grade slippage credit note (declared G11, analysed G12) on Ex1 lot",
+      "scale": "scale.enterprise_listed",
+      "state": "state.CG",
+      "header": {
+        "doc": "doc.credit_note",
+        "against_invoice": "Ex1 invoice",
+        "analysed_gcv": 3950,
+        "declared_grade": "G11",
+        "analysed_grade": "G12",
+        "sampling": "third-party agency at loading end"
+      },
+      "lines": [
+        {
+          "item": "Price difference G11 - G12 (illustrative 2200 - 1950)",
+          "qty_t": 1000.0,
+          "rate_diff": 250,
+          "amount": 250000.0
+        },
+        {
+          "item": "Royalty on difference @14%",
+          "amount": 35000.0
+        },
+        {
+          "item": "DMF @30%",
+          "amount": 10500.0
+        },
+        {
+          "item": "NMET @2%",
+          "amount": 700.0
+        }
+      ],
+      "totals": {
+        "taxable_value_reduction": 296200.0,
+        "cgst": 26658.0,
+        "sgst": 26658.0,
+        "credit_note_total": 349516.0
+      },
+      "notes": "GCV 3950 kcal/kg falls in 3701-4000 = G12 (G11 = 4001-4300). STC/sizing/EFC unchanged (not grade-linked)."
+    },
+    {
+      "title": "Iron ore fines, auctioned merchant mine in Keonjhar to steel plant in Jharkhand (inter-state, TCS)",
+      "scale": "scale.large",
+      "state": "state.OD",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "irn": "yes",
+        "transit": "e-permit / transit pass from state mining portal per truck + EWB",
+        "lease": "auctioned lease (post-2015) - DMF 10%",
+        "buyer_sector": "steel (trader arm - no 27C)",
+        "place_of_supply": "state.JH"
+      },
+      "lines": [
+        {
+          "item": "Iron ore fines Fe 62% base, -10 mm",
+          "hsn": "2601",
+          "qty_wmt": 5000.0,
+          "moisture_pct": 8.0,
+          "qty_dmt": 4600.0,
+          "rate_per_dmt": 4800.0,
+          "amount": 22080000.0
+        },
+        {
+          "item": "Fe penalty: 0.5% below base x Rs 120 per 1% per DMT",
+          "amount": -276000.0
+        },
+        {
+          "item": "Royalty 15% of IBM ASP (illustrative ASP Rs 4,100/t x 5000 t)",
+          "amount": 3075000.0
+        },
+        {
+          "item": "DMF @10% of royalty",
+          "amount": 307500.0
+        },
+        {
+          "item": "NMET @2% of royalty",
+          "amount": 61500.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 25248000.0,
+        "igst_5": 1262400.0,
+        "invoice_value": 26510400.0,
+        "tcs_1pct": 265104.0,
+        "amount_receivable_rounded": 26775504
+      },
+      "notes": "Royalty base is IBM-published state ASP for the grade, not the invoice price (verify). Auction premium payable by the miner to the state is not charged as a line. Prices illustrative."
+    },
+    {
+      "title": "Kacha chitthi: tractor-trolley murram trips to a house plot (village, unregistered supplier)",
+      "scale": "scale.nano",
+      "state": "state.MP",
+      "header": {
+        "doc": "doc.estimate_kacha_bill",
+        "seller": "Tractor owner (unregistered, no GSTIN)",
+        "buyer": "Individual building a house",
+        "language": "Hindi, handwritten"
+      },
+      "lines": [
+        {
+          "item": "मुरम ट्रॉली (murram trolley ~3 cum)",
+          "qty_trips": 4,
+          "rate_per_trip": 900,
+          "amount": 3600,
+          "note": "includes loading + bhada within 5 km"
+        },
+        {
+          "item": "Rawanna / e-TP (royalty pass from quarry lessee)",
+          "qty": 4,
+          "rate": 180,
+          "amount": 720
+        }
+      ],
+      "totals": {
+        "total": 4320,
+        "received_cash": 3000,
+        "baaki": 1320
+      },
+      "notes": "No GST (below threshold). Royalty is paid by the quarry lessee through the state e-TP portal; small suppliers often bundle a per-trip pass cost into the rate - illegal mining risk if no pass. Pass fee figure illustrative."
+    },
+    {
+      "title": "Dhanbad coal trader truck lot to brick kiln in Bihar (FOR destination)",
+      "scale": "scale.micro",
+      "state": "state.JH",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "seller": "Proprietor coal trader, Dhanbad (regular GST, AATO < 5 cr, no e-invoice)",
+        "buyer": "Brick kiln, Gaya (registered)",
+        "place_of_supply": "state.BR",
+        "vehicle_no": "JH10xx1234",
+        "documents": "tax invoice + EWB + weighbridge slip + JIMMS transit e-challan (verify)"
+      },
+      "lines": [
+        {
+          "item": "Steam coal (e-auction purchase), ~G9",
+          "hsn": "2701",
+          "qty_t": 30.0,
+          "rate": 6500.0,
+          "amount": 195000.0
+        },
+        {
+          "item": "Freight to kiln site (FOR) Rs 950/t",
+          "amount": 28500.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 223500.0,
+        "igst_18": 40230.0,
+        "invoice_value": 263730.0,
+        "tcs_1pct": 2637.3,
+        "round_off": -0.3,
+        "grand_total": 266367
+      },
+      "notes": "Freight on FOR-destination sale is part of the composite supply - taxed at coal rate 18% (verify), not GTA 5%. Kiln is not a 'manufacturing declaration' case by default - TCS collected."
+    },
+    {
+      "title": "Quarry lessee selling building stone boulders by tonne with royalty (intra-state)",
+      "scale": "scale.small",
+      "state": "state.KA",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "seller": "Stone quarry lessee, partnership firm",
+        "buyer": "Crusher unit",
+        "permits": "mineral dispatch permit per load from state portal (verify name) + weighbridge slip",
+        "loads": "4 tipper loads x 30 t"
+      },
+      "lines": [
+        {
+          "item": "Building stone boulders",
+          "hsn": "2516",
+          "qty_t": 120.0,
+          "rate": 450.0,
+          "amount": 54000.0
+        },
+        {
+          "item": "Royalty (illustrative Rs 80/t)",
+          "amount": 9600.0
+        },
+        {
+          "item": "DMF @30% of royalty (illustrative)",
+          "amount": 2880.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 66480.0,
+        "cgst_2_5": 1662.0,
+        "sgst_2_5": 1662.0,
+        "round_off": 0.0,
+        "invoice_total": 69804
+      },
+      "notes": "Stone 5% (2516/2517 - verify granite/building-stone heading after GST 2.0). State royalty and DMF rates illustrative - verify KA minor mineral schedule."
+    }
+  ],
+  "edge_cases": [
+    "Coal bill dated before 22 Sep 2025 with 5% GST + Rs 400/t cess and its credit note issued after the change: the CN must reverse at the original rate and cess.",
+    "Buyer gives TCS manufacturing declaration mid-year: TCS stops prospectively; earlier collections stay.",
+    "E-auction coal lifted partly after DO validity: extension charges or forfeiture of EMD for unlifted quantity; forfeiture has no GST if not consideration (verify).",
+    "Grade slippage on rail supplies where loading-end and unloading-end samples disagree: referee sample decides; provisional invoice then CN/DN; royalty refund to buyer even though miner already paid royalty on declared grade.",
+    "Trader shows royalty/DMF on resale invoice copied from miner's bill - double counting risk; treat as part of price, not a fresh levy.",
+    "FOR-destination supply where freight is separately shown: still one composite supply at coal rate; if a separate GTA invoice exists, freight must not appear on the coal invoice too.",
+    "Minor mineral bought from unregistered tractor owner by a registered contractor: no RCM (not notified), but transit pass legality matters; cash payments >= Rs 2 L to one person barred.",
+    "Washery job work: customer's raw coal in, washed coal + middlings + rejects out; who owns rejects decides whether a sale invoice is needed for rejects.",
+    "Imported coal sold on high seas before BoE: high-sea sale exempt from GST (IGST paid at import by final buyer); domestic sale after clearance taxed again with ITC of import IGST.",
+    "Murram/earth dug from own land for own use vs sold: royalty still payable in most states once moved off-site; 'ordinary earth' exemptions for traditional potters/village use differ by state.",
+    "Iron ore royalty on IBM ASP for the month of dispatch while invoice is priced on the contract - royalty line will not equal 15% of invoice price; do not flag as error.",
+    "SCCL in Telangana vs CIL notified prices: different price lists and grade conventions; don't validate SCCL prices against CIL lists."
+  ],
+  "related_verticals": [
+    "vert.cement_building_materials",
+    "vert.steel_metals_scrap",
+    "vert.road_transport_gta",
+    "vert.rail_freight_multimodal",
+    "vert.construction_contracting_real_estate",
+    "vert.utilities_electricity_water_telecom",
+    "vert.import_export_trade",
+    "vert.equipment_rental_hire",
+    "vert.petroleum_fuel_gas"
+  ],
+  "sources_to_verify": [
+    "CBIC GST rate notifications of Sep 2025 (GST 2.0) for chapter 25/26/27 entries - coal 18% and cess removal",
+    "Coal India / subsidiary price notifications (notified prices, sizing, STC, EFC, RLS rates)",
+    "MMDR Act 1957 second schedule (royalty rates for coal 14%, iron ore 15% of ASP, bauxite, limestone)",
+    "Mines and Minerals (Contribution to DMF) Rules 2015 - 30% / 10%; NMET rules - 2%",
+    "Supreme Court judgment Mineral Area Development Authority v. SAIL (25 Jul 2024) and state cess laws thereafter (Jharkhand Mineral Bearing Lands Cess Act 2024)",
+    "Income-tax Act 2025 section 394 table (TCS on coal/lignite/iron ore 1%) and declaration form",
+    "IBM monthly average sale price publications; MCDR 2017 registration and returns",
+    "State minor mineral concession rules and portals (MahaKhanij, eKhanij MP, Khanij Online CG, i3MS OD, JIMMS JH, e-rawanna RJ, UP ISTP)",
+    "Coal Controller's Organisation grade declaration and GCV band notification",
+    "CBIC circular on liquidated damages / forfeiture of EMD (2022)",
+    "Customs export duty schedule for iron ore and pellets"
+  ]
+}

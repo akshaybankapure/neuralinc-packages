@@ -1,0 +1,4560 @@
+{
+  "id": "vert.industrial_machinery_spares",
+  "name": "Industrial machinery, capital goods, pumps/motors, spares & consumables",
+  "sector": "mixed",
+  "summary": "Machinery sale with installation & commissioning, erection-supervisor per diem, training, AMC/CMC, warranty and spares kit; imported machinery with customs pass-through, high-seas sales and EPCG deemed exports; pump/motor makers and dealers (Coimbatore, Rajkot); agri machinery & agri pumps at 5% with subsidy schemes; industrial spares counters (bearings, belts, seals, tools) priced list-less-discount in markets like Nagdevi Street, Lohar Chawl, Chandni Chowk, GB Road, Ranigunj; motor rewinding and pump-lowering by nano repairers; rental and used-machinery crossovers.",
+  "subsegments": [
+    {
+      "id": "vert.industrial_machinery_spares.capital_machinery_oem",
+      "name": "Capital machinery manufacturers (machine tools, packaging, process plant)",
+      "notes": "",
+      "billing_specifics": [
+        "quotation → PO → advance → PI → dispatch → I&C → retention",
+        "per-diem supervisors",
+        "spares kit",
+        "FOR/ex-works",
+        "IEEMA/index PV for electrical equipment"
+      ]
+    },
+    {
+      "id": "vert.industrial_machinery_spares.imported_machinery_trade",
+      "name": "Imported machinery traders, indent agents, high-seas sellers",
+      "notes": "",
+      "billing_specifics": [
+        "landed cost with BCD+SWS embedded",
+        "high-seas sale (no GST)",
+        "indent commission 18% (intermediary)",
+        "EPCG supplies"
+      ]
+    },
+    {
+      "id": "vert.industrial_machinery_spares.spares_consumables_counter",
+      "name": "Industrial spares & consumables distributors/retail counters",
+      "notes": "Bearings, belts, chains, seals, hydraulics, pneumatics, fasteners, abrasives, cutting/hand/power tools, welding consumables.",
+      "billing_specifics": [
+        "list price less discount chain",
+        "MRP on retail packs",
+        "cutting/crimping service",
+        "mechanic discounts",
+        "mostly 18%"
+      ]
+    },
+    {
+      "id": "vert.industrial_machinery_spares.pumps_motors",
+      "name": "Pumps & motors manufacturers and dealers",
+      "notes": "Coimbatore, Rajkot, Ahmedabad, Kolhapur.",
+      "billing_specifics": [
+        "HP-based price lists",
+        "agri pumps 5% (verify) vs others 18%",
+        "pump set with cable/panel (mixed supply)",
+        "BEE star / ISI"
+      ]
+    },
+    {
+      "id": "vert.industrial_machinery_spares.agri_machinery",
+      "name": "Agricultural machinery, implements, tractors-attachments, sprayers, micro-irrigation",
+      "notes": "",
+      "billing_specifics": [
+        "5% GST",
+        "subsidy via DBT (SMAM, CRM, state portals)",
+        "serial number of approved model",
+        "B2C farmers (unregistered)"
+      ]
+    },
+    {
+      "id": "vert.industrial_machinery_spares.compressors_dg_material_handling",
+      "name": "Compressors, DG sets, material-handling and lifting equipment",
+      "notes": "",
+      "billing_specifics": [
+        "18%",
+        "AMC/CMC with SLA",
+        "running-hours based service",
+        "rental crossover"
+      ]
+    },
+    {
+      "id": "vert.industrial_machinery_spares.repair_rewinding",
+      "name": "Machine repair, motor rewinding, pump repair/lowering",
+      "notes": "",
+      "billing_specifics": [
+        "labour per HP",
+        "copper by kg",
+        "old copper set-off",
+        "per-foot lowering",
+        "mostly nano/unregistered"
+      ]
+    },
+    {
+      "id": "vert.industrial_machinery_spares.used_machinery",
+      "name": "Second-hand / reconditioned machinery dealers",
+      "notes": "Mayapuri (Delhi), Alang-linked markets (Bhavnagar), Ludhiana.",
+      "billing_specifics": [
+        "margin scheme Rule 32(5)",
+        "sold as-is",
+        "no warranty"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.manufacturer",
+    "role.importer",
+    "role.distributor",
+    "role.dealer",
+    "role.retailer",
+    "role.repairer",
+    "role.service_provider",
+    "role.commission_agent",
+    "role.rental_provider",
+    "role.trader_stockist"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.walk_in_counter",
+    "chan.dealer_network",
+    "chan.institutional",
+    "chan.b2g_tender",
+    "chan.gem_portal",
+    "chan.import",
+    "chan.export",
+    "chan.exhibition_fair",
+    "chan.marketplace"
+  ],
+  "hsn_sac": [
+    {
+      "code": "84",
+      "description": "General machinery & mechanical appliances (machine tools 8456-8463, packaging 8422, compressors 8414, pumps for liquids 8413 non-agri, lifting 8425-8428)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8413",
+      "description": "Power-driven water pumps (centrifugal, submersible, deep-tubewell turbine, axial/mixed flow) and hand pumps",
+      "gst_rate_pct": 5,
+      "notes": "Moved from 12% under GST 2.0 — verify exact entry; other pumps (fuel, oil, chemical, vacuum) 18%.",
+      "confidence": "verify"
+    },
+    {
+      "code": "8432",
+      "description": "Agricultural/horticultural soil preparation machinery (ploughs, harrows, rotavators, seeders) and parts",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "8433",
+      "description": "Harvesting/threshing machinery (combine, thresher, chaff cutter) and parts",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "8436",
+      "description": "Other agri/poultry/bee-keeping machinery",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "8437",
+      "description": "Grain cleaning/sorting/milling machinery (atta chakki)",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "8424",
+      "description": "Sprinklers, drip irrigation, agri sprayers",
+      "gst_rate_pct": 5,
+      "notes": "Other 8424 (fire extinguishers, spray guns) 18%",
+      "confidence": "verify"
+    },
+    {
+      "code": "8701",
+      "description": "Agricultural tractors (excl. road tractors for semi-trailers > 1800 cc)",
+      "gst_rate_pct": 5,
+      "notes": "Tractor dealers mainly in vert.automobile_dealership_service",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8408",
+      "description": "Diesel engines (stationary / pump-set engines)",
+      "gst_rate_pct": 18,
+      "notes": "Fixed-speed diesel engines ≤ 15 HP may be 5% under GST 2.0 — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "8482",
+      "description": "Ball/roller bearings",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8483",
+      "description": "Transmission shafts, gears, pulleys, couplings",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "4010",
+      "description": "Conveyor/transmission belts of rubber (V-belts)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "4016",
+      "description": "Rubber oil seals, gaskets, O-rings",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7315",
+      "description": "Chains (roller chains)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7318",
+      "description": "Fasteners (bolts, nuts, screws)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8481",
+      "description": "Valves, taps, cocks",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8501",
+      "description": "Electric motors & generators",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8502",
+      "description": "DG sets",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8515",
+      "description": "Welding machines",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8467",
+      "description": "Power tools",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8201",
+      "description": "Agricultural hand tools (spades, shovels, sickles, axes)",
+      "gst_rate_pct": 0,
+      "notes": "Nil",
+      "confidence": "verify"
+    },
+    {
+      "code": "8202-8205",
+      "description": "Hand tools (saws, spanners, pliers, hammers)",
+      "gst_rate_pct": 18,
+      "notes": "Rate post GST 2.0 — verify (some hand tools were 12%).",
+      "confidence": "verify"
+    },
+    {
+      "code": "8207",
+      "description": "Interchangeable tools (drills, taps, inserts)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8509",
+      "description": "Wet grinders with stone grinder",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "8311",
+      "description": "Welding electrodes",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9987",
+      "description": "Maintenance, repair & installation services (998717 repair of industrial machinery, 998732 installation of industrial machinery)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997313",
+      "description": "Leasing/rental of machinery without operator",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9961",
+      "description": "Wholesale trade services on fee/commission (indent agents)",
+      "gst_rate_pct": 18,
+      "notes": "intermediary place of supply rules",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.per_piece",
+    "bm.contract_rate",
+    "bm.milestone",
+    "bm.subscription",
+    "bm.time_based",
+    "bm.mrp_based",
+    "bm.margin_scheme",
+    "bm.commission",
+    "bm.lease_rental",
+    "bm.barter_exchange",
+    "bm.length_based",
+    "bm.weight_based"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.industrial_machinery_spares.quotation_ref",
+      "name": "Quotation / offer reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "offer no",
+          "techno-commercial offer",
+          "quote ref",
+          "TCO"
+        ]
+      },
+      "examples": [
+        "Q/CNC/26-27/118 Rev2"
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.po_ref",
+      "name": "Customer PO / LOI reference",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "PO no",
+          "LOI",
+          "order ref",
+          "work order"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.delivery_terms",
+      "name": "Delivery / price basis",
+      "type": "enum",
+      "enum": [
+        "Ex-works",
+        "FOR dispatch station",
+        "FOR destination",
+        "FOR site (unloaded)",
+        "CIF",
+        "FOB",
+        "DAP",
+        "Door delivery"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "price basis",
+          "delivery basis",
+          "INCOTERM",
+          "FOR",
+          "ex-works"
+        ]
+      },
+      "validation": "Ex-works → freight/insurance extra (buyer); FOR destination → freight in price (part of taxable value)."
+    },
+    {
+      "id": "fld.industrial_machinery_spares.payment_terms",
+      "name": "Payment terms",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "terms",
+          "payment",
+          "advance %",
+          "balance against PI"
+        ]
+      },
+      "examples": [
+        "30% advance with PO, 60% against PI before dispatch, 10% after commissioning",
+        "45 days credit",
+        "LC at sight"
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.warranty_terms",
+      "name": "Warranty terms",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "guarantee",
+          "warranty period",
+          "guarantee period"
+        ]
+      },
+      "examples": [
+        "12 months from commissioning or 18 months from dispatch, whichever earlier"
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.site_address",
+      "name": "Installation site / ship-to address",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "site",
+          "ship to",
+          "consignee",
+          "delivery at"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.commissioning_date",
+      "name": "Commissioning / handover date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "I&C date",
+          "date of commissioning",
+          "handing over"
+        ]
+      },
+      "validation": "Starts warranty clock and releases retention/final payment."
+    },
+    {
+      "id": "fld.industrial_machinery_spares.bill_of_entry_no",
+      "name": "Bill of entry no. & date (imported machine)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "BOE",
+          "B/E no",
+          "bill of entry"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.epcg_authorisation",
+      "name": "EPCG authorisation no. (buyer)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EPCG licence",
+          "EPCG no"
+        ]
+      },
+      "validation": "Supplies to EPCG holder against authorisation are deemed exports (Notification 48/2017-CT)."
+    },
+    {
+      "id": "fld.industrial_machinery_spares.iec",
+      "name": "Importer-exporter code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IEC"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.end_use",
+      "name": "End use declaration",
+      "type": "enum",
+      "enum": [
+        "agricultural use",
+        "industrial use",
+        "domestic use",
+        "export",
+        "EPCG capital goods",
+        "resale"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "end use",
+          "purpose"
+        ]
+      },
+      "validation": "Agricultural-use declaration supports 5% rate for agri pumps/implements (verify requirement)."
+    },
+    {
+      "id": "fld.industrial_machinery_spares.buyer_category",
+      "name": "Buyer category",
+      "type": "enum",
+      "enum": [
+        "farmer (unregistered)",
+        "registered business",
+        "government / PSU",
+        "dealer",
+        "EOU/SEZ",
+        "overseas"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "customer type"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.subsidy_scheme",
+      "name": "Subsidy scheme reference (agri machinery)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SMAM",
+          "CRM scheme",
+          "iKhedut",
+          "MahaDBT",
+          "PM-KUSUM",
+          "subsidy sanction no"
+        ]
+      },
+      "examples": [
+        "SMAM/2026/PB/1182",
+        "iKhedut application no."
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.irn",
+      "name": "IRN / e-invoice",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IRN",
+          "Ack no"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.eway_bill_no",
+      "name": "E-way bill number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EWB"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.lr_no",
+      "name": "LR / docket number",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LR no",
+          "GR no",
+          "bilty",
+          "docket"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.salesman_counter",
+      "name": "Salesman / counter / mechanic reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "salesman",
+          "counter",
+          "mistri",
+          "mechanic name",
+          "ref by"
+        ]
+      },
+      "notes": "Spares counters track which mechanic/fitter brought the customer (mechanic commission/discount)."
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.industrial_machinery_spares.item_code",
+      "name": "Item / part code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "part no",
+          "item code",
+          "cat no",
+          "material no",
+          "P/N",
+          "OEM part no"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.description",
+      "name": "Description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "particulars",
+          "item",
+          "vigat"
+        ]
+      },
+      "examples": [
+        "Ball bearing 6205-2RS",
+        "V-belt B-52",
+        "Submersible pump 5 HP 15 stage"
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.brand_make",
+      "name": "Brand / make",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "make",
+          "brand",
+          "company"
+        ],
+        "hi_latn": [
+          "company",
+          "kampani"
+        ]
+      },
+      "examples": [
+        "SKF",
+        "FAG",
+        "NBC",
+        "Fenner",
+        "Kirloskar",
+        "CRI",
+        "Texmo",
+        "Bosch"
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.model_no",
+      "name": "Model number",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "model",
+          "type",
+          "series"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.serial_no",
+      "name": "Machine / motor serial number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Sr no",
+          "machine no",
+          "frame no",
+          "M/c Sl no"
+        ]
+      },
+      "validation": "Mandatory on capital-machinery invoices for warranty, EPCG installation certificate and asset register."
+    },
+    {
+      "id": "fld.industrial_machinery_spares.hsn",
+      "name": "HSN code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.qty",
+      "name": "Quantity",
+      "type": "quantity",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty",
+          "nos",
+          "nang"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.uqc",
+      "name": "Unit",
+      "type": "enum",
+      "enum": [
+        "NOS",
+        "PCS",
+        "SET",
+        "MTR",
+        "KGS",
+        "PAC",
+        "BOX",
+        "PRS",
+        "ROL",
+        "LTR"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "unit",
+          "UOM"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.list_price",
+      "name": "List price (manufacturer price list)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LP",
+          "list",
+          "price list rate",
+          "PL rate"
+        ]
+      },
+      "validation": "Distributor invoices: net_rate = list_price × Π(1 - disc_i)."
+    },
+    {
+      "id": "fld.industrial_machinery_spares.mrp",
+      "name": "MRP (packaged retail tools/spares)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MRP",
+          "M.R.P."
+        ]
+      },
+      "validation": "Selling price ≤ MRP (Legal Metrology)."
+    },
+    {
+      "id": "fld.industrial_machinery_spares.discount_chain",
+      "name": "Discount chain",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "disc",
+          "less",
+          "discount %",
+          "D1+D2"
+        ]
+      },
+      "examples": [
+        "40+5",
+        "38%",
+        "30+10+2"
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.net_rate",
+      "name": "Net rate",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "net",
+          "rate",
+          "bhav",
+          "net rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.taxable_value",
+      "name": "Taxable value",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "value"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "enum": [
+        "0",
+        "5",
+        "18",
+        "40"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "GST %"
+        ]
+      },
+      "validation": "18% general machinery & spares; 5% agri machinery/tractors/agri pumps (verify); 0 agri hand tools (8201)."
+    },
+    {
+      "id": "fld.industrial_machinery_spares.power_rating",
+      "name": "Power rating (HP / kW / kVA)",
+      "type": "quantity",
+      "unit": "unit.kw",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HP",
+          "kW",
+          "kVA",
+          "power",
+          "rating"
+        ]
+      },
+      "examples": [
+        "5 HP",
+        "3.7 kW",
+        "62.5 kVA"
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.voltage_phase",
+      "name": "Voltage / phase",
+      "type": "enum",
+      "enum": [
+        "1-phase 230V",
+        "3-phase 415V",
+        "DC",
+        "solar DC"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "phase",
+          "single phase",
+          "three phase"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.pump_head_flow",
+      "name": "Pump head / discharge",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "head",
+          "discharge",
+          "LPM",
+          "LPH",
+          "stages",
+          "delivery size"
+        ]
+      },
+      "examples": [
+        "head 90 m, 120 LPM, 15 stage"
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.efficiency_class",
+      "name": "Efficiency class / star rating",
+      "type": "enum",
+      "enum": [
+        "IE1",
+        "IE2",
+        "IE3",
+        "IE4",
+        "BEE 5 star",
+        "BEE 4 star",
+        "BEE 3 star"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "IE class",
+          "star rating",
+          "efficiency"
+        ]
+      },
+      "validation": "Agri pumps under state free-power/solar schemes often require BEE star-rated/ISI pumps (verify scheme)."
+    },
+    {
+      "id": "fld.industrial_machinery_spares.bis_isi_mark",
+      "name": "BIS / ISI licence (CM/L) number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ISI",
+          "CM/L no",
+          "BIS licence"
+        ]
+      },
+      "validation": "Certain pumps, motors, cables, welding items under BIS Quality Control Orders (verify current QCO list)."
+    },
+    {
+      "id": "fld.industrial_machinery_spares.bearing_designation",
+      "name": "Bearing designation / size",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bearing no",
+          "size",
+          "designation",
+          "ID×OD×W"
+        ]
+      },
+      "examples": [
+        "6205-2RS",
+        "22220 EK",
+        "UCP 205",
+        "30210"
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.belt_section_length",
+      "name": "Belt section & length",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "belt no",
+          "section",
+          "B-52",
+          "SPZ 1250"
+        ]
+      },
+      "examples": [
+        "B-52",
+        "C-120",
+        "SPA 1800",
+        "8M-1200 timing"
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.size_spec",
+      "name": "Size / specification",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "size",
+          "spec",
+          "dia",
+          "length"
+        ]
+      },
+      "examples": [
+        "M12×50 8.8",
+        "1/2\" BSP",
+        "10 sq mm 3-core"
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.length_m",
+      "name": "Length (cable/hose/pipe/chain)",
+      "type": "quantity",
+      "unit": "unit.metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mtr",
+          "metres",
+          "length",
+          "feet"
+        ]
+      },
+      "validation": "Submersible cable and column pipe often sold per metre/per foot with pump set."
+    },
+    {
+      "id": "fld.industrial_machinery_spares.country_of_origin",
+      "name": "Country of origin",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "origin",
+          "COO",
+          "made in"
+        ]
+      },
+      "validation": "Required on imported pre-packaged goods; signals customs pass-through.",
+      "examples": [
+        "India",
+        "China",
+        "Germany",
+        "Japan"
+      ]
+    },
+    {
+      "id": "fld.industrial_machinery_spares.warranty_months",
+      "name": "Warranty (months)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "warranty",
+          "guarantee"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.mfg_date_batch",
+      "name": "Manufacturing date / batch",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mfg date",
+          "batch",
+          "month/year of mfg"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.is_spare_kit",
+      "name": "Spares kit / commissioning spares flag",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "spares kit",
+          "2-year spares",
+          "mandatory spares"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.core_return",
+      "name": "Core / old unit returned (exchange basis)",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "exchange",
+          "core",
+          "old unit return",
+          "purana wapas"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.labour_hours",
+      "name": "Service labour hours",
+      "type": "quantity",
+      "unit": "unit.hour",
+      "required": false,
+      "aliases": {
+        "en": [
+          "man hours",
+          "labour hrs",
+          "engineer hours"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.per_diem_days",
+      "name": "Supervisor per-diem days",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "man-days",
+          "days",
+          "per diem days"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.motor_hp_for_rewinding",
+      "name": "Motor HP (rewinding job)",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HP",
+          "motor HP",
+          "ghoda"
+        ]
+      }
+    },
+    {
+      "id": "fld.industrial_machinery_spares.copper_wire_kg",
+      "name": "Copper winding wire used (kg)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "copper",
+          "winding wire",
+          "tamba",
+          "super enamelled wire"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.industrial_machinery_spares.machine_basic_price",
+      "name": "Machine basic price",
+      "kind": "base_value",
+      "description": "Price of the machine/equipment as per quotation (standard configuration), ex-works or FOR as stated.",
+      "aliases": {
+        "en": [
+          "basic price",
+          "machine price",
+          "ex-works price",
+          "unit price",
+          "basic value"
+        ],
+        "hi_latn": [
+          "machine ka daam",
+          "mool keemat"
+        ],
+        "gu_latn": [
+          "machine ni kimat"
+        ],
+        "ta_latn": [
+          "iyanthira vilai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "basic price",
+          "machine",
+          "ex-works",
+          "model",
+          "serial no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "formula": "qty * unit_price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "84xx",
+        "notes": "General machinery 18%. Agricultural machinery (HSN 8432/8433/8436/8437, sprinklers & drip 8424), tractors 8701 and water pumps for agriculture are at 5% under GST 2.0 — confirm exact heading/description match per Notification 09/2025-CTR schedule; general machinery 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.manufacturer",
+          "role.dealer",
+          "role.importer"
+        ]
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.optional_accessories",
+      "name": "Optional accessories / attachments",
+      "kind": "charge",
+      "description": "Add-ons beyond standard scope (tool turret, chip conveyor, bar feeder, stabiliser, extra dies, trolley).",
+      "aliases": {
+        "en": [
+          "optional accessories",
+          "attachments",
+          "add-ons",
+          "optional extras"
+        ],
+        "hi_latn": [
+          "extra saman",
+          "attachment"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "optional",
+          "accessories",
+          "attachment",
+          "add-on"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "Σ qty * price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If supplied with the machine as a composite supply, follows the machine rate; separately priced items with their own HSN may be taxed at their own rate (mixed supply rule — highest rate if single price).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.spares_kit",
+      "name": "Commissioning / recommended spares kit",
+      "kind": "charge",
+      "description": "Mandatory or 2-year operational spares supplied with the machine (seals, filters, belts, fuses, inserts).",
+      "aliases": {
+        "en": [
+          "spares kit",
+          "commissioning spares",
+          "recommended spares",
+          "2 years spares",
+          "mandatory spares"
+        ],
+        "hi_latn": [
+          "spare kit",
+          "kalpurje kit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "spares kit",
+          "commissioning spares",
+          "recommended spares",
+          "mandatory spares"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "kit price or Σ part qty * price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.installation_commissioning",
+      "name": "Installation, erection & commissioning charges",
+      "kind": "charge",
+      "description": "Labour/engineering to install, level, align, connect and trial-run the machine at site.",
+      "aliases": {
+        "en": [
+          "I&C",
+          "installation and commissioning",
+          "E&C",
+          "erection & commissioning",
+          "installation charges"
+        ],
+        "hi_latn": [
+          "fitting charges",
+          "lagane ka kharcha",
+          "installation"
+        ],
+        "gu_latn": [
+          "fitting kharch"
+        ],
+        "ta_latn": [
+          "porutthum kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "installation",
+          "commissioning",
+          "erection",
+          "I&C",
+          "E&C"
+        ],
+        "regex": [
+          "(?i)\\b(I\\s*&\\s*C|E\\s*&\\s*C)\\b",
+          "(?i)erection|commissioning"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base",
+          "calc.per_time"
+        ],
+        "formula": "lump sum | machine_value * pct | man-days * rate",
+        "typical_range": {
+          "pct_of_machine_value": [
+            1,
+            5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9987",
+        "notes": "If bundled in the same contract and price with the machine → composite supply, rate of machine (principal supply). If machine becomes part of immovable structure (embedded on foundation as part of plant) → works contract 18%. Separate installation contract: SAC 9987 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.manufacturer",
+          "role.dealer",
+          "role.service_provider"
+        ]
+      },
+      "edge_cases": [
+        "Agri machinery at 5% with separately priced installation at 18% — composite vs separate decides the rate (verify)."
+      ]
+    },
+    {
+      "id": "chg.industrial_machinery_spares.erection_supervisor_per_diem",
+      "name": "Erection / commissioning supervisor per diem",
+      "kind": "charge",
+      "description": "Supplier's engineer supervises customer's erection crew; billed per man-day (incl. travel days) plus travel/lodging.",
+      "aliases": {
+        "en": [
+          "per diem",
+          "supervision charges",
+          "engineer charges per day",
+          "service engineer per day",
+          "man-day charges"
+        ],
+        "hi_latn": [
+          "engineer ka per day",
+          "roz ka"
+        ],
+        "ta_latn": [
+          "naal kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per diem",
+          "man-day",
+          "supervision",
+          "engineer charges",
+          "per day"
+        ],
+        "regex": [
+          "(?i)per\\s*diem",
+          "(?i)man[\\s-]*days?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "man_days (incl. travel days, Sundays) * per_diem_rate",
+        "basis": "fld.industrial_machinery_spares.per_diem_days",
+        "typical_range": {
+          "INR_per_day_domestic_engineer": [
+            3000,
+            15000
+          ],
+          "USD_per_day_foreign_engineer": [
+            600,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9987",
+        "notes": "Foreign supplier's engineer billed from abroad → import of service, RCM by Indian recipient (IGST 18%).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.engineer_travel_lodging",
+      "name": "Engineer travel, boarding & lodging recovery",
+      "kind": "reimbursement",
+      "description": "Air/rail fare, local conveyance, hotel and food of service engineer recovered at actuals or fixed per day.",
+      "aliases": {
+        "en": [
+          "TA/DA",
+          "travel & lodging",
+          "boarding & lodging",
+          "to & fro fare",
+          "conveyance"
+        ],
+        "hi_latn": [
+          "kiraya bhada",
+          "aane jaane ka kharcha",
+          "TA DA"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "travel",
+          "lodging",
+          "boarding",
+          "TA/DA",
+          "to & fro",
+          "conveyance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_time"
+        ],
+        "formula": "actual tickets + hotel + DA * days",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Not pure-agent (supplier procures travel for its own employee) → part of value of service, taxed at 18% (sec 15(2)(c)).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.training_charges",
+      "name": "Operator / maintenance training",
+      "kind": "charge",
+      "description": "Training of customer operators/maintenance staff at site or supplier works; per day or lump sum.",
+      "aliases": {
+        "en": [
+          "training charges",
+          "operator training",
+          "maintenance training"
+        ],
+        "hi_latn": [
+          "training",
+          "sikhane ka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "training",
+          "operator training"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "days * rate | lump sum",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "9992",
+        "notes": "Bundled training follows machine; standalone commercial training 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.factory_acceptance_test",
+      "name": "FAT / inspection at works / TPI",
+      "kind": "charge",
+      "description": "Factory acceptance test, customer/TPI inspection at supplier works, test certificates, run-off trials with customer material.",
+      "aliases": {
+        "en": [
+          "FAT",
+          "factory acceptance test",
+          "run-off",
+          "TPI",
+          "inspection charges",
+          "prove-out"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "FAT",
+          "run-off",
+          "TPI",
+          "inspection",
+          "prove out"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.actuals"
+        ],
+        "formula": "lump sum or actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.seaworthy_packing",
+      "name": "Packing (seaworthy / wooden case / shrink wrap)",
+      "kind": "charge",
+      "description": "Wooden crate, VCI, skid, shrink-wrap; often % of machine value.",
+      "aliases": {
+        "en": [
+          "packing",
+          "seaworthy packing",
+          "wooden case",
+          "crating",
+          "P&F"
+        ],
+        "hi_latn": [
+          "packing",
+          "peti packing",
+          "lakdi ki peti"
+        ],
+        "gu_latn": [
+          "packing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "packing",
+          "seaworthy",
+          "wooden case",
+          "crate",
+          "P&F"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "machine_value * pct | per crate",
+        "typical_range": {
+          "pct": [
+            0.5,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of value (sec 15(2)(c)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.freight_to_site",
+      "name": "Freight / transport to site (FOR)",
+      "kind": "charge",
+      "description": "Road freight (trailer/ODC for large machines) to customer site when supplier arranges.",
+      "aliases": {
+        "en": [
+          "freight",
+          "transportation",
+          "cartage",
+          "trailer charges",
+          "ODC freight"
+        ],
+        "hi_latn": [
+          "bhada",
+          "gaadi bhada",
+          "transport"
+        ],
+        "gu_latn": [
+          "bhadu"
+        ],
+        "mr_latn": [
+          "bhade"
+        ],
+        "ta_latn": [
+          "vandi vaadagai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "freight",
+          "transport",
+          "cartage",
+          "trailer",
+          "ODC",
+          "bhada"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.actuals",
+          "calc.per_trip"
+        ],
+        "formula": "actual GTA bill (+handling %) or quoted lump sum",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Freight charged by the seller on the invoice is part of the composite supply of goods → rate of goods (not 5%/18% GTA).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.crane_unloading_site",
+      "name": "Crane / hydra unloading & shifting at site",
+      "kind": "charge",
+      "description": "Hydra/crane hire, rigging, skates to unload and place the machine on foundation.",
+      "aliases": {
+        "en": [
+          "crane charges",
+          "hydra charges",
+          "unloading",
+          "rigging",
+          "shifting charges"
+        ],
+        "hi_latn": [
+          "crane ka kharcha",
+          "hydra",
+          "utarai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "crane",
+          "hydra",
+          "unloading",
+          "rigging",
+          "shifting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_time"
+        ],
+        "formula": "crane hours * rate or actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Often in customer scope; if supplier recovers, it is part of value of supply.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.foundation_civil_work",
+      "name": "Foundation / civil work",
+      "kind": "charge",
+      "description": "Machine foundation, grouting, anchor bolts; usually customer scope; when supplier does it, it is a works contract.",
+      "aliases": {
+        "en": [
+          "foundation",
+          "civil work",
+          "grouting",
+          "anchor bolts"
+        ],
+        "hi_latn": [
+          "neev",
+          "foundation ka kaam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "foundation",
+          "civil",
+          "grouting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_volume"
+        ],
+        "formula": "lump sum | cum * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9954",
+        "notes": "Works contract (immovable property) 18%; ITC blocked for the customer if it results in immovable property except plant & machinery (sec 17(5)(c)/(d)) — foundation for P&M is part of P&M (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.advance_with_po",
+      "name": "Advance with order",
+      "kind": "advance",
+      "description": "Advance (typically 10–40%) received with PO; adjusted in final invoice after tax.",
+      "aliases": {
+        "en": [
+          "advance",
+          "booking amount",
+          "advance with PO",
+          "mobilisation advance"
+        ],
+        "hi_latn": [
+          "advance",
+          "bayana",
+          "peshgi"
+        ],
+        "gu_latn": [
+          "ugharani",
+          "advance"
+        ],
+        "mr_latn": [
+          "agau"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "less advance",
+          "advance received",
+          "bayana"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "order_value * advance_pct; shown as \"Less: advance received vide receipt RV-xx\" after GST total",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "No GST on advances for goods (Notification 66/2017-CT — verify continuing); advance for services (I&C, AMC) attracts GST at receipt — receipt voucher.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.balance_against_pi",
+      "name": "Balance payment against proforma invoice",
+      "kind": "payment",
+      "description": "Balance before dispatch against proforma invoice; tax invoice raised at dispatch.",
+      "aliases": {
+        "en": [
+          "balance against PI",
+          "against proforma",
+          "before dispatch"
+        ],
+        "hi_latn": [
+          "baki dispatch se pehle"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "against PI",
+          "proforma",
+          "before dispatch"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "order_value_incl_gst - advance - retention",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.retention_post_commissioning",
+      "name": "Retention till commissioning / performance",
+      "kind": "deduction",
+      "description": "5–10% held by buyer until successful commissioning/PG test; GST is payable on full invoice value at supply.",
+      "aliases": {
+        "en": [
+          "retention",
+          "balance after commissioning",
+          "performance retention",
+          "10% after I&C"
+        ],
+        "hi_latn": [
+          "roka hua paisa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "retention",
+          "after commissioning",
+          "PG test"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "invoice_value * retention_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Retention is a payment-side deduction; tax already on full value.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.price_variation_ieema",
+      "name": "Price variation (IEEMA / index formula)",
+      "kind": "adjustment",
+      "description": "Electrical machinery (motors, transformers, switchgear) and heavy equipment priced with IEEMA PV clause: copper, steel, insulation, labour indices between base and delivery dates.",
+      "aliases": {
+        "en": [
+          "PV",
+          "price variation",
+          "IEEMA PVC",
+          "escalation",
+          "price variation clause"
+        ],
+        "hi_latn": [
+          "bhav badhot"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "IEEMA",
+          "price variation",
+          "PV",
+          "PVC",
+          "escalation"
+        ],
+        "regex": [
+          "(?i)\\bIEEMA\\b",
+          "(?i)price\\s*variation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "P = P0/100 × (a + b×C/C0 + c×S/S0 + d×I/I0 + e×W/W0) − P0 ; ceiling ±x%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Upward PV by supplementary invoice/debit note (sec 34); downward by credit note.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.list_less_discount",
+      "name": "List-price discount (distributor chain)",
+      "kind": "discount",
+      "description": "Industrial spares are sold at manufacturer list price less a discount chain (e.g. bearings LP less 38%; belts LP less 40+5).",
+      "aliases": {
+        "en": [
+          "less",
+          "discount on list",
+          "LP less",
+          "trade discount",
+          "D1+D2"
+        ],
+        "hi_latn": [
+          "kat",
+          "katoti",
+          "kam",
+          "less"
+        ],
+        "gu_latn": [
+          "vatav",
+          "ochha"
+        ],
+        "mr_latn": [
+          "sut",
+          "kami"
+        ],
+        "ta_latn": [
+          "thallupadi",
+          "kazhivu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "less",
+          "disc",
+          "LP less",
+          "%off",
+          "+5"
+        ],
+        "regex": [
+          "(?i)\\bless\\s*\\d+(\\.\\d+)?\\s*%",
+          "(?i)\\b\\d{1,2}\\s*\\+\\s*\\d{1,2}(\\s*\\+\\s*\\d{1,2})?\\s*%?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "net = LP × (1 - d1/100) × (1 - d2/100) ...",
+        "basis": "fld.industrial_machinery_spares.list_price",
+        "typical_range": {
+          "pct_bearings_authorised": [
+            25,
+            50
+          ],
+          "pct_belts": [
+            30,
+            50
+          ],
+          "pct_cutting_tools": [
+            10,
+            35
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Discount shown on invoice at time of supply reduces taxable value (sec 15(3)(a)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.distributor",
+          "role.dealer",
+          "role.retailer"
+        ]
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.mechanic_discount",
+      "name": "Mechanic / fitter discount or commission",
+      "kind": "discount",
+      "description": "Extra discount to fitters/mistris/contractors bringing customers; sometimes paid as cash commission off-invoice.",
+      "aliases": {
+        "en": [
+          "mechanic discount",
+          "fitter discount",
+          "mistri commission"
+        ],
+        "hi_latn": [
+          "mistri ka kamishan",
+          "mistri discount",
+          "fitter ka hissa"
+        ],
+        "ta_latn": [
+          "mechanic commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mechanic",
+          "mistri",
+          "fitter"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.flat"
+        ],
+        "formula": "line * pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Off-invoice commission to mechanic is outside the invoice; if mechanic is registered, it is a commission service (18%) to the shop (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.cash_counter_discount",
+      "name": "Cash / counter discount",
+      "kind": "discount",
+      "description": "Additional % for immediate cash/UPI payment at counter or within 7 days.",
+      "aliases": {
+        "en": [
+          "CD",
+          "cash discount",
+          "counter discount"
+        ],
+        "hi_latn": [
+          "nagad chhoot",
+          "cash kat"
+        ],
+        "gu_latn": [
+          "rokad vatav"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CD",
+          "cash discount",
+          "nagad"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "subtotal * cd_pct",
+        "typical_range": {
+          "pct": [
+            1,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "On-invoice CD reduces taxable value; post-sale CD needs credit note with GST reversal (sec 15(3)(b)) or financial credit note without GST.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.cutting_crimping_charges",
+      "name": "Cutting / crimping / assembly charges (belts, hoses, chains, cables)",
+      "kind": "charge",
+      "description": "Counter service: hydraulic hose crimping with fittings, cutting conveyor belt/chain/cable to length, belt jointing.",
+      "aliases": {
+        "en": [
+          "crimping charges",
+          "hose assembly",
+          "cutting charges",
+          "belt jointing",
+          "vulcanizing"
+        ],
+        "hi_latn": [
+          "katai",
+          "crimping",
+          "joint karai"
+        ],
+        "ta_latn": [
+          "vettu kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "crimping",
+          "hose assembly",
+          "jointing",
+          "vulcanising",
+          "cutting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "assemblies * rate",
+        "typical_range": {
+          "INR_per_hose_crimp": [
+            40,
+            250
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of supply of goods when done on goods sold.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.bearing_fitting_charges",
+      "name": "Bearing fitting / induction heating / pressing",
+      "kind": "charge",
+      "description": "Fitting bearings on shafts, heating, pulling old bearings (pullers) at counter or site.",
+      "aliases": {
+        "en": [
+          "fitting charges",
+          "bearing fitting",
+          "pressing charges"
+        ],
+        "hi_latn": [
+          "fitting",
+          "bearing chadhana",
+          "nikalai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fitting",
+          "pressing",
+          "puller"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "per bearing",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.borewell_lowering",
+      "name": "Borewell pump lowering / lifting charges",
+      "kind": "charge",
+      "description": "Lowering (installing) or pulling out a submersible pump set from a borewell, per foot or per job, with tripod/chain pulley or crane.",
+      "aliases": {
+        "en": [
+          "lowering charges",
+          "pump fitting in borewell",
+          "pump lifting",
+          "pulling charges"
+        ],
+        "hi_latn": [
+          "pump utarna",
+          "motor utarai",
+          "pump nikalna",
+          "bore me dalna"
+        ],
+        "te_latn": [
+          "motor dimpudu"
+        ],
+        "kn_latn": [
+          "motor iliyuvudu"
+        ],
+        "ta_latn": [
+          "motor irakkam"
+        ],
+        "mr_latn": [
+          "pump sodane",
+          "pump kadhane"
+        ],
+        "gu_latn": [
+          "motor utarvani"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lowering",
+          "lifting",
+          "borewell",
+          "submersible fitting",
+          "per feet"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length",
+          "calc.flat"
+        ],
+        "formula": "depth_ft * rate_per_ft  | lump sum per job",
+        "typical_range": {
+          "INR_per_ft": [
+            5,
+            20
+          ],
+          "INR_per_job": [
+            1500,
+            8000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9987",
+        "notes": "Separate installation service 18%; if part of pump-set sale price → follows pump (composite). Mostly informal/cash.",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.motor_rewinding",
+      "name": "Motor / pump rewinding charges",
+      "kind": "charge",
+      "description": "Rewinding burnt motor/submersible windings — labour per HP plus copper wire by weight, varnish, bearings extra.",
+      "aliases": {
+        "en": [
+          "rewinding charges",
+          "winding charges",
+          "motor repair"
+        ],
+        "hi": [
+          "वाइंडिंग"
+        ],
+        "hi_latn": [
+          "winding",
+          "bandhai",
+          "motor bandhwana",
+          "rewinding"
+        ],
+        "ta_latn": [
+          "winding kooli",
+          "motor bind"
+        ],
+        "te_latn": [
+          "motor winding"
+        ],
+        "gu_latn": [
+          "vinding"
+        ],
+        "mr_latn": [
+          "winding"
+        ],
+        "bn_latn": [
+          "winding"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rewinding",
+          "winding",
+          "per HP",
+          "copper wire",
+          "varnish"
+        ],
+        "regex": [
+          "(?i)re-?winding",
+          "(?i)per\\s*h\\.?p\\.?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "HP * labour_rate_per_HP + copper_kg * copper_rate + varnish + bearings",
+        "basis": "fld.industrial_machinery_spares.motor_hp_for_rewinding",
+        "typical_range": {
+          "INR_per_HP_labour_small_motor": [
+            300,
+            900
+          ],
+          "INR_per_kg_copper_wire": [
+            900,
+            1300
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9987",
+        "notes": "Repair service SAC 9987 18%; parts used in repair supplied as part of composite repair service, or invoiced separately at goods rate.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.repairer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ]
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.service_labour",
+      "name": "Service / repair labour (workshop or site)",
+      "kind": "charge",
+      "description": "Breakdown repair labour per hour/visit/job for machines, compressors, DG sets, pumps.",
+      "aliases": {
+        "en": [
+          "service charges",
+          "labour charges",
+          "repair charges",
+          "visit charges"
+        ],
+        "hi_latn": [
+          "majduri",
+          "mistri charges",
+          "repairing"
+        ],
+        "ta_latn": [
+          "service kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "service charges",
+          "labour",
+          "repair",
+          "visit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "hours * rate | per job",
+        "typical_range": {
+          "INR_per_hour_service_engineer": [
+            500,
+            2500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998717",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.repairer",
+          "role.service_provider"
+        ]
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.breakdown_visit_charge",
+      "name": "Breakdown call / visit charge",
+      "kind": "charge",
+      "description": "Fixed call-out fee for non-AMC customers, plus travel per km beyond city limits.",
+      "aliases": {
+        "en": [
+          "visit charges",
+          "call charges",
+          "inspection visit"
+        ],
+        "hi_latn": [
+          "aane ka charge",
+          "visit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "visit charge",
+          "call charge",
+          "call-out"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_distance"
+        ],
+        "formula": "flat + km * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.cmc_comprehensive",
+      "name": "Comprehensive maintenance contract (CMC)",
+      "kind": "charge",
+      "description": "Labour + parts (excluding consumables/wear parts) covered for a period; vs AMC (labour/visits only).",
+      "aliases": {
+        "en": [
+          "CMC",
+          "comprehensive AMC",
+          "labour + spares contract"
+        ],
+        "hi_latn": [
+          "saal bhar ka contract"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CMC",
+          "comprehensive maintenance"
+        ],
+        "regex": [
+          "(?i)\\bCMC\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "annual fee (often 6–12% of machine value) / quarterly advance billing",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998717",
+        "notes": "Parts replaced under CMC are part of composite service — no separate invoice; GST on CMC fee at 18% when billed/received.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.warranty_replacement",
+      "name": "Free warranty replacement of parts",
+      "kind": "informational",
+      "description": "Parts/units replaced free under manufacturer warranty — sent on delivery challan; no consideration.",
+      "aliases": {
+        "en": [
+          "warranty replacement",
+          "FOC replacement",
+          "guarantee replacement"
+        ],
+        "hi_latn": [
+          "guarantee mein badla",
+          "free badli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "warranty replacement",
+          "FOC",
+          "under warranty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "zero value; challan",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "CBIC Circular 195/07/2023-GST: no GST on warranty replacement parts/repair where cost is included in original price; no ITC reversal by manufacturer (verify). Dealer replacing from own stock and claiming from OEM — credit note/invoice route per circular.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.extended_warranty_machine",
+      "name": "Extended warranty (machine)",
+      "kind": "charge",
+      "description": "Warranty beyond standard period sold at time of sale or later.",
+      "aliases": {
+        "en": [
+          "extended warranty",
+          "EW"
+        ],
+        "hi_latn": [
+          "extra guarantee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "extended warranty",
+          "EW"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "machine_value * pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Sold with machine in same invoice: can be composite (follows machine); sold later/separately by third party: service 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.old_machine_exchange",
+      "name": "Old machine / pump / motor exchange (buyback)",
+      "kind": "adjustment",
+      "description": "Value allowed for customer's old unit against new purchase; scrap motors/pumps valued by copper weight.",
+      "aliases": {
+        "en": [
+          "exchange",
+          "buyback",
+          "old against new",
+          "scrap value of old motor"
+        ],
+        "hi_latn": [
+          "purana dekar naya",
+          "exchange",
+          "purani motor"
+        ],
+        "gu_latn": [
+          "juna sathe navu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "exchange",
+          "buyback",
+          "old motor",
+          "old pump"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight"
+        ],
+        "formula": "agreed exchange value | old_motor_kg * scrap_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Barter: GST on new item on full transaction value (incl. exchange value) — exchange value is not a discount reducing taxable value (sec 15 / valuation rules: open market value); customer unregistered → no tax on old unit.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.core_charge_reman",
+      "name": "Core charge (remanufactured / exchange units)",
+      "kind": "deposit",
+      "description": "Reman hydraulic pumps, turbochargers, starters, alternators sold on exchange: price + refundable core deposit if old core not returned.",
+      "aliases": {
+        "en": [
+          "core charge",
+          "core deposit",
+          "surcharge for core",
+          "exchange unit"
+        ],
+        "hi_latn": [
+          "purana part jama"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "core charge",
+          "core deposit",
+          "reman",
+          "exchange unit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "core_deposit refunded on return of acceptable core",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Core charge collected at sale is part of value; refund via credit note (verify practice).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.customs_duty_passthrough",
+      "name": "Customs duty recovery on imported machine",
+      "kind": "charge",
+      "description": "Importer-reseller or indent agent recovering BCD + SWS (+ AIDC/ADD) paid; on resale invoice duty is embedded in price, not shown as tax.",
+      "aliases": {
+        "en": [
+          "customs duty",
+          "duty charges",
+          "BCD recovery",
+          "clearance duty",
+          "landed cost"
+        ],
+        "hi_latn": [
+          "custom duty",
+          "duty ka kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "customs duty",
+          "BCD",
+          "SWS",
+          "duty",
+          "landed cost",
+          "bill of entry"
+        ],
+        "regex": [
+          "(?i)\\b(BCD|SWS|AIDC)\\b",
+          "(?i)customs?\\s*duty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "BCD = AV × bcd%; SWS = BCD × 10%; IGST_import = (AV + BCD + SWS) × 18%  (AV = CIF + landing as per valuation rules)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "On domestic resale, BCD+SWS form part of cost/price and the full price attracts GST; import IGST is ITC. Typical BCD on machinery 7.5% (varies by heading/concession — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.importer",
+          "role.dealer"
+        ]
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.clearing_forwarding_cha",
+      "name": "Clearing & forwarding / CHA charges recovered",
+      "kind": "charge",
+      "description": "CHA agency, port/CFS, DO, shipping line charges recovered by importer from buyer.",
+      "aliases": {
+        "en": [
+          "CHA charges",
+          "clearing charges",
+          "C&F charges",
+          "port charges",
+          "DO charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CHA",
+          "clearing",
+          "CFS",
+          "port charges",
+          "DO"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actuals as per CHA bills",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Recovered as part of sale price → part of value; pure-agent treatment only if conditions of Rule 33 met (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.high_sea_sale",
+      "name": "High-seas sale (before customs clearance)",
+      "kind": "informational",
+      "description": "Importer sells goods while in transit/before filing bill of entry by endorsing documents; buyer files BOE and pays customs duty incl. IGST.",
+      "aliases": {
+        "en": [
+          "high sea sale",
+          "HSS",
+          "high seas agreement"
+        ],
+        "hi_latn": [
+          "high sea sale"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "high sea sale",
+          "HSS",
+          "high seas"
+        ],
+        "regex": [
+          "(?i)high[\\s-]*seas?\\s*sale"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "HSS value = CIF + HSS premium (typically ≤2%)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Schedule III para 8(b): supply of goods by transfer of documents before clearance for home consumption — neither goods nor services; IGST collected once at customs on value incl. premium.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.indent_commission",
+      "name": "Indent / agency commission from foreign principal",
+      "kind": "charge",
+      "description": "Indian agent of foreign machine maker earns commission (% of FOB) on orders booked directly between Indian buyer and foreign supplier.",
+      "aliases": {
+        "en": [
+          "indent commission",
+          "agency commission",
+          "sales commission"
+        ],
+        "hi_latn": [
+          "commission",
+          "dalali"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "indent",
+          "commission",
+          "agency"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "FOB_value * commission_pct",
+        "typical_range": {
+          "pct": [
+            2,
+            10
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9961",
+        "notes": "Intermediary service — place of supply is location of supplier (sec 13(8)(b) IGST), so taxable in India at 18% (verify current position/litigation). TDS 194H on commission paid by Indian payers.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.commission_agent"
+        ]
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.epcg_deemed_export",
+      "name": "Supply to EPCG holder (deemed export)",
+      "kind": "informational",
+      "description": "Domestic capital goods supplied against buyer's EPCG authorisation; supplier/recipient claims GST refund; buyer gets EO reduction for indigenous sourcing.",
+      "aliases": {
+        "en": [
+          "EPCG supply",
+          "deemed export",
+          "against EPCG licence"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "EPCG",
+          "deemed export",
+          "authorisation no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "normal tax invoice + EPCG authorisation no.; refund claim",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Notification 48/2017-CT deemed exports. EPCG: zero customs duty on import; export obligation 6× duty saved within 6 years; EO for indigenous sourcing reduced (25% less) — verify FTP 2023 paras.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.agri_subsidy_dbt",
+      "name": "Agricultural machinery subsidy (SMAM / state schemes)",
+      "kind": "informational",
+      "description": "Subsidy (40–80%) on farm machinery/solar pumps; invoice at full price to farmer, subsidy credited to farmer via DBT; some schemes pay dealer directly after verification.",
+      "aliases": {
+        "en": [
+          "subsidy",
+          "anudan",
+          "SMAM subsidy",
+          "CRM subsidy"
+        ],
+        "hi": [
+          "अनुदान"
+        ],
+        "hi_latn": [
+          "anudan",
+          "subsidy",
+          "sarkari chhoot"
+        ],
+        "pa_latn": [
+          "sabsidi"
+        ],
+        "mr_latn": [
+          "anudan"
+        ],
+        "gu_latn": [
+          "sahay"
+        ],
+        "ta_latn": [
+          "maaniyam"
+        ],
+        "te_latn": [
+          "rayiti"
+        ],
+        "kn_latn": [
+          "sahayadhana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "subsidy",
+          "anudan",
+          "SMAM",
+          "DBT",
+          "CRM",
+          "KUSUM"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "subsidy = min(pct * invoice_value, cap)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Sec 15(2)(e) adds subsidies directly linked to price to the value EXCEPT subsidies given by Central/State Govt; so GST is on the invoice price (full price of the machine) and the govt subsidy neither adds to nor reduces it, even if part is paid by govt directly (verify scheme flow).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.dealer"
+        ]
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.machine_hire",
+      "name": "Machine hire / rental (crossover)",
+      "kind": "charge",
+      "description": "Dealers rent compressors, DG sets, welding machines, pumps per day/month (see vert.equipment_rental_hire).",
+      "aliases": {
+        "en": [
+          "hire charges",
+          "rental",
+          "kiraya"
+        ],
+        "hi_latn": [
+          "kiraya",
+          "bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hire",
+          "rental",
+          "per day",
+          "per month"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "days * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997313",
+        "notes": "Leasing/rental of machinery without operator 18%; TDS 194I 2% (it_2025 393 — verify sl. no.).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.rental_provider"
+        ]
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.used_machinery_margin",
+      "name": "Used / second-hand machinery — margin scheme",
+      "kind": "base_value",
+      "description": "Second-hand machinery dealers (Mayapuri/ Alang-type markets) who did not take ITC on purchase pay GST only on margin.",
+      "aliases": {
+        "en": [
+          "old machine",
+          "used machinery",
+          "second hand machine",
+          "reconditioned machine"
+        ],
+        "hi_latn": [
+          "purani machine",
+          "second hand",
+          "kabadi machine"
+        ],
+        "gu_latn": [
+          "juni machine"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "second hand",
+          "used machine",
+          "reconditioned",
+          "old machine"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "taxable = selling_price - purchase_price (if negative, ignored); GST at machine rate on margin",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Rule 32(5) CGST Rules. A manufacturer selling its own used capital goods instead pays the higher of tax on transaction value or ITC taken less 5% per quarter (sec 18(6)/Rule 44(6)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.dealer",
+          "role.trader_stockist"
+        ]
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.calibration_charges",
+      "name": "Calibration / testing of instruments & gauges",
+      "kind": "charge",
+      "description": "NABL calibration of gauges, pressure gauges, torque wrenches sold or serviced.",
+      "aliases": {
+        "en": [
+          "calibration",
+          "NABL calibration",
+          "test certificate charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "calibration",
+          "NABL"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "instruments * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998346",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.documentation_drawings",
+      "name": "Manuals / drawings / documentation charges",
+      "kind": "charge",
+      "description": "Extra sets of manuals, as-built drawings, CE/IBR/PESO documentation for statutory approvals.",
+      "aliases": {
+        "en": [
+          "documentation",
+          "drawings",
+          "manual charges",
+          "IBR documentation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "documentation",
+          "drawings",
+          "manuals",
+          "IBR"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "lump sum",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.statutory_approval_fees",
+      "name": "Statutory inspection / approval fees (IBR, PESO, lifts) recovered",
+      "kind": "reimbursement",
+      "description": "Boiler (IBR) inspection, PESO approval for air receivers/pressure vessels, lift licence fees paid on customer's behalf.",
+      "aliases": {
+        "en": [
+          "IBR fees",
+          "PESO fees",
+          "inspection fees",
+          "govt fees"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "IBR",
+          "PESO",
+          "inspection fee",
+          "govt fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual challan amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Excluded from value only if pure-agent conditions (Rule 33) are met (fee is customer's liability, paid in its name, shown separately at actuals).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.tds_194q_purchase",
+      "name": "TDS on purchase of goods (buyer side)",
+      "kind": "tax_withholding",
+      "description": "Large buyers (turnover > ₹10 cr) deduct 0.1% on purchases from a seller above ₹50 L in the year.",
+      "aliases": {
+        "en": [
+          "TDS 194Q",
+          "TDS on purchase",
+          "393 TDS goods"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194Q",
+          "TDS on purchase"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "(cumulative purchase - ₹50 L) * 0.1% (on value excl. GST if credited excl. GST)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194Q; it_2025: 393 Table — purchase of goods (verify sl. no.).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.industrial_machinery_spares.tds_technical_services",
+      "name": "TDS on installation / supervision / AMC",
+      "kind": "tax_withholding",
+      "description": "Installation labour contract → 194C (1%/2%); engineering supervision/commissioning by technical personnel → 194J technical 2%; AMC → 194C (commonly) or 194J (verify).",
+      "aliases": {
+        "en": [
+          "TDS 194C",
+          "TDS 194J",
+          "TDS on service"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194C",
+          "194J",
+          "TDS"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "service_value_excl_GST * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194C / 194J; it_2025: 393 Table — contractor / fees for technical services (verify sl. nos.).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.mrp",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.quantity_discount",
+    "chg.scheme_discount",
+    "chg.turnover_discount",
+    "chg.rate_difference",
+    "chg.freight_outward",
+    "chg.freight_inward",
+    "chg.packing_forwarding",
+    "chg.insurance_transit",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.delivery_charge",
+    "chg.installation",
+    "chg.commissioning",
+    "chg.amc",
+    "chg.extended_warranty",
+    "chg.exchange_buyback",
+    "chg.testing_inspection",
+    "chg.certification_fee",
+    "chg.documentation_fee",
+    "chg.advance_adjusted",
+    "chg.retention_money",
+    "chg.liquidated_damages",
+    "chg.late_payment_interest",
+    "chg.credit_note_adjusted",
+    "chg.previous_balance",
+    "chg.card_surcharge",
+    "chg.reimbursement_pure_agent",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.round_off"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Line net rate",
+      "formula": "net_rate = list_price × Π(1 − d_i/100)  (or quoted machine price; or MRP-based retail ≤ MRP)",
+      "output": "net_rate"
+    },
+    {
+      "step": 2,
+      "name": "Line value",
+      "formula": "qty × net_rate",
+      "output": "line_value"
+    },
+    {
+      "step": 3,
+      "name": "Machine package",
+      "formula": "machine + optional accessories + spares kit (+ bundled I&C/training if composite)",
+      "output": "goods_value"
+    },
+    {
+      "step": 4,
+      "name": "Invoice-level add-ons in value",
+      "formula": "+ packing + freight to site (FOR) + transit insurance + crane/unloading (if supplier) + FAT/documentation",
+      "output": "taxable_goods_value"
+    },
+    {
+      "step": 5,
+      "name": "Services billed separately",
+      "formula": "I&C, per-diem supervision (man-days × rate) + travel/lodging, training, AMC/CMC — own SAC lines at 18%",
+      "output": "taxable_service_value"
+    },
+    {
+      "step": 6,
+      "name": "GST per rate bucket",
+      "formula": "18% general; 5% agri machinery/pumps/tractors (verify); CGST+SGST intra / IGST inter / import of service RCM",
+      "output": "gst"
+    },
+    {
+      "step": 7,
+      "name": "Round off & total",
+      "formula": "round(Σ taxable + Σ GST)",
+      "output": "invoice_total"
+    },
+    {
+      "step": 8,
+      "name": "Post-tax adjustments",
+      "formula": "− advance received (already taxed if services) − exchange value of old unit (barter, does not reduce taxable value)",
+      "output": "balance_due"
+    },
+    {
+      "step": 9,
+      "name": "Payment-side",
+      "formula": "balance − retention (5–10% till commissioning) − TDS 194Q 0.1% / 194C / 194J ± PV supplementary invoices − LD",
+      "output": "net_payment"
+    },
+    {
+      "step": 10,
+      "name": "Imported machine landed cost (importer side)",
+      "formula": "AV = CIF(+landing); BCD = AV×rate; SWS = 10%×BCD; IGST = (AV+BCD+SWS)×18% (ITC); resale price = landed cost + margin",
+      "output": "landed_cost"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.quotation",
+      "when": "techno-commercial offer for machinery",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.purchase_order",
+      "when": "customer order",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.proforma_invoice",
+      "when": "advance / balance before dispatch / LC opening / bank loan for machinery",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "advance received (mandatory for services advance)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "every taxable sale of machinery/spares and service bill",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "counter sales of spares to walk-in buyers (still a tax invoice/bill if registered)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "composition-scheme spares dealer; nil-rated agri hand tools",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "nano rewinding shops, village pump mechanics, cash counters (informal)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "AATO > ₹5 cr",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "movement > ₹50,000 (inter-state) / state limit; machines moved for repair/demo on delivery challan",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "demo machines, repair returns, warranty replacements, machines sent for exhibition, job work",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.service_invoice",
+      "when": "I&C, per-diem, AMC/CMC, rewinding/repair",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.job_card",
+      "when": "repair/rewinding workshop intake",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.warranty_card",
+      "when": "with pumps, motors, power tools, machines",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "pump/motor test certificate, FAT report, calibration certificate",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "machinery dispatch with multiple crates",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "transport by GTA",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "imported machinery (copy given to buyer for EPCG/ITC/high-seas)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.commercial_invoice",
+      "when": "import/export of machinery",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.certificate_of_origin",
+      "when": "FTA duty concessions on imported machinery",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.letter_of_credit",
+      "when": "large machinery import/domestic LC purchases",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "post-sale discounts, returns, PV downward",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "PV upward / short billing",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "foreign engineer services (import of service)",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "intra-UT",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state, SEZ, import",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "import of services (foreign supervisor/engineer fees, overseas AMC)",
+      "notes": "IGST 18% RCM"
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "imported machinery/spares",
+      "notes": "commonly 7.5% for machinery; spares often higher; concessions/EPCG zero (verify)"
+    },
+    {
+      "tax": "tax.customs.sws",
+      "when": "imports",
+      "notes": "10% of BCD (exemptions for some goods)"
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "imports",
+      "notes": "on AV + BCD + SWS; ITC available"
+    },
+    {
+      "tax": "tax.customs.aidc",
+      "when": "certain imports",
+      "notes": "verify headings"
+    },
+    {
+      "tax": "tax.customs.anti_dumping",
+      "when": "specified spares/consumables from specified countries (e.g. certain bearings/fasteners historically)",
+      "notes": "verify current ADD notifications"
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "Govt/PSU buyers on contracts > ₹2.5 L",
+      "notes": "2%"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "buyer deducts 194Q / 194C / 194J / 194I / 194H",
+      "notes": "it_1961 sections → it_2025 393 Table (verify sl. nos.)"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.industrial_machinery_spares.bis_qco",
+      "name": "BIS Quality Control Orders",
+      "applies_when": "pumps, motors, cables, welding consumables, some machinery/tools notified under QCOs",
+      "detail": "Sale of notified products without ISI/BIS licence prohibited; dealers must check CM/L on product (verify current QCO list and deferrals for machinery safety QCO).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.industrial_machinery_spares.legal_metrology",
+      "name": "Legal Metrology (Packaged Commodities)",
+      "applies_when": "pre-packed retail tools/spares (power tools, hand tools, packed bearings for retail)",
+      "detail": "MRP, net qty, manufacturer/importer address, month of manufacture/import, consumer care. Industrial/institutional packs sold B2B have relaxations (verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.industrial_machinery_spares.energy_efficiency",
+      "name": "Energy efficiency (motors IE class, pump star labelling)",
+      "applies_when": "induction motors; agri pumpsets in govt schemes",
+      "detail": "Minimum IE2/IE3 efficiency for motors per notified standard; BEE star labelling for agri pumpsets often a scheme condition (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.industrial_machinery_spares.epcg",
+      "name": "EPCG scheme (FTP)",
+      "applies_when": "capital goods imported/procured duty-free against export obligation",
+      "detail": "Installation certificate within prescribed time, EO 6× duty saved in 6 years; domestic supplies are deemed exports.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.industrial_machinery_spares.import_used_machinery",
+      "name": "Import of second-hand capital goods",
+      "applies_when": "used machinery imports",
+      "detail": "Second-hand capital goods importable subject to residual life/ pre-shipment inspection certificate conditions under DGFT/Hazardous Waste rules (verify current policy).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.industrial_machinery_spares.pressure_lifting_safety",
+      "name": "Statutory approvals for pressure vessels/boilers/lifts",
+      "applies_when": "air receivers, boilers, cranes",
+      "detail": "IBR registration for boilers, PESO for certain pressure vessels/compressed gas, periodic testing of lifting tackles under Factories Act (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.industrial_machinery_spares.warranty_gst",
+      "name": "GST on warranty replacements",
+      "applies_when": "free replacement within warranty",
+      "detail": "No GST on free warranty replacement when cost built into original price; extended warranty taxed separately (Circular 195/07/2023-GST — verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.industrial_machinery_spares.hsn_digits",
+      "name": "HSN digits on invoice",
+      "applies_when": "all",
+      "detail": "4 digits if AATO ≤ ₹5 cr, 6 digits above — important as 8413/8424/8432 sub-headings decide 5% vs 18%.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Roadside motor-rewinding/pump-repair shop or village spares counter: unregistered, handwritten parchi (\"3 HP winding ₹1,800 + tamba 2.2 kg + bearing 2\"), cash/UPI, parts at cost + small margin, no HSN; farmers pay after harvest (udhaar in khata). Pump lowering done by the same mistri, per foot.",
+    "scale.micro": "Industrial-market counter (Nagdevi Street, Lohar Chawl, Chandni Chowk/Bhagirath Palace, GB Road, Ranigunj, Siyaganj): registered, Busy/Tally/Marg billing, list-less-discount pricing, mixed cash and 30-day credit to workshops/mechanics, brand-authorised vs parallel stock, 4-digit HSN, mostly 18%; e-way bills for out-station orders via transport nagar.",
+    "scale.small": "Pump/motor manufacturer (Coimbatore, Rajkot, Ahmedabad) or agri-implement maker (Batala, Rajkot, Karnal) selling to dealers state-wide: dealer price lists, scheme discounts, freight paid to dealer town, mixed 5%/18% invoices, ISI/BEE compliance, subsidy-scheme empanelment; or authorised distributor for bearings/belts with OEM incentives.",
+    "scale.medium": "Machine-tool / packaging-machine builder: quotation→PO→advance→PI→dispatch→I&C→retention cycle, per-diem engineers, AMC/CMC, e-invoice, multi-state service branches, EPCG/deemed export supplies, LC transactions; imported machinery traders with high-seas sales and customs pass-through.",
+    "scale.large": "Large capital-equipment OEMs (compressors, DG sets, material handling, process plant): ERP-driven milestone billing, IEEMA price variation, bank guarantees, national dealer network, spares e-commerce portals, service contracts with SLA penalties, import of components with ADD/BCD planning.",
+    "scale.enterprise_listed": "Listed machinery groups (pumps, compressors, bearings, engines): price lists across channels, distributor management systems, turnover/rebate schemes via credit notes, export & project business with milestone/LC billing, segment reporting, warranty provisioning and Circular-195-based warranty accounting."
+  },
+  "role_variations": {
+    "role.manufacturer": "Builds machines/pumps/motors; bills dealers or end users; quotation-driven for capital machinery; I&C and AMC via service division.",
+    "role.importer": "Imports machines/spares; landed cost with BCD+SWS; may sell on high seas (no GST) or after clearance (GST on full price).",
+    "role.distributor": "Authorised distributor of bearings/belts/tools/pumps: buys at LP less X%, sells at LP less Y% to dealers/OEMs; target incentives/turnover discounts by credit note.",
+    "role.dealer": "Area dealer for pumps/agri machinery/compressors; handles subsidy paperwork, installation, warranty claims with OEM.",
+    "role.retailer": "Counter shop in industrial market selling to mechanics/workshops; cash memo-style invoices; MRP-based tools.",
+    "role.repairer": "Rewinding/repair/service shop; labour + parts; job card; often nano/unregistered.",
+    "role.service_provider": "Independent AMC/CMC contractor or erection agency; per diem/visit billing; TDS 194C/194J.",
+    "role.commission_agent": "Indent agent for foreign machine makers; commission billed to principal (intermediary).",
+    "role.rental_provider": "Hires out compressors, DG sets, welding machines (crossover to equipment rental).",
+    "role.trader_stockist": "Second-hand machinery dealer (margin scheme)."
+  },
+  "state_variations": [
+    {
+      "state": "state.GJ",
+      "detail": "Rajkot: diesel engines, submersible & monoblock pumps, castings, machine tools, bearings (Rajkot \"Engineering hub\") — dealers billed per engine/pump with HP-based price lists; Ahmedabad (Naroda/Odhav/Vatva) pumps, compressors, textile machinery; iKhedut portal for agri-machinery subsidy (invoice + subsidy claim).",
+      "terms": [
+        "majuri",
+        "machine na spare",
+        "sahay"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Coimbatore: pumps, motors, wet grinders, textile machinery spares, foundry castings (\"Pump city\"); dealer networks across South India; Chennai Parrys/Broadway (Thambu Chetty St.) hardware & machinery spares; state agri-engineering dept subsidy for farm machinery.",
+      "terms": [
+        "udhiri bhagangal",
+        "motor winding",
+        "maaniyam"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Mumbai: Lohar Chawl (electrical goods, motors, switchgear), Nagdevi Street & Kalbadevi (bearings, hardware, tools), Null Bazaar; Pune Bhosari/Chakan machine tools & automation; Kolhapur oil engines & foundry; MahaDBT portal for farm-mechanisation subsidy.",
+      "terms": [
+        "sutte bhag",
+        "bhangar",
+        "majuri"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Chandni Chowk/Bhagirath Palace (electrical & motors), Swami Shraddhanand Marg (GB Road) machinery & hardware shops, Kashmere Gate (auto & engine spares), Mayapuri (second-hand machinery & spares) — counter sales with list-less pricing, consignments to UP/HR/PB by transporter.",
+      "terms": [
+        "kalpurje",
+        "saaman",
+        "net rate"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Ludhiana (machine tools, sewing machine parts, hand tools, cycle parts), Batala (agricultural implements, lathe machines, foundry), Jalandhar (hand tools), Moga/Nabha (combine harvesters, agri machinery). Crop Residue Management (CRM) scheme — high subsidy on super-seeder/happy-seeder/baler purchases; invoices must carry machine serial & approved model.",
+      "terms": [
+        "sabsidi",
+        "mistri",
+        "dihadi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Karnal/Kurukshetra agri-implement dealers; CRM subsidy scheme like Punjab; Faridabad/Gurugram industrial spares markets.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru (Peenya) machine tools, automation; Belagavi foundry/castings; state Raitha Samparka/Krishi Yantra Dhare custom-hiring centres for farm machinery (verify).",
+      "terms": [
+        "bidi bhagagalu",
+        "sahayadhana"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad Ranigunj (Secunderabad) — motors, pumps, machinery spares market; free agricultural power drives large agri-pump replacement/rewinding market.",
+      "terms": [
+        "vidi bhagalu",
+        "motor winding"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Vijayawada/Guntur agri pump & sprayer dealers; drip/sprinkler (micro-irrigation) subsidy via APMIP — dealer bills farmer share and claims balance (verify current mechanism).",
+      "terms": [
+        "vidi bhagalu",
+        "rayiti"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata Burrabazar/Canning Street industrial hardware & bearings; Howrah light engineering; shallow tube-well pump market in rural Bengal.",
+      "terms": [
+        "jontrangsho"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Agra diesel engines & gensets, Meerut/Kanpur agri implements; huge rural diesel-pump and electric-pump rewinding market; state agriculture dept subsidy via DBT portal (verify).",
+      "terms": [
+        "kalpurje",
+        "winding",
+        "anudan"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Solar pumps under PM-KUSUM (component B) with state share — invoices to farmer at scheme price; Jaipur/Jodhpur machinery markets.",
+      "terms": [
+        "anudan",
+        "solar pump"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Indore Siyaganj (hardware & machinery), Pithampur industrial demand; farm machinery subsidy via e-krishi yantra anudan portal (verify name).",
+      "terms": [
+        "anudan"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Diesel pump-set and agri-implement subsidy schemes; mostly informal rural repair market; special DBT for farm machinery (verify).",
+      "terms": [
+        "anudan",
+        "pumping set"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Coir & rubber processing machinery, marine engines/spares (Kochi); smaller agri-pump market.",
+      "terms": [],
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "kalpurje",
+      "lang": "hi_latn",
+      "means": "spare parts (machinery)"
+    },
+    {
+      "term": "sutte bhag",
+      "lang": "mr_latn",
+      "means": "spare parts"
+    },
+    {
+      "term": "udhiri bhagangal",
+      "lang": "ta_latn",
+      "means": "spare parts"
+    },
+    {
+      "term": "vidi bhagalu",
+      "lang": "te_latn",
+      "means": "spare parts"
+    },
+    {
+      "term": "bidi bhagagalu",
+      "lang": "kn_latn",
+      "means": "spare parts"
+    },
+    {
+      "term": "jontrangsho",
+      "lang": "bn_latn",
+      "means": "machine parts"
+    },
+    {
+      "term": "winding / bandhai",
+      "lang": "hi_latn",
+      "means": "chg.industrial_machinery_spares.motor_rewinding"
+    },
+    {
+      "term": "pump utarna",
+      "lang": "hi_latn",
+      "means": "chg.industrial_machinery_spares.borewell_lowering"
+    },
+    {
+      "term": "motor irakkam",
+      "lang": "ta_latn",
+      "means": "chg.industrial_machinery_spares.borewell_lowering"
+    },
+    {
+      "term": "kat / katoti",
+      "lang": "hi_latn",
+      "means": "chg.industrial_machinery_spares.list_less_discount"
+    },
+    {
+      "term": "vatav",
+      "lang": "gu_latn",
+      "means": "chg.industrial_machinery_spares.list_less_discount"
+    },
+    {
+      "term": "mistri ka kamishan",
+      "lang": "hi_latn",
+      "means": "chg.industrial_machinery_spares.mechanic_discount"
+    },
+    {
+      "term": "anudan",
+      "lang": "hi_latn",
+      "means": "chg.industrial_machinery_spares.agri_subsidy_dbt"
+    },
+    {
+      "term": "sahay",
+      "lang": "gu_latn",
+      "means": "chg.industrial_machinery_spares.agri_subsidy_dbt"
+    },
+    {
+      "term": "maaniyam",
+      "lang": "ta_latn",
+      "means": "chg.industrial_machinery_spares.agri_subsidy_dbt"
+    },
+    {
+      "term": "bayana / peshgi",
+      "lang": "hi_latn",
+      "means": "chg.industrial_machinery_spares.advance_with_po"
+    },
+    {
+      "term": "purana dekar naya",
+      "lang": "hi_latn",
+      "means": "chg.industrial_machinery_spares.old_machine_exchange"
+    },
+    {
+      "term": "patta / V-patta",
+      "lang": "hi_latn",
+      "means": "V-belt"
+    },
+    {
+      "term": "ghoda",
+      "lang": "hi_latn",
+      "means": "horsepower (HP) of motor/engine"
+    },
+    {
+      "term": "kutti machine",
+      "lang": "hi_latn",
+      "means": "chaff cutter"
+    },
+    {
+      "term": "atta chakki",
+      "lang": "hi_latn",
+      "means": "flour mill (8437)"
+    },
+    {
+      "term": "kharad machine",
+      "lang": "hi_latn",
+      "means": "lathe (8458)"
+    },
+    {
+      "term": "auzaar / awzaar",
+      "lang": "hi_latn",
+      "means": "tools (8203-8207)"
+    },
+    {
+      "term": "tamba",
+      "lang": "hi_latn",
+      "means": "fld.industrial_machinery_spares.copper_wire_kg"
+    },
+    {
+      "term": "bhada",
+      "lang": "hi_latn",
+      "means": "chg.industrial_machinery_spares.freight_to_site"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "installation & commissioning",
+      "per diem",
+      "machine sr. no.",
+      "spares kit",
+      "bearing 62xx/63xx",
+      "V-belt B-/C-",
+      "list price less",
+      "HP / kW rating",
+      "submersible pump",
+      "monoblock",
+      "rewinding",
+      "EPCG",
+      "IEEMA PV",
+      "bill of entry",
+      "high sea sale"
+    ],
+    "medium": [
+      "AMC",
+      "CMC",
+      "warranty 12 months",
+      "FOR destination",
+      "ex-works",
+      "CNC",
+      "compressor",
+      "DG set",
+      "motor",
+      "pump",
+      "thresher",
+      "rotavator",
+      "cultivator"
+    ],
+    "weak": [
+      "spares",
+      "parts",
+      "service charges",
+      "fitting"
+    ],
+    "hsn_prefixes": [
+      "8401",
+      "8402",
+      "8403",
+      "8404",
+      "8405",
+      "8406",
+      "8407",
+      "8408",
+      "8409",
+      "8410",
+      "8411",
+      "8412",
+      "8413",
+      "8414",
+      "8415",
+      "8416",
+      "8417",
+      "8418",
+      "8419",
+      "8420",
+      "8421",
+      "8422",
+      "8423",
+      "8424",
+      "8425",
+      "8426",
+      "8427",
+      "8428",
+      "8429",
+      "8430",
+      "8431",
+      "8432",
+      "8433",
+      "8434",
+      "8435",
+      "8436",
+      "8437",
+      "8438",
+      "8439",
+      "8440",
+      "8441",
+      "8442",
+      "8443",
+      "8444",
+      "8445",
+      "8446",
+      "8447",
+      "8448",
+      "8449",
+      "8450",
+      "8451",
+      "8452",
+      "8453",
+      "8454",
+      "8455",
+      "8456",
+      "8457",
+      "8458",
+      "8459",
+      "8460",
+      "8461",
+      "8462",
+      "8463",
+      "8464",
+      "8465",
+      "8466",
+      "8467",
+      "8468",
+      "8474",
+      "8475",
+      "8477",
+      "8479",
+      "8480",
+      "8481",
+      "8482",
+      "8483",
+      "8484",
+      "8486",
+      "8487",
+      "8501",
+      "8502",
+      "8503",
+      "8504",
+      "8515",
+      "8701",
+      "4010",
+      "4016",
+      "7315",
+      "7318",
+      "8201",
+      "8202",
+      "8203",
+      "8204",
+      "8205",
+      "8206",
+      "8207",
+      "8208",
+      "8209",
+      "6804",
+      "6805",
+      "8311",
+      "9987",
+      "998717",
+      "998732",
+      "997313"
+    ],
+    "units": [
+      "unit.piece",
+      "unit.set",
+      "unit.metre",
+      "unit.kilogram",
+      "unit.pair",
+      "unit.box",
+      "unit.day",
+      "unit.hour",
+      "unit.kw",
+      "unit.kva",
+      "unit.foot",
+      "unit.roll"
+    ],
+    "negative": [
+      "MRP inclusive of all taxes per strip",
+      "room night",
+      "per km",
+      "ex-showroom vehicle",
+      "HUID",
+      "job work challan (suggests job work)",
+      "per kg conversion"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.industrial_machinery_spares.list_discount_arith",
+      "check": "net_rate = list_price × Π(1 − d_i/100) (±₹0.05 per unit); taxable = qty × net_rate (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.industrial_machinery_spares.mrp_cap",
+      "check": "For MRP-labelled items: unit price incl. GST ≤ MRP",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.industrial_machinery_spares.agri_rate",
+      "check": "HSN 8432/8433/8436/8437/8424 82/8701 (agri) at 5%; 8413 water pumps agri 5% (verify); other 84xx/85xx at 18%; 12% or 28% invalid after 22-Sep-2025",
+      "severity": "error"
+    },
+    {
+      "id": "rule.industrial_machinery_spares.freight_in_value",
+      "check": "Freight/packing/insurance billed by seller on the goods invoice taxed at goods rate, not 5%/12% GTA",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.industrial_machinery_spares.per_diem_arith",
+      "check": "per_diem_amount = man_days × rate; man_days ≥ site days in service report",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.industrial_machinery_spares.advance_post_tax",
+      "check": "Advance adjustment appears after GST total (does not reduce taxable value)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.industrial_machinery_spares.exchange_not_discount",
+      "check": "Old-unit exchange value must not reduce taxable value of the new item",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.industrial_machinery_spares.serial_capital",
+      "check": "Capital machinery lines carry serial/model number",
+      "severity": "info"
+    },
+    {
+      "id": "rule.industrial_machinery_spares.high_sea_no_gst",
+      "check": "High-seas sale document carries no GST; buyer's BOE shows IGST",
+      "severity": "error"
+    },
+    {
+      "id": "rule.industrial_machinery_spares.customs_arith",
+      "check": "SWS = 10% × BCD; import IGST = 18% × (AV + BCD + SWS) (±₹1)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.industrial_machinery_spares.gst_split",
+      "check": "CGST = SGST = Σ(taxable_bucket × rate/2) for intra-state; IGST for inter-state (±₹0.05 per bucket)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.industrial_machinery_spares.hsn_digits",
+      "check": "HSN ≥ 6 digits if AATO > ₹5 cr (needed to justify 5% agri rates)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.industrial_machinery_spares.rewinding_arith",
+      "check": "rewinding_total = HP × rate_per_HP + copper_kg × copper_rate + materials (±₹1)",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Roadside motor-rewinding shop parchi, Meerut (unregistered)",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "header": {
+        "doc": "doc.estimate_kacha_bill",
+        "shop": "Raju Electric & Winding Works (no GSTIN)",
+        "customer": "Farmer, village Sardhana",
+        "language": "Hindi (Devanagari) + numerals",
+        "printed_words": [
+          "vivran",
+          "majduri",
+          "tamba",
+          "jama",
+          "baki"
+        ]
+      },
+      "lines": [
+        {
+          "desc": "3 HP motor rewinding - labour (₹600/HP)",
+          "qty": 3,
+          "unit": "HP",
+          "rate": 600,
+          "gst_pct": 0,
+          "amount": 1800.0,
+          "taxable_value": 1800.0
+        },
+        {
+          "desc": "Copper winding wire (tamba) 22 SWG",
+          "qty": 2.2,
+          "unit": "kg",
+          "rate": 1100,
+          "gst_pct": 0,
+          "amount": 2420.0,
+          "taxable_value": 2420.0
+        },
+        {
+          "desc": "Bearing 6204 (local)",
+          "qty": 2,
+          "unit": "pcs",
+          "rate": 180,
+          "gst_pct": 0,
+          "amount": 360.0,
+          "taxable_value": 360.0
+        },
+        {
+          "desc": "Capacitor 36 mfd + varnish",
+          "qty": 1,
+          "unit": "lot",
+          "rate": 330,
+          "gst_pct": 0,
+          "amount": 330.0,
+          "taxable_value": 330.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "0%": 4910.0
+        },
+        "total_taxable_value": 4910.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "total_gst": 0.0,
+        "value_incl_gst": 4910.0,
+        "non_taxable_items": [
+          {
+            "desc": "Purana tamba (old copper) jama 1.6 kg @ ₹650",
+            "amount": -1040
+          }
+        ],
+        "round_off": 0.0,
+        "invoice_total": 3870.0
+      },
+      "notes": "No GST (unregistered). Old burnt copper taken back at scrap rate and set off against bill — barter netting typical. Farmer pays half now, half after sugarcane payment (khata udhaar)."
+    },
+    {
+      "title": "Bearing & belt dealer counter bill, Nagdevi Street, Mumbai",
+      "scale": "scale.micro",
+      "state": "state.MH",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "NB/2627/03318",
+        "date": "2026-12-11",
+        "seller": "Shah Bearing Co. (authorised stockist)",
+        "buyer": "Om Engineering Works, Andheri (GSTIN 27xxxxx)",
+        "payment": "cash/UPI, 2% CD if paid in 7 days (not on invoice)"
+      },
+      "lines": [
+        {
+          "desc": "Ball bearing SKF 6205-2Z",
+          "hsn": "8482",
+          "qty": 20,
+          "unit": "pcs",
+          "list_price": 420,
+          "discount_chain": "38%",
+          "rate": 260.4,
+          "gst_pct": 18,
+          "amount": 5208.0,
+          "taxable_value": 5208.0
+        },
+        {
+          "desc": "Ball bearing SKF 6307-2RS1",
+          "hsn": "8482",
+          "qty": 10,
+          "unit": "pcs",
+          "list_price": 1180,
+          "discount_chain": "38%",
+          "rate": 731.6,
+          "gst_pct": 18,
+          "amount": 7316.0,
+          "taxable_value": 7316.0
+        },
+        {
+          "desc": "V-belt Fenner B-52",
+          "hsn": "4010",
+          "qty": 10,
+          "unit": "pcs",
+          "list_price": 410,
+          "discount_chain": "30%",
+          "rate": 287.0,
+          "gst_pct": 18,
+          "amount": 2870.0,
+          "taxable_value": 2870.0
+        },
+        {
+          "desc": "Oil seal 45×62×8 (NOK)",
+          "hsn": "4016",
+          "qty": 25,
+          "unit": "pcs",
+          "list_price": 95,
+          "discount_chain": "20%",
+          "rate": 76.0,
+          "gst_pct": 18,
+          "amount": 1900.0,
+          "taxable_value": 1900.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "18%": 17294.0
+        },
+        "total_taxable_value": 17294.0,
+        "cgst": 1556.46,
+        "sgst": 1556.46,
+        "total_gst": 3112.92,
+        "value_incl_gst": 20406.92,
+        "round_off": 0.08,
+        "invoice_total": 20407.0
+      },
+      "notes": "List-less-discount pricing: net_rate = LP × (1 − disc). All lines 18%. 4-digit HSN (AATO ≤ ₹5 cr). Cash discount later via financial credit note (no GST adjustment) — common practice."
+    },
+    {
+      "title": "Coimbatore pump manufacturer to dealer in Karnataka (mixed 5%/18%)",
+      "scale": "scale.small",
+      "state": "state.TN",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "KPI/26-27/1452",
+        "date": "2026-12-09",
+        "seller": "Kovai Pumps Industries (GSTIN 33xxxxx)",
+        "buyer": "Sri Basaveshwara Agencies, Davangere (GSTIN 29xxxxx)",
+        "place_of_supply": "Karnataka (29)",
+        "eway_bill": "required (> ₹50,000 inter-state)"
+      },
+      "lines": [
+        {
+          "desc": "Submersible pump set 5 HP, 15 stage, 100 mm borewell (agri use, BEE 4-star)",
+          "hsn": "84137010",
+          "qty": 10,
+          "unit": "nos",
+          "rate": 21500,
+          "gst_pct": 5,
+          "amount": 215000.0,
+          "taxable_value": 215000.0
+        },
+        {
+          "desc": "Control panel / starter 5 HP with DOL & capacitor",
+          "hsn": "85371000",
+          "qty": 10,
+          "unit": "nos",
+          "rate": 4200,
+          "gst_pct": 18,
+          "amount": 42000.0,
+          "taxable_value": 42000.0
+        },
+        {
+          "desc": "Submersible flat cable 3-core 4 sq mm",
+          "hsn": "85444999",
+          "qty": 600,
+          "unit": "mtr",
+          "rate": 92,
+          "gst_pct": 18,
+          "disc_pct": 5,
+          "amount": 55200.0,
+          "discount": 2760.0,
+          "taxable_value": 52440.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "5%": 218500.0,
+          "18%": 94440.0
+        },
+        "total_taxable_value": 312940.0,
+        "invoice_level_taxable_charges": [
+          {
+            "desc": "Freight to Davangere (pump portion, composite with pumps)",
+            "amount": 3500,
+            "gst_pct": 5
+          }
+        ],
+        "igst": 27924.2,
+        "total_gst": 27924.2,
+        "value_incl_gst": 340864.2,
+        "round_off": -0.2,
+        "invoice_total": 340864.0
+      },
+      "notes": "Agri water pump at 5% (GST 2.0 — verify heading), panel and cable at their own 18% (separately priced → not a single mixed-supply price). Freight apportioned to pumps at 5% for illustration; a single freight line on a mixed invoice is commonly taxed at the highest rate or apportioned (verify)."
+    },
+    {
+      "title": "Machine-tool builder, Bengaluru → auto component maker, Pune (CNC lathe)",
+      "scale": "scale.medium",
+      "state": "state.KA",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "irn": "present",
+        "invoice_no": "BMT/2627/0732",
+        "date": "2026-12-03",
+        "seller": "Bangalore Machine Tools Pvt Ltd (GSTIN 29xxxxx)",
+        "buyer": "Pune auto component company (GSTIN 27xxxxx)",
+        "delivery_terms": "FOR Pune",
+        "payment_terms": "30% advance, 60% against PI, 10% after commissioning",
+        "warranty": "12 months from commissioning"
+      },
+      "lines": [
+        {
+          "desc": "CNC turning centre, 8\" chuck, Fanuc 0i-TF, Sr. No. CT-2611-045",
+          "hsn": "84581100",
+          "qty": 1,
+          "unit": "nos",
+          "rate": 2850000,
+          "gst_pct": 18,
+          "amount": 2850000.0,
+          "taxable_value": 2850000.0
+        },
+        {
+          "desc": "Optional: bar feeder + chip conveyor",
+          "hsn": "84669390",
+          "qty": 1,
+          "unit": "set",
+          "rate": 185000,
+          "gst_pct": 18,
+          "amount": 185000.0,
+          "taxable_value": 185000.0
+        },
+        {
+          "desc": "Recommended 2-year spares kit",
+          "hsn": "84669390",
+          "qty": 1,
+          "unit": "set",
+          "rate": 65000,
+          "gst_pct": 18,
+          "amount": 65000.0,
+          "taxable_value": 65000.0
+        },
+        {
+          "desc": "Installation & commissioning + 3-day operator training",
+          "hsn": "998732",
+          "qty": 1,
+          "unit": "job",
+          "rate": 40000,
+          "gst_pct": 18,
+          "amount": 40000.0,
+          "taxable_value": 40000.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "18%": 3185000.0
+        },
+        "total_taxable_value": 3185000.0,
+        "invoice_level_taxable_charges": [
+          {
+            "desc": "Seaworthy packing & FOR Pune freight",
+            "amount": 45000,
+            "gst_pct": 18
+          }
+        ],
+        "igst": 573300.0,
+        "total_gst": 573300.0,
+        "value_incl_gst": 3758300.0,
+        "non_taxable_items": [
+          {
+            "desc": "Less: advance received with PO (RV/26-27/088)",
+            "amount": -900000
+          }
+        ],
+        "round_off": 0.0,
+        "invoice_total": 2858300.0
+      },
+      "notes": "All 18% IGST. Advance shown after tax total. Buyer will hold 10% retention (₹3,75,830 = 10% of ₹37,58,300 value incl. GST) till commissioning — payment side only. Buyer (turnover > ₹10 cr) deducts TDS 194Q / 393 at 0.1% of value above ₹50 L cumulative."
+    },
+    {
+      "title": "Imported machinery reseller, Ahmedabad → plastics processor, Ahmedabad (after customs clearance)",
+      "scale": "scale.large",
+      "state": "state.GJ",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "irn": "present",
+        "invoice_no": "GMI/26-27/0119",
+        "date": "2026-12-15",
+        "seller": "Gujarat Machinery Imports Pvt Ltd",
+        "buyer": "Plastics processor, Changodar (GSTIN 24xxxxx)",
+        "landed_cost_working": "AV ₹48,00,000; BCD 7.5% = ₹3,60,000 (verify rate); SWS 10% of BCD = ₹36,000; IGST 18% on ₹51,96,000 = ₹9,35,280 (ITC to importer); landed cost ex-ITC ₹51,96,000 + CHA ₹42,000"
+      },
+      "lines": [
+        {
+          "desc": "Injection moulding machine 350 T (imported, BOE 1234567 dt 12-11-2026), Sr. No. IM350-88213",
+          "hsn": "84771000",
+          "qty": 1,
+          "unit": "nos",
+          "rate": 6200000,
+          "gst_pct": 18,
+          "amount": 6200000.0,
+          "taxable_value": 6200000.0
+        },
+        {
+          "desc": "Erection supervision - service engineer per diem",
+          "hsn": "998732",
+          "qty": 6,
+          "unit": "man-days",
+          "rate": 8000,
+          "gst_pct": 18,
+          "amount": 48000.0,
+          "taxable_value": 48000.0
+        },
+        {
+          "desc": "Engineer travel & lodging (actuals recovered)",
+          "hsn": "998732",
+          "qty": 1,
+          "unit": "lot",
+          "rate": 18500,
+          "gst_pct": 18,
+          "amount": 18500.0,
+          "taxable_value": 18500.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "18%": 6266500.0
+        },
+        "total_taxable_value": 6266500.0,
+        "cgst": 563985.0,
+        "sgst": 563985.0,
+        "total_gst": 1127970.0,
+        "value_incl_gst": 7394470.0,
+        "round_off": 0.0,
+        "invoice_total": 7394470.0
+      },
+      "notes": "Customs duty is embedded in resale price (not shown as tax). Travel recovered is part of service value (not pure agent) → 18%. Had the importer sold on high seas before BOE, no GST would apply (Sch III 8(b)) and buyer would pay customs IGST."
+    },
+    {
+      "title": "Agri implement dealer, Moga (Punjab) → farmer (subsidy via DBT)",
+      "scale": "scale.small",
+      "state": "state.PB",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "GAW/2627/0412",
+        "date": "2026-11-20",
+        "seller": "Guru Agro Works (GSTIN 03xxxxx)",
+        "buyer": "Farmer (unregistered), village Dharamkot",
+        "subsidy_scheme": "Farm machinery subsidy application no. (scheme portal)",
+        "end_use": "agricultural use"
+      },
+      "lines": [
+        {
+          "desc": "Rotavator 7 ft, 48 blades (approved model under CRM/SMAM), Sr. No. RV7-26-3381",
+          "hsn": "84328020",
+          "qty": 1,
+          "unit": "nos",
+          "rate": 118000,
+          "gst_pct": 5,
+          "amount": 118000.0,
+          "taxable_value": 118000.0
+        },
+        {
+          "desc": "Spare blade set (L-type, 48 pcs)",
+          "hsn": "84329090",
+          "qty": 1,
+          "unit": "set",
+          "rate": 6400,
+          "gst_pct": 5,
+          "amount": 6400.0,
+          "taxable_value": 6400.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "5%": 124400.0
+        },
+        "total_taxable_value": 124400.0,
+        "cgst": 3110.0,
+        "sgst": 3110.0,
+        "total_gst": 6220.0,
+        "value_incl_gst": 130620.0,
+        "round_off": 0.0,
+        "invoice_total": 130620.0
+      },
+      "notes": "Agri machinery and its parts at 5% (verify parts heading). Subsidy (say 50% of approved cost, capped) is paid to farmer by DBT after physical verification — not deducted on invoice; GST is on full price."
+    }
+  ],
+  "edge_cases": [
+    "Submersible pump sold as a \"pump set\" at single price with cable & panel: mixed supply → highest rate (18%) applies unless naturally bundled composite with pump as principal (5%) — classification disputes common (verify).",
+    "Agri vs non-agri water pumps: same pump sold to a farmer and to a building society — HSN description, not end use, generally decides rate; some descriptions are use-specific (verify).",
+    "Installation done by dealer under separate invoice at 18% while machine at 5% (agri) — splitting of composite supply to reduce/increase tax is scrutinised.",
+    "Machine embedded on foundation and part of a plant (turnkey) → works contract (immovable) — 18%; ITC to buyer depends on plant & machinery exclusion in sec 17(5).",
+    "Imported spares with anti-dumping duty (specified origins): landed cost jumps; country-of-origin mis-declaration risk for traders.",
+    "Grey/duplicate branded bearings sold at \"net rate\" without invoice in parallel markets — trademark and GST risk; detect by abnormal discount (> 60% off LP) or missing brand authorisation.",
+    "Old motor exchanged for new: exchange value is consideration (barter) — taxable value of new motor is not reduced; buying old copper from unregistered farmer is not RCM (scrap metal not notified for RCM) but GST TDS/TCS rules apply only B2B registered.",
+    "Warranty replacement by dealer from own stock with OEM reimbursing: per Circular 195/07/2023-GST, dealer invoices OEM or OEM sends replacement — GST position varies by flow (verify).",
+    "Foreign supplier's engineer for commissioning billed in USD: import of service — Indian buyer pays IGST under RCM via self-invoice; TDS u/s 195 (1961) / corresponding 2025 section applies (verify DTAA).",
+    "Advance for machine + I&C received together: GST payable on the services portion of the advance (receipt voucher), not on goods portion.",
+    "High-seas sale with premium > 2% or post-arrival but before BOE — still Sch III; customs valuation adds HSS premium (≤2% load accepted — verify).",
+    "Government buyer (PSU) deducts GST TDS 2% and income-tax TDS on composite supply-cum-installation contract; LD for late commissioning deducted from final bill.",
+    "Used machinery sold by manufacturer after 3 years: sec 18(6) — pay higher of tax on transaction value or ITC claimed less 5 pp per quarter.",
+    "Nano mechanic charges labour only and asks customer to buy parts from the shop next door — two separate bills, labour unregistered/cash.",
+    "Spares kit invoiced before machine dispatch to meet year-end targets — supply date and e-way bill must match movement; invoice without movement is risky."
+  ],
+  "related_verticals": [
+    "vert.manufacturing_job_work",
+    "vert.equipment_rental_hire",
+    "vert.repair_maintenance_amc",
+    "vert.agri_inputs",
+    "vert.solar_renewable_energy",
+    "vert.import_export_trade",
+    "vert.hardware_paints_sanitary_tiles_plywood",
+    "vert.steel_metals_scrap",
+    "vert.automobile_dealership_service",
+    "vert.government_supply_b2g"
+  ],
+  "sources_to_verify": [
+    "GST 2.0 goods rate schedule (Notification 09/2025-CTR) — headings 8413, 8424, 8432-8437, 8408, 8201-8205, 8509",
+    "CGST Rules 32(5) (margin scheme), 33 (pure agent), 44(6); CGST Act sec 15, 17(5), 18(6), Schedule III para 8(b)",
+    "Circular 195/07/2023-GST (warranty replacement) — verify",
+    "Notification 48/2017-CT (deemed exports); Foreign Trade Policy 2023 EPCG chapter",
+    "Customs Tariff — BCD on chapter 84 machinery and SWS exemptions; AIDC; current anti-dumping duties on bearings/fasteners/others",
+    "BIS Quality Control Orders for pumps, motors, cables, machinery safety (status of deferrals)",
+    "BEE star labelling for agricultural pumpsets; IE efficiency norms for motors",
+    "Income-tax Act 2025 sec 393 table entries for 194Q/194C/194J/194I/194H equivalents",
+    "State farm-mechanisation subsidy portals (iKhedut GJ, MahaDBT MH, Punjab/Haryana CRM, PM-KUSUM)",
+    "IEEMA price variation clauses (current base indices)"
+  ]
+}

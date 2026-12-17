@@ -1,0 +1,513 @@
+{
+  "modules": {
+    "01_business_profile.json": 49560,
+    "02_tax_india.json": 57961,
+    "03_documents.json": 443208,
+    "04_units_and_fields.json": 295727,
+    "05_universal_charges.json": 393574,
+    "06_states.json": 411427,
+    "07_hsn_vertical_map.json": 72473,
+    "08_regional_lexicon.json": 513633,
+    "09_combination_engine.json": 86299,
+    "_registry.json": 35818,
+    "verticals/advertising_media_events.json": 125426,
+    "verticals/agri_inputs.json": 136377,
+    "verticals/agri_mandi_apmc.json": 214340,
+    "verticals/agro_processing.json": 145362,
+    "verticals/air_freight_cargo.json": 145131,
+    "verticals/automobile_dealership_service.json": 201603,
+    "verticals/cement_building_materials.json": 208086,
+    "verticals/chemicals_plastics_packaging.json": 178462,
+    "verticals/construction_contracting_real_estate.json": 179088,
+    "verticals/consumer_electronics_mobile.json": 186459,
+    "verticals/cosmetics_personal_care.json": 185259,
+    "verticals/courier_express_parcel.json": 138325,
+    "verticals/dairy_poultry_fisheries_meat.json": 160525,
+    "verticals/ecommerce_marketplace_seller.json": 162963,
+    "verticals/education_training.json": 106207,
+    "verticals/equipment_rental_hire.json": 155609,
+    "verticals/financial_services_nbfc.json": 123424,
+    "verticals/fmcg_distribution.json": 177959,
+    "verticals/food_beverage_restaurants.json": 137790,
+    "verticals/footwear_leather.json": 155770,
+    "verticals/furniture_home_furnishing.json": 181059,
+    "verticals/government_supply_b2g.json": 95911,
+    "verticals/hardware_paints_sanitary_tiles_plywood.json": 115373,
+    "verticals/healthcare_hospitals_diagnostics.json": 194745,
+    "verticals/hotels_hospitality.json": 163860,
+    "verticals/import_export_trade.json": 137963,
+    "verticals/industrial_machinery_spares.json": 131585,
+    "verticals/it_software_saas.json": 115859,
+    "verticals/jewellery_bullion.json": 194858,
+    "verticals/kirana_general_retail.json": 177012,
+    "verticals/liquor_alcobev.json": 145336,
+    "verticals/manpower_security_facility.json": 113882,
+    "verticals/manufacturing_job_work.json": 147424,
+    "verticals/mining_coal_minerals.json": 143609,
+    "verticals/ocean_shipping_freight_forwarding.json": 161713,
+    "verticals/optical_watches_accessories.json": 204089,
+    "verticals/packers_movers.json": 107807,
+    "verticals/petroleum_fuel_gas.json": 160977,
+    "verticals/pharma_medical_distribution.json": 161263,
+    "verticals/printing_publishing.json": 128131,
+    "verticals/professional_services.json": 128588,
+    "verticals/rail_freight_multimodal.json": 114112,
+    "verticals/rent_leasing_property.json": 112747,
+    "verticals/repair_maintenance_amc.json": 107696,
+    "verticals/road_transport_gta.json": 182137,
+    "verticals/salon_wellness_fitness.json": 120810,
+    "verticals/solar_renewable_energy.json": 128166,
+    "verticals/stationery_books_toys_gifts.json": 170757,
+    "verticals/steel_metals_scrap.json": 127248,
+    "verticals/textiles_apparel.json": 173563,
+    "verticals/timber_forest_produce.json": 125075,
+    "verticals/tobacco_pan_masala.json": 137966,
+    "verticals/travel_tourism_ticketing.json": 102799,
+    "verticals/utilities_electricity_water_telecom.json": 121615,
+    "verticals/warehousing_cold_storage_3pl.json": 151267
+  },
+  "verticals": {
+    "vert.advertising_media_events": {
+      "charges": 51,
+      "line_fields": 25,
+      "header_fields": 14,
+      "examples": 7,
+      "state_variations": 12,
+      "subsegments": 9
+    },
+    "vert.agri_inputs": {
+      "charges": 43,
+      "line_fields": 33,
+      "header_fields": 21,
+      "examples": 5,
+      "state_variations": 22,
+      "subsegments": 11
+    },
+    "vert.agri_mandi_apmc": {
+      "charges": 55,
+      "line_fields": 34,
+      "header_fields": 27,
+      "examples": 7,
+      "state_variations": 36,
+      "subsegments": 12
+    },
+    "vert.agro_processing": {
+      "charges": 52,
+      "line_fields": 39,
+      "header_fields": 19,
+      "examples": 6,
+      "state_variations": 20,
+      "subsegments": 12
+    },
+    "vert.air_freight_cargo": {
+      "charges": 49,
+      "line_fields": 24,
+      "header_fields": 24,
+      "examples": 5,
+      "state_variations": 36,
+      "subsegments": 8
+    },
+    "vert.automobile_dealership_service": {
+      "charges": 64,
+      "line_fields": 40,
+      "header_fields": 23,
+      "examples": 8,
+      "state_variations": 26,
+      "subsegments": 13
+    },
+    "vert.cement_building_materials": {
+      "charges": 58,
+      "line_fields": 33,
+      "header_fields": 22,
+      "examples": 7,
+      "state_variations": 34,
+      "subsegments": 13
+    },
+    "vert.chemicals_plastics_packaging": {
+      "charges": 49,
+      "line_fields": 43,
+      "header_fields": 22,
+      "examples": 7,
+      "state_variations": 22,
+      "subsegments": 12
+    },
+    "vert.construction_contracting_real_estate": {
+      "charges": 56,
+      "line_fields": 32,
+      "header_fields": 17,
+      "examples": 5,
+      "state_variations": 22,
+      "subsegments": 9
+    },
+    "vert.consumer_electronics_mobile": {
+      "charges": 50,
+      "line_fields": 34,
+      "header_fields": 19,
+      "examples": 7,
+      "state_variations": 27,
+      "subsegments": 10
+    },
+    "vert.cosmetics_personal_care": {
+      "charges": 45,
+      "line_fields": 34,
+      "header_fields": 17,
+      "examples": 6,
+      "state_variations": 20,
+      "subsegments": 15
+    },
+    "vert.courier_express_parcel": {
+      "charges": 49,
+      "line_fields": 27,
+      "header_fields": 21,
+      "examples": 5,
+      "state_variations": 30,
+      "subsegments": 9
+    },
+    "vert.dairy_poultry_fisheries_meat": {
+      "charges": 46,
+      "line_fields": 31,
+      "header_fields": 18,
+      "examples": 6,
+      "state_variations": 25,
+      "subsegments": 7
+    },
+    "vert.ecommerce_marketplace_seller": {
+      "charges": 47,
+      "line_fields": 38,
+      "header_fields": 20,
+      "examples": 6,
+      "state_variations": 22,
+      "subsegments": 11
+    },
+    "vert.education_training": {
+      "charges": 44,
+      "line_fields": 19,
+      "header_fields": 14,
+      "examples": 6,
+      "state_variations": 13,
+      "subsegments": 12
+    },
+    "vert.equipment_rental_hire": {
+      "charges": 52,
+      "line_fields": 34,
+      "header_fields": 18,
+      "examples": 7,
+      "state_variations": 23,
+      "subsegments": 12
+    },
+    "vert.financial_services_nbfc": {
+      "charges": 57,
+      "line_fields": 36,
+      "header_fields": 12,
+      "examples": 6,
+      "state_variations": 14,
+      "subsegments": 13
+    },
+    "vert.fmcg_distribution": {
+      "charges": 58,
+      "line_fields": 37,
+      "header_fields": 22,
+      "examples": 6,
+      "state_variations": 36,
+      "subsegments": 12
+    },
+    "vert.food_beverage_restaurants": {
+      "charges": 50,
+      "line_fields": 25,
+      "header_fields": 18,
+      "examples": 7,
+      "state_variations": 26,
+      "subsegments": 8
+    },
+    "vert.footwear_leather": {
+      "charges": 47,
+      "line_fields": 35,
+      "header_fields": 19,
+      "examples": 7,
+      "state_variations": 19,
+      "subsegments": 14
+    },
+    "vert.furniture_home_furnishing": {
+      "charges": 49,
+      "line_fields": 37,
+      "header_fields": 18,
+      "examples": 7,
+      "state_variations": 23,
+      "subsegments": 15
+    },
+    "vert.government_supply_b2g": {
+      "charges": 41,
+      "line_fields": 24,
+      "header_fields": 15,
+      "examples": 6,
+      "state_variations": 18,
+      "subsegments": 9
+    },
+    "vert.hardware_paints_sanitary_tiles_plywood": {
+      "charges": 41,
+      "line_fields": 32,
+      "header_fields": 11,
+      "examples": 6,
+      "state_variations": 18,
+      "subsegments": 9
+    },
+    "vert.healthcare_hospitals_diagnostics": {
+      "charges": 68,
+      "line_fields": 30,
+      "header_fields": 29,
+      "examples": 8,
+      "state_variations": 30,
+      "subsegments": 13
+    },
+    "vert.hotels_hospitality": {
+      "charges": 48,
+      "line_fields": 29,
+      "header_fields": 29,
+      "examples": 5,
+      "state_variations": 23,
+      "subsegments": 10
+    },
+    "vert.import_export_trade": {
+      "charges": 54,
+      "line_fields": 27,
+      "header_fields": 23,
+      "examples": 6,
+      "state_variations": 37,
+      "subsegments": 8
+    },
+    "vert.industrial_machinery_spares": {
+      "charges": 43,
+      "line_fields": 32,
+      "header_fields": 17,
+      "examples": 6,
+      "state_variations": 15,
+      "subsegments": 8
+    },
+    "vert.it_software_saas": {
+      "charges": 48,
+      "line_fields": 26,
+      "header_fields": 18,
+      "examples": 6,
+      "state_variations": 10,
+      "subsegments": 12
+    },
+    "vert.jewellery_bullion": {
+      "charges": 50,
+      "line_fields": 42,
+      "header_fields": 22,
+      "examples": 8,
+      "state_variations": 22,
+      "subsegments": 17
+    },
+    "vert.kirana_general_retail": {
+      "charges": 46,
+      "line_fields": 36,
+      "header_fields": 33,
+      "examples": 7,
+      "state_variations": 36,
+      "subsegments": 14
+    },
+    "vert.liquor_alcobev": {
+      "charges": 44,
+      "line_fields": 26,
+      "header_fields": 18,
+      "examples": 5,
+      "state_variations": 33,
+      "subsegments": 10
+    },
+    "vert.manpower_security_facility": {
+      "charges": 45,
+      "line_fields": 27,
+      "header_fields": 14,
+      "examples": 6,
+      "state_variations": 15,
+      "subsegments": 8
+    },
+    "vert.manufacturing_job_work": {
+      "charges": 47,
+      "line_fields": 32,
+      "header_fields": 18,
+      "examples": 6,
+      "state_variations": 18,
+      "subsegments": 11
+    },
+    "vert.mining_coal_minerals": {
+      "charges": 44,
+      "line_fields": 34,
+      "header_fields": 15,
+      "examples": 6,
+      "state_variations": 18,
+      "subsegments": 10
+    },
+    "vert.ocean_shipping_freight_forwarding": {
+      "charges": 55,
+      "line_fields": 24,
+      "header_fields": 24,
+      "examples": 5,
+      "state_variations": 27,
+      "subsegments": 8
+    },
+    "vert.optical_watches_accessories": {
+      "charges": 51,
+      "line_fields": 34,
+      "header_fields": 22,
+      "examples": 7,
+      "state_variations": 19,
+      "subsegments": 12
+    },
+    "vert.packers_movers": {
+      "charges": 39,
+      "line_fields": 20,
+      "header_fields": 22,
+      "examples": 4,
+      "state_variations": 23,
+      "subsegments": 8
+    },
+    "vert.petroleum_fuel_gas": {
+      "charges": 54,
+      "line_fields": 36,
+      "header_fields": 21,
+      "examples": 7,
+      "state_variations": 36,
+      "subsegments": 11
+    },
+    "vert.pharma_medical_distribution": {
+      "charges": 46,
+      "line_fields": 32,
+      "header_fields": 18,
+      "examples": 5,
+      "state_variations": 22,
+      "subsegments": 15
+    },
+    "vert.printing_publishing": {
+      "charges": 46,
+      "line_fields": 32,
+      "header_fields": 15,
+      "examples": 6,
+      "state_variations": 18,
+      "subsegments": 11
+    },
+    "vert.professional_services": {
+      "charges": 46,
+      "line_fields": 24,
+      "header_fields": 17,
+      "examples": 5,
+      "state_variations": 18,
+      "subsegments": 9
+    },
+    "vert.rail_freight_multimodal": {
+      "charges": 38,
+      "line_fields": 23,
+      "header_fields": 22,
+      "examples": 4,
+      "state_variations": 29,
+      "subsegments": 8
+    },
+    "vert.rent_leasing_property": {
+      "charges": 42,
+      "line_fields": 21,
+      "header_fields": 16,
+      "examples": 6,
+      "state_variations": 14,
+      "subsegments": 9
+    },
+    "vert.repair_maintenance_amc": {
+      "charges": 47,
+      "line_fields": 26,
+      "header_fields": 12,
+      "examples": 5,
+      "state_variations": 11,
+      "subsegments": 10
+    },
+    "vert.road_transport_gta": {
+      "charges": 58,
+      "line_fields": 27,
+      "header_fields": 24,
+      "examples": 5,
+      "state_variations": 37,
+      "subsegments": 11
+    },
+    "vert.salon_wellness_fitness": {
+      "charges": 52,
+      "line_fields": 31,
+      "header_fields": 12,
+      "examples": 5,
+      "state_variations": 12,
+      "subsegments": 10
+    },
+    "vert.solar_renewable_energy": {
+      "charges": 44,
+      "line_fields": 28,
+      "header_fields": 13,
+      "examples": 5,
+      "state_variations": 22,
+      "subsegments": 9
+    },
+    "vert.stationery_books_toys_gifts": {
+      "charges": 44,
+      "line_fields": 35,
+      "header_fields": 17,
+      "examples": 6,
+      "state_variations": 20,
+      "subsegments": 15
+    },
+    "vert.steel_metals_scrap": {
+      "charges": 41,
+      "line_fields": 31,
+      "header_fields": 19,
+      "examples": 5,
+      "state_variations": 20,
+      "subsegments": 10
+    },
+    "vert.textiles_apparel": {
+      "charges": 56,
+      "line_fields": 42,
+      "header_fields": 22,
+      "examples": 6,
+      "state_variations": 27,
+      "subsegments": 13
+    },
+    "vert.timber_forest_produce": {
+      "charges": 42,
+      "line_fields": 25,
+      "header_fields": 13,
+      "examples": 6,
+      "state_variations": 21,
+      "subsegments": 10
+    },
+    "vert.tobacco_pan_masala": {
+      "charges": 42,
+      "line_fields": 30,
+      "header_fields": 15,
+      "examples": 6,
+      "state_variations": 32,
+      "subsegments": 8
+    },
+    "vert.travel_tourism_ticketing": {
+      "charges": 48,
+      "line_fields": 26,
+      "header_fields": 11,
+      "examples": 6,
+      "state_variations": 14,
+      "subsegments": 11
+    },
+    "vert.utilities_electricity_water_telecom": {
+      "charges": 54,
+      "line_fields": 32,
+      "header_fields": 14,
+      "examples": 6,
+      "state_variations": 18,
+      "subsegments": 12
+    },
+    "vert.warehousing_cold_storage_3pl": {
+      "charges": 52,
+      "line_fields": 27,
+      "header_fields": 22,
+      "examples": 5,
+      "state_variations": 27,
+      "subsegments": 10
+    }
+  },
+  "ids_defined": 9231,
+  "references": 46549
+}

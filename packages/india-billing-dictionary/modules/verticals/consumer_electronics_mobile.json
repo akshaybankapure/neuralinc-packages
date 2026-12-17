@@ -1,0 +1,6216 @@
+{
+  "id": "vert.consumer_electronics_mobile",
+  "name": "Consumer electronics, mobile phones and home appliances",
+  "sector": "trading",
+  "summary": "Brand / importer / contract manufacturer -> national or regional distributor (RDS) -> sub-distributor -> dealer / single-store retailer / large-format retail (LFR) chain / e-commerce -> consumer. Serial-tracked goods (two IMEIs per dual-SIM phone, indoor + outdoor serial for split ACs), MRP printed but street price set by brand MOP (market operating price), thin front margins topped up by back-end schemes (sell-in, sell-out / tertiary activation, price protection, display, promoter support) settled by credit notes. B2C bills are tax-inclusive at 18% for almost everything after GST 2.0 (ACs, all TVs and dishwashers moved from 28% to 18% on 22 Sep 2025; phones were already 18%). Consumer finance (no-cost EMI, NBFC 'file charge', down payment), bank instant discounts, exchange offers, installation add-ons (copper pipe, stand, stabiliser) and extended warranty make the retail bill the most adjustment-heavy in retail. Used/refurbished phones are sold under the margin scheme (CGST Rule 32(5)). Nano grey-market and accessory stalls still issue kacha parchis.",
+  "subsegments": [
+    {
+      "id": "vert.consumer_electronics_mobile.brand_national_distribution",
+      "name": "Brand / importer to national & regional distributors",
+      "notes": "Brand (often an Indian subsidiary importing or buying from an EMS contract manufacturer) bills national distributors or RDS (regional distributors) from state warehouses / C&F.",
+      "billing_specifics": [
+        "Tax invoice at DP (dealer price) or 'billing price' net of on-invoice margin; e-invoice IRN always (AATO > 5 cr)",
+        "IMEI/serial annexure attached or uploaded to brand DMS; carton serial / master carton ID",
+        "Stock transfer from brand's other-state warehouse = branch transfer invoice with IGST (distinct person)",
+        "Back-end: sell-in target slabs, price protection CNs, tertiary activation payouts, display support, ISD/promoter salary support",
+        "Credit period 0-30 days, often against bank guarantee / channel finance (dealer financing by banks)"
+      ]
+    },
+    {
+      "id": "vert.consumer_electronics_mobile.regional_sub_distribution",
+      "name": "Regional distributor / sub-distributor (mobile 'RDS' network)",
+      "notes": "RDS bills retailers in its territory via FOS (field officer) beat; sub-distributors in tier-3 towns.",
+      "billing_specifics": [
+        "DMS-generated invoice per retailer with IMEI listing; scheme (sell-in) shown as on-invoice discount or later CN",
+        "Prices pegged to brand price list: DP to retailer, MOP printed for reference, MRP",
+        "Price-drop: brand announces new DP; channel stock on hand (as of 23:59 of the effective date) gets price protection CN passed down",
+        "Intra-state e-way bill as per state limit; frequent small consignments by two-wheeler",
+        "TDS u/s 194Q (393 under 2025 Act) deducted by retailer buyers with turnover > 10 cr on purchases above 50 L"
+      ]
+    },
+    {
+      "id": "vert.consumer_electronics_mobile.mobile_retail_single_store",
+      "name": "Single-store mobile retailer / multi-brand mobile shop",
+      "notes": "The classic 'mobile gallery': phones, accessories, recharge, SIM, small repairs, used-phone exchange.",
+      "billing_specifics": [
+        "B2C tax invoice at MOP inclusive of 18% GST; IMEI 1 and IMEI 2 printed under the model name",
+        "Accessories (tempered glass, cover, charger, earphones) on same bill, 18%; TG fitting ₹0-50",
+        "Payment split: cash / UPI / card / NBFC finance (Bajaj, HDB, Home Credit, TVS Credit, etc.) / exchange value",
+        "NBFC delivery order (DO) number, loan ID and down payment on the bill; 'file charge' paid to NBFC",
+        "Old phone taken in exchange from consumer recorded on a purchase voucher (no GST, unregistered seller)",
+        "Recharge / bill-payment commission and SIM activation are separate income streams, usually not on the GST sales bill"
+      ]
+    },
+    {
+      "id": "vert.consumer_electronics_mobile.appliance_dealer",
+      "name": "Appliance and multi-brand consumer-durables dealer",
+      "notes": "TVs, refrigerators, washing machines, ACs, kitchen appliances; brand dealer or multi-brand showroom in a town.",
+      "billing_specifics": [
+        "Serial number per unit; split AC = indoor and outdoor serial, sometimes compressor serial",
+        "Delivery + installation by brand-authorised technician; 'free standard installation' then chargeable extras (copper pipe per ft/m, outdoor stand, drain pipe, core cutting)",
+        "Stabiliser / stand bundling: separate 18% line, or combo price apportioned",
+        "Consumer-durable loan with zero down payment / 'zero DP' schemes; dealer subvention (DBD) deducted by NBFC from disbursement",
+        "Festival offers (Diwali, Onam, Pongal, Durga Puja, Navratri, Akshaya Tritiya) with gifts / assured gifts / scratch cards"
+      ]
+    },
+    {
+      "id": "vert.consumer_electronics_mobile.lfr_chain",
+      "name": "Large format retail (LFR) electronics chains and brand exclusive stores",
+      "notes": "National/regional chains and brand-owned/franchised exclusive stores; SAP/Oracle POS.",
+      "billing_specifics": [
+        "POS tax invoice with store GSTIN, invoice series per store/till, HSN 6-digit, IRN only for B2B sales",
+        "Bank instant discount, card EMI (no-cost via brand subvention), loyalty points, coupons, exchange via buyback partner",
+        "Extended warranty / damage protection plans sold as own SKU (18%) or as insurer's corporate agent (commission income)",
+        "Delivery, installation, demo appointment numbers printed; in-house service brand",
+        "B2B 'corporate sales' with customer GSTIN; govt sales via GeM"
+      ]
+    },
+    {
+      "id": "vert.consumer_electronics_mobile.ecommerce_d2c",
+      "name": "Online sale of electronics (marketplace sellers, brand D2C, quick commerce)",
+      "notes": "Seller invoice generated by marketplace on seller's behalf; IMEI captured at packing.",
+      "billing_specifics": [
+        "Invoice shows IMEI/serial, warranty, seller GSTIN in warehouse state",
+        "Bank offers usually shown as payment tender; marketplace-funded discounts reduce value",
+        "GST TCS 0.5% by e-commerce operator, TDS 194-O 0.1% (393 under 2025 Act) — see vert.ecommerce_marketplace_seller",
+        "Open-box / exchange pickup at doorstep with device-health check"
+      ]
+    },
+    {
+      "id": "vert.consumer_electronics_mobile.accessories_wholesale",
+      "name": "Accessories, spares and grey-market wholesale",
+      "notes": "Delhi Gaffar Market / Karol Bagh, Mumbai Manish Market / Lamington Road, Chennai Ritchie Street, Kolkata Chandni Chowk, Hyderabad Jagdish Market, Bengaluru SP Road.",
+      "billing_specifics": [
+        "Dozen / box / piece pricing for covers, TGs, cables, chargers, earphones; mixed branded and unbranded",
+        "Kacha estimate common for cash trade; pakka bill on request with 18%",
+        "Combo rate per 'set' (charger + cable), per 'pair' (earbuds), per box of 10/50 TGs",
+        "BIS CRS R-number required on chargers, power banks, adaptors — non-BIS stock is a red flag"
+      ]
+    },
+    {
+      "id": "vert.consumer_electronics_mobile.refurbished_used",
+      "name": "Refurbished and used phones / laptops",
+      "notes": "Organised refurbishers and neighbourhood used-phone dealers.",
+      "billing_specifics": [
+        "Buy from individuals on purchase voucher (no GST); sell under margin scheme Rule 32(5): GST on (sale - purchase) where no ITC taken",
+        "Grade (A/B/C, 'superb/good/fair'), battery health %, warranty 3-12 months by refurbisher",
+        "IMEI checked against CEIR / KYM before purchase; seller ID proof retained",
+        "Organised refurbishers buying from brands/marketplaces with ITC charge 18% on full value instead"
+      ]
+    },
+    {
+      "id": "vert.consumer_electronics_mobile.it_computer_peripherals",
+      "name": "Laptops, computers, printers and IT peripherals retail",
+      "notes": "Nehru Place / Lamington Road style IT shops and brand IT stores; overlaps with vert.it_software_saas for software.",
+      "billing_specifics": [
+        "Serial number + service tag; OS/Office licence key as separate line (software 18%)",
+        "Assembled desktops: component-wise lines; assembly charge 18%",
+        "Corporate B2B with PO, e-invoice, TDS 194Q, AMC quotes"
+      ]
+    },
+    {
+      "id": "vert.consumer_electronics_mobile.institutional_csd_gem",
+      "name": "Institutional, CSD canteen and GeM supply",
+      "notes": "Supplies to CSD/CPC canteens, PSUs, govt offices.",
+      "billing_specifics": [
+        "CSD pricing at brand-specified canteen rates; tax per CSD terms (verify)",
+        "GeM orders: contract number on invoice, CRAC (consignee receipt & acceptance certificate) before payment",
+        "GST TDS 2% (sec 51) when govt contract value > ₹2.5 L"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.brand_owner",
+    "role.importer",
+    "role.manufacturer",
+    "role.contract_manufacturer",
+    "role.c_and_f_agent",
+    "role.distributor",
+    "role.sub_distributor",
+    "role.dealer",
+    "role.retailer",
+    "role.franchisee",
+    "role.ecommerce_seller",
+    "role.repairer",
+    "role.trader_stockist",
+    "role.institutional_supplier",
+    "role.govt_supplier",
+    "role.commission_agent"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.b2c_retail",
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.dealer_network",
+    "chan.general_trade",
+    "chan.modern_trade",
+    "chan.marketplace",
+    "chan.quick_commerce",
+    "chan.d2c_website",
+    "chan.social_commerce",
+    "chan.institutional",
+    "chan.gem_portal",
+    "chan.csd_canteen",
+    "chan.exhibition_fair",
+    "chan.branch_transfer",
+    "chan.tele_order"
+  ],
+  "hsn_sac": [
+    {
+      "code": "85171300",
+      "description": "Smartphones",
+      "gst_rate_pct": 18,
+      "notes": "Mobile phones moved to 18% on 1 Apr 2020 and stayed at 18% under GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85171400",
+      "description": "Other telephones for cellular networks (feature phones)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85176290",
+      "description": "Smart watches, wearables, routers, Bluetooth/Wi-Fi devices",
+      "gst_rate_pct": 18,
+      "notes": "Classification of smartwatches under 8517 62 is common; verify for fitness bands.",
+      "confidence": "verify"
+    },
+    {
+      "code": "85177990",
+      "description": "Parts of mobile phones (display assemblies, back panels)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85044030",
+      "description": "Mobile chargers / adaptors",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85076000",
+      "description": "Lithium-ion batteries, power banks",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85183000",
+      "description": "Headphones, earphones, TWS earbuds",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85182200",
+      "description": "Multiple loudspeakers / soundbars / home theatre",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85444299",
+      "description": "Data/charging cables",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85235100",
+      "description": "Memory cards, pen drives (solid-state storage)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "39269099",
+      "description": "Plastic mobile covers / cases",
+      "gst_rate_pct": 18,
+      "notes": "Covers of leather or textile may classify elsewhere; most cases are 18%.",
+      "confidence": "verify"
+    },
+    {
+      "code": "70071900",
+      "description": "Tempered glass screen protectors",
+      "gst_rate_pct": 18,
+      "notes": "Some classify under 3919/3926 for film guards; rate 18% either way (verify heading).",
+      "confidence": "verify"
+    },
+    {
+      "code": "84151010",
+      "description": "Split / window air conditioners",
+      "gst_rate_pct": 18,
+      "notes": "Reduced from 28% to 18% w.e.f. 22 Sep 2025 (GST 2.0).",
+      "confidence": "statutory"
+    },
+    {
+      "code": "84159000",
+      "description": "Parts of air conditioners",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85287200",
+      "description": "Television sets (LED/LCD/OLED, all screen sizes)",
+      "gst_rate_pct": 18,
+      "notes": "Earlier TVs above 32 inch were 28%; all TVs 18% from 22 Sep 2025.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85285200",
+      "description": "Monitors",
+      "gst_rate_pct": 18,
+      "notes": "Monitors and projectors moved to 18% under GST 2.0 (verify sub-heading).",
+      "confidence": "statutory"
+    },
+    {
+      "code": "84181000",
+      "description": "Refrigerators",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "84501100",
+      "description": "Washing machines (fully automatic)",
+      "gst_rate_pct": 18,
+      "notes": "Washing machines were already 18% for most capacities before GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "84221100",
+      "description": "Dishwashers (household)",
+      "gst_rate_pct": 18,
+      "notes": "Reduced from 28% to 18% w.e.f. 22 Sep 2025.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85165000",
+      "description": "Microwave ovens",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85094010",
+      "description": "Mixer grinders, juicers",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85161000",
+      "description": "Water heaters / geysers",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85164000",
+      "description": "Electric irons",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "84145110",
+      "description": "Ceiling / table fans",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "84212110",
+      "description": "Water purifiers (RO)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85081100",
+      "description": "Vacuum cleaners",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "84713010",
+      "description": "Laptops / notebooks",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "84433100",
+      "description": "Printers / multifunction devices",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85258900",
+      "description": "Cameras, action cams, CCTV cameras",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85044090",
+      "description": "Voltage stabilisers / inverters (UPS)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "85072000",
+      "description": "Lead-acid inverter batteries",
+      "gst_rate_pct": 18,
+      "notes": "Lead-acid batteries reduced 28% -> 18% under GST 2.0 (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "95045000",
+      "description": "Video game consoles",
+      "gst_rate_pct": 18,
+      "notes": "Consoles were 18% before; verify post GST 2.0 placement.",
+      "confidence": "verify"
+    },
+    {
+      "code": "85414300",
+      "description": "Solar panels / modules",
+      "gst_rate_pct": 5,
+      "notes": "Solar devices 5% under GST 2.0; mostly vert.solar_renewable_energy.",
+      "confidence": "verify"
+    },
+    {
+      "code": "9987",
+      "description": "Installation, repair and maintenance services (SAC 9987xx)",
+      "gst_rate_pct": 18,
+      "notes": "Installation billed separately by dealer/technician; follows principal if part of composite supply.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998714",
+      "description": "Maintenance and repair of computers and peripherals",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998719",
+      "description": "Maintenance and repair of other goods incl. appliances (extended warranty sold by non-insurer often placed here)",
+      "gst_rate_pct": 18,
+      "notes": "Extended warranty classification debated: 9987 vs 9971; rate 18% either way.",
+      "confidence": "verify"
+    },
+    {
+      "code": "997134",
+      "description": "Device / damage protection insurance (general insurance services)",
+      "gst_rate_pct": 18,
+      "notes": "Only when sold as insurance; dealer earns commission (SAC 997161 agent, RCM-like rules for insurance agents do not apply to corporate agents — verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "997113",
+      "description": "Credit-granting services incl. EMI processing fee (file charge)",
+      "gst_rate_pct": 18,
+      "notes": "Interest itself is exempt; processing fee taxable.",
+      "confidence": "statutory"
+    }
+  ],
+  "billing_models": [
+    "bm.per_piece",
+    "bm.mrp_based",
+    "bm.emi_instalment",
+    "bm.barter_exchange",
+    "bm.margin_scheme",
+    "bm.package",
+    "bm.lease_rental",
+    "bm.subscription",
+    "bm.contract_rate"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.consumer_electronics_mobile.bill_type",
+      "name": "Bill type",
+      "type": "enum",
+      "required": true,
+      "enum": [
+        "B2C retail invoice",
+        "B2B tax invoice",
+        "sell-in (distributor to dealer)",
+        "bill of supply",
+        "margin scheme invoice",
+        "kacha estimate",
+        "credit note",
+        "delivery challan (demo/replacement)"
+      ],
+      "aliases": {
+        "en": [
+          "invoice type",
+          "retail invoice",
+          "tax invoice"
+        ],
+        "hi_latn": [
+          "pakka bill",
+          "kacha bill"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.store_code",
+      "name": "Store / branch code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "store id",
+          "site code",
+          "plant",
+          "branch"
+        ]
+      },
+      "examples": [
+        "CHN-ANN-014"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.customer_mobile",
+      "name": "Customer mobile number",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mob",
+          "contact no",
+          "cust mobile",
+          "phone"
+        ]
+      },
+      "validation": "10 digits starting 6-9",
+      "examples": [
+        "98xxxxxx21"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.customer_name_address",
+      "name": "Customer name and address",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bill to",
+          "sold to",
+          "customer"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.customer_gstin",
+      "name": "Customer GSTIN (B2B / dealer)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "buyer GSTIN",
+          "dealer GSTIN"
+        ]
+      },
+      "validation": "15-char GSTIN; first two digits = state code"
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.place_of_supply",
+      "name": "Place of supply",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "POS",
+          "state code"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.salesperson_code",
+      "name": "Salesperson / promoter (ISD) code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "promoter",
+          "ISD",
+          "sales exec",
+          "SE code",
+          "FOS"
+        ]
+      },
+      "examples": [
+        "ISD-SAM-2231"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.financier",
+      "name": "Financier / NBFC",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "finance",
+          "loan by",
+          "EMI partner",
+          "financer"
+        ],
+        "hi_latn": [
+          "finance company"
+        ]
+      },
+      "examples": [
+        "Bajaj Finance",
+        "HDB Financial",
+        "Home Credit",
+        "TVS Credit",
+        "IDFC First"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.finance_do_number",
+      "name": "NBFC delivery order (DO) / loan ID",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DO no",
+          "loan no",
+          "LAN",
+          "agreement no",
+          "approval no"
+        ]
+      },
+      "validation": "Present whenever finance amount > 0"
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.emi_scheme",
+      "name": "EMI scheme / tenure",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "scheme",
+          "tenure",
+          "EMI plan"
+        ],
+        "hi_latn": [
+          "kist",
+          "kisht"
+        ]
+      },
+      "examples": [
+        "6/0 (6 months, 0 advance EMI)",
+        "10/2",
+        "9 months no cost"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.down_payment",
+      "name": "Down payment",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DP",
+          "advance",
+          "margin money"
+        ],
+        "hi_latn": [
+          "pehle bharna"
+        ]
+      },
+      "validation": "Down payment + finance amount = amount financed basis"
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.bank_offer_ref",
+      "name": "Bank offer / card offer reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bank offer",
+          "instant discount",
+          "card offer",
+          "offer id"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.exchange_ref",
+      "name": "Exchange reference (old device IMEI/model, buyback partner ID)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "exchange",
+          "old device",
+          "buyback id",
+          "trade-in"
+        ],
+        "hi_latn": [
+          "purana phone",
+          "badli"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.delivery_install_date",
+      "name": "Delivery / installation date and ticket",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "installation call no",
+          "demo request",
+          "service request",
+          "ticket"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.sell_out_claim_ref",
+      "name": "Scheme / claim reference (B2B CN)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "scheme code",
+          "claim no",
+          "payout ref",
+          "CN ref"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.price_list_ref",
+      "name": "Price list / DP circular reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "price circular",
+          "DP list",
+          "price drop circular",
+          "PD letter"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.irn",
+      "name": "IRN / e-invoice QR",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IRN",
+          "ack no",
+          "signed QR"
+        ]
+      },
+      "validation": "Mandatory on B2B invoices if supplier AATO > ₹5 cr"
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.eway_bill_no",
+      "name": "E-way bill number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EWB",
+          "e-way bill"
+        ]
+      },
+      "validation": "12 digits"
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.warranty_registration",
+      "name": "Warranty registration / activation date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "activation date",
+          "warranty start",
+          "date of purchase (DOP)"
+        ]
+      }
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.consumer_electronics_mobile.sku_model_code",
+      "name": "Model code / SKU",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "model no",
+          "SKU",
+          "article",
+          "material code",
+          "item code"
+        ]
+      },
+      "examples": [
+        "SM-A356EZKGINS",
+        "MR-1.5T-5S-INV"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.brand",
+      "name": "Brand",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "make",
+          "company",
+          "mfr"
+        ],
+        "hi_latn": [
+          "company"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.model_name",
+      "name": "Model name / description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "description",
+          "product",
+          "item"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.colour",
+      "name": "Colour",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "color",
+          "clr",
+          "shade"
+        ],
+        "hi_latn": [
+          "rang"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.ram_rom_variant",
+      "name": "Variant (RAM/storage)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "variant",
+          "config",
+          "GB",
+          "8+128"
+        ]
+      },
+      "examples": [
+        "8GB+128GB",
+        "6/128",
+        "12+256"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.imei_1",
+      "name": "IMEI 1",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IMEI",
+          "IMEI1",
+          "IMEI no",
+          "IMEI-1"
+        ]
+      },
+      "validation": "15 digits, Luhn check digit; unique across all sales",
+      "examples": [
+        "356789104512348"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.imei_2",
+      "name": "IMEI 2",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IMEI2",
+          "IMEI-2",
+          "second IMEI"
+        ]
+      },
+      "validation": "15 digits, Luhn; differs from IMEI 1; usually same TAC (first 8 digits)",
+      "examples": [
+        "356789104512355"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.serial_number",
+      "name": "Serial number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "S/N",
+          "SN",
+          "Sr No",
+          "serial no",
+          "service tag",
+          "barcode no"
+        ]
+      },
+      "validation": "count(serial) = qty for serial-tracked items"
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.indoor_serial",
+      "name": "Indoor unit serial (split AC)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IDU",
+          "IDU sr no",
+          "indoor sr"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.outdoor_serial",
+      "name": "Outdoor unit serial (split AC)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ODU",
+          "ODU sr no",
+          "outdoor sr"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.ean",
+      "name": "EAN / GTIN barcode",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "barcode",
+          "EAN-13",
+          "UPC"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.hsn",
+      "name": "HSN code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "HSN/SAC"
+        ]
+      },
+      "validation": "4 digits if AATO ≤ ₹5 cr else 6; chapters 84/85 mostly"
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.qty",
+      "name": "Quantity",
+      "type": "quantity",
+      "required": true,
+      "unit": "unit.piece",
+      "aliases": {
+        "en": [
+          "qty",
+          "nos",
+          "pcs",
+          "units"
+        ],
+        "hi_latn": [
+          "nag",
+          "piece"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.mrp",
+      "name": "MRP",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MRP",
+          "max retail price",
+          "list price"
+        ]
+      },
+      "validation": "selling price incl. tax ≤ MRP"
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.mop",
+      "name": "MOP (market operating price / best buy price)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MOP",
+          "best price",
+          "BBP",
+          "street price",
+          "market price"
+        ]
+      },
+      "validation": "MOP ≤ MRP; retailer selling below MOP may attract brand penalty"
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.dealer_price",
+      "name": "Dealer price (DP) / billing price",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DP",
+          "dealer price",
+          "billing price",
+          "BP",
+          "NLC (net landing cost)"
+        ]
+      },
+      "validation": "DP < MOP ≤ MRP"
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.unit_price",
+      "name": "Unit price (as billed)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "price",
+          "unit rate",
+          "SP"
+        ],
+        "hi_latn": [
+          "bhav",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.tax_inclusive_flag",
+      "name": "Price inclusive of tax?",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "incl. GST",
+          "inclusive",
+          "MRP incl of all taxes"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.discount_line",
+      "name": "Line discount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "disc",
+          "discount",
+          "less",
+          "offer"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "kam kiya"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.taxable_value",
+      "name": "Taxable value",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "taxable",
+          "assessable value",
+          "value before tax"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "required": true,
+      "aliases": {
+        "en": [
+          "GST%",
+          "tax rate"
+        ]
+      },
+      "validation": "18 for almost all goods in chapters 84/85 after 22 Sep 2025; 28 is legacy",
+      "examples": [
+        "18"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.capacity_size",
+      "name": "Capacity / size",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ton",
+          "TR",
+          "litres",
+          "kg",
+          "inch",
+          "screen size",
+          "cm"
+        ]
+      },
+      "examples": [
+        "1.5 Ton",
+        "55 inch (139 cm)",
+        "253 L",
+        "7 kg"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.bee_star_rating",
+      "name": "BEE star rating",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "aliases": {
+        "en": [
+          "star",
+          "energy rating",
+          "BEE"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.warranty_months",
+      "name": "Warranty (months)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "warranty",
+          "guarantee"
+        ],
+        "hi_latn": [
+          "guarantee",
+          "warranty"
+        ]
+      },
+      "examples": [
+        "12",
+        "comp 120 months (compressor)"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.mfg_month_year",
+      "name": "Month/year of manufacture",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mfd",
+          "mfg date",
+          "month & year of mfg"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.country_of_origin",
+      "name": "Country of origin",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "made in",
+          "COO"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.bis_r_number",
+      "name": "BIS CRS registration number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "R-number",
+          "IS 13252",
+          "BIS reg no"
+        ]
+      },
+      "validation": "Format R-XXXXXXXX; required on notified electronics"
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.box_condition",
+      "name": "Box / unit condition",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "sealed",
+        "open box",
+        "display/demo",
+        "refurbished",
+        "used"
+      ],
+      "aliases": {
+        "en": [
+          "seal pack",
+          "box pack",
+          "open box",
+          "demo piece",
+          "display piece"
+        ],
+        "hi_latn": [
+          "seal pack",
+          "dabba pack"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.refurb_grade",
+      "name": "Refurbished grade / battery health",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "grade",
+          "condition",
+          "battery health"
+        ]
+      },
+      "examples": [
+        "A (Superb), BH 91%"
+      ]
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.used_purchase_price",
+      "name": "Purchase price of used device (margin scheme)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "purchase value",
+          "buy price",
+          "cost"
+        ]
+      },
+      "validation": "Used only for Rule 32(5) margin; never printed to the customer in many shops"
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.scheme_code",
+      "name": "Scheme code (sell-in / sell-out)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "scheme",
+          "promo code",
+          "payout code"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.activation_date",
+      "name": "Activation / tertiary sale date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "activation",
+          "tertiary date",
+          "first SIM-in date"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.doa_certificate",
+      "name": "DOA certificate number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DOA cert",
+          "DOA no",
+          "replacement authorisation"
+        ]
+      }
+    },
+    {
+      "id": "fld.consumer_electronics_mobile.bundle_parent",
+      "name": "Bundle / combo parent SKU",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "combo",
+          "bundle",
+          "set with"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.consumer_electronics_mobile.device_selling_price",
+      "name": "Device selling price (MOP-based, tax-inclusive)",
+      "kind": "base_value",
+      "description": "Price actually charged for the handset/appliance. B2C quotes are tax-inclusive; taxable value is back-calculated.",
+      "aliases": {
+        "en": [
+          "price",
+          "rate",
+          "selling price",
+          "SP",
+          "amount",
+          "MOP",
+          "net price"
+        ],
+        "hi": [
+          "कीमत",
+          "दाम"
+        ],
+        "hi_latn": [
+          "keemat",
+          "daam",
+          "bhav",
+          "rate"
+        ],
+        "ta_latn": [
+          "vilai"
+        ],
+        "te_latn": [
+          "dhara",
+          "rate"
+        ],
+        "bn_latn": [
+          "dam"
+        ],
+        "mr_latn": [
+          "kimmat"
+        ],
+        "gu_latn": [
+          "kimat",
+          "bhav"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "price",
+          "rate",
+          "MOP",
+          "selling price"
+        ],
+        "regex": [
+          "(?i)\\bM\\.?O\\.?P\\b",
+          "(?i)selling\\s*price"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.imei_1",
+          "fld.consumer_electronics_mobile.serial_number"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.back_calculated_from_mrp"
+        ],
+        "basis": "fld.consumer_electronics_mobile.unit_price",
+        "formula": "taxable_unit = incl_price / (1 + gst_rate/100); B2B: unit_price is tax-exclusive",
+        "typical_range": {
+          "INR_mobile": [
+            999,
+            199999
+          ],
+          "INR_ac": [
+            25000,
+            90000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.brand_owner",
+          "role.importer",
+          "role.manufacturer",
+          "role.distributor",
+          "role.sub_distributor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      },
+      "printed_as": [
+        "Rate column",
+        "MRP / MOP / Your price trio on LFR bills"
+      ]
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.mrp_reference",
+      "name": "MRP (reference only)",
+      "kind": "informational",
+      "description": "Statutory maximum retail price under Legal Metrology; on phones/TVs often 20-40% above street price, so 'You save' lines appear.",
+      "aliases": {
+        "en": [
+          "MRP",
+          "M.R.P.",
+          "max retail price",
+          "list price"
+        ],
+        "hi_latn": [
+          "em aar pee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "MRP",
+          "M.R.P"
+        ],
+        "regex": [
+          "(?i)\\bM\\.?R\\.?P\\.?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "MRP column",
+        "You saved ₹X = MRP - net"
+      ]
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.mop_reference",
+      "name": "MOP / best buy price (reference)",
+      "kind": "informational",
+      "description": "Brand-mandated market operating price; used by brands to police offline price and by retailers to show discount vs MRP.",
+      "aliases": {
+        "en": [
+          "MOP",
+          "market operating price",
+          "best buy price",
+          "BBP",
+          "operating price"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "MOP",
+          "best buy price"
+        ],
+        "regex": [
+          "(?i)\\bMOP\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.importer",
+          "role.manufacturer",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.dealer_price_dp",
+      "name": "Dealer price (DP) / billing price to retailer",
+      "kind": "base_value",
+      "description": "Tax-exclusive price at which RDS/distributor bills the retailer; brand price list fixes DP per model. NLC = DP net of on-invoice schemes + GST cost.",
+      "aliases": {
+        "en": [
+          "DP",
+          "dealer price",
+          "billing price",
+          "BP",
+          "landing",
+          "NLC",
+          "net landing cost"
+        ],
+        "hi_latn": [
+          "dealer rate",
+          "landing"
+        ],
+        "gu_latn": [
+          "dealer bhav"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DP",
+          "dealer price",
+          "billing price",
+          "NLC"
+        ],
+        "regex": [
+          "(?i)\\bD\\.?P\\.?\\b(?!\\s*(payment|paid))",
+          "(?i)\\bNLC\\b"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.scheme_code"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "basis": "fld.consumer_electronics_mobile.dealer_price",
+        "formula": "qty * DP",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.importer",
+          "role.manufacturer",
+          "role.distributor",
+          "role.sub_distributor"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "'DP' also means down payment on retail EMI bills — disambiguate by context (B2B vs NBFC fields)."
+      ]
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.counter_discount",
+      "name": "Counter / dealer discount",
+      "kind": "discount",
+      "description": "Discount given by the retailer at the counter below MOP or on accessories; reduces taxable value if shown on the invoice (sec 15(3)(a)).",
+      "aliases": {
+        "en": [
+          "discount",
+          "disc",
+          "less",
+          "special price",
+          "counter discount"
+        ],
+        "hi": [
+          "छूट"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "chhut",
+          "kam",
+          "kami"
+        ],
+        "mr_latn": [
+          "sut"
+        ],
+        "gu_latn": [
+          "chhut",
+          "vatav"
+        ],
+        "ta_latn": [
+          "thallupadi"
+        ],
+        "te_latn": [
+          "discount",
+          "taggimpu"
+        ],
+        "bn_latn": [
+          "chhar"
+        ],
+        "kn_latn": [
+          "riyayati"
+        ],
+        "ml_latn": [
+          "kizhivu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "discount",
+          "disc",
+          "less"
+        ],
+        "regex": [
+          "(?i)\\bdisc(ount)?\\b",
+          "(?i)\\bless\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_line"
+        ],
+        "formula": "line_gross - discount; if price is tax-inclusive, back-calc taxable after discount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "itc": "not_applicable",
+        "notes": "Pre-/at-supply discount on invoice reduces value.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales (net) / Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.brand_offer_discount",
+      "name": "Brand / launch offer discount (brand-funded)",
+      "kind": "discount",
+      "description": "Instant discount on the invoice funded by the brand (launch offer, festive price, 'special edition'); retailer recovers it from the brand via credit note.",
+      "aliases": {
+        "en": [
+          "brand offer",
+          "launch offer",
+          "special offer",
+          "festive offer",
+          "OEM discount",
+          "brand discount",
+          "price off"
+        ],
+        "hi_latn": [
+          "company offer",
+          "company ki chhoot"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "brand offer",
+          "launch offer",
+          "festive offer",
+          "OEM discount"
+        ],
+        "co_occurs_with": [
+          "chg.consumer_electronics_mobile.sell_out_support"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "line_gross - brand_offer; brand later issues CN to retailer for the same amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Reduces value of retailer's B2C supply when shown on invoice. Brand's reimbursement to retailer is a discount on the brand->retailer supply (GST CN only if sec 15(3)(b)/34 conditions met) — not a separate service.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.bank_instant_discount",
+      "name": "Bank / card instant discount",
+      "kind": "adjustment",
+      "description": "Instant discount on specified cards/EMI funded by the issuing bank (sometimes co-funded by brand). Treatment varies: (a) shown as payment tender after tax — GST on full price because bank pays the balance (consideration from third party, sec 2(31)/15); (b) shown as pre-tax line discount when brand-funded and known at supply.",
+      "aliases": {
+        "en": [
+          "bank offer",
+          "instant discount",
+          "ID",
+          "card offer",
+          "HDFC offer",
+          "SBI offer",
+          "ICICI offer",
+          "bank discount",
+          "card discount"
+        ],
+        "hi_latn": [
+          "bank wala offer",
+          "card offer"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "instant discount",
+          "bank offer",
+          "card offer",
+          "bank discount"
+        ],
+        "regex": [
+          "(?i)instant\\s*disc",
+          "(?i)bank\\s*(offer|disc)"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.bank_offer_ref"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal",
+          "calc.flat"
+        ],
+        "formula": "min(pct * eligible_amount, cap); e.g. 10% up to ₹4,000",
+        "typical_range": {
+          "pct": [
+            5,
+            15
+          ],
+          "cap_INR": [
+            750,
+            10000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If bank-funded and paid to merchant by bank: keep full taxable value, show as tender. If brand/retailer-funded and on invoice: reduces value. Check chain policy.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "Tender line 'Bank Instant Discount'",
+        "Line discount",
+        "Not printed (adjusted in card swipe amount)"
+      ],
+      "edge_cases": [
+        "Customer later returns the product: bank claws back the discount; refund = amount actually paid by customer."
+      ]
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.bank_cashback",
+      "name": "Bank / wallet cashback (post-purchase)",
+      "kind": "informational",
+      "description": "Cashback credited to the customer's card/wallet days later by bank or wallet; no effect on invoice value.",
+      "aliases": {
+        "en": [
+          "cashback",
+          "CB",
+          "cash back",
+          "wallet cashback",
+          "UPI cashback"
+        ],
+        "hi_latn": [
+          "cashback"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cashback",
+          "cash back"
+        ],
+        "regex": [
+          "(?i)cash\\s*back"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not deducted from taxable value; neither the seller's consideration nor a discount by the seller.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.no_cost_emi_discount",
+      "name": "No-cost EMI discount (interest subvention passed upfront)",
+      "kind": "discount",
+      "description": "Discount equal to the interest the bank/NBFC will charge on card/consumer EMI, borne by brand or retailer, so total EMIs = product price. Shown as upfront discount on the invoice.",
+      "aliases": {
+        "en": [
+          "no cost EMI",
+          "NCEMI",
+          "NC EMI",
+          "zero cost EMI",
+          "interest discount",
+          "EMI discount",
+          "0% EMI"
+        ],
+        "hi_latn": [
+          "bina byaj kist",
+          "zero byaj"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "no cost emi",
+          "nc emi",
+          "ncemi",
+          "zero cost emi",
+          "emi discount"
+        ],
+        "regex": [
+          "(?i)no[\\s-]*cost\\s*emi",
+          "(?i)\\bnc\\s*emi\\b"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.emi_scheme",
+          "fld.consumer_electronics_mobile.financier"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "discount = sum(EMIs at bank rate) - principal  ≈ principal * r * (n+1)/(2*12) for flat-rate approximation; take bank's EMI schedule",
+        "typical_range": {
+          "pct_of_price": [
+            2,
+            8
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Discount on the invoice reduces the dealer's taxable value; interest charged by bank to customer is exempt. RBI has cautioned that '0% interest' is a marketing construct — disclosure required.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.down_payment",
+      "name": "Down payment (finance cases)",
+      "kind": "payment",
+      "description": "Amount the customer pays the dealer upfront; NBFC finances the rest and pays dealer against the DO.",
+      "aliases": {
+        "en": [
+          "down payment",
+          "DP",
+          "advance",
+          "margin money",
+          "initial payment"
+        ],
+        "hi_latn": [
+          "down payment",
+          "pehli kist",
+          "advance"
+        ],
+        "ta_latn": [
+          "munpanam"
+        ],
+        "te_latn": [
+          "advance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "down payment",
+          "DP paid",
+          "advance"
+        ],
+        "regex": [
+          "(?i)down\\s*pay(ment)?",
+          "(?i)\\bDP\\s*(paid|amt)"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.finance_do_number"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "down_payment = invoice_total - finance_amount - exchange_value - other tenders",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Tender, not part of value computation.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.finance_disbursement",
+      "name": "Finance amount (NBFC / bank disbursement tender)",
+      "kind": "payment",
+      "description": "Loan amount paid by the financier to the dealer for the customer; may be net of dealer subvention (DBD) and manufacturer subvention (MBD) is settled separately.",
+      "aliases": {
+        "en": [
+          "finance amount",
+          "loan amount",
+          "financed",
+          "disbursement",
+          "Bajaj",
+          "EMI card",
+          "consumer durable loan",
+          "CD loan"
+        ],
+        "hi_latn": [
+          "finance",
+          "loan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "finance amount",
+          "loan amount",
+          "disbursement",
+          "financed"
+        ],
+        "regex": [
+          "(?i)financ(e|ed)\\s*amt?"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.financier",
+          "fld.consumer_electronics_mobile.finance_do_number"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "finance_amount = invoice_total - down_payment - other tenders",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.dealer_subvention_dbd",
+      "name": "Dealer / manufacturer subvention (DBD / MBD) to financier",
+      "kind": "deduction",
+      "description": "Amount the NBFC withholds from the dealer's disbursement (DBD) or recovers from the brand (MBD) to fund zero-interest EMI.",
+      "aliases": {
+        "en": [
+          "DBD",
+          "MBD",
+          "subvention",
+          "dealer buy down",
+          "manufacturer buy down",
+          "payout deduction"
+        ],
+        "hi_latn": [
+          "subvention katauti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DBD",
+          "MBD",
+          "subvention",
+          "buy down"
+        ],
+        "regex": [
+          "(?i)\\b(D|M)BD\\b",
+          "(?i)subvention"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "basis": "chg.consumer_electronics_mobile.finance_disbursement",
+        "formula": "finance_amount * subvention_pct",
+        "typical_range": {
+          "pct": [
+            1,
+            8
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "notes": "Not on the customer bill. Financier's invoice/charge to dealer/brand: AARs and practice differ (treated as consideration for a taxable service at 18% vs exempt interest) — verify current position.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.brand_owner"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.in_house_instalment_interest",
+      "name": "In-house instalment interest (dealer's own 'kist' scheme)",
+      "kind": "charge",
+      "description": "Small-town dealers selling on their own monthly instalments add interest/'finance charge' and collect post-dated cheques.",
+      "aliases": {
+        "en": [
+          "interest",
+          "finance charge",
+          "instalment charge"
+        ],
+        "hi": [
+          "किस्त",
+          "ब्याज"
+        ],
+        "hi_latn": [
+          "kist",
+          "kisht",
+          "byaj",
+          "byaaj",
+          "vyaj"
+        ],
+        "gu_latn": [
+          "hapta",
+          "vyaj"
+        ],
+        "mr_latn": [
+          "hapta",
+          "vyaj"
+        ],
+        "ta_latn": [
+          "thavanai",
+          "vatti"
+        ],
+        "te_latn": [
+          "vaayidhalu",
+          "vaddi"
+        ],
+        "bn_latn": [
+          "kisti",
+          "sud"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kist",
+          "instalment",
+          "interest",
+          "hapta",
+          "byaj"
+        ],
+        "regex": [
+          "(?i)\\bki?sh?t\\b",
+          "(?i)hapt[ae]"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.formula"
+        ],
+        "formula": "principal * monthly_rate * months (flat) — shown separately from goods price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Interest on deferred payment is exempt only if shown separately and charged as interest on an instalment arrangement (sec 15(2)(d) includes late fee/interest otherwise; exemption entry for interest — verify conditions).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.late_emi_penalty",
+      "name": "Late instalment / cheque bounce charge",
+      "kind": "charge",
+      "description": "Penal charge on delayed in-house instalment or bounced PDC.",
+      "aliases": {
+        "en": [
+          "late fee",
+          "bounce charge",
+          "penalty",
+          "delay charges"
+        ],
+        "hi_latn": [
+          "late charge",
+          "cheque bounce",
+          "penalty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late fee",
+          "bounce charge",
+          "penalty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "typical_range": {
+          "INR_bounce": [
+            250,
+            750
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Penal interest on delayed loan instalments is treated as exempt interest-like; cheque bounce fixed fee charged by a non-lender may be taxable 18% — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer"
+        ],
+        "scales": [
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.exchange_value_old_device",
+      "name": "Exchange value of old device",
+      "kind": "adjustment",
+      "description": "Value given for the customer's old phone/TV/AC/fridge against the new purchase. Correct practice: new item invoiced at full price, old device value appears as a tender after tax; consumer (unregistered) sells old device with no GST.",
+      "aliases": {
+        "en": [
+          "exchange",
+          "exchange value",
+          "trade-in",
+          "buyback",
+          "old phone value",
+          "EXCH"
+        ],
+        "hi": [
+          "बदली"
+        ],
+        "hi_latn": [
+          "exchange",
+          "badli",
+          "adla badli",
+          "purana phone",
+          "purani TV"
+        ],
+        "ta_latn": [
+          "maatru",
+          "pazhaya phone"
+        ],
+        "te_latn": [
+          "paata phone exchange"
+        ],
+        "bn_latn": [
+          "bodol",
+          "purono phone"
+        ],
+        "gu_latn": [
+          "badla ma",
+          "junu"
+        ],
+        "mr_latn": [
+          "juna phone",
+          "badli"
+        ],
+        "ml_latn": [
+          "pazhaya phone exchange"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "exchange",
+          "trade-in",
+          "buyback",
+          "old device"
+        ],
+        "regex": [
+          "(?i)\\bexch(ange)?\\b",
+          "(?i)trade[\\s-]*in",
+          "(?i)buy\\s*back"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.exchange_ref"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "after-tax deduction from amount payable: payable = invoice_total - exchange_value",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Exchange is barter: consideration for the new item = money + old item; taxable value = full price of new item. Netting the exchange value before tax under-pays GST (flag). Old device bought on purchase voucher; resale under Rule 32(5) margin scheme.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "Tender 'Exchange'",
+        "Wrongly as 'Less exchange' before GST (small shops)"
+      ]
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.exchange_bonus",
+      "name": "Exchange / upgrade bonus",
+      "kind": "discount",
+      "description": "Extra amount over the old device's market value, funded by brand or retailer to push upgrades ('additional ₹3,000 on exchange').",
+      "aliases": {
+        "en": [
+          "exchange bonus",
+          "upgrade bonus",
+          "additional exchange",
+          "loyalty upgrade bonus"
+        ],
+        "hi_latn": [
+          "exchange bonus",
+          "extra exchange"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "exchange bonus",
+          "upgrade bonus",
+          "additional exchange"
+        ],
+        "co_occurs_with": [
+          "chg.consumer_electronics_mobile.exchange_value_old_device"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "typical_range": {
+          "INR": [
+            500,
+            15000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If shown as a discount on the new item's invoice it reduces value; if added to exchange value it is part of the tender.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.coupon_voucher",
+      "name": "Coupon / gift voucher redemption",
+      "kind": "adjustment",
+      "description": "Store coupons reduce value; prepaid gift vouchers (multi-purpose) are a tender only.",
+      "aliases": {
+        "en": [
+          "coupon",
+          "voucher",
+          "GV",
+          "gift card",
+          "promo code"
+        ],
+        "hi_latn": [
+          "coupon"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "coupon",
+          "voucher",
+          "gift card",
+          "GV"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_subtotal"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Discount coupon: reduces value. Gift voucher/card redemption: payment tender (GST at redemption on goods supplied).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.open_box_demo_discount",
+      "name": "Open-box / display / demo piece discount",
+      "kind": "discount",
+      "description": "Discount on display units, open-box returns or demo pieces; product still sold as new with full warranty or reduced warranty.",
+      "aliases": {
+        "en": [
+          "display piece",
+          "demo piece",
+          "open box",
+          "ex-display",
+          "showroom piece"
+        ],
+        "hi_latn": [
+          "display wala",
+          "demo piece",
+          "khula dabba"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "display piece",
+          "demo",
+          "open box",
+          "ex-display"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_line"
+        ],
+        "typical_range": {
+          "pct": [
+            5,
+            30
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.installation_standard",
+      "name": "Standard installation (AC/TV/washer/RO/chimney)",
+      "kind": "charge",
+      "description": "Brand-defined basic installation: free with most ACs/TVs (included in price) or chargeable (₹500-1,800 for split AC with some brands/sellers).",
+      "aliases": {
+        "en": [
+          "installation",
+          "installation charges",
+          "fitting",
+          "inst chg",
+          "standard installation"
+        ],
+        "hi": [
+          "फिटिंग"
+        ],
+        "hi_latn": [
+          "fitting",
+          "lagwai",
+          "installation"
+        ],
+        "ta_latn": [
+          "porutthudal",
+          "fitting"
+        ],
+        "te_latn": [
+          "bigimpu"
+        ],
+        "bn_latn": [
+          "lagano"
+        ],
+        "mr_latn": [
+          "basavne"
+        ],
+        "gu_latn": [
+          "fitting"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "installation",
+          "inst chg",
+          "fitting"
+        ],
+        "regex": [
+          "(?i)install(ation)?\\s*(chg|charges?)?",
+          "(?i)\\binst\\.?\\s*chg"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.indoor_serial",
+          "fld.consumer_electronics_mobile.delivery_install_date"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_piece"
+        ],
+        "typical_range": {
+          "INR_split_ac": [
+            0,
+            1800
+          ],
+          "INR_tv_wall": [
+            0,
+            999
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998719",
+        "itc": "available",
+        "notes": "If billed by dealer with the goods as one composite supply, it follows the principal (18% either way). Billed by technician/brand ASP: SAC 9987, 18%. Same rate so classification seldom matters post GST 2.0.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.repairer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.copper_pipe_extra",
+      "name": "Extra copper pipe (AC installation beyond free length)",
+      "kind": "charge",
+      "description": "Split AC kit includes ~3 m copper pipe; extra length billed per foot/metre with insulation and wiring.",
+      "aliases": {
+        "en": [
+          "copper pipe",
+          "extra pipe",
+          "CU pipe",
+          "pipe extra",
+          "per feet pipe"
+        ],
+        "hi_latn": [
+          "tamba pipe",
+          "copper pipe extra",
+          "pipe per foot"
+        ],
+        "ta_latn": [
+          "copper pipe"
+        ],
+        "te_latn": [
+          "copper pipe"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "copper pipe",
+          "extra pipe",
+          "cu pipe"
+        ],
+        "regex": [
+          "(?i)cop+er\\s*pipe",
+          "(?i)\\bcu\\s*pipe"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.outdoor_serial"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length"
+        ],
+        "formula": "extra_metres * rate_per_metre (or extra_feet * rate_per_ft)",
+        "typical_range": {
+          "INR_per_m": [
+            600,
+            1200
+          ],
+          "INR_per_ft": [
+            180,
+            400
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "84159000",
+        "itc": "available",
+        "notes": "Goods + labour supplied by dealer/ASP; generally treated as 18% (AC parts and installation both 18%).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.repairer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.ac_outdoor_stand",
+      "name": "AC outdoor unit stand / wall bracket",
+      "kind": "charge",
+      "description": "MS/GI stand for outdoor unit, sometimes bundled.",
+      "aliases": {
+        "en": [
+          "outdoor stand",
+          "ODU stand",
+          "AC stand",
+          "wall bracket",
+          "angle stand"
+        ],
+        "hi_latn": [
+          "stand",
+          "angle"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "outdoor stand",
+          "odu stand",
+          "ac stand"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "typical_range": {
+          "INR": [
+            700,
+            2500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "73089090",
+        "notes": "Iron/steel structure 18% (verify heading).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.tv_wall_mount",
+      "name": "TV wall-mount bracket / table stand",
+      "kind": "charge",
+      "description": "Wall-mount kit included free with many TVs; swivel/ceiling brackets extra.",
+      "aliases": {
+        "en": [
+          "wall mount",
+          "bracket",
+          "TV stand",
+          "swivel bracket"
+        ],
+        "hi_latn": [
+          "deewar stand"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "wall mount",
+          "bracket",
+          "tv stand"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "typical_range": {
+          "INR": [
+            0,
+            4000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.installation_extras",
+      "name": "Installation extras (drain pipe, core cutting, electrical point, gas top-up, dismantling)",
+      "kind": "charge",
+      "description": "Site-specific add-ons billed by the installer: core cutting for wall hole, extra drain pipe, MCB/plug point, gas charging/top-up, uninstall-reinstall on shifting.",
+      "aliases": {
+        "en": [
+          "core cutting",
+          "drain pipe",
+          "gas charging",
+          "gas top up",
+          "dismantling",
+          "uninstallation",
+          "reinstallation",
+          "MCB",
+          "wiring"
+        ],
+        "hi_latn": [
+          "gas bharai",
+          "khol ke lagana",
+          "core cutting"
+        ],
+        "ta_latn": [
+          "gas filling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "core cutting",
+          "drain pipe",
+          "gas charging",
+          "uninstall",
+          "dismantle",
+          "reinstall"
+        ],
+        "regex": [
+          "(?i)core\\s*cut",
+          "(?i)gas\\s*(charg|top|fill)",
+          "(?i)(un|re)[\\s-]*install"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_length"
+        ],
+        "typical_range": {
+          "INR_core_cut": [
+            300,
+            800
+          ],
+          "INR_gas_charge": [
+            1500,
+            3500
+          ],
+          "INR_uninstall": [
+            400,
+            900
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998719",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.repairer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.demo_installation_visit",
+      "name": "Demo / visit charge",
+      "kind": "charge",
+      "description": "Brand ASP demo is free for new purchase; visit charge for out-of-scope or repeat visits.",
+      "aliases": {
+        "en": [
+          "demo",
+          "visit charge",
+          "service visit",
+          "inspection charge"
+        ],
+        "hi_latn": [
+          "visit charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "demo",
+          "visit charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "typical_range": {
+          "INR": [
+            0,
+            499
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998719",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.repairer",
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.stabiliser_bundle",
+      "name": "Voltage stabiliser (bundled or add-on)",
+      "kind": "charge",
+      "description": "Stabiliser for AC/fridge/TV sold with the appliance; combo price sometimes apportioned.",
+      "aliases": {
+        "en": [
+          "stabilizer",
+          "stabiliser",
+          "stab",
+          "voltage stabilizer"
+        ],
+        "hi_latn": [
+          "stabilizer",
+          "stablizer"
+        ],
+        "ta_latn": [
+          "stabilizer"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stabilizer",
+          "stabiliser",
+          "stab"
+        ],
+        "regex": [
+          "(?i)stab(i|li)l?i[sz]er",
+          "(?i)\\bstab\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "typical_range": {
+          "INR": [
+            1500,
+            5000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "85044090",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Combo 'AC + stabiliser ₹X' — both 18%, apportionment affects only warranty and returns, not tax."
+      ]
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.extended_warranty_plan",
+      "name": "Extended warranty plan (store/brand/third-party)",
+      "kind": "charge",
+      "description": "Additional 1-3 years beyond brand warranty; sold as a separate SKU or as an insurer's product through the store as corporate agent.",
+      "aliases": {
+        "en": [
+          "extended warranty",
+          "EW",
+          "warranty extension",
+          "brand warranty plus",
+          "care plan",
+          "protection plan"
+        ],
+        "hi_latn": [
+          "extra warranty",
+          "warranty badhana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "extended warranty",
+          "EW",
+          "care plan"
+        ],
+        "regex": [
+          "(?i)ext(ended)?\\.?\\s*warr",
+          "(?i)\\bEW\\b"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.serial_number",
+          "fld.consumer_electronics_mobile.imei_1"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.percent_of_base"
+        ],
+        "formula": "slab by product price band (e.g. ₹10k-20k → ₹999/yr)",
+        "typical_range": {
+          "pct_of_device_price": [
+            3,
+            12
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998719",
+        "itc": "available",
+        "notes": "Separate supply of service, 18%. If sold as insurance (insurer issues policy), store invoice shows nothing — store earns commission; GST on insurer's premium 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.damage_protection_plan",
+      "name": "Screen / accidental damage protection plan (ADLD)",
+      "kind": "charge",
+      "description": "Covers screen breakage, liquid damage, theft (theft only as insurance). Mobile stores sell for 6-24 months.",
+      "aliases": {
+        "en": [
+          "screen protection",
+          "damage protection",
+          "ADLD",
+          "accidental damage",
+          "liquid damage",
+          "mobile insurance",
+          "screen insurance"
+        ],
+        "hi_latn": [
+          "screen guard plan",
+          "mobile bima",
+          "insurance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "screen protection plan",
+          "damage protection",
+          "ADLD",
+          "mobile insurance"
+        ],
+        "regex": [
+          "(?i)\\bADLD\\b",
+          "(?i)screen\\s*(damage|protection)\\s*plan"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab"
+        ],
+        "typical_range": {
+          "INR": [
+            299,
+            7999
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997134",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.assured_buyback_plan",
+      "name": "Assured buyback / upgrade plan",
+      "kind": "charge",
+      "description": "Fee for a guarantee that the device will be bought back at a fixed % after 6-24 months.",
+      "aliases": {
+        "en": [
+          "assured buyback",
+          "buyback guarantee",
+          "upgrade program",
+          "ABB"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "assured buyback",
+          "buyback guarantee",
+          "upgrade plan"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "typical_range": {
+          "INR": [
+            199,
+            2999
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Taxable service fee; future buyback is a separate purchase.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.accessory_line",
+      "name": "Accessories (tempered glass, cover, charger, cable, earphones)",
+      "kind": "base_value",
+      "description": "Accessory sales on the phone bill; high margin; often 'combo' with phone.",
+      "aliases": {
+        "en": [
+          "tempered glass",
+          "TG",
+          "screen guard",
+          "cover",
+          "back cover",
+          "case",
+          "charger",
+          "cable",
+          "data cable",
+          "earphone",
+          "neckband",
+          "power bank"
+        ],
+        "hi_latn": [
+          "glass",
+          "guard",
+          "cover",
+          "kawar",
+          "charger",
+          "lead"
+        ],
+        "ta_latn": [
+          "glass",
+          "cover"
+        ],
+        "bn_latn": [
+          "kabhar"
+        ],
+        "gu_latn": [
+          "kavar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tempered",
+          "screen guard",
+          "back cover",
+          "charger",
+          "cable",
+          "earphone"
+        ],
+        "regex": [
+          "(?i)\\bT\\.?G\\.?\\b",
+          "(?i)temper(ed)?\\s*glass",
+          "(?i)back\\s*cover"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "typical_range": {
+          "INR_tg": [
+            99,
+            999
+          ],
+          "INR_cover": [
+            149,
+            1499
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.wholesaler"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.tg_fitting_setup",
+      "name": "Tempered-glass fitting / phone setup / data transfer",
+      "kind": "charge",
+      "description": "Small service: TG application, data transfer from old phone, account setup, app install.",
+      "aliases": {
+        "en": [
+          "fitting",
+          "TG fitting",
+          "data transfer",
+          "setup charges",
+          "phone setup"
+        ],
+        "hi_latn": [
+          "lagai",
+          "fitting charge",
+          "data dalna"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fitting",
+          "data transfer",
+          "setup"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "typical_range": {
+          "INR": [
+            0,
+            299
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998714",
+        "notes": "Usually free; when charged 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.combo_bundle_adjustment",
+      "name": "Combo / bundle price apportionment",
+      "kind": "adjustment",
+      "description": "Combo price (e.g. phone + earbuds at ₹X, AC + stabiliser) split across items pro-rata to standalone prices for invoice lines.",
+      "aliases": {
+        "en": [
+          "combo",
+          "bundle",
+          "combo offer",
+          "set price",
+          "free with"
+        ],
+        "hi_latn": [
+          "combo",
+          "saath mein free"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "combo",
+          "bundle",
+          "free with"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "line_value_i = combo_price * standalone_i / Σ standalone",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "All lines 18% so rate does not change; matters when one item is at a different rate (e.g. solar 5%) — then mixed supply taxed at the highest rate unless priced separately.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.free_gift_with_purchase",
+      "name": "Free gift / assured gift with purchase",
+      "kind": "informational",
+      "description": "Gift (bottle set, bag, smartwatch) given free with appliance/phone; printed at ₹0 or not printed.",
+      "aliases": {
+        "en": [
+          "free gift",
+          "assured gift",
+          "FOC",
+          "free",
+          "complimentary"
+        ],
+        "hi_latn": [
+          "free",
+          "muft",
+          "gift"
+        ],
+        "ta_latn": [
+          "ilavasam"
+        ],
+        "bn_latn": [
+          "phree"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "free gift",
+          "assured gift",
+          "FOC",
+          "complimentary"
+        ],
+        "co_occurs_with": [
+          "chg.free_goods"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Gift that is part of a single price offer is not a separate supply; ITC on gifts bought for free distribution blocked under sec 17(5)(h) if truly 'free samples/gifts' — the CBIC view is that 'buy one get one' is not free (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.e_waste_epr_fee",
+      "name": "E-waste / EPR recycling contribution",
+      "kind": "charge",
+      "description": "Producers bear EPR under E-Waste (Management) Rules 2022; usually embedded in price. A few sellers print a separate 'e-waste/recycling fee'; mostly informational.",
+      "aliases": {
+        "en": [
+          "e-waste",
+          "EPR",
+          "recycling fee",
+          "e waste charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "e-waste",
+          "EPR",
+          "recycling fee"
+        ],
+        "regex": [
+          "(?i)e[\\s-]*waste",
+          "(?i)\\bEPR\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_weight"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If charged to the buyer as part of the price it is part of taxable value (sec 15(2)(c) incidental). EPR certificates traded between producers and recyclers are a separate taxable supply (rate — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.importer",
+          "role.manufacturer",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.delivery_doorstep",
+      "name": "Home delivery / doorstep delivery",
+      "kind": "charge",
+      "description": "Delivery of large appliances; free within city limits, chargeable beyond (per km or flat), or 'express delivery' on phones.",
+      "aliases": {
+        "en": [
+          "delivery",
+          "home delivery",
+          "transport",
+          "cartage"
+        ],
+        "hi_latn": [
+          "gaadi bhada",
+          "delivery charge",
+          "tempo"
+        ],
+        "ta_latn": [
+          "delivery"
+        ],
+        "bn_latn": [
+          "gari bhara"
+        ],
+        "gu_latn": [
+          "bhadu"
+        ],
+        "mr_latn": [
+          "bhade"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "delivery charge",
+          "home delivery",
+          "transport"
+        ],
+        "co_occurs_with": [
+          "chg.delivery_charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_distance"
+        ],
+        "typical_range": {
+          "INR": [
+            0,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Delivery by seller is part of composite supply of goods (principal = appliance at 18%).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.price_protection_credit",
+      "name": "Price protection / price-drop credit note",
+      "kind": "adjustment",
+      "description": "When brand lowers DP/MOP, it compensates channel partners for unsold stock (as on the effective date) by the per-unit drop; flows brand → distributor → retailer.",
+      "aliases": {
+        "en": [
+          "price protection",
+          "PP",
+          "price drop",
+          "PD",
+          "price drop CN",
+          "stock compensation",
+          "rate difference"
+        ],
+        "hi_latn": [
+          "rate difference",
+          "RD",
+          "price drop ka CN"
+        ],
+        "gu_latn": [
+          "bhav ferfar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "price protection",
+          "price drop",
+          "PD claim",
+          "rate difference"
+        ],
+        "regex": [
+          "(?i)price\\s*(protection|drop)",
+          "(?i)\\bPP\\s*CN\\b"
+        ],
+        "co_occurs_with": [
+          "chg.rate_difference",
+          "fld.consumer_electronics_mobile.price_list_ref"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "Σ eligible_stock_qty(model, effective_date) * (old_DP - new_DP)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "itc": "reversal_by_recipient",
+        "notes": "GST credit note under sec 34 reduces supplier's liability only if sec 15(3)(b) conditions hold: discount per agreement entered before supply, specifically linked to invoices, and recipient reverses ITC. Otherwise a commercial (financial) credit note without GST.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.importer",
+          "role.manufacturer",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.retailer",
+          "role.dealer"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.sell_in_scheme",
+      "name": "Sell-in / primary scheme (target slab, volume)",
+      "kind": "discount",
+      "description": "Payout on distributor/dealer purchases achieving a slab (e.g. ₹300/unit above 200 units, 1.5% on value above ₹50 L) — on-invoice or via quarterly CN.",
+      "aliases": {
+        "en": [
+          "sell-in scheme",
+          "primary scheme",
+          "slab scheme",
+          "target scheme",
+          "volume scheme",
+          "QPS",
+          "payout"
+        ],
+        "hi_latn": [
+          "scheme",
+          "target",
+          "slab"
+        ],
+        "gu_latn": [
+          "scheme"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sell in",
+          "primary scheme",
+          "slab",
+          "target incentive",
+          "payout"
+        ],
+        "regex": [
+          "(?i)sell[\\s-]*in",
+          "(?i)target\\s*(scheme|incentive)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.per_piece",
+          "calc.percent_of_base"
+        ],
+        "formula": "units_in_slab * payout_per_unit OR value * slab_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "itc": "reversal_by_recipient",
+        "notes": "On-invoice: reduces value. Post-sale CN with GST only if 15(3)(b) conditions met; else financial CN. Payout for promotional services rendered by dealer would be a separate 18% supply by dealer (rare).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.importer",
+          "role.manufacturer",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.dealer"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.sell_out_support",
+      "name": "Sell-out / tertiary activation payout",
+      "kind": "discount",
+      "description": "Brand pays retailer/distributor per unit sold to consumers, counted by IMEI activation or tertiary sale upload (e.g. ₹500 per activated unit of model X in October).",
+      "aliases": {
+        "en": [
+          "sell-out",
+          "tertiary",
+          "activation payout",
+          "SO support",
+          "sell out scheme",
+          "consumer offer support"
+        ],
+        "hi_latn": [
+          "activation scheme",
+          "tertiary scheme"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sell out",
+          "tertiary",
+          "activation",
+          "SO support"
+        ],
+        "regex": [
+          "(?i)sell[\\s-]*out",
+          "(?i)tertiary",
+          "(?i)activation\\s*(payout|scheme)"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.activation_date",
+          "fld.consumer_electronics_mobile.imei_1"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "Σ activated_units(model, period) * payout_per_unit",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Usually issued as financial credit notes without GST (cannot be linked to specific invoices before supply); some brands issue GST CNs when linked. Whether such payouts reduce the value of supply between brand and distributor is litigated — verify CBIC clarification on post-sale discounts (2023).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.importer",
+          "role.manufacturer",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.display_branding_incentive",
+      "name": "Display / branding / visibility incentive",
+      "kind": "charge",
+      "description": "Payment to retailer for in-store branding, shop-in-shop, fixture display, window branding — a service by the retailer to the brand.",
+      "aliases": {
+        "en": [
+          "display incentive",
+          "branding",
+          "visibility",
+          "SIS rent",
+          "shop-in-shop",
+          "fixture rent",
+          "window display"
+        ],
+        "hi_latn": [
+          "display paisa",
+          "board ka paisa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "display incentive",
+          "branding",
+          "visibility",
+          "shop in shop"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "typical_range": {
+          "INR_per_month": [
+            1000,
+            50000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998397",
+        "notes": "Retailer must raise its own tax invoice to the brand (advertising/promotion service, 18%); brand claims ITC. Treating it as a discount CN is wrong if a distinct service is rendered (SAC — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.promoter_salary_support",
+      "name": "In-store promoter (ISD) salary support",
+      "kind": "adjustment",
+      "description": "Brand pays all/part of the salary of its promoter stationed at the retailer, directly via manpower agency, or reimburses the retailer.",
+      "aliases": {
+        "en": [
+          "ISD",
+          "promoter salary",
+          "PC support",
+          "BA salary",
+          "promoter support"
+        ],
+        "hi_latn": [
+          "promoter ka paisa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "promoter",
+          "ISD",
+          "BA salary"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.actuals"
+        ],
+        "formula": "months * agreed_support",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "If retailer recovers from brand: supply of manpower/support service at 18%; if paid by brand to agency: agency invoices brand.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.brand_owner"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.mop_violation_penalty",
+      "name": "MOP violation / grey-market penalty",
+      "kind": "deduction",
+      "description": "Deduction by brand/distributor from scheme payouts when a dealer sells below MOP online/offline or ships stock out of territory.",
+      "aliases": {
+        "en": [
+          "MOP violation",
+          "penalty",
+          "grey penalty",
+          "cross-territory penalty",
+          "debit"
+        ],
+        "hi_latn": [
+          "penalty",
+          "katauti",
+          "kat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "MOP violation",
+          "penalty",
+          "grey"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Liquidated damages / penalties for breach: CBIC clarified that genuine LDs not constituting consideration for tolerating an act are not taxable; brand debit notes often charge 18% anyway — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.importer",
+          "role.manufacturer",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.doa_replacement",
+      "name": "DOA (dead on arrival) replacement",
+      "kind": "adjustment",
+      "description": "Product failing within the DOA window (typically 7-15 days of purchase) is replaced with a new unit against a DOA certificate from the service centre; no fresh sale value to consumer.",
+      "aliases": {
+        "en": [
+          "DOA",
+          "dead on arrival",
+          "replacement",
+          "swap",
+          "DOA replacement"
+        ],
+        "hi_latn": [
+          "badal diya",
+          "replacement"
+        ],
+        "ta_latn": [
+          "maatram"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DOA",
+          "dead on arrival",
+          "replacement"
+        ],
+        "regex": [
+          "(?i)\\bD\\.?O\\.?A\\.?\\b"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.doa_certificate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "replacement issued at ₹0 (delivery challan) or invoice + credit note pair",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Replacement under warranty without consideration: not a supply; move goods on delivery challan. Brand replaces dealer's stock via credit note or free replacement unit (no GST on warranty replacement — CBIC clarification on warranty replacements, verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.brand_owner",
+          "role.importer",
+          "role.manufacturer",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.repairer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.sales_return_credit",
+      "name": "Customer return / cancellation refund",
+      "kind": "adjustment",
+      "description": "Return within store policy (unopened) or e-commerce return window; GST credit note to customer on B2C reduces output tax.",
+      "aliases": {
+        "en": [
+          "return",
+          "sales return",
+          "refund",
+          "cancellation",
+          "credit note"
+        ],
+        "hi_latn": [
+          "wapas",
+          "vapsi",
+          "return"
+        ],
+        "bn_latn": [
+          "ferot"
+        ],
+        "ta_latn": [
+          "thirupi"
+        ],
+        "gu_latn": [
+          "parat"
+        ],
+        "mr_latn": [
+          "parat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "return",
+          "refund",
+          "credit note"
+        ],
+        "co_occurs_with": [
+          "chg.credit_note_adjusted"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Credit note under sec 34 by 30 Nov of following FY. Restocking fee if deducted is taxable 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.restocking_fee",
+      "name": "Restocking / opened-box deduction on return",
+      "kind": "deduction",
+      "description": "Deduction from refund when a sealed box was opened or accessories missing.",
+      "aliases": {
+        "en": [
+          "restocking fee",
+          "seal open charge",
+          "box open deduction"
+        ],
+        "hi_latn": [
+          "seal khulne ka charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "restocking",
+          "seal open"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "typical_range": {
+          "pct": [
+            5,
+            15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.used_device_margin_value",
+      "name": "Used / refurbished device — margin scheme value",
+      "kind": "base_value",
+      "description": "Dealer in second-hand goods not availing ITC pays GST on (selling price - purchase price) under CGST Rule 32(5); negative margin ignored.",
+      "aliases": {
+        "en": [
+          "margin scheme",
+          "second hand",
+          "used phone",
+          "refurbished",
+          "pre-owned",
+          "renewed"
+        ],
+        "hi_latn": [
+          "purana phone",
+          "second hand",
+          "used"
+        ],
+        "ta_latn": [
+          "second hand"
+        ],
+        "bn_latn": [
+          "purono"
+        ],
+        "ml_latn": [
+          "second hand"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "margin scheme",
+          "rule 32(5)",
+          "second hand",
+          "pre-owned",
+          "refurbished"
+        ],
+        "regex": [
+          "(?i)rule\\s*32\\s*\\(5\\)",
+          "(?i)pre[\\s-]*owned",
+          "(?i)refurb"
+        ],
+        "co_occurs_with": [
+          "fld.consumer_electronics_mobile.used_purchase_price",
+          "fld.consumer_electronics_mobile.refurb_grade"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "basis": "fld.consumer_electronics_mobile.used_purchase_price",
+        "formula": "margin = max(0, selling_price - purchase_price); taxable = margin / 1.18 (margin treated as tax-inclusive); gst = margin - taxable",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "not_available",
+        "notes": "Rule 32(5): applies only if no ITC was availed on purchase. Tax-inclusive treatment of margin is common practice (verify). Invoice usually omits separate GST; buyer gets no ITC. Minor processing (screen change, cleaning) is allowed — 'without changing the nature of goods'.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.trader_stockist",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.used_device_purchase",
+      "name": "Purchase of used device from consumer",
+      "kind": "base_value",
+      "description": "Dealer buys old phone/laptop from an individual; recorded on purchase voucher with seller ID; no GST (seller unregistered, RCM not notified for this).",
+      "aliases": {
+        "en": [
+          "purchase",
+          "old phone purchase",
+          "buying old"
+        ],
+        "hi_latn": [
+          "purana kharida",
+          "khareed"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "purchase voucher",
+          "old phone purchase"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "RCM under sec 9(4) is limited to notified cases (not used phones) — no GST on purchase.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.trader_stockist"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.recharge_commission",
+      "name": "Recharge / bill-payment / SIM activation commission",
+      "kind": "informational",
+      "description": "Mobile shops earn commission/discount on prepaid recharge, DTH, bill payment, SIM activation; usually not on the GST sales invoice.",
+      "aliases": {
+        "en": [
+          "recharge",
+          "top-up",
+          "SIM activation",
+          "DTH recharge",
+          "commission"
+        ],
+        "hi_latn": [
+          "recharge",
+          "balance dalna",
+          "sim chalu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "recharge",
+          "sim activation",
+          "top up"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "typical_range": {
+          "pct": [
+            1,
+            4
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Distributor-retailer chain buying vouchers at discount: discount is margin on supply of service (telco pays GST at face value); commission paid by telco/aggregator is taxable 18% in retailer's hands above threshold (verify model).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.commission_agent"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.card_surcharge_shop",
+      "name": "Card / EMI swipe surcharge (small shops)",
+      "kind": "charge",
+      "description": "'2% extra on card' collected by small shops; networks prohibit it but it persists. Part of value if collected.",
+      "aliases": {
+        "en": [
+          "card charges",
+          "swipe charge",
+          "2% extra",
+          "card surcharge"
+        ],
+        "hi_latn": [
+          "card ka extra",
+          "swipe charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "card charge",
+          "swipe",
+          "2% extra"
+        ],
+        "co_occurs_with": [
+          "chg.card_surcharge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "typical_range": {
+          "pct": [
+            1,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Collected from buyer → part of consideration, taxed at 18% (principal).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.advance_booking_preorder",
+      "name": "Pre-booking / advance for new launch",
+      "kind": "advance",
+      "description": "Token amount for pre-order (₹1,000-2,000) adjusted on delivery.",
+      "aliases": {
+        "en": [
+          "pre-booking",
+          "pre-order",
+          "token",
+          "booking amount",
+          "advance"
+        ],
+        "hi_latn": [
+          "booking",
+          "advance",
+          "bayana"
+        ],
+        "gu_latn": [
+          "bano"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pre-booking",
+          "pre-order",
+          "token",
+          "booking amount"
+        ],
+        "co_occurs_with": [
+          "chg.advance_adjusted"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "GST on advances for goods not payable (notification 66/2017-CT practice); receipt voucher issued; adjusted on invoice.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.software_licence_line",
+      "name": "Software / OS / antivirus licence key",
+      "kind": "charge",
+      "description": "OS, office suite, antivirus keys sold with laptops/phones.",
+      "aliases": {
+        "en": [
+          "antivirus",
+          "OS licence",
+          "MS Office",
+          "license key",
+          "activation key"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "antivirus",
+          "licence key",
+          "office"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997331",
+        "notes": "Software 18% (goods 8523 or service 9973/9984 — same rate).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.consumer_electronics_mobile.assembly_charge",
+      "name": "Assembly / configuration charge (desktops, CCTV)",
+      "kind": "charge",
+      "description": "Assembling a PC from components, CCTV system configuration.",
+      "aliases": {
+        "en": [
+          "assembly",
+          "assembling",
+          "configuration",
+          "setup"
+        ],
+        "hi_latn": [
+          "assembling charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "assembly",
+          "assembling",
+          "configuration"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "typical_range": {
+          "INR": [
+            300,
+            2500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.micro",
+          "scale.small",
+          "scale.medium"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.mrp",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.quantity_discount",
+    "chg.scheme_discount",
+    "chg.special_discount",
+    "chg.festive_offer_discount",
+    "chg.coupon_discount",
+    "chg.loyalty_redemption",
+    "chg.free_goods",
+    "chg.rate_difference",
+    "chg.turnover_discount",
+    "chg.freight_outward",
+    "chg.packing_forwarding",
+    "chg.insurance_transit",
+    "chg.delivery_charge",
+    "chg.installation",
+    "chg.convenience_fee",
+    "chg.cod_fee",
+    "chg.card_surcharge",
+    "chg.round_off",
+    "chg.advance_adjusted",
+    "chg.credit_note_adjusted",
+    "chg.exchange_buyback",
+    "chg.extended_warranty",
+    "chg.amc",
+    "chg.emi_processing_fee",
+    "chg.late_payment_interest",
+    "chg.gift_wrapping",
+    "chg.sample_free",
+    "chg.damage_deduction",
+    "chg.shortage_deduction",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.compensation_cess_legacy",
+    "chg.tds_income_tax",
+    "chg.tcs_income_tax",
+    "chg.gst_tds",
+    "chg.gst_tcs",
+    "chg.tax_inclusive_adjustment"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Line gross",
+      "formula": "B2C: qty * unit_price_incl_gst (MOP/selling price). B2B: qty * DP (tax-exclusive)",
+      "output": "line_gross"
+    },
+    {
+      "step": 2,
+      "name": "Pre-supply discounts on invoice",
+      "formula": "line_gross - counter_discount - brand_offer_discount - no_cost_emi_discount - exchange_bonus(if shown as discount) - coupon (sec 15(3)(a))",
+      "output": "line_net"
+    },
+    {
+      "step": 3,
+      "name": "Taxable value per line",
+      "formula": "B2C: line_net / (1 + gst_rate/100) rounded to paise; B2B: line_net (already exclusive) - on-invoice sell-in scheme",
+      "output": "taxable_value"
+    },
+    {
+      "step": 4,
+      "name": "Add-on lines",
+      "formula": "installation, copper pipe (metres * rate), stand, stabiliser, extended warranty, damage plan, delivery beyond limit — each its own taxable value at 18% (or follows principal if composite)",
+      "output": "addon_taxable"
+    },
+    {
+      "step": 5,
+      "name": "Margin-scheme lines (used/refurbished)",
+      "formula": "margin = max(0, selling_price - purchase_price); taxable = margin/1.18; gst = margin - taxable; customer sees selling_price only",
+      "output": "margin_taxable"
+    },
+    {
+      "step": 6,
+      "name": "GST",
+      "formula": "intra-state: CGST = SGST/UTGST = taxable * rate/2 each (paise); inter-state/branch transfer: IGST = taxable * rate",
+      "output": "gst_amounts"
+    },
+    {
+      "step": 7,
+      "name": "Invoice total and round-off",
+      "formula": "Σ taxable + Σ GST; round to nearest rupee via round-off (±0.50)",
+      "output": "invoice_total"
+    },
+    {
+      "step": 8,
+      "name": "Tenders after tax",
+      "formula": "invoice_total - bank_instant_discount(if bank-funded, tender method) - exchange_value_old_device - gift_voucher - advance_booking - down_payment - finance_amount - card/UPI/cash = 0",
+      "output": "balance_due"
+    },
+    {
+      "step": 9,
+      "name": "Dealer-side finance settlement (off-invoice)",
+      "formula": "net_disbursement = finance_amount - DBD (dealer subvention) ; MBD settled between NBFC and brand",
+      "output": "dealer_receipt"
+    },
+    {
+      "step": 10,
+      "name": "Post-sale channel adjustments (B2B)",
+      "formula": "price_protection = Σ stock_qty * (old_DP - new_DP); sell-out payout = Σ activations * rate; slab payout; less MOP penalties → GST CN only if 15(3)(b) conditions met else financial CN",
+      "output": "credit_notes"
+    },
+    {
+      "step": 11,
+      "name": "Withholding at payment (not on invoice)",
+      "formula": "buyer TDS 0.1% on purchases > ₹50 L (194Q / 2025 Act sec 393) if buyer turnover > ₹10 cr; ECO: GST TCS 0.5% (sec 52) + TDS 0.1% (194-O / 393) on online sales",
+      "output": "net_receivable"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "every taxable sale by a registered dealer (B2C and B2B)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.pos_receipt",
+      "when": "LFR/chain POS print — must still carry all tax-invoice particulars",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "composition dealer (accessory shops in small towns) — legend 'composition taxable person'",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "informal cash sales by unregistered stalls / grey market",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "B2B invoices and credit/debit notes when supplier AATO > ₹5 cr",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "consignment value > ₹50,000 inter-state; intra-state per state limit; branch transfers and demo-unit movement too",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "DOA/warranty replacement movement, demo units, goods sent for installation before billing, approval",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.stock_transfer_challan",
+      "when": "intra-state stock transfer between own stores (same GSTIN)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.branch_transfer_invoice",
+      "when": "inter-state transfer to own other-state warehouse (distinct person, IGST)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "sales return, price protection, sell-in/sell-out schemes (GST or financial)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "MOP-violation penalty, short-billing, scheme reversal",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "pre-booking advance for launches",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.refund_voucher",
+      "when": "advance refunded when order cancelled",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.purchase_bill_urd",
+      "when": "buying old/used devices from consumers (exchange or outright)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.warranty_card",
+      "when": "brand warranty; date of purchase from invoice; e-warranty via IMEI activation",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.job_card",
+      "when": "installation / demo / repair ticket by ASP",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.proforma_invoice",
+      "when": "for NBFC loan sanction (DO) and corporate POs",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.purchase_order",
+      "when": "LFR and corporate purchases from distributors",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.goods_receipt_note",
+      "when": "LFR/warehouse receiving with serial scan",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "scheme payout statement and ledger confirmation from distributor/brand",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "TDS 194Q / 194-O deductions",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "IMEI/serial annexure per carton for B2B dispatches",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "importers of phones/components (customs)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.gem_contract",
+      "when": "supplies through GeM",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state sale",
+      "notes": "18% total for practically all devices/accessories after 22 Sep 2025"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state sale in a state or UT with legislature (DL, PY, JK)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "intra-state sale in UTs without legislature (CH, LD, AN, DH, LA)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state sale, branch transfer, import, SEZ",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.compensation_cess",
+      "when": "legacy only — no cess on electronics; appears only on old documents",
+      "notes": "Compensation cess abolished for all goods from 1 Feb 2026."
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "sales through e-commerce operators",
+      "notes": "0.5% on net taxable supplies, collected by marketplace"
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "supplies to govt/PSU when contract value > ₹2.5 L",
+      "notes": "2% (1% CGST + 1% SGST or 2% IGST)"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "buyer with turnover > ₹10 cr purchasing > ₹50 L/FY from one seller (194Q → 2025 Act sec 393, verify table sl. no.); 194-O 0.1% on marketplace sales",
+      "notes": "it_1961: 194Q / 194O; it_2025: 393(1) Table — purchase of goods / e-commerce (verify sl. nos.)"
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "TCS on notified luxury goods > ₹10 L (list includes home-theatre systems — verify) under 206C(1F) → 2025 Act sec 394",
+      "notes": "Rare in this vertical; 206C(1H) omitted from 1 Apr 2025."
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "imports of phones, TVs panels, components",
+      "notes": "BCD rates on phones/PCBA/chargers were cut in Budget 2024 — verify current rates"
+    },
+    {
+      "tax": "tax.customs.sws",
+      "when": "imports (10% of BCD where applicable)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "imports — 18%",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.consumer_electronics_mobile.imei_registration",
+      "name": "IMEI registration and anti-tampering",
+      "applies_when": "manufacturers/importers of mobile phones",
+      "detail": "Every IMEI must be registered on DoT's Indian Counterfeited Device Restriction (ICDR) portal before sale/import (from 1 Jan 2023); tampering with IMEI is an offence (Prevention of Tampering of the Mobile Device Equipment Identification Number Rules, 2017 / Telecommunications Act 2023).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.consumer_electronics_mobile.ceir_used_check",
+      "name": "CEIR / KYM check for used phones",
+      "applies_when": "dealers buying or selling second-hand phones",
+      "detail": "Check IMEI on CEIR (Sanchar Saathi) / KYM to ensure the device is not reported lost/stolen/blacklisted; keep seller ID. Newer telecom cyber-security rules propose mandatory database checks for used-device dealers — verify status.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.consumer_electronics_mobile.bis_crs",
+      "name": "BIS Compulsory Registration Scheme (CRS)",
+      "applies_when": "mobile phones, chargers/adaptors, power banks, LED TVs, laptops, monitors, smart watches, etc.",
+      "detail": "Notified electronics must carry BIS R-number and 'IS xxxx' marking; selling unregistered goods is prohibited.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.consumer_electronics_mobile.bee_star_label",
+      "name": "BEE star label",
+      "applies_when": "ACs, refrigerators, TVs, washing machines, geysers and other notified appliances",
+      "detail": "Mandatory energy label; star rating and label year printed on product and often on invoice/description.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.consumer_electronics_mobile.legal_metrology",
+      "name": "Legal Metrology (Packaged Commodities) declarations",
+      "applies_when": "all packaged electronics",
+      "detail": "MRP inclusive of all taxes, month/year of manufacture, country of origin, net quantity, customer-care details on pack; sale above MRP prohibited.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.consumer_electronics_mobile.epr_ewaste",
+      "name": "E-waste EPR registration and targets",
+      "applies_when": "producers, importers, brand owners (and refurbishers register as such)",
+      "detail": "E-Waste (Management) Rules, 2022: register on CPCB EPR portal, meet collection targets via registered recyclers; retailers may host take-back points.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.consumer_electronics_mobile.gst_invoice_particulars",
+      "name": "GST invoice particulars and serial capture",
+      "applies_when": "all registered sellers",
+      "detail": "Invoice no. ≤ 16 chars, HSN (4/6 digits by AATO), place of supply; IMEI/serial not legally mandatory on the invoice but required by brands for warranty and by NBFCs for loans; LFRs print it.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.consumer_electronics_mobile.einvoice_ewb",
+      "name": "E-invoice and e-way bill",
+      "applies_when": "B2B sales by sellers with AATO > ₹5 cr; consignments above limits",
+      "detail": "IRN within 30 days if AATO ≥ ₹10 cr; e-way bill per invoice/consignment (serials not required on EWB but goods description and HSN are).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.consumer_electronics_mobile.no_cost_emi_disclosure",
+      "name": "Zero-interest EMI disclosure",
+      "applies_when": "retailers/brands advertising 'no-cost EMI'",
+      "detail": "RBI has stated 0% interest schemes are not truly interest-free; processing fee and interest borne by others must be disclosed transparently — verify current RBI guidance and consumer-protection advertising guidelines.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.consumer_electronics_mobile.sim_dealer_kyc",
+      "name": "SIM / POS agent registration",
+      "applies_when": "mobile shops selling SIM cards",
+      "detail": "DoT rules require point-of-sale agents for SIMs to be registered and verified by the telco; bulk SIM sales restricted — verify current circular.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.consumer_electronics_mobile.consumer_protection_warranty",
+      "name": "Consumer protection — warranty, returns, e-commerce rules",
+      "applies_when": "all B2C sellers",
+      "detail": "Defective goods cannot be refused under 'no return' notices; e-commerce sellers must show country of origin, return/warranty policy (Consumer Protection (E-Commerce) Rules, 2020).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.consumer_electronics_mobile.cash_limits",
+      "name": "Cash receipt and PAN limits",
+      "applies_when": "high-value cash sales",
+      "detail": "Cash ≥ ₹2 L from one person in a day/transaction prohibited (269ST / corresponding 2025 Act provision); PAN/Form 60 for sale > ₹2 L.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Accessory kiosk / used-phone stall / repair-cum-recharge counter: unregistered (< ₹40 L goods), handwritten parchi or WhatsApp image of a notebook page; prices round figures, bargaining 'less ₹50'; IMEI written only for phones; no HSN, no tax; UPI QR printed at counter; recharge and SIM income dominate. Some take 'pakka bill' from a registered friend-dealer when the customer insists.",
+    "scale.micro": "Single mobile/appliance shop, registered regular (sometimes composition for accessory-only shops). Vyapar / myBillBook / Marg / Busy / Tally on a desktop with thermal or A5 printer. Prints GSTIN, HSN 4-digit, IMEI 1/2 under item, tax-inclusive rate, CGST/SGST summary, 'Goods once sold will not be taken back' (legally weak for defects). Finance via NBFC promoters sitting in the shop; DO number written in. Exchange mostly netted as 'less exchange' (incorrectly before tax) — a common parsing trap.",
+    "scale.small": "2-5 store mobile chain or town's leading appliance dealer: Marg / GoFrugal / Busy / Logic ERP with serial tracking, scheme management and NBFC integrations; separate invoices for installation by ASP; prints MRP, MOP, 'You saved', salesperson code, finance scheme, IMEIs; e-way bill for inter-branch transfers; gets brand CNs monthly and reconciles in Excel.",
+    "scale.medium": "Regional distributor (RDS) or 10-50 store regional chain: Tally + brand DMS or GoFrugal/Logic/Ginesys/LS Retail; e-invoice for B2B; IMEI annexure upload to brand portal; DP price list masters with effective dates for price protection; channel finance; claim management for schemes; 194Q TDS handling.",
+    "scale.large": "National LFR chains, national distributors: SAP S/4 or Oracle Retail with POS (SAP CAR, LS Central); store-wise invoice series; bank-offer engines, no-cost EMI subvention, loyalty, extended-warranty SKUs, delivery/installation scheduling; GST returns per state GSTIN; serial scanned at GRN and at sale; e-invoice for corporate B2B; prints QR, return policy, warranty terms.",
+    "scale.enterprise_listed": "Listed brands, EMS contract manufacturers and listed retail chains: SAP/Oracle with IRN APIs, ICDR IMEI registration, EPR portal filings, PLI scheme reporting, branch transfers across 20+ state GSTINs, price-protection CN automation linked to invoice lines, IND-AS 115 variable consideration for schemes (estimated at sale), segment-wise disclosures."
+  },
+  "role_variations": {
+    "role.brand_owner": "Bills national distributor/RDS at distributor price (e.g. phone with MOP ₹26,999 incl → ~₹21,150 + 18% IGST/CGST+SGST); sets DP, MOP and MRP; issues price protection, sell-in and sell-out CNs; branch-transfers stock to state warehouses with IGST.",
+    "role.importer": "Imports finished phones/TVs (BCD + SWS + IGST on bill of entry), registers IMEIs on ICDR before clearance, then bills like a brand.",
+    "role.manufacturer": "EMS/contract manufacturer bills the brand ex-factory (job work or outright sale); PLI-linked; 18% on goods, job-work charges 18% (electronics job work not in 5% list — verify).",
+    "role.contract_manufacturer": "Bills brand owner for manufactured goods or conversion; serials/IMEIs assigned per brand allocation.",
+    "role.c_and_f_agent": "Holds brand stock on consignment; bills brand only for C&F commission/handling (18%), dispatches against brand invoices — never sells in own name.",
+    "role.distributor": "Same phone: buys ~₹21,150 + GST, bills retailer at DP ₹21,800 + 18% = ₹25,724 with IMEIs; passes sell-in scheme on-invoice; passes price protection down; e-invoice + EWB.",
+    "role.sub_distributor": "Tier-3 town sub-dealer buying from RDS at DP less 0.5-1%, billing small retailers at DP; thinner documentation, often same-day cash.",
+    "role.dealer": "Appliance dealer: buys from brand branch/distributor at dealer price; sells B2C at MOP incl; earns via schemes, NBFC payouts, installation margins.",
+    "role.retailer": "Same phone sold to consumer at ₹26,999 incl (taxable ₹22,880.51 + CGST ₹2,059.25 + SGST ₹2,059.24); front margin ~₹1,080 before back-end schemes; prints IMEIs, finance and exchange tenders.",
+    "role.franchisee": "Brand exclusive store run by franchisee: buys from brand/distributor, bills consumer in own GSTIN with brand-prescribed POS template; gets store-rent/branding support via CN or own invoice.",
+    "role.ecommerce_seller": "Marketplace seller: invoice generated by marketplace in seller's name with warehouse-state GSTIN; bank offers as tender; TCS/TDS deducted in settlement.",
+    "role.repairer": "Brand ASP/independent repairer bills installation, demo, repairs (18%, SAC 9987) — see vert.repair_maintenance_amc.",
+    "role.trader_stockist": "Grey-market/parallel trader: buys surplus/cross-territory stock in cash; may bill with GST but often without IMEI annexure; brands penalise origin dealers via MOP/territory penalties.",
+    "role.institutional_supplier": "Corporate/govt bulk orders at contract rate, tax-exclusive pricing, PO numbers, e-invoice, GeM CRAC, GST TDS for govt.",
+    "role.govt_supplier": "GeM/CSD orders: contract number on invoice; GST TDS 2% when > ₹2.5 L; CSD canteen pricing per URC rate lists (verify).",
+    "role.commission_agent": "NBFC/insurer/telco agents earning commission on loans, damage plans, recharges — bill commission 18% to principal above threshold."
+  },
+  "state_variations": [
+    {
+      "state": "state.DL",
+      "detail": "Gaffar Market (Karol Bagh) for mobiles/accessories/grey imports and Nehru Place for IT: cash kacha parchis, 'bill wala' vs 'bina bill' pricing (bill adds ~18%), refurbished and 'first copy' (counterfeit) risk.",
+      "terms": [
+        "pakka bill",
+        "kacha bill",
+        "bina bill",
+        "first copy",
+        "master copy"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Mumbai Lamington Road (IT/electronics), Manish Market & Heera Panna (accessories/imports); Bhiwandi warehouses serve West India brands; Gudi Padwa and Diwali offer peaks; EMI called 'hapta'.",
+      "terms": [
+        "hapta",
+        "juna phone",
+        "badli"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Ahmedabad Relief Road / Surat electronics markets; Navratri-Diwali season; Gujarati invoices from Tally; 'hapta' instalments; strong distributor networks with cash discounts for same-day payment.",
+      "terms": [
+        "hapta",
+        "vatav",
+        "bhav"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Chennai Ritchie Street (components, accessories) and Burma Bazaar (imported/grey); Aadi month (Jul-Aug) 'Aadi offer/Aadi thallupadi' discount season and Pongal sales; Sriperumbudur-Oragadam EMS/phone manufacturing cluster; Tamil terms 'thavanai' (instalment), 'thallupadi' (discount).",
+      "terms": [
+        "Aadi thallupadi",
+        "thavanai",
+        "maatru"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Onam is the biggest appliance/phone season (Onam offers, gold-coin gifts, 'Onam bumper'); strong regional mobile/appliance chains; Gulf-returnee imported phones; Kerala Flood Cess 1% appeared on bills Aug 2019-Jul 2021 (legacy, now ended).",
+      "terms": [
+        "Onam offer",
+        "kizhivu",
+        "Gulf phone"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru SP Road (electronics/components) and organised chains; Ugadi and Dasara sales; phone assembly at Devanahalli/Kolar region; Kannada 'kanthu' for instalment.",
+      "terms": [
+        "kanthu",
+        "riyayati"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad Jagdish Market and Chenoy Trade Centre (CTC) for mobiles/accessories; Sankranti/Dasara sales; Telugu 'vaayidha' (instalment).",
+      "terms": [
+        "vaayidha",
+        "CTC"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Sri City / Tirupati region AC and electronics manufacturing; Sankranti season; Telugu terms as TS.",
+      "terms": [
+        "vaayidha"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata Chandni Chowk electronics market; Durga Puja is the peak season ('Puja offer'); Bengali 'kisti' (instalment), 'chhar' (discount).",
+      "terms": [
+        "Puja offer",
+        "kisti",
+        "chhar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Raja festival and Durga Puja offers; Odia terms; cash-heavy appliance sales in smaller towns.",
+      "terms": [
+        "Raja offer"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Bohag (Rongali) Bihu and Durga Puja sales; Guwahati Fancy Bazar trade; long transit from Kolkata/NCR hubs so landed costs higher.",
+      "terms": [
+        "Bihu offer"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Noida/Greater Noida is India's largest mobile manufacturing cluster; Lucknow Naza Market, Kanpur and Varanasi mobile markets; heavy NBFC finance; Hindi 'kist'.",
+      "terms": [
+        "kist",
+        "Naza"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Gurugram/Manesar brand offices & warehouses; NCR distribution hub for North India; branch-transfer invoices from HR to other states.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "High NBFC penetration and NRI-driven premium phone demand; Punjabi 'kishtan'; Diwali/Baisakhi offers.",
+      "terms": [
+        "kishtan"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Neemrana/Bhiwadi AC & appliance plants; AC/cooler season from March; Marwari traders in distribution.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Cash-dominant small-town sales; coolers/fans season; NBFC zero-down-payment schemes popular; Chhath/Diwali offers.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CH",
+      "detail": "Union territory without legislature: intra-UT sales show CGST + UTGST (not SGST).",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "statutory"
+    },
+    {
+      "state": "state.LA",
+      "detail": "UTGST on intra-UT sales; long winter transport closures and high freight; limited ASP coverage so installation billed with travel charges.",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AN",
+      "detail": "UTGST; sea freight from Chennai/Kolkata adds landed cost; dealers often charge delivery/freight separately.",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.LD",
+      "detail": "UTGST; very small market supplied from Kochi; freight surcharge common.",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DH",
+      "detail": "UTGST; Daman-Silvassa industrial belt — B2B appliance/IT supply to factories.",
+      "terms": [
+        "UTGST"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MN",
+      "detail": "Special-category: lower GST registration threshold for goods (₹20 L) and composition limit ₹75 L; supply via Guwahati; Moreh border trade risk of undocumented phones.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "Special-category thresholds (₹20 L goods); supply via Guwahati/Silchar.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.NL",
+      "detail": "Special-category thresholds (₹20 L goods); Dimapur is the trading hub.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Special-category thresholds (₹20 L goods); supply via Guwahati and Bangladesh corridor; Agartala retail.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Tourist and NRI demand; Konkani/Marathi terms; organised chains dominate Panaji/Margao.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Composition limit ₹75 L for special-category (verify J&K status); winter freight; Jammu/Srinagar distributors.",
+      "terms": [],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "pakka bill",
+      "lang": "hi_latn",
+      "means": "fld.consumer_electronics_mobile.bill_type"
+    },
+    {
+      "term": "kacha bill",
+      "lang": "hi_latn",
+      "means": "fld.consumer_electronics_mobile.bill_type"
+    },
+    {
+      "term": "bina bill",
+      "lang": "hi_latn",
+      "means": "fld.consumer_electronics_mobile.bill_type"
+    },
+    {
+      "term": "kist",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.in_house_instalment_interest"
+    },
+    {
+      "term": "kisht",
+      "lang": "hi_latn",
+      "means": "fld.consumer_electronics_mobile.emi_scheme"
+    },
+    {
+      "term": "hapta",
+      "lang": "mr_latn",
+      "means": "fld.consumer_electronics_mobile.emi_scheme"
+    },
+    {
+      "term": "hapta",
+      "lang": "gu_latn",
+      "means": "fld.consumer_electronics_mobile.emi_scheme"
+    },
+    {
+      "term": "thavanai",
+      "lang": "ta_latn",
+      "means": "fld.consumer_electronics_mobile.emi_scheme"
+    },
+    {
+      "term": "vaayidha",
+      "lang": "te_latn",
+      "means": "fld.consumer_electronics_mobile.emi_scheme"
+    },
+    {
+      "term": "kisti",
+      "lang": "bn_latn",
+      "means": "fld.consumer_electronics_mobile.emi_scheme"
+    },
+    {
+      "term": "file charge",
+      "lang": "en",
+      "means": "chg.emi_processing_fee"
+    },
+    {
+      "term": "DP",
+      "lang": "en",
+      "means": "fld.consumer_electronics_mobile.down_payment"
+    },
+    {
+      "term": "DP",
+      "lang": "en",
+      "means": "fld.consumer_electronics_mobile.dealer_price"
+    },
+    {
+      "term": "NLC",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.dealer_price_dp"
+    },
+    {
+      "term": "MOP",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.mop_reference"
+    },
+    {
+      "term": "badli",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.exchange_value_old_device"
+    },
+    {
+      "term": "adla badli",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.exchange_value_old_device"
+    },
+    {
+      "term": "maatru",
+      "lang": "ta_latn",
+      "means": "chg.consumer_electronics_mobile.exchange_value_old_device"
+    },
+    {
+      "term": "bodol",
+      "lang": "bn_latn",
+      "means": "chg.consumer_electronics_mobile.exchange_value_old_device"
+    },
+    {
+      "term": "purana phone",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.used_device_margin_value"
+    },
+    {
+      "term": "second hand",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.used_device_margin_value"
+    },
+    {
+      "term": "TG",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.accessory_line"
+    },
+    {
+      "term": "kawar",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.accessory_line"
+    },
+    {
+      "term": "seal pack",
+      "lang": "hi_latn",
+      "means": "fld.consumer_electronics_mobile.box_condition"
+    },
+    {
+      "term": "dabba pack",
+      "lang": "hi_latn",
+      "means": "fld.consumer_electronics_mobile.box_condition"
+    },
+    {
+      "term": "demo piece",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.open_box_demo_discount"
+    },
+    {
+      "term": "tamba pipe",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.copper_pipe_extra"
+    },
+    {
+      "term": "gas bharai",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.installation_extras"
+    },
+    {
+      "term": "lagwai",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.installation_standard"
+    },
+    {
+      "term": "fitting",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.installation_standard"
+    },
+    {
+      "term": "chhoot",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.counter_discount"
+    },
+    {
+      "term": "thallupadi",
+      "lang": "ta_latn",
+      "means": "chg.consumer_electronics_mobile.counter_discount"
+    },
+    {
+      "term": "chhar",
+      "lang": "bn_latn",
+      "means": "chg.consumer_electronics_mobile.counter_discount"
+    },
+    {
+      "term": "PD",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.price_protection_credit"
+    },
+    {
+      "term": "RD",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.price_protection_credit"
+    },
+    {
+      "term": "activation scheme",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.sell_out_support"
+    },
+    {
+      "term": "tertiary",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.sell_out_support"
+    },
+    {
+      "term": "ISD",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.promoter_salary_support"
+    },
+    {
+      "term": "DOA",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.doa_replacement"
+    },
+    {
+      "term": "DBD",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.dealer_subvention_dbd"
+    },
+    {
+      "term": "MBD",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.dealer_subvention_dbd"
+    },
+    {
+      "term": "NCEMI",
+      "lang": "en",
+      "means": "chg.consumer_electronics_mobile.no_cost_emi_discount"
+    },
+    {
+      "term": "bina byaj kist",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.no_cost_emi_discount"
+    },
+    {
+      "term": "balance dalna",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.recharge_commission"
+    },
+    {
+      "term": "bayana",
+      "lang": "hi_latn",
+      "means": "chg.consumer_electronics_mobile.advance_booking_preorder"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "IMEI",
+      "IMEI 1 / IMEI 2",
+      "IMEI1",
+      "S/N with model code",
+      "MOP",
+      "No Cost EMI",
+      "Bank Instant Discount",
+      "DO No / Loan No with financier name",
+      "Exchange value",
+      "copper pipe",
+      "IDU/ODU serial",
+      "star rating + Ton",
+      "DOA",
+      "price protection",
+      "sell-out / activation scheme",
+      "Rule 32(5) margin scheme",
+      "BIS R-"
+    ],
+    "medium": [
+      "8GB+128GB",
+      "5G",
+      "inverter",
+      "inch / cm screen",
+      "litres (fridge)",
+      "kg (washing machine)",
+      "tempered glass",
+      "back cover",
+      "stabilizer",
+      "extended warranty",
+      "installation",
+      "down payment",
+      "DP",
+      "NLC",
+      "Bajaj / HDB / Home Credit / TVS Credit",
+      "smart TV",
+      "warranty 12 months"
+    ],
+    "weak": [
+      "charger",
+      "cable",
+      "earphone",
+      "remote",
+      "18%",
+      "Nos",
+      "model no",
+      "colour"
+    ],
+    "hsn_prefixes": [
+      "8517",
+      "8471",
+      "8473",
+      "8415",
+      "8418",
+      "8422",
+      "8443",
+      "8450",
+      "8414",
+      "8421",
+      "8508",
+      "8509",
+      "8516",
+      "8504",
+      "8507",
+      "8518",
+      "8519",
+      "8521",
+      "8523",
+      "8525",
+      "8528",
+      "8544",
+      "9504",
+      "9987",
+      "9971"
+    ],
+    "units": [
+      "unit.piece",
+      "unit.set",
+      "unit.pair",
+      "unit.box",
+      "unit.carton",
+      "unit.metre",
+      "unit.foot",
+      "unit.month"
+    ],
+    "negative": [
+      "batch no + expiry date (pharma/FMCG)",
+      "per kg rate for loose goods",
+      "making charges / purity (jewellery)",
+      "meter / than (textiles)",
+      "room rent / IPD",
+      "freight per km (transport)",
+      "e-waste scrap per kg sold to recycler (scrap vertical)"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.consumer_electronics_mobile.imei_format",
+      "check": "Each IMEI is exactly 15 digits and passes the Luhn check; IMEI 2 ≠ IMEI 1; both share the first 8 digits (TAC) in most dual-SIM phones (warn if not).",
+      "severity": "error"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.imei_count",
+      "check": "For HSN 8517 13/14 lines: count(IMEI pairs) = qty (B2C) or = qty in annexure (B2B).",
+      "severity": "error"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.imei_unique",
+      "check": "An IMEI/serial must not appear on two outward sale invoices without an intervening return/credit note.",
+      "severity": "error"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.serial_count",
+      "check": "Serial-tracked items (TV, AC, fridge, laptop): count(serials) = qty; split AC has both indoor and outdoor serials.",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.price_le_mrp",
+      "check": "Selling price incl. GST per unit ≤ MRP (Legal Metrology).",
+      "severity": "error"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.dp_mop_mrp_order",
+      "check": "DP (excl) * 1.18 < MOP ≤ MRP; retailer margin on MOP typically 3-8% for phones, 8-20% for appliances (warn outside).",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.back_calc",
+      "check": "Tax-inclusive lines: |taxable + GST - incl_price_after_discount| ≤ ₹0.01 per line; taxable = incl/1.18 ± ₹0.01.",
+      "severity": "error"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.rate_18",
+      "check": "HSN chapters 84/85 consumer goods on invoices dated ≥ 22 Sep 2025 should be 18%; 28% indicates legacy rate or wrong master (AC, TV > 32\", dishwasher, monitor).",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.no_cess",
+      "check": "Compensation cess must be 0 on any invoice dated ≥ 1 Feb 2026 (and should be absent on electronics anyway).",
+      "severity": "error"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.exchange_after_tax",
+      "check": "Exchange value of old device should be a tender after GST, not a pre-tax discount; if 'less exchange' appears above the taxable value, flag possible under-valuation.",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.bank_offer_consistency",
+      "check": "Bank instant discount: either a tender (taxable on full price) or a line discount — not both; tender total must equal invoice total.",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.tender_balance",
+      "check": "Σ tenders (cash, UPI, card, finance amount, down payment, exchange, bank instant discount as tender, vouchers, advance) = invoice total ± ₹1.",
+      "severity": "error"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.finance_fields",
+      "check": "If finance amount > 0: financier name and DO/loan number present; down payment + finance amount ≤ invoice total.",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.margin_scheme",
+      "check": "Margin-scheme invoice: no ITC claimed on purchase; margin = max(0, SP - PP); no GST charged on full value; legend present.",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.hsn_digits",
+      "check": "HSN ≥ 4 digits if AATO ≤ ₹5 cr, ≥ 6 digits above; B2B by AATO > ₹5 cr must carry IRN.",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.ewb_threshold",
+      "check": "Inter-state consignment > ₹50,000 (or intra-state above the state limit) needs an e-way bill number.",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.doa_window",
+      "check": "DOA replacement date - original invoice date ≤ brand DOA window (commonly 7-15 days; verify per brand); DOA replacement carries ₹0 value or a matching CN.",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.price_protection_qty",
+      "check": "Price-protection CN quantity per model ≤ quantity invoiced to that party and unsold as on effective date; amount = qty * (old DP - new DP).",
+      "severity": "error"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.cn_time_limit",
+      "check": "GST credit notes (returns, price protection, schemes) issued no later than 30 Nov following the FY of the invoice.",
+      "severity": "error"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.cash_limit",
+      "check": "Cash tender from one customer < ₹2,00,000; PAN required when sale value > ₹2 L.",
+      "severity": "error"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.installation_rate",
+      "check": "Installation/copper pipe/stand/EW lines at 18%; ₹0 standard installation allowed.",
+      "severity": "info"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.free_gift_zero",
+      "check": "Free gift lines carry ₹0 value and no GST; if valued, check combo apportionment.",
+      "severity": "info"
+    },
+    {
+      "id": "rule.consumer_electronics_mobile.composition_no_tax",
+      "check": "Bill of supply by composition dealer shows no GST and carries the composition legend; inter-state outward sales not allowed.",
+      "severity": "error"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Kacha parchi — used phone + accessories, unregistered stall, Gaffar Market, Delhi",
+      "scale": "scale.nano",
+      "state": "state.DL",
+      "header": {
+        "bill_type": "kacha estimate (handwritten parchi, no GSTIN)",
+        "seller": "Mobile & accessories stall (unregistered, turnover < ₹40 L)",
+        "date": "2026-12-12",
+        "customer": "walk-in (name + mobile scribbled)",
+        "payment": "cash ₹3,000 + UPI ₹5,800"
+      },
+      "lines": [
+        {
+          "description": "Redmi Note 12 6/128 used, IMEI 86xxxxxxxxxxx47 written by hand, 1 month shop warranty",
+          "qty": 1,
+          "rate": 8500,
+          "amount": 8500
+        },
+        {
+          "description": "Tempered glass (TG) 9D",
+          "qty": 1,
+          "rate": 150,
+          "amount": 150
+        },
+        {
+          "description": "Back cover silicone",
+          "qty": 1,
+          "rate": 200,
+          "amount": 200
+        },
+        {
+          "description": "TG fitting",
+          "qty": 1,
+          "rate": 0,
+          "amount": 0
+        }
+      ],
+      "totals": {
+        "gross": 8850,
+        "less_bargain": 50,
+        "net_payable": 8800,
+        "gst": 0
+      },
+      "notes": "No tax shown, no HSN, no invoice number series — a kacha parchi. Dealer bought the phone from a walk-in seller for ~₹7,000 with Aadhaar photocopy. If this dealer were registered it would pay 18% on the ₹1,500 margin under Rule 32(5) for the phone (≈₹228.81) and 18% on accessories. Parser should flag: IMEI present + no GSTIN + round figures = informal used-phone sale."
+    },
+    {
+      "title": "Phone + accessories with exchange, multi-brand mobile store, Pune",
+      "scale": "scale.small",
+      "state": "state.MH",
+      "header": {
+        "bill_type": "B2C retail invoice",
+        "invoice_no": "MG/26-27/04512",
+        "date": "2026-12-14",
+        "place_of_supply": "27-Maharashtra",
+        "seller_gstin": "27ABCFM1234D1Z5",
+        "software": "Marg / Vyapar style",
+        "salesperson_code": "ISD-SAM-2231",
+        "exchange_ref": "Old Vivo Y21 IMEI 86xxxxxxxxxxx21, value ₹5,000 (purchase voucher PV-1180)"
+      },
+      "lines": [
+        {
+          "description": "Samsung Galaxy A35 5G 8/128 Awesome Navy — IMEI1 35xxxxxxxxxx128, IMEI2 35xxxxxxxxxx136",
+          "qty": 1,
+          "unit_price_incl_gst": 24999,
+          "gross_incl": 24999.0,
+          "hsn": "85171300",
+          "mrp": 33999,
+          "taxable_value": 21185.59,
+          "gst_rate_pct": 18,
+          "cgst": 1906.71,
+          "sgst": 1906.7,
+          "line_total": 24999.0
+        },
+        {
+          "description": "Tempered glass (full glue) with fitting",
+          "qty": 1,
+          "unit_price_incl_gst": 299,
+          "gross_incl": 299.0,
+          "hsn": "70071900",
+          "taxable_value": 253.39,
+          "gst_rate_pct": 18,
+          "cgst": 22.81,
+          "sgst": 22.8,
+          "line_total": 299.0
+        },
+        {
+          "description": "Back cover (TPU)",
+          "qty": 1,
+          "unit_price_incl_gst": 399,
+          "gross_incl": 399.0,
+          "hsn": "39269099",
+          "taxable_value": 338.14,
+          "gst_rate_pct": 18,
+          "cgst": 30.43,
+          "sgst": 30.43,
+          "line_total": 399.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 21777.12,
+        "cgst": 1959.95,
+        "sgst": 1959.93,
+        "total_before_round_off": 25697.0,
+        "round_off": 0.0,
+        "invoice_total": 25697.0,
+        "tender_exchange_old_phone": 5000,
+        "tender_upi": 20697.0,
+        "balance": 0,
+        "you_saved_vs_mrp": 9000
+      },
+      "notes": "Prices tax-inclusive (MOP). Taxable = 24,999/1.18. Exchange value deducted AFTER tax as tender — GST charged on full ₹25,697. Old phone goes to used stock at cost ₹5,000 for later margin-scheme sale."
+    },
+    {
+      "title": "Split AC with installation add-ons, no-cost EMI and bank offer, LFR chain store, Chennai",
+      "scale": "scale.large",
+      "state": "state.TN",
+      "header": {
+        "bill_type": "B2C retail invoice (POS)",
+        "invoice_no": "TNCHN014/2627/118734",
+        "date": "2026-12-15",
+        "place_of_supply": "33-Tamil Nadu",
+        "store_code": "CHN-ANN-014",
+        "software": "SAP Retail POS",
+        "emi_scheme": "6 months no-cost EMI on credit card",
+        "bank_offer_ref": "10% instant discount up to ₹4,000 on card EMI (bank-funded)",
+        "delivery_install_date": "2026-12-17, ticket INS-77812"
+      },
+      "lines": [
+        {
+          "description": "1.5 Ton 5 Star Inverter Split AC (IDU sr AC5S1xxxx01 / ODU sr AC5S2xxxx01), 2026 model",
+          "qty": 1,
+          "unit_price_incl_gst": 46990,
+          "gross_incl": 46990.0,
+          "discount_incl": 1850,
+          "hsn": "84151010",
+          "mrp": 72990,
+          "no_cost_emi_discount": 1850,
+          "taxable_value": 38254.24,
+          "gst_rate_pct": 18,
+          "cgst": 3442.88,
+          "sgst": 3442.88,
+          "line_total": 45140.0
+        },
+        {
+          "description": "Copper pipe extra 2 m @ ₹900/m (incl. insulation & wiring)",
+          "qty": 2,
+          "unit_price_incl_gst": 900,
+          "gross_incl": 1800.0,
+          "hsn": "84159000",
+          "taxable_value": 1525.42,
+          "gst_rate_pct": 18,
+          "cgst": 137.29,
+          "sgst": 137.29,
+          "line_total": 1800.0
+        },
+        {
+          "description": "Outdoor unit wall stand (GI)",
+          "qty": 1,
+          "unit_price_incl_gst": 1200,
+          "gross_incl": 1200.0,
+          "hsn": "73089090",
+          "taxable_value": 1016.95,
+          "gst_rate_pct": 18,
+          "cgst": 91.53,
+          "sgst": 91.52,
+          "line_total": 1200.0
+        },
+        {
+          "description": "Voltage stabiliser 4 kVA for 1.5 T AC",
+          "qty": 1,
+          "unit_price_incl_gst": 2490,
+          "gross_incl": 2490.0,
+          "hsn": "85044090",
+          "taxable_value": 2110.17,
+          "gst_rate_pct": 18,
+          "cgst": 189.92,
+          "sgst": 189.91,
+          "line_total": 2490.0
+        },
+        {
+          "description": "Extended warranty 1 yr comprehensive (yr 2)",
+          "qty": 1,
+          "unit_price_incl_gst": 2499,
+          "gross_incl": 2499.0,
+          "hsn": "998719",
+          "taxable_value": 2117.8,
+          "gst_rate_pct": 18,
+          "cgst": 190.6,
+          "sgst": 190.6,
+          "line_total": 2499.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 45024.58,
+        "cgst": 4052.22,
+        "sgst": 4052.2,
+        "total_before_round_off": 53129.0,
+        "round_off": 0.0,
+        "invoice_total": 53129.0,
+        "tender_bank_instant_discount": 4000,
+        "tender_card_emi_6m": 49129.0,
+        "balance": 0
+      },
+      "notes": "No-cost EMI: interest of ₹1,850 the bank will charge over 6 EMIs is given upfront as discount on the AC line (reduces taxable value). Bank instant discount treated as tender (bank pays it to the merchant), so GST stays on full value — chain policy, verify. Standard installation free. AC at 18% after GST 2.0 (was 28% until 21 Sep 2025: on the same price the old-slab tax would have been ₹9,874.38 instead of ₹6,885.76 on the AC line)."
+    },
+    {
+      "title": "Sell-in B2B invoice, regional mobile distributor to retailer, Ahmedabad → Rajkot",
+      "scale": "scale.medium",
+      "state": "state.GJ",
+      "header": {
+        "bill_type": "sell-in (distributor to dealer) tax invoice",
+        "invoice_no": "RDS/AHD/2627/08812",
+        "date": "2026-12-10",
+        "seller_gstin": "24AAKFR5678K1Z2",
+        "customer_gstin": "24BCDPS4321L1Z9",
+        "place_of_supply": "24-Gujarat",
+        "irn": "64-char IRN + signed QR (AATO > ₹5 cr)",
+        "eway_bill_no": "EWB generated (value > ₹50,000; Part B two-wheeler/LCV)",
+        "credit_terms": "15 days",
+        "software": "Tally + brand DMS"
+      },
+      "lines": [
+        {
+          "description": "Smartphone Model X 6/128 (IMEI annexure 20 nos)",
+          "qty": 20,
+          "rate_excl_gst": 11850,
+          "discount": 5000,
+          "hsn": "85171300",
+          "scheme": "on-invoice sell-in ₹250/unit",
+          "taxable_value": 232000.0,
+          "gst_rate_pct": 18,
+          "cgst": 20880.0,
+          "sgst": 20880.0,
+          "line_total": 273760.0
+        },
+        {
+          "description": "Smartphone Model Y 8/256 (IMEI annexure 10 nos)",
+          "qty": 10,
+          "rate_excl_gst": 18900,
+          "hsn": "85171300",
+          "taxable_value": 189000.0,
+          "gst_rate_pct": 18,
+          "cgst": 17010.0,
+          "sgst": 17010.0,
+          "line_total": 223020.0
+        },
+        {
+          "description": "Brand 33W charger (BIS R-41xxxxxx)",
+          "qty": 30,
+          "rate_excl_gst": 610,
+          "hsn": "85044030",
+          "taxable_value": 18300.0,
+          "gst_rate_pct": 18,
+          "cgst": 1647.0,
+          "sgst": 1647.0,
+          "line_total": 21594.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 439300.0,
+        "cgst": 39537.0,
+        "sgst": 39537.0,
+        "total_before_round_off": 518374.0,
+        "round_off": 0.0,
+        "invoice_total": 518374.0
+      },
+      "notes": "Tax-exclusive DP pricing; HSN 8 digits; IMEI annexure must list exactly 30 phone IMEI pairs. Sell-in scheme on-invoice reduces taxable value. Quarterly slab payout and price-drop protection will come later as credit notes. If the retailer's turnover > ₹10 cr and purchases from this distributor exceed ₹50 L in the FY, retailer deducts TDS 0.1% u/s 194Q (2025 Act sec 393) on payment."
+    },
+    {
+      "title": "Price-drop (price protection) GST credit note, brand to distributor, Maharashtra",
+      "scale": "scale.enterprise_listed",
+      "state": "state.MH",
+      "header": {
+        "bill_type": "credit note (sec 34)",
+        "cn_no": "PPCN/MH/26/00417",
+        "date": "2026-12-03",
+        "against_invoices": "listed invoice numbers & dates in annexure",
+        "price_list_ref": "Price circular PD-2611 effective 01-Dec-2026",
+        "place_of_supply": "27-Maharashtra"
+      },
+      "lines": [
+        {
+          "description": "Price protection — Model X 6/128 DP drop ₹11,850 → ₹10,850, stock on 30-Nov-2026 23:59 (linked inv. RDS-list)",
+          "qty": 37,
+          "rate_excl_gst": 1000,
+          "hsn": "85171300",
+          "taxable_value": 37000.0,
+          "gst_rate_pct": 18,
+          "cgst": 3330.0,
+          "sgst": 3330.0,
+          "line_total": 43660.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 37000.0,
+        "cgst": 3330.0,
+        "sgst": 3330.0,
+        "total_before_round_off": 43660.0,
+        "round_off": 0.0,
+        "invoice_total": 43660.0
+      },
+      "notes": "GST credit note allowed because the distributor agreement (signed before supplies) provides price protection and the CN is linked to specific invoices; distributor must reverse ITC of the GST portion. Distributor passes ₹1,000/unit to retailers holding stock via its own CNs. Without the agreement/linkage this would be a financial CN with no GST."
+    },
+    {
+      "title": "Refurbished iPhone sold under margin scheme (Rule 32(5)), used-phone dealer, Bengaluru",
+      "scale": "scale.micro",
+      "state": "state.KA",
+      "header": {
+        "bill_type": "margin scheme invoice",
+        "invoice_no": "RF/26-27/219",
+        "date": "2026-12-11",
+        "seller_gstin": "29AXXPR7788Q1ZK",
+        "legend": "Second-hand goods — GST paid on margin under Rule 32(5) of CGST Rules; ITC not available to buyer"
+      },
+      "lines": [
+        {
+          "description": "iPhone 13 128 GB Midnight, Grade A, battery health 88%, IMEI 35xxxxxxxxxx441, 6 months dealer warranty",
+          "qty": 1,
+          "selling_price": 22500,
+          "purchase_price_internal": 18000,
+          "margin": 4500,
+          "taxable_value_on_margin": 3813.56,
+          "gst_rate_pct": 18,
+          "cgst": 343.22,
+          "sgst": 343.22
+        }
+      ],
+      "totals": {
+        "invoice_total": 22500,
+        "gst_included_in_margin": 686.44,
+        "round_off": 0
+      },
+      "notes": "Purchase price is internal; customer bill shows ₹22,500 with no separate GST. Margin treated as tax-inclusive (common practice — verify). Had the dealer claimed ITC on the purchase (e.g. bought from a registered refurbisher with GST), margin scheme is not available and GST is 18% on the full ₹22,500."
+    },
+    {
+      "title": "LED TV on consumer-durable loan (zero-interest EMI), appliance dealer, Lucknow",
+      "scale": "scale.small",
+      "state": "state.UP",
+      "header": {
+        "bill_type": "B2C retail invoice",
+        "invoice_no": "SE/2627/1893",
+        "date": "2026-12-08",
+        "place_of_supply": "09-Uttar Pradesh",
+        "financier": "NBFC (consumer durable loan)",
+        "finance_do_number": "DO 7XXXXXXX",
+        "emi_scheme": "8/0 zero-interest",
+        "software": "Busy"
+      },
+      "lines": [
+        {
+          "description": "43 inch 4K Smart LED TV (sr TV43xxxxxx88), wall-mount kit free",
+          "qty": 1,
+          "unit_price_incl_gst": 26490,
+          "gross_incl": 26490.0,
+          "hsn": "85287200",
+          "mrp": 39990,
+          "taxable_value": 22449.15,
+          "gst_rate_pct": 18,
+          "cgst": 2020.43,
+          "sgst": 2020.42,
+          "line_total": 26490.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 22449.15,
+        "cgst": 2020.43,
+        "sgst": 2020.42,
+        "total_before_round_off": 26490.0,
+        "round_off": 0.0,
+        "invoice_total": 26490.0,
+        "tender_down_payment": 4490.0,
+        "tender_finance_amount": 22000,
+        "balance": 0,
+        "dealer_side_dbd_3pct_deducted_by_nbfc": 660.0,
+        "net_disbursement_to_dealer": 21340.0,
+        "customer_side_processing_fee_paid_to_nbfc": 499,
+        "emi": "8 x ₹2,750 (zero interest to customer)"
+      },
+      "notes": "Customer sees full price; EMIs sum to the financed amount. The NBFC deducts dealer subvention (DBD 3% = ₹660) from disbursement — this is a dealer cost, not a discount on the customer invoice (GST position on subvention varies — verify). ₹499 file charge is billed by the NBFC with 18% GST to the customer, not by the dealer."
+    }
+  ],
+  "edge_cases": [
+    "Dual-SIM phone bills with only IMEI 1 printed — accept but warn; e-SIM-only phones may have IMEI + EID.",
+    "'DP' means dealer price on B2B bills but down payment on retail finance bills — resolve by document type and presence of financier fields.",
+    "Exchange value netted before tax by small shops understates GST; parser should recompute taxable on full price and flag the gap.",
+    "Bank instant discount reversed on return: refund equals what the customer actually paid; bank recovers its discount — CN value still equals the original invoice value.",
+    "Price drop announced after a retailer has sold the unit: retailer is not eligible for protection on sold stock; IMEI activation date decides eligibility.",
+    "Invoices dated 1-21 Sep 2025 for ACs/TVs > 32\"/dishwashers carry 28%; from 22 Sep 2025, 18% — returns of pre-change invoices must be credited at the original 28%.",
+    "Combo 'phone + free earbuds': earbuds at ₹0 is fine if one price; if earbuds have their own MRP and are later returned, refund apportionment needed.",
+    "AC sold in one state, installed by brand ASP from the same state — installation invoice comes from ASP, not the retailer; customer has two bills.",
+    "Refurbished phones bought from a registered seller with GST: margin scheme unavailable if ITC claimed; dealer must charge 18% on full price.",
+    "Grey-market phones (imported in baggage or cross-border) lack ICDR IMEI registration and Indian warranty; they may be blocked on networks — flag non-Indian TAC / absent BIS R-number.",
+    "NBFC disburses net of DBD: dealer's bank receipt < finance amount; reconcile difference to subvention expense, not to customer short-payment.",
+    "Sell-out payouts arriving as financial CNs without GST from brand — distributor should not reduce its output GST; passing them to retailers likewise without GST.",
+    "Demo units moved to stores on delivery challan and later sold as 'display piece' — need a tax invoice at the discounted price at sale.",
+    "Laptop with bundled OS licence: single price; separate software line only if the licence is sold separately.",
+    "TV wall-mount 'free' but installer charges ₹499 for wall drilling directly to the customer — off-invoice informal charge.",
+    "Same IMEI appears on a buyback purchase voucher and later on a margin-scheme sale invoice — valid chain, not a duplicate sale."
+  ],
+  "related_verticals": [
+    "vert.repair_maintenance_amc",
+    "vert.ecommerce_marketplace_seller",
+    "vert.financial_services_nbfc",
+    "vert.it_software_saas",
+    "vert.optical_watches_accessories",
+    "vert.solar_renewable_energy",
+    "vert.import_export_trade",
+    "vert.government_supply_b2g",
+    "vert.utilities_electricity_water_telecom",
+    "vert.equipment_rental_hire",
+    "vert.steel_metals_scrap",
+    "vert.courier_express_parcel",
+    "vert.warehousing_cold_storage_3pl",
+    "vert.fmcg_distribution",
+    "vert.manufacturing_job_work"
+  ],
+  "sources_to_verify": [
+    "CBIC rate notifications effective 22 Sep 2025 (GST 2.0) for chapters 84/85 — confirm entries for ACs, TVs, monitors, dishwashers, lead-acid batteries, LED lamps",
+    "CGST Rule 32(5) — margin scheme for second-hand goods (tax-inclusive margin computation)",
+    "CGST Act sec 15(3) and sec 34 — discounts, credit notes; CBIC clarifications on post-sale discounts and price protection (2023)",
+    "CBIC clarification on warranty replacements (no GST on free replacement) and on liquidated damages / penalties",
+    "Treatment of no-cost EMI and NBFC subvention (DBD/MBD) — CBIC/AAR positions",
+    "RBI guidance on zero-interest EMI schemes and processing-fee disclosure",
+    "DoT ICDR IMEI registration requirement; Telecommunications Act 2023; Telecom Cyber Security Rules (used-device IMEI checks)",
+    "BIS CRS list of notified electronics (Electronics and IT Goods (Requirement of Compulsory Registration) Order)",
+    "BEE standards & labelling — notified appliances and current label tables",
+    "E-Waste (Management) Rules, 2022 — EPR obligations, CPCB portal",
+    "Income-tax Act 2025 sec 393/394 tables — sl. nos. for 194Q, 194-O, 206C(1F) equivalents; CBDT luxury goods notification (home theatre systems)",
+    "Customs tariff — BCD on mobile phones, PCBA, chargers after Budget 2024/2025/2026",
+    "State e-way bill intra-state limits and any state rules for specific electronics (06_states)"
+  ]
+}

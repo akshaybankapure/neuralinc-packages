@@ -1,0 +1,6072 @@
+{
+  "id": "vert.hotels_hospitality",
+  "name": "Hotels, lodges, homestays, banquets and PG/hostels",
+  "sector": "services",
+  "summary": "Billing for accommodation (hotels, resorts, lodges, homestays, dharamshalas, houseboats, tent camps, PG/hostels) and venue/banquet businesses. Core logic: per-room-night folio; GST decided per unit per day on the value actually charged (≤ ₹7,500 → 5% no ITC; > ₹7,500 → 18% with ITC, GST 2.0); place of supply is always the hotel's location (CGST+SGST); restaurant rate depends on 'specified premises'; liquor billed separately outside GST; OTA flows with commission invoices, sec 52 TCS, sec 9(5) ECO liability for unregistered properties and 194O TDS.",
+  "subsegments": [
+    {
+      "id": "vert.hotels_hospitality.budget_lodge",
+      "name": "Budget lodges, guest houses, roadside lodges",
+      "notes": "4–30 rooms, ₹400–2,500/night.",
+      "billing_specifics": [
+        "Receipt book or simple bill",
+        "Rate per room per 24 hours (24-hr check-out common near stations)",
+        "Extra mattress/hot water charges",
+        "Often unregistered; OTA pays 5% under 9(5)"
+      ]
+    },
+    {
+      "id": "vert.hotels_hospitality.business_hotel",
+      "name": "Business / mid-scale hotels (2–4 star)",
+      "notes": "Corporate BTC, CP plans.",
+      "billing_specifics": [
+        "PMS folio with transaction codes",
+        "5% rooms (mostly), some 18%",
+        "Company GSTIN on folio; e-invoice > ₹5 cr",
+        "Corporate negotiated rates; travel-desk BTC to city ledger"
+      ]
+    },
+    {
+      "id": "vert.hotels_hospitality.luxury_hotel",
+      "name": "Luxury / 5-star / convention hotels",
+      "notes": "",
+      "billing_specifics": [
+        "18% with ITC rooms",
+        "Restaurants 18% (specified premises)",
+        "Separate bar bill with VAT",
+        "Forex encashment, Form C",
+        "Loyalty points redemption"
+      ]
+    },
+    {
+      "id": "vert.hotels_hospitality.resort_leisure",
+      "name": "Resorts, heritage hotels, tent camps, houseboats",
+      "notes": "",
+      "billing_specifics": [
+        "MAP/AP packages per person per night",
+        "Activity add-ons (safari, boating) at own rates",
+        "Seasonal tariffs and minimum-stay rules",
+        "Peak-season non-refundable advances"
+      ]
+    },
+    {
+      "id": "vert.hotels_hospitality.homestay_bnb",
+      "name": "Homestays, B&B, serviced villas",
+      "notes": "Often OTA-dependent; state tourism registration.",
+      "billing_specifics": [
+        "Per room or whole-villa rate",
+        "Home-cooked meals billed per plate",
+        "ECO 9(5) for unregistered",
+        "Security deposit for villas"
+      ]
+    },
+    {
+      "id": "vert.hotels_hospitality.dharamshala_trust",
+      "name": "Dharamshalas, yatri niwas, temple choultries, ashrams",
+      "notes": "",
+      "billing_specifics": [
+        "Room ≤ ₹1,000/day exempt (trust, religious precincts) — verify",
+        "Donation receipts (80G) separate from room receipts",
+        "Fixed per-room rates displayed on board"
+      ]
+    },
+    {
+      "id": "vert.hotels_hospitality.banquet_marriage_hall",
+      "name": "Banquet halls, marriage gardens, mandapams, convention centres",
+      "notes": "",
+      "billing_specifics": [
+        "Hall rent per shift/day (18%)",
+        "Per-plate catering with minimum guarantee",
+        "Decoration, DJ, DG set, corkage add-ons",
+        "Large advances → receipt vouchers",
+        "Kacha estimates common in small towns"
+      ]
+    },
+    {
+      "id": "vert.hotels_hospitality.pg_hostel_coliving",
+      "name": "PG, hostels, co-living",
+      "notes": "",
+      "billing_specifics": [
+        "Monthly rent per bed + mess + electricity sub-meter",
+        "Security deposit 1–3 months",
+        "₹20,000/month long-stay exemption (verify)",
+        "Notice-period forfeiture"
+      ]
+    },
+    {
+      "id": "vert.hotels_hospitality.serviced_apartment",
+      "name": "Serviced apartments / corporate long-stay",
+      "notes": "",
+      "billing_specifics": [
+        "Monthly or nightly rates",
+        "Housekeeping & utilities bundled",
+        "Classified as accommodation (not residential dwelling) — per-day value test"
+      ]
+    },
+    {
+      "id": "vert.hotels_hospitality.ota_channel",
+      "name": "OTA / channel / travel-agent bookings",
+      "notes": "Settlement side of hotel billing.",
+      "billing_specifics": [
+        "Commission invoices (18%)",
+        "TCS 0.5% and TDS 0.1%",
+        "Prepaid vs pay-at-hotel",
+        "VCC (virtual credit card) settlement"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.service_provider",
+    "role.ecommerce_operator",
+    "role.franchisor",
+    "role.franchisee",
+    "role.landlord",
+    "role.aggregator",
+    "role.broker",
+    "role.pure_agent"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.marketplace",
+    "chan.d2c_website",
+    "chan.b2b_credit",
+    "chan.tele_order",
+    "chan.institutional",
+    "chan.horeca"
+  ],
+  "hsn_sac": [
+    {
+      "code": "996311",
+      "description": "Room/unit accommodation — hotels, inns, guest houses, clubs (value ≤ ₹7,500 per unit per day)",
+      "gst_rate_pct": 5,
+      "notes": "Without ITC (GST 2.0 from 22 Sep 2025; earlier 12%)",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996311",
+      "description": "Room/unit accommodation — value > ₹7,500 per unit per day",
+      "gst_rate_pct": 18,
+      "notes": "With ITC",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996312",
+      "description": "Camp site services (tents, glamping)",
+      "gst_rate_pct": 5,
+      "notes": "Same ₹7,500 test (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "996322",
+      "description": "Hostels, camps, paying guest accommodation",
+      "gst_rate_pct": 5,
+      "notes": "Exempt up to ₹20,000/person/month with ≥ 90 days stay (verify); else per-day test",
+      "confidence": "verify"
+    },
+    {
+      "code": "996321",
+      "description": "Student residences",
+      "gst_rate_pct": 5,
+      "notes": "Hostel run by educational institution for its students — exempt (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "996331",
+      "description": "Restaurant service (standalone, not specified premises)",
+      "gst_rate_pct": 5,
+      "notes": "No ITC",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996332",
+      "description": "Restaurant/room service in hotel — specified premises",
+      "gst_rate_pct": 18,
+      "notes": "With ITC; 5% if hotel not specified premises (verify definition from 1 Apr 2025)",
+      "confidence": "verify"
+    },
+    {
+      "code": "996334",
+      "description": "Catering at events, marriage halls, outdoor",
+      "gst_rate_pct": 5,
+      "notes": "No ITC; 18% with ITC from specified premises (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "996333",
+      "description": "Canteen / mess",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "997212",
+      "description": "Renting of non-residential property — banquet halls, conference rooms, lawns",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998596",
+      "description": "Event/convention organisation & assistance, decoration",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "999712",
+      "description": "Dry cleaning / laundry",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "999722",
+      "description": "Cosmetic/beauty treatment, spa",
+      "gst_rate_pct": 5,
+      "notes": "GST 2.0: no ITC (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "999723",
+      "description": "Physical well-being — health club, fitness",
+      "gst_rate_pct": 5,
+      "notes": "No ITC (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "996601",
+      "description": "Rental of passenger vehicle with operator",
+      "gst_rate_pct": 5,
+      "notes": "No ITC; or 18% with ITC (verify option)",
+      "confidence": "verify"
+    },
+    {
+      "code": "998552",
+      "description": "Reservation services for accommodation (OTA/travel agent commission)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996743",
+      "description": "Parking services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "2208",
+      "description": "Alcoholic liquor served in bar",
+      "gst_rate_pct": null,
+      "notes": "Outside GST — state VAT/excise; separate bill",
+      "confidence": "statutory"
+    }
+  ],
+  "billing_models": [
+    "bm.per_room_night",
+    "bm.time_based",
+    "bm.per_head",
+    "bm.package",
+    "bm.running_account",
+    "bm.commission",
+    "bm.subscription"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.hotels_hospitality.folio_no",
+      "name": "Folio / bill number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "folio no",
+          "bill no",
+          "invoice no",
+          "check no",
+          "GRC folio"
+        ]
+      },
+      "validation": "≤ 16 chars, unique per FY per GSTIN",
+      "examples": [
+        "F/25-26/004512",
+        "HB-1182"
+      ]
+    },
+    {
+      "id": "fld.hotels_hospitality.grc_no",
+      "name": "Guest registration card (GRC) no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GRC",
+          "registration card",
+          "reg card"
+        ]
+      },
+      "examples": [
+        "GRC 78812"
+      ]
+    },
+    {
+      "id": "fld.hotels_hospitality.reservation_no",
+      "name": "Reservation / confirmation number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "conf no",
+          "booking id",
+          "res no",
+          "PNR"
+        ]
+      },
+      "examples": [
+        "RSV-2026-11-0091"
+      ]
+    },
+    {
+      "id": "fld.hotels_hospitality.ota_booking_id",
+      "name": "OTA booking ID",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "booking ID",
+          "itinerary no",
+          "MMT ID",
+          "BDC res no"
+        ]
+      },
+      "examples": [
+        "NH7012345678"
+      ]
+    },
+    {
+      "id": "fld.hotels_hospitality.booking_source",
+      "name": "Booking source / segment",
+      "type": "enum",
+      "enum": [
+        "walk_in",
+        "direct_web",
+        "ota_prepaid",
+        "ota_pay_at_hotel",
+        "corporate",
+        "travel_agent",
+        "gds",
+        "group",
+        "government",
+        "airline_crew",
+        "complimentary"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "source",
+          "segment",
+          "market code"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.guest_name",
+      "name": "Guest name",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "guest",
+          "name",
+          "Mr/Ms"
+        ],
+        "hi_latn": [
+          "mehmaan ka naam",
+          "yatri ka naam"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.bill_to",
+      "name": "Bill-to party",
+      "type": "enum",
+      "enum": [
+        "guest",
+        "company",
+        "travel_agent",
+        "ota",
+        "government"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "bill to",
+          "payable by",
+          "direct billing",
+          "BTC"
+        ]
+      },
+      "validation": "BTC (bill to company) needs company GSTIN for B2B ITC"
+    },
+    {
+      "id": "fld.hotels_hospitality.guest_gstin",
+      "name": "Company / guest GSTIN",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "GST no",
+          "company GST"
+        ]
+      },
+      "validation": "15-char GSTIN; state code of guest GSTIN may differ from hotel state — POS still hotel state",
+      "examples": [
+        "27AABCU9603R1ZM"
+      ]
+    },
+    {
+      "id": "fld.hotels_hospitality.company_name",
+      "name": "Company name",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "company",
+          "organisation",
+          "corporate account"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.arrival_date",
+      "name": "Arrival date & time",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "arrival",
+          "check-in",
+          "C/I",
+          "arr date"
+        ],
+        "hi_latn": [
+          "aagaman"
+        ],
+        "ta_latn": [
+          "varugai"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.departure_date",
+      "name": "Departure date & time",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "departure",
+          "check-out",
+          "C/O",
+          "dep date"
+        ],
+        "hi_latn": [
+          "prasthan"
+        ]
+      },
+      "validation": "departure > arrival"
+    },
+    {
+      "id": "fld.hotels_hospitality.nights",
+      "name": "Number of nights",
+      "type": "quantity",
+      "unit": "unit.room_night",
+      "required": true,
+      "aliases": {
+        "en": [
+          "nights",
+          "R/N",
+          "room nights",
+          "no. of days"
+        ]
+      },
+      "validation": "= departure_date − arrival_date (calendar nights), or 24-hour cycles where 24-hr check-out"
+    },
+    {
+      "id": "fld.hotels_hospitality.room_no",
+      "name": "Room number(s)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "room no",
+          "rm",
+          "room #"
+        ],
+        "hi_latn": [
+          "kamra sankhya"
+        ]
+      },
+      "examples": [
+        "305",
+        "1204/1205"
+      ]
+    },
+    {
+      "id": "fld.hotels_hospitality.pax",
+      "name": "Adults / children",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pax",
+          "adults",
+          "children",
+          "A/C",
+          "occupancy"
+        ]
+      },
+      "examples": [
+        "2A+1C"
+      ]
+    },
+    {
+      "id": "fld.hotels_hospitality.rate_plan",
+      "name": "Rate / meal plan",
+      "type": "enum",
+      "enum": [
+        "EP",
+        "CP",
+        "MAP",
+        "AP",
+        "AI",
+        "BAR",
+        "corporate",
+        "package"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "plan",
+          "meal plan",
+          "rate code"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.nationality",
+      "name": "Nationality",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "nationality",
+          "country"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.passport_visa",
+      "name": "Passport / visa details (foreign guests)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "passport no",
+          "visa no",
+          "Form C"
+        ]
+      },
+      "validation": "Foreign national → Form C to FRRO within 24 h of arrival"
+    },
+    {
+      "id": "fld.hotels_hospitality.guest_id_proof",
+      "name": "Guest ID proof (Indian guests)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ID proof",
+          "Aadhaar",
+          "DL",
+          "voter ID"
+        ]
+      },
+      "validation": "Mask Aadhaar to last 4 digits"
+    },
+    {
+      "id": "fld.hotels_hospitality.hotel_gstin",
+      "name": "Hotel GSTIN",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "GST No."
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.place_of_supply",
+      "name": "Place of supply",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "place of supply",
+          "POS"
+        ]
+      },
+      "validation": "Must equal hotel's state code for accommodation & events at hotel (sec 12(3)/(7) IGST Act)"
+    },
+    {
+      "id": "fld.hotels_hospitality.specified_premises",
+      "name": "Specified premises flag",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "specified premises",
+          "declared tariff > 7500"
+        ]
+      },
+      "validation": "true → restaurant/outdoor catering 18% with ITC (from 1 Apr 2025); verify"
+    },
+    {
+      "id": "fld.hotels_hospitality.star_category",
+      "name": "Star / classification",
+      "type": "enum",
+      "enum": [
+        "unclassified",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "5_deluxe",
+        "heritage",
+        "B&B",
+        "homestay"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "star",
+          "classification",
+          "HRACC"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.fssai_no",
+      "name": "FSSAI licence number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FSSAI",
+          "Lic. No."
+        ]
+      },
+      "validation": "14 digits; mandatory on F&B bills"
+    },
+    {
+      "id": "fld.hotels_hospitality.payment_mode",
+      "name": "Settlement mode",
+      "type": "enum",
+      "enum": [
+        "cash",
+        "card",
+        "upi",
+        "btc_city_ledger",
+        "ota_vcc",
+        "bank_transfer",
+        "cheque",
+        "forex"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "settled by",
+          "payment",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.advance_received",
+      "name": "Advance / deposit received",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "advance",
+          "deposit",
+          "paid"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.cashier",
+      "name": "Cashier / FO associate",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "cashier",
+          "user",
+          "FO"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.event_date",
+      "name": "Function date / session (banquets)",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "function date",
+          "event date",
+          "session"
+        ],
+        "hi_latn": [
+          "karyakram tithi"
+        ],
+        "mr_latn": [
+          "muhurt"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.function_type",
+      "name": "Function type",
+      "type": "enum",
+      "enum": [
+        "wedding",
+        "reception",
+        "engagement",
+        "birthday",
+        "conference",
+        "corporate_offsite",
+        "religious",
+        "other"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "function",
+          "event"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.irn",
+      "name": "IRN / e-invoice QR",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IRN",
+          "Ack No",
+          "QR"
+        ]
+      },
+      "validation": "Required on B2B invoices when AATO > ₹5 cr"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.hotels_hospitality.posting_date",
+      "name": "Posting date",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "date",
+          "post date",
+          "trn date"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.transaction_code",
+      "name": "Revenue / transaction code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "trn code",
+          "dept code",
+          "revenue code"
+        ]
+      },
+      "examples": [
+        "1000 Room",
+        "2001 Restaurant",
+        "3010 Laundry",
+        "9000 Payment"
+      ]
+    },
+    {
+      "id": "fld.hotels_hospitality.description",
+      "name": "Description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "particulars",
+          "details",
+          "description"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.room_type",
+      "name": "Room type",
+      "type": "enum",
+      "enum": [
+        "standard",
+        "superior",
+        "deluxe",
+        "premium",
+        "executive",
+        "club",
+        "suite",
+        "cottage",
+        "villa",
+        "dormitory_bed",
+        "tent",
+        "houseboat"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "room type",
+          "category"
+        ],
+        "hi_latn": [
+          "kamre ka prakar"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.rate_per_night",
+      "name": "Rate per night (value charged)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rate",
+          "tariff",
+          "room rate",
+          "ARR"
+        ]
+      },
+      "validation": "GST slab decided on this + extra bed + bundled compulsory charges per unit per day"
+    },
+    {
+      "id": "fld.hotels_hospitality.declared_tariff",
+      "name": "Declared / rack tariff (historical)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rack rate",
+          "published tariff",
+          "declared tariff"
+        ]
+      },
+      "validation": "Used for GST slab only before 18 Jul 2022; informational now"
+    },
+    {
+      "id": "fld.hotels_hospitality.unit_value_per_day",
+      "name": "Value of supply per unit per day",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "per unit per day value"
+        ]
+      },
+      "validation": "≤ 7500 → 5%; > 7500 → 18%"
+    },
+    {
+      "id": "fld.hotels_hospitality.qty",
+      "name": "Quantity",
+      "type": "quantity",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty",
+          "nos",
+          "nights",
+          "plates",
+          "pcs"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.unit",
+      "name": "Unit",
+      "type": "enum",
+      "enum": [
+        "unit.room_night",
+        "unit.cover",
+        "unit.person",
+        "unit.piece",
+        "unit.hour",
+        "unit.day",
+        "unit.month"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "unit",
+          "UOM"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.unit_rate",
+      "name": "Unit rate",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "price"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.amount",
+      "name": "Amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "debit",
+          "charges"
+        ]
+      },
+      "validation": "= qty × unit_rate (± ₹0.50)"
+    },
+    {
+      "id": "fld.hotels_hospitality.sac",
+      "name": "SAC",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SAC",
+          "HSN/SAC"
+        ]
+      },
+      "examples": [
+        "996311",
+        "996332",
+        "996334",
+        "997212",
+        "999712"
+      ]
+    },
+    {
+      "id": "fld.hotels_hospitality.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "enum": [
+        "0",
+        "5",
+        "18"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %",
+          "tax rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.cgst",
+      "name": "CGST",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CGST"
+        ]
+      },
+      "validation": "= amount × rate/2"
+    },
+    {
+      "id": "fld.hotels_hospitality.sgst",
+      "name": "SGST/UTGST",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SGST",
+          "UTGST"
+        ]
+      },
+      "validation": "= CGST"
+    },
+    {
+      "id": "fld.hotels_hospitality.igst",
+      "name": "IGST",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IGST"
+        ]
+      },
+      "validation": "Should be 0 for hotel accommodation / on-site events (POS = hotel)"
+    },
+    {
+      "id": "fld.hotels_hospitality.outlet",
+      "name": "Outlet",
+      "type": "enum",
+      "enum": [
+        "front_office",
+        "restaurant",
+        "coffee_shop",
+        "bar",
+        "room_service",
+        "banquet",
+        "spa",
+        "laundry",
+        "minibar",
+        "business_centre"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "outlet",
+          "POS outlet"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.kot_no",
+      "name": "KOT / check number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "KOT",
+          "check no",
+          "BOT"
+        ]
+      },
+      "examples": [
+        "KOT 4471"
+      ]
+    },
+    {
+      "id": "fld.hotels_hospitality.covers",
+      "name": "Covers / pax served",
+      "type": "quantity",
+      "unit": "unit.cover",
+      "required": false,
+      "aliases": {
+        "en": [
+          "covers",
+          "pax"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.guaranteed_pax",
+      "name": "Minimum guaranteed pax (banquets)",
+      "type": "quantity",
+      "unit": "unit.person",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MG",
+          "guarantee",
+          "minimum guarantee"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.actual_pax",
+      "name": "Actual pax served",
+      "type": "quantity",
+      "unit": "unit.person",
+      "required": false,
+      "aliases": {
+        "en": [
+          "actual pax",
+          "final count",
+          "head count"
+        ]
+      },
+      "validation": "billable = max(actual, guaranteed)"
+    },
+    {
+      "id": "fld.hotels_hospitality.menu_type",
+      "name": "Menu type",
+      "type": "enum",
+      "enum": [
+        "veg",
+        "non_veg",
+        "jain",
+        "satvik",
+        "mixed"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "menu",
+          "veg/non-veg"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.discount",
+      "name": "Discount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "disc",
+          "less"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.allowance",
+      "name": "Allowance / rebate",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "allowance",
+          "rebate",
+          "correction"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.paid_out",
+      "name": "Paid-out (pure agent)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "VPO",
+          "paid out"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.credit",
+      "name": "Credit / payment",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "credit",
+          "payment",
+          "settlement"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.balance",
+      "name": "Running balance",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "balance",
+          "bal"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.ota_commission_pct",
+      "name": "OTA commission %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "commission %"
+        ]
+      }
+    },
+    {
+      "id": "fld.hotels_hospitality.net_payout",
+      "name": "Net payout from OTA",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "payout",
+          "net amount",
+          "settlement"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.hotels_hospitality.room_tariff",
+      "name": "Room tariff (per room-night)",
+      "kind": "base_value",
+      "description": "Charge for the room/unit per night. GST rate is decided per unit per day on the value of supply actually charged (not the declared/rack tariff, since 18 Jul 2022).",
+      "aliases": {
+        "en": [
+          "room rent",
+          "room tariff",
+          "room charges",
+          "accommodation",
+          "lodging",
+          "room",
+          "tariff",
+          "rack rate",
+          "ARR"
+        ],
+        "hi": [
+          "कमरा किराया",
+          "रूम किराया",
+          "ठहरने का शुल्क"
+        ],
+        "hi_latn": [
+          "kamra kiraya",
+          "room kiraya",
+          "rum kiraya",
+          "thaharne ka shulk"
+        ],
+        "mr": [
+          "खोली भाडे",
+          "रूम भाडे"
+        ],
+        "mr_latn": [
+          "kholi bhade",
+          "room bhade"
+        ],
+        "gu": [
+          "રૂમ ભાડું"
+        ],
+        "gu_latn": [
+          "room bhadu",
+          "rum bhadu"
+        ],
+        "pa": [
+          "ਕਮਰਾ ਕਿਰਾਇਆ"
+        ],
+        "pa_latn": [
+          "kamra kiraya"
+        ],
+        "ta": [
+          "அறை வாடகை"
+        ],
+        "ta_latn": [
+          "arai vaadagai",
+          "arai vadagai",
+          "room vadagai"
+        ],
+        "te": [
+          "గది అద్దె"
+        ],
+        "te_latn": [
+          "gadi adde",
+          "room adde"
+        ],
+        "kn": [
+          "ಕೊಠಡಿ ಬಾಡಿಗೆ"
+        ],
+        "kn_latn": [
+          "kothadi baadige",
+          "room baadige"
+        ],
+        "bn": [
+          "ঘর ভাড়া"
+        ],
+        "bn_latn": [
+          "ghor bhara",
+          "ghar bhada"
+        ],
+        "ml": [
+          "മുറി വാടക"
+        ],
+        "ml_latn": [
+          "muri vaadaka",
+          "room vaadaka"
+        ],
+        "ur": [
+          "کمرہ کرایہ"
+        ],
+        "ur_latn": [
+          "kamra kiraya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "room tariff",
+          "room rent",
+          "room charges",
+          "accommodation",
+          "per night",
+          "room night"
+        ],
+        "regex": [
+          "(?i)room\\s*(rent|tariff|charges?)",
+          "(?i)\\b(deluxe|superior|suite|executive|standard)\\s*(room)?\\b.*\\bnight",
+          "(?i)\\bR/?N\\b"
+        ],
+        "co_occurs_with": [
+          "fld.hotels_hospitality.arrival_date",
+          "fld.hotels_hospitality.room_no"
+        ],
+        "negative_keywords": [
+          "room heater",
+          "showroom",
+          "store room"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "nights * rate_per_night (per room); taxable value per unit per day = room rate + extra bed + any compulsory bundled charge for that unit for that day",
+        "basis": "fld.hotels_hospitality.nights",
+        "typical_range": {
+          "INR_per_night": [
+            300,
+            150000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "itc": "not_available_at_5_available_at_18",
+        "notes": "GST 2.0 (from 22 Sep 2025): value of supply ≤ ₹7,500 per unit per day → 5% without ITC; > ₹7,500 → 18% with ITC. Pre-22-Sep-2025: ≤ ₹1,000 exempt till 17 Jul 2022 then 12%; ₹1,001–7,500 12%; > ₹7,500 18%. Place of supply = location of hotel (sec 12(3) IGST Act) → always CGST+SGST of hotel's state, even for out-of-state guests.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue",
+        "side": "cr"
+      },
+      "printed_as": [
+        "Room Charges",
+        "Room Rent - Deluxe",
+        "Accommodation"
+      ],
+      "edge_cases": [
+        "Same guest, rate changes mid-stay across ₹7,500 (weekend rate) → rate applies night by night.",
+        "Complimentary nights at ₹0 → no GST; but 'free' room bundled in paid package is part of package value."
+      ]
+    },
+    {
+      "id": "chg.hotels_hospitality.extra_bed",
+      "name": "Extra bed / extra mattress",
+      "kind": "charge",
+      "description": "Charge for additional bed or mattress in the same room; included in the per-unit-per-day value for the ₹7,500 test.",
+      "aliases": {
+        "en": [
+          "extra bed",
+          "EB",
+          "extra mattress",
+          "rollaway",
+          "additional bed"
+        ],
+        "hi": [
+          "अतिरिक्त बिस्तर",
+          "एक्स्ट्रा गद्दा"
+        ],
+        "hi_latn": [
+          "extra bistar",
+          "extra gadda",
+          "atirikt bistar"
+        ],
+        "mr_latn": [
+          "extra gadi"
+        ],
+        "ta_latn": [
+          "extra kattil",
+          "extra methai"
+        ],
+        "te_latn": [
+          "extra mancham",
+          "extra paruvu"
+        ],
+        "kn_latn": [
+          "extra haasige"
+        ],
+        "bn_latn": [
+          "extra bichhana"
+        ],
+        "gu_latn": [
+          "extra gaddu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "extra bed",
+          "extra mattress",
+          "rollaway"
+        ],
+        "regex": [
+          "(?i)extra\\s*(bed|mattress|matress)",
+          "(?i)\\bE\\.?B\\.?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "nights * extra_bed_rate",
+        "typical_range": {
+          "INR_per_night": [
+            100,
+            4000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "notes": "Follows the room's rate; adds to per-unit value (₹6,800 room + ₹1,000 extra bed = ₹7,800 → 18% on both).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.extra_person",
+      "name": "Extra adult / child charge",
+      "kind": "charge",
+      "description": "Per-head supplement for occupancy above base (single/double) or child above free age.",
+      "aliases": {
+        "en": [
+          "extra adult",
+          "extra person",
+          "extra pax",
+          "child charge",
+          "triple occupancy supplement",
+          "extra occupancy"
+        ],
+        "hi_latn": [
+          "extra aadmi",
+          "extra vyakti",
+          "bachche ka charge"
+        ],
+        "ta_latn": [
+          "extra aal"
+        ],
+        "te_latn": [
+          "extra manishi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "extra adult",
+          "extra person",
+          "extra pax",
+          "child charge"
+        ],
+        "regex": [
+          "(?i)extra\\s*(adult|person|pax|occupancy)",
+          "(?i)child\\s*(charge|supplement)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "nights * extra_persons * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.early_check_in",
+      "name": "Early check-in charge",
+      "kind": "charge",
+      "description": "Charged when guest occupies room before standard check-in (often 50% of night rate before 6 am, full night before e.g. 3 am).",
+      "aliases": {
+        "en": [
+          "early check in",
+          "early arrival",
+          "ECI",
+          "early c/i"
+        ],
+        "hi_latn": [
+          "jaldi check in",
+          "pehle aagaman"
+        ],
+        "ta_latn": [
+          "munnadi check in"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "early check-in",
+          "early checkin",
+          "ECI"
+        ],
+        "regex": [
+          "(?i)early\\s*check\\s*-?\\s*in",
+          "(?i)\\bE\\.?C\\.?I\\.?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "night_rate * 0.5 (06:00–12:00) | night_rate (before 06:00) | hours * hourly_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "notes": "Part of accommodation supply; counts toward that day's per-unit value.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.late_check_out",
+      "name": "Late check-out charge",
+      "kind": "charge",
+      "description": "Charge for retaining room after check-out time (12 noon / 24-hour check-out properties excepted).",
+      "aliases": {
+        "en": [
+          "late check out",
+          "late departure",
+          "LCO",
+          "half day charge",
+          "extended stay"
+        ],
+        "hi_latn": [
+          "der se check out",
+          "half day kiraya"
+        ],
+        "mr_latn": [
+          "ushira check out"
+        ],
+        "ta_latn": [
+          "late check out kattanam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late check-out",
+          "late checkout",
+          "LCO",
+          "half day"
+        ],
+        "regex": [
+          "(?i)late\\s*check\\s*-?\\s*out",
+          "(?i)\\bL\\.?C\\.?O\\.?\\b",
+          "(?i)half\\s*day\\s*(charge|rent)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "night_rate * 0.5 (till 18:00) | full night after 18:00",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.room_upgrade",
+      "name": "Room upgrade supplement",
+      "kind": "charge",
+      "description": "Difference charged for upgrade to higher category at check-in.",
+      "aliases": {
+        "en": [
+          "upgrade",
+          "upgrade charge",
+          "category upgrade",
+          "suite upgrade"
+        ],
+        "hi_latn": [
+          "upgrade shulk"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "upgrade"
+        ],
+        "regex": [
+          "(?i)up\\s*grade"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "nights * (new_rate - booked_rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "notes": "Add to room rate for the ₹7,500 test; may push the night into 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.day_use",
+      "name": "Day-use / hourly room rate",
+      "kind": "base_value",
+      "description": "Short-stay room sold by slot (3/6/9/12 h), common at airports, railway stations and micro-stay apps.",
+      "aliases": {
+        "en": [
+          "day use",
+          "hourly stay",
+          "short stay",
+          "3 hrs",
+          "6 hrs",
+          "transit room",
+          "rest room"
+        ],
+        "hi_latn": [
+          "ghante ke hisaab se",
+          "din ka kamra"
+        ],
+        "ta_latn": [
+          "mani neram room"
+        ],
+        "te_latn": [
+          "ganta room"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "day use",
+          "hourly",
+          "short stay",
+          "transit room"
+        ],
+        "regex": [
+          "(?i)day\\s*use",
+          "(?i)\\b\\d{1,2}\\s*(hrs?|hours)\\s*(stay|slot|package)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "slot_price (per slot)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "notes": "Per-unit-per-day value is the slot price.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.meal_plan_breakfast",
+      "name": "Breakfast in room rate (CP plan)",
+      "kind": "informational",
+      "description": "Continental Plan (CP) = room + breakfast; usually bundled in the tariff and not split on the folio.",
+      "aliases": {
+        "en": [
+          "CP",
+          "continental plan",
+          "room with breakfast",
+          "B&B",
+          "breakfast included",
+          "BB"
+        ],
+        "hi_latn": [
+          "nashta sahit",
+          "nashta shamil"
+        ],
+        "mr_latn": [
+          "nashta sobat"
+        ],
+        "ta_latn": [
+          "kaalai unavu udan",
+          "tiffin included"
+        ],
+        "te_latn": [
+          "tiffin tho"
+        ],
+        "kn_latn": [
+          "tindi saha"
+        ],
+        "bn_latn": [
+          "jolkhabar soho"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CP",
+          "continental plan",
+          "breakfast included",
+          "B&B"
+        ],
+        "regex": [
+          "(?i)\\bC\\.?P\\.?\\b\\s*(plan)?",
+          "(?i)break\\s*fast\\s*(incl|included|complimentary)",
+          "(?i)\\bB\\s*&\\s*B\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.manual"
+        ],
+        "formula": "included in room rate (no separate line) | if shown separately, add to room value",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "notes": "Composite supply; principal supply is accommodation (sec 8(a) CGST). Breakfast value is part of room value for the ₹7,500 test.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.meal_plan_map_ap",
+      "name": "MAP / AP meal plan supplement",
+      "kind": "charge",
+      "description": "Modified American Plan (room + breakfast + one major meal) or American Plan (all meals) priced per person per night.",
+      "aliases": {
+        "en": [
+          "MAP",
+          "AP",
+          "modified american plan",
+          "american plan",
+          "half board",
+          "full board",
+          "all meals",
+          "meal plan supplement"
+        ],
+        "hi_latn": [
+          "khana sahit",
+          "teeno waqt khana"
+        ],
+        "ta_latn": [
+          "moondru vela saapadu"
+        ],
+        "te_latn": [
+          "moodu pootala bhojanam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "MAP",
+          "AP plan",
+          "half board",
+          "full board",
+          "meal plan"
+        ],
+        "regex": [
+          "(?i)\\bM\\.?A\\.?P\\.?\\b",
+          "(?i)\\bA\\.?P\\.?\\s*plan",
+          "(?i)(half|full)\\s*board"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "nights * pax * meal_supplement",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "notes": "Package priced as one rate → composite supply, principal = accommodation; if meals billed separately on actuals they are restaurant service (5% / 18% in specified premises).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue / F&B Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.restaurant_fnb",
+      "name": "Restaurant / room-service F&B",
+      "kind": "charge",
+      "description": "Food and non-alcoholic beverages posted to folio from restaurant, coffee shop or room service (KOT reference).",
+      "aliases": {
+        "en": [
+          "F&B",
+          "food",
+          "restaurant",
+          "room service",
+          "IRD",
+          "in-room dining",
+          "coffee shop",
+          "KOT",
+          "food & beverage"
+        ],
+        "hi": [
+          "भोजन",
+          "खाना"
+        ],
+        "hi_latn": [
+          "khana",
+          "bhojan",
+          "nashta"
+        ],
+        "mr_latn": [
+          "jevan"
+        ],
+        "gu_latn": [
+          "jamvanu"
+        ],
+        "ta": [
+          "உணவு"
+        ],
+        "ta_latn": [
+          "saapadu",
+          "unavu"
+        ],
+        "te_latn": [
+          "bhojanam",
+          "tiffin"
+        ],
+        "kn_latn": [
+          "oota",
+          "tindi"
+        ],
+        "bn_latn": [
+          "khabar"
+        ],
+        "ml_latn": [
+          "bhakshanam",
+          "oonu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "F&B",
+          "room service",
+          "in-room dining",
+          "restaurant",
+          "KOT",
+          "food"
+        ],
+        "regex": [
+          "(?i)\\bF\\s*&\\s*B\\b",
+          "(?i)room\\s*service",
+          "(?i)\\bIRD\\b",
+          "(?i)\\bKOT\\s*#?\\d+"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_unit"
+        ],
+        "formula": "sum(KOT items qty * menu_rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996332",
+        "itc": "not_available_at_5",
+        "notes": "From 1 Apr 2025: restaurant service in 'specified premises' (hotel that supplied any unit > ₹7,500/day in preceding FY, or opted in by declaration) = 18% with ITC; elsewhere 5% without ITC. Sale of packaged goods as such may be supply of goods at goods rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "F&B Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.room_service_surcharge",
+      "name": "Room-service / tray charge",
+      "kind": "charge",
+      "description": "Flat or % surcharge on in-room dining orders.",
+      "aliases": {
+        "en": [
+          "tray charge",
+          "room service charge",
+          "IRD surcharge",
+          "delivery to room"
+        ],
+        "hi_latn": [
+          "room tak pahunchane ka charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tray charge",
+          "room service charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_line"
+        ],
+        "formula": "flat per order | pct * IRD bill",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996332",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "F&B Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.minibar",
+      "name": "Minibar consumption",
+      "kind": "charge",
+      "description": "Items consumed from in-room minibar (snacks, water, soft drinks; liquor billed on a separate non-GST bill).",
+      "aliases": {
+        "en": [
+          "minibar",
+          "mini bar",
+          "MB",
+          "in-room bar",
+          "fridge items"
+        ],
+        "hi_latn": [
+          "mini bar",
+          "fridge ka saman"
+        ],
+        "ta_latn": [
+          "mini bar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "minibar",
+          "mini bar"
+        ],
+        "regex": [
+          "(?i)mini\\s*-?\\s*bar"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_piece"
+        ],
+        "formula": "sum(items consumed * minibar_price)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996332",
+        "notes": "Practice varies: posted as F&B service at restaurant rate, or as sale of goods at goods rate (aerated drinks 40%, packaged snacks 5%, water 5%?). Liquor in minibar: state VAT, never GST.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "F&B Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.laundry",
+      "name": "Laundry / dry cleaning / pressing",
+      "kind": "charge",
+      "description": "Guest laundry per piece (wash & press, dry clean, press only, express 50–100% surcharge).",
+      "aliases": {
+        "en": [
+          "laundry",
+          "dry cleaning",
+          "pressing",
+          "ironing",
+          "valet",
+          "express laundry"
+        ],
+        "hi": [
+          "धुलाई",
+          "प्रेस",
+          "इस्त्री"
+        ],
+        "hi_latn": [
+          "dhulai",
+          "press",
+          "istri",
+          "istari"
+        ],
+        "mr_latn": [
+          "dhulai",
+          "istri"
+        ],
+        "gu_latn": [
+          "dhovanu",
+          "istri"
+        ],
+        "ta_latn": [
+          "salavai",
+          "iron",
+          "dhobi"
+        ],
+        "te_latn": [
+          "chakali",
+          "iron"
+        ],
+        "kn_latn": [
+          "ogeyuvudu",
+          "iron"
+        ],
+        "bn_latn": [
+          "dhopa",
+          "istri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "laundry",
+          "dry clean",
+          "pressing",
+          "ironing"
+        ],
+        "regex": [
+          "(?i)laundry",
+          "(?i)dry\\s*clean",
+          "(?i)\\bpress(ing)?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.actuals"
+        ],
+        "formula": "sum(pieces * rate_per_piece) * (1 + express_pct/100)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999712",
+        "notes": "Separately priced optional service = independent supply at laundry rate (18%), not room rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Other Operating Revenue - Laundry",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.spa_wellness",
+      "name": "Spa / salon / wellness",
+      "kind": "charge",
+      "description": "Spa therapies, massage, salon, fitness centre for guests/outsiders.",
+      "aliases": {
+        "en": [
+          "spa",
+          "massage",
+          "salon",
+          "wellness",
+          "therapy",
+          "ayurveda",
+          "health club",
+          "gym"
+        ],
+        "hi_latn": [
+          "maalish",
+          "malish",
+          "spa"
+        ],
+        "ml_latn": [
+          "uzhichil",
+          "abhyangam",
+          "panchakarma"
+        ],
+        "ta_latn": [
+          "massage",
+          "ennai kuliyal"
+        ],
+        "kn_latn": [
+          "massage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "spa",
+          "massage",
+          "salon",
+          "wellness",
+          "ayurveda"
+        ],
+        "regex": [
+          "(?i)\\bspa\\b",
+          "(?i)massage",
+          "(?i)salon"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "therapy_count * price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999722",
+        "notes": "GST 2.0: salon/beauty/physical well-being/health club/fitness/yoga 5% without ITC (verify whether hotel-run spa in specified premises differs). Ayurveda treatment by qualified practitioner may be exempt healthcare.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Spa Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.telephone_internet",
+      "name": "Telephone / premium Wi-Fi / business centre",
+      "kind": "charge",
+      "description": "Call charges, premium internet packages, printing/photocopy at business centre.",
+      "aliases": {
+        "en": [
+          "telephone",
+          "STD",
+          "ISD",
+          "internet",
+          "wifi",
+          "business centre",
+          "printing",
+          "fax",
+          "photocopy"
+        ],
+        "hi_latn": [
+          "phone charge",
+          "internet charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "telephone",
+          "ISD",
+          "wifi",
+          "business centre",
+          "printing"
+        ],
+        "regex": [
+          "(?i)\\b(ISD|STD|telephone|wi-?fi|internet)\\b",
+          "(?i)business\\s*cent(er|re)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "pulses * rate | package price | pages * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998599",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Other Operating Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.airport_transfer",
+      "name": "Airport / station transfer, car hire",
+      "kind": "charge",
+      "description": "Pick-up/drop and local car hire arranged or operated by the hotel.",
+      "aliases": {
+        "en": [
+          "airport transfer",
+          "pickup",
+          "drop",
+          "car hire",
+          "transport",
+          "cab",
+          "limo"
+        ],
+        "hi_latn": [
+          "gaadi",
+          "taxi",
+          "pick up drop"
+        ],
+        "ta_latn": [
+          "vandi",
+          "car vadagai"
+        ],
+        "te_latn": [
+          "car baadige"
+        ],
+        "kn_latn": [
+          "car baadige"
+        ],
+        "bn_latn": [
+          "gaari bhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "airport transfer",
+          "pickup",
+          "car hire",
+          "transfer"
+        ],
+        "regex": [
+          "(?i)(airport|station)\\s*(transfer|pick\\s*up|drop)",
+          "(?i)car\\s*hire"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_trip",
+          "calc.per_distance",
+          "calc.per_time"
+        ],
+        "formula": "trips * rate | km * rate + driver bata",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996601",
+        "notes": "Hotel-operated cab with fuel: passenger transport/rental with operator 5% (no ITC) or 18% with ITC option; third-party cab re-billed at actuals may qualify as pure-agent reimbursement only if all rule 33 conditions met.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Transport Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.parking",
+      "name": "Parking / valet",
+      "kind": "charge",
+      "description": "Parking for non-resident/banquet guests or paid parking for residents.",
+      "aliases": {
+        "en": [
+          "parking",
+          "valet",
+          "car park"
+        ],
+        "hi_latn": [
+          "parking shulk",
+          "gaadi khada karne ka"
+        ],
+        "ta_latn": [
+          "vandi niruthum kattanam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "parking",
+          "valet"
+        ],
+        "regex": [
+          "(?i)parking",
+          "(?i)valet"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "hours/days * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996743",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Other Operating Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.banquet_hall_rent",
+      "name": "Banquet / marriage hall / lawn rent",
+      "kind": "charge",
+      "description": "Venue rental per function / per shift / per day; marriage gardens, community halls, convention centres.",
+      "aliases": {
+        "en": [
+          "hall rent",
+          "banquet rent",
+          "venue charges",
+          "lawn rent",
+          "marriage garden",
+          "function hall",
+          "convention hall",
+          "mandap"
+        ],
+        "hi": [
+          "हॉल किराया",
+          "मैरिज गार्डन"
+        ],
+        "hi_latn": [
+          "hall kiraya",
+          "baraat ghar",
+          "shaadi hall",
+          "dharamshala hall"
+        ],
+        "mr_latn": [
+          "mangal karyalay bhade",
+          "karyalay bhade",
+          "lawn bhade"
+        ],
+        "gu_latn": [
+          "vadi bhadu",
+          "party plot bhadu"
+        ],
+        "pa_latn": [
+          "palace kiraya",
+          "marriage palace"
+        ],
+        "ta_latn": [
+          "kalyana mandapam vaadagai",
+          "mandapam vadagai"
+        ],
+        "te_latn": [
+          "function hall adde",
+          "kalyana mandapam"
+        ],
+        "kn_latn": [
+          "kalyana mantapa baadige",
+          "choultry baadige"
+        ],
+        "bn_latn": [
+          "biye bari bhara",
+          "community hall bhara"
+        ],
+        "ml_latn": [
+          "auditorium vaadaka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hall rent",
+          "banquet",
+          "venue",
+          "lawn",
+          "marriage hall",
+          "mandap",
+          "function hall"
+        ],
+        "regex": [
+          "(?i)(banquet|hall|lawn|venue|mandap(am)?|karyalay|party\\s*plot)\\s*(rent|charges?|hire)",
+          "(?i)marriage\\s*(garden|palace|hall)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "per function/shift rate | days * day rate",
+        "typical_range": {
+          "INR_per_function": [
+            5000,
+            2500000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "notes": "Renting of premises for functions 18% with ITC. Hall + catering sold as one package: composite supply — principal-supply determination disputed (AARs vary); verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Banquet Revenue - Venue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.banquet_catering_per_plate",
+      "name": "Banquet catering per plate / per cover",
+      "kind": "charge",
+      "description": "Food for functions priced per plate (veg/non-veg menus), with minimum guarantee (MG) and actual-count billing.",
+      "aliases": {
+        "en": [
+          "per plate",
+          "per cover",
+          "catering",
+          "banquet F&B",
+          "menu rate",
+          "buffet",
+          "minimum guarantee",
+          "MG",
+          "pax"
+        ],
+        "hi": [
+          "प्रति थाली",
+          "खाना"
+        ],
+        "hi_latn": [
+          "per thali",
+          "pratti plate",
+          "khana per plate",
+          "halwai"
+        ],
+        "mr_latn": [
+          "pangat",
+          "taat",
+          "jevan per taat"
+        ],
+        "gu_latn": [
+          "jamanvar",
+          "per dish"
+        ],
+        "pa_latn": [
+          "langar style",
+          "per plate"
+        ],
+        "ta_latn": [
+          "saapadu per ilai",
+          "ilai",
+          "virundhu"
+        ],
+        "te_latn": [
+          "bhojanam per plate",
+          "vindu"
+        ],
+        "kn_latn": [
+          "oota per ele",
+          "ele oota"
+        ],
+        "bn_latn": [
+          "plate pichu",
+          "bhoj"
+        ],
+        "ml_latn": [
+          "sadhya per ila",
+          "ila"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per plate",
+          "per cover",
+          "catering",
+          "buffet",
+          "minimum guarantee"
+        ],
+        "regex": [
+          "(?i)per\\s*(plate|cover|pax|head|thali)",
+          "(?i)\\bM\\.?G\\.?\\b\\s*\\d+",
+          "(?i)min(imum)?\\s*guarantee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(actual_pax, guaranteed_pax) * rate_per_plate",
+        "basis": "fld.hotels_hospitality.guaranteed_pax",
+        "typical_range": {
+          "INR_per_plate": [
+            150,
+            6000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996334",
+        "notes": "Outdoor/event catering 5% without ITC; 18% with ITC when supplied at/from 'specified premises' (verify current position under GST 2.0).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Banquet Revenue - F&B",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Guarantee 300, actual 340 → bill 340; actual 260 → bill 300 (MG). Extra plates often at higher 'spot' rate."
+      ]
+    },
+    {
+      "id": "chg.hotels_hospitality.decoration",
+      "name": "Decoration / flowers / mandap / lighting",
+      "kind": "charge",
+      "description": "Stage, mandap, floral, lighting, theme décor, usually by in-house or empanelled decorator.",
+      "aliases": {
+        "en": [
+          "decoration",
+          "decor",
+          "flower decoration",
+          "stage",
+          "lighting",
+          "mandap decoration",
+          "tent"
+        ],
+        "hi": [
+          "सजावट"
+        ],
+        "hi_latn": [
+          "sajavat",
+          "sajawat",
+          "tent",
+          "phool",
+          "lighting"
+        ],
+        "mr_latn": [
+          "sajavat",
+          "mandav"
+        ],
+        "gu_latn": [
+          "shanagar",
+          "mandap"
+        ],
+        "ta_latn": [
+          "alangaram",
+          "pandal"
+        ],
+        "te_latn": [
+          "alankarana",
+          "pandiri"
+        ],
+        "kn_latn": [
+          "alankara",
+          "chappara"
+        ],
+        "bn_latn": [
+          "sajano",
+          "pandal",
+          "shamiana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "decoration",
+          "decor",
+          "flower",
+          "stage",
+          "tent",
+          "lighting"
+        ],
+        "regex": [
+          "(?i)decor(ation)?",
+          "(?i)(flower|floral|stage|tent|shamiana)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.actuals"
+        ],
+        "formula": "package price | sum(items)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998596",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Banquet Revenue - Other",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.av_equipment",
+      "name": "AV / projector / sound / DJ",
+      "kind": "charge",
+      "description": "Audio-visual hire, LED wall, mics, DJ, band, sound system.",
+      "aliases": {
+        "en": [
+          "AV",
+          "projector",
+          "PA system",
+          "sound",
+          "DJ",
+          "LED wall",
+          "mic"
+        ],
+        "hi_latn": [
+          "sound system",
+          "DJ",
+          "band baja",
+          "dhol"
+        ],
+        "pa_latn": [
+          "DJ",
+          "dhol"
+        ],
+        "ta_latn": [
+          "mike set",
+          "sound service"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "projector",
+          "AV",
+          "sound",
+          "DJ",
+          "LED wall"
+        ],
+        "regex": [
+          "(?i)\\bA\\.?V\\.?\\b",
+          "(?i)projector",
+          "(?i)\\bDJ\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "units * rate per day/session",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997329",
+        "notes": "Equipment hire 18%; music licensing (PPL/IPRS/Novex) fees may be passed through.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Banquet Revenue - Other",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.power_backup",
+      "name": "Generator / power backup / AC charges",
+      "kind": "charge",
+      "description": "Separate genset/AC charges per hour for halls (common in marriage gardens).",
+      "aliases": {
+        "en": [
+          "generator",
+          "DG charges",
+          "genset",
+          "power backup",
+          "AC charges",
+          "electricity charges"
+        ],
+        "hi_latn": [
+          "generator charge",
+          "light ka kharcha",
+          "bijli"
+        ],
+        "ta_latn": [
+          "generator vaadagai"
+        ],
+        "te_latn": [
+          "generator charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "generator",
+          "DG charges",
+          "genset",
+          "AC charges"
+        ],
+        "regex": [
+          "(?i)\\bD\\.?G\\.?\\s*(set|charges?)",
+          "(?i)generator",
+          "(?i)genset"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.metered"
+        ],
+        "formula": "hours * rate | kWh * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "notes": "Ancillary to hall rent → follows hall rent rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Banquet Revenue - Other",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.corkage",
+      "name": "Corkage (guest-brought liquor)",
+      "kind": "charge",
+      "description": "Fee per bottle/per head when guests bring their own liquor to a banquet or restaurant (needs occasional/one-day licence in many states).",
+      "aliases": {
+        "en": [
+          "corkage",
+          "BYOB fee",
+          "bottle opening charge"
+        ],
+        "hi_latn": [
+          "corkage",
+          "botal kholne ka"
+        ],
+        "pa_latn": [
+          "corkage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "corkage",
+          "BYOB"
+        ],
+        "regex": [
+          "(?i)cork\\s*age"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "formula": "bottles * corkage_rate | pax * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996339",
+        "notes": "Service charge for permitting/serving — GST (rate verify: restaurant-rate vs 18%), not VAT; liquor itself is not sold.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "F&B Revenue - Other",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.conference_package",
+      "name": "Conference / MICE package (per delegate)",
+      "kind": "charge",
+      "description": "Full-day / half-day residential or non-residential delegate package (hall + tea breaks + lunch + AV).",
+      "aliases": {
+        "en": [
+          "conference package",
+          "FDP",
+          "HDP",
+          "full day package",
+          "half day package",
+          "per delegate",
+          "MICE",
+          "CRP",
+          "residential package"
+        ],
+        "hi_latn": [
+          "conference package"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "conference package",
+          "per delegate",
+          "full day package",
+          "MICE"
+        ],
+        "regex": [
+          "(?i)(full|half)\\s*day\\s*(delegate\\s*)?package",
+          "(?i)\\bFDP\\b|\\bHDP\\b",
+          "(?i)per\\s*delegate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(actual, guaranteed) delegates * package_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998596",
+        "notes": "Composite supply — rate of principal supply (often venue/convention service 18%); residential packages with rooms may be split by hotels. Verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Banquet Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.service_charge_hotel",
+      "name": "Service charge (voluntary)",
+      "kind": "charge",
+      "description": "Restaurant/banquet service charge (typically 5–10%). CCPA guidelines (4 Jul 2022) bar automatic levy; Delhi HC upheld guidelines (2025) — must be optional, cannot be added by default.",
+      "aliases": {
+        "en": [
+          "service charge",
+          "S.C.",
+          "SC",
+          "svc chg",
+          "service chg"
+        ],
+        "hi_latn": [
+          "service charge",
+          "sewa shulk"
+        ],
+        "ta_latn": [
+          "sevai kattanam"
+        ],
+        "te_latn": [
+          "seva rusumu"
+        ],
+        "kn_latn": [
+          "seve shulka"
+        ],
+        "bn_latn": [
+          "service charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "service charge",
+          "svc chg",
+          "S.C."
+        ],
+        "regex": [
+          "(?i)serv(ice)?\\.?\\s*ch(ar)?g(e)?",
+          "(?i)\\bS\\.?C\\.?\\s*@?\\s*\\d+%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "pct * F&B subtotal (before GST); GST charged on (subtotal + service charge)",
+        "typical_range": {
+          "pct": [
+            5,
+            10
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996332",
+        "notes": "If collected, it is part of value of supply (sec 15) at the F&B rate. On the liquor bill, practice splits: some levy VAT, some GST on service charge on liquor portion — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "F&B Revenue - Service Charge",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Consumer complaint risk if not removable; flag 'service charge' without 'optional/voluntary' disclosure."
+      ]
+    },
+    {
+      "id": "chg.hotels_hospitality.cancellation_charge",
+      "name": "Cancellation / retention charge",
+      "kind": "charge",
+      "description": "Retained portion of advance when booking cancelled within the policy window (first night, 50%, 100%).",
+      "aliases": {
+        "en": [
+          "cancellation charge",
+          "cancellation fee",
+          "retention",
+          "forfeiture",
+          "cancellation penalty"
+        ],
+        "hi_latn": [
+          "radd shulk",
+          "cancel charge",
+          "zabt"
+        ],
+        "mr_latn": [
+          "radd shulk"
+        ],
+        "ta_latn": [
+          "rathu kattanam"
+        ],
+        "te_latn": [
+          "raddu rusumu"
+        ],
+        "kn_latn": [
+          "raddu shulka"
+        ],
+        "bn_latn": [
+          "batil charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cancellation",
+          "retention",
+          "forfeit"
+        ],
+        "regex": [
+          "(?i)cancell?ation\\s*(charge|fee|penalty)",
+          "(?i)retention"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "first_night_rate | pct * booking_value",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "notes": "CBIC Circular 178/10/2022-GST: cancellation charges are consideration for the same principal supply → taxed at the room's rate (verify circular reference).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue - Cancellation",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.no_show_charge",
+      "name": "No-show charge",
+      "kind": "charge",
+      "description": "Charge when guest neither arrives nor cancels (usually first night, guaranteed bookings).",
+      "aliases": {
+        "en": [
+          "no show",
+          "no-show",
+          "NS charge"
+        ],
+        "hi_latn": [
+          "no show"
+        ],
+        "ta_latn": [
+          "no show"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "no show",
+          "no-show"
+        ],
+        "regex": [
+          "(?i)no\\s*-?\\s*show"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "first_night_rate (or full stay per policy)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "notes": "Same rate as the room that was to be supplied (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue - No-show",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.advance_deposit",
+      "name": "Advance deposit / booking amount",
+      "kind": "advance",
+      "description": "Advance received at booking (rooms or banquets). GST on services is due on receipt of advance → receipt voucher; adjusted on final folio.",
+      "aliases": {
+        "en": [
+          "advance",
+          "deposit",
+          "booking amount",
+          "advance received",
+          "token amount"
+        ],
+        "hi": [
+          "अग्रिम",
+          "बयाना"
+        ],
+        "hi_latn": [
+          "advance",
+          "bayana",
+          "agrim",
+          "peshgi"
+        ],
+        "mr_latn": [
+          "aagau",
+          "advance"
+        ],
+        "gu_latn": [
+          "bana",
+          "advance"
+        ],
+        "ta_latn": [
+          "munpanam",
+          "advance"
+        ],
+        "te_latn": [
+          "advance",
+          "mundu"
+        ],
+        "kn_latn": [
+          "munganu",
+          "advance"
+        ],
+        "bn_latn": [
+          "agrim",
+          "bayna"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "deposit",
+          "booking amount",
+          "bayana"
+        ],
+        "regex": [
+          "(?i)adv(ance)?\\.?\\s*(rec(ei)?v(e)?d|paid|deposit)",
+          "(?i)less\\s*advance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "amount received; on folio: net_payable = total - advance",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "notes": "Receipt voucher with GST at the applicable rate on advance; refund voucher if booking cancelled and refunded.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Advance from Customers (Liability)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.security_deposit",
+      "name": "Refundable security / incidental deposit",
+      "kind": "deposit",
+      "description": "Card pre-authorisation or cash deposit for incidentals/damage (marriage halls: caution money).",
+      "aliases": {
+        "en": [
+          "security deposit",
+          "incidental deposit",
+          "caution money",
+          "pre-auth",
+          "damage deposit"
+        ],
+        "hi_latn": [
+          "zamanat",
+          "jamanat rashi",
+          "security"
+        ],
+        "mr_latn": [
+          "anamat",
+          "anamat rakkam"
+        ],
+        "gu_latn": [
+          "dipozit",
+          "anamat"
+        ],
+        "ta_latn": [
+          "munvaippu thogai",
+          "deposit"
+        ],
+        "te_latn": [
+          "dharavathu"
+        ],
+        "kn_latn": [
+          "thevani"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "security deposit",
+          "caution money",
+          "pre-auth",
+          "incidental"
+        ],
+        "regex": [
+          "(?i)(security|caution|incidental)\\s*(deposit|money)",
+          "(?i)pre\\s*-?\\s*auth"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "fixed amount; refunded less deductions",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not consideration while refundable; GST when forfeited/adjusted against a supply.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Deposits from Customers (Liability)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.damage_breakage",
+      "name": "Damage / breakage / lost-item charge",
+      "kind": "charge",
+      "description": "Recovery for damage to room/hall property, lost towels, burnt linen, key card loss.",
+      "aliases": {
+        "en": [
+          "damage",
+          "breakage",
+          "lost key card",
+          "linen damage",
+          "towel missing",
+          "cleaning fee",
+          "smoking fine"
+        ],
+        "hi_latn": [
+          "nuksan",
+          "tod phod",
+          "chabi gum"
+        ],
+        "ta_latn": [
+          "setham"
+        ],
+        "te_latn": [
+          "nashtam"
+        ],
+        "kn_latn": [
+          "nashta"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "damage",
+          "breakage",
+          "key card",
+          "smoking"
+        ],
+        "regex": [
+          "(?i)(damage|breakage|lost\\s*key)",
+          "(?i)smoking\\s*(fine|penalty|charge)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.flat"
+        ],
+        "formula": "replacement cost or fixed schedule",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999794",
+        "notes": "Compensation for damage: treated as consideration for tolerating an act (18%)? CBIC Circular on liquidated damages (2022) says many such recoveries are not consideration — verify per facts.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Other Income - Recoveries",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.pet_fee",
+      "name": "Pet charges",
+      "kind": "charge",
+      "description": "Per-night pet fee at pet-friendly properties.",
+      "aliases": {
+        "en": [
+          "pet fee",
+          "pet charges"
+        ],
+        "hi_latn": [
+          "pet charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pet fee",
+          "pet charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "nights * pet_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.bar_liquor_bill",
+      "name": "Bar / liquor (separate non-GST bill)",
+      "kind": "charge",
+      "description": "Alcoholic liquor served in hotel bar, banquets or minibar: outside GST; billed on a separate bill with state VAT/sales tax. See vert.liquor_alcobev.",
+      "aliases": {
+        "en": [
+          "bar bill",
+          "liquor",
+          "beverage (alcoholic)",
+          "permit room",
+          "spirits",
+          "beer",
+          "wine"
+        ],
+        "hi_latn": [
+          "sharab",
+          "daru",
+          "bar ka bill"
+        ],
+        "mr_latn": [
+          "daru",
+          "permit room bill"
+        ],
+        "ta_latn": [
+          "madhu",
+          "bar bill"
+        ],
+        "te_latn": [
+          "madyam"
+        ],
+        "kn_latn": [
+          "madya"
+        ],
+        "bn_latn": [
+          "mod"
+        ],
+        "ml_latn": [
+          "madyam",
+          "bar bill"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bar",
+          "liquor",
+          "whisky",
+          "beer",
+          "wine",
+          "VAT"
+        ],
+        "regex": [
+          "(?i)\\bbar\\b.*\\bbill\\b",
+          "(?i)\\b(whisky|whiskey|vodka|rum|gin|beer|wine)\\b",
+          "(?i)\\b(30|60)\\s*ml\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_unit"
+        ],
+        "formula": "sum(pegs/bottles * rate) + state VAT on bar sales",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "non_gst",
+        "notes": "Alcoholic liquor for human consumption is outside GST (Art. 366(12A), sec 9(1) CGST). Separate bill with VAT; food on GST bill.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Bar Revenue (VAT)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.ota_commission",
+      "name": "OTA / travel-agent commission",
+      "kind": "deduction",
+      "description": "Commission retained by OTA/travel agent/channel (15–25% typical; 8–12% corporate travel agents). OTA issues its own tax invoice to the hotel.",
+      "aliases": {
+        "en": [
+          "OTA commission",
+          "commission",
+          "channel commission",
+          "TA commission",
+          "agent commission",
+          "merchant margin"
+        ],
+        "hi_latn": [
+          "commission",
+          "dalali"
+        ],
+        "ta_latn": [
+          "tharagu",
+          "commission"
+        ],
+        "te_latn": [
+          "commission"
+        ],
+        "kn_latn": [
+          "commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "OTA",
+          "channel manager",
+          "merchant margin"
+        ],
+        "regex": [
+          "(?i)(OTA|agent|channel)\\s*commission",
+          "(?i)commission\\s*@?\\s*\\d+(\\.\\d+)?\\s*%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "commission_pct * booking_value (excl. GST)",
+        "typical_range": {
+          "pct": [
+            8,
+            30
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998552",
+        "notes": "OTA's service to hotel: 18% with ITC (hotel at 5% cannot use ITC). Income-tax TDS u/s 194H on commission payable by hotel — practice disputed where OTA collects and remits; verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.ecommerce_operator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Commission Expense",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.eco_gst_9_5",
+      "name": "GST paid by e-commerce operator (sec 9(5))",
+      "kind": "tax",
+      "description": "Where an unregistered (below-threshold) hotel/homestay sells through an ECO (OTA), the ECO is liable to pay GST on accommodation as if it were the supplier.",
+      "aliases": {
+        "en": [
+          "GST paid by ECO",
+          "9(5)",
+          "section 9(5)",
+          "taxes collected by OTA",
+          "ECO GST"
+        ],
+        "hi_latn": [
+          "OTA dwara GST"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "9(5)",
+          "ECO",
+          "paid by operator"
+        ],
+        "regex": [
+          "(?i)(u/s|section|sec)\\.?\\s*9\\s*\\(\\s*5\\s*\\)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "rate(5|18) * accommodation value",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "notes": "Sec 9(5) notified for accommodation in hotels, inns, guest houses, clubs, campsites etc., except where the supplier is liable to register u/s 22(1). Registered hotels pay their own GST; ECO then only collects TCS.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_operator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "GST Payable (ECO)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.ota_tcs_gst",
+      "name": "GST TCS by OTA (sec 52)",
+      "kind": "tax_withholding",
+      "description": "OTA collects 0.5% TCS (0.25% CGST + 0.25% SGST or 0.5% IGST) on net taxable value of supplies by registered hotels; credited to hotel's electronic cash ledger.",
+      "aliases": {
+        "en": [
+          "TCS",
+          "GST TCS",
+          "TCS u/s 52",
+          "tax collected at source"
+        ],
+        "hi_latn": [
+          "TCS katauti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TCS",
+          "section 52"
+        ],
+        "regex": [
+          "(?i)\\bTCS\\b.*(52|GST)",
+          "(?i)GST\\s*TCS"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "0.005 * net taxable value of booking",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Rate 0.5% from 10 Jul 2024 (earlier 1%). Not applicable where ECO pays under 9(5).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_operator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "GST TCS Receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.ota_tds_194o",
+      "name": "Income-tax TDS by OTA (194O / 393)",
+      "kind": "tax_withholding",
+      "description": "E-commerce operator deducts TDS on gross amount of sales/services facilitated: 0.1% (from 1 Oct 2024).",
+      "aliases": {
+        "en": [
+          "TDS 194O",
+          "194-O",
+          "e-commerce TDS"
+        ],
+        "hi_latn": [
+          "TDS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194O",
+          "194-O",
+          "TDS"
+        ],
+        "regex": [
+          "(?i)194\\s*-?\\s*O\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "0.001 * gross booking value",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194O; it_2025: section 393 Table — e-commerce participant payments (verify sl. no.). 5% if no PAN.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_operator"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "TDS Receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.payment_gateway_fee",
+      "name": "Payment gateway / card MDR deduction",
+      "kind": "deduction",
+      "description": "Gateway or acquirer fee deducted from settlement (1.5–3%); card surcharge to guests is restricted by card network rules.",
+      "aliases": {
+        "en": [
+          "MDR",
+          "gateway charges",
+          "PG fee",
+          "card charges",
+          "EDC charges"
+        ],
+        "hi_latn": [
+          "card charge",
+          "machine charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "MDR",
+          "gateway",
+          "card charges"
+        ],
+        "regex": [
+          "(?i)\\bMDR\\b",
+          "(?i)(payment\\s*)?gateway\\s*(fee|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "pct * amount settled + GST 18% on fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997158",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Bank Charges",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.forex_conversion",
+      "name": "Foreign currency exchange for guests",
+      "kind": "charge",
+      "description": "Hotels holding an FFMC/AD-II style licence buy foreign currency from guests; GST on value of supply of money-changing per rule 32(2) (0.18%-type slab values).",
+      "aliases": {
+        "en": [
+          "forex",
+          "currency exchange",
+          "encashment",
+          "FX conversion",
+          "encashment certificate"
+        ],
+        "hi_latn": [
+          "videshi mudra badli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "forex",
+          "encashment",
+          "currency exchange"
+        ],
+        "regex": [
+          "(?i)(forex|currency)\\s*(exchange|conversion)",
+          "(?i)encashment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.formula"
+        ],
+        "formula": "taxable value per rule 32(2)(a)/(b) * 18%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997157",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Other Income - Forex",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.tourism_levy",
+      "name": "Local tourism / eco / green fee",
+      "kind": "tax",
+      "description": "State/local tourism or environment fee collected per guest or per night at some destinations (separate from GST; luxury tax was subsumed into GST in 2017).",
+      "aliases": {
+        "en": [
+          "tourism fee",
+          "eco fee",
+          "green fee",
+          "environment fee",
+          "tourist tax",
+          "entry fee",
+          "conservation fee"
+        ],
+        "hi_latn": [
+          "paryatan shulk",
+          "green tax",
+          "paryavaran shulk"
+        ],
+        "kn_latn": [
+          "paryatane shulka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tourism fee",
+          "green fee",
+          "eco fee",
+          "environment fee"
+        ],
+        "regex": [
+          "(?i)(tourism|eco|green|environment(al)?|conservation)\\s*(fee|levy|tax|cess)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "guests * nights * levy | per guest flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Collected on behalf of a local body/authority — not part of GST value if collected as pure agent / statutory levy; verify per destination. Most hill-station green taxes are on vehicles at entry, not on hotel bills.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Statutory Levies Payable",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.houseboat_shikara",
+      "name": "Houseboat / shikara / tent-camp tariff",
+      "kind": "base_value",
+      "description": "Kashmir houseboats, Kerala kettuvallam (backwater houseboats, per day/overnight cruise), desert/Himalayan tent camps priced per tent/boat per night incl. meals.",
+      "aliases": {
+        "en": [
+          "houseboat",
+          "shikara",
+          "tent",
+          "camp",
+          "cottage",
+          "glamping",
+          "overnight cruise"
+        ],
+        "hi_latn": [
+          "houseboat",
+          "shikara",
+          "tamboo"
+        ],
+        "ml": [
+          "കെട്ടുവള്ളം"
+        ],
+        "ml_latn": [
+          "kettuvallam",
+          "houseboat"
+        ],
+        "ur_latn": [
+          "dunga",
+          "shikara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "houseboat",
+          "shikara",
+          "tent",
+          "camp",
+          "kettuvallam"
+        ],
+        "regex": [
+          "(?i)house\\s*boat",
+          "(?i)shikara",
+          "(?i)kettu\\s*vallam",
+          "(?i)(tent|camp)\\s*(stay|tariff)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "nights * unit_rate (often AP plan)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996312",
+        "notes": "Accommodation in houseboat/camp site follows the ₹7,500 per unit per day test (verify classification: accommodation vs passenger transport for cruising houseboats; shikara rides are transport/recreation).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.package_tour_bundle",
+      "name": "Room + activity package",
+      "kind": "charge",
+      "description": "Bundled packages (stay + sightseeing + meals + safari) priced as one; split or composite treatment.",
+      "aliases": {
+        "en": [
+          "package",
+          "honeymoon package",
+          "safari package",
+          "all inclusive",
+          "weekend package",
+          "staycation"
+        ],
+        "hi_latn": [
+          "package",
+          "yatra package"
+        ],
+        "ta_latn": [
+          "package"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "package",
+          "all inclusive",
+          "staycation",
+          "safari"
+        ],
+        "regex": [
+          "(?i)(honeymoon|safari|weekend|all\\s*inclusive|staycation)\\s*package"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "package_rate * pax/rooms; if split: room component + others at own rates",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "If principal supply is accommodation → room rate; if hotel acts as tour operator, tour operator rate (5% no ITC) may apply — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Package Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.excursion_reimbursement",
+      "name": "Paid-outs / excursions arranged for guest (pure agent)",
+      "kind": "reimbursement",
+      "description": "Tickets, entry fees, medicines, guide fees paid by hotel on guest's behalf and recovered at actuals ('paid-out', 'VPO').",
+      "aliases": {
+        "en": [
+          "paid out",
+          "VPO",
+          "visitor paid out",
+          "cash advance to guest",
+          "disbursement",
+          "monument tickets",
+          "guide fee"
+        ],
+        "hi_latn": [
+          "guest ke liye kharcha",
+          "nakad diya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "paid out",
+          "VPO",
+          "disbursement"
+        ],
+        "regex": [
+          "(?i)(visitor\\s*)?paid\\s*-?\\s*out",
+          "(?i)\\bVPO\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "exact amount paid to third party",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Excluded from value only if rule 33 pure-agent conditions met (paid on guest's authorisation, separately shown, at actuals).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Guest Disbursements Recoverable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.day_pass_facilities",
+      "name": "Pool / gym / day pass for non-residents",
+      "kind": "charge",
+      "description": "Day passes and memberships for pool, gym, club facilities.",
+      "aliases": {
+        "en": [
+          "day pass",
+          "pool access",
+          "club membership",
+          "gym membership"
+        ],
+        "hi_latn": [
+          "swimming pool shulk"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "day pass",
+          "pool",
+          "membership"
+        ],
+        "regex": [
+          "(?i)day\\s*pass",
+          "(?i)pool\\s*(access|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "persons * pass_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999723",
+        "notes": "Health club/fitness 5% without ITC under GST 2.0; recreation/club membership may be 18% — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Other Operating Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.hostel_pg_rent",
+      "name": "Hostel / PG monthly rent",
+      "kind": "base_value",
+      "description": "Monthly rent per bed (single/double/triple sharing) in PGs, working-women/students' hostels; often with meals.",
+      "aliases": {
+        "en": [
+          "PG rent",
+          "hostel fee",
+          "bed rent",
+          "sharing rent",
+          "co-living rent",
+          "monthly rent"
+        ],
+        "hi": [
+          "पीजी किराया"
+        ],
+        "hi_latn": [
+          "PG kiraya",
+          "hostel fees",
+          "bed ka kiraya"
+        ],
+        "mr_latn": [
+          "PG bhade"
+        ],
+        "kn_latn": [
+          "PG baadige"
+        ],
+        "ta_latn": [
+          "hostel kattanam",
+          "PG vaadagai"
+        ],
+        "te_latn": [
+          "hostel fees",
+          "PG adde"
+        ],
+        "bn_latn": [
+          "mess bhara",
+          "PG bhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PG",
+          "hostel",
+          "bed",
+          "sharing",
+          "co-living",
+          "monthly"
+        ],
+        "regex": [
+          "(?i)\\bP\\.?G\\.?\\s*(rent|charges?|fees?)",
+          "(?i)hostel\\s*(rent|fee)",
+          "(?i)(single|double|triple)\\s*sharing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "months * rent_per_bed",
+        "typical_range": {
+          "INR_per_month": [
+            3000,
+            40000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996322",
+        "notes": "Hostels/PGs are not 'residential dwelling' (AAR rulings, e.g. Karnataka). 53rd GST Council: accommodation up to ₹20,000 per person per month, continuous stay ≥ 90 days, exempt (verify notification and effective date). Otherwise per-day value test (≤ ₹7,500 → 5%).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Accommodation Revenue - PG",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.pg_mess_charges",
+      "name": "PG / hostel mess charges",
+      "kind": "charge",
+      "description": "Monthly food charges in PG/hostel/mess (may be bundled with rent).",
+      "aliases": {
+        "en": [
+          "mess charges",
+          "food charges",
+          "tiffin",
+          "meals"
+        ],
+        "hi_latn": [
+          "mess ka paisa",
+          "khana kharcha"
+        ],
+        "bn_latn": [
+          "mess er khoroch"
+        ],
+        "ta_latn": [
+          "mess kattanam"
+        ],
+        "te_latn": [
+          "mess bill"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mess",
+          "food charges",
+          "tiffin"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "months * mess_rate | meals * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996333",
+        "notes": "Bundled with exempt long-stay accommodation → composite, principal accommodation (verify). Separately: canteen/mess 5%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Mess Revenue",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.pg_electricity",
+      "name": "PG electricity / utility recovery",
+      "kind": "reimbursement",
+      "description": "Sub-metered electricity, water, gas recovered from PG residents.",
+      "aliases": {
+        "en": [
+          "electricity",
+          "light bill",
+          "EB charges",
+          "sub meter",
+          "utility"
+        ],
+        "hi_latn": [
+          "bijli bill",
+          "light bill"
+        ],
+        "ta_latn": [
+          "current bill",
+          "EB"
+        ],
+        "te_latn": [
+          "current bill"
+        ],
+        "kn_latn": [
+          "current bill"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "electricity",
+          "EB",
+          "sub meter",
+          "light bill"
+        ],
+        "regex": [
+          "(?i)(electricity|EB|light|current)\\s*(bill|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.actuals"
+        ],
+        "formula": "units * per_unit_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Electricity supplied with accommodation is part of composite supply (not pure-agent if metered by landlord) — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Utility Recoveries",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.dharamshala_room",
+      "name": "Dharamshala / trust guest-house room",
+      "kind": "base_value",
+      "description": "Rooms let by religious/charitable trusts at pilgrimage centres (often 'donation' or 'seva shulk').",
+      "aliases": {
+        "en": [
+          "dharamshala",
+          "yatri niwas",
+          "guest house",
+          "seva",
+          "donation for room",
+          "sarai"
+        ],
+        "hi": [
+          "धर्मशाला",
+          "यात्री निवास"
+        ],
+        "hi_latn": [
+          "dharamshala",
+          "dharmshala",
+          "yatri niwas",
+          "sarai"
+        ],
+        "mr_latn": [
+          "bhakta niwas"
+        ],
+        "gu_latn": [
+          "dharamshala",
+          "atithigruh"
+        ],
+        "pa_latn": [
+          "sarai",
+          "nivas"
+        ],
+        "ta_latn": [
+          "chathiram",
+          "satram"
+        ],
+        "te_latn": [
+          "satram",
+          "choultry"
+        ],
+        "kn_latn": [
+          "chathra",
+          "choultry"
+        ],
+        "bn_latn": [
+          "dharamshala",
+          "atithishala"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dharamshala",
+          "yatri niwas",
+          "satram",
+          "sarai",
+          "bhakta niwas"
+        ],
+        "regex": [
+          "(?i)dharam?\\s*shala",
+          "(?i)yatri\\s*niwas",
+          "(?i)bhakta\\s*niwas"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "nights * room_rate",
+        "typical_range": {
+          "INR_per_night": [
+            0,
+            1000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "996311",
+        "notes": "Renting of rooms by religious/charitable trust in precincts of religious place: exempt where charges ≤ ₹1,000 per day (clarified 2022; verify scope under GST 2.0). Above that → normal accommodation rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room Revenue (Exempt)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.hotels_hospitality.hotel_discount_allowance",
+      "name": "Folio allowance / rebate",
+      "kind": "adjustment",
+      "description": "Post-bill correction posted as negative (allowance) for overcharges, service recovery, complimentary items.",
+      "aliases": {
+        "en": [
+          "allowance",
+          "rebate",
+          "adjustment",
+          "comp",
+          "complimentary",
+          "waiver",
+          "goodwill"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "maaf",
+          "muft"
+        ],
+        "ta_latn": [
+          "thallupadi"
+        ],
+        "te_latn": [
+          "thaggimpu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "allowance",
+          "rebate",
+          "complimentary",
+          "waiver"
+        ],
+        "regex": [
+          "(?i)allowance",
+          "(?i)comp(limentary)?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.manual"
+        ],
+        "formula": "negative posting against original revenue code",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Same-folio allowance reduces value; after invoice issued → credit note within sec 34 time limit.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Room/F&B Revenue (contra)",
+        "side": "dr"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.service_charge",
+    "chg.round_off",
+    "chg.advance_adjusted",
+    "chg.tips_gratuity",
+    "chg.special_discount",
+    "chg.coupon_discount",
+    "chg.loyalty_redemption",
+    "chg.card_surcharge",
+    "chg.convenience_fee",
+    "chg.platform_fee",
+    "chg.deposit_refundable",
+    "chg.reimbursement_pure_agent",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.gst_tcs",
+    "chg.tds_income_tax",
+    "chg.late_payment_interest",
+    "chg.damage_deduction"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Nights",
+      "formula": "nights = date(departure) - date(arrival) (calendar) | ceil(hours/24) for 24-hr check-out",
+      "output": "nights"
+    },
+    {
+      "step": 2,
+      "name": "Per-unit-per-day value",
+      "formula": "unit_value_per_day = room_rate + extra_bed + extra_person + upgrade + early/late charge for that day + bundled meal component (if bundled)",
+      "output": "unit_value_per_day"
+    },
+    {
+      "step": 3,
+      "name": "Slab selection per night",
+      "formula": "gst_rate = 5 if unit_value_per_day <= 7500 else 18 (GST 2.0; historical: 0/12/18)",
+      "output": "room_gst_rate"
+    },
+    {
+      "step": 4,
+      "name": "Room revenue",
+      "formula": "Σ_nights Σ_rooms unit_value_per_day",
+      "output": "room_taxable"
+    },
+    {
+      "step": 5,
+      "name": "Outlet postings",
+      "formula": "F&B (5% or 18% specified premises) + service charge (if opted) + laundry 18% + spa 5% + transport + misc",
+      "output": "ancillary_taxable_by_rate"
+    },
+    {
+      "step": 6,
+      "name": "Allowances",
+      "formula": "taxable_by_rate -= allowances on same folio",
+      "output": "net_taxable_by_rate"
+    },
+    {
+      "step": 7,
+      "name": "GST",
+      "formula": "for each rate r: CGST = SGST = round(net_taxable_r * r/200, 2); IGST = 0 for accommodation & on-site services (POS = hotel)",
+      "output": "tax"
+    },
+    {
+      "step": 8,
+      "name": "Non-GST items",
+      "formula": "bar/liquor bill separately: liquor_amount + state VAT; tourism levy collected as statutory levy",
+      "output": "non_gst_total"
+    },
+    {
+      "step": 9,
+      "name": "Total & round-off",
+      "formula": "grand_total = Σ taxable + Σ tax + paid-outs; round_off to nearest rupee",
+      "output": "grand_total"
+    },
+    {
+      "step": 10,
+      "name": "Settlement",
+      "formula": "balance_due = grand_total - advance_received - payments; BTC balance to city ledger",
+      "output": "balance_due"
+    },
+    {
+      "step": 11,
+      "name": "OTA payout (if OTA)",
+      "formula": "payout = booking_value(+GST if hotel collects) - commission - GST on commission - TCS 0.5% (if registered) - TDS 0.1% (194O)",
+      "output": "net_payout"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.hotel_folio",
+      "when": "every stay; running folio converted to tax invoice at check-out",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "registered hotel; B2B with guest/company GSTIN (e-invoice if AATO > ₹5 cr)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "B2B invoices, AATO > ₹5 cr (hotels are not in the e-invoice exempt list)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "exempt supplies (dharamshala ≤ ₹1,000, long-stay hostel exemption) or composition",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "advance received for rooms/banquets",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.refund_voucher",
+      "when": "advance refunded after cancellation without supply",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.restaurant_bill",
+      "when": "outlet checks / KOT settlements (walk-in diners)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "post-invoice rebate/allowance",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.quotation",
+      "when": "banquet/MICE proposal, function prospectus/BEO",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.proforma_invoice",
+      "when": "advance requests for groups/weddings",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.marketplace_settlement",
+      "when": "OTA payout statements (commission, TCS, TDS)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tcs_certificate",
+      "when": "GST TCS by OTA visible in GSTR-2X; credit claim",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "194O/194C/194I TDS by OTA/companies",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_receipt",
+      "when": "nano lodges, dharamshalas: handwritten receipt / rasid",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "marriage gardens quoting kacha estimates",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "always for accommodation (POS = hotel state)",
+      "notes": "Half of 5%/18%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "hotels in states",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "hotels in UTs without legislature (Chandigarh, Ladakh, A&N, Lakshadweep, DNH&DD)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "rare: services where POS is outside hotel's state (e.g. hotel sells an off-site event abroad) — not for rooms",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "bookings via OTA for registered hotels",
+      "notes": "0.5%"
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "hotel's inward: security services (non-body-corporate), legal, sponsorship, rented commercial property from unregistered landlord",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "OTA 194O 0.1%; companies 194C on banquet/catering contracts, 194I if rooms rented on long-term basis (verify)",
+      "notes": "it_2025 sec 393"
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "liquor sales are TCS-free at retail to consumers; overseas tour packages not relevant",
+      "notes": "sec 394"
+    },
+    {
+      "tax": "tax.vat.state_liquor",
+      "when": "bar/liquor bills",
+      "notes": "Separate bill"
+    },
+    {
+      "tax": "tax.state.tourism_levy",
+      "when": "destination-specific tourism/eco fees",
+      "notes": "verify per destination"
+    },
+    {
+      "tax": "tax.local.property_tax",
+      "when": "commercial property tax on hotel premises (not on bill)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.local.trade_licence",
+      "when": "municipal trade/health licence for lodging & eating house",
+      "notes": ""
+    },
+    {
+      "tax": "tax.state.entertainment_local",
+      "when": "local-body entertainment tax on events/DJ nights in some states (verify)",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.hotels_hospitality.form_c",
+      "name": "Form C — foreign guest reporting to FRRO",
+      "applies_when": "any foreign national stays",
+      "detail": "Submit Form C online (Indian Bureau of Immigration) within 24 hours of arrival; retain passport/visa copy.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.hotels_hospitality.guest_register",
+      "name": "Guest register / police intimation",
+      "applies_when": "all lodging houses",
+      "detail": "Sarai Act 1867 and local police orders: maintain arrival/departure register with ID; some cities require online police reporting of guests.",
+      "confidence": "regional_practice"
+    },
+    {
+      "id": "comp.hotels_hospitality.fssai",
+      "name": "FSSAI licence/registration and number on bills",
+      "applies_when": "any F&B service",
+      "detail": "Registration (turnover ≤ ₹12 lakh), state licence or central licence (5-star / large); 14-digit number printed on bills.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.hotels_hospitality.star_classification",
+      "name": "Ministry of Tourism classification (HRACC)",
+      "applies_when": "optional for hotels; mandatory for some incentives",
+      "detail": "1–5 star deluxe, heritage; state tourism registration for B&B/homestays.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.hotels_hospitality.fire_noc",
+      "name": "Fire NOC, lodging licence, Shops & Establishments",
+      "applies_when": "all hotels/lodges/marriage halls",
+      "detail": "Municipal lodging house licence, police licence (some states), fire NOC above height/area thresholds.",
+      "confidence": "regional_practice"
+    },
+    {
+      "id": "comp.hotels_hospitality.liquor_licence",
+      "name": "Bar licence (state excise)",
+      "applies_when": "serving liquor",
+      "detail": "State-specific: e.g. FL-III (Maharashtra), CL-9 (Karnataka), FL-3 (Kerala), L-3/L-4/L-5 (Punjab/Haryana) — see vert.liquor_alcobev.",
+      "confidence": "regional_practice"
+    },
+    {
+      "id": "comp.hotels_hospitality.specified_premises_declaration",
+      "name": "Specified-premises declaration",
+      "applies_when": "hotel wants restaurant at 18% with ITC (or opts out)",
+      "detail": "Declaration to jurisdictional authority within the prescribed window for next FY (verify form and dates; regime from 1 Apr 2025).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.hotels_hospitality.service_charge_ccpa",
+      "name": "CCPA service-charge guidelines",
+      "applies_when": "restaurants/banquets",
+      "detail": "No automatic/default service charge; no other name; cannot be added to bill and GST levied on it by default (guidelines 4 Jul 2022, upheld by Delhi HC 2025 — verify appeal status).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.hotels_hospitality.music_licence",
+      "name": "Music / performance licences",
+      "applies_when": "public performance of recorded music, DJ nights",
+      "detail": "Copyright licences from relevant societies; event-day police/excise permissions.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.hotels_hospitality.e_invoice",
+      "name": "E-invoicing",
+      "applies_when": "AATO > ₹5 cr, B2B invoices",
+      "detail": "IRN + QR on B2B folios; report within 30 days if AATO ≥ ₹10 cr.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.hotels_hospitality.homestay_registration",
+      "name": "Homestay / B&B registration with state tourism",
+      "applies_when": "homestays, B&B, paying-guest houses in tourism schemes",
+      "detail": "State schemes (e.g. Himachal Home Stay Scheme, Uttarakhand homestay scheme, Kerala classification, Delhi B&B scheme, Goa registration) — often a condition for domestic-tariff utilities and lower property tax.",
+      "confidence": "regional_practice"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Roadside lodge, dharamshala, village homestay, 4–10 rooms: handwritten receipt book or register entry ('rasid'), ₹400–1,500/night, cash/UPI, no GST registration below ₹20 L (services) — but if listed on an OTA the OTA pays 5% GST under sec 9(5). Extra mattress ₹100–200, hot water bucket charges in hill lodges, food from attached dhaba on separate chit.",
+    "scale.micro": "Budget hotel/guest house 10–30 rooms, often GST-registered, desktop billing (Excel/Tally/'hotel software' like eZee Absolute, Hotelogix), 5% GST, rooms ≤ ₹3,000, F&B restaurant 5%, OTA-heavy (pay-at-hotel and prepaid), commission 18–22%.",
+    "scale.small": "3-star business/leisure hotel 30–80 rooms, PMS folio with transaction codes, corporate BTC, banquet hall, rooms ₹3,000–7,500 (5%), occasional suites > ₹7,500 (18%) making it 'specified premises' next FY; e-invoice once AATO > ₹5 cr.",
+    "scale.medium": "4-star or resort 80–200 rooms; mixed 5%/18% rooms by night; restaurants 18% if specified premises; MICE packages, weddings, spa, multiple outlets via POS (KOT), city ledger, receipt vouchers for advances.",
+    "scale.large": "5-star/convention hotel: Opera/IDS/Fidelio PMS, all rooms > ₹7,500 → 18% with ITC, restaurants 18%, bar under separate VAT bill, forex encashment, Form C automation, GST e-invoice for every B2B folio.",
+    "scale.enterprise_listed": "Listed chains (multi-state GSTINs per hotel state): central reservation, loyalty points redemption as discount/consideration, management/franchise fee invoices to owner companies (18%), inter-GSTIN cross charges, OTA reconciliation of TCS/TDS at scale, separate GSTIN per state for each property."
+  },
+  "role_variations": {
+    "role.service_provider": "Hotel/lodge/homestay/marriage hall issuing folio or tax invoice to guest/company.",
+    "role.ecommerce_operator": "OTA: collects from guest (prepaid/merchant model) or not (pay-at-hotel), invoices commission, collects TCS 0.5%, deducts TDS 0.1%, pays GST u/s 9(5) for unregistered properties.",
+    "role.franchisor": "Brand owner charging franchise/royalty/reservation/marketing fees (18%) to hotel owner.",
+    "role.franchisee": "Owner company running branded hotel; pays franchise fees, takes ITC only if its rooms are at 18%.",
+    "role.landlord": "PG/hostel/co-living owner charging monthly rent and utilities.",
+    "role.aggregator": "Budget-hotel aggregator brands (franchise-like 'aggregator' model) that set prices, print brand on bill and take a share of revenue.",
+    "role.broker": "Travel agent/DMC booking rooms for commission or buying at net rates and reselling (margin).",
+    "role.pure_agent": "Hotel paying third parties on guest's behalf (paid-outs) and recovering at actuals."
+  },
+  "state_variations": [
+    {
+      "state": "state.GA",
+      "detail": "Goa: tourist-trade registration of hotels/guest houses/homestays under the Goa tourist trade law with Dept. of Tourism; beach shacks seasonal licences; heavy OTA share; low liquor duty so bar bills are a major share.",
+      "terms": [
+        "shack",
+        "guest house"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Kerala: homestays & serviced villas classified by Kerala Tourism (diamond/gold/silver); backwater houseboats (kettuvallam) priced per night incl. meals; Ayurveda resorts bundle treatment packages (health care exemption only for qualified practitioners' treatment).",
+      "terms": [
+        "kettuvallam",
+        "homestay",
+        "uzhichil"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Himachal Pradesh: Home Stay Scheme registration; hill lodges; green tax/entry fees in Manali/Rohtang levied on vehicles not hotel bills; winter heater/fire-place charges.",
+      "terms": [
+        "heater charge",
+        "home stay"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Uttarakhand: homestay scheme (subsidised, registration with tourism dept.), char dham dharamshalas and GMVN/KMVN tourist rest houses; ashrams in Rishikesh with donation-based rooms.",
+      "terms": [
+        "GMVN",
+        "dharamshala",
+        "ashram"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Jammu & Kashmir: Srinagar houseboats (categories deluxe A/B/C; tariff incl. meals), shikara rides priced by Shikara Owners' rates; hotels in Gulmarg/Pahalgam seasonal tariffs; Vaishno Devi shrine board accommodation.",
+      "terms": [
+        "houseboat",
+        "shikara",
+        "dunga"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.LA",
+      "detail": "Ladakh (UT, UTGST): homestays and guest houses; Inner Line/Protected Area permits with environment/red-cross fees collected via permit system, not hotel bills.",
+      "terms": [
+        "homestay",
+        "ILP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Sikkim: tourist trade registration; homestays in rural Sikkim; special-category state thresholds (goods ₹20 L; services ₹20 L).",
+      "terms": [
+        "homestay"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Rajasthan: heritage hotels (havelis, forts) at 18%; Paying Guest / homestay scheme; destination weddings at palaces with venue + catering packages; desert tent camps (Jaisalmer) per tent per night AP plan.",
+      "terms": [
+        "haveli",
+        "tent camp",
+        "PG scheme"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Maharashtra: MTDC resorts; Bed & Breakfast scheme registration; mangal karyalays bill hall rent + 'bhojan' per taat; FL-III permit-room bars attached to hotels bill liquor with VAT separately.",
+      "terms": [
+        "mangal karyalay",
+        "taat",
+        "permit room"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Gujarat: prohibition — hotels with permit shops sell liquor only to permit holders (visitor/health permits); party plots for weddings (bhadu + caterer); homestay policy registration.",
+      "terms": [
+        "party plot",
+        "vadi",
+        "permit"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Delhi: Bed & Breakfast establishment scheme; banquet farms in Chhattarpur/GT Karnal Road (venue + per plate); high share of corporate BTC at 18% in five-stars; IGST not applicable even for out-of-state companies.",
+      "terms": [
+        "farmhouse",
+        "banquet"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Uttar Pradesh: Varanasi/Ayodhya/Mathura dharamshalas and paying-guest homestay policy; Kumbh/Magh Mela tent cities priced per tent-night incl. meals.",
+      "terms": [
+        "dharamshala",
+        "tent city"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Punjab: marriage palaces (venue + catering + DJ + liquor corkage); gurdwara sarais typically free/donation-based.",
+      "terms": [
+        "marriage palace",
+        "sarai"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Tamil Nadu: kalyana mandapams (hall rent + 'ilai' per-plate catering), Ooty/Kodaikanal hill hotels; temple choultries (devasthanam) rooms ≤ ₹1,000 exempt.",
+      "terms": [
+        "kalyana mandapam",
+        "choultry",
+        "ilai saapadu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Karnataka: kalyana mantapas, Coorg/Chikmagalur homestays (registration with tourism dept.), Bengaluru PG clusters (AAR: hostels not residential dwelling).",
+      "terms": [
+        "choultry",
+        "homestay",
+        "PG"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Telangana: Hyderabad function halls (hall + catering), large PG/co-living market (Ameerpet, Madhapur).",
+      "terms": [
+        "function hall"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Andhra Pradesh: Tirumala TTD accommodation (donation/low-tariff cottages), function halls; temple-trust rooms ≤ ₹1,000 exempt.",
+      "terms": [
+        "TTD cottage",
+        "satram"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "West Bengal: Darjeeling/Sikkim-border homestays, Digha hotels; 'biye bari' (marriage house) rentals billed with caterer separately.",
+      "terms": [
+        "biye bari",
+        "homestay"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Odisha: Puri lodges and mutt dharamshalas; Konark festival tents.",
+      "terms": [
+        "mutt",
+        "lodge"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AN",
+      "detail": "Andaman & Nicobar (UTGST): resorts at Havelock/Neil; permits for restricted islands; forest/eco entry fees outside hotel bill.",
+      "terms": [
+        "eco fee"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.LD",
+      "detail": "Lakshadweep (UTGST): entry permit system; limited resorts (SPORTS/tourism dept.); liquor only at Bangaram resort.",
+      "terms": [
+        "entry permit"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.NL",
+      "detail": "Nagaland/Mizoram/Arunachal/Manipur: Inner Line Permit for visitors (fee paid to state, not hotel); homestays in Hornbill festival season; prohibition in Nagaland/Mizoram so no bar bills.",
+      "terms": [
+        "ILP",
+        "homestay"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.ML",
+      "detail": "Meghalaya: guest houses/homestays in Shillong, Sohra; tourism registration under state tourist trade law (verify).",
+      "terms": [
+        "homestay"
+      ],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "kamra kiraya",
+      "lang": "hi_latn",
+      "means": "chg.hotels_hospitality.room_tariff"
+    },
+    {
+      "term": "dharamshala",
+      "lang": "hi_latn",
+      "means": "chg.hotels_hospitality.dharamshala_room"
+    },
+    {
+      "term": "mangal karyalay",
+      "lang": "mr_latn",
+      "means": "chg.hotels_hospitality.banquet_hall_rent"
+    },
+    {
+      "term": "taat",
+      "lang": "mr_latn",
+      "means": "chg.hotels_hospitality.banquet_catering_per_plate"
+    },
+    {
+      "term": "kalyana mandapam",
+      "lang": "ta_latn",
+      "means": "chg.hotels_hospitality.banquet_hall_rent"
+    },
+    {
+      "term": "ilai",
+      "lang": "ta_latn",
+      "means": "chg.hotels_hospitality.banquet_catering_per_plate"
+    },
+    {
+      "term": "ele oota",
+      "lang": "kn_latn",
+      "means": "chg.hotels_hospitality.banquet_catering_per_plate"
+    },
+    {
+      "term": "sadhya",
+      "lang": "ml_latn",
+      "means": "chg.hotels_hospitality.banquet_catering_per_plate"
+    },
+    {
+      "term": "party plot",
+      "lang": "gu_latn",
+      "means": "chg.hotels_hospitality.banquet_hall_rent"
+    },
+    {
+      "term": "marriage palace",
+      "lang": "pa_latn",
+      "means": "chg.hotels_hospitality.banquet_hall_rent"
+    },
+    {
+      "term": "biye bari",
+      "lang": "bn_latn",
+      "means": "chg.hotels_hospitality.banquet_hall_rent"
+    },
+    {
+      "term": "bayana",
+      "lang": "hi_latn",
+      "means": "chg.hotels_hospitality.advance_deposit"
+    },
+    {
+      "term": "anamat",
+      "lang": "mr_latn",
+      "means": "chg.hotels_hospitality.security_deposit"
+    },
+    {
+      "term": "kettuvallam",
+      "lang": "ml_latn",
+      "means": "chg.hotels_hospitality.houseboat_shikara"
+    },
+    {
+      "term": "satram / choultry",
+      "lang": "te_latn",
+      "means": "chg.hotels_hospitality.dharamshala_room"
+    },
+    {
+      "term": "dhulai",
+      "lang": "hi_latn",
+      "means": "chg.hotels_hospitality.laundry"
+    },
+    {
+      "term": "sajavat",
+      "lang": "hi_latn",
+      "means": "chg.hotels_hospitality.decoration"
+    },
+    {
+      "term": "pandal / shamiana",
+      "lang": "hi_latn",
+      "means": "chg.hotels_hospitality.decoration"
+    },
+    {
+      "term": "PG kiraya",
+      "lang": "hi_latn",
+      "means": "chg.hotels_hospitality.hostel_pg_rent"
+    },
+    {
+      "term": "mess bhara",
+      "lang": "bn_latn",
+      "means": "chg.hotels_hospitality.hostel_pg_rent"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "folio",
+      "arrival",
+      "departure",
+      "room no",
+      "room nights",
+      "GRC",
+      "check-in",
+      "check-out",
+      "SAC 996311",
+      "per plate + hall rent",
+      "Form C"
+    ],
+    "medium": [
+      "CP plan",
+      "MAP",
+      "extra bed",
+      "laundry",
+      "minibar",
+      "banquet",
+      "OTA",
+      "booking ID",
+      "nights"
+    ],
+    "weak": [
+      "room",
+      "guest",
+      "pax",
+      "tariff"
+    ],
+    "hsn_prefixes": [
+      "9963",
+      "996311",
+      "996312",
+      "996322",
+      "996332",
+      "996334",
+      "997212",
+      "998552"
+    ],
+    "units": [
+      "unit.room_night",
+      "unit.cover",
+      "unit.person",
+      "unit.day",
+      "unit.month"
+    ],
+    "negative": [
+      "showroom",
+      "room heater",
+      "cold room",
+      "clean room",
+      "per kg",
+      "quintal",
+      "freight",
+      "lorry",
+      "MRP printed"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.hotels_hospitality.nights",
+      "check": "nights = departure_date − arrival_date (calendar days) unless 24-hour check-out policy; room line qty ≈ nights × rooms",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.hotels_hospitality.slab",
+      "check": "For each room-night: value per unit per day (room + extra bed + bundled) ≤ 7500 → 5%; > 7500 → 18% (date ≥ 22 Sep 2025). Before: ≤1000 exempt(<18 Jul 2022)/12%; 1001–7500 12%; >7500 18%",
+      "severity": "error"
+    },
+    {
+      "id": "rule.hotels_hospitality.no_igst_room",
+      "check": "IGST on accommodation SAC 9963 lines = 0; CGST = SGST/UTGST (±₹0.01) irrespective of guest GSTIN state",
+      "severity": "error"
+    },
+    {
+      "id": "rule.hotels_hospitality.tax_arith",
+      "check": "CGST = round(taxable × rate/200, 2) per rate group (±₹1 aggregate tolerance)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.hotels_hospitality.liquor_split",
+      "check": "No GST on alcoholic beverage lines; if bar items appear on a GST invoice → flag",
+      "severity": "error"
+    },
+    {
+      "id": "rule.hotels_hospitality.fnb_rate",
+      "check": "Restaurant F&B at 5% only if specified_premises = false; 18% if true; no ITC claimed at 5%",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.hotels_hospitality.service_charge",
+      "check": "Service charge present → must be marked optional/voluntary; GST computed on (F&B + service charge)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.hotels_hospitality.mg",
+      "check": "Banquet billed plates ≥ guaranteed pax; billed plates = max(actual, guaranteed)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.hotels_hospitality.advance",
+      "check": "balance_due = grand_total − advances − payments (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.hotels_hospitality.ota_payout",
+      "check": "net_payout = booking_value − commission − GST@18% on commission − TCS(0.5% if registered) − TDS 0.1% (±₹1)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.hotels_hospitality.cancellation_rate",
+      "check": "Cancellation/no-show charge taxed at the rate of the room that was booked",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.hotels_hospitality.fssai",
+      "check": "F&B present → FSSAI number on bill",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.hotels_hospitality.form_c",
+      "check": "Foreign nationality → passport/visa captured",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "3-star business hotel, Pune — 2 nights CP plan, BTC company folio",
+      "scale": "scale.small",
+      "state": "state.MH",
+      "header": {
+        "folio_no": "PNQ/25-26/08812",
+        "guest_name": "Rohit Kulkarni",
+        "bill_to": "company",
+        "guest_gstin": "27AAACX1234F1Z5",
+        "place_of_supply": "27-Maharashtra",
+        "arrival_date": "2026-12-08 13:10",
+        "departure_date": "2026-12-10 11:30",
+        "nights": 2,
+        "room_no": "405",
+        "rate_plan": "CP",
+        "specified_premises": false,
+        "fssai_no": "11519034000xxx",
+        "booking_source": "corporate"
+      },
+      "lines": [
+        {
+          "description": "Room Charges - Deluxe (CP) 08/12",
+          "sac": "996311",
+          "qty": 1,
+          "unit_rate": 4200,
+          "amount": 4200,
+          "gst_rate": 5
+        },
+        {
+          "description": "Room Charges - Deluxe (CP) 09/12",
+          "sac": "996311",
+          "qty": 1,
+          "unit_rate": 4200,
+          "amount": 4200,
+          "gst_rate": 5
+        },
+        {
+          "description": "Restaurant - Dinner KOT 4471",
+          "sac": "996332",
+          "amount": 1450,
+          "gst_rate": 5
+        },
+        {
+          "description": "Laundry - 5 pcs wash & press",
+          "sac": "999712",
+          "qty": 5,
+          "unit_rate": 70,
+          "amount": 350,
+          "gst_rate": 18
+        }
+      ],
+      "totals": {
+        "taxable_5pct": 9850,
+        "cgst_2_5": 246.25,
+        "sgst_2_5": 246.25,
+        "taxable_18pct": 350,
+        "cgst_9": 31.5,
+        "sgst_9": 31.5,
+        "total": 10755.5,
+        "round_off": 0.5,
+        "grand_total": 10756,
+        "advance_received": 3000,
+        "balance_due_btc": 7756
+      },
+      "notes": "Room ₹4,200 ≤ ₹7,500 → 5% without ITC; breakfast bundled (CP). Hotel not specified premises → restaurant 5%. Laundry separate supply at 18% (verify). Company can claim ITC only if registered in Maharashtra (POS = hotel)."
+    },
+    {
+      "title": "5-star hotel, New Delhi — 1 night with extra bed, specified premises, separate bar bill",
+      "scale": "scale.large",
+      "state": "state.DL",
+      "header": {
+        "folio_no": "DEL5/2026/119044",
+        "guest_name": "Ananya Rao",
+        "bill_to": "company",
+        "guest_gstin": "29AABCB7788K1Z2",
+        "place_of_supply": "07-Delhi",
+        "nights": 1,
+        "room_type": "deluxe",
+        "specified_premises": true,
+        "booking_source": "corporate"
+      },
+      "lines": [
+        {
+          "description": "Room Charges - Deluxe King",
+          "sac": "996311",
+          "qty": 1,
+          "unit_rate": 12500,
+          "amount": 12500,
+          "gst_rate": 18
+        },
+        {
+          "description": "Extra Bed",
+          "sac": "996311",
+          "qty": 1,
+          "unit_rate": 2000,
+          "amount": 2000,
+          "gst_rate": 18
+        },
+        {
+          "description": "All-day dining - Dinner (2 covers)",
+          "sac": "996332",
+          "amount": 3800,
+          "gst_rate": 18
+        },
+        {
+          "description": "Minibar - snacks & juices",
+          "sac": "996332",
+          "amount": 600,
+          "gst_rate": 18
+        },
+        {
+          "description": "Spa - Balinese massage 60 min",
+          "sac": "999722",
+          "amount": 4000,
+          "gst_rate": 5
+        }
+      ],
+      "totals": {
+        "unit_value_per_day": 14500,
+        "taxable_18pct": 18900,
+        "cgst_9": 1701.0,
+        "sgst_9": 1701.0,
+        "taxable_5pct": 4000,
+        "cgst_2_5": 100.0,
+        "sgst_2_5": 100.0,
+        "total": 26502.0,
+        "round_off": 0.0,
+        "grand_total": 26502,
+        "separate_bar_bill": {
+          "items": "2 x Single malt 60 ml @ 950",
+          "liquor_amount": 1900,
+          "vat_25pct_illustrative": 475.0,
+          "bar_total": 2375.0
+        }
+      },
+      "notes": "₹12,500 + ₹2,000 extra bed = ₹14,500 per unit per day → 18%. Guest's company GSTIN is Karnataka but POS = Delhi → CGST+SGST Delhi; ITC usable only via a Delhi registration. Spa rate 5% (GST 2.0 wellness, verify). Liquor on separate VAT bill (Delhi VAT rate illustrative — verify)."
+    },
+    {
+      "title": "Pilgrim lodge, Puri — unregistered, handwritten rasid",
+      "scale": "scale.nano",
+      "state": "state.OD",
+      "header": {
+        "receipt_no": "Rasid 214",
+        "guest_name": "Ramesh Yadav + 3",
+        "arrival_date": "2026-11-14",
+        "departure_date": "2026-11-16",
+        "nights": 2,
+        "room_no": "7",
+        "gst": "unregistered — no GST"
+      },
+      "lines": [
+        {
+          "description": "Kamra kiraya 2 din @ 800",
+          "qty": 2,
+          "unit_rate": 800,
+          "amount": 1600
+        },
+        {
+          "description": "Extra gadda 2 raat @ 100",
+          "qty": 2,
+          "unit_rate": 100,
+          "amount": 200
+        },
+        {
+          "description": "Chai 4 @ 15",
+          "qty": 4,
+          "unit_rate": 15,
+          "amount": 60
+        }
+      ],
+      "totals": {
+        "total": 1860,
+        "advance_paid": 500,
+        "balance_paid_upi": 1360
+      },
+      "notes": "Turnover below ₹20 L → unregistered, no tax line. If the same lodge sells through an OTA, OTA pays 5% GST under sec 9(5). Tea from lodge boy on same chit."
+    },
+    {
+      "title": "Coorg homestay (unregistered) sold via OTA — ECO pays GST u/s 9(5); payout statement",
+      "scale": "scale.nano",
+      "state": "state.KA",
+      "header": {
+        "ota_booking_id": "OTA-77120931",
+        "booking_source": "ota_prepaid",
+        "nights": 2,
+        "property_gst": "unregistered",
+        "guest_paid": 6300.0
+      },
+      "lines": [
+        {
+          "description": "Room - Garden Cottage x 2 nights @ 3000",
+          "amount": 6000
+        },
+        {
+          "description": "GST 5% on accommodation paid by OTA u/s 9(5)",
+          "amount": 300.0
+        },
+        {
+          "description": "Less OTA commission 18%",
+          "amount": -1080.0
+        },
+        {
+          "description": "Less GST 18% on commission",
+          "amount": -194.4
+        },
+        {
+          "description": "Less TDS 194O @0.1% of gross",
+          "amount": -6.0
+        }
+      ],
+      "totals": {
+        "booking_value": 6000,
+        "guest_paid": 6300.0,
+        "gst_retained_by_ota_for_9_5": 300.0,
+        "net_payout_to_homestay": 4719.6
+      },
+      "notes": "No GST TCS because supplier is unregistered and ECO is liable under 9(5). Unregistered homestay cannot use ITC on commission GST. TDS 194O applies to gross (verify base where 9(5) applies)."
+    },
+    {
+      "title": "Marriage garden, Jaipur — hall + per-plate catering + decoration (separately priced)",
+      "scale": "scale.medium",
+      "state": "state.RJ",
+      "header": {
+        "folio_no": "MG/25-26/0311",
+        "function_type": "wedding",
+        "event_date": "2026-12-05",
+        "guaranteed_pax": 400,
+        "actual_pax": 432,
+        "specified_premises": false
+      },
+      "lines": [
+        {
+          "description": "Lawn + hall rent (evening shift)",
+          "sac": "997212",
+          "amount": 150000,
+          "gst_rate": 18
+        },
+        {
+          "description": "Catering veg menu 432 plates @ 950 (MG 400)",
+          "sac": "996334",
+          "qty": 432,
+          "unit_rate": 950,
+          "amount": 410400,
+          "gst_rate": 5
+        },
+        {
+          "description": "Decoration - mandap, floral, lighting",
+          "sac": "998596",
+          "amount": 85000,
+          "gst_rate": 18
+        },
+        {
+          "description": "DG set 6 hrs @ 2500",
+          "sac": "997212",
+          "qty": 6,
+          "unit_rate": 2500,
+          "amount": 15000,
+          "gst_rate": 18
+        }
+      ],
+      "totals": {
+        "taxable_18pct": 250000,
+        "cgst_9": 22500.0,
+        "sgst_9": 22500.0,
+        "taxable_5pct": 410400,
+        "cgst_2_5": 10260.0,
+        "sgst_2_5": 10260.0,
+        "total": 725920.0,
+        "round_off": 0.0,
+        "grand_total": 725920,
+        "advance_received": 200000,
+        "balance_due": 525920
+      },
+      "notes": "Separately priced elements taxed at own rates; if sold as one package price, composite-supply analysis needed (verify). Advance ₹2,00,000 was taxed on receipt via receipt voucher; adjust in GSTR-1."
+    }
+  ],
+  "edge_cases": [
+    "Weekend vs weekday rates crossing ₹7,500: GST slab applies night-by-night per unit; a 3-night folio can carry both 5% and 18% lines.",
+    "Discounted rate below ₹7,500 on a room with rack rate > ₹7,500: since 18 Jul 2022 the actual value charged decides (5%); old folios used declared tariff.",
+    "Corporate guest from another state wants IGST for ITC: not possible — POS is hotel location; company needs registration in hotel's state (or ISD) to use ITC.",
+    "Hotel becomes 'specified premises' for next FY because a single suite was sold above ₹7,500 → all restaurants switch to 18% with ITC (unless opt-out allowed) — verify mechanics.",
+    "OTA collects GST from guest at 18% but hotel invoices at 5% (or vice versa) because OTA used a different rate plan/extra-bed value — reconcile GSTR-1 vs OTA statement.",
+    "Pay-at-hotel OTA bookings: hotel collects full tariff + GST, OTA invoices commission later; TCS still collected by OTA on net value (verify in pay-at-hotel model).",
+    "Unregistered homestay listed on OTA: ECO pays GST u/s 9(5); if homestay later registers voluntarily, ECO stops paying and starts TCS — mid-month transitions cause double counting.",
+    "Cancellation charge retained from a long advance: taxed at room rate; refund of balance via refund voucher; advance GST already paid adjusted.",
+    "Bar items printed on the GST folio (common in small hotels) → invalid; liquor must be on a separate VAT bill; service charge on liquor portion contested (VAT vs GST).",
+    "Long-stay corporate guest (60 days) at ₹4,000/night: still taxable at 5% (₹20,000/month long-stay exemption needs ≤ ₹20,000 per month and ≥ 90 days) — verify.",
+    "Dharamshala charges 'donation' instead of room rent; exemption only where room charge ≤ ₹1,000 per day and run by religious/charitable trust in religious precincts.",
+    "Banquet minimum guarantee shortfall: billed for guaranteed plates; some hotels instead bill 'shortfall charge' as venue charge at 18% — rate mismatch risk.",
+    "Complimentary breakfast in folio shown as separate ₹0 line vs bundled: rate determination unaffected but value must include bundled component for the ₹7,500 test if priced separately.",
+    "Foreign tourist pays in USD: invoice in INR at RBI reference/TT buying rate on date of invoice; forex encashment certificate issued separately."
+  ],
+  "related_verticals": [
+    "vert.food_beverage_restaurants",
+    "vert.liquor_alcobev",
+    "vert.travel_tourism_ticketing",
+    "vert.advertising_media_events",
+    "vert.rent_leasing_property",
+    "vert.salon_wellness_fitness",
+    "vert.ecommerce_marketplace_seller"
+  ],
+  "sources_to_verify": [
+    "CBIC rate notifications under GST 2.0 (Sep 2025) for accommodation, restaurant, catering, wellness entries",
+    "Definition of 'specified premises' and opt-in/opt-out declaration (effective 1 Apr 2025)",
+    "CBIC Circular 178/10/2022-GST on cancellation charges / liquidated damages",
+    "Sec 9(5) notification for accommodation via ECO and exclusion for suppliers liable to register",
+    "53rd GST Council recommendation on accommodation ≤ ₹20,000 per month (≥ 90 days) and its notification",
+    "Clarification on dharamshala/religious trust room rents ≤ ₹1,000",
+    "CCPA service-charge guidelines (4 Jul 2022) and Delhi HC 2025 judgment / appeal status",
+    "Bureau of Immigration Form C rules",
+    "State tourism homestay/B&B schemes (HP, UK, KL, GA, DL, RJ, MH, KA)",
+    "Income-tax Act 2025 sec 393 table entries for 194O/194H/194C equivalents"
+  ]
+}

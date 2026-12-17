@@ -1,0 +1,4236 @@
+{
+  "id": "vert.utilities_electricity_water_telecom",
+  "name": "Utilities — electricity, water, piped gas, telecom, broadband, DTH/cable",
+  "sector": "services",
+  "summary": "Metered and subscription utilities. Electricity bills (DISCOMs) stack tariff-category slab energy charges (telescopic), fixed/demand charges per kW/kVA, fuel & power purchase adjustment (FAC/FPPCA/PPAC by state), ToD surcharges/rebates, PF incentives/penalties, meter rent, electricity duty and local cesses, LPS, rebates, state subsidies (free units), arrears, net-metering credits — electricity is exempt from GST (Notification 2/2017-CT(R)) and taxed by state duty; ancillary DISCOM services are contested (Circular 34/8/2018 vs Gujarat HC). Municipal water and sewerage are exempt; piped natural gas is outside GST (state VAT) while meter rent/other charges carry 18%. Telecom, broadband, DTH/cable are 18% with place of supply = billing address (postpaid). Nano players: local cable operators, water tankers, recharge shops.",
+  "subsegments": [
+    {
+      "id": "vert.utilities_electricity_water_telecom.discom_lt",
+      "name": "DISCOM LT bills (domestic, commercial, agri, small industry)",
+      "notes": "State DISCOMs and private (Tata Power, Adani, BSES, Torrent, CESC).",
+      "billing_specifics": [
+        "Monthly/bi-monthly meter reading",
+        "Slab energy charges telescopic",
+        "Fixed charge per kW or per connection",
+        "FAC/FPPCA per unit",
+        "Electricity duty % or paise/unit",
+        "Subsidy credit & free units",
+        "Prompt payment/digital rebate",
+        "Spot billing (handheld) in rural"
+      ]
+    },
+    {
+      "id": "vert.utilities_electricity_water_telecom.discom_ht",
+      "name": "DISCOM HT / EHT bills (industrial, commercial, bulk)",
+      "notes": "11 kV and above.",
+      "billing_specifics": [
+        "Contract demand & billing demand (min % of CD)",
+        "Demand charge ₹/kVA",
+        "ToD zone energy (peak/normal/off-peak)",
+        "kVAh billing or PF incentive/penalty",
+        "Voltage rebate, load factor incentive",
+        "Excess demand penalty",
+        "Open access charges (CSS, AS)"
+      ]
+    },
+    {
+      "id": "vert.utilities_electricity_water_telecom.smart_prepaid",
+      "name": "Smart prepaid meters (RDSS)",
+      "notes": "",
+      "billing_specifics": [
+        "Recharge receipts",
+        "Daily deduction statement",
+        "Prepaid rebate",
+        "Monthly statement instead of bill"
+      ]
+    },
+    {
+      "id": "vert.utilities_electricity_water_telecom.rooftop_net_metering",
+      "name": "Rooftop solar net/gross metering consumers",
+      "notes": "PM Surya Ghar consumers.",
+      "billing_specifics": [
+        "Import/export registers",
+        "Banked units carried forward",
+        "Annual settlement at APPC/feed-in"
+      ]
+    },
+    {
+      "id": "vert.utilities_electricity_water_telecom.submetering",
+      "name": "Sub-metering in malls, societies, PGs, IT parks",
+      "notes": "Landlord/RWA/maintenance agency recovering EB & DG power.",
+      "billing_specifics": [
+        "Sub-meter readings",
+        "EB at actual DISCOM rate as pure agent (no GST)",
+        "DG power per unit at cost (verify GST)",
+        "Bundled in CAM charges if not separately at actuals → taxable"
+      ]
+    },
+    {
+      "id": "vert.utilities_electricity_water_telecom.water_sewerage",
+      "name": "Municipal water & sewerage",
+      "notes": "Water boards (BWSSB, DJB, MCGM, CMWSSB).",
+      "billing_specifics": [
+        "Per kL slabs or flat by ferrule size",
+        "Sewerage % of water charge",
+        "Exempt (local authority function)"
+      ]
+    },
+    {
+      "id": "vert.utilities_electricity_water_telecom.water_tanker",
+      "name": "Water tankers (private/municipal)",
+      "notes": "",
+      "billing_specifics": [
+        "Per trip by capacity/distance",
+        "Cash, no bill (nano)",
+        "City price caps in some places"
+      ]
+    },
+    {
+      "id": "vert.utilities_electricity_water_telecom.piped_gas",
+      "name": "Piped natural gas (PNG) — city gas distribution",
+      "notes": "IGL, MGL, Gujarat Gas, Adani Total Gas etc.",
+      "billing_specifics": [
+        "SCM consumption, bi-monthly",
+        "VAT on gas (outside GST)",
+        "18% GST on meter rent / non-gas charges (verify)",
+        "Security deposit"
+      ]
+    },
+    {
+      "id": "vert.utilities_electricity_water_telecom.mobile_telecom",
+      "name": "Mobile postpaid / prepaid",
+      "notes": "Jio, Airtel, Vi, BSNL.",
+      "billing_specifics": [
+        "Postpaid monthly bill with rental, usage, add-ons",
+        "18% GST, POS = billing address",
+        "Prepaid: GST in recharge MRP (POS = recharge location)",
+        "Itemised usage annexure"
+      ]
+    },
+    {
+      "id": "vert.utilities_electricity_water_telecom.broadband_isp",
+      "name": "Broadband / ISP / leased lines",
+      "notes": "FTTH, cable broadband, local ISPs.",
+      "billing_specifics": [
+        "Monthly/6-/12-month plans in advance",
+        "Installation, router/ONT",
+        "Static IP",
+        "Local ISPs often cash/UPI"
+      ]
+    },
+    {
+      "id": "vert.utilities_electricity_water_telecom.dth_cable",
+      "name": "DTH & cable TV (DPOs, MSOs, LCOs)",
+      "notes": "Tata Play, Airtel DTH, Dish TV, Hathway, Den; DD Free Dish (free).",
+      "billing_specifics": [
+        "NCF + bouquets/à-la-carte at MRP + 18% GST (TRAI NTO)",
+        "DPO invoices subscriber; LCO collects",
+        "LCO commission/share"
+      ]
+    },
+    {
+      "id": "vert.utilities_electricity_water_telecom.recharge_retail",
+      "name": "Recharge & bill-payment retailers / BBPS agents",
+      "notes": "Kirana shops, mobile shops.",
+      "billing_specifics": [
+        "Margin/commission on recharges",
+        "BBPS convenience fee",
+        "Nano, often unregistered"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.service_provider",
+    "role.distributor",
+    "role.retailer",
+    "role.commission_agent",
+    "role.landlord",
+    "role.aggregator"
+  ],
+  "typical_channels": [
+    "chan.subscription",
+    "chan.walk_in_counter",
+    "chan.d2c_website",
+    "chan.door_to_door",
+    "chan.dealer_network",
+    "chan.b2b_credit",
+    "chan.institutional"
+  ],
+  "hsn_sac": [
+    {
+      "code": "2716",
+      "description": "Electrical energy",
+      "gst_rate_pct": 0,
+      "notes": "Exempt; state electricity duty",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996912",
+      "description": "Electricity distribution services",
+      "gst_rate_pct": 0,
+      "notes": "Exempt (entry 25, Notification 12/2017-CT(R))",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2201",
+      "description": "Water (non-packaged, non-mineral)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt",
+      "confidence": "statutory"
+    },
+    {
+      "code": "994411",
+      "description": "Sewerage and sewage treatment",
+      "gst_rate_pct": 0,
+      "notes": "Exempt when by local authority; private STP O&M 18% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "2711",
+      "description": "Natural gas (PNG)",
+      "gst_rate_pct": 0,
+      "notes": "Outside GST; state VAT",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998413",
+      "description": "Mobile telecommunications services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998412",
+      "description": "Fixed telephony",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998422",
+      "description": "Internet access services (broadband)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "998466",
+      "description": "Home programme distribution services (DTH/cable)",
+      "gst_rate_pct": 18,
+      "notes": "Verify 6-digit",
+      "confidence": "verify"
+    },
+    {
+      "code": "998439",
+      "description": "Other online content / VAS",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998631",
+      "description": "Support services to electricity distribution (ancillary)",
+      "gst_rate_pct": 18,
+      "notes": "Contested — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "997319",
+      "description": "Leasing/rental of other goods (meters)",
+      "gst_rate_pct": 18,
+      "notes": "verify",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.metered_usage",
+    "bm.tariff_slab",
+    "bm.subscription",
+    "bm.prepaid_recharge",
+    "bm.per_trip",
+    "bm.commission",
+    "bm.contract_rate"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.utilities_electricity_water_telecom.utility_type",
+      "name": "Utility type",
+      "type": "enum",
+      "enum": [
+        "electricity",
+        "water",
+        "sewerage",
+        "piped_gas",
+        "mobile_postpaid",
+        "mobile_prepaid",
+        "broadband",
+        "landline",
+        "dth",
+        "cable_tv",
+        "submeter_recovery",
+        "water_tanker"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "service",
+          "utility"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.consumer_no",
+      "name": "Consumer / account / CA number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "consumer no",
+          "CA no",
+          "account no",
+          "K no",
+          "service no",
+          "BP no",
+          "customer ID",
+          "subscriber ID",
+          "VC no"
+        ],
+        "hi_latn": [
+          "upbhokta sankhya",
+          "K number"
+        ]
+      },
+      "examples": [
+        "170012345678",
+        "K No 2512xxxx",
+        "BP 50012345"
+      ]
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.billing_unit",
+      "name": "Billing unit / circle / division / sub-division",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "BU",
+          "circle",
+          "division",
+          "section office",
+          "zone"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.tariff_category",
+      "name": "Tariff category",
+      "type": "enum",
+      "enum": [
+        "LT_domestic",
+        "LT_commercial_nonresidential",
+        "LT_industrial",
+        "LT_agriculture",
+        "LT_public_lighting",
+        "LT_public_water_works",
+        "LT_ev_charging",
+        "HT_industrial",
+        "HT_commercial",
+        "HT_railway_traction",
+        "HT_bulk_residential",
+        "temporary",
+        "prepaid"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "LT-I",
+          "LT-II",
+          "LT-III",
+          "LT-IV",
+          "HT-I",
+          "HT-II",
+          "LTP",
+          "LTD",
+          "NDLT",
+          "DLT"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.phase",
+      "name": "Supply phase / voltage",
+      "type": "enum",
+      "enum": [
+        "1ph_230V",
+        "3ph_415V",
+        "11kV",
+        "22kV",
+        "33kV",
+        "66kV",
+        "110kV",
+        "132kV",
+        "220kV"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "phase",
+          "voltage",
+          "supply"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.sanctioned_load_kw",
+      "name": "Sanctioned / connected / contracted load (kW)",
+      "type": "quantity",
+      "unit": "unit.kw",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SL",
+          "CL",
+          "sanctioned load",
+          "connected load",
+          "contract load"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.contract_demand_kva",
+      "name": "Contract demand (kVA)",
+      "type": "quantity",
+      "unit": "unit.kva",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CD",
+          "contract demand",
+          "contracted demand"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.billing_period",
+      "name": "Billing period / days",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bill period",
+          "from-to",
+          "billing days",
+          "bill month"
+        ]
+      },
+      "validation": "monthly or bi-monthly (TN, KL, AP some categories bi-monthly)"
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.bill_basis",
+      "name": "Bill basis",
+      "type": "enum",
+      "enum": [
+        "actual",
+        "average",
+        "provisional",
+        "meter_faulty",
+        "door_locked",
+        "rdf",
+        "assessment"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "RNA",
+          "IDF",
+          "ADF",
+          "locked",
+          "normal"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.due_date",
+      "name": "Due date / last date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "due date",
+          "last date",
+          "pay by"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.prompt_payment_date",
+      "name": "Prompt payment / rebate date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rebate date",
+          "pay before for discount"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.mobile_number",
+      "name": "Mobile / relationship number",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mobile no",
+          "relationship no",
+          "account mobile"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.plan_name",
+      "name": "Plan / tariff plan",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "plan",
+          "tariff plan",
+          "pack"
+        ]
+      },
+      "examples": [
+        "Postpaid 599",
+        "Fiber 100 Mbps"
+      ]
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.billing_address_state",
+      "name": "Billing address state (telecom POS)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "billing address",
+          "place of supply"
+        ]
+      },
+      "validation": "postpaid telecom POS = billing address on record (IGST s.12(11))"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.utilities_electricity_water_telecom.meter_no",
+      "name": "Meter number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "meter no",
+          "meter serial",
+          "MSN"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.meter_type",
+      "name": "Meter type",
+      "type": "enum",
+      "enum": [
+        "electromechanical",
+        "static_postpaid",
+        "smart_postpaid",
+        "smart_prepaid",
+        "net_meter_bidirectional",
+        "ct_operated",
+        "ht_trivector",
+        "water_mechanical",
+        "gas_diaphragm"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "meter"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.previous_reading",
+      "name": "Previous reading",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "prev reading",
+          "PR",
+          "old reading",
+          "initial reading"
+        ],
+        "hi_latn": [
+          "pichhli reading"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.current_reading",
+      "name": "Present reading",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "present reading",
+          "CR",
+          "new reading",
+          "final reading"
+        ],
+        "hi_latn": [
+          "vartaman reading"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.multiplying_factor",
+      "name": "Multiplying factor (MF)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MF",
+          "multiplying factor",
+          "CT ratio"
+        ]
+      },
+      "validation": "units = (CR - PR) * MF"
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.units_kwh",
+      "name": "Units consumed (kWh)",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": true,
+      "aliases": {
+        "en": [
+          "units",
+          "consumption",
+          "kWh",
+          "units billed"
+        ],
+        "hi_latn": [
+          "unit",
+          "khapat"
+        ],
+        "mr_latn": [
+          "vaapar"
+        ],
+        "ta_latn": [
+          "mega unit"
+        ],
+        "gu_latn": [
+          "vaprash"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.kvah",
+      "name": "kVAh consumed",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "kVAh",
+          "apparent energy"
+        ]
+      },
+      "validation": "kVAh >= kWh; PF = kWh/kVAh"
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.recorded_md_kva",
+      "name": "Recorded maximum demand (kVA/kW)",
+      "type": "quantity",
+      "unit": "unit.kva",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MD",
+          "RMD",
+          "max demand",
+          "recorded demand"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.billing_demand_kva",
+      "name": "Billing demand",
+      "type": "quantity",
+      "unit": "unit.kva",
+      "required": false,
+      "aliases": {
+        "en": [
+          "billing demand",
+          "BD",
+          "chargeable demand"
+        ]
+      },
+      "validation": "= max(recorded MD, min_pct * contract demand) — min_pct 50-90% by state"
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.power_factor",
+      "name": "Average power factor",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PF",
+          "power factor",
+          "avg PF"
+        ]
+      },
+      "validation": "0 < PF ≤ 1"
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.tod_zone",
+      "name": "ToD zone",
+      "type": "enum",
+      "enum": [
+        "peak",
+        "normal",
+        "off_peak",
+        "solar_hours",
+        "night"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "ToD",
+          "TOU",
+          "slot",
+          "zone"
+        ]
+      },
+      "validation": "peak/normal/off-peak hours notified by state commission"
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.tod_units",
+      "name": "Units in ToD zone",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "zone units",
+          "peak units",
+          "off-peak units"
+        ]
+      },
+      "validation": "sum(zone units) = total units"
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.slab_from_to",
+      "name": "Slab range (units)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "slab",
+          "0-100",
+          "101-300"
+        ]
+      },
+      "examples": [
+        "0-100",
+        "101-300",
+        "301-500",
+        ">500"
+      ]
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.slab_rate",
+      "name": "Slab energy rate (₹/kWh)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rate per unit",
+          "energy rate",
+          "₹/unit",
+          "paise/unit"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.export_kwh",
+      "name": "Solar exported units (net meter)",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "export",
+          "units exported",
+          "generation exported"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.import_kwh",
+      "name": "Imported units (net meter)",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "import",
+          "units imported"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.banked_units",
+      "name": "Banked units carried forward",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "banked units",
+          "carry forward",
+          "credit units"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.arrears",
+      "name": "Arrears / previous balance",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "arrears",
+          "previous dues",
+          "balance B/F",
+          "outstanding"
+        ],
+        "hi_latn": [
+          "bakaya"
+        ],
+        "mr_latn": [
+          "thakbaki"
+        ],
+        "ta_latn": [
+          "nilluvai"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.security_deposit_held",
+      "name": "Security deposit held",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SD",
+          "security deposit",
+          "ACD",
+          "additional consumption deposit"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.water_kl",
+      "name": "Water consumption (kL)",
+      "type": "quantity",
+      "unit": "unit.kilolitre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "kL",
+          "kilolitre",
+          "water units"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.connection_size_mm",
+      "name": "Water connection size (mm)",
+      "type": "enum",
+      "enum": [
+        "15",
+        "20",
+        "25",
+        "40",
+        "50",
+        "100"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "ferrule size",
+          "pipe size"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.gas_scm",
+      "name": "Gas consumption (SCM)",
+      "type": "quantity",
+      "unit": "unit.scm",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SCM",
+          "standard cubic metre",
+          "gas units"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.data_used_gb",
+      "name": "Data used (GB/MB)",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "data",
+          "GB",
+          "MB",
+          "usage"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.call_minutes",
+      "name": "Call minutes / SMS count",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "minutes",
+          "MOU",
+          "SMS"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.roaming_country",
+      "name": "Roaming country / zone",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IR",
+          "roaming",
+          "country"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.channel_pack",
+      "name": "Channel / bouquet name",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pack",
+          "bouquet",
+          "a-la-carte",
+          "channel"
+        ]
+      },
+      "examples": [
+        "Star Value Pack",
+        "Zee Prime Pack",
+        "DD Free Dish"
+      ]
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.channel_count_sd",
+      "name": "SD channel count (NCF basis)",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "channels",
+          "SD channels",
+          "HD = 2 SD"
+        ]
+      },
+      "validation": "1 HD channel counts as 2 SD for NCF (TRAI — verify)"
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.stb_vc_no",
+      "name": "STB / VC / smart card number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "VC no",
+          "STB no",
+          "smart card"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.trip_count",
+      "name": "Tanker trips",
+      "type": "quantity",
+      "unit": "unit.trip",
+      "required": false,
+      "aliases": {
+        "en": [
+          "trips",
+          "loads"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.tanker_capacity_l",
+      "name": "Tanker capacity (litres)",
+      "type": "quantity",
+      "unit": "unit.litre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "capacity",
+          "litres",
+          "load"
+        ]
+      },
+      "examples": [
+        6000,
+        12000
+      ]
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.submeter_units",
+      "name": "Sub-meter units (mall/society)",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sub meter",
+          "DG units",
+          "EB units"
+        ]
+      }
+    },
+    {
+      "id": "fld.utilities_electricity_water_telecom.line_amount",
+      "name": "Line amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "₹"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.utilities_electricity_water_telecom.energy_charge",
+      "name": "Energy charge (slab / telescopic)",
+      "kind": "base_value",
+      "description": "Units × rate by slab; telescopic (each slab rate applies to units within it) in most states; some apply single rate to all units once a threshold is crossed (non-telescopic).",
+      "aliases": {
+        "en": [
+          "energy charges",
+          "EC",
+          "unit charges",
+          "consumption charges",
+          "variable charges"
+        ],
+        "hi": [
+          "ऊर्जा प्रभार"
+        ],
+        "hi_latn": [
+          "urja prabhar",
+          "bijli charge"
+        ],
+        "mr_latn": [
+          "vij aakar",
+          "urja aakar"
+        ],
+        "ta_latn": [
+          "minsara kattanam"
+        ],
+        "gu_latn": [
+          "urja charge"
+        ],
+        "kn_latn": [
+          "vidyut shulka"
+        ],
+        "bn_latn": [
+          "bidyut mashul"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "energy charge",
+          "energy charges",
+          "units",
+          "rate/unit"
+        ],
+        "co_occurs_with": [
+          "fld.utilities_electricity_water_telecom.slab_rate",
+          "fld.utilities_electricity_water_telecom.tariff_category"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.tiered",
+          "calc.slab",
+          "calc.metered"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.units_kwh",
+        "formula": "telescopic: Σ min(max(U - lo_i,0), hi_i - lo_i) * rate_i | non-telescopic: U * rate(slab containing U)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Electrical energy (HSN 2716) is exempt (Notification 2/2017-CT(R)); transmission/distribution by DISCOM/transmission utility exempt (Notification 12/2017-CT(R) entry 25). State electricity duty applies instead.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.fixed_charge",
+      "name": "Fixed / monthly minimum / service charge (per kW or per connection)",
+      "kind": "charge",
+      "description": "Fixed component per kW of sanctioned load or per connection per month.",
+      "aliases": {
+        "en": [
+          "fixed charges",
+          "FC",
+          "monthly fixed",
+          "service charge",
+          "customer charge",
+          "meter & service charge"
+        ],
+        "hi_latn": [
+          "sthayi shulk",
+          "nishchit prabhar"
+        ],
+        "mr_latn": [
+          "sthir aakar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fixed charge",
+          "fixed charges",
+          "per kw",
+          "service charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.billing_demand_kva",
+        "formula": "sanctioned_load_kw * rate_per_kW * months | flat per connection",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Electrical energy (HSN 2716) is exempt (Notification 2/2017-CT(R)); transmission/distribution by DISCOM/transmission utility exempt (Notification 12/2017-CT(R) entry 25). State electricity duty applies instead. Fixed capacity charges are consideration for electricity supply (Circular 178/10/2022).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.demand_charge",
+      "name": "Demand charge (₹/kVA billing demand) — HT/LT-industrial",
+      "kind": "charge",
+      "description": "Billing demand × rate; billing demand = max(recorded MD, x% of contract demand).",
+      "aliases": {
+        "en": [
+          "demand charges",
+          "MD charges",
+          "kVA charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "demand charge",
+          "kva",
+          "billing demand"
+        ],
+        "co_occurs_with": [
+          "fld.utilities_electricity_water_telecom.recorded_md_kva"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.formula"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.billing_demand_kva",
+        "formula": "max(RMD, min_pct*CD) * rate_per_kVA",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Electrical energy (HSN 2716) is exempt (Notification 2/2017-CT(R)); transmission/distribution by DISCOM/transmission utility exempt (Notification 12/2017-CT(R) entry 25). State electricity duty applies instead.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.excess_demand_penalty",
+      "name": "Excess demand / over-drawal penalty",
+      "kind": "charge",
+      "description": "Demand recorded above contract demand (beyond tolerance e.g. 105-120%) billed at 1.5-2× demand rate.",
+      "aliases": {
+        "en": [
+          "excess demand",
+          "EDC",
+          "penal demand",
+          "over drawal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "excess demand",
+          "penal demand",
+          "over drawal"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "(RMD - CD*tolerance) * rate * multiplier",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Electrical energy (HSN 2716) is exempt (Notification 2/2017-CT(R)); transmission/distribution by DISCOM/transmission utility exempt (Notification 12/2017-CT(R) entry 25). State electricity duty applies instead.",
+        "confidence": "regional_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.wheeling_charge",
+      "name": "Wheeling / distribution network charge",
+      "kind": "charge",
+      "description": "Per-unit charge for use of distribution network shown separately (e.g., Maharashtra).",
+      "aliases": {
+        "en": [
+          "wheeling charge",
+          "wheeling",
+          "network charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "wheeling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.units_kwh",
+        "formula": "units * wheeling_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Electrical energy (HSN 2716) is exempt (Notification 2/2017-CT(R)); transmission/distribution by DISCOM/transmission utility exempt (Notification 12/2017-CT(R) entry 25). State electricity duty applies instead.",
+        "confidence": "regional_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.fuel_adjustment",
+      "name": "Fuel & power purchase cost adjustment (FAC/FPPCA/FPPAS/FSA/PPAC)",
+      "kind": "charge",
+      "description": "Monthly automatic pass-through of fuel/power purchase cost variation (Electricity (Amendment) Rules 2022), ₹/kWh or % of energy charge.",
+      "aliases": {
+        "en": [
+          "FAC",
+          "FPPCA",
+          "FPPAS",
+          "FPPPA",
+          "FSA",
+          "PPAC",
+          "fuel surcharge",
+          "FCA",
+          "PPCA"
+        ],
+        "hi_latn": [
+          "indhan samayojan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fac",
+          "fppca",
+          "fppas",
+          "fpppa",
+          "fsa",
+          "ppac",
+          "fuel adjustment",
+          "fca"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.percent_of_base"
+        ],
+        "formula": "units * fac_rate | (energy+fixed) * ppac_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Electrical energy (HSN 2716) is exempt (Notification 2/2017-CT(R)); transmission/distribution by DISCOM/transmission utility exempt (Notification 12/2017-CT(R) entry 25). State electricity duty applies instead. Name varies by state.",
+        "confidence": "regional_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.electricity_duty",
+      "name": "Electricity duty / electricity tax (state)",
+      "kind": "tax",
+      "description": "State duty on consumption: % of energy (+fixed) charges or paise per unit, by category; some categories exempt (agriculture, govt).",
+      "aliases": {
+        "en": [
+          "electricity duty",
+          "ED",
+          "electricity tax",
+          "ET",
+          "duty"
+        ],
+        "hi_latn": [
+          "vidyut shulk",
+          "bijli kar"
+        ],
+        "mr_latn": [
+          "vij shulk"
+        ],
+        "ta_latn": [
+          "minsara vari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "electricity duty",
+          "e.d.",
+          "electricity tax",
+          "duty"
+        ],
+        "co_occurs_with": [
+          "tax.state.electricity_duty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal",
+          "calc.per_unit"
+        ],
+        "formula": "rate_pct * (energy + fixed + FAC [+ wheeling]) | units * paise_per_unit",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "State Electricity Duty Acts; base & rate vary — verify per state.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes (output)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.tax_on_sale_electricity",
+      "name": "Tax on sale of electricity (TOSE) — Maharashtra",
+      "kind": "tax",
+      "description": "Maharashtra Tax on Sale of Electricity Act 1963 — paise per unit on DISCOM sales.",
+      "aliases": {
+        "en": [
+          "TOSE",
+          "tax on sale",
+          "sale tax electricity"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tose",
+          "tax on sale"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "units * tose_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes (output)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.municipal_cess_on_electricity",
+      "name": "Municipal tax / cess / IDF / urban cess on electricity",
+      "kind": "tax",
+      "description": "Local surcharges: Punjab municipal tax & infrastructure development fund (IDF), Rajasthan urban cess & water conservation cess, Haryana municipal tax, Delhi electricity tax (MCD), etc.",
+      "aliases": {
+        "en": [
+          "municipal tax",
+          "urban cess",
+          "IDF",
+          "infrastructure development fund",
+          "cow cess",
+          "water conservation cess"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "municipal tax",
+          "urban cess",
+          "idf",
+          "cess"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal",
+          "calc.per_unit"
+        ],
+        "formula": "pct * energy | paise * units",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes (output)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.pension_trust_surcharge",
+      "name": "Pension trust surcharge (Delhi)",
+      "kind": "charge",
+      "description": "Surcharge for erstwhile DVB employees' pension, % on energy + fixed (Delhi DISCOMs).",
+      "aliases": {
+        "en": [
+          "pension trust surcharge",
+          "PTS",
+          "DVB pension surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pension trust",
+          "pension surcharge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "pct * (energy + fixed)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Part of electricity tariff (exempt).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.regulatory_surcharge",
+      "name": "Regulatory / deficit / regulatory asset surcharge",
+      "kind": "charge",
+      "description": "Surcharge approved by commission to recover past revenue gaps (e.g., 8% in Delhi).",
+      "aliases": {
+        "en": [
+          "regulatory surcharge",
+          "deficit surcharge",
+          "regulatory asset charge",
+          "RA surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "regulatory surcharge",
+          "deficit",
+          "regulatory asset"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "pct * (energy + fixed)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Electrical energy (HSN 2716) is exempt (Notification 2/2017-CT(R)); transmission/distribution by DISCOM/transmission utility exempt (Notification 12/2017-CT(R) entry 25). State electricity duty applies instead.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.tod_peak_surcharge",
+      "name": "ToD peak-hour surcharge",
+      "kind": "charge",
+      "description": "Extra % on energy rate during peak hours (≥ 10-20% under Electricity (Rights of Consumers) Amendment Rules 2023).",
+      "aliases": {
+        "en": [
+          "peak hour charge",
+          "ToD surcharge",
+          "TOU peak"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "peak",
+          "tod",
+          "tou"
+        ],
+        "co_occurs_with": [
+          "fld.utilities_electricity_water_telecom.tod_zone"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.tod_units",
+        "formula": "peak_units * base_rate * surcharge_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "ToD mandatory for C&I ≥ 10 kW from 1 Apr 2024 and most others from 1 Apr 2025 (after smart meters).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.tod_offpeak_rebate",
+      "name": "ToD off-peak / solar-hours rebate",
+      "kind": "discount",
+      "description": "Lower rate in off-peak/solar hours (≥ 10-20% lower).",
+      "aliases": {
+        "en": [
+          "off peak rebate",
+          "night rebate",
+          "solar hours rebate",
+          "ToD rebate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "off peak",
+          "night",
+          "solar hours"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.tod_units",
+        "formula": "offpeak_units * base_rate * rebate_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.pf_incentive_penalty",
+      "name": "Power factor incentive / penalty (or kVAh billing)",
+      "kind": "adjustment",
+      "description": "Incentive for PF above threshold (e.g., 0.95) and surcharge below (e.g., 0.90) as % of energy charges; states with kVAh billing build PF into units.",
+      "aliases": {
+        "en": [
+          "PF incentive",
+          "PF penalty",
+          "PF surcharge",
+          "power factor rebate",
+          "low PF penalty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "power factor",
+          "pf incentive",
+          "pf penalty",
+          "pf surcharge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.power_factor",
+        "formula": "if PF > hi: -energy*inc_pct*(PF-hi)/0.01; if PF < lo: +energy*pen_pct*(lo-PF)/0.01",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "confidence": "regional_practice"
+      },
+      "accounting": {
+        "ledger_group": "Adjustment / Round off",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.load_factor_voltage_rebate",
+      "name": "Load-factor incentive / HT voltage rebate / bulk rebate",
+      "kind": "discount",
+      "description": "Rebates for high load factor or higher supply voltage (e.g., 0.5-3% for 33 kV+).",
+      "aliases": {
+        "en": [
+          "load factor incentive",
+          "voltage rebate",
+          "HT rebate",
+          "bulk consumption rebate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "load factor",
+          "voltage rebate",
+          "bulk rebate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "energy * rebate_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "confidence": "regional_practice"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.minimum_charge",
+      "name": "Minimum charges",
+      "kind": "charge",
+      "description": "Billed when energy+fixed falls below a category minimum (per kW/connection).",
+      "aliases": {
+        "en": [
+          "minimum charges",
+          "MMC",
+          "monthly minimum"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "minimum charge",
+          "mmc"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.minimum_charge"
+        ],
+        "formula": "max(0, min_charge - (energy+fixed))",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "confidence": "regional_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.meter_rent",
+      "name": "Meter rent / meter hire",
+      "kind": "charge",
+      "description": "Monthly rent for DISCOM-provided meter (₹10-₹200 by type).",
+      "aliases": {
+        "en": [
+          "meter rent",
+          "meter hire",
+          "meter rental",
+          "MR"
+        ],
+        "hi_latn": [
+          "meter kiraya"
+        ],
+        "mr_latn": [
+          "meter bhade"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "meter rent",
+          "meter hire"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per month",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997319",
+        "itc": "available",
+        "notes": "CBIC Circular 34/8/2018-GST treated ancillary DISCOM services (application fee, meter rent, testing, shifting, duplicate bill) as taxable 18%; Gujarat HC (Torrent Power, 2025 — verify) held such services composite with exempt electricity. Verify current position.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.ancillary_discom_services",
+      "name": "Ancillary DISCOM services (application, testing, name change, shifting, duplicate bill, reconnection)",
+      "kind": "charge",
+      "description": "One-off service fees by DISCOM.",
+      "aliases": {
+        "en": [
+          "application fee",
+          "meter testing fee",
+          "name change fee",
+          "load extension",
+          "reconnection charges",
+          "disconnection charges",
+          "duplicate bill"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "application fee",
+          "testing fee",
+          "name change",
+          "reconnection",
+          "disconnection",
+          "duplicate bill",
+          "load enhancement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per schedule of miscellaneous charges",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998631",
+        "itc": "available",
+        "notes": "CBIC Circular 34/8/2018-GST treated ancillary DISCOM services (application fee, meter rent, testing, shifting, duplicate bill) as taxable 18%; Gujarat HC (Torrent Power, 2025 — verify) held such services composite with exempt electricity. Verify current position.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.service_connection_charges",
+      "name": "Service connection / development / line charges",
+      "kind": "charge",
+      "description": "New connection charges per kW, development charges, line extension (estimated cost).",
+      "aliases": {
+        "en": [
+          "service connection charges",
+          "SCC",
+          "development charges",
+          "line charges",
+          "supervision charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "service connection",
+          "development charge",
+          "line charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.actuals"
+        ],
+        "formula": "kW * rate | estimate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Treated as part of supply/distribution (exempt) in many rulings; verify per Circular 34/8/2018.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.late_payment_surcharge",
+      "name": "Delayed / late payment surcharge (DPS/LPS)",
+      "kind": "charge",
+      "description": "% per month on unpaid amount after due date (1.25-2% per month).",
+      "aliases": {
+        "en": [
+          "late payment surcharge",
+          "LPS",
+          "DPS",
+          "delayed payment charges",
+          "surcharge after due date"
+        ],
+        "hi_latn": [
+          "vilamb shulk",
+          "surcharge"
+        ],
+        "mr_latn": [
+          "vilamb aakar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late payment",
+          "lps",
+          "dps",
+          "delayed payment",
+          "after due date"
+        ],
+        "co_occurs_with": [
+          "chg.late_payment_interest"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_time"
+        ],
+        "formula": "unpaid * rate * months (or days/30)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Late payment surcharge forms part of value of the principal supply (sec 15(2)(d)) → follows exempt electricity (Circular 178/10/2022).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.prompt_payment_rebate",
+      "name": "Prompt / early / digital payment rebate",
+      "kind": "discount",
+      "description": "Rebate if paid before rebate date (e.g., 1% within 7 days) or for online/ECS payment (0.25-1%).",
+      "aliases": {
+        "en": [
+          "prompt payment discount",
+          "early payment rebate",
+          "digital payment rebate",
+          "online rebate",
+          "ECS rebate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "prompt payment",
+          "rebate",
+          "digital payment",
+          "online payment discount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "pct * (energy + fixed) [cap ₹]",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "confidence": "regional_practice"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.govt_subsidy",
+      "name": "State government subsidy / free units credit",
+      "kind": "deduction",
+      "description": "State-funded subsidy shown as credit (e.g., Delhi zero bill up to 200 units, Punjab 300 units/month, Karnataka Gruha Jyothi up to 200 units).",
+      "aliases": {
+        "en": [
+          "subsidy",
+          "govt subsidy",
+          "free units",
+          "Gruha Jyothi",
+          "zero bill",
+          "subsidy amount"
+        ],
+        "hi_latn": [
+          "anudan",
+          "muft bijli"
+        ],
+        "kn_latn": [
+          "gruha jyothi"
+        ],
+        "pa_latn": [
+          "muft bijli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "subsidy",
+          "free units",
+          "gruha jyothi",
+          "zero bill",
+          "govt share"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "eligible_bill_portion (rules per scheme: full bill if U ≤ limit; else partial/none)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Subsidy paid by state under sec 65 Electricity Act. Not a discount by DISCOM.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.additional_security_deposit",
+      "name": "Security deposit / additional consumption deposit (ACD)",
+      "kind": "deposit",
+      "description": "Deposit ≈ 1-2 months' average bill; reviewed annually and ACD billed.",
+      "aliases": {
+        "en": [
+          "security deposit",
+          "ACD",
+          "additional security deposit",
+          "ASD"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "security deposit",
+          "acd",
+          "asd"
+        ],
+        "co_occurs_with": [
+          "chg.deposit_refundable"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.security_deposit_held",
+        "formula": "avg_monthly_bill * months - deposit_held",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "regional_practice"
+      },
+      "accounting": {
+        "ledger_group": "Deposits received (liability)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.interest_on_sd",
+      "name": "Interest on security deposit (credit)",
+      "kind": "adjustment",
+      "description": "Annual interest at bank rate credited to consumer.",
+      "aliases": {
+        "en": [
+          "interest on SD",
+          "interest on deposit",
+          "SD interest"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "interest on sd",
+          "interest on security deposit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "deposit * bank_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Adjustment / Round off",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.arrears_bf",
+      "name": "Arrears / previous balance brought forward",
+      "kind": "adjustment",
+      "description": "Unpaid earlier bills with accumulated LPS.",
+      "aliases": {
+        "en": [
+          "arrears",
+          "previous dues",
+          "balance B/F",
+          "outstanding"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "arrears",
+          "previous",
+          "b/f",
+          "outstanding"
+        ],
+        "co_occurs_with": [
+          "chg.previous_balance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.arrears",
+        "formula": "previous_bill - payments",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Adjustment / Round off",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.net_metering_credit",
+      "name": "Net-metering export credit / banked units",
+      "kind": "adjustment",
+      "description": "Exported solar units set off against imports; surplus banked and settled at year-end at APPC/feed-in rate.",
+      "aliases": {
+        "en": [
+          "net metering",
+          "export units",
+          "banked units",
+          "solar credit",
+          "net units"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "net meter",
+          "export",
+          "banked",
+          "solar"
+        ],
+        "co_occurs_with": [
+          "fld.utilities_electricity_water_telecom.import_kwh",
+          "fld.utilities_electricity_water_telecom.banked_units"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.formula"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.export_kwh",
+        "formula": "net_units = import - export - banked_bf; if < 0 carry forward; annual surplus * settlement_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Gross metering instead pays feed-in tariff for all generation.",
+        "confidence": "regional_practice"
+      },
+      "accounting": {
+        "ledger_group": "Adjustment / Round off",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.green_tariff_premium",
+      "name": "Green tariff / green energy premium",
+      "kind": "charge",
+      "description": "Optional premium per kWh for 100% renewable supply (Green Energy Open Access Rules 2022).",
+      "aliases": {
+        "en": [
+          "green tariff",
+          "green energy charge",
+          "RE premium"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "green tariff",
+          "green energy"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "units * premium_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.open_access_surcharges",
+      "name": "Open access: cross-subsidy surcharge, additional surcharge, transmission/wheeling, banking",
+      "kind": "charge",
+      "description": "Charges for consumers buying power via open access.",
+      "aliases": {
+        "en": [
+          "CSS",
+          "cross subsidy surcharge",
+          "additional surcharge",
+          "banking charges",
+          "OA charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "css",
+          "cross subsidy",
+          "additional surcharge",
+          "open access"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "OA_units * (css + as + wheeling + transmission)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "confidence": "regional_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.prepaid_recharge_smart_meter",
+      "name": "Smart prepaid meter recharge / daily deduction",
+      "kind": "advance",
+      "description": "Recharge credited to prepaid meter wallet; daily deduction of fixed + energy + duty; low-balance disconnection.",
+      "aliases": {
+        "en": [
+          "recharge",
+          "prepaid balance",
+          "daily deduction",
+          "smart meter recharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "recharge",
+          "prepaid",
+          "daily deduction",
+          "balance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered"
+        ],
+        "formula": "balance_t = balance_{t-1} + recharge - daily(fixed/30 + units*rate + duty)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "RDSS smart prepaid meters; some states give prepaid rebate (e.g., 2-5% — verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Advance from customers (liability)",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.assessment_theft_bill",
+      "name": "Assessment bill (unauthorised use / theft — sec 126/135)",
+      "kind": "charge",
+      "description": "Provisional/final assessment for unauthorised use at 2× tariff (sec 126) or theft (sec 135) with compounding.",
+      "aliases": {
+        "en": [
+          "assessment",
+          "theft bill",
+          "sec 126",
+          "UUE",
+          "pilferage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "assessment",
+          "sec 126",
+          "theft",
+          "unauthorised use"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "assessed_units * tariff * 2 (sec 126)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.submeter_pass_through",
+      "name": "Sub-meter electricity recovery (mall / society / landlord)",
+      "kind": "reimbursement",
+      "description": "Landlord/RWA/mall recovers electricity from tenants at actual DISCOM rates by sub-meter (EB) and DG power at cost.",
+      "aliases": {
+        "en": [
+          "electricity charges",
+          "EB charges",
+          "sub meter",
+          "DG charges",
+          "power backup",
+          "common area electricity"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "eb charges",
+          "sub meter",
+          "dg units",
+          "power backup",
+          "electricity recovery"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.actuals"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.submeter_units",
+        "formula": "submeter_units * effective DISCOM rate (+ DG units * DG cost/unit)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "CBIC Circular 206/18/2023-GST: electricity charged at actuals by landlord/RWA as pure agent is not part of rent/maintenance value. Mark-up or bundling with rent → taxable with rent (verify). DG power: verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.water_charge",
+      "name": "Water charge (municipal / water board)",
+      "kind": "base_value",
+      "description": "Per kL slabs (domestic/non-domestic) or flat by ferrule size where unmetered.",
+      "aliases": {
+        "en": [
+          "water charges",
+          "water tax",
+          "water bill",
+          "consumption charges"
+        ],
+        "hi_latn": [
+          "pani ka bill",
+          "jal kar"
+        ],
+        "mr_latn": [
+          "pani patti"
+        ],
+        "ta_latn": [
+          "kudineer vari"
+        ],
+        "kn_latn": [
+          "neeru shulka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "water charge",
+          "kl",
+          "water tax",
+          "water supply"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.tiered",
+          "calc.flat"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.water_kl",
+        "formula": "Σ slab_kL * rate | flat(connection_size)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Water (non-packaged) exempt goods; water supply by local authority is a 243W function — exempt.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.sewerage_charge",
+      "name": "Sewerage / drainage charge",
+      "kind": "charge",
+      "description": "Usually % of water charge (e.g., 60%).",
+      "aliases": {
+        "en": [
+          "sewerage",
+          "sewer charge",
+          "drainage cess",
+          "UGD charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sewerage",
+          "sewer",
+          "drainage",
+          "ugd"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "water_charge * pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Local-authority function — exempt.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.water_meter_rent",
+      "name": "Water meter rent / service charge",
+      "kind": "charge",
+      "description": "Monthly meter rent/service charge by water board.",
+      "aliases": {
+        "en": [
+          "meter rent",
+          "service charge",
+          "meter charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "meter rent",
+          "service charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "By local authority — exempt; private operator may be taxable (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.water_tanker_trip",
+      "name": "Water tanker per trip",
+      "kind": "base_value",
+      "description": "Private/municipal tanker by capacity and distance; nano operators cash.",
+      "aliases": {
+        "en": [
+          "tanker",
+          "water tanker",
+          "trip",
+          "load"
+        ],
+        "hi_latn": [
+          "tanker",
+          "pani ki gaadi"
+        ],
+        "kn_latn": [
+          "tanker neeru"
+        ],
+        "ta_latn": [
+          "lorry thanni"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tanker",
+          "trip",
+          "6000 l",
+          "12000 l"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_trip"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.trip_count",
+        "formula": "trips * rate(capacity, distance)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Water itself exempt; transport by tanker treated as part of composite supply of water (verify). Several cities cap tanker prices.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.png_gas_charge",
+      "name": "PNG gas consumption charge (per SCM)",
+      "kind": "base_value",
+      "description": "Domestic/commercial PNG per SCM with slabs; VAT on gas.",
+      "aliases": {
+        "en": [
+          "gas charges",
+          "PNG charges",
+          "consumption charges",
+          "SCM"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "png",
+          "scm",
+          "gas charges"
+        ],
+        "co_occurs_with": [
+          "tax.vat.state_petroleum"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.tiered"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.gas_scm",
+        "formula": "SCM * rate_per_SCM (+ VAT)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Natural gas is outside GST; state VAT applies (rates vary — verify).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.png_ancillary",
+      "name": "PNG meter rent / minimum charges / connection / late fee",
+      "kind": "charge",
+      "description": "Non-gas charges on PNG bill.",
+      "aliases": {
+        "en": [
+          "meter rent",
+          "minimum charges",
+          "connection charges",
+          "late payment charges",
+          "reconnection"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "meter rent",
+          "minimum charge",
+          "connection",
+          "late payment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9969",
+        "itc": "available",
+        "notes": "Treated as separate taxable services by CGD companies (18%) — verify; late fee may follow principal (outside GST).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.png_security_deposit",
+      "name": "PNG security deposit",
+      "kind": "deposit",
+      "description": "Refundable deposit at connection (₹5,000-6,000 or EMI option).",
+      "aliases": {
+        "en": [
+          "security deposit",
+          "refundable deposit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "security deposit",
+          "refundable"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Deposits received (liability)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.plan_rental",
+      "name": "Plan monthly rental / recurring charge",
+      "kind": "base_value",
+      "description": "Postpaid/broadband plan rental incl. bundled minutes, data, OTT.",
+      "aliases": {
+        "en": [
+          "monthly rental",
+          "plan charges",
+          "recurring charges",
+          "MRC",
+          "rental"
+        ],
+        "hi_latn": [
+          "kiraya",
+          "plan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rental",
+          "plan charge",
+          "monthly charges",
+          "recurring"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "plan_rental * months (pro-rata for part cycle)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998413",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.usage_overage",
+      "name": "Usage beyond plan (calls, SMS, data)",
+      "kind": "base_value",
+      "description": "Charges beyond bundled allowance.",
+      "aliases": {
+        "en": [
+          "usage charges",
+          "excess usage",
+          "data overage",
+          "call charges",
+          "SMS charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "usage",
+          "overage",
+          "excess data",
+          "per mb",
+          "per minute"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.per_unit"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.data_used_gb",
+        "formula": "excess_units * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998413",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.roaming_international",
+      "name": "International roaming / ISD",
+      "kind": "base_value",
+      "description": "IR packs and pay-as-you-go roaming, ISD calls.",
+      "aliases": {
+        "en": [
+          "international roaming",
+          "IR pack",
+          "ISD",
+          "roaming charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "roaming",
+          "ir pack",
+          "isd"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.metered"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.roaming_country",
+        "formula": "pack price | usage * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998413",
+        "itc": "available",
+        "notes": "Place of supply: postpaid — billing address in India (s.12(11)); so GST applies though used abroad.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.vas_subscription",
+      "name": "Value-added services / OTT add-ons",
+      "kind": "base_value",
+      "description": "Caller tunes, OTT bundles, content subscriptions.",
+      "aliases": {
+        "en": [
+          "VAS",
+          "caller tune",
+          "hello tune",
+          "OTT",
+          "subscription"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "vas",
+          "caller tune",
+          "ott",
+          "subscription"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per pack",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998439",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.telecom_one_time",
+      "name": "One-time telecom charges (SIM replacement, installation, activation, plan change)",
+      "kind": "charge",
+      "description": "SIM swap, broadband installation, activation, port-in fees.",
+      "aliases": {
+        "en": [
+          "SIM replacement",
+          "installation charges",
+          "activation",
+          "one time charges",
+          "OTC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sim",
+          "installation",
+          "activation",
+          "one time"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998413",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.router_ont",
+      "name": "Router / ONT rental or refundable deposit",
+      "kind": "charge",
+      "description": "CPE rental monthly or deposit; device sale taxable 18% goods.",
+      "aliases": {
+        "en": [
+          "router rent",
+          "ONT",
+          "CPE",
+          "modem deposit",
+          "router deposit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "router",
+          "ont",
+          "modem",
+          "cpe"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "rent/month | deposit",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997315",
+        "itc": "available",
+        "notes": "Deposit refundable — not consideration until forfeited.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.static_ip_addon",
+      "name": "Static IP / speed booster add-on",
+      "kind": "charge",
+      "description": "Broadband add-ons.",
+      "aliases": {
+        "en": [
+          "static IP",
+          "speed booster",
+          "add on pack"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "static ip",
+          "booster",
+          "add-on"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per month",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998422",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.telecom_late_fee",
+      "name": "Late payment fee (telecom)",
+      "kind": "charge",
+      "description": "Flat late fee ₹100-₹500 by outstanding slab.",
+      "aliases": {
+        "en": [
+          "late fee",
+          "late payment charges",
+          "LPC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late fee",
+          "late payment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab"
+        ],
+        "formula": "slab(outstanding)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "998413",
+        "itc": "available",
+        "notes": "Part of value of the taxable telecom supply (sec 15(2)(d)).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.device_emi_bundle",
+      "name": "Device EMI / bundled handset instalment",
+      "kind": "base_value",
+      "description": "Handset sold with plan on monthly instalments.",
+      "aliases": {
+        "en": [
+          "device EMI",
+          "handset instalment",
+          "device plan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "device emi",
+          "handset"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "device_price / months",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "8517",
+        "itc": "available",
+        "notes": "Mobile phones 18%.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.ncf",
+      "name": "Network capacity fee (NCF) — DTH/cable",
+      "kind": "base_value",
+      "description": "Distribution platform fee for carriage of channels per TRAI NTO (cap on NCF for first 200 SD channels, extra per 25 channels; caps modified by later amendments — verify).",
+      "aliases": {
+        "en": [
+          "NCF",
+          "network capacity fee",
+          "base pack fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ncf",
+          "network capacity"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.channel_count_sd",
+        "formula": "ncf_cap(channel_count_sd)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998466",
+        "itc": "available",
+        "notes": "TRAI New Regulatory Framework 2.0; 2024 amendments forbore NCF ceiling? — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.channel_pack",
+      "name": "Channel bouquet / à-la-carte channels (MRP)",
+      "kind": "base_value",
+      "description": "Broadcaster bouquets and à-la-carte at broadcaster MRP; DPO bouquets.",
+      "aliases": {
+        "en": [
+          "bouquet",
+          "a-la-carte",
+          "channel pack",
+          "add-on channels",
+          "broadcaster pack"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bouquet",
+          "a-la-carte",
+          "channel pack",
+          "pack"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "basis": "fld.utilities_electricity_water_telecom.channel_pack",
+        "formula": "Σ MRP(packs)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998466",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.stb_charges",
+      "name": "Set-top box / installation / VC charges",
+      "kind": "charge",
+      "description": "STB sale or rental, installation, relocation.",
+      "aliases": {
+        "en": [
+          "STB",
+          "set top box",
+          "installation",
+          "relocation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stb",
+          "set top box",
+          "installation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "8528",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.lco_share",
+      "name": "LCO share / collection commission",
+      "kind": "base_value",
+      "description": "Local cable operator's share of NCF/DPO revenue (e.g., TRAI-default split of NCF between LCO and DPO — verify).",
+      "aliases": {
+        "en": [
+          "LCO share",
+          "LCO commission",
+          "operator share"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lco share",
+          "operator commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "ncf * lco_pct + pack_commission",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998466",
+        "itc": "available",
+        "notes": "LCO is DPO's partner; nano LCOs below ₹20 L are unregistered.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.commission_agent"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.recharge_commission",
+      "name": "Prepaid recharge commission / margin (retailer)",
+      "kind": "base_value",
+      "description": "Retailer/distributor margin on prepaid recharges or vouchers (2-4%).",
+      "aliases": {
+        "en": [
+          "recharge commission",
+          "retailer margin",
+          "distributor margin",
+          "e-top-up commission"
+        ],
+        "hi_latn": [
+          "recharge commission",
+          "balance dalna"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "recharge",
+          "commission",
+          "margin",
+          "e-top up"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "recharge_value * margin_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998413",
+        "itc": "available",
+        "notes": "Principal-to-principal distributors: discount is not a separate consideration (CBIC clarification — verify). Agent model: commission taxable 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.distributor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.telecom_security_deposit",
+      "name": "Postpaid security deposit / credit-limit deposit",
+      "kind": "deposit",
+      "description": "Refundable deposit for postpaid/IR activation.",
+      "aliases": {
+        "en": [
+          "security deposit",
+          "credit limit deposit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "security deposit",
+          "deposit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Deposits received (liability)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.utilities_electricity_water_telecom.license_fee_recovery_informational",
+      "name": "Licence fee / spectrum charges (embedded, informational)",
+      "kind": "informational",
+      "description": "Telcos pay AGR licence fee (8%) and SUC to DoT — embedded in tariffs, not shown to retail customer.",
+      "aliases": {
+        "en": [
+          "licence fee",
+          "AGR",
+          "SUC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "licence fee",
+          "agr"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "AGR * 8%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "DoT pays GST under RCM on licence fee/spectrum (services by govt to business) — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Memo (no ledger)",
+        "side": "cr"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.late_payment_interest",
+    "chg.previous_balance",
+    "chg.deposit_refundable",
+    "chg.convenience_fee",
+    "chg.cash_discount",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.utgst",
+    "chg.reimbursement_pure_agent",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.surcharge"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Units",
+      "formula": "units = (current_reading - previous_reading) * MF; if meter faulty/locked: average of last N months (provisional) with later adjustment",
+      "output": "units_kwh"
+    },
+    {
+      "step": 2,
+      "name": "Energy charge (telescopic slabs)",
+      "formula": "EC = Σ_i rate_i * clamp(U - lo_i, 0, hi_i - lo_i)  (non-telescopic states: U * rate(slab(U))); bi-monthly bills double slab widths",
+      "output": "energy_charge"
+    },
+    {
+      "step": 3,
+      "name": "ToD adjustment",
+      "formula": "EC_tod = Σ_zone units_zone * base_rate * (1 + adj_zone) where adj_peak ≥ +10-20%, adj_offpeak ≤ -10-20%",
+      "output": "energy_charge_tod"
+    },
+    {
+      "step": 4,
+      "name": "Fixed / demand charge",
+      "formula": "LT: SL_kW * FC_rate (or flat); HT: BD = max(RMD, min_pct*CD); DC = BD * rate_kVA; excess = max(0, RMD - CD*tol) * rate * k",
+      "output": "fixed_or_demand"
+    },
+    {
+      "step": 5,
+      "name": "Wheeling / FAC / regulatory surcharge / PTS",
+      "formula": "wheeling = U*w; FAC = U*fac (or % of EC+FC); reg_surcharge = pct*(EC+FC); PTS = pct*(EC+FC)",
+      "output": "tariff_adders"
+    },
+    {
+      "step": 6,
+      "name": "PF incentive/penalty, rebates",
+      "formula": "per state formula on EC; voltage/load-factor rebates",
+      "output": "pf_adj"
+    },
+    {
+      "step": 7,
+      "name": "Minimum charge check",
+      "formula": "if EC+FC < MMC then add (MMC - (EC+FC))",
+      "output": "mmc_topup"
+    },
+    {
+      "step": 8,
+      "name": "Meter rent & misc",
+      "formula": "meter_rent + ancillary (GST 18% if taxable — verify)",
+      "output": "misc"
+    },
+    {
+      "step": 9,
+      "name": "Electricity duty & cesses",
+      "formula": "ED = ed_pct * (EC + FC + FAC [+ wheeling]) or ed_paise * U; TOSE = U*tose; municipal cess per state",
+      "output": "duty"
+    },
+    {
+      "step": 10,
+      "name": "Current bill",
+      "formula": "EC_tod + fixed_or_demand + tariff_adders + pf_adj + mmc_topup + misc + duty",
+      "output": "current_bill"
+    },
+    {
+      "step": 11,
+      "name": "Subsidy / free units",
+      "formula": "scheme rule (e.g., Delhi: U ≤ 200 → subsidy = current_bill; Punjab: U ≤ 300/month → zero; Karnataka: U ≤ eligible (avg+10%, ≤200) → zero)",
+      "output": "subsidy"
+    },
+    {
+      "step": 12,
+      "name": "Net metering",
+      "formula": "net = import - export - banked_bf; if net < 0 → bank; bill on max(net,0)",
+      "output": "billed_units_net"
+    },
+    {
+      "step": 13,
+      "name": "Arrears, LPS, deposits, interest on SD",
+      "formula": "+ arrears + LPS(rate*arrears*months) + ACD - interest_on_SD",
+      "output": "net_payable"
+    },
+    {
+      "step": 14,
+      "name": "Rebates & rounding",
+      "formula": "prompt/digital rebate if paid by rebate date; round to rupee (some round to ₹10)",
+      "output": "amount_payable"
+    },
+    {
+      "step": 15,
+      "name": "Telecom / DTH",
+      "formula": "rental (pro-rata) + usage + add-ons + one-time - discounts → GST 18% (CGST/SGST if billing address in supplier's registered state, else IGST)",
+      "output": "telecom_total"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.utility_bill",
+      "when": "electricity/water/gas/telecom periodic bill",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "telecom/broadband/DTH bills (doubles as tax invoice); taxable ancillary DISCOM/CGD services",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "exempt electricity/water if issued by registered supplier",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "prepaid recharge / advance rentals",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_receipt",
+      "when": "LCO cash collection, tanker",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "prepaid smart meter monthly statement; telecom account statement",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.rent_invoice",
+      "when": "landlord bills rent separately from sub-meter electricity",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "billing corrections, outage credits",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "supplementary/assessment bills (telecom)",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.state.electricity_duty",
+      "when": "every electricity bill (category-wise rates, exemptions for agri/govt in some states)",
+      "notes": "Base: energy (+fixed, FAC) — state Acts"
+    },
+    {
+      "tax": "tax.vat.state_petroleum",
+      "when": "PNG/natural gas",
+      "notes": "Natural gas outside GST — state VAT"
+    },
+    {
+      "tax": "tax.state.water_cess",
+      "when": "state water cess on bulk/industrial water",
+      "notes": "verify state levies"
+    },
+    {
+      "tax": "tax.gst.cgst",
+      "when": "telecom/DTH/broadband intra-state; taxable ancillary",
+      "notes": "18%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "billing address in another state",
+      "notes": "IGST s.12(11)"
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "UTs without legislature",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "govt departments paying taxable telecom/ancillary bills > ₹2.5 L contract (rare)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "B2B: no TDS on electricity purchase; telecom bills — generally no TDS (not 194C/194J — verify); sub-meter recovery none",
+      "notes": "verify"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.utilities_electricity_water_telecom.supply_code",
+      "name": "State Electricity Supply Code & tariff orders",
+      "applies_when": "all DISCOM billing",
+      "detail": "Tariff orders by SERC (annual/MYT) fix slabs, fixed/demand charges, ToD, rebates; Supply Code governs billing, LPS, deposits, disconnection notice (15 days).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.utilities_electricity_water_telecom.consumer_rights_rules",
+      "name": "Electricity (Rights of Consumers) Rules 2020 & amendments (2023 ToD)",
+      "applies_when": "all consumers",
+      "detail": "Timelines for connections, billing accuracy, compensation; ToD tariff for C&I ≥ 10 kW from 1 Apr 2024 and others from 1 Apr 2025; smart meter billing.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.utilities_electricity_water_telecom.fppas_rules",
+      "name": "Automatic FPPAS pass-through (Electricity (Amendment) Rules 2022)",
+      "applies_when": "monthly fuel/power purchase cost variation",
+      "detail": "Formula-based monthly pass-through by DISCOM without fresh SERC order (within limits).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.utilities_electricity_water_telecom.trai_nto",
+      "name": "TRAI tariff order for broadcasting & cable (NTO 2.0 and amendments)",
+      "applies_when": "DTH/cable",
+      "detail": "NCF, channel MRPs, bouquet rules, consumer choice; amendments 2022/2024 — verify current NCF regime.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.utilities_electricity_water_telecom.telecom_billing_regs",
+      "name": "TRAI telecom consumer protection & billing regulations",
+      "applies_when": "telecom/broadband",
+      "detail": "Itemised bills on request, billing complaints, tariff publication.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.utilities_electricity_water_telecom.pure_agent_electricity",
+      "name": "Landlord/RWA electricity recovery (Circular 206/18/2023)",
+      "applies_when": "sub-metering",
+      "detail": "At actuals as pure agent → not part of rent/maintenance value; otherwise taxable with principal.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.utilities_electricity_water_telecom.net_metering_regs",
+      "name": "SERC net-metering / GEOA regulations",
+      "applies_when": "rooftop solar",
+      "detail": "Capacity limits, banking, settlement rate; Electricity (Rights of Consumers) Amendment for prosumers.",
+      "confidence": "regional_practice"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Local cable operator (₹250-400/month cash, register/diary), water tanker (₹800-2,000/trip cash), recharge shop (2-4% margin), PG owner recovering electricity ₹8-12/unit from sub-meters (often marked-up — taxable/rent issue).",
+    "scale.micro": "Small ISP/LCO with GST registration, housing society billing members electricity/water at actuals, small CGD franchisee.",
+    "scale.small": "Mall/IT-park maintenance agencies with sub-meter billing software, regional ISPs, MSOs.",
+    "scale.medium": "Municipal water boards, private DISCOM franchisees (input-based franchise), regional cable networks.",
+    "scale.large": "State DISCOMs (millions of consumers, spot billing, smart metering), CGD companies, national DTH operators.",
+    "scale.enterprise_listed": "Listed private DISCOMs (Tata Power, Adani Electricity, Torrent, CESC), listed telcos and CGD companies: e-invoicing for B2B telecom, IGST across states, Ind AS revenue.",
+    "scale.government": "State DISCOMs and municipal corporations are government/PSU: subsidy accounting with state, electricity duty collection on behalf of state, BSNL/MTNL; government departments as consumers pay via treasury."
+  },
+  "role_variations": {
+    "role.service_provider": "DISCOM/telco/ISP/CGD company billing consumers.",
+    "role.distributor": "Recharge distributor; DTH distributor.",
+    "role.retailer": "Recharge/bill-payment counter earning margin.",
+    "role.commission_agent": "LCO collecting for DPO; BBPS agent.",
+    "role.landlord": "Recovers electricity/water by sub-meter (pure agent if at actuals).",
+    "role.aggregator": "Bill-payment apps charging convenience/platform fee (18%)."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "MSEDCL / BEST / Tata Power / Adani (Mumbai): bill shows fixed charge, energy charge (telescopic slabs), wheeling charge per unit, FAC, electricity duty (residential ~16%, commercial higher — verify), Tax on Sale of Electricity (TOSE), prompt payment discount 1% within 7 days, digital payment rebate; Mukhyamantri Baliraja free agri power up to 7.5 HP (2024 — verify).",
+      "terms": [
+        "vij bill",
+        "FAC",
+        "TOSE",
+        "vij aakar"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DL",
+      "detail": "BSES Rajdhani/Yamuna, Tata Power-DDL, NDMC: slabs 0-200/201-400/401-800/801-1200/>1200; fixed charge per kW; PPAC %; electricity tax 5% (MCD); pension trust surcharge ~3.8%; 8% regulatory surcharge (verify); zero bill up to 200 units, 50% subsidy 201-400 units capped ₹800 (domestic) — verify continuation.",
+      "terms": [
+        "PPAC",
+        "pension trust surcharge",
+        "zero bill"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "PSPCL: 300 units/month free for domestic (600 per bi-monthly bill) since Jul 2022; ED ~15%, IDF ~5%, municipal tax ~2% on energy (verify).",
+      "terms": [
+        "muft bijli"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "BESCOM/HESCOM/MESCOM/GESCOM/CESC: Gruha Jyothi free up to 200 units (eligible = avg consumption + 10%) since Aug 2023; electricity tax ~9% (domestic) — verify; FAC per unit.",
+      "terms": [
+        "Gruha Jyothi",
+        "vidyut shulka"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "TGSPDCL/TGNPDCL: Gruha Jyothi 200 units free (domestic, from Mar 2024); ED ~6 paise/unit; customer charges per month; billing cycle monthly (verify).",
+      "terms": [
+        "Gruha Jyothi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "TNPDCL (ex-TANGEDCO): bi-monthly domestic billing; first 100 units free (bi-monthly); telescopic slabs that change once consumption crosses 500 units (verify); electricity tax on commercial/industrial ~5%; HT industrial demand charge per kVA with peak-hour surcharge.",
+      "terms": [
+        "minsara kattanam",
+        "mega unit"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "JVVNL/AVVNL/JdVVNL: CM free electricity 100 units (domestic) — verify; ED ~40 paise/unit domestic, urban cess ~15 paise/unit, water conservation cess (verify); fuel surcharge per unit.",
+      "terms": [
+        "fuel surcharge",
+        "urban cess"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "UPPCL (PVVNL, MVVNL, DVVNL, PuVVNL, KESCO): ED 5% domestic/7.5% commercial (verify); fixed charge per kW; FPPAS; large smart prepaid rollout with 2% prepaid rebate (verify).",
+      "terms": [
+        "bijli bill",
+        "FPPAS"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "UGVCL/DGVCL/MGVCL/PGVCL + Torrent Power (Ahmedabad/Surat): FPPPA per unit; ED ~15% residential urban? (verify) on energy+fixed; Surya Gujarat rooftop net metering.",
+      "terms": [
+        "FPPPA"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "CESC (Kolkata) / WBSEDCL: quarterly or monthly billing; ED as % of energy charges (verify); no state-wide free-units scheme known (verify); rebate for timely payment.",
+      "terms": [
+        "bidyut mashul"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "KSEB: bi-monthly billing; telescopic up to 250 units/month then non-telescopic (verify); electricity duty 10% (verify); fuel surcharge per unit; meter rent.",
+      "terms": [
+        "vaidyuthi charge"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "MP DISCOMs: Atal Griha Jyoti — up to 100 units for ₹100 for ≤150 units consumption (verify); ED % by category; agriculture flat rate.",
+      "terms": [
+        "Atal Griha Jyoti"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "NBPDCL/SBPDCL: 125 units free for domestic from Aug 2025 (verify); smart prepaid meters statewide.",
+      "terms": [
+        "smart meter recharge"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JH",
+      "detail": "JBVNL: 200 units free domestic (Mukhyamantri Muft Bijli, 2024 — verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HP",
+      "detail": "HPSEBL: 125 units free (2022) later restricted to one connection per family / low consumers (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "UHBVN/DHBVN: ED ~10 paise/unit, municipal tax ~2% (verify); FSA per unit.",
+      "terms": [
+        "FSA"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "APSPDCL/APEPDCL/APCPDCL: customer charges, ED ~6 paise/unit, true-up/FPPCA charges (verify).",
+      "terms": [
+        "true-up charges",
+        "FPPCA"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Goa Electricity Department (government dept, not a company): low tariffs; bills by department.",
+      "terms": [],
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "bijli bill",
+      "lang": "hi_latn",
+      "means": "chg.utilities_electricity_water_telecom.energy_charge"
+    },
+    {
+      "term": "vij bill / vij aakar",
+      "lang": "mr_latn",
+      "means": "chg.utilities_electricity_water_telecom.energy_charge"
+    },
+    {
+      "term": "minsara kattanam",
+      "lang": "ta_latn",
+      "means": "chg.utilities_electricity_water_telecom.energy_charge"
+    },
+    {
+      "term": "sthir aakar",
+      "lang": "mr_latn",
+      "means": "chg.utilities_electricity_water_telecom.fixed_charge"
+    },
+    {
+      "term": "bakaya",
+      "lang": "hi_latn",
+      "means": "fld.utilities_electricity_water_telecom.arrears"
+    },
+    {
+      "term": "thakbaki",
+      "lang": "mr_latn",
+      "means": "fld.utilities_electricity_water_telecom.arrears"
+    },
+    {
+      "term": "muft bijli",
+      "lang": "hi_latn",
+      "means": "chg.utilities_electricity_water_telecom.govt_subsidy"
+    },
+    {
+      "term": "Gruha Jyothi",
+      "lang": "kn_latn",
+      "means": "chg.utilities_electricity_water_telecom.govt_subsidy"
+    },
+    {
+      "term": "meter kiraya",
+      "lang": "hi_latn",
+      "means": "chg.utilities_electricity_water_telecom.meter_rent"
+    },
+    {
+      "term": "pani patti",
+      "lang": "mr_latn",
+      "means": "chg.utilities_electricity_water_telecom.water_charge"
+    },
+    {
+      "term": "lorry thanni",
+      "lang": "ta_latn",
+      "means": "chg.utilities_electricity_water_telecom.water_tanker_trip"
+    },
+    {
+      "term": "cable wala",
+      "lang": "hi_latn",
+      "means": "chg.utilities_electricity_water_telecom.lco_share"
+    },
+    {
+      "term": "balance dalna",
+      "lang": "hi_latn",
+      "means": "chg.utilities_electricity_water_telecom.recharge_commission"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "consumer no + meter no + units",
+      "previous reading / present reading",
+      "sanctioned load kW",
+      "contract demand kVA",
+      "FAC / FPPCA / PPAC",
+      "electricity duty",
+      "tariff category LT/HT",
+      "NCF",
+      "postpaid bill",
+      "SCM",
+      "ToD"
+    ],
+    "medium": [
+      "arrears",
+      "due date",
+      "meter rent",
+      "prompt payment rebate",
+      "subsidy",
+      "data usage",
+      "rental",
+      "bill cycle"
+    ],
+    "weak": [
+      "units",
+      "consumption",
+      "charges"
+    ],
+    "hsn_prefixes": [
+      "2716",
+      "9969",
+      "996912",
+      "9984",
+      "998413",
+      "998422",
+      "998466",
+      "2711",
+      "2201"
+    ],
+    "units": [
+      "unit.kwh",
+      "unit.kw",
+      "unit.kva",
+      "unit.scm",
+      "unit.kilolitre",
+      "unit.month",
+      "unit.trip",
+      "unit.litre"
+    ],
+    "negative": [
+      "solar panel sale invoice (see solar vertical)",
+      "electrical goods HSN 85",
+      "diesel litres at pump (see petroleum)",
+      "per kg",
+      "room night"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.utilities_electricity_water_telecom.units_from_reading",
+      "check": "units = (CR - PR) * MF (±1 kWh) unless bill_basis ≠ actual",
+      "severity": "error"
+    },
+    {
+      "id": "rule.utilities_electricity_water_telecom.slab_sum",
+      "check": "Σ slab units = total units; Σ slab amounts = energy charge (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.utilities_electricity_water_telecom.tod_sum",
+      "check": "Σ ToD zone units = total units (±1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.utilities_electricity_water_telecom.billing_demand",
+      "check": "billing demand ≥ min_pct × contract demand and ≥ recorded MD (where rule applies)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.utilities_electricity_water_telecom.no_gst_on_energy",
+      "check": "no GST on energy/fixed/demand/FAC/duty lines",
+      "severity": "error"
+    },
+    {
+      "id": "rule.utilities_electricity_water_telecom.ed_base",
+      "check": "electricity duty = state rate × defined base (±₹1)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.utilities_electricity_water_telecom.pf_range",
+      "check": "0 < PF ≤ 1; kVAh ≥ kWh",
+      "severity": "error"
+    },
+    {
+      "id": "rule.utilities_electricity_water_telecom.telecom_gst",
+      "check": "telecom/DTH taxable lines × 18% = GST (±₹1); IGST if billing state ≠ supplier state",
+      "severity": "error"
+    },
+    {
+      "id": "rule.utilities_electricity_water_telecom.png_no_gst_on_gas",
+      "check": "PNG gas value carries VAT not GST",
+      "severity": "error"
+    },
+    {
+      "id": "rule.utilities_electricity_water_telecom.submeter_rate",
+      "check": "sub-meter rate ≤ effective DISCOM rate for pure-agent treatment; higher ⇒ taxable/flag",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.utilities_electricity_water_telecom.payable_math",
+      "check": "current bill + arrears + LPS - subsidy - rebates ± adjustments = amount payable (±₹1, or ±₹10 where rounded to tens)",
+      "severity": "error"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "MSEDCL LT-I residential, Pune — 250 units telescopic slabs (illustrative rates)",
+      "scale": "scale.large",
+      "state": "state.MH",
+      "header": {
+        "document": "doc.utility_bill",
+        "consumer_no": "170012345678",
+        "tariff_category": "LT_domestic (LT-I)",
+        "phase": "1ph_230V",
+        "sanctioned_load_kw": 3,
+        "bill_month": "Nov-2026",
+        "previous_reading": 18420,
+        "current_reading": 18670,
+        "MF": 1,
+        "bill_basis": "actual"
+      },
+      "lines": [
+        {
+          "slab": "1-100",
+          "units": 100,
+          "rate": 4.71,
+          "amount": 471.0
+        },
+        {
+          "slab": "101-300",
+          "units": 150,
+          "rate": 10.29,
+          "amount": 1543.5
+        },
+        {
+          "desc": "Fixed charge",
+          "amount": 130
+        },
+        {
+          "desc": "Wheeling charge 250 × 1.17",
+          "amount": 292.5
+        },
+        {
+          "desc": "FAC 250 × 0.25",
+          "amount": 62.5
+        },
+        {
+          "desc": "Electricity duty 16% on (EC+FC+wheeling+FAC)",
+          "amount": 399.92
+        },
+        {
+          "desc": "Tax on sale 250 × 0.2604",
+          "amount": 65.1
+        }
+      ],
+      "totals": {
+        "energy_charge": 2014.5,
+        "subtotal_before_duty": 2499.5,
+        "current_bill": 2964.52,
+        "rounded_bill": 2965.0,
+        "if_paid_by_rebate_date_prompt_discount_1pct": 25.0,
+        "gst": 0
+      },
+      "notes": "All rates illustrative — verify current MERC order and ED/TOSE rates. Electricity exempt from GST."
+    },
+    {
+      "title": "BSES domestic, Delhi — 180 units, full state subsidy (zero bill) (illustrative rates)",
+      "scale": "scale.large",
+      "state": "state.DL",
+      "header": {
+        "document": "doc.utility_bill",
+        "consumer_no": "CA 15xxxxxxx",
+        "tariff_category": "LT_domestic",
+        "sanctioned_load_kw": 3,
+        "bill_month": "Oct-2026"
+      },
+      "lines": [
+        {
+          "desc": "Energy 0-200 @ ₹3.00",
+          "units": 180,
+          "amount": 540.0
+        },
+        {
+          "desc": "Fixed charge (3 kW, illustrative)",
+          "amount": 90
+        },
+        {
+          "desc": "PPAC 8% (illustrative)",
+          "amount": 50.4
+        },
+        {
+          "desc": "Pension trust surcharge 3.8%",
+          "amount": 23.94
+        },
+        {
+          "desc": "Electricity tax 5%",
+          "amount": 31.5
+        },
+        {
+          "desc": "GNCTD subsidy",
+          "amount": -735.84
+        }
+      ],
+      "totals": {
+        "current_bill": 735.84,
+        "subsidy": 735.84,
+        "amount_payable": 0
+      },
+      "notes": "Zero bill because consumption ≤ 200 units (scheme continuation — verify). At 201+ units only partial subsidy applies."
+    },
+    {
+      "title": "HT-I industrial 11 kV, Coimbatore — billing demand, ToD, PF incentive, electricity tax (illustrative)",
+      "scale": "scale.medium",
+      "state": "state.TN",
+      "header": {
+        "document": "doc.utility_bill",
+        "consumer_no": "HT-0xxx",
+        "tariff_category": "HT_industrial",
+        "phase": "11kV",
+        "contract_demand_kva": 500,
+        "recorded_md_kva": 430,
+        "billing_demand_rule": "max(RMD, 90% of CD)",
+        "power_factor": 0.98
+      },
+      "lines": [
+        {
+          "desc": "Demand charge 450 kVA × ₹600",
+          "amount": 270000.0
+        },
+        {
+          "desc": "Energy normal 120,000 kWh × 7.50",
+          "amount": 900000.0
+        },
+        {
+          "desc": "Energy peak 40,000 kWh × 9.375 (+25%)",
+          "amount": 375000.0
+        },
+        {
+          "desc": "Energy off-peak 20,000 kWh × 7.125 (-5%)",
+          "amount": 142500.0
+        },
+        {
+          "desc": "PF incentive 0.5% per 0.01 above 0.95 (3 steps)",
+          "amount": -21262.5
+        },
+        {
+          "desc": "Electricity tax 5% on energy charges",
+          "amount": 70875.0
+        }
+      ],
+      "totals": {
+        "billing_demand_kva": 450.0,
+        "energy_charges": 1417500.0,
+        "total": 1737112.5,
+        "gst": 0
+      },
+      "notes": "All tariff numbers, PF rule and ET base are illustrative — verify TNERC tariff order and TN Electricity (Taxation on Consumption) Act."
+    },
+    {
+      "title": "Mobile postpaid bill, Bengaluru billing address — 18% GST",
+      "scale": "scale.enterprise_listed",
+      "state": "state.KA",
+      "header": {
+        "document": "doc.tax_invoice",
+        "variant": "postpaid bill cum tax invoice",
+        "relationship_no": "1-xxxxxxx",
+        "bill_cycle": "2026-11-05 to 2026-12-04",
+        "billing_address_state": "29-Karnataka"
+      },
+      "lines": [
+        {
+          "desc": "Plan rental 599",
+          "sac": "998413",
+          "amount": 599.0
+        },
+        {
+          "desc": "Family add-on (1)",
+          "sac": "998413",
+          "amount": 150.0
+        },
+        {
+          "desc": "Data add-on 10GB",
+          "sac": "998413",
+          "amount": 101.0
+        },
+        {
+          "desc": "ISD usage",
+          "sac": "998413",
+          "amount": 45.6
+        },
+        {
+          "desc": "Caller tune VAS",
+          "sac": "998413",
+          "amount": 49.0
+        }
+      ],
+      "totals": {
+        "taxable": 944.6,
+        "cgst_9": 85.02,
+        "sgst_9": 85.01,
+        "total": 1114.63,
+        "previous_balance": 0,
+        "amount_due": 1114.63
+      },
+      "notes": "POS = billing address (s.12(11)). Not rounded (telco practice varies)."
+    },
+    {
+      "title": "Local cable operator, Howrah — monthly cash collection (nano)",
+      "scale": "scale.nano",
+      "state": "state.WB",
+      "header": {
+        "document": "doc.cash_receipt",
+        "variant": "LCO receipt book; DPO invoice generated in MSO system",
+        "subscriber_id": "VC 0123xxxx",
+        "lco_registered_gst": false
+      },
+      "lines": [
+        {
+          "desc": "NCF (up to 200 SD channels)",
+          "sac": "998466",
+          "amount": 130
+        },
+        {
+          "desc": "Broadcaster bouquet (MRP)",
+          "sac": "998466",
+          "amount": 160
+        }
+      ],
+      "totals": {
+        "mrp_total": 290,
+        "gst_18_charged_by_DPO": 52.2,
+        "collected_cash": 342.2,
+        "rounded_collected": 342.0
+      },
+      "notes": "NCF amount illustrative (TRAI caps — verify). LCO keeps its share per interconnect agreement; LCO below threshold, unregistered."
+    },
+    {
+      "title": "Private water tanker, Whitefield Bengaluru — 2 × 6,000 L (nano, cash)",
+      "scale": "scale.nano",
+      "state": "state.KA",
+      "header": {
+        "document": "none",
+        "registered": false,
+        "payment": "cash/UPI"
+      },
+      "lines": [
+        {
+          "desc": "6,000 L tanker within 5 km",
+          "trips": 2,
+          "rate_per_trip": 1200,
+          "amount": 2400
+        }
+      ],
+      "totals": {
+        "total": 2400,
+        "gst": 0
+      },
+      "notes": "City price cap for tankers announced in 2024 (verify). Water exempt."
+    }
+  ],
+  "edge_cases": [
+    "Average/provisional bill followed by actual: next bill shows 'adjustment units' or credit — don't double count.",
+    "Bi-monthly billing (TN, KL): slab limits apply per 2 months; free 100 units in TN are per bi-monthly bill.",
+    "Delhi consumer at 201 units loses full subsidy (cliff) — validate subsidy rule, not proportional.",
+    "Meter replaced mid-cycle: two meter reading sets on one bill (old meter final + new meter initial).",
+    "Net-metered consumer with export > import: zero energy charge but fixed charge + duty on fixed still billed.",
+    "Sub-meter recovery by PG/landlord at ₹10/unit vs DISCOM ₹7: markup makes it consideration for rent → GST on rent (if rent taxable) — flag.",
+    "DG power in malls billed per unit at cost-plus: taxable? (supply of electricity by non-DISCOM — exempt goods 2716) — verify.",
+    "Postpaid mobile with billing address in Karnataka but user in Maharashtra: KA GST (billing address rule).",
+    "Prepaid recharge bought online with no location: POS = address of recipient on records (s.12(11)(d)) — verify.",
+    "LCO unregistered collecting GST-inclusive MRP: the DPO's invoice carries the GST; LCO isn't charging GST itself.",
+    "Water tanker by private operator charging 'transport' separately at 18%: likely composite with exempt water — verify.",
+    "Telecom bill with device EMI: device instalment taxed as goods 18% each month or at sale (verify contract).",
+    "HT consumer with captive solar under open access: CSS/AS lines; ED on captive consumption varies by state."
+  ],
+  "related_verticals": [
+    "vert.solar_renewable_energy",
+    "vert.petroleum_fuel_gas",
+    "vert.rent_leasing_property",
+    "vert.government_supply_b2g",
+    "vert.it_software_saas",
+    "vert.advertising_media_events"
+  ],
+  "sources_to_verify": [
+    "Notification 2/2017-CT(R) (2716) & 12/2017-CT(R) entry 25",
+    "CBIC Circular 34/8/2018-GST; Gujarat HC Torrent Power judgment on ancillary services",
+    "CBIC Circular 178/10/2022-GST; Circular 206/18/2023-GST",
+    "Current SERC tariff orders (MERC, DERC, KERC, TNERC, RERC, UPERC, GERC, WBERC, KSERC, MPERC, PSERC, TGERC, APERC, HERC, BERC, JSERC)",
+    "State Electricity Duty Acts and current rates",
+    "State free-electricity scheme notifications",
+    "Electricity (Rights of Consumers) Rules 2020 and 2023 amendment (ToD)",
+    "TRAI NTO and 2022/2024 amendments (NCF)",
+    "IGST Act s.12(11)",
+    "State VAT on natural gas"
+  ]
+}
