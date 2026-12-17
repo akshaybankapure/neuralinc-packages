@@ -1,0 +1,6352 @@
+{
+  "id": "vert.cosmetics_personal_care",
+  "name": "Cosmetics, personal care, fragrance and ayurvedic toiletries",
+  "sector": "mixed",
+  "summary": "Manufacture, import, distribution and retail of personal care (soap, shampoo, hair oil, toothpaste, talc), colour cosmetics and skin care, perfumes/deodorants, traditional attar, ayurvedic/herbal products, salon professional products and nil-rated traditional items (bindi, sindoor, kumkum, alta). Billing is MRP-driven: consumers pay tax-inclusive MRP-or-less; trade invoices run on PTR/PTS derived from MRP less channel margins, with heavy schemes, free goods, testers, expiry returns and claims. After GST 2.0 the vertical has a split rate structure — mass personal care at 5%, cosmetics/perfumes at 18%, ayurvedic medicaments 5%, traditional items nil — so mixed-rate bills are the norm.",
+  "subsegments": [
+    {
+      "id": "vert.cosmetics_personal_care.mass_personal_care",
+      "name": "Mass personal care (soap, shampoo, hair oil, toothpaste, talc)",
+      "notes": "Highest-volume FMCG lines; mostly 5% after GST 2.0.",
+      "billing_specifics": [
+        "MRP-inclusive at retail; PTR at distributor; case-based billing (12/24/48/144 per case)",
+        "Sachets sold in strips (\"lad\") of 10-16 at Re 1/Rs 2 MRP",
+        "Heavy on-invoice TPR and 12+1 free goods; QPS credit notes monthly",
+        "GST 2.0 price-protection credit notes on stock held on 22 Sep 2025"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.colour_cosmetics_skincare",
+      "name": "Colour cosmetics & skin care",
+      "notes": "Lipstick, kajal pencil, foundation, nail polish, creams, sunscreen, serums — 18%.",
+      "billing_specifics": [
+        "Shade-level SKUs (shade no. on line)",
+        "Testers on delivery challan at zero value",
+        "BA-driven counters: BA code on POS bill",
+        "Higher retailer margins 20-35%"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.fragrance_deo",
+      "name": "Perfumes, deodorants, body sprays",
+      "notes": "3303/3307 at 18%; glass breakage and leakage claims frequent.",
+      "billing_specifics": [
+        "Gift sets at highest component rate",
+        "Engraving / gift wrap add-ons",
+        "Luxury imported EDPs carry importer sticker (MRP, importer, COO)"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.attar_traditional_perfumery",
+      "name": "Attar / ittar & traditional perfumery",
+      "notes": "Kannauj (GI), Lucknow, Hyderabad, Ajmer, Delhi; deg-bhapka distillation; sold per tola/10 ml/kg.",
+      "billing_specifics": [
+        "Rate per tola (~11.66 ml) or per 10 ml; wholesale per kg",
+        "Bottle (shishi) and filling charge added",
+        "Mostly kacha slips at retail; wholesalers in Kannauj issue tax invoices for inter-state supplies",
+        "GST rate of natural attar to be verified (3301)"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.ayurvedic_herbal",
+      "name": "Ayurvedic / herbal / natural personal care",
+      "notes": "Split between drug-licensed ayurvedic medicaments (3004, 5%) and herbal cosmetics (33xx).",
+      "billing_specifics": [
+        "Drug licence no. on wholesale invoices of ayurvedic medicines",
+        "Same shop sells 5% medicaments and 18% cosmetics",
+        "Kerala Ayurveda brands distribute through vaidyasalas and own outlets"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.salon_professional",
+      "name": "Salon professional products",
+      "notes": "Back-bar bulk packs, hair colour, developers, keratin kits, waxes, facial kits.",
+      "billing_specifics": [
+        "No MRP on professional packs (\"not for retail sale\")",
+        "Professional discount 20-40%",
+        "Free tubes on colour (10+1)",
+        "Salon customer pays 5% without ITC — GST on purchases is a cost"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.cosmetic_general_store",
+      "name": "Cosmetic & general / fancy stores, manihari shops",
+      "notes": "The one-counter shop: cosmetics, bangles, bindi, hair accessories, imitation jewellery.",
+      "billing_specifics": [
+        "Often unregistered or composition",
+        "Kacha parchi with round-down",
+        "Nil-rated bindi/sindoor/kumkum mixed with 5%/18% items",
+        "Imitation jewellery lines at 3% (7117) on the same bill if registered (verify)"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.beauty_specialty_retail",
+      "name": "Beauty specialty chains, department-store counters, pharmacies",
+      "notes": "Omni-channel chains, shop-in-shop counters, pharmacy beauty aisles.",
+      "billing_specifics": [
+        "POS with loyalty points and membership fee",
+        "SIS counter rental / margin billing to brands",
+        "Listing fees, co-op ads, BA support invoices raised to brands at 18%"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.d2c_ecommerce",
+      "name": "D2C brands and marketplace sellers",
+      "notes": "Own website + marketplaces; contract-manufactured.",
+      "billing_specifics": [
+        "Invoice generated per order by marketplace/OMS",
+        "GST TCS 0.5% and TDS 194O 0.1% on settlements",
+        "COD/shipping fees; returns as credit notes"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.contract_manufacturing",
+      "name": "Contract / loan-licence manufacturing",
+      "notes": "Baddi (HP), Haridwar/Roorkee (UK), Daman & Vapi, Navi Mumbai/Taloja, Ahmedabad, Hyderabad, Chennai.",
+      "billing_specifics": [
+        "Conversion charges per unit/kg (job work) or outright sale of finished goods",
+        "Free-issue packaging from brand on job work challan",
+        "CoA (test certificate) with each batch",
+        "Formulation/stability fees at 18%"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.mens_grooming_shaving",
+      "name": "Men's grooming & shaving",
+      "notes": "Shaving cream/foam, after-shave, razors and blades, beard oils.",
+      "billing_specifics": [
+        "Shaving cream/after-shave rate after GST 2.0 to be verified (5% believed)",
+        "Razors/blades (8212) rate verify",
+        "Trimmers are electronics (8510) — different vertical"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.baby_feminine_hygiene",
+      "name": "Baby care and feminine hygiene",
+      "notes": "Baby powder, oil, lotion, diapers; sanitary napkins.",
+      "billing_specifics": [
+        "Sanitary napkins nil-rated (verify continuing)",
+        "Diapers rate after GST 2.0 verify (5% believed)",
+        "Baby talc 5% with talc entry (verify)"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.hotel_amenities_institutional",
+      "name": "Hotel/airline amenities and institutional packs",
+      "notes": "Custom-branded mini toiletries, dental kits, soap bars in bulk without MRP.",
+      "billing_specifics": [
+        "Per-piece rate exclusive of GST; MRP not printed (institutional)",
+        "Plate/cylinder/mould charges",
+        "Supplied against PO with delivery schedule"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.wholesale_markets",
+      "name": "Wholesale cosmetic markets",
+      "notes": "Sadar Bazar & Chandni Chowk (Delhi), Crawford Market/Bhuleshwar (Mumbai), Burrabazar (Kolkata), Begum Bazar (Hyderabad), Parrys (Chennai), Chickpet/Avenue Road (Bengaluru), Siyaganj (Indore), Fancy Bazar (Guwahati).",
+      "billing_specifics": [
+        "Per dozen / gross / peti pricing",
+        "Mix of pakka invoices and kacha slips",
+        "Kasar round-down on cash",
+        "Credit (dhara) 7-30 days for known retailers"
+      ]
+    },
+    {
+      "id": "vert.cosmetics_personal_care.imported_luxury",
+      "name": "Imported and luxury cosmetics",
+      "notes": "Importers / brand subsidiaries; CDSCO import registration.",
+      "billing_specifics": [
+        "Landed cost includes BCD + SWS; IGST on import credited",
+        "Importer sticker with MRP and registration no.",
+        "Duty-free/travel retail outside normal domestic billing"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.manufacturer",
+    "role.brand_owner",
+    "role.contract_manufacturer",
+    "role.job_worker",
+    "role.importer",
+    "role.c_and_f_agent",
+    "role.super_stockist",
+    "role.distributor",
+    "role.sub_distributor",
+    "role.wholesaler",
+    "role.retailer",
+    "role.franchisee",
+    "role.franchisor",
+    "role.ecommerce_seller",
+    "role.d2c_brand",
+    "role.institutional_supplier",
+    "role.service_provider"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.general_trade",
+    "chan.modern_trade",
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.marketplace",
+    "chan.quick_commerce",
+    "chan.d2c_website",
+    "chan.social_commerce",
+    "chan.door_to_door",
+    "chan.van_sales",
+    "chan.csd_canteen",
+    "chan.institutional",
+    "chan.horeca",
+    "chan.dealer_network",
+    "chan.exhibition_fair",
+    "chan.branch_transfer",
+    "chan.import",
+    "chan.export"
+  ],
+  "hsn_sac": [
+    {
+      "code": "3305 10",
+      "description": "Shampoos",
+      "gst_rate_pct": 5,
+      "notes": "Moved 18% -> 5% under GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3305 90 11",
+      "description": "Hair oil",
+      "gst_rate_pct": 5,
+      "notes": "Moved 18% -> 5% under GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3305 90",
+      "description": "Other hair preparations (hair dye/colour, gels, creams, conditioners, developers)",
+      "gst_rate_pct": 18,
+      "notes": "Only hair oil and shampoo named in the 5% entry as understood — verify hair colour and conditioner.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3401 11",
+      "description": "Toilet soap (bars, cakes)",
+      "gst_rate_pct": 5,
+      "notes": "Moved 18% -> 5%; laundry/industrial soap different.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3401 30",
+      "description": "Liquid soap / body wash / face wash (organic surface-active products for washing the skin)",
+      "gst_rate_pct": 18,
+      "notes": "Not clearly covered by the toilet-soap cut — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3306 10",
+      "description": "Dentifrices (toothpaste, tooth powder)",
+      "gst_rate_pct": 5,
+      "notes": "Moved to 5% under GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3306 20",
+      "description": "Dental floss",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "9603 21",
+      "description": "Toothbrushes",
+      "gst_rate_pct": 5,
+      "notes": "Moved to 5% under GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3304 91",
+      "description": "Powders (talcum powder, face powder)",
+      "gst_rate_pct": 5,
+      "notes": "Talcum/face powder believed moved to 5% — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3304 10/20/30/99",
+      "description": "Lip make-up, eye make-up, manicure/pedicure, creams, lotions, sunscreen, other beauty preparations",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3304",
+      "description": "Kajal (other than kajal pencil sticks), kumkum, bindi, sindur, alta",
+      "gst_rate_pct": 0,
+      "notes": "Nil-rated under exemption notification (verify continued after GST 2.0).",
+      "confidence": "verify"
+    },
+    {
+      "code": "3303",
+      "description": "Perfumes and toilet waters (EDP, EDT, body mist with alcohol)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3307 10",
+      "description": "Pre-shave, shaving and after-shave preparations",
+      "gst_rate_pct": 5,
+      "notes": "Believed moved to 5% under GST 2.0 — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "3307 20",
+      "description": "Personal deodorants and antiperspirants",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3307 41",
+      "description": "Agarbatti, dhoop and other odoriferous preparations by burning",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "3307 49 / 3307 90",
+      "description": "Room fresheners, depilatories, other",
+      "gst_rate_pct": 18,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "3301",
+      "description": "Essential oils, attar / ittar (resinoids, concentrates)",
+      "gst_rate_pct": 18,
+      "notes": "Natural attar rate after GST 2.0 not confirmed — verify (some say 5%).",
+      "confidence": "verify"
+    },
+    {
+      "code": "3302",
+      "description": "Mixtures of odoriferous substances (fragrance compounds used by perfumers/manufacturers)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3004 90 11 / 3003",
+      "description": "Ayurvedic, unani, siddha, homoeopathic medicaments (incl. medicated taila, toothpowder under drug licence)",
+      "gst_rate_pct": 5,
+      "notes": "Medicaments 12% -> 5% under GST 2.0 — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1404 90 50 / 3305",
+      "description": "Henna (mehendi) powder / mehendi cones",
+      "gst_rate_pct": 5,
+      "notes": "Classification and rate verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1513 11",
+      "description": "Coconut oil in small packs (edible classification)",
+      "gst_rate_pct": 5,
+      "notes": "SC/CESTAT classification litigation vs hair oil 3305 — rate-neutral after GST 2.0 (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "9619",
+      "description": "Sanitary napkins, tampons, menstrual cups / baby diapers",
+      "gst_rate_pct": 0,
+      "notes": "Sanitary napkins nil; diapers 5% after GST 2.0 (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "9615",
+      "description": "Combs, hair pins, hair clips, curling pins",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "9616 10/20",
+      "description": "Scent sprays, powder puffs and pads",
+      "gst_rate_pct": 18,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "8212",
+      "description": "Razors and razor blades",
+      "gst_rate_pct": 18,
+      "notes": "verify any GST 2.0 change",
+      "confidence": "verify"
+    },
+    {
+      "code": "3808 94",
+      "description": "Hand sanitisers (alcohol-based disinfectant)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3005",
+      "description": "Cotton wool, buds (wadding)",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "7117",
+      "description": "Imitation jewellery sold in cosmetic shops",
+      "gst_rate_pct": 3,
+      "notes": "Belongs to vert.jewellery_bullion — rate verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "9988",
+      "description": "Job work / loan-licence conversion for cosmetics",
+      "gst_rate_pct": 5,
+      "notes": "Residual job-work rate after GST 2.0 — verify (18% if principal unregistered).",
+      "confidence": "verify"
+    },
+    {
+      "code": "9997 (9992/999721)",
+      "description": "Beauty/make-up services by stores/salons",
+      "gst_rate_pct": 5,
+      "notes": "5% without ITC (GST 2.0) — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "998397 / 9983",
+      "description": "Display, promotion, listing, BA support, formulation services invoiced to brands",
+      "gst_rate_pct": 18,
+      "notes": "SAC verify.",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.mrp_based",
+    "bm.per_piece",
+    "bm.weight_based",
+    "bm.volume_based",
+    "bm.package",
+    "bm.job_work_conversion",
+    "bm.consignment_sale",
+    "bm.free_of_cost",
+    "bm.commission"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.cosmetics_personal_care.bill_kind",
+      "name": "Bill kind",
+      "type": "enum",
+      "enum": [
+        "tax_invoice",
+        "bill_of_supply",
+        "cash_memo",
+        "kacha_estimate",
+        "delivery_challan_tester",
+        "credit_note_expiry"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "bill type",
+          "invoice type",
+          "memo"
+        ],
+        "hi_latn": [
+          "pakka bill",
+          "kacha bill",
+          "parchi",
+          "chitthi"
+        ],
+        "gu_latn": [
+          "bill",
+          "chitthi"
+        ],
+        "bn_latn": [
+          "cash memo",
+          "rashid"
+        ]
+      },
+      "validation": "bill_of_supply only for composition/unregistered or all-nil lines; kacha_estimate carries no GSTIN/tax",
+      "examples": [
+        "tax_invoice",
+        "kacha_estimate"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.price_basis",
+      "name": "Price basis (MRP-inclusive or tax-exclusive)",
+      "type": "enum",
+      "enum": [
+        "mrp_inclusive",
+        "tax_exclusive"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "incl. of taxes",
+          "rates exclusive of GST",
+          "price basis"
+        ]
+      },
+      "validation": "retail B2C -> mrp_inclusive; distributor B2B -> tax_exclusive (PTR)",
+      "examples": [
+        "mrp_inclusive"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.channel_class",
+      "name": "Channel / outlet class",
+      "type": "enum",
+      "enum": [
+        "cosmetic_general_store",
+        "chemist",
+        "kirana",
+        "salon_professional",
+        "modern_trade",
+        "beauty_specialty_chain",
+        "department_store_counter",
+        "ecommerce",
+        "canteen_csd",
+        "institutional_hotel",
+        "wholesale_market"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "outlet type",
+          "channel",
+          "class of trade"
+        ],
+        "hi_latn": [
+          "dukaan type"
+        ]
+      },
+      "examples": [
+        "salon_professional",
+        "cosmetic_general_store"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.distributor_code",
+      "name": "Distributor / stockist code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "dist code",
+          "DB code",
+          "stockist code",
+          "party code"
+        ],
+        "hi_latn": [
+          "party code"
+        ]
+      },
+      "examples": [
+        "DB-GJ-AHM-0412"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.retailer_code",
+      "name": "Retailer outlet code (DMS)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "outlet code",
+          "retailer code",
+          "RC",
+          "outlet id"
+        ],
+        "hi_latn": [
+          "dukaan code"
+        ]
+      },
+      "examples": [
+        "R-104553"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.beat_route",
+      "name": "Beat / route",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "beat",
+          "route",
+          "market",
+          "day beat"
+        ],
+        "hi_latn": [
+          "beat",
+          "line",
+          "route"
+        ],
+        "gu_latn": [
+          "line"
+        ]
+      },
+      "examples": [
+        "Mon - Maninagar beat"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.salesman",
+      "name": "Salesman / DSR name or code",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "salesman",
+          "DSR",
+          "SR",
+          "order taken by",
+          "ISR"
+        ],
+        "hi_latn": [
+          "salesman",
+          "order wala"
+        ]
+      },
+      "examples": [
+        "DSR-07 Ramesh"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.beauty_advisor_code",
+      "name": "Beauty advisor / promoter code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "BA code",
+          "BA name",
+          "promoter",
+          "sold by",
+          "advisor ID"
+        ],
+        "hi_latn": [
+          "BA"
+        ]
+      },
+      "validation": "used for BA incentive; not a tax field",
+      "examples": [
+        "BA-LKO-018"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.scheme_period",
+      "name": "Scheme period / scheme circular ref",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "scheme period",
+          "scheme no",
+          "TPR period",
+          "circular no"
+        ],
+        "hi_latn": [
+          "scheme mahina"
+        ]
+      },
+      "examples": [
+        "TPR-OCT-26 (01-31 Oct 2026)"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.price_list_version",
+      "name": "Price list / MRP effective date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "price list",
+          "PL date",
+          "MRP w.e.f.",
+          "rate w.e.f."
+        ],
+        "hi_latn": [
+          "naya rate kab se"
+        ]
+      },
+      "validation": "invoice date >= price list date; flag lines using pre-22-Sep-2025 MRPs on 5% items after transition",
+      "examples": [
+        "2025-09-22"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.customer_mobile",
+      "name": "Customer mobile / loyalty ID",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mobile",
+          "loyalty no",
+          "member id",
+          "cust ph"
+        ],
+        "hi_latn": [
+          "mobile number"
+        ]
+      },
+      "validation": "10 digits; never infer PAN from it",
+      "examples": [
+        "98XXXXXX21"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.drug_licence_no",
+      "name": "Drug / AYUSH licence number (if ayurvedic medicaments sold)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DL no",
+          "drug licence",
+          "Ayush lic no",
+          "Form 20/21"
+        ],
+        "hi_latn": [
+          "DL number"
+        ]
+      },
+      "validation": "required on wholesale invoices of drugs; ayurvedic retail exemptions vary — verify",
+      "examples": [
+        "KL-KKD-123456 (illustrative)"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.cosmetic_licence_no",
+      "name": "Cosmetic manufacturing / import registration no.",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mfg lic no",
+          "M.L. No.",
+          "Mfg. Lic.",
+          "import reg no",
+          "CDSCO reg"
+        ],
+        "hi_latn": [
+          "license number"
+        ]
+      },
+      "validation": "printed on label (M.L. No.) and on manufacturer invoices/CoA; import registration no. on imported packs",
+      "examples": [
+        "M.L. No. COS/HP/2023/1234 (illustrative)"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.credit_days",
+      "name": "Credit days / due date",
+      "type": "number",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "credit",
+          "due date",
+          "payment terms",
+          "days"
+        ],
+        "hi_latn": [
+          "udhaar din",
+          "dhara",
+          "mudat"
+        ],
+        "gu_latn": [
+          "mudat",
+          "dhara"
+        ],
+        "bn_latn": [
+          "dhar"
+        ]
+      },
+      "examples": [
+        7,
+        21,
+        30
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.ecommerce_order_id",
+      "name": "Marketplace order ID",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "order id",
+          "sub order no",
+          "AWB"
+        ]
+      },
+      "examples": [
+        "NYK-2611-88221934 (illustrative)"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.store_counter_code",
+      "name": "Store / POS counter code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "store code",
+          "till no",
+          "POS",
+          "counter"
+        ]
+      },
+      "examples": [
+        "ST0231/POS02"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.irn_ack",
+      "name": "IRN and acknowledgement no.",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IRN",
+          "Ack No",
+          "e-invoice",
+          "QR"
+        ]
+      },
+      "validation": "mandatory B2B when AATO > Rs 5 cr",
+      "examples": [
+        "IRN 64-char hash; Ack 1126..."
+      ]
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.cosmetics_personal_care.sku_code",
+      "name": "SKU / item code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "item code",
+          "SKU",
+          "material code",
+          "product code",
+          "article"
+        ],
+        "hi_latn": [
+          "code"
+        ]
+      },
+      "examples": [
+        "HSH180",
+        "8901030xxxxxx"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.ean_barcode",
+      "name": "EAN / barcode",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EAN",
+          "barcode",
+          "GTIN",
+          "UPC"
+        ]
+      },
+      "validation": "EAN-13 check digit; Indian GS1 prefix 890",
+      "examples": [
+        "8901030812345"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.product_name",
+      "name": "Product description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "description",
+          "item",
+          "particulars",
+          "product"
+        ],
+        "hi_latn": [
+          "saman",
+          "maal ka naam",
+          "vivaran"
+        ],
+        "gu_latn": [
+          "vigat"
+        ],
+        "mr_latn": [
+          "tapshil"
+        ],
+        "bn_latn": [
+          "bibaran"
+        ],
+        "ta_latn": [
+          "vivaram"
+        ]
+      },
+      "examples": [
+        "Anti-dandruff shampoo 180 ml"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.brand",
+      "name": "Brand",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "brand",
+          "make",
+          "company"
+        ],
+        "hi_latn": [
+          "company",
+          "kampani"
+        ]
+      },
+      "examples": [
+        "(any FMCG brand)"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.product_category",
+      "name": "Product category",
+      "type": "enum",
+      "enum": [
+        "hair_care",
+        "skin_care",
+        "oral_care",
+        "bath_soap",
+        "colour_cosmetics",
+        "fragrance_deo",
+        "attar_traditional",
+        "mens_grooming",
+        "baby_care",
+        "ayurvedic_herbal",
+        "salon_professional",
+        "feminine_hygiene",
+        "tools_accessories",
+        "traditional_nil_rated"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "category",
+          "division",
+          "segment"
+        ]
+      },
+      "validation": "drives expected GST rate",
+      "examples": [
+        "hair_care"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.regulatory_class",
+      "name": "Regulatory class",
+      "type": "enum",
+      "enum": [
+        "cosmetic",
+        "ayurvedic_siddha_unani_drug",
+        "homoeopathic_drug",
+        "allopathic_drug_otc",
+        "medical_device",
+        "general_goods"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "class",
+          "cosmetic/drug"
+        ]
+      },
+      "validation": "ayurvedic/homoeopathic drug -> 3003/3004 at 5% and needs drug licence; cosmetic -> 33xx",
+      "examples": [
+        "cosmetic"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.shade_variant",
+      "name": "Shade / fragrance / variant",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "shade",
+          "colour",
+          "variant",
+          "fragrance",
+          "shade no"
+        ],
+        "hi_latn": [
+          "rang",
+          "khushboo"
+        ],
+        "ta_latn": [
+          "niram"
+        ]
+      },
+      "examples": [
+        "Shade 102 Nude Rose"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.pack_size",
+      "name": "Net quantity / pack size",
+      "type": "quantity",
+      "unit": "unit.millilitre",
+      "required": true,
+      "aliases": {
+        "en": [
+          "size",
+          "net qty",
+          "ml",
+          "gm",
+          "pack"
+        ],
+        "hi_latn": [
+          "size",
+          "wazan",
+          "packing"
+        ],
+        "ta_latn": [
+          "alavu"
+        ]
+      },
+      "validation": "ml for liquids, g for solids; tola/10 ml for attar",
+      "examples": [
+        "180 ml",
+        "125 g",
+        "1 tola"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.unit_sale_price",
+      "name": "Unit sale price (per ml / per g)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "unit sale price",
+          "USP",
+          "price per ml",
+          "price per 100 g"
+        ]
+      },
+      "validation": "Legal Metrology label item: MRP / net quantity per standard unit (verify rule)",
+      "examples": [
+        "Rs 1.11/ml"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.hsn",
+      "name": "HSN code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "HSN/SAC",
+          "tariff"
+        ]
+      },
+      "validation": "4 digits if AATO <= Rs 5 cr, 6 digits above; 3305/3401/3306 -> 5%, 3303/3304/3307 -> 18% (subject to exceptions)",
+      "examples": [
+        "3305",
+        "330499"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.batch_no",
+      "name": "Batch / lot number",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "batch",
+          "B.No.",
+          "lot",
+          "batch no"
+        ],
+        "hi_latn": [
+          "batch"
+        ]
+      },
+      "validation": "mandatory on distributor invoices and expiry credit notes",
+      "examples": [
+        "B24K118"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.mfg_date",
+      "name": "Manufacturing date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mfg",
+          "MFD",
+          "mfg dt",
+          "packed on"
+        ],
+        "hi_latn": [
+          "banane ki tarikh"
+        ]
+      },
+      "examples": [
+        "2026-07"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.expiry_date",
+      "name": "Expiry / use-before date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "exp",
+          "expiry",
+          "use before",
+          "best before",
+          "BB"
+        ],
+        "hi_latn": [
+          "expiry",
+          "tarikh"
+        ]
+      },
+      "validation": "invoice date < expiry; near-expiry (<90 days) flag",
+      "examples": [
+        "2028-06"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.mrp",
+      "name": "MRP per unit",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "MRP",
+          "M.R.P.",
+          "max retail price",
+          "list price"
+        ],
+        "hi_latn": [
+          "mrp",
+          "printed rate",
+          "chhapa rate"
+        ],
+        "ta_latn": [
+          "adhigapatcha vilai"
+        ]
+      },
+      "validation": "selling price per unit <= MRP",
+      "examples": [
+        199,
+        649
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.revised_mrp",
+      "name": "Revised MRP (sticker)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "revised MRP",
+          "new MRP",
+          "sticker MRP"
+        ]
+      },
+      "validation": "revised_mrp < original mrp on GST-cut items",
+      "examples": [
+        175
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.qty",
+      "name": "Billed quantity (units)",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty",
+          "quantity",
+          "pcs",
+          "nos",
+          "units"
+        ],
+        "hi_latn": [
+          "nag",
+          "naga",
+          "adad",
+          "pis"
+        ],
+        "gu_latn": [
+          "nang"
+        ],
+        "mr_latn": [
+          "nag"
+        ],
+        "bn_latn": [
+          "piece",
+          "ta"
+        ],
+        "ta_latn": [
+          "ennam"
+        ],
+        "te_latn": [
+          "sankhya"
+        ]
+      },
+      "examples": [
+        24
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.units_per_case",
+      "name": "Units per case / carton",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "UPC",
+          "case size",
+          "pack config",
+          "cs/pcs",
+          "inner"
+        ],
+        "hi_latn": [
+          "peti mein nag"
+        ]
+      },
+      "validation": "qty_units = cases * units_per_case + loose",
+      "examples": [
+        12,
+        24,
+        48,
+        144
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.cases",
+      "name": "Cases / cartons",
+      "type": "quantity",
+      "unit": "unit.case",
+      "required": false,
+      "aliases": {
+        "en": [
+          "cases",
+          "cs",
+          "ctn",
+          "outer"
+        ],
+        "hi_latn": [
+          "peti",
+          "dabba"
+        ],
+        "ta_latn": [
+          "petti"
+        ]
+      },
+      "examples": [
+        2
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.free_qty",
+      "name": "Free quantity",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "free",
+          "FOC",
+          "sch qty",
+          "bonus qty"
+        ],
+        "hi_latn": [
+          "free",
+          "muft"
+        ]
+      },
+      "validation": "value 0; tax computed on billed qty only",
+      "examples": [
+        2
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.scheme_code",
+      "name": "Scheme code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "scheme",
+          "TPR code",
+          "promo code",
+          "sch code"
+        ]
+      },
+      "examples": [
+        "TPR-HO300-3P"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.rate",
+      "name": "Rate (PTR / taxable unit price)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "PTR",
+          "basic",
+          "unit price",
+          "net rate"
+        ],
+        "hi_latn": [
+          "rate",
+          "bhav",
+          "daam"
+        ],
+        "gu_latn": [
+          "bhav"
+        ],
+        "mr_latn": [
+          "dar"
+        ],
+        "bn_latn": [
+          "dar"
+        ],
+        "ta_latn": [
+          "vilai"
+        ],
+        "te_latn": [
+          "dhara"
+        ]
+      },
+      "validation": "B2B: rate <= mrp/(1+gst); B2C MRP-inclusive bills may show inclusive rate",
+      "examples": [
+        151.62
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.scheme_pct",
+      "name": "Scheme %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sch %",
+          "scheme %",
+          "TPR %"
+        ]
+      },
+      "validation": "0-15",
+      "examples": [
+        3
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.disc_pct",
+      "name": "Discount % (trade / counter)",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "disc %",
+          "TD %",
+          "discount %",
+          "less %"
+        ],
+        "hi_latn": [
+          "chhoot %",
+          "kam %"
+        ]
+      },
+      "validation": "0-60",
+      "examples": [
+        10
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.cd_pct",
+      "name": "Cash discount %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CD %",
+          "cash disc",
+          "prompt payment disc"
+        ],
+        "hi_latn": [
+          "nakad chhoot",
+          "CD"
+        ]
+      },
+      "validation": "0-4",
+      "examples": [
+        1
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.taxable_value",
+      "name": "Taxable value",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "taxable",
+          "taxable amt",
+          "assessable",
+          "net amount",
+          "value"
+        ],
+        "hi_latn": [
+          "kar yogya rashi"
+        ]
+      },
+      "validation": "= rate*qty - scheme - disc - cd (B2B) or net_incl/(1+r) (B2C), +/-0.50",
+      "examples": [
+        3456.78
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.gst_rate",
+      "name": "GST rate %",
+      "type": "percent",
+      "enum": [
+        "0",
+        "5",
+        "18"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "GST %",
+          "tax %",
+          "rate of tax"
+        ],
+        "hi_latn": [
+          "GST"
+        ]
+      },
+      "validation": "only 0/5/18 expected in this vertical; 3% would indicate imitation jewellery (7117) lines",
+      "examples": [
+        "5",
+        "18"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.cgst_amt",
+      "name": "CGST amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CGST"
+        ]
+      },
+      "validation": "= taxable * rate/2 (+/-0.01); equals SGST/UTGST",
+      "examples": [
+        86.42
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.sgst_amt",
+      "name": "SGST / UTGST amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SGST",
+          "UTGST"
+        ]
+      },
+      "examples": [
+        86.42
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.igst_amt",
+      "name": "IGST amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IGST"
+        ]
+      },
+      "validation": "inter-state only",
+      "examples": [
+        0
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.line_total",
+      "name": "Line total",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "total",
+          "net amt",
+          "value"
+        ],
+        "hi_latn": [
+          "rakam",
+          "kul"
+        ],
+        "gu_latn": [
+          "rakam"
+        ],
+        "bn_latn": [
+          "taka"
+        ],
+        "ta_latn": [
+          "thogai"
+        ]
+      },
+      "examples": [
+        3629.62
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.tester_flag",
+      "name": "Tester / not-for-sale flag",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tester",
+          "NFS",
+          "not for sale",
+          "demo"
+        ]
+      },
+      "validation": "true -> rate 0, moves on delivery challan",
+      "examples": [
+        false
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.return_reason",
+      "name": "Return reason (credit note lines)",
+      "type": "enum",
+      "enum": [
+        "expired",
+        "near_expiry",
+        "damaged_leakage",
+        "wrong_supply",
+        "shade_discontinued",
+        "price_protection",
+        "saleable_return"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "reason",
+          "return type",
+          "S/NS"
+        ]
+      },
+      "examples": [
+        "expired"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.country_of_origin",
+      "name": "Country of origin (imported)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "COO",
+          "made in",
+          "origin"
+        ]
+      },
+      "validation": "mandatory on imported packs and e-commerce listings",
+      "examples": [
+        "France"
+      ]
+    },
+    {
+      "id": "fld.cosmetics_personal_care.professional_use_flag",
+      "name": "Professional use only / not for retail sale",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "professional use only",
+          "salon use",
+          "not for retail sale",
+          "back bar"
+        ]
+      },
+      "validation": "true allows absence of MRP",
+      "examples": [
+        true
+      ]
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.cosmetics_personal_care.counter_selling_price",
+      "name": "Counter selling price (MRP-inclusive)",
+      "kind": "base_value",
+      "description": "Price actually charged to the consumer, at or below the printed MRP, inclusive of GST. Retail bills of cosmetics are almost always MRP-inclusive; the taxable value is back-calculated.",
+      "aliases": {
+        "en": [
+          "MRP",
+          "rate",
+          "price",
+          "selling price",
+          "SP",
+          "our price",
+          "offer price"
+        ],
+        "hi": [
+          "दाम",
+          "रेट",
+          "एमआरपी"
+        ],
+        "hi_latn": [
+          "daam",
+          "dam",
+          "rate",
+          "em aar pee"
+        ],
+        "gu_latn": [
+          "bhav",
+          "kimat"
+        ],
+        "mr_latn": [
+          "kimmat",
+          "dar"
+        ],
+        "bn_latn": [
+          "dam",
+          "mulyo"
+        ],
+        "ta_latn": [
+          "vilai"
+        ],
+        "te_latn": [
+          "dhara",
+          "vela"
+        ],
+        "kn_latn": [
+          "bele"
+        ],
+        "ml_latn": [
+          "vila"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mrp",
+          "incl. of all taxes",
+          "inclusive of gst",
+          "our price",
+          "offer price"
+        ],
+        "regex": [
+          "(?i)\\bm\\.?r\\.?p\\.?\\b",
+          "(?i)incl(usive)?\\.?\\s*of\\s*all\\s*taxes"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp",
+          "calc.per_piece"
+        ],
+        "basis": "fld.cosmetics_personal_care.mrp",
+        "formula": "line_amount_incl = selling_price_per_pc * qty ; taxable = line_amount_incl / (1 + gst_rate/100)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Rate depends on product HSN: 5% (shampoo, hair oil, toilet soap, toothpaste, talc - GST 2.0) or 18% (make-up, skin creams, perfumes, deodorants). Selling above MRP is a Legal Metrology offence.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "MRP column + Disc column + Net",
+        "single Rate column (incl.)"
+      ],
+      "edge_cases": [
+        "Kacha bills show only the round amount; MRP is not printed.",
+        "Old stock with pre-22-Sep-2025 MRP sold at revised lower price for 5% items."
+      ]
+    },
+    {
+      "id": "chg.cosmetics_personal_care.ptr_rate",
+      "name": "Price to retailer (PTR)",
+      "kind": "base_value",
+      "description": "Distributor/wholesaler basic rate to the retailer, exclusive of GST. Derived from MRP: PTR = MRP/(1+GST) x (1 - retailer margin).",
+      "aliases": {
+        "en": [
+          "PTR",
+          "retailer price",
+          "RLP",
+          "retailer landing price",
+          "basic rate",
+          "net rate",
+          "trade price",
+          "TP"
+        ],
+        "hi": [
+          "रिटेलर रेट",
+          "बेसिक रेट"
+        ],
+        "hi_latn": [
+          "retailer rate",
+          "basic rate",
+          "net rate",
+          "tp rate"
+        ],
+        "gu_latn": [
+          "vepari bhav"
+        ],
+        "mr_latn": [
+          "vyapari dar"
+        ],
+        "bn_latn": [
+          "retailer rate"
+        ],
+        "ta_latn": [
+          "kadai vilai"
+        ],
+        "te_latn": [
+          "retailer dhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ptr",
+          "rlp",
+          "basic rate",
+          "trade price",
+          "rate (excl)"
+        ],
+        "regex": [
+          "(?i)\\bp\\.?t\\.?r\\.?\\b",
+          "(?i)\\br\\.?l\\.?p\\.?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.formula"
+        ],
+        "basis": "fld.cosmetics_personal_care.mrp",
+        "formula": "ptr = round(mrp / (1 + gst_rate/100) * (1 - retailer_margin_pct/100), 2) ; line_gross = ptr * billed_qty",
+        "typical_range": {
+          "retailer_margin_pct": [
+            12,
+            35
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "Rate column",
+        "PTR column beside MRP"
+      ],
+      "edge_cases": [
+        "Some distributors print a GST-inclusive \"landing rate\"; detect by checking rate*qty+GST vs total."
+      ]
+    },
+    {
+      "id": "chg.cosmetics_personal_care.pts_dbp_rate",
+      "name": "Price to stockist / distributor billing price (PTS / DBP)",
+      "kind": "base_value",
+      "description": "Company / C&F / super-stockist basic rate to distributor, exclusive of GST: PTR less distributor margin (and SS margin when billed via super stockist).",
+      "aliases": {
+        "en": [
+          "PTS",
+          "PTD",
+          "DBP",
+          "distributor billing price",
+          "distributor landing price",
+          "DLP",
+          "stockist rate",
+          "NLC"
+        ],
+        "hi_latn": [
+          "stockist rate",
+          "company rate",
+          "dealer rate"
+        ],
+        "gu_latn": [
+          "company bhav"
+        ],
+        "mr_latn": [
+          "company dar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pts",
+          "ptd",
+          "dbp",
+          "dlp",
+          "stockist rate"
+        ],
+        "regex": [
+          "(?i)\\b(pts|ptd|dbp|dlp)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.formula"
+        ],
+        "formula": "pts = ptr * (1 - distributor_margin_pct/100) ; via SS: pss = pts * (1 - ss_margin_pct/100)",
+        "typical_range": {
+          "distributor_margin_pct": [
+            6,
+            12
+          ],
+          "ss_margin_pct": [
+            2,
+            5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.importer",
+          "role.d2c_brand",
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.retailer_margin",
+      "name": "Retailer margin on MRP",
+      "kind": "informational",
+      "description": "Margin the retailer earns between PTR and MRP. Not a line on the invoice but drives PTR; mass personal care 12-20%, colour cosmetics 20-35%, ayurvedic 20-30%, salon retail 30-40%.",
+      "aliases": {
+        "en": [
+          "retailer margin",
+          "RM",
+          "margin",
+          "trade margin"
+        ],
+        "hi": [
+          "मार्जिन",
+          "मुनाफ़ा"
+        ],
+        "hi_latn": [
+          "margin",
+          "munafa",
+          "bachat"
+        ],
+        "gu_latn": [
+          "nafo"
+        ],
+        "mr_latn": [
+          "nafa"
+        ],
+        "ta_latn": [
+          "labam"
+        ],
+        "te_latn": [
+          "labham"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "margin",
+          "retailer margin",
+          "rm%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "retailer_margin_pct = (mrp/(1+gst) - ptr) / (mrp/(1+gst)) * 100  [some brands compute on MRP incl. GST: (mrp - ptr*(1+gst))/mrp]",
+        "typical_range": {
+          "pct": [
+            12,
+            40
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent",
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Two conventions (margin on MRP incl. vs excl. GST) give different PTRs; check scheme circular."
+      ]
+    },
+    {
+      "id": "chg.cosmetics_personal_care.distributor_margin",
+      "name": "Distributor / super-stockist margin",
+      "kind": "informational",
+      "description": "Margin earned by distributor (6-12%) and super stockist (2-5%) — embedded in PTS/DBP; claims for scheme pass-through come back via credit notes.",
+      "aliases": {
+        "en": [
+          "distributor margin",
+          "DM",
+          "SS margin",
+          "stockist margin",
+          "redistribution margin"
+        ],
+        "hi_latn": [
+          "distributor margin",
+          "stockist margin"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "distributor margin",
+          "ss margin",
+          "dm%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "dm_pct = (ptr - pts)/ptr*100",
+        "typical_range": {
+          "distributor_pct": [
+            6,
+            12
+          ],
+          "ss_pct": [
+            2,
+            5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.importer",
+          "role.d2c_brand",
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.counter_discount_on_mrp",
+      "name": "Discount on MRP (counter discount)",
+      "kind": "discount",
+      "description": "Flat % or rupee discount on MRP given at the counter (\"10% off on all cosmetics\", \"MRP se 5 rupaye kam\"). Reduces transaction value; GST back-calculated on the net amount.",
+      "aliases": {
+        "en": [
+          "discount",
+          "disc",
+          "less",
+          "off",
+          "% off",
+          "MRP discount",
+          "savings",
+          "you save"
+        ],
+        "hi": [
+          "छूट",
+          "कम",
+          "डिस्काउंट"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "chhut",
+          "chut",
+          "kam",
+          "discount",
+          "dis"
+        ],
+        "gu": [
+          "વળતર"
+        ],
+        "gu_latn": [
+          "valtar",
+          "ochhu"
+        ],
+        "mr_latn": [
+          "sut",
+          "savlat"
+        ],
+        "bn_latn": [
+          "chhar",
+          "char",
+          "kom"
+        ],
+        "ta_latn": [
+          "thallubadi",
+          "kazhivu"
+        ],
+        "te_latn": [
+          "discount",
+          "taggimpu"
+        ],
+        "kn_latn": [
+          "riyayati"
+        ],
+        "ml_latn": [
+          "kizhivu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "discount",
+          "disc",
+          "off",
+          "you save",
+          "savings"
+        ],
+        "regex": [
+          "(?i)(disc|discount|off)\\s*@?\\s*\\d{1,2}\\s*%",
+          "(?i)you\\s*save"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.flat"
+        ],
+        "formula": "disc = mrp * qty * disc_pct/100  |  flat ; net_incl = mrp*qty - disc",
+        "typical_range": {
+          "pct": [
+            0,
+            40
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Pre-supply discount shown on invoice: excluded from value u/s 15(3)(a).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.on_invoice_scheme_discount",
+      "name": "On-invoice trade scheme (%)",
+      "kind": "discount",
+      "description": "Brand trade scheme passed by distributor to retailer as % off PTR on invoice (e.g. \"3% scheme on hair oil 300 ml\"), valid for a scheme period.",
+      "aliases": {
+        "en": [
+          "scheme",
+          "sch",
+          "scheme disc",
+          "TS",
+          "trade scheme",
+          "consumer scheme",
+          "QPS on bill"
+        ],
+        "hi": [
+          "स्कीम"
+        ],
+        "hi_latn": [
+          "scheme",
+          "skeem",
+          "iskim"
+        ],
+        "gu_latn": [
+          "scheme"
+        ],
+        "mr_latn": [
+          "yojana",
+          "scheme"
+        ],
+        "ta_latn": [
+          "thittam",
+          "scheme"
+        ],
+        "bn_latn": [
+          "scheme"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "scheme",
+          "sch%",
+          "sch disc",
+          "scheme discount"
+        ],
+        "regex": [
+          "(?i)\\bsch(eme)?\\.?\\s*(disc|%|amt)"
+        ],
+        "co_occurs_with": [
+          "fld.cosmetics_personal_care.scheme_code"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.per_piece"
+        ],
+        "formula": "sch_amt = ptr * qty * sch_pct/100  |  sch_per_pc * qty",
+        "typical_range": {
+          "pct": [
+            1,
+            10
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "On-invoice: reduces taxable value.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.buy_x_get_y_free",
+      "name": "Free goods / buy-X-get-Y (e.g. 12+1)",
+      "kind": "discount",
+      "description": "Free quantity on cases or consumer packs (\"12+1\", \"buy 2 get 1\", \"1 free with 6\"). Free units carry zero value; GST is on the aggregate price actually charged.",
+      "aliases": {
+        "en": [
+          "free",
+          "FOC",
+          "scheme qty",
+          "free qty",
+          "bonus",
+          "buy 2 get 1",
+          "B2G1",
+          "12+1",
+          "deal"
+        ],
+        "hi": [
+          "फ्री",
+          "मुफ़्त"
+        ],
+        "hi_latn": [
+          "free",
+          "muft",
+          "mufat",
+          "free maal"
+        ],
+        "gu_latn": [
+          "free",
+          "mafat"
+        ],
+        "mr_latn": [
+          "moft",
+          "free"
+        ],
+        "bn_latn": [
+          "free",
+          "binamulye"
+        ],
+        "ta_latn": [
+          "ilavasam",
+          "free"
+        ],
+        "te_latn": [
+          "uchitham"
+        ],
+        "kn_latn": [
+          "uchita"
+        ],
+        "ml_latn": [
+          "saujanyam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "free",
+          "foc",
+          "free qty",
+          "+1",
+          "buy 2 get 1"
+        ],
+        "regex": [
+          "\\b\\d{1,3}\\s*\\+\\s*\\d{1,2}\\b",
+          "(?i)buy\\s*\\d+\\s*get\\s*\\d+",
+          "(?i)\\bfoc\\b"
+        ],
+        "co_occurs_with": [
+          "fld.cosmetics_personal_care.free_qty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.formula"
+        ],
+        "formula": "free_qty = floor(billed_qty / x) * y ; value 0 ; effective_rate = (ptr*billed_qty)/(billed_qty+free_qty)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Circular 92/11/2019-GST: buy-one-get-one is not a free supply; value = price charged for the bundle; ITC not reversed.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent",
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Free qty printed in a separate column with rate; validator must not treat it as undercharging.",
+        "Distributor later claims value of free goods from company via claim credit note."
+      ]
+    },
+    {
+      "id": "chg.cosmetics_personal_care.slab_target_scheme",
+      "name": "Slab / target (QPS) scheme",
+      "kind": "discount",
+      "description": "Post-sale quantity/value-slab discount (e.g. 2% on purchases > Rs 50,000 in the month) settled by credit note after the period.",
+      "aliases": {
+        "en": [
+          "QPS",
+          "slab scheme",
+          "target scheme",
+          "TOT",
+          "achievement incentive",
+          "monthly target discount"
+        ],
+        "hi_latn": [
+          "target scheme",
+          "slab scheme",
+          "mahina target"
+        ],
+        "gu_latn": [
+          "target scheme"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "qps",
+          "slab",
+          "target scheme",
+          "achievement"
+        ],
+        "co_occurs_with": [
+          "doc.credit_note"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "cn_amount = period_purchase_value * slab_pct/100 where slab_pct = lookup(slabs, period_purchase_value)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Post-supply discount reduces value only if known/agreed before supply and linked to invoices with ITC reversal by recipient (sec 15(3)(b)); else issue financial credit note without GST.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.importer",
+          "role.d2c_brand",
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.consumer_promo_pack",
+      "name": "Consumer promo pack (Rs X off / extra Y% free on pack)",
+      "kind": "informational",
+      "description": "Offer printed on the pack by the manufacturer (\"Rs 20 off\", \"Extra 20% free\", \"Pay 2 get 3 bundle\"). The MRP printed already reflects the offer; no separate bill line.",
+      "aliases": {
+        "en": [
+          "promo pack",
+          "extra free",
+          "rs off pack",
+          "banded pack",
+          "value pack",
+          "combo pack",
+          "bonus pack"
+        ],
+        "hi_latn": [
+          "offer pack",
+          "extra free wala",
+          "jodi pack"
+        ],
+        "ta_latn": [
+          "offer pack"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "promo pack",
+          "extra",
+          "free inside",
+          "rs off",
+          "banded"
+        ],
+        "regex": [
+          "(?i)extra\\s*\\d{1,3}\\s*%\\s*free",
+          "(?i)rs\\.?\\s*\\d+\\s*off"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "no adjustment: billed at printed MRP; for stock valuation map promo SKU to base SKU",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Banded packs (shampoo + conditioner) of different GST rates: if sold for one price, mixed supply at higher rate unless rates equal."
+      ]
+    },
+    {
+      "id": "chg.cosmetics_personal_care.combo_gift_set",
+      "name": "Gift set / combo kit",
+      "kind": "base_value",
+      "description": "Festive gift sets (perfume + deo, soap + talc + cream, grooming kit) sold for a single price.",
+      "aliases": {
+        "en": [
+          "gift set",
+          "gift pack",
+          "combo",
+          "kit",
+          "hamper",
+          "festive pack",
+          "diwali pack"
+        ],
+        "hi_latn": [
+          "gift pack",
+          "combo",
+          "diwali pack"
+        ],
+        "bn_latn": [
+          "puja pack"
+        ],
+        "ml_latn": [
+          "onam kit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gift set",
+          "combo",
+          "kit",
+          "hamper"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "value = set_price ; gst = value * max(rate of components)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Mixed supply (sec 8(b)): taxed at the highest rate among components (e.g. soap 5% + deo 18% -> 18%) unless the kit is a naturally bundled composite supply.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.importer",
+          "role.d2c_brand",
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent",
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Retailer self-assembled hampers with Diwali dry fruits + cosmetics: highest rate applies to entire hamper."
+      ]
+    },
+    {
+      "id": "chg.cosmetics_personal_care.gift_with_purchase",
+      "name": "Gift with purchase (GWP)",
+      "kind": "informational",
+      "description": "Free pouch, mini perfume or mirror given on purchase above a value; brand-supplied GWP items marked \"not for sale\".",
+      "aliases": {
+        "en": [
+          "GWP",
+          "gift with purchase",
+          "free gift",
+          "complimentary",
+          "freebie"
+        ],
+        "hi_latn": [
+          "free gift",
+          "saath mein gift"
+        ],
+        "gu_latn": [
+          "bhet"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gwp",
+          "free gift",
+          "complimentary"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "value 0 on bill; brand: if GWP is not tied to sale contract -> free supply, ITC reversal u/s 17(5)(h)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "If the gift is a condition of the sale (buy X, get gift) it is part of a single supply and no reversal applies — see Circular 92/11/2019-GST.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.importer",
+          "role.d2c_brand",
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.tester_not_for_sale",
+      "name": "Testers (\"not for sale\")",
+      "kind": "informational",
+      "description": "Tester units of lipstick/perfume/foundation supplied free to counters for trial; printed \"Tester - Not for Sale\". Move on delivery challan, zero value.",
+      "aliases": {
+        "en": [
+          "tester",
+          "testers",
+          "NFS",
+          "not for sale",
+          "demo unit",
+          "display unit",
+          "TST"
+        ],
+        "hi_latn": [
+          "tester",
+          "demo",
+          "bechne ke liye nahi"
+        ],
+        "ta_latn": [
+          "tester"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tester",
+          "not for sale",
+          "nfs",
+          "demo"
+        ],
+        "regex": [
+          "(?i)not\\s*for\\s*(re)?sale",
+          "(?i)\\btester\\b"
+        ],
+        "co_occurs_with": [
+          "doc.delivery_challan"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty * 0 ; book value at cost in \"Advertisement & sales promotion\"",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "itc": "blocked",
+        "notes": "Free samples: no GST on outward supply (not supply without consideration unless to related/distinct person), but ITC on inputs used must be reversed u/s 17(5)(h).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.importer",
+          "role.d2c_brand",
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "separate delivery challan",
+        "line with rate 0"
+      ],
+      "edge_cases": [
+        "Tester sold at counter (leakage) is an offence and a GST-unaccounted supply."
+      ]
+    },
+    {
+      "id": "chg.cosmetics_personal_care.sample_sachet_trial",
+      "name": "Samples / trial sachets / mini kits",
+      "kind": "informational",
+      "description": "Free sachets and minis distributed via retailers, salons and magazines; paid trial kits (Rs 99 minis) are ordinary sales.",
+      "aliases": {
+        "en": [
+          "sample",
+          "sachet",
+          "trial pack",
+          "mini",
+          "deluxe sample",
+          "sampling"
+        ],
+        "hi_latn": [
+          "sample",
+          "pudiya",
+          "puriya",
+          "sachet"
+        ],
+        "ta_latn": [
+          "sample pocket"
+        ],
+        "te_latn": [
+          "sample packet"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sample",
+          "sampling",
+          "trial pack",
+          "mini"
+        ],
+        "negative_keywords": [
+          "sampling rate",
+          "blood sample"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "free: value 0, ITC reversal on cost; paid: price * qty with normal GST",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "itc": "blocked",
+        "notes": "Paid sachets (Re 1/Rs 2 shampoo) are normal 5% supplies.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.importer",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.display_incentive",
+      "name": "Display / visibility incentive to retailer",
+      "kind": "adjustment",
+      "description": "Payment by brand/distributor to retailer for shelf display, window, counter-top unit (CTU). Retailer is supplying a service and should invoice it.",
+      "aliases": {
+        "en": [
+          "display incentive",
+          "display money",
+          "visibility",
+          "window display",
+          "shelf rental",
+          "CTU incentive",
+          "POSM"
+        ],
+        "hi_latn": [
+          "display ka paisa",
+          "display scheme"
+        ],
+        "gu_latn": [
+          "display scheme"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "display",
+          "visibility",
+          "window",
+          "shelf rental"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "monthly_amount per outlet; settled by credit note against purchases or cash",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998397",
+        "notes": "Treated by GST authorities as supply of advertising/promotion service by retailer at 18% — retailer above threshold must raise tax invoice; brands increasingly insist on it. SAC verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Indirect Income (retailer) / Sales promotion (brand)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.beauty_advisor_support",
+      "name": "Beauty advisor (BA) / promoter salary support",
+      "kind": "reimbursement",
+      "description": "Brand reimburses part or all of the salary of beauty advisors / promoters stationed in a store, or deploys them via a manpower agency.",
+      "aliases": {
+        "en": [
+          "BA support",
+          "beauty advisor",
+          "promoter salary",
+          "ISP",
+          "in-store promoter",
+          "BA reimbursement",
+          "counter staff support"
+        ],
+        "hi_latn": [
+          "promoter salary",
+          "BA ka paisa"
+        ],
+        "ta_latn": [
+          "promoter"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ba support",
+          "beauty advisor",
+          "promoter",
+          "isp salary"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_time"
+        ],
+        "formula": "actual salary * support_pct ; or fixed per BA per month",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Retailer recovering BA cost from brand is a supply of manpower/promotion service at 18% (not pure agent). Brand paying agency: TDS 194C (it_2025: 393(1) table, contractor - verify sl. no.).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.importer",
+          "role.d2c_brand"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.listing_slotting_fee",
+      "name": "Listing / slotting fee (modern trade)",
+      "kind": "charge",
+      "description": "One-time fee charged by modern trade chains / marketplaces / beauty e-retailers to list a new SKU.",
+      "aliases": {
+        "en": [
+          "listing fee",
+          "slotting fee",
+          "new SKU listing",
+          "article introduction fee",
+          "onboarding fee"
+        ],
+        "hi_latn": [
+          "listing fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "listing fee",
+          "slotting",
+          "article introduction"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "per_sku_fee * new_skus",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Invoice raised by the retailer chain to the brand; ITC available to brand.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.ecommerce_operator"
+        ],
+        "scales": [
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.gondola_endcap_rental",
+      "name": "Gondola / end-cap / counter space rental",
+      "kind": "charge",
+      "description": "Rental for brand-exclusive counters (shop-in-shop) in department stores and pharmacies; monthly fixed or % of counter sales.",
+      "aliases": {
+        "en": [
+          "counter rental",
+          "gondola rental",
+          "end cap",
+          "shop in shop",
+          "SIS rental",
+          "space rental",
+          "margin on SIS"
+        ],
+        "hi_latn": [
+          "counter ka kiraya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gondola",
+          "end cap",
+          "sis",
+          "counter rental"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "fixed_rent  |  counter_sales * pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.co_op_advertising",
+      "name": "Co-operative advertising contribution",
+      "kind": "adjustment",
+      "description": "Brand contribution toward retailer catalogue, newspaper insert, festive campaign, or e-retailer banner ads.",
+      "aliases": {
+        "en": [
+          "co-op ad",
+          "ad support",
+          "catalogue contribution",
+          "marketing support",
+          "banner fee",
+          "sponsored listing"
+        ],
+        "hi_latn": [
+          "advertisement support"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "co-op",
+          "ad support",
+          "marketing support",
+          "banner"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "agreed_amount or purchases * pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.importer",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.expiry_return_credit",
+      "name": "Expiry / near-expiry return credit",
+      "kind": "adjustment",
+      "description": "Credit for expired or near-expiry stock returned by retailer to distributor and by distributor to company (often 100% of PTR up to a cap, or salvage %).",
+      "aliases": {
+        "en": [
+          "expiry return",
+          "expired goods",
+          "EXP return",
+          "date expiry",
+          "BBD return",
+          "non-saleable return",
+          "NS return"
+        ],
+        "hi": [
+          "एक्सपायरी"
+        ],
+        "hi_latn": [
+          "expiry maal",
+          "expairy",
+          "date nikal gaya",
+          "kharab maal"
+        ],
+        "gu_latn": [
+          "expiry maal"
+        ],
+        "mr_latn": [
+          "expiry maal"
+        ],
+        "ta_latn": [
+          "expiry saman"
+        ],
+        "te_latn": [
+          "expiry saruku"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "expiry",
+          "exp return",
+          "non saleable",
+          "bbd"
+        ],
+        "co_occurs_with": [
+          "doc.credit_note",
+          "fld.cosmetics_personal_care.batch_no",
+          "fld.cosmetics_personal_care.expiry_date"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.percent_of_base"
+        ],
+        "formula": "cn = returned_qty * original_rate * reimbursement_pct/100 ; GST reversed at original rate if returned within sec 34 time limit",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "GST credit note u/s 34 by 30 Nov of next FY; after that only a financial credit note.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent",
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Brand compensates expiry only on \"salvage\" basis (e.g. 50% of PTR): partial credit note.",
+        "Retailer destroys stock on brand instruction: no physical return; destruction certificate + ITC reversal."
+      ]
+    },
+    {
+      "id": "chg.cosmetics_personal_care.damage_leakage_claim",
+      "name": "Damage / leakage / breakage claim",
+      "kind": "deduction",
+      "description": "Leaked shampoo bottles, broken perfume glass, melted lipsticks; deducted from payment or credited by distributor.",
+      "aliases": {
+        "en": [
+          "leakage",
+          "breakage",
+          "damage",
+          "transit damage",
+          "DMG",
+          "broken"
+        ],
+        "hi_latn": [
+          "toota",
+          "tuta",
+          "leak",
+          "nuksan"
+        ],
+        "gu_latn": [
+          "tutfut"
+        ],
+        "mr_latn": [
+          "tutfut"
+        ],
+        "ta_latn": [
+          "udaivu"
+        ],
+        "bn_latn": [
+          "bhanga"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "leakage",
+          "breakage",
+          "damage",
+          "broken"
+        ],
+        "co_occurs_with": [
+          "doc.credit_note"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.actuals"
+        ],
+        "formula": "damaged_qty * rate (+GST if GST credit note)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent",
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.near_expiry_markdown",
+      "name": "Near-expiry / clearance markdown",
+      "kind": "discount",
+      "description": "Clearance sale of short-dated stock (e.g. 50% off on products expiring within 3 months) or discontinued shades.",
+      "aliases": {
+        "en": [
+          "clearance",
+          "short expiry",
+          "near expiry",
+          "NE stock",
+          "markdown",
+          "stock clearance",
+          "discontinued shade"
+        ],
+        "hi_latn": [
+          "clearance sale",
+          "sasta maal"
+        ],
+        "bn_latn": [
+          "sale"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "clearance",
+          "short expiry",
+          "near expiry",
+          "markdown"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "mrp * qty * markdown_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.price_protection_mrp_revision",
+      "name": "Price protection on MRP / GST rate revision",
+      "kind": "adjustment",
+      "description": "When MRP falls (e.g. GST 2.0 cut on shampoo, soap, hair oil, toothpaste from 18% to 5% on 22 Sep 2025, or brand price cut), company credits distributors/retailers the difference on stock in hand.",
+      "aliases": {
+        "en": [
+          "price protection",
+          "PP",
+          "rate difference",
+          "RD",
+          "MRP revision credit",
+          "stock correction",
+          "price drop claim",
+          "GST benefit pass-through"
+        ],
+        "hi_latn": [
+          "rate difference",
+          "rate farak",
+          "bhav farak"
+        ],
+        "gu_latn": [
+          "bhav fer"
+        ],
+        "mr_latn": [
+          "dar farak"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "price protection",
+          "rate difference",
+          "mrp revision",
+          "price drop"
+        ],
+        "co_occurs_with": [
+          "doc.credit_note"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.formula"
+        ],
+        "formula": "cn = closing_stock_qty * (old_rate - new_rate) ; for GST cut: old taxable rate unchanged, tax-inclusive price reduced",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Usually a financial credit note (no GST adjustment) unless linked to specific invoices. Anti-profiteering (sec 171) expectations around GST 2.0 pass-through — verify current enforcement position.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.importer",
+          "role.d2c_brand",
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent",
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "22 Sep 2025 transition: same SKU sold at old MRP (with 18% inside) before and revised MRP sticker (5% inside) after."
+      ]
+    },
+    {
+      "id": "chg.cosmetics_personal_care.revised_mrp_sticker",
+      "name": "Revised MRP sticker on old stock",
+      "kind": "informational",
+      "description": "Sticker showing revised MRP alongside the old MRP on unsold packs after a tax/price change, as permitted by Legal Metrology relaxation.",
+      "aliases": {
+        "en": [
+          "revised MRP",
+          "new MRP",
+          "sticker MRP",
+          "old MRP",
+          "revised retail price"
+        ],
+        "hi_latn": [
+          "naya mrp",
+          "sticker"
+        ],
+        "ta_latn": [
+          "puthiya vilai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "revised mrp",
+          "new mrp",
+          "old mrp"
+        ],
+        "co_occurs_with": [
+          "fld.cosmetics_personal_care.revised_mrp"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "bill at revised MRP; old MRP must remain visible",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Department of Consumer Affairs allowed revised-MRP stickers on unsold stock manufactured before 22 Sep 2025 for a limited period (till 31 Dec 2025 or till stock lasts — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.claim_settlement_secondary",
+      "name": "Distributor claim settlement (secondary schemes)",
+      "kind": "adjustment",
+      "description": "Company reimburses distributor for schemes, free goods, display money and price-off passed to retailers (secondary sales), on claim submission with retailer-wise proof.",
+      "aliases": {
+        "en": [
+          "claim",
+          "scheme claim",
+          "claim settlement",
+          "secondary claim",
+          "DN claim",
+          "reimbursement claim",
+          "trade claim"
+        ],
+        "hi_latn": [
+          "claim",
+          "kleim",
+          "claim paas"
+        ],
+        "gu_latn": [
+          "claim"
+        ],
+        "ta_latn": [
+          "claim"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "claim",
+          "claim settlement",
+          "scheme claim"
+        ],
+        "co_occurs_with": [
+          "doc.credit_note",
+          "doc.debit_note"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "sum(scheme_value_passed) verified against DMS ; settled by company credit note",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "If linked to sale (discount) -> credit note; if distributor raises debit note for promotion services -> 18% service. Position varies; verify per AAR.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.super_stockist"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.salon_professional_discount",
+      "name": "Professional (salon) price / discount",
+      "kind": "discount",
+      "description": "Professional-channel discount for registered salons and beauticians: % off MRP on retail packs, special price on back-bar packs.",
+      "aliases": {
+        "en": [
+          "professional price",
+          "salon price",
+          "parlour rate",
+          "pro discount",
+          "beautician discount"
+        ],
+        "hi_latn": [
+          "parlour rate",
+          "salon rate"
+        ],
+        "ta_latn": [
+          "parlour vilai"
+        ],
+        "te_latn": [
+          "parlour rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "professional price",
+          "salon price",
+          "parlour rate",
+          "pro discount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "mrp/(1+gst) * qty * pro_disc_pct/100",
+        "typical_range": {
+          "pct": [
+            20,
+            40
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Salon paying 5% GST without ITC on its services cannot claim ITC on these purchases; GST is a cost."
+      ]
+    },
+    {
+      "id": "chg.cosmetics_personal_care.back_bar_bulk_pack",
+      "name": "Back-bar / professional bulk pack (no MRP)",
+      "kind": "base_value",
+      "description": "Litre/kg professional packs (shampoo 1 L, developer 1 L, wax 800 g, facial kits) sold to salons for in-service use; labelled \"for professional use only / not for retail sale\".",
+      "aliases": {
+        "en": [
+          "back bar",
+          "professional pack",
+          "salon pack",
+          "bulk pack",
+          "institutional pack",
+          "pro use only"
+        ],
+        "hi_latn": [
+          "parlour pack",
+          "bada pack"
+        ],
+        "ta_latn": [
+          "parlour pack"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "back bar",
+          "professional use",
+          "salon pack",
+          "not for retail sale"
+        ],
+        "co_occurs_with": [
+          "fld.cosmetics_personal_care.channel_class"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_volume"
+        ],
+        "formula": "rate * qty (rate per pack, GST extra)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Legal Metrology: packages for institutional/industrial consumers exempt from retail MRP declaration if marked not for retail sale (verify current rule wording).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.makeover_service_charge",
+      "name": "Make-up / makeover service at counter",
+      "kind": "charge",
+      "description": "Make-up application, bridal trial, draping or skin analysis billed by a cosmetics store or brand counter.",
+      "aliases": {
+        "en": [
+          "makeover",
+          "make up charges",
+          "bridal makeup",
+          "trial makeup",
+          "application charge",
+          "draping"
+        ],
+        "hi_latn": [
+          "makeup charge",
+          "dulhan makeup"
+        ],
+        "bn_latn": [
+          "kone sajano"
+        ],
+        "ta_latn": [
+          "alangaram"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "makeover",
+          "makeup charge",
+          "bridal",
+          "application charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "service_fee (separate line, separate rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999721",
+        "itc": "blocked",
+        "notes": "Beauty/salon services 5% without ITC under GST 2.0 (verify whether store counters fall under same entry); when bundled free with product purchase, part of the product price.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.service_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.engraving_personalisation",
+      "name": "Engraving / personalisation charge",
+      "kind": "charge",
+      "description": "Name engraving on perfume bottles, lipstick cases, gift boxes; often free at luxury counters, else charged.",
+      "aliases": {
+        "en": [
+          "engraving",
+          "personalisation",
+          "monogram",
+          "name printing",
+          "custom label"
+        ],
+        "hi_latn": [
+          "naam likhai",
+          "engraving"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "engraving",
+          "personalis",
+          "monogram"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "pieces * engraving_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Incidental to supply of the product: taxed at product rate if billed together; standalone service 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.attar_per_tola",
+      "name": "Attar / ittar priced per tola or per 10 ml",
+      "kind": "base_value",
+      "description": "Traditional perfumers (Kannauj, Lucknow, Hyderabad, Ajmer, Delhi Jama Masjid) price attar per tola (~11.66 g/ml), per 10 ml or per kg (wholesale), filled into customer-chosen bottles.",
+      "aliases": {
+        "en": [
+          "attar",
+          "ittar",
+          "itr",
+          "per tola",
+          "ruh",
+          "oud",
+          "mitti attar",
+          "gulab attar"
+        ],
+        "hi": [
+          "इत्र",
+          "अत्तर",
+          "तोला"
+        ],
+        "hi_latn": [
+          "itr",
+          "ittar",
+          "attar",
+          "tola",
+          "tole"
+        ],
+        "ur": [
+          "عطر"
+        ],
+        "ur_latn": [
+          "itr",
+          "attar"
+        ],
+        "te_latn": [
+          "attar"
+        ],
+        "gu_latn": [
+          "attar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "attar",
+          "ittar",
+          "itr",
+          "tola",
+          "ruh",
+          "oud"
+        ],
+        "regex": [
+          "(?i)\\b(attar|ittar|itr)\\b",
+          "(?i)\\btola\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_volume"
+        ],
+        "basis": "fld.cosmetics_personal_care.pack_size",
+        "formula": "amount = qty_tola * rate_per_tola  |  qty_ml/10 * rate_per_10ml  |  kg * rate_per_kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Natural attar is an essential-oil/aromatic product (3301) — rate after GST 2.0 to be verified (18% vs 5%); alcohol-based perfumes 3303 at 18%. Kannauj attar has a GI tag.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler",
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.bottle_filling_charge",
+      "name": "Bottle / vial and filling charge (attar, decants)",
+      "kind": "charge",
+      "description": "Price of the crystal/glass bottle (\"shishi\"), roll-on vial or decant atomiser plus filling — added to loose attar or perfume decant sales.",
+      "aliases": {
+        "en": [
+          "bottle charge",
+          "vial",
+          "shishi",
+          "decant",
+          "roll on",
+          "filling charge",
+          "atomiser"
+        ],
+        "hi_latn": [
+          "shishi",
+          "sheeshi",
+          "bottle ka",
+          "bharai"
+        ],
+        "ur_latn": [
+          "shishi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bottle",
+          "shishi",
+          "vial",
+          "decant",
+          "filling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "bottles * bottle_rate (+ filling)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Packing integral to the supply -> same rate as attar (composite supply).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.nil_rated_traditional_items",
+      "name": "Nil-rated traditional cosmetics (bindi, sindoor, kumkum, alta, kajal)",
+      "kind": "base_value",
+      "description": "Bindi, kumkum, sindoor, alta and kajal (other than kajal pencil sticks) are nil-rated; common on small-town cosmetic and bangle shop bills.",
+      "aliases": {
+        "en": [
+          "bindi",
+          "sindoor",
+          "sindur",
+          "kumkum",
+          "alta",
+          "kajal",
+          "kumkum powder"
+        ],
+        "hi": [
+          "बिंदी",
+          "सिंदूर",
+          "कुमकुम",
+          "आलता",
+          "काजल"
+        ],
+        "hi_latn": [
+          "bindi",
+          "tikli",
+          "sindur",
+          "senur",
+          "kumkum",
+          "roli",
+          "alta",
+          "mahavar",
+          "kajal",
+          "surma"
+        ],
+        "mr_latn": [
+          "tikli",
+          "kunku"
+        ],
+        "bn_latn": [
+          "tip",
+          "sindur",
+          "alta"
+        ],
+        "ta_latn": [
+          "pottu",
+          "kungumam",
+          "mai"
+        ],
+        "te_latn": [
+          "bottu",
+          "kumkuma",
+          "kaatuka"
+        ],
+        "kn_latn": [
+          "bindi",
+          "kumkuma"
+        ],
+        "ml_latn": [
+          "pottu",
+          "kumkumam",
+          "kanmashi"
+        ],
+        "gu_latn": [
+          "chandlo",
+          "kanku"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bindi",
+          "sindoor",
+          "kumkum",
+          "alta",
+          "kajal"
+        ],
+        "negative_keywords": [
+          "kajal pencil",
+          "eyeliner"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "value = price * qty ; gst = 0",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "nil",
+        "rate_pct": 0,
+        "hsn_sac": "3304",
+        "notes": "Exempt entry \"Kajal (other than kajal pencil sticks), kumkum, bindi, sindur, alta\" (Notification 2/2017-CTR as amended — verify after GST 2.0). Kajal pencils / eyeliner taxable. Surma may be classified as ayurvedic medicament.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Composition/regular dealer must show nil-rated value separately in GSTR-1/3B; ITC on nil items to be reversed (rule 42)."
+      ]
+    },
+    {
+      "id": "chg.cosmetics_personal_care.ayurvedic_medicament_line",
+      "name": "Ayurvedic / herbal medicament line (drug licence)",
+      "kind": "base_value",
+      "description": "Products manufactured under an AYUSH drug licence and labelled as ayurvedic medicine (kesh taila, kumkumadi tailam, ayurvedic toothpowder) — taxed as medicaments, not cosmetics.",
+      "aliases": {
+        "en": [
+          "ayurvedic",
+          "ayurvedic medicine",
+          "proprietary ayurvedic",
+          "taila",
+          "tailam",
+          "herbal medicine",
+          "P&P ayurvedic"
+        ],
+        "hi": [
+          "आयुर्वेदिक",
+          "तेल"
+        ],
+        "hi_latn": [
+          "ayurvedic",
+          "jadi buti",
+          "tel"
+        ],
+        "ml_latn": [
+          "thailam",
+          "kuzhambu"
+        ],
+        "ta_latn": [
+          "siddha",
+          "thailam"
+        ],
+        "kn_latn": [
+          "ayurveda"
+        ],
+        "ur_latn": [
+          "unani",
+          "dawa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ayurvedic",
+          "taila",
+          "tailam",
+          "unani",
+          "siddha",
+          "homoeo"
+        ],
+        "co_occurs_with": [
+          "fld.cosmetics_personal_care.regulatory_class",
+          "fld.cosmetics_personal_care.drug_licence_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "mrp-inclusive at 5% ; taxable = net_incl/1.05",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "3004",
+        "notes": "Ayurvedic/unani/siddha/homoeopathic medicaments 5% after GST 2.0 (verify); a \"herbal\" cream sold as a cosmetic is 3304 at 18%. Classification test: therapeutic/prophylactic use, drug licence, label, how trade and consumers see it (common-parlance test, SC precedents e.g. Shree Baidyanath, Naturalle Health — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.importer",
+          "role.d2c_brand",
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent",
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.contract_manufacturing_conversion",
+      "name": "Third-party / loan-licence conversion charges",
+      "kind": "charge",
+      "description": "Contract manufacturer (Baddi, Haridwar, Daman, Vapi, Navi Mumbai) charges conversion per unit/kg when brand supplies formulation inputs and packaging; else sells finished goods outright.",
+      "aliases": {
+        "en": [
+          "conversion charges",
+          "job work",
+          "loan licence charges",
+          "third party manufacturing",
+          "TPM",
+          "filling & packing charges",
+          "labour charges"
+        ],
+        "hi_latn": [
+          "job work",
+          "conversion",
+          "mazdoori",
+          "filling charge"
+        ],
+        "gu_latn": [
+          "job work majuri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "conversion",
+          "job work",
+          "loan licence",
+          "third party",
+          "filling charges"
+        ],
+        "co_occurs_with": [
+          "doc.job_work_challan"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_weight"
+        ],
+        "formula": "units * conversion_rate_per_unit  |  kg * rate_per_kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Job work on goods owned by a registered principal: GST 2.0 rate for residual job work (earlier 12%) believed 5% — verify; manufacturing service on goods of unregistered owner 18%. If the contract manufacturer buys all materials it is a supply of goods at product rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contract_manufacturer",
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.formulation_development_fee",
+      "name": "Formulation development / stability testing fee",
+      "kind": "charge",
+      "description": "R&D fee charged by contract manufacturers / labs for new formulation, stability, patch test, SPF testing, dermatological claims.",
+      "aliases": {
+        "en": [
+          "formulation fee",
+          "R&D charges",
+          "stability study",
+          "patch test",
+          "SPF test",
+          "development charges",
+          "NPD fee"
+        ],
+        "hi_latn": [
+          "formula charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "formulation",
+          "stability",
+          "patch test",
+          "spf test",
+          "npd"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "lump sum per project",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9983",
+        "notes": "Payer deducts TDS u/s 194J technical 2% / professional 10% (it_2025: 393(1) table — verify sl. no.).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contract_manufacturer",
+          "role.service_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.free_issue_packaging",
+      "name": "Free-issue packaging / material from brand",
+      "kind": "informational",
+      "description": "Printed cartons, bottles, labels supplied free by the brand owner to the contract manufacturer.",
+      "aliases": {
+        "en": [
+          "FOC material",
+          "free issue material",
+          "customer supplied packing",
+          "brand supplied cartons",
+          "FIM"
+        ],
+        "hi_latn": [
+          "party ka maal",
+          "company ka packing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "free issue",
+          "customer supplied",
+          "foc material",
+          "fim"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "excluded in job work; if contract is for supply of finished goods, value of brand-supplied items is added (sec 15(2)(b))",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contract_manufacturer",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.amenity_branding_charge",
+      "name": "Hotel amenity customisation / branding charge",
+      "kind": "charge",
+      "description": "Logo printing, custom fragrance, plate/cylinder/mould charges for hotel and airline toiletry kits (soap bars, shampoo minis, dental kits) supplied in bulk without MRP.",
+      "aliases": {
+        "en": [
+          "amenity",
+          "hotel toiletries",
+          "logo printing",
+          "plate charges",
+          "cylinder charges",
+          "mould charges",
+          "custom branding"
+        ],
+        "hi_latn": [
+          "hotel kit",
+          "logo chhapai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "amenity",
+          "toiletries",
+          "logo printing",
+          "plate charges",
+          "cylinder"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_piece"
+        ],
+        "formula": "one-time tooling + per-piece printing",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of supply of the goods when billed with them (composite); stand-alone design/plate charges 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.institutional_supplier"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.import_customs_recovery",
+      "name": "Customs duty on imported cosmetics (landed cost)",
+      "kind": "tax",
+      "description": "BCD + SWS (10% of BCD) on imported cosmetics, perfumes and personal care; IGST on import on (assessable value + BCD + SWS). Recovered through importer price, not shown on resale invoice.",
+      "aliases": {
+        "en": [
+          "customs duty",
+          "BCD",
+          "SWS",
+          "import duty",
+          "landed cost",
+          "IGST on import"
+        ],
+        "hi_latn": [
+          "custom duty",
+          "import duty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bcd",
+          "sws",
+          "customs",
+          "bill of entry"
+        ],
+        "co_occurs_with": [
+          "doc.bill_of_entry"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "bcd = av * bcd_rate ; sws = bcd * 10% ; igst = (av + bcd + sws) * 18%|5%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "not_applicable",
+        "notes": "BCD on perfumes/make-up historically 20% (verify current tariff after Budget 2026-27); IGST on import creditable.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.importer_relabel_charge",
+      "name": "Importer stickering / relabelling charge",
+      "kind": "charge",
+      "description": "Charge by CHA/warehouse for affixing importer name, MRP, CDSCO registration no., and net quantity stickers on imported cosmetics.",
+      "aliases": {
+        "en": [
+          "stickering",
+          "relabelling",
+          "MRP sticker",
+          "labelling charges",
+          "compliance labelling"
+        ],
+        "hi_latn": [
+          "sticker lagai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stickering",
+          "relabel",
+          "labelling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces * rate_per_sticker",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.service_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.membership_card_fee",
+      "name": "Beauty store membership / loyalty card fee",
+      "kind": "charge",
+      "description": "Paid membership (e.g. Rs 199 annual card) giving extra discount or points at beauty retail chains / pharmacies.",
+      "aliases": {
+        "en": [
+          "membership",
+          "privilege card",
+          "loyalty card fee",
+          "club card",
+          "annual membership"
+        ],
+        "hi_latn": [
+          "member card"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "membership",
+          "privilege card",
+          "club card"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "fixed fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Separate service supply at 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.franchise_royalty",
+      "name": "Franchise royalty / brand store fee",
+      "kind": "charge",
+      "description": "Royalty (% of sales) and one-time franchise fee charged by beauty/cosmetic brand-store franchisors and salon-retail chains.",
+      "aliases": {
+        "en": [
+          "royalty",
+          "franchise fee",
+          "brand fee",
+          "marketing fee"
+        ],
+        "hi_latn": [
+          "royalty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "royalty",
+          "franchise fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "monthly_sales * royalty_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Franchisee deducts TDS 194J (royalty) — it_2025: 393(1) table (verify sl. no.).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.franchisor",
+          "role.franchisee"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.kasar_round_down",
+      "name": "Kasar / chhut rounding concession (wholesale cash)",
+      "kind": "discount",
+      "description": "Small round-down given in wholesale cosmetic markets on cash settlement (\"1,247 ka 1,240 le lo\").",
+      "aliases": {
+        "en": [
+          "kasar",
+          "rounding discount",
+          "less",
+          "adjust"
+        ],
+        "hi": [
+          "कसर",
+          "छूट"
+        ],
+        "hi_latn": [
+          "kasar",
+          "kassar",
+          "chhod diya",
+          "adjust"
+        ],
+        "gu_latn": [
+          "kasar",
+          "vatav"
+        ],
+        "mwr_latn": [
+          "kasar"
+        ],
+        "bn_latn": [
+          "kom niben"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kasar",
+          "less",
+          "adjust"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "kasar = billed_total - amount_accepted",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "On a tax invoice the post-invoice kasar is a financial discount (no GST reduction) unless a credit note is issued.",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.wholesaler",
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.volume_case_rate",
+      "name": "Case / carton rate (wholesale)",
+      "kind": "base_value",
+      "description": "Wholesalers in Sadar Bazar, Crawford Market, Burrabazar quote per case/dozen/gross; bill shows cases x units per case.",
+      "aliases": {
+        "en": [
+          "case rate",
+          "carton rate",
+          "per dozen",
+          "per gross",
+          "outer",
+          "shipper"
+        ],
+        "hi_latn": [
+          "peti",
+          "petti",
+          "darjan",
+          "dazan",
+          "gross",
+          "dabba"
+        ],
+        "gu_latn": [
+          "peti",
+          "dazan"
+        ],
+        "bn_latn": [
+          "peti",
+          "dojon"
+        ],
+        "ta_latn": [
+          "petti",
+          "dosan"
+        ],
+        "te_latn": [
+          "petti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "case",
+          "carton",
+          "dozen",
+          "gross",
+          "peti",
+          "outer"
+        ],
+        "co_occurs_with": [
+          "fld.cosmetics_personal_care.units_per_case"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "cases * units_per_case * rate_per_unit  |  dozens * rate_per_dozen",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.wholesaler",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.cod_marketplace_settlement",
+      "name": "Marketplace fee deductions (beauty e-retail)",
+      "kind": "deduction",
+      "description": "Commission, closing fee, shipping and payment-gateway fees deducted by beauty marketplaces from seller payouts, plus GST TCS 0.5% and IT TDS 0.1%.",
+      "aliases": {
+        "en": [
+          "commission",
+          "closing fee",
+          "fixed fee",
+          "shipping fee",
+          "PG fee",
+          "payout deduction",
+          "marketplace fee"
+        ],
+        "hi_latn": [
+          "commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "closing fee",
+          "payout",
+          "settlement"
+        ],
+        "co_occurs_with": [
+          "doc.marketplace_settlement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "payout = order_value - commission - fees - gst_on_fees - gst_tcs(0.5% of net taxable) - tds_194O(0.1%)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Fees carry 18% GST (ITC available). TDS 194O -> it_2025 393(1) table (verify sl. no.).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_seller",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.cosmetics_personal_care.retailer_perk_194r",
+      "name": "Retailer incentive in kind (gold coin, trip, gadget)",
+      "kind": "informational",
+      "description": "Non-cash rewards to retailers/distributors for target achievement (foreign trips, gold coins, appliances).",
+      "aliases": {
+        "en": [
+          "dealer trip",
+          "gold coin scheme",
+          "gift scheme",
+          "incentive in kind",
+          "reward"
+        ],
+        "hi_latn": [
+          "trip scheme",
+          "gift scheme",
+          "sone ka sikka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "trip",
+          "gold coin",
+          "gift scheme",
+          "reward"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "fmv of benefit ; TDS 10% if > Rs 20,000 per year",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "itc": "blocked",
+        "notes": "TDS 194R (it_1961) / 393(1) table, benefit or perquisite of business (it_2025 — verify sl. no.); gifts: ITC blocked u/s 17(5)(h).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.importer",
+          "role.d2c_brand",
+          "role.super_stockist",
+          "role.distributor",
+          "role.sub_distributor",
+          "role.wholesaler",
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.mrp",
+    "chg.base_price",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.quantity_discount",
+    "chg.scheme_discount",
+    "chg.special_discount",
+    "chg.festive_offer_discount",
+    "chg.coupon_discount",
+    "chg.loyalty_redemption",
+    "chg.free_goods",
+    "chg.rate_difference",
+    "chg.turnover_discount",
+    "chg.freight_outward",
+    "chg.freight_inward",
+    "chg.packing_forwarding",
+    "chg.insurance_transit",
+    "chg.delivery_charge",
+    "chg.cod_fee",
+    "chg.platform_fee",
+    "chg.convenience_fee",
+    "chg.card_surcharge",
+    "chg.gift_wrapping",
+    "chg.carry_bag",
+    "chg.sample_free",
+    "chg.damage_deduction",
+    "chg.shortage_deduction",
+    "chg.late_payment_interest",
+    "chg.advance_adjusted",
+    "chg.previous_balance",
+    "chg.credit_note_adjusted",
+    "chg.tax_inclusive_adjustment",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.gst_tcs",
+    "chg.gst_tds",
+    "chg.tds_income_tax",
+    "chg.brokerage_commission"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Line gross (retail, MRP-inclusive)",
+      "formula": "gross_incl = selling_price_or_mrp * qty",
+      "output": "gross_incl",
+      "applies": "B2C retail"
+    },
+    {
+      "step": 2,
+      "name": "Counter discount",
+      "formula": "net_incl = gross_incl - gross_incl*disc_pct/100 - flat_disc",
+      "output": "net_incl"
+    },
+    {
+      "step": 3,
+      "name": "Back-calculate taxable value per rate",
+      "formula": "taxable = round(net_incl / (1 + gst_rate/100), 2)",
+      "output": "taxable_value"
+    },
+    {
+      "step": 4,
+      "name": "Line gross (B2B, tax-exclusive)",
+      "formula": "gross = ptr_or_pts * billed_qty  (free_qty at 0)",
+      "output": "gross",
+      "applies": "distributor / manufacturer"
+    },
+    {
+      "step": 5,
+      "name": "On-invoice scheme",
+      "formula": "after_sch = gross - gross*scheme_pct/100 - scheme_per_pc*qty",
+      "output": "after_scheme"
+    },
+    {
+      "step": 6,
+      "name": "Trade / special / professional discount",
+      "formula": "after_td = after_sch * (1 - disc_pct/100)",
+      "output": "after_trade_discount"
+    },
+    {
+      "step": 7,
+      "name": "Cash discount (if on invoice)",
+      "formula": "taxable = after_td * (1 - cd_pct/100)",
+      "output": "taxable_value"
+    },
+    {
+      "step": 8,
+      "name": "Freight / packing (if charged)",
+      "formula": "taxable_total = sum(taxable lines) + freight (taxed at highest line rate or as composite with goods)",
+      "output": "taxable_total"
+    },
+    {
+      "step": 9,
+      "name": "GST by rate",
+      "formula": "intra: cgst = sgst = taxable*rate/200 ; inter: igst = taxable*rate/100 ; nil lines 0 ; per rate slab summary",
+      "output": "tax_by_rate"
+    },
+    {
+      "step": 10,
+      "name": "Round off",
+      "formula": "round_off = round(taxable_total + tax) - (taxable_total + tax)",
+      "output": "round_off"
+    },
+    {
+      "step": 11,
+      "name": "Grand total",
+      "formula": "grand_total = taxable_total + tax + round_off",
+      "output": "grand_total"
+    },
+    {
+      "step": 12,
+      "name": "Settlement deductions (outside invoice)",
+      "formula": "payment = grand_total - kasar - expiry/damage credit notes - QPS/price protection CNs - TDS 194Q (0.1% of taxable, buyer-side) ; marketplace: - fees - GST TCS 0.5% - TDS 194O 0.1%",
+      "output": "net_receivable"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "every taxable sale by a regular registered person (B2B and B2C)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.pos_receipt",
+      "when": "retail chains / POS stores (doubles as tax invoice if it carries all rule 46 particulars)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "small retailers for B2C; must still meet invoice particulars if registered",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "composition dealers; registered sellers supplying only nil-rated items (bindi, sindoor)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.invoice_cum_bill_of_supply",
+      "when": "registered seller billing taxable + nil-rated items to an unregistered buyer on one document",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "unregistered shops and informal wholesale cash sales",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "testers, samples, POSM, stock to BA counters / exhibitions, goods on approval",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.job_work_challan",
+      "when": "brand sends materials/packaging to contract manufacturer",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "CoA with each batch from contract manufacturer / to modern trade",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "expiry/damage returns, QPS, price protection, scheme claims",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "distributor claims, short-billing, display/BA service recovery (if not invoiced)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "B2B invoices and credit/debit notes when AATO > Rs 5 cr",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "consignment > Rs 50,000 inter-state (intra-state per state limit)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "primary freight from plant/C&F to distributor",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.stock_transfer_challan",
+      "when": "branch / depot transfers within the same state",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.branch_transfer_invoice",
+      "when": "inter-state depot transfers (distinct persons, IGST)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.purchase_order",
+      "when": "modern trade, institutional/hotel amenities, contract manufacturing",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.sales_order",
+      "when": "DMS/salesman order before billing",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.proforma_invoice",
+      "when": "advance-paid distributor orders, exports, imports",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "imported cosmetics",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.commercial_invoice",
+      "when": "imports/exports",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "imports/exports; modern trade deliveries",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.marketplace_settlement",
+      "when": "marketplace payouts with fee and TCS breakup",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "distributor-retailer monthly reconciliation",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "informal udhaar for small retailers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "advance received (services; goods advances do not attract GST)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tcs_certificate",
+      "when": "GST TCS by e-commerce operator (GSTR-8 credit)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "TDS 194Q/194C/194J/194R deducted by payer",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state sale",
+      "notes": "2.5% or 9% (half of 5/18)."
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state sale",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "intra-UT sale (e.g. Chandigarh, DNH&DD)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state sale, SEZ, branch transfer to another state",
+      "notes": "Baddi/Haridwar plants mostly bill inter-state."
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "GTA freight (if 5% RCM), legal fees, security by non-body-corporate, import of services (foreign brand royalty/consultancy)",
+      "notes": "Royalty to foreign parent for brand use: import of service under RCM 18%."
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "sales through e-commerce operators",
+      "notes": "0.5% of net taxable value (0.25% CGST + 0.25% SGST, or 0.5% IGST)."
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "supplies to government hospitals/departments/PSUs above Rs 2.5 L contract value",
+      "notes": "2%."
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "buyer purchases > Rs 50 L/yr (buyer turnover > Rs 10 cr); contractor/BA agency; professional/technical; benefit to dealers; e-commerce",
+      "notes": "it_1961 194Q / 194C / 194J / 194R / 194O -> it_2025 section 393(1) tables (verify sl. nos.). 0.1% / 1-2% / 2-10% / 10% / 0.1%."
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "generally not applicable (206C(1H) omitted from 1 Apr 2025; cosmetics not in luxury-goods notification — verify)",
+      "notes": "it_1961 206C -> it_2025 section 394."
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "import of cosmetics/perfumes",
+      "notes": "Rate verify for current tariff."
+    },
+    {
+      "tax": "tax.customs.sws",
+      "when": "import",
+      "notes": "10% of BCD (verify exemptions)."
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "import",
+      "notes": "5% or 18% per product, on AV + BCD + SWS."
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.cosmetics_personal_care.cosmetic_mfg_licence",
+      "name": "Cosmetic manufacturing licence (Cosmetics Rules, 2020)",
+      "applies_when": "any manufacturer / loan licensee of cosmetics",
+      "detail": "Issued by the State Licensing Authority (state FDA) under the Drugs and Cosmetics Act, 1940 and Cosmetics Rules, 2020; licence number printed as \"Mfg. Lic. No.\" on labels. Form numbers (application/licence, e.g. COS-5/COS-8) — verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.import_registration",
+      "name": "CDSCO import registration of cosmetics",
+      "applies_when": "import of cosmetics for sale",
+      "detail": "Registration certificate from CDSCO (Central Licensing Authority) per brand/product/manufacturing site; registration no. on imported packs. Import of cosmetics tested on animals prohibited. Form numbers (e.g. COS-1/COS-2) — verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.ayush_licence",
+      "name": "AYUSH drug manufacturing licence for ayurvedic/siddha/unani products",
+      "applies_when": "products sold as ASU medicines (5% medicament classification)",
+      "detail": "Licence from state AYUSH licensing authority under Drugs and Cosmetics Rules, 1945 (ASU provisions; form numbers verify). Absence of licence weakens a medicament classification claim.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.legal_metrology",
+      "name": "Legal Metrology (Packaged Commodities) labelling",
+      "applies_when": "all pre-packaged retail packs",
+      "detail": "MRP (incl. of all taxes), net quantity, month/year of manufacture, unit sale price, manufacturer/packer/importer name & address, consumer care details, country of origin for imports. Selling above MRP is an offence. Institutional/industrial packs marked \"not for retail sale\" have relaxed declarations (verify current wording).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.cosmetic_labelling",
+      "name": "Cosmetic label requirements (Cosmetics Rules, 2020)",
+      "applies_when": "every cosmetic pack",
+      "detail": "Ingredient list, batch no., mfg licence no., use-before date where applicable, warnings (e.g. hair dyes: patch-test caution), \"not tested on animals\" norms.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.bis_standards",
+      "name": "BIS standards for cosmetics",
+      "applies_when": "manufacture/import",
+      "detail": "Cosmetics Rules require conformity to relevant BIS standards (e.g. toilet soap, toothpaste, shampoo, skin creams; IS 4707 lists permitted/restricted raw materials) — specific IS numbers verify. No mandatory BIS certification mark for most cosmetics.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.state_fda_sale",
+      "name": "Sale-side licensing",
+      "applies_when": "retail/wholesale",
+      "detail": "No separate sale licence needed for cosmetics; allopathic OTC/drugs require Form 20/21 drug licences; ASU medicine retail generally exempt from sale licence (verify state practice). Shop & Establishment registration and trade licence apply.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.gst_rate_classification",
+      "name": "GST classification: cosmetic vs medicament",
+      "applies_when": "herbal/ayurvedic/medicated products",
+      "detail": "Common-parlance and therapeutic-use tests; drug licence, label claims and dosage instructions matter. Misclassification at 5% instead of 18% leads to demand with interest and penalty.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.free_sample_itc",
+      "name": "ITC reversal on free samples, testers and gifts",
+      "applies_when": "brands/distributors distributing free goods",
+      "detail": "Sec 17(5)(h) CGST Act blocks ITC on goods disposed as free samples/gifts; buy-X-get-Y and discounts are not free supplies (Circular 92/11/2019-GST).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.e_invoice_eway",
+      "name": "E-invoice and e-way bill",
+      "applies_when": "AATO > Rs 5 cr (e-invoice); consignment > Rs 50,000 (e-way bill)",
+      "detail": "E-invoice for B2B and credit notes; AATO >= Rs 10 cr must report within 30 days. E-way bill for cosmetics (no chapter exemption).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.plastic_epr",
+      "name": "Plastic packaging EPR (brand owners/importers)",
+      "applies_when": "PIBOs using plastic packaging (tubes, bottles, sachets)",
+      "detail": "Registration on CPCB EPR portal and annual targets under Plastic Waste Management Rules; multilayer sachets heavily scrutinised.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.advertising_claims",
+      "name": "Advertising & claims",
+      "applies_when": "brand marketing",
+      "detail": "Drugs and Magic Remedies (Objectionable Advertisements) Act, ASCI code, Consumer Protection Act — unverified fairness/therapeutic claims can reclassify product or invite action.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.denatured_spirit_permit",
+      "name": "Spirit permits for alcohol-based perfumes",
+      "applies_when": "manufacturers of perfumes/sanitisers using ENA/denatured spirit",
+      "detail": "Medicinal and Toilet Preparations (Excise Duties) Act duties were subsumed in GST; state excise permits still needed to procure/possess rectified or denatured spirit (verify state rules).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.cosmetics_personal_care.msme_45_day",
+      "name": "MSME 45-day payment",
+      "applies_when": "buyer purchasing from Udyam-registered micro/small supplier (contract manufacturers, distributors)",
+      "detail": "Pay within 45 days (MSMED Act sec 15); interest 3x RBI bank rate; IT disallowance 43B(h) (it_2025 equivalent — verify section).",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "One-counter cosmetic/bangle (manihari) shop, village haat stall or door-to-door seller. Unregistered (turnover < Rs 40 L). Writes a kacha parchi or nothing; items listed by name, MRP rarely written; round-down (\"kasar\") on cash; udhaar in a khata. Buys from town wholesaler on kacha slips or tax invoices it cannot use. No HSN, no batch, no expiry tracking; sells sachets by the strip.",
+    "scale.micro": "Neighbourhood cosmetic & gift store or ayurvedic store, turnover Rs 40 L-1.5 cr; often composition (1%, bill of supply with legend) or regular with Vyapar/Marg/Busy billing app. Prints MRP, discount, net; GST back-calculated by the app; 4-digit HSN; some still issue cash memos without tax breakup.",
+    "scale.small": "Busy cosmetic store or small distributor/wholesaler (Rs 1.5-10 cr). Tally/Busy/Marg with barcode; B2B invoices with PTR, scheme, free qty, batch & expiry; e-way bills for > Rs 50,000; e-invoice once AATO > Rs 5 cr. Brand DMS used for secondary sales on larger brands.",
+    "scale.medium": "Multi-brand distributor / super stockist or regional beauty chain (Rs 10-100 cr). Company-provided DMS + Tally/ERP; e-invoice, DSR handhelds, beat plans, monthly claim settlement, QPS credit notes; 194Q TDS on purchases; GST TCS reconciliation for online channel.",
+    "scale.large": "National brand / contract manufacturer / omni-channel beauty retailer (Rs 100-500 cr+). SAP/Oracle/Microsoft Dynamics; 6-digit HSN; IRN on every B2B document; depot network with branch-transfer invoices; modern-trade listing fees, BA programmes, price-protection waves (e.g. GST 2.0).",
+    "scale.enterprise_listed": "Listed FMCG/personal care majors and beauty e-retailers. SAP S/4HANA with DMS integration down to retailer level; trade-spend accrual engines; MRP revisions managed SKU-wise with sticker relabelling; disclosures of anti-profiteering pass-through; e-invoice + e-way bill APIs; marketplace settlement reconciliation by order."
+  },
+  "role_variations": {
+    "role.manufacturer": "Bills super stockist/distributor at PTS/DBP exclusive of GST, inter-state from plant/depot with IRN and e-way bill; free testers on challan; QPS/price protection via credit notes.",
+    "role.brand_owner": "May not manufacture; buys from contract manufacturer (goods at product rate or conversion at job-work rate) and sells under its brand; receives listing/display/BA invoices from retailers.",
+    "role.contract_manufacturer": "Bills conversion charges (job work) or finished goods; CoA with each batch; may receive free-issue packaging on job work challan.",
+    "role.importer": "Bill of entry, BCD+SWS in landed cost, IGST credit; stickers MRP/importer details; sells to distributors or chains.",
+    "role.c_and_f_agent": "Does not sell — holds stock on consignment and earns C&F commission (18% service); stock movements on branch-transfer/delivery challans.",
+    "role.super_stockist": "Buys from company at PSS, bills distributors at PTS; margin 2-5%; handles claims.",
+    "role.distributor": "Bills retailers at PTR with batch/expiry, schemes, free qty; collects expiry returns; settles claims with company.",
+    "role.wholesaler": "Market wholesaler sells per dozen/case to small shops at a \"wholesale rate\" below PTR; mix of pakka and kacha bills; kasar on cash.",
+    "role.retailer": "Sells at or below MRP, tax-inclusive; invoices brands for display/BA/listing services; issues POS receipts.",
+    "role.franchisee": "Brand store franchisee bills customers under brand POS, pays royalty (18%, TDS 194J).",
+    "role.ecommerce_seller": "Order-wise invoices through marketplace; GST TCS 0.5% and TDS 194O 0.1% on settlement; returns as credit notes.",
+    "role.d2c_brand": "Own website invoices with shipping/COD fees; contract-manufactured stock; heavy coupons and GWP.",
+    "role.service_provider": "Salon/beauty counter: services at 5% without ITC; retail product sales on separate lines at product rate.",
+    "role.institutional_supplier": "Hotel/airline amenity supplier: no MRP, per-piece rate + branding charges, PO-based.",
+    "role.job_worker": "Filling/packing/labelling on brand-owned materials; job work challan in, conversion invoice out."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "Mumbai: Crawford Market, Abdul Rehman Street and Bhuleshwar/Lohar Chawl lanes are the cosmetic & fancy wholesale hub for western India; Bhiwandi warehouses serve modern trade. Navi Mumbai/Taloja and Palghar have contract manufacturers. Pune/Nagpur distributors cover Vidarbha.",
+      "terms": [
+        "peti",
+        "dazan",
+        "sut",
+        "kunku"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Sadar Bazar (Delhi) is the largest cosmetics/fancy-goods wholesale market in North India; Chandni Chowk katras (Kinari Bazar etc.) for bridal bindi, sindoor, mehendi and make-up kits; Jama Masjid/Chitli Qabar attar shops price per tola. Heavy cash, kacha slips and kasar; transporters from Sadar to UP/Bihar/Rajasthan.",
+      "terms": [
+        "kasar",
+        "parchi",
+        "nag",
+        "darjan",
+        "tola"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata Burrabazar (Canning Street, Bagri Market) supplies cosmetics to East & North-East; alta and sindur are big nil-rated lines for Bengali weddings and pujas; Puja gift packs.",
+      "terms": [
+        "alta",
+        "sindur",
+        "tip",
+        "chhar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad Begum Bazar wholesale; Laad Bazar near Charminar sells bangles with cosmetics; Charminar/Pathergatti attar shops; salon-professional distributors concentrated here.",
+      "terms": [
+        "attar",
+        "gaju",
+        "bottu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Chennai Parrys / George Town (NSC Bose Road) wholesale for cosmetics and sachets; strong sachet culture (shampoo sachets popularised here); kungumam & pottu nil-rated; Coimbatore, Madurai distributors.",
+      "terms": [
+        "kungumam",
+        "pottu",
+        "petti",
+        "thallubadi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Kannauj attar (GI tag) — deg-bhapka distillers selling per kg/tola, gulab, kewra, mitti, shamama; Lucknow Chowk attar shops; Kanpur and Lucknow Aminabad wholesale; Sahebganj (Gorakhpur), Varanasi markets for East UP small shops.",
+      "terms": [
+        "itr",
+        "tola",
+        "ruh",
+        "mitti attar",
+        "kasar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Haridwar (SIDCUL)/Roorkee/Pantnagar host large ayurvedic and personal-care plants set up under the 2003-2010 area-based central excise/income-tax incentive package; GST-era budgetary support (partial CGST refund) for residual period — verify whether any unit still eligible.",
+      "terms": [
+        "ayurvedic",
+        "herbal"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Baddi-Barotiwala-Nalagarh (BBN) hub: soap, shampoo, toothpaste, cosmetics plants of national brands and loan licensees, billing mostly inter-state to Punjab/Haryana/Delhi depots; same legacy incentive note as Uttarakhand (verify).",
+      "terms": [
+        "loan licence",
+        "third party"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Kerala Ayurveda brands (vaidyasalas, Kottakkal-type) sell taila/kuzhambu under drug licence at 5%; hair-oil culture; coconut-oil classification dispute (edible vs hair oil) historically from Kerala — now both 5% (verify). Onam gift kits.",
+      "terms": [
+        "thailam",
+        "kizhivu",
+        "pottu",
+        "kanmashi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Ahmedabad, Vapi and Vadodara contract manufacturers; Gujarat FDCA is an active cosmetic licensing authority; Ahmedabad Relief Road / Dhalgarwad wholesale; \"chandlo\" and \"kanku\" nil-rated lines.",
+      "terms": [
+        "chandlo",
+        "kanku",
+        "bhav",
+        "vatav",
+        "mudat"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DH",
+      "detail": "Daman and Silvassa perfumery, deo and cosmetic units (formerly tax-holiday area) billing inter-state; UTGST applies intra-UT.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Indore (Siyaganj, Rajwada) is a central-India FMCG/cosmetic distribution hub serving MP, Chhattisgarh, parts of Rajasthan and Maharashtra.",
+      "terms": [
+        "peti",
+        "chhoot"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Jaipur Johari/Bapu Bazar bridal cosmetics and lac bangles; Ajmer Dargah attar shops; Marwari wholesalers use \"kasar\" and \"dhara\" terms.",
+      "terms": [
+        "kasar",
+        "dhara",
+        "mahavar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru Chickpet/Avenue Road wholesale; Mysore Sandal Soap (state PSU KSDL, GI) and Mysore agarbatti (GI); sandalwood oil sold under state-controlled supply chain.",
+      "terms": [
+        "kumkuma",
+        "riyayati",
+        "bele"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Guwahati Fancy Bazar distributes to the North-East; agarwood (oud/agar attar) trade from Hojai — CITES/forest permits for agarwood exports (verify).",
+      "terms": [
+        "agar",
+        "oud"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Ludhiana/Jalandhar super stockists receive inter-state supplies from Baddi; Punjab wedding season drives bridal kits and imported makeup.",
+      "terms": [
+        "peti",
+        "mal"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Patna (Maharajganj/Khetan Market) wholesale; sindoor, alta and bindi heavy; supply largely from Kolkata and Delhi via transporters.",
+      "terms": [
+        "sindur",
+        "tikli",
+        "kasar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Vijayawada and Visakhapatnam distributors; kumkuma/pasupu (turmeric) for rituals — turmeric powder is a food item (0/5%), not cosmetic.",
+      "terms": [
+        "kumkuma",
+        "pasupu",
+        "bottu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Cuttack/Bhubaneswar wholesale; alta and sindur demand; supply from Kolkata.",
+      "terms": [
+        "alata",
+        "sindura"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Kashmir saffron-based creams and lavender oil (Bhaderwah) — small producers sell at fairs and online; lavender oil 3301 rate verify.",
+      "terms": [
+        "kesar"
+      ],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "kasar",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.kasar_round_down"
+    },
+    {
+      "term": "chhoot",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.counter_discount_on_mrp"
+    },
+    {
+      "term": "sut",
+      "lang": "mr_latn",
+      "means": "chg.cosmetics_personal_care.counter_discount_on_mrp"
+    },
+    {
+      "term": "chhar",
+      "lang": "bn_latn",
+      "means": "chg.cosmetics_personal_care.counter_discount_on_mrp"
+    },
+    {
+      "term": "thallubadi",
+      "lang": "ta_latn",
+      "means": "chg.cosmetics_personal_care.counter_discount_on_mrp"
+    },
+    {
+      "term": "muft / free maal",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.buy_x_get_y_free"
+    },
+    {
+      "term": "peti",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.volume_case_rate"
+    },
+    {
+      "term": "darjan",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.volume_case_rate"
+    },
+    {
+      "term": "expiry maal",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.expiry_return_credit"
+    },
+    {
+      "term": "rate farak",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.price_protection_mrp_revision"
+    },
+    {
+      "term": "tikli",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.nil_rated_traditional_items"
+    },
+    {
+      "term": "chandlo",
+      "lang": "gu_latn",
+      "means": "chg.cosmetics_personal_care.nil_rated_traditional_items"
+    },
+    {
+      "term": "pottu",
+      "lang": "ta_latn",
+      "means": "chg.cosmetics_personal_care.nil_rated_traditional_items"
+    },
+    {
+      "term": "kungumam",
+      "lang": "ta_latn",
+      "means": "chg.cosmetics_personal_care.nil_rated_traditional_items"
+    },
+    {
+      "term": "alta / mahavar",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.nil_rated_traditional_items"
+    },
+    {
+      "term": "itr / ittar",
+      "lang": "ur_latn",
+      "means": "chg.cosmetics_personal_care.attar_per_tola"
+    },
+    {
+      "term": "shishi",
+      "lang": "ur_latn",
+      "means": "chg.cosmetics_personal_care.bottle_filling_charge"
+    },
+    {
+      "term": "parlour rate",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.salon_professional_discount"
+    },
+    {
+      "term": "claim",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.claim_settlement_secondary"
+    },
+    {
+      "term": "thailam",
+      "lang": "ml_latn",
+      "means": "chg.cosmetics_personal_care.ayurvedic_medicament_line"
+    },
+    {
+      "term": "pudiya / puriya",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.sample_sachet_trial"
+    },
+    {
+      "term": "display ka paisa",
+      "lang": "hi_latn",
+      "means": "chg.cosmetics_personal_care.display_incentive"
+    },
+    {
+      "term": "lad (sachet strip)",
+      "lang": "hi_latn",
+      "means": "fld.cosmetics_personal_care.pack_size"
+    },
+    {
+      "term": "nag",
+      "lang": "hi_latn",
+      "means": "fld.cosmetics_personal_care.qty"
+    },
+    {
+      "term": "bhav",
+      "lang": "gu_latn",
+      "means": "fld.cosmetics_personal_care.rate"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "PTR + MRP + batch + exp columns with shampoo/soap/cream items",
+      "shade no.",
+      "tester / not for sale",
+      "HSN 3303/3304/3305/3306/3307/3401",
+      "BA code",
+      "ml / g pack sizes with MRP",
+      "attar per tola",
+      "professional use only"
+    ],
+    "medium": [
+      "12+1 / buy 2 get 1",
+      "TPR",
+      "scheme claim",
+      "kumkum / bindi / sindoor",
+      "face wash, lipstick, kajal, deo, perfume, talc",
+      "salon/parlour"
+    ],
+    "weak": [
+      "MRP",
+      "pcs",
+      "case",
+      "gift set"
+    ],
+    "hsn_prefixes": [
+      "3301",
+      "3302",
+      "3303",
+      "3304",
+      "3305",
+      "3306",
+      "3307",
+      "3401",
+      "9603",
+      "9615",
+      "9616",
+      "9619",
+      "8212",
+      "3808",
+      "1404",
+      "3004"
+    ],
+    "units": [
+      "unit.piece",
+      "unit.millilitre",
+      "unit.gram",
+      "unit.litre",
+      "unit.kilogram",
+      "unit.dozen",
+      "unit.gross",
+      "unit.case",
+      "unit.carton",
+      "unit.box",
+      "unit.pack",
+      "unit.strip",
+      "unit.bottle",
+      "unit.tube",
+      "unit.set",
+      "unit.tola"
+    ],
+    "negative": [
+      "HUID",
+      "karat / 916",
+      "per metre",
+      "Schedule H / Rx",
+      "drug strip / tablet",
+      "per sq ft",
+      "freight per tonne",
+      "room night"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.cosmetics_personal_care.selling_le_mrp",
+      "check": "selling_price_per_unit (incl. GST) <= mrp (or revised_mrp) for every retail line",
+      "severity": "error"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.back_calc_taxable",
+      "check": "mrp_inclusive bills: taxable_value = net_incl / (1 + gst_rate/100) (+/-0.05 per line)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.b2b_line_math",
+      "check": "taxable_value = rate*qty - scheme_amt - disc_amt - cd_amt (+/-0.05)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.ptr_below_mrp_ex_tax",
+      "check": "B2B rate <= mrp/(1+gst_rate/100) ; implied retailer margin 5-45% else warn",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.gst_split",
+      "check": "intra-state: cgst == sgst == taxable*rate/200 (+/-0.01); inter-state: only igst",
+      "severity": "error"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.hsn_rate_map",
+      "check": "3305 10 / 3305 90 11 / 3401 11 / 3306 10 / 9603 21 -> 5% ; 3303 / 3304 (except powders & nil items) / 3307 20 -> 18% ; bindi/sindoor/kumkum/alta/kajal (non-pencil) -> 0 ; 3004 ayurvedic -> 5%",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.no_3pct_or_old_slabs",
+      "check": "gst_rate in {0,5,18}; 12% or 28% on invoices dated >= 22 Sep 2025 is an error; 3% only on imitation jewellery lines",
+      "severity": "error"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.free_qty_zero_value",
+      "check": "free_qty lines carry zero value and are excluded from taxable value",
+      "severity": "info"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.tester_zero_value",
+      "check": "tester_flag true -> rate 0 and document is a delivery challan, not a sale",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.expiry_after_invoice",
+      "check": "expiry_date > invoice_date on sales; credit-note lines with return_reason=expired should have expiry_date <= return date",
+      "severity": "error"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.near_expiry_flag",
+      "check": "expiry_date - invoice_date < 90 days on B2B sale -> warn (near-expiry dumping)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.mixed_supply_gift_set",
+      "check": "gift set / combo with components of different rates billed at a single price -> rate must equal highest component rate",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.ayurvedic_needs_licence",
+      "check": "regulatory_class = ayurvedic_siddha_unani_drug or HSN 3003/3004 at 5% -> drug_licence_no or manufacturer AYUSH licence present",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.composition_no_tax",
+      "check": "bill_of_supply / composition seller -> no CGST/SGST/IGST lines; legend present",
+      "severity": "error"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.hsn_digits",
+      "check": "HSN length >= 4 (AATO <= Rs 5 cr) or >= 6 (AATO > Rs 5 cr); B2C may use 4",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.eway_threshold",
+      "check": "consignment value > Rs 50,000 inter-state (or state limit intra-state) -> e-way bill no. present",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.einvoice_threshold",
+      "check": "B2B invoice from seller with AATO > Rs 5 cr -> IRN + QR present",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.totals",
+      "check": "grand_total = sum(taxable) + sum(tax) + round_off ; |round_off| < 1",
+      "severity": "error"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.back_bar_no_mrp_ok",
+      "check": "professional_use_flag true -> missing MRP is acceptable; otherwise MRP required on retail packs",
+      "severity": "info"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.not_apparel_threshold",
+      "check": "Rs 2,500 per-piece threshold does not apply; if such logic fires, item is mis-detected (apparel/footwear)",
+      "severity": "info"
+    },
+    {
+      "id": "rule.cosmetics_personal_care.unit_sale_price",
+      "check": "unit_sale_price ~= mrp / net quantity in standard unit (+/-1%)",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Kacha parchi — village/small-town cosmetic & bangle (manihari) shop, Gorakhpur",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "header": {
+        "bill_kind": "kacha_estimate",
+        "shop": "Maa Durga Cosmetic & Choodi Bhandar (unregistered, turnover ~Rs 12 L)",
+        "gstin": null,
+        "bill_no": "47 (carbon-copy book)",
+        "date": "2026-11-02",
+        "customer": "name not written",
+        "language": "Hindi, handwritten",
+        "price_basis": "mrp_inclusive"
+      },
+      "lines": [
+        {
+          "item": "Kajal (stick-free, tin) MRP 60",
+          "qty": 2,
+          "mrp": 60,
+          "rate_charged": 55,
+          "amount": 110
+        },
+        {
+          "item": "Nail polish MRP 45",
+          "qty": 3,
+          "mrp": 45,
+          "rate_charged": 40,
+          "amount": 120
+        },
+        {
+          "item": "Fairness/skin cream 50 g MRP 99",
+          "qty": 1,
+          "mrp": 99,
+          "rate_charged": 95,
+          "amount": 95
+        },
+        {
+          "item": "Shampoo sachets (lad/strip of 16 x Rs 2)",
+          "qty": 1,
+          "unit": "strip",
+          "mrp": 32,
+          "rate_charged": 30,
+          "amount": 30
+        },
+        {
+          "item": "Bindi patta (tikli) MRP 20",
+          "qty": 2,
+          "mrp": 20,
+          "rate_charged": 20,
+          "amount": 40
+        },
+        {
+          "item": "Coconut hair oil 100 ml MRP 62",
+          "qty": 1,
+          "mrp": 62,
+          "rate_charged": 60,
+          "amount": 60
+        },
+        {
+          "item": "Mehendi cone",
+          "qty": 4,
+          "mrp": 15,
+          "rate_charged": 12.5,
+          "amount": 50,
+          "note": "\"4 cone 50\""
+        }
+      ],
+      "totals": {
+        "sum": 505,
+        "kasar_round_down": -5,
+        "amount_received_cash": 500,
+        "gst": 0
+      },
+      "notes": "Unregistered shop below Rs 40 L threshold: no GST charged, no HSN, no tax line. Prices are at or below MRP; kajal (non-pencil) and bindi are nil-rated anyway. Stock bought in cash from Sahebganj wholesale market on kacha parchis; parchi shows \"kul 505 — 500 liye\". Parser: detect kacha by absence of GSTIN/tax, words like \"kul\", \"liye\", \"baki\"."
+    },
+    {
+      "title": "POS tax invoice — cosmetic & gift store, Pune (MRP-inclusive, mixed 0/5/18%)",
+      "scale": "scale.small",
+      "state": "state.MH",
+      "header": {
+        "bill_kind": "tax_invoice",
+        "seller": "Shringar Cosmetics (proprietorship, regular GSTIN 27xxxxx)",
+        "invoice_no": "SC/26-27/04187",
+        "date": "2026-10-18",
+        "customer": "Walk-in (B2C), mobile 98XXXXXX21",
+        "software": "Marg/Vyapar-style POS",
+        "place_of_supply": "state.MH",
+        "price_basis": "mrp_inclusive"
+      },
+      "lines": [
+        {
+          "item": "Anti-dandruff shampoo 340 ml",
+          "hsn": "3305",
+          "mrp": 399,
+          "qty": 1,
+          "disc_pct": 10,
+          "net_incl": 359.1,
+          "gst_rate": 5,
+          "taxable_value": 342.0,
+          "cgst": 8.55,
+          "sgst": 8.55,
+          "igst": 0,
+          "line_total": 359.1
+        },
+        {
+          "item": "Toilet soap 4 x 125 g value pack",
+          "hsn": "3401",
+          "mrp": 240,
+          "qty": 1,
+          "disc_pct": 10,
+          "net_incl": 216.0,
+          "gst_rate": 5,
+          "taxable_value": 205.71,
+          "cgst": 5.14,
+          "sgst": 5.14,
+          "igst": 0,
+          "line_total": 215.99
+        },
+        {
+          "item": "Toothpaste 150 g",
+          "hsn": "3306",
+          "mrp": 125,
+          "qty": 2,
+          "disc_pct": 0,
+          "net_incl": 250.0,
+          "gst_rate": 5,
+          "taxable_value": 238.1,
+          "cgst": 5.95,
+          "sgst": 5.95,
+          "igst": 0,
+          "line_total": 250.0
+        },
+        {
+          "item": "Matte lipstick 4.2 g (shade 102)",
+          "hsn": "3304",
+          "mrp": 649,
+          "qty": 1,
+          "disc_pct": 10,
+          "net_incl": 584.1,
+          "gst_rate": 18,
+          "taxable_value": 495.0,
+          "cgst": 44.55,
+          "sgst": 44.55,
+          "igst": 0,
+          "line_total": 584.1
+        },
+        {
+          "item": "Eau de parfum 100 ml",
+          "hsn": "3303",
+          "mrp": 1299,
+          "qty": 1,
+          "disc_pct": 15,
+          "net_incl": 1104.15,
+          "gst_rate": 18,
+          "taxable_value": 935.72,
+          "cgst": 84.21,
+          "sgst": 84.21,
+          "igst": 0,
+          "line_total": 1104.14
+        },
+        {
+          "item": "Deodorant body spray 150 ml",
+          "hsn": "3307",
+          "mrp": 260,
+          "qty": 1,
+          "disc_pct": 10,
+          "net_incl": 234.0,
+          "gst_rate": 18,
+          "taxable_value": 198.31,
+          "cgst": 17.85,
+          "sgst": 17.85,
+          "igst": 0,
+          "line_total": 234.01
+        },
+        {
+          "item": "Kumkum 10 g",
+          "hsn": "3304",
+          "mrp": 30,
+          "qty": 1,
+          "disc_pct": 0,
+          "net_incl": 30.0,
+          "gst_rate": 0,
+          "taxable_value": 30.0,
+          "cgst": 0.0,
+          "sgst": 0.0,
+          "igst": 0,
+          "line_total": 30.0
+        }
+      ],
+      "totals": {
+        "gross_mrp": 3127.0,
+        "discount": 349.65,
+        "taxable": 2444.84,
+        "cgst": 166.25,
+        "sgst": 166.25,
+        "igst": 0.0,
+        "nil_value": 30.0,
+        "total_before_round_off": 2777.34,
+        "round_off": -0.34,
+        "grand_total": 2777,
+        "tax_summary_by_rate": {
+          "5": {
+            "taxable": 785.81,
+            "tax": 39.28
+          },
+          "18": {
+            "taxable": 1629.03,
+            "tax": 293.22
+          },
+          "0": {
+            "taxable": 30.0,
+            "tax": 0.0
+          }
+        }
+      },
+      "notes": "Taxable = (MRP x qty - discount)/(1+rate). Shampoo, soap, toothpaste at 5% after GST 2.0; lipstick, perfume, deodorant 18%; kumkum nil. Bill prints \"You saved Rs 349.65\". HSN 4-digit (AATO < Rs 5 cr)."
+    },
+    {
+      "title": "Distributor tax invoice to cosmetic retailer, Ahmedabad (PTR, free goods, TPR, CD)",
+      "scale": "scale.medium",
+      "state": "state.GJ",
+      "header": {
+        "bill_kind": "tax_invoice",
+        "seller": "Shreeji Distributors (regular, Busy/Tally + company DMS)",
+        "invoice_no": "SD/2627/11952",
+        "date": "2026-11-12",
+        "buyer": "Krishna Cosmetics, Maninagar (GSTIN 24xxxxx)",
+        "beat_route": "Thu - Maninagar",
+        "salesman": "DSR-07",
+        "credit_days": 14,
+        "price_basis": "tax_exclusive",
+        "place_of_supply": "state.GJ"
+      },
+      "lines": [
+        {
+          "item": "Shampoo 180 ml (12+1 scheme)",
+          "hsn": "330510",
+          "mrp": 199,
+          "qty": 24,
+          "free_qty": 2,
+          "rate": 151.62,
+          "gross": 3638.88,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 0,
+          "disc_amt": 0.0,
+          "cd_pct": 1,
+          "cd_amt": 36.39,
+          "taxable_value": 3602.49,
+          "gst_rate": 5,
+          "cgst": 90.06,
+          "sgst": 90.06,
+          "igst": 0,
+          "line_total": 3782.61
+        },
+        {
+          "item": "Coconut hair oil 300 ml (TPR 3%)",
+          "hsn": "330590",
+          "mrp": 210,
+          "qty": 36,
+          "free_qty": 0,
+          "rate": 164.0,
+          "gross": 5904.0,
+          "scheme_pct": 3,
+          "scheme_amt": 177.12,
+          "disc_pct": 0,
+          "disc_amt": 0.0,
+          "cd_pct": 1,
+          "cd_amt": 57.27,
+          "taxable_value": 5669.61,
+          "gst_rate": 5,
+          "cgst": 141.74,
+          "sgst": 141.74,
+          "igst": 0,
+          "line_total": 5953.09
+        },
+        {
+          "item": "Moisturising face cream 50 g",
+          "hsn": "330499",
+          "mrp": 299,
+          "qty": 12,
+          "free_qty": 0,
+          "rate": 190.04,
+          "gross": 2280.48,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 2,
+          "disc_amt": 45.61,
+          "cd_pct": 1,
+          "cd_amt": 22.35,
+          "taxable_value": 2212.52,
+          "gst_rate": 18,
+          "cgst": 199.13,
+          "sgst": 199.13,
+          "igst": 0,
+          "line_total": 2610.78
+        },
+        {
+          "item": "Talcum powder 300 g",
+          "hsn": "330491",
+          "mrp": 245,
+          "qty": 12,
+          "free_qty": 0,
+          "rate": 186.67,
+          "gross": 2240.04,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 0,
+          "disc_amt": 0.0,
+          "cd_pct": 1,
+          "cd_amt": 22.4,
+          "taxable_value": 2217.64,
+          "gst_rate": 5,
+          "cgst": 55.44,
+          "sgst": 55.44,
+          "igst": 0,
+          "line_total": 2328.52
+        },
+        {
+          "item": "Glycerine soap 75 g x 3",
+          "hsn": "340111",
+          "mrp": 149,
+          "qty": 24,
+          "free_qty": 0,
+          "rate": 120.62,
+          "gross": 2894.88,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 0,
+          "disc_amt": 0.0,
+          "cd_pct": 1,
+          "cd_amt": 28.95,
+          "taxable_value": 2865.93,
+          "gst_rate": 5,
+          "cgst": 71.65,
+          "sgst": 71.65,
+          "igst": 0,
+          "line_total": 3009.23
+        }
+      ],
+      "totals": {
+        "gross": 16958.28,
+        "scheme": 177.12,
+        "discount": 45.61,
+        "cash_discount": 167.36,
+        "taxable": 16568.19,
+        "cgst": 558.02,
+        "sgst": 558.02,
+        "igst": 0.0,
+        "total_before_round_off": 17684.23,
+        "round_off": -0.23,
+        "grand_total": 17684,
+        "tax_summary_by_rate": {
+          "5": {
+            "taxable": 14355.67,
+            "tax": 717.78
+          },
+          "18": {
+            "taxable": 2212.52,
+            "tax": 398.26
+          }
+        }
+      },
+      "notes": "PTR = MRP/(1+GST) x (1 - retailer margin): shampoo 151.62 (20%), hair oil 164.00 (18%), face cream 190.04 (25%), talc 186.67 (20%), soap 120.62 (15%). 2 free shampoos at zero value (12+1). CD 1% on invoice reduces taxable value. Value < Rs 50,000 so no e-way bill. Distributor claims the 2 free units and 3% TPR from the company via claim credit note."
+    },
+    {
+      "title": "Manufacturer e-invoice, Baddi (HP) to super stockist, Ludhiana (IGST, e-way bill)",
+      "scale": "scale.large",
+      "state": "state.HP",
+      "header": {
+        "bill_kind": "tax_invoice",
+        "seller": "XYZ Consumer Care Ltd, Baddi plant (SAP S/4HANA)",
+        "invoice_no": "BD2627000781",
+        "date": "2026-12-03",
+        "buyer": "Super stockist, Ludhiana (GSTIN 03xxxxx)",
+        "place_of_supply": "state.PB",
+        "irn_ack": "IRN generated (64-char hash), Ack No 1126xxxxxxxxx, signed QR printed",
+        "e_way_bill": "EWB generated, ~150 km, valid 1 day",
+        "transport": "Truck PB-10-xx-xxxx, LR attached",
+        "terms": "FOR destination; 21 days credit",
+        "price_basis": "tax_exclusive"
+      },
+      "lines": [
+        {
+          "item": "Toilet soap 4 x 100 g (24 packs/case)",
+          "hsn": "340111",
+          "mrp": 180,
+          "qty": 2400,
+          "free_qty": 0,
+          "rate": 121.12,
+          "gross": 290688.0,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 1.5,
+          "disc_amt": 4360.32,
+          "cd_pct": 0,
+          "cd_amt": 0.0,
+          "taxable_value": 286327.68,
+          "gst_rate": 5,
+          "cgst": 0,
+          "sgst": 0,
+          "igst": 14316.38,
+          "line_total": 300644.06
+        },
+        {
+          "item": "Shampoo 650 ml (12/case)",
+          "hsn": "330510",
+          "mrp": 599,
+          "qty": 480,
+          "free_qty": 0,
+          "rate": 403.08,
+          "gross": 193478.4,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 1.5,
+          "disc_amt": 2902.18,
+          "cd_pct": 0,
+          "cd_amt": 0.0,
+          "taxable_value": 190576.22,
+          "gst_rate": 5,
+          "cgst": 0,
+          "sgst": 0,
+          "igst": 9528.81,
+          "line_total": 200105.03
+        },
+        {
+          "item": "Toothpaste 200 g (48/case)",
+          "hsn": "330610",
+          "mrp": 140,
+          "qty": 1440,
+          "free_qty": 0,
+          "rate": 94.21,
+          "gross": 135662.4,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 1.5,
+          "disc_amt": 2034.94,
+          "cd_pct": 0,
+          "cd_amt": 0.0,
+          "taxable_value": 133627.46,
+          "gst_rate": 5,
+          "cgst": 0,
+          "sgst": 0,
+          "igst": 6681.37,
+          "line_total": 140308.83
+        },
+        {
+          "item": "Body lotion 400 ml (24/case)",
+          "hsn": "330499",
+          "mrp": 425,
+          "qty": 360,
+          "free_qty": 0,
+          "rate": 254.48,
+          "gross": 91612.8,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 1.5,
+          "disc_amt": 1374.19,
+          "cd_pct": 0,
+          "cd_amt": 0.0,
+          "taxable_value": 90238.61,
+          "gst_rate": 18,
+          "cgst": 0,
+          "sgst": 0,
+          "igst": 16242.95,
+          "line_total": 106481.56
+        },
+        {
+          "item": "Deodorant 150 ml (48/case)",
+          "hsn": "330720",
+          "mrp": 299,
+          "qty": 600,
+          "free_qty": 0,
+          "rate": 179.04,
+          "gross": 107424.0,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 1.5,
+          "disc_amt": 1611.36,
+          "cd_pct": 0,
+          "cd_amt": 0.0,
+          "taxable_value": 105812.64,
+          "gst_rate": 18,
+          "cgst": 0,
+          "sgst": 0,
+          "igst": 19046.28,
+          "line_total": 124858.92
+        }
+      ],
+      "totals": {
+        "gross": 818865.6,
+        "scheme": 0.0,
+        "discount": 12282.99,
+        "cash_discount": 0.0,
+        "taxable": 806582.61,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "igst": 65815.79,
+        "total_before_round_off": 872398.4,
+        "round_off": -0.4,
+        "grand_total": 872398,
+        "tax_summary_by_rate": {
+          "5": {
+            "taxable": 610531.36,
+            "tax": 30526.56
+          },
+          "18": {
+            "taxable": 196051.25,
+            "tax": 35289.23
+          }
+        }
+      },
+      "notes": "Price to super stockist = MRP/(1+GST) x 0.80 (retailer 20%) x 0.92 (distributor 8%) x 0.96 (SS 4%); 1.5% special on-invoice discount. 6-digit HSN (AATO > Rs 5 cr). Inter-state: IGST only. Buyer with turnover > Rs 10 cr deducts TDS 0.1% u/s 194Q (it_2025 section 393(1) table — verify sl. no.) on purchases above Rs 50 L in the year; no TCS (206C(1H) omitted). Legacy: Baddi units enjoyed area-based excise exemption pre-GST; a GST budgetary-support refund scheme ran for remaining eligibility (verify if any unit still eligible in FY 2026-27)."
+    },
+    {
+      "title": "Professional-channel distributor to salon, Hyderabad (back-bar packs without MRP + retail packs)",
+      "scale": "scale.small",
+      "state": "state.TS",
+      "header": {
+        "bill_kind": "tax_invoice",
+        "seller": "Salon Pro Distributors, Begum Bazar (regular, Tally)",
+        "invoice_no": "SPD/26-27/1408",
+        "date": "2026-09-29",
+        "buyer": "Glow Unisex Salon, Kukatpally (GSTIN 36xxxxx; pays 5% on services without ITC)",
+        "channel_class": "salon_professional",
+        "credit_days": 30,
+        "price_basis": "tax_exclusive",
+        "place_of_supply": "state.TS"
+      },
+      "lines": [
+        {
+          "item": "Professional shampoo 1000 ml back-bar (professional use only)",
+          "hsn": "330510",
+          "mrp": null,
+          "qty": 6,
+          "free_qty": 0,
+          "rate": 950.0,
+          "gross": 5700.0,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 10,
+          "disc_amt": 570.0,
+          "cd_pct": 0,
+          "cd_amt": 0.0,
+          "taxable_value": 5130.0,
+          "gst_rate": 5,
+          "cgst": 128.25,
+          "sgst": 128.25,
+          "igst": 0,
+          "line_total": 5386.5
+        },
+        {
+          "item": "Permanent hair colour tube 60 g",
+          "hsn": "330590",
+          "mrp": null,
+          "qty": 40,
+          "free_qty": 4,
+          "rate": 310.0,
+          "gross": 12400.0,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 10,
+          "disc_amt": 1240.0,
+          "cd_pct": 0,
+          "cd_amt": 0.0,
+          "taxable_value": 11160.0,
+          "gst_rate": 18,
+          "cgst": 1004.4,
+          "sgst": 1004.4,
+          "igst": 0,
+          "line_total": 13168.8
+        },
+        {
+          "item": "Cream developer 6% 1000 ml",
+          "hsn": "330590",
+          "mrp": null,
+          "qty": 6,
+          "free_qty": 0,
+          "rate": 420.0,
+          "gross": 2520.0,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 10,
+          "disc_amt": 252.0,
+          "cd_pct": 0,
+          "cd_amt": 0.0,
+          "taxable_value": 2268.0,
+          "gst_rate": 18,
+          "cgst": 204.12,
+          "sgst": 204.12,
+          "igst": 0,
+          "line_total": 2676.24
+        },
+        {
+          "item": "Keratin smoothening kit (salon)",
+          "hsn": "330590",
+          "mrp": null,
+          "qty": 2,
+          "free_qty": 0,
+          "rate": 2800.0,
+          "gross": 5600.0,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 10,
+          "disc_amt": 560.0,
+          "cd_pct": 0,
+          "cd_amt": 0.0,
+          "taxable_value": 5040.0,
+          "gst_rate": 18,
+          "cgst": 453.6,
+          "sgst": 453.6,
+          "igst": 0,
+          "line_total": 5947.2
+        },
+        {
+          "item": "Retail shampoo 250 ml (MRP 750) for salon shelf",
+          "hsn": "330510",
+          "mrp": 750,
+          "qty": 12,
+          "free_qty": 0,
+          "rate": 500.0,
+          "gross": 6000.0,
+          "scheme_pct": 0,
+          "scheme_amt": 0.0,
+          "disc_pct": 0,
+          "disc_amt": 0.0,
+          "cd_pct": 0,
+          "cd_amt": 0.0,
+          "taxable_value": 6000.0,
+          "gst_rate": 5,
+          "cgst": 150.0,
+          "sgst": 150.0,
+          "igst": 0,
+          "line_total": 6300.0
+        }
+      ],
+      "totals": {
+        "gross": 32220.0,
+        "scheme": 0.0,
+        "discount": 2622.0,
+        "cash_discount": 0.0,
+        "taxable": 29598.0,
+        "cgst": 1940.37,
+        "sgst": 1940.37,
+        "igst": 0.0,
+        "total_before_round_off": 33478.74,
+        "round_off": 0.26,
+        "grand_total": 33479,
+        "tax_summary_by_rate": {
+          "5": {
+            "taxable": 11130.0,
+            "tax": 556.5
+          },
+          "18": {
+            "taxable": 18468.0,
+            "tax": 3324.24
+          }
+        }
+      },
+      "notes": "Back-bar packs carry \"for professional use only — not for retail sale\" and no MRP; 10% professional discount. Hair colour 4+40 = 10% free (4 free tubes, zero value). Retail packs at 30% off MRP ex-GST (rate 500.00). Hair colour and developer assumed 18% (only hair oil/shampoo moved to 5% — verify). The salon cannot take ITC (5% no-ITC service rate), so GST on this bill is its cost."
+    },
+    {
+      "title": "Bill of supply — composition ayurvedic & cosmetic store, Kozhikode",
+      "scale": "scale.micro",
+      "state": "state.KL",
+      "header": {
+        "bill_kind": "bill_of_supply",
+        "seller": "Sree Vaidya Ayurveda Stores (composition, GSTIN 32xxxxx)",
+        "bill_no": "BS/0961",
+        "date": "2026-08-21",
+        "customer": "Walk-in",
+        "legend": "composition taxable person, not eligible to collect tax on supplies",
+        "language": "Malayalam + English, Vyapar app"
+      },
+      "lines": [
+        {
+          "item": "Ayurvedic hair oil (kesh taila) 200 ml",
+          "mrp": 240,
+          "qty": 2,
+          "disc_pct": 5,
+          "amount": 456.0
+        },
+        {
+          "item": "Kumkumadi tailam 10 ml",
+          "mrp": 450,
+          "qty": 1,
+          "disc_pct": 5,
+          "amount": 427.5
+        },
+        {
+          "item": "Herbal face wash 100 ml",
+          "mrp": 175,
+          "qty": 1,
+          "disc_pct": 5,
+          "amount": 166.25
+        },
+        {
+          "item": "Coconut oil 500 ml",
+          "mrp": 210,
+          "qty": 1,
+          "disc_pct": 5,
+          "amount": 199.5
+        },
+        {
+          "item": "Ayurvedic tooth powder 100 g",
+          "mrp": 60,
+          "qty": 2,
+          "disc_pct": 5,
+          "amount": 114.0
+        }
+      ],
+      "totals": {
+        "sum": 1363.25,
+        "round_off": -0.25,
+        "grand_total": 1363,
+        "tax_on_bill": 0,
+        "composition_tax_borne_by_shop_on_this_sale": 13.63,
+        "composition_tax_note": "1% of turnover (0.5% CGST + 0.5% SGST) paid by the shop via CMP-08, not collected"
+      },
+      "notes": "Composition dealer: no tax shown, no ITC. Mix of ayurvedic medicaments (drug-licensed taila, 3004) and cosmetics (face wash 3304/3401) — classification matters only to the supplier, not on this bill. Coconut oil in small packs: classification dispute (1513 edible vs 3305 hair oil) now rate-neutral at 5% after GST 2.0 (verify)."
+    }
+  ],
+  "edge_cases": [
+    "GST 2.0 transition (22 Sep 2025): shampoo/soap/hair oil/toothpaste dropped 18% -> 5%; old-MRP stock sold with revised-MRP stickers; invoices around the date show both rates for the same SKU; distributors received price-protection credit notes.",
+    "Coconut oil in 100-500 ml bottles: edible oil (1513) vs hair oil (3305) dispute — litigation history; rates now equal at 5% but HSN on invoice still differs by brand.",
+    "Herbal/ayurvedic creams: brand claims 3004 (5%) with AYUSH licence; department argues 3304 (18%) cosmetic — same product category taxed differently across brands.",
+    "Gift set of soap (5%) + deodorant (18%) at one price -> whole set 18% (mixed supply); retailer splitting price on the bill to charge 5% on part is a mismatch with brand invoice.",
+    "Buy-2-get-1 at counter: three lines with one at zero, or three lines at 2/3 price each — both valid; validator must compare total, not per-unit vs MRP.",
+    "Testers found sold at counters (\"tester\" pack sold cheap) — unbilled supply; detection: \"tester\" in POS item name with non-zero price.",
+    "Composition cosmetic shop selling imitation jewellery and cosmetics: still 1% on turnover; cannot issue tax invoice; cannot make inter-state sales (including online marketplace inter-state orders).",
+    "Salon buys retail packs for resale and back-bar packs for consumption: salon at 5% without ITC cannot claim ITC on either; if salon opts for regular 18% (where allowed — verify), ITC rules change.",
+    "Display incentive given as credit note \"against purchases\" — tax authorities treat it as consideration for retailer service (18%) rather than a discount; mismatch if retailer does not invoice.",
+    "Expiry returns after 30 November of next FY: GST credit note not permitted; distributor issues financial credit note and the original output tax stays.",
+    "Kajal pencil vs kajal (tin/stick): pencil is taxable (18%) while kajal is nil — description-level detection needed.",
+    "Attar sold in Kannauj per kg to a perfumer in another state: tax invoice with IGST; same attar sold per tola at the Kannauj retail counter on a kacha slip — rate of 3301 to verify.",
+    "Imported perfume with MRP sticker lower than old print after duty change: bill at the sticker MRP; old printed foreign price irrelevant.",
+    "Marketplace-fulfilled orders: seller invoice generated by marketplace in seller GSTIN; GST TCS 0.5% and TDS 194O (it_2025 393 table) reconcile to settlement, not to invoice total.",
+    "Hotel amenity kits with no MRP but individual mini bottles: institutional exemption from MRP — not a Legal Metrology breach if marked \"not for retail sale\" (verify).",
+    "Sachets sold by strip: qty may be \"1 lad\" = 16 sachets; parser must convert strip to pieces using units_per_case or pack text."
+  ],
+  "related_verticals": [
+    "vert.fmcg_distribution",
+    "vert.kirana_general_retail",
+    "vert.pharma_medical_distribution",
+    "vert.salon_wellness_fitness",
+    "vert.ecommerce_marketplace_seller",
+    "vert.import_export_trade",
+    "vert.manufacturing_job_work",
+    "vert.chemicals_plastics_packaging",
+    "vert.hotels_hospitality",
+    "vert.jewellery_bullion",
+    "vert.stationery_books_toys_gifts",
+    "vert.optical_watches_accessories"
+  ],
+  "sources_to_verify": [
+    "CBIC GST rate notifications effective 22 Sep 2025 (Notifications 09-17/2025-Central Tax (Rate)) — confirm entries for shampoo, hair oil, toilet soap, toothpaste, talcum/face powder, shaving preparations, toothbrush, hair colour",
+    "Exemption entry for kajal/kumkum/bindi/sindur/alta (Notification 2/2017-CTR as amended) — confirm after GST 2.0",
+    "CBIC Circular 92/11/2019-GST (free samples, buy-one-get-one, discounts)",
+    "Drugs and Cosmetics Act, 1940; Cosmetics Rules, 2020 (licence/registration form numbers)",
+    "Drugs and Cosmetics Rules, 1945 — ASU drug licensing provisions",
+    "Legal Metrology (Packaged Commodities) Rules, 2011 as amended (MRP, unit sale price, institutional pack exemption); DoCA revised-MRP sticker permission for GST 2.0 transition",
+    "Supreme Court rulings on coconut oil classification (edible vs hair oil) and ayurvedic vs cosmetic classification",
+    "Customs Tariff chapter 33 current BCD rates (post Budget 2026-27)",
+    "Income-tax Act, 2025 section 393/394 tables for 194Q/194C/194J/194O/194R equivalents",
+    "Kannauj attar GI registration; Mysore Sandal Soap GI",
+    "Plastic Waste Management Rules — EPR for PIBOs"
+  ]
+}

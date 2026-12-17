@@ -1,0 +1,6385 @@
+{
+  "id": "vert.textiles_apparel",
+  "name": "Textiles, yarn, fabric, processing and apparel",
+  "sector": "mixed",
+  "summary": "Whole textile chain: fibre (raw cotton, PSF/VSF) → yarn (count/denier, per kg) → grey fabric (taka/than, per metre; powerloom/handloom) → processing job work (dyeing, printing, embroidery, per metre/per 1,000 stitches, shrinkage) → finished fabric, sarees, dress material (per piece/metre) → readymade garments and hosiery (size sets, per dozen, MRP) → retail, tailoring and uniforms. Wholesale billing is dominated by market conventions: taka meter lists, kasar/bataav discounts, dhara credit days with 18-24% interest, dalali brokers, goods return and rate difference credit notes, \"subject to Surat jurisdiction\" clauses. GST 2.0 (22 Sep 2025): fibre/yarn/fabric 5%, apparel and made-ups 5% up to Rs 2,500 per piece transaction value else 18%, textile job work 5%.",
+  "subsegments": [
+    {
+      "id": "vert.textiles_apparel.fibre_cotton",
+      "name": "Raw cotton, ginning, fibre trading (PSF/VSF)",
+      "notes": "Ginning/pressing detail in vert.agro_processing.",
+      "billing_specifics": [
+        "Raw cotton per candy (355.6 kg) or quintal; bales of ~170 kg",
+        "RCM on raw cotton from agriculturist",
+        "Brokerage 0.5-1% by cotton brokers",
+        "Fibre per kg, ex-plant, freight extra"
+      ]
+    },
+    {
+      "id": "vert.textiles_apparel.yarn_spinning",
+      "name": "Spinning mills and yarn traders",
+      "notes": "Coimbatore, Tiruppur, Rajapalayam, Ludhiana, Bhilwara, Silvassa/Surat (POY/DTY), Panipat (recycled).",
+      "billing_specifics": [
+        "Per kg on net weight after cone + bag tare",
+        "Count (Ne) / denier / filament printed in description",
+        "Bags 45.36 kg or 50 kg; cones 1.5-2.5 kg",
+        "Agent commission separate",
+        "Hank yarn per bundle for handloom",
+        "E-invoice for large mills; 6-digit HSN"
+      ]
+    },
+    {
+      "id": "vert.textiles_apparel.grey_weaving",
+      "name": "Powerloom / grey fabric weavers and grey traders",
+      "notes": "Surat, Bhiwandi, Malegaon, Ichalkaranji, Erode, Panipat, Burhanpur, Siricilla.",
+      "billing_specifics": [
+        "Per metre on taka meter list; taka ~100-120 m",
+        "Job weaving per pick per metre on principal yarn",
+        "Grey \"kora\" fabric traded via dalals with dhara 30-90 days",
+        "Width (panna), reed/pick in quality name"
+      ]
+    },
+    {
+      "id": "vert.textiles_apparel.handloom",
+      "name": "Handloom and handicraft textiles",
+      "notes": "Banarasi, Kanchipuram, Pochampally, Sambalpuri, Chanderi, Maheshwari, Paithani, Tant, Muga, Pashmina, Kullu.",
+      "billing_specifics": [
+        "Per saree/shawl with silk mark / handloom mark reference",
+        "Cooperative societies and state emporia bills",
+        "Weaver often unregistered; master weaver / gaddidar invoices",
+        "Khadi via KVIC outlets exempt (verify)"
+      ]
+    },
+    {
+      "id": "vert.textiles_apparel.processing_job_work",
+      "name": "Processing houses (dyeing, printing, finishing)",
+      "notes": "Surat Pandesara/Sachin/Palsana, Ahmedabad Narol, Pali, Balotra, Jetpur, Tiruppur, Ichalkaranji, Bhilwara.",
+      "billing_specifics": [
+        "Per metre on grey or finished metres",
+        "Shrinkage reconciliation",
+        "Screen/design charges",
+        "Folding & packing per metre",
+        "Job work challan reference, ITC-04 by principal",
+        "TDS 194C"
+      ]
+    },
+    {
+      "id": "vert.textiles_apparel.embroidery_embellishment",
+      "name": "Embroidery, hand-work, stone/hot-fix",
+      "notes": "Surat (Sachin, Varachha), Delhi, Lucknow chikan, Kolkata zari, Bareilly zari-zardozi, Kashmir.",
+      "billing_specifics": [
+        "Per 1,000 stitches × pieces",
+        "Per piece hand-work",
+        "Unregistered karigars on kacha slips"
+      ]
+    },
+    {
+      "id": "vert.textiles_apparel.finished_fabric_saree_trade",
+      "name": "Finished fabric, saree and dress-material wholesale",
+      "notes": "Surat Ring Road, Mumbai Mangaldas/Kalbadevi, Kolkata Burrabazar, Delhi Chandni Chowk, Bengaluru Chickpet, Ahmedabad.",
+      "billing_specifics": [
+        "Catalogue sets (e.g. 8 designs × 1 pc)",
+        "Per piece sarees/sets, per metre fabric",
+        "Kasar/bataav, dhara, interest, dalali, GR",
+        "Subject to <city> jurisdiction"
+      ]
+    },
+    {
+      "id": "vert.textiles_apparel.readymade_garments",
+      "name": "Readymade garment manufacturers and wholesalers",
+      "notes": "Delhi Gandhi Nagar, Tank Road, Mumbai Ulhasnagar, Kolkata Metiabruz/Harisava, Indore, Jaipur, Ahmedabad, Bengaluru, Ludhiana.",
+      "billing_specifics": [
+        "Size sets and ratios",
+        "MRP printed on tags; rate vs MRP margin",
+        "Per piece slab test 5% vs 18%",
+        "Oversize premium"
+      ]
+    },
+    {
+      "id": "vert.textiles_apparel.hosiery_knitwear",
+      "name": "Hosiery, innerwear and knitwear",
+      "notes": "Tiruppur, Ludhiana, Kolkata, Delhi.",
+      "billing_specifics": [
+        "Per dozen rate; per-piece for threshold",
+        "Size ratio boxes",
+        "CMT/knitting job work chains",
+        "Export: RoDTEP/RoSCTL (verify)"
+      ]
+    },
+    {
+      "id": "vert.textiles_apparel.home_textiles_madeups",
+      "name": "Home textiles and made-ups",
+      "notes": "Panipat, Karur, Solapur, Erode, Kannur. Curtains/fitting with furnishing in vert.furniture_home_furnishing.",
+      "billing_specifics": [
+        "Per piece/per set (bedsheet + 2 pillow covers)",
+        "Per kg (towels at mills)",
+        "Ch 63 per-piece slab (verify)"
+      ]
+    },
+    {
+      "id": "vert.textiles_apparel.tailoring_boutique",
+      "name": "Tailors, boutiques, alteration shops",
+      "notes": "Every town.",
+      "billing_specifics": [
+        "Per item stitching rate card",
+        "Advance at order, balance at delivery",
+        "Naap (measurement) slip doubles as bill",
+        "Mostly unregistered"
+      ]
+    },
+    {
+      "id": "vert.textiles_apparel.uniforms_institutional",
+      "name": "School / corporate / govt uniform suppliers",
+      "notes": "Tender and school-tied supply.",
+      "billing_specifics": [
+        "Per set (shirt+trouser/skirt+tie)",
+        "Logo embroidery per piece",
+        "GeM / tender terms, GST TDS 2% by govt",
+        "Size-wise quantity schedules"
+      ]
+    },
+    {
+      "id": "vert.textiles_apparel.apparel_retail",
+      "name": "Apparel retail (single shop to national chains)",
+      "notes": "POS tax-inclusive billing.",
+      "billing_specifics": [
+        "MRP less discount; back-calculate taxable",
+        "Per-piece slab per line",
+        "Exchange vouchers / credit notes",
+        "Loyalty points"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.manufacturer",
+    "role.job_worker",
+    "role.principal",
+    "role.wholesaler",
+    "role.trader_stockist",
+    "role.distributor",
+    "role.retailer",
+    "role.broker",
+    "role.commission_agent",
+    "role.brand_owner",
+    "role.exporter",
+    "role.ecommerce_seller",
+    "role.institutional_supplier",
+    "role.service_provider",
+    "role.cooperative_society"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.walk_in_counter",
+    "chan.b2c_retail",
+    "chan.general_trade",
+    "chan.modern_trade",
+    "chan.marketplace",
+    "chan.social_commerce",
+    "chan.export",
+    "chan.approval_sale",
+    "chan.consignment",
+    "chan.b2g_tender",
+    "chan.gem_portal",
+    "chan.exhibition_fair",
+    "chan.institutional",
+    "chan.d2c_website"
+  ],
+  "hsn_sac": [
+    {
+      "code": "5201",
+      "description": "Raw cotton, not carded or combed (kapas lint / ginned cotton bales)",
+      "gst_rate_pct": 5,
+      "notes": "RCM (buyer pays) when bought from an agriculturist; see vert.agro_processing for ginning/pressing.",
+      "confidence": "verify"
+    },
+    {
+      "code": "5203",
+      "description": "Cotton, carded or combed",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "5205",
+      "description": "Cotton yarn (other than sewing thread), >=85% cotton",
+      "gst_rate_pct": 5,
+      "notes": "Sold per kg in bags of cones (45.36 kg / 50 kg) or hanks.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "5206",
+      "description": "Cotton yarn <85% cotton (blended)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "5204",
+      "description": "Cotton sewing thread",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "5004-5006",
+      "description": "Silk yarn, spun silk yarn",
+      "gst_rate_pct": 5,
+      "notes": "Silk yarn bought from manufacturer of silk yarn from cocoons / agriculturist - RCM (verify current list).",
+      "confidence": "verify"
+    },
+    {
+      "code": "5007",
+      "description": "Woven silk fabrics (incl. silk sarees, unstitched)",
+      "gst_rate_pct": 5,
+      "notes": "Sarees are fabric: 5% irrespective of price.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "5106-5110",
+      "description": "Wool and animal hair yarn",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "5111-5113",
+      "description": "Woven fabrics of wool / fine animal hair (suiting, pashmina fabric)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "5309-5311",
+      "description": "Woven fabrics of flax, jute, other vegetable fibres",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "5401",
+      "description": "Sewing thread of man-made filaments",
+      "gst_rate_pct": 5,
+      "notes": "Old rate 12%; reduced under GST 2.0 (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "5402-5406",
+      "description": "Synthetic / artificial filament yarn (polyester POY, FDY, DTY, nylon, viscose filament)",
+      "gst_rate_pct": 5,
+      "notes": "Old rate 12%; reduced to 5% under GST 2.0 to correct inverted duty (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "5407-5408",
+      "description": "Woven fabrics of synthetic / artificial filament yarn (georgette, chiffon, satin, crepe, polyester sarees)",
+      "gst_rate_pct": 5,
+      "notes": "Surat staple.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "5501-5507",
+      "description": "Man-made staple fibre (PSF, VSF, acrylic)",
+      "gst_rate_pct": 5,
+      "notes": "Old rate 18%; reduced to 5% under GST 2.0 (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "5508",
+      "description": "Sewing thread of man-made staple fibres",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "5509-5511",
+      "description": "Yarn of man-made staple fibres (PV, PC, viscose spun yarn)",
+      "gst_rate_pct": 5,
+      "notes": "Old rate 12%; GST 2.0 5% (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "5512-5516",
+      "description": "Woven fabrics of man-made staple fibres (PV suiting, PC shirting, rayon)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "5601-5609",
+      "description": "Wadding, felt, nonwovens, twine, cordage, ropes, nets",
+      "gst_rate_pct": 5,
+      "notes": "Mixed rates historically (nonwovens 12%); confirm per sub-heading under GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "5701-5705",
+      "description": "Carpets and other textile floor coverings (incl. handmade, durries)",
+      "gst_rate_pct": 5,
+      "notes": "Old 12%; GST 2.0 5% (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "5801-5811",
+      "description": "Special woven fabrics, tufted, lace, embroidery in the piece/strips (5810), quilted products",
+      "gst_rate_pct": 5,
+      "notes": "Embroidered fabric in piece = 5%.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "5901-5911",
+      "description": "Coated/laminated/technical textiles",
+      "gst_rate_pct": 5,
+      "notes": "Some sub-headings may differ; check per item.",
+      "confidence": "verify"
+    },
+    {
+      "code": "6001-6006",
+      "description": "Knitted or crocheted fabrics",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "61",
+      "description": "Apparel and clothing accessories, knitted or crocheted (T-shirts 6109, vests, innerwear 6107/6108, hosiery 6115, sweaters 6110)",
+      "gst_rate_pct": 5,
+      "notes": "5% if sale value per piece <= Rs 2,500; 18% if > Rs 2,500. Value = transaction value per piece after discount, before GST.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "62",
+      "description": "Apparel and clothing accessories, not knitted (shirts 6205, trousers/jeans 6203/6204, kurtas, lehenga, blazers, sarees-if-stitched)",
+      "gst_rate_pct": 5,
+      "notes": "5% <= Rs 2,500 per piece, else 18%.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "63",
+      "description": "Other made-up textile articles (bed linen 6302, curtains 6303, towels, blankets 6301, bags 6305, tarpaulin 6306)",
+      "gst_rate_pct": 5,
+      "notes": "Per-piece Rs 2,500 threshold applies to made-ups of ch 63 as for apparel (verify sub-heading coverage under GST 2.0).",
+      "confidence": "verify"
+    },
+    {
+      "code": "6309",
+      "description": "Worn clothing and other worn articles",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "6310",
+      "description": "Used or new rags, scrap twine (chindi)",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "9988 (textile)",
+      "description": "Job work: manufacturing services on physical inputs owned by others - textiles & textile products (dyeing, printing, weaving, knitting, embroidery, stitching/CMT)",
+      "gst_rate_pct": 5,
+      "notes": "Job work for a registered principal. ITC conditions per GST 2.0 (verify whether ITC is restricted).",
+      "confidence": "verify"
+    },
+    {
+      "code": "9988 (tailoring)",
+      "description": "Tailoring services (to consumers / unregistered)",
+      "gst_rate_pct": 5,
+      "notes": "Reduced to 5% from 1 Oct 2021; confirm entry under GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "9961/9962",
+      "description": "Services of commission agents / brokers (dalali) in wholesale/retail trade of textiles",
+      "gst_rate_pct": 18,
+      "notes": "Broker raises own invoice; buyer/seller deducts TDS 194H (it_2025: section 393, commission/brokerage row).",
+      "confidence": "verify"
+    },
+    {
+      "code": "9965",
+      "description": "Goods transport (GTA) on textile bales",
+      "gst_rate_pct": 5,
+      "notes": "RCM if GTA opts 5%; forward charge at 18% with ITC optional.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "KVIC khadi",
+      "description": "Khadi fabric sold through KVIC / KVIB-certified institutions and outlets",
+      "gst_rate_pct": 0,
+      "notes": "Exempt (nil) for khadi fabric via certified outlets; khadi garments follow apparel rates (verify).",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.length_based",
+    "bm.weight_based",
+    "bm.per_piece",
+    "bm.mrp_based",
+    "bm.job_work_conversion",
+    "bm.commission",
+    "bm.approval_sale",
+    "bm.consignment_sale",
+    "bm.running_account",
+    "bm.contract_rate"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.textiles_apparel.invoice_no",
+      "name": "Bill / invoice number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "bill no",
+          "inv no",
+          "invoice no"
+        ],
+        "hi_latn": [
+          "bill number",
+          "bil no"
+        ],
+        "gu_latn": [
+          "bil nambar"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.invoice_date",
+      "name": "Bill date",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "date",
+          "dt",
+          "bill date"
+        ],
+        "hi_latn": [
+          "tarikh",
+          "taarikh"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.broker_name",
+      "name": "Broker / dalal (through)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "broker",
+          "agent",
+          "through",
+          "thru",
+          "per"
+        ],
+        "hi": [
+          "दलाल"
+        ],
+        "hi_latn": [
+          "dalal",
+          "haste",
+          "hastey"
+        ],
+        "gu": [
+          "દલાલ"
+        ],
+        "gu_latn": [
+          "dalal",
+          "haste"
+        ],
+        "mr_latn": [
+          "dalal"
+        ]
+      },
+      "examples": [
+        "Haste: Shree Ambika Agency"
+      ],
+      "notes": "Printed as \"Haste/Through: <name>\" on Surat, Mumbai and Kolkata wholesale bills."
+    },
+    {
+      "id": "fld.textiles_apparel.dhara_days",
+      "name": "Dhara / credit days",
+      "type": "number",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "credit days",
+          "due days",
+          "terms",
+          "payment days"
+        ],
+        "hi_latn": [
+          "dhara",
+          "dharo",
+          "mudat",
+          "muddat"
+        ],
+        "gu_latn": [
+          "dhara",
+          "mudat"
+        ],
+        "mwr_latn": [
+          "dharo"
+        ]
+      },
+      "validation": "typical 30-90 (Surat 60-120 historically); >45 triggers MSME check when supplier is a micro/small manufacturer or service provider",
+      "examples": [
+        "60",
+        "Dhara 45 din"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.due_date",
+      "name": "Due date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "due date",
+          "payment due"
+        ],
+        "hi_latn": [
+          "mudat tarikh"
+        ]
+      },
+      "validation": "invoice_date + dhara_days"
+    },
+    {
+      "id": "fld.textiles_apparel.interest_rate_after_due",
+      "name": "Interest after due date (% p.a.)",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "interest @",
+          "int.",
+          "interest will be charged"
+        ],
+        "hi_latn": [
+          "byaj",
+          "vyaj",
+          "biyaj"
+        ],
+        "gu_latn": [
+          "vyaj"
+        ]
+      },
+      "validation": "typical 18-24% p.a. printed in terms",
+      "examples": [
+        "24% p.a. after due date"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.transport_name",
+      "name": "Transport / booking agency",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "transport",
+          "booked through",
+          "carrier"
+        ],
+        "hi_latn": [
+          "transport",
+          "gaadi"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.lr_no",
+      "name": "LR / bilty number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LR no",
+          "GR no",
+          "bilty",
+          "builty",
+          "RR"
+        ],
+        "hi_latn": [
+          "bilty",
+          "bilti"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.bale_count",
+      "name": "No. of bales / parcels",
+      "type": "quantity",
+      "unit": "unit.bale",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bales",
+          "parcels",
+          "pkgs",
+          "nags"
+        ],
+        "hi_latn": [
+          "gaanth",
+          "gathri",
+          "gatthar",
+          "nag"
+        ],
+        "gu_latn": [
+          "gaansdi",
+          "gaasdi",
+          "parcel"
+        ],
+        "bn_latn": [
+          "gaant"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.place_of_supply",
+      "name": "Place of supply",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "POS",
+          "place of supply",
+          "state code"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.buyer_gstin",
+      "name": "Buyer GSTIN",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "party GST no"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.jurisdiction_clause",
+      "name": "Jurisdiction clause",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "subject to jurisdiction",
+          "jurisdiction"
+        ],
+        "hi_latn": [
+          "nyayalay kshetra"
+        ]
+      },
+      "examples": [
+        "Subject to Surat jurisdiction",
+        "Subject to Kolkata jurisdiction only"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.terms_text",
+      "name": "Printed terms (goods once sold, GR, interest, claims)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "terms & conditions",
+          "T&C"
+        ]
+      },
+      "examples": [
+        "Goods once sold will not be taken back",
+        "Complaint within 7 days of receipt",
+        "No claim after cutting"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.order_ref",
+      "name": "Order / indent number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "order no",
+          "PO",
+          "indent",
+          "booking"
+        ],
+        "hi_latn": [
+          "order",
+          "aadesh"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.challan_ref",
+      "name": "Delivery / job work challan reference",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "challan no",
+          "DC no",
+          "chalan"
+        ],
+        "hi_latn": [
+          "chalan",
+          "challan"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.eway_bill_no",
+      "name": "E-way bill number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EWB",
+          "e-way bill",
+          "eway no"
+        ]
+      },
+      "validation": "12 digits; required if inter-state consignment > Rs 50,000 or inter-state job-work movement"
+    },
+    {
+      "id": "fld.textiles_apparel.irn",
+      "name": "IRN / e-invoice QR",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IRN",
+          "Ack No",
+          "e-invoice"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.market_shop",
+      "name": "Market / shop address (wholesale)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "shop no",
+          "market"
+        ],
+        "hi_latn": [
+          "dukaan",
+          "gaddi"
+        ],
+        "gu_latn": [
+          "dukan"
+        ]
+      },
+      "examples": [
+        "Shop 2045, Millennium Textile Market, Ring Road, Surat"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.party_type",
+      "name": "Party type (trader / processor / weaver / retailer)",
+      "type": "enum",
+      "enum": [
+        "grey_trader",
+        "finished_fabric_trader",
+        "processor",
+        "weaver",
+        "garment_manufacturer",
+        "wholesaler",
+        "retailer",
+        "exporter",
+        "job_worker"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "party type"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.freight_terms",
+      "name": "Freight terms",
+      "type": "enum",
+      "enum": [
+        "to_pay",
+        "paid",
+        "FOR_destination",
+        "ex_godown",
+        "ex_mill"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "freight",
+          "to pay",
+          "paid",
+          "FOR",
+          "ex-mill"
+        ],
+        "hi_latn": [
+          "bhada",
+          "bhaada"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.msme_udyam_no",
+      "name": "Supplier Udyam number / MSME status",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Udyam",
+          "UDYAM-GJ-",
+          "MSME No"
+        ]
+      },
+      "validation": "UDYAM-XX-00-0000000; trader-only Udyam does not attract sec 15 MSMED payment protection"
+    },
+    {
+      "id": "fld.textiles_apparel.catalogue_no",
+      "name": "Catalogue / design set name",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "catalogue",
+          "catlog",
+          "set name",
+          "series"
+        ],
+        "hi_latn": [
+          "catalog"
+        ]
+      },
+      "examples": [
+        "Catalogue \"Mehfil\" D.No 1001-1008"
+      ]
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.textiles_apparel.quality_name",
+      "name": "Quality / item description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "quality",
+          "particulars",
+          "description",
+          "item"
+        ],
+        "hi_latn": [
+          "kwality",
+          "maal",
+          "kapda"
+        ],
+        "gu_latn": [
+          "kwolity",
+          "maal"
+        ]
+      },
+      "examples": [
+        "60 GSM Georgette",
+        "PV Suiting 58\"",
+        "40s Combed Cotton Yarn",
+        "Men RN Vest 80cm"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.hsn",
+      "name": "HSN code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "HSN/SAC"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.design_no",
+      "name": "Design number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "D.No",
+          "design",
+          "dsn"
+        ],
+        "hi_latn": [
+          "dizain",
+          "design no"
+        ]
+      },
+      "examples": [
+        "D-1045"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.shade_no",
+      "name": "Shade / colour number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "shade",
+          "col",
+          "colour"
+        ],
+        "hi_latn": [
+          "rang",
+          "shed"
+        ]
+      },
+      "examples": [
+        "Sh 12",
+        "Navy"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.lot_no",
+      "name": "Lot / batch number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "lot",
+          "batch",
+          "dye lot"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.taka_no",
+      "name": "Taka / than number(s)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "taka no",
+          "piece no",
+          "than no",
+          "roll no"
+        ],
+        "hi_latn": [
+          "thaan",
+          "than"
+        ],
+        "gu_latn": [
+          "tako",
+          "taaka"
+        ],
+        "mr_latn": [
+          "taga",
+          "taka"
+        ]
+      },
+      "examples": [
+        "T-101 to T-106"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.taka_count",
+      "name": "Number of takas / thans / rolls",
+      "type": "quantity",
+      "unit": "unit.taka",
+      "required": false,
+      "aliases": {
+        "en": [
+          "takas",
+          "pcs",
+          "rolls",
+          "thans"
+        ],
+        "gu_latn": [
+          "taka"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.taka_metres",
+      "name": "Metres per taka (meter list)",
+      "type": "string",
+      "unit": "unit.metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "meter list",
+          "mtr list",
+          "cut list",
+          "pcs mtr"
+        ],
+        "hi_latn": [
+          "naap list"
+        ]
+      },
+      "examples": [
+        "108.5, 110.0, 106.0, 112.5, 109.0, 104.0"
+      ],
+      "notes": "Surat bills print the per-taka meter list; total metres must equal the sum."
+    },
+    {
+      "id": "fld.textiles_apparel.total_metres",
+      "name": "Total metres",
+      "type": "quantity",
+      "unit": "unit.metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mtrs",
+          "mtr",
+          "meters",
+          "qty mtr"
+        ],
+        "hi_latn": [
+          "meter",
+          "mitar"
+        ],
+        "gu_latn": [
+          "meetar"
+        ]
+      },
+      "validation": "= sum(taka_metres) ±0.05 m"
+    },
+    {
+      "id": "fld.textiles_apparel.width",
+      "name": "Width / panna",
+      "type": "number",
+      "unit": "unit.inch",
+      "required": false,
+      "aliases": {
+        "en": [
+          "width",
+          "wd",
+          "panna",
+          "arz"
+        ],
+        "hi_latn": [
+          "panna",
+          "panaa",
+          "arj"
+        ],
+        "gu_latn": [
+          "panno"
+        ]
+      },
+      "examples": [
+        "44\"",
+        "58\"",
+        "63\""
+      ],
+      "notes": "Grey/finished widths 36-120 inch; suiting 58-60\"."
+    },
+    {
+      "id": "fld.textiles_apparel.gsm",
+      "name": "GSM / fabric weight",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSM",
+          "gm/sqm",
+          "grams"
+        ]
+      },
+      "validation": "kg ≈ metres × width_m × GSM/1000 (±5%)",
+      "examples": [
+        "60",
+        "180"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.composition",
+      "name": "Fibre composition",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "composition",
+          "blend",
+          "fabric content"
+        ]
+      },
+      "examples": [
+        "100% Cotton",
+        "65/35 PC",
+        "80/20 PV"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.yarn_count",
+      "name": "Yarn count (Ne / Nm) or denier",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "count",
+          "Ne",
+          "s",
+          "denier",
+          "D",
+          "den",
+          "tex"
+        ],
+        "hi_latn": [
+          "kount",
+          "kaunt"
+        ],
+        "ta_latn": [
+          "count"
+        ]
+      },
+      "examples": [
+        "40s Ne combed",
+        "30s CH",
+        "75/36 DTY",
+        "150D/48F POY"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.filament_count",
+      "name": "Filament count",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "F",
+          "fil"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.cone_weight",
+      "name": "Cone weight (kg/cone)",
+      "type": "number",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "cone wt",
+          "per cone"
+        ],
+        "hi_latn": [
+          "kon vajan"
+        ]
+      },
+      "examples": [
+        "1.89",
+        "2.5"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.cones",
+      "name": "Number of cones",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "cones",
+          "bobbins",
+          "cheese"
+        ],
+        "hi_latn": [
+          "kon"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.bags",
+      "name": "Number of bags / cartons (yarn)",
+      "type": "quantity",
+      "unit": "unit.bag",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bags",
+          "ctns",
+          "cartons",
+          "boxes"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.gross_weight",
+      "name": "Gross weight (kg)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "gr wt",
+          "gross wt"
+        ],
+        "hi_latn": [
+          "kul vajan"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.tare_weight",
+      "name": "Tare (cones + bag) weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tare",
+          "cone + bag wt",
+          "packing wt"
+        ],
+        "hi_latn": [
+          "baardana",
+          "bardan"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.net_weight",
+      "name": "Net weight (kg)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "net wt",
+          "nett",
+          "n.wt"
+        ],
+        "hi_latn": [
+          "saaf vajan",
+          "net vajan"
+        ]
+      },
+      "validation": "= gross_weight − tare_weight ±0.1 kg"
+    },
+    {
+      "id": "fld.textiles_apparel.pieces",
+      "name": "Pieces",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pcs",
+          "nos",
+          "qty"
+        ],
+        "hi_latn": [
+          "nag",
+          "piece",
+          "adad"
+        ],
+        "ta_latn": [
+          "ennam"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.dozens",
+      "name": "Dozens",
+      "type": "quantity",
+      "unit": "unit.dozen",
+      "required": false,
+      "aliases": {
+        "en": [
+          "dz",
+          "doz",
+          "dzn"
+        ],
+        "ta_latn": [
+          "dazan"
+        ],
+        "hi_latn": [
+          "darjan",
+          "darzan"
+        ]
+      },
+      "validation": "pieces = dozens × 12"
+    },
+    {
+      "id": "fld.textiles_apparel.size",
+      "name": "Size",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "size",
+          "sz"
+        ],
+        "hi_latn": [
+          "naap",
+          "saij"
+        ]
+      },
+      "examples": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "28",
+        "30",
+        "32",
+        "75cm",
+        "80cm",
+        "85cm",
+        "90cm",
+        "Free size"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.size_ratio",
+      "name": "Size ratio / set breakup",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ratio",
+          "size set",
+          "assortment",
+          "set of"
+        ],
+        "hi_latn": [
+          "set",
+          "ratio"
+        ]
+      },
+      "validation": "pieces = sets × sum(ratio)",
+      "examples": [
+        "M-L-XL-XXL = 1-2-2-1",
+        "S/M/L/XL 1:1:1:1"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.sets",
+      "name": "Number of sets / packs",
+      "type": "quantity",
+      "unit": "unit.set",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sets",
+          "packs",
+          "boxes"
+        ],
+        "hi_latn": [
+          "set"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.rate",
+      "name": "Rate (per metre / kg / piece / dozen / set)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "price",
+          "rs/mtr",
+          "rate/pc",
+          "rate/dz"
+        ],
+        "hi_latn": [
+          "bhav",
+          "bhaav",
+          "dar"
+        ],
+        "gu_latn": [
+          "bhav"
+        ],
+        "mr_latn": [
+          "dar"
+        ],
+        "ta_latn": [
+          "vilai"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.rate_unit",
+      "name": "Rate unit",
+      "type": "enum",
+      "enum": [
+        "per_metre",
+        "per_kg",
+        "per_piece",
+        "per_dozen",
+        "per_set",
+        "per_yard",
+        "per_1000_stitches",
+        "per_pick",
+        "per_sq_ft",
+        "per_taka"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "per",
+          "/mtr",
+          "/kg",
+          "/pc",
+          "/dz"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.mrp",
+      "name": "MRP per piece",
+      "type": "money",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MRP",
+          "M.R.P.",
+          "max retail price"
+        ],
+        "hi_latn": [
+          "adhiktam khudra mulya"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.per_piece_value",
+      "name": "Transaction value per piece (after discount, pre-GST)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "net rate/pc",
+          "value per piece"
+        ]
+      },
+      "validation": "<= 2500 → 5%; > 2500 → 18% (apparel/made-ups ch 61/62/63)"
+    },
+    {
+      "id": "fld.textiles_apparel.gst_rate",
+      "name": "GST rate applied",
+      "type": "enum",
+      "enum": [
+        "0",
+        "5",
+        "18"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST%",
+          "tax %",
+          "rate of tax"
+        ]
+      },
+      "validation": "12 or 28 on a document dated on/after 22 Sep 2025 is a legacy slab error"
+    },
+    {
+      "id": "fld.textiles_apparel.amount",
+      "name": "Line amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "amt",
+          "value"
+        ],
+        "hi_latn": [
+          "rakam",
+          "raqam",
+          "kimat"
+        ],
+        "gu_latn": [
+          "rakam"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.grey_metres",
+      "name": "Grey metres received (processing)",
+      "type": "quantity",
+      "unit": "unit.metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "grey mtr",
+          "kora mtr",
+          "received mtr"
+        ],
+        "hi_latn": [
+          "kora meter"
+        ],
+        "gu_latn": [
+          "grey meetar"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.finished_metres",
+      "name": "Finished metres delivered",
+      "type": "quantity",
+      "unit": "unit.metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "finish mtr",
+          "fresh mtr",
+          "delivered mtr"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.shrinkage_pct",
+      "name": "Shrinkage %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "shrinkage",
+          "shortage",
+          "loss %"
+        ],
+        "hi_latn": [
+          "sikudan",
+          "ghat"
+        ],
+        "gu_latn": [
+          "ghat"
+        ]
+      },
+      "validation": "= (grey − finished)/grey × 100; typical 3-12%"
+    },
+    {
+      "id": "fld.textiles_apparel.process_type",
+      "name": "Process",
+      "type": "enum",
+      "enum": [
+        "dyeing",
+        "printing_rotary",
+        "printing_flatbed",
+        "printing_table",
+        "digital_print",
+        "bleaching",
+        "mercerising",
+        "finishing",
+        "embroidery",
+        "stitching_cmt",
+        "washing",
+        "weaving",
+        "knitting",
+        "sizing"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "process",
+          "job"
+        ],
+        "hi_latn": [
+          "rangai",
+          "chhapai",
+          "dhulai",
+          "kadhai",
+          "silai"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.picks_per_inch",
+      "name": "Picks per inch (weaving)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pick",
+          "PPI",
+          "picks"
+        ],
+        "hi_latn": [
+          "pik"
+        ],
+        "mr_latn": [
+          "pik"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.reed",
+      "name": "Reed / ends per inch",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "reed",
+          "EPI",
+          "ends"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.stitch_count",
+      "name": "Embroidery stitch count (per piece)",
+      "type": "quantity",
+      "unit": "unit.thousand",
+      "required": false,
+      "aliases": {
+        "en": [
+          "stitches",
+          "stitch",
+          "K stitch"
+        ],
+        "hi_latn": [
+          "tanka",
+          "taanka"
+        ],
+        "gu_latn": [
+          "taanka"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.fold",
+      "name": "Fold / packing fold length",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "fold",
+          "folding"
+        ],
+        "hi_latn": [
+          "tah"
+        ]
+      },
+      "examples": [
+        "1 m fold",
+        "book fold"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.blouse_piece",
+      "name": "Blouse piece attached",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "with blouse",
+          "BP",
+          "running blouse",
+          "w/b"
+        ],
+        "hi_latn": [
+          "blouse ke saath"
+        ]
+      }
+    },
+    {
+      "id": "fld.textiles_apparel.saree_length",
+      "name": "Saree length (m)",
+      "type": "number",
+      "unit": "unit.metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "length",
+          "cut"
+        ],
+        "hi_latn": [
+          "lambai"
+        ]
+      },
+      "examples": [
+        "5.5",
+        "6.3 (with blouse)"
+      ]
+    },
+    {
+      "id": "fld.textiles_apparel.bale_no",
+      "name": "Bale / parcel number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bale no",
+          "parcel no"
+        ],
+        "hi_latn": [
+          "gaanth no"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.textiles_apparel.fabric_value",
+      "name": "Fabric value (metres × rate)",
+      "kind": "base_value",
+      "description": "Value of fabric sold by the metre (or yard/gaj), usually taka-wise with a meter list.",
+      "aliases": {
+        "en": [
+          "amount",
+          "mtr x rate",
+          "fabric value"
+        ],
+        "hi_latn": [
+          "kapde ki rakam",
+          "maal"
+        ],
+        "gu_latn": [
+          "kapad",
+          "maal"
+        ],
+        "ta_latn": [
+          "thuni vilai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mtrs",
+          "rate/mtr",
+          "taka",
+          "per mtr"
+        ],
+        "regex": [
+          "(?i)\\b\\d+(\\.\\d+)?\\s*(mtrs?|meters?|mts)\\b",
+          "(?i)rate\\s*/\\s*m(tr)?"
+        ],
+        "co_occurs_with": [
+          "fld.textiles_apparel.taka_metres",
+          "fld.textiles_apparel.width"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length"
+        ],
+        "basis": "fld.textiles_apparel.total_metres",
+        "formula": "total_metres * rate_per_metre",
+        "typical_range": {
+          "INR_per_m": [
+            18,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "5208-5516 / 5407",
+        "notes": "Fabric 5% regardless of value (incl. unstitched sarees, dress material sets).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler",
+          "role.distributor",
+          "role.retailer",
+          "role.trader_stockist"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      },
+      "printed_as": [
+        "taka-wise lines with meter list",
+        "single line total metres"
+      ]
+    },
+    {
+      "id": "chg.textiles_apparel.yarn_value",
+      "name": "Yarn value (net kg × rate)",
+      "kind": "base_value",
+      "description": "Value of yarn sold per kg on net weight (after cone and bag tare).",
+      "aliases": {
+        "en": [
+          "yarn value",
+          "net kg x rate"
+        ],
+        "hi_latn": [
+          "dhaga",
+          "sut",
+          "soot"
+        ],
+        "ta_latn": [
+          "nool"
+        ],
+        "gu_latn": [
+          "doro",
+          "sutar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per kg",
+          "Ne",
+          "count",
+          "cones",
+          "bags",
+          "denier"
+        ],
+        "regex": [
+          "(?i)\\b\\d{1,3}\\s*s\\b\\s*(ne|combed|carded|ch|kh)?",
+          "(?i)\\b\\d{2,3}\\s*/\\s*\\d{2,3}\\s*(dty|fdy|poy)"
+        ],
+        "co_occurs_with": [
+          "fld.textiles_apparel.yarn_count",
+          "fld.textiles_apparel.cones"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "basis": "fld.textiles_apparel.net_weight",
+        "formula": "net_weight_kg * rate_per_kg",
+        "typical_range": {
+          "INR_per_kg": [
+            120,
+            900
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "5205/5402/5509",
+        "notes": "Cotton and MMF yarn 5% under GST 2.0 (MMF verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler",
+          "role.commission_agent"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.garment_value",
+      "name": "Garment value (pieces × rate)",
+      "kind": "base_value",
+      "description": "Readymade garments / made-ups by the piece; rate decides 5% vs 18% by per-piece transaction value.",
+      "aliases": {
+        "en": [
+          "pcs x rate",
+          "garment value"
+        ],
+        "hi_latn": [
+          "readymade",
+          "kapde"
+        ],
+        "ta_latn": [
+          "aadai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pcs",
+          "rate/pc",
+          "size",
+          "MRP"
+        ],
+        "co_occurs_with": [
+          "fld.textiles_apparel.size",
+          "fld.textiles_apparel.mrp"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "basis": "fld.textiles_apparel.pieces",
+        "formula": "pieces * rate_per_piece",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "61/62/63",
+        "notes": "5% if per-piece value after discount <= Rs 2,500, else 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler",
+          "role.distributor",
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.per_dozen_value",
+      "name": "Hosiery value per dozen",
+      "kind": "base_value",
+      "description": "Tiruppur/Ludhiana/Kolkata hosiery and innerwear quoted and billed per dozen; per-piece value = rate/12 for the GST threshold.",
+      "aliases": {
+        "en": [
+          "per dozen",
+          "rate/dz"
+        ],
+        "ta_latn": [
+          "dazan vilai"
+        ],
+        "hi_latn": [
+          "darjan bhav"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dz",
+          "doz",
+          "dozen",
+          "per dz"
+        ],
+        "regex": [
+          "(?i)\\b(dz|doz|dzn)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "basis": "fld.textiles_apparel.dozens",
+        "formula": "dozens * rate_per_dozen; per_piece = rate_per_dozen/12",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "6107/6108/6109/6115",
+        "notes": "Threshold test on per-piece value, never per-dozen value.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler",
+          "role.distributor"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.set_value",
+      "name": "Set / ratio pack value",
+      "kind": "base_value",
+      "description": "Garments sold in size sets (e.g. M-L-XL-XXL 1-2-2-1 = 6 pcs/set) or suit sets (kurta+bottom+dupatta).",
+      "aliases": {
+        "en": [
+          "per set",
+          "set rate",
+          "ratio pack"
+        ],
+        "hi_latn": [
+          "set ka bhav"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "set",
+          "ratio",
+          "assortment"
+        ],
+        "co_occurs_with": [
+          "fld.textiles_apparel.size_ratio"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "basis": "fld.textiles_apparel.sets",
+        "formula": "sets * rate_per_set; per_piece = rate_per_set / pieces_per_set",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "61/62",
+        "notes": "Threshold on per-piece value. For a 3-piece suit sold as one unit priced per set, practice varies whether the set or each piece is the \"piece\" (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.saree_value",
+      "name": "Saree value (per piece)",
+      "kind": "base_value",
+      "description": "Sarees billed per piece (5.5 m or 6.3 m with blouse piece). Unstitched sarees are woven fabric, so 5% irrespective of price.",
+      "aliases": {
+        "en": [
+          "saree",
+          "sari"
+        ],
+        "hi": [
+          "साड़ी"
+        ],
+        "hi_latn": [
+          "sadi",
+          "saadi",
+          "saari"
+        ],
+        "bn_latn": [
+          "shari",
+          "saree"
+        ],
+        "ta_latn": [
+          "pudavai",
+          "sela"
+        ],
+        "te_latn": [
+          "cheera",
+          "chira"
+        ],
+        "kn_latn": [
+          "seere"
+        ],
+        "mr_latn": [
+          "saadi",
+          "lugda"
+        ],
+        "gu_latn": [
+          "sadi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "saree",
+          "sari",
+          "with blouse",
+          "BP"
+        ],
+        "co_occurs_with": [
+          "fld.textiles_apparel.blouse_piece",
+          "fld.textiles_apparel.saree_length"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "basis": "fld.textiles_apparel.pieces",
+        "formula": "pieces * rate_per_saree",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "5007/5208/5407",
+        "notes": "Classified under the fabric heading; the Rs 2,500 apparel threshold does not apply (stitched/ready-to-wear pre-draped sarees may be ch 62 - verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler",
+          "role.distributor",
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.fibre_value",
+      "name": "Fibre value (raw cotton / PSF / VSF per kg or candy)",
+      "kind": "base_value",
+      "description": "Raw cotton per candy (355.6 kg) / per quintal; MMF staple fibre per kg.",
+      "aliases": {
+        "en": [
+          "per candy",
+          "fibre",
+          "PSF",
+          "VSF",
+          "lint"
+        ],
+        "hi_latn": [
+          "rui",
+          "roi",
+          "kapas"
+        ],
+        "gu_latn": [
+          "ru",
+          "kapas"
+        ],
+        "mr_latn": [
+          "kapus"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "candy",
+          "lint",
+          "bales",
+          "PSF",
+          "VSF"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "bales * kg_per_bale /355.6 * rate_per_candy  |  kg * rate_per_kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "5201/5503/5504",
+        "notes": "Raw cotton bought from an agriculturist: buyer pays GST on RCM. MMF fibre 5% under GST 2.0 (verify). Ginning detail lives in vert.agro_processing.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler",
+          "role.broker"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.kasar",
+      "name": "Kasar (trade / settlement discount)",
+      "kind": "discount",
+      "description": "Percentage discount printed on wholesale textile bills (\"Less Kasar 2%\"); in some markets it is the prompt-payment allowance, in others a flat trade discount.",
+      "aliases": {
+        "en": [
+          "kasar",
+          "less kasar",
+          "discount"
+        ],
+        "hi": [
+          "कसर"
+        ],
+        "hi_latn": [
+          "kasar",
+          "kassar",
+          "kasur"
+        ],
+        "gu": [
+          "કસર"
+        ],
+        "gu_latn": [
+          "kasar"
+        ],
+        "mwr_latn": [
+          "kasar"
+        ],
+        "bn_latn": [
+          "kasar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kasar",
+          "less kasar",
+          "kas."
+        ],
+        "regex": [
+          "(?i)\\b(less\\s*)?kas+ar\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "subtotal * kasar_pct/100",
+        "typical_range": {
+          "pct": [
+            1,
+            6
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Reduces taxable value only if shown on the invoice at the time of supply (sec 15(3)(a)); if allowed later at payment it is a post-supply discount - commercial credit note without GST unless sec 15(3)(b) conditions are met.",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "states": [
+          "state.GJ",
+          "state.MH",
+          "state.RJ",
+          "state.WB",
+          "state.DL"
+        ]
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      },
+      "printed_as": [
+        "Less: Kasar 3%",
+        "Kas. @2%"
+      ]
+    },
+    {
+      "id": "chg.textiles_apparel.bataav",
+      "name": "Bataav / batav (deduction)",
+      "kind": "deduction",
+      "description": "Deduction on the bill for short measure, minor faults or as a negotiated rebate (Gujarati/Marwari trade usage).",
+      "aliases": {
+        "en": [
+          "batav",
+          "bataav",
+          "deduction"
+        ],
+        "gu": [
+          "બટાવ"
+        ],
+        "gu_latn": [
+          "batav",
+          "bataav",
+          "battav",
+          "vatav"
+        ],
+        "hi_latn": [
+          "battaa",
+          "batta",
+          "katauti"
+        ],
+        "mwr_latn": [
+          "bataav"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "batav",
+          "bataav",
+          "vatav",
+          "batta"
+        ],
+        "regex": [
+          "(?i)\\b(ba|va)tt?a+v\\b",
+          "(?i)\\bbatta\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal",
+          "calc.flat"
+        ],
+        "formula": "subtotal * pct/100 | flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Same GST logic as kasar: pre-supply and on-invoice reduces value; post-supply needs credit note.",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "states": [
+          "state.GJ",
+          "state.RJ",
+          "state.MH"
+        ]
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.dhara_discount",
+      "name": "Dhara / prompt-payment discount",
+      "kind": "discount",
+      "description": "Discount if paid within a shorter period than the dhara (e.g. \"3% if paid in 7 days, net 60 days\").",
+      "aliases": {
+        "en": [
+          "cash discount",
+          "CD",
+          "prompt payment discount"
+        ],
+        "hi_latn": [
+          "rokda",
+          "nagad chhoot",
+          "dhara less"
+        ],
+        "gu_latn": [
+          "rokad vatav"
+        ],
+        "mwr_latn": [
+          "rokdi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cd",
+          "cash discount",
+          "rokda",
+          "if paid within"
+        ],
+        "regex": [
+          "(?i)\\bc\\.?d\\.?\\s*@?\\s*\\d",
+          "(?i)if\\s+paid\\s+within\\s+\\d+"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "invoice_value * cd_pct/100 if paid_days <= cd_days",
+        "typical_range": {
+          "pct": [
+            1,
+            5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Usually unknown at time of supply → given by credit note; GST reduction only if agreement pre-exists and buyer reverses ITC (sec 15(3)(b)), else financial credit note.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.dhara_interest",
+      "name": "Interest after dhara (late payment)",
+      "kind": "charge",
+      "description": "Interest on overdue amount after the dhara period at the rate printed on the bill (18-24% p.a.), raised by debit note or deducted from next settlement.",
+      "aliases": {
+        "en": [
+          "interest",
+          "overdue interest",
+          "late payment interest"
+        ],
+        "hi_latn": [
+          "byaj",
+          "vyaj",
+          "biyaj",
+          "sood"
+        ],
+        "gu_latn": [
+          "vyaj"
+        ],
+        "mr_latn": [
+          "vyaj"
+        ],
+        "ta_latn": [
+          "vatti"
+        ],
+        "bn_latn": [
+          "sud"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "interest",
+          "vyaj",
+          "byaj",
+          "after due date",
+          "% p.a."
+        ],
+        "regex": [
+          "(?i)interest\\s*@\\s*\\d+\\s*%",
+          "(?i)\\b(by|vy|bi)aa?j\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "basis": "fld.textiles_apparel.dhara_days",
+        "formula": "overdue_amount * rate_pa/100 * days_beyond_dhara/365",
+        "typical_range": {
+          "pct_pa": [
+            12,
+            36
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "Interest/late fee for delayed payment of consideration is part of value (sec 15(2)(d)) → GST at the goods rate on a debit note; widely ignored by small traders.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Interest received",
+        "side": "cr"
+      },
+      "printed_as": [
+        "debit note \"Interest A/c\""
+      ]
+    },
+    {
+      "id": "chg.textiles_apparel.dalali",
+      "name": "Dalali / brokerage",
+      "kind": "charge",
+      "description": "Broker (dalal) commission, typically 1-2% of bill value, paid by the seller in Surat/Mumbai/Kolkata cloth trade (some markets split or deduct from payment).",
+      "aliases": {
+        "en": [
+          "brokerage",
+          "commission",
+          "dalali"
+        ],
+        "hi": [
+          "दलाली"
+        ],
+        "hi_latn": [
+          "dalali",
+          "dalaali",
+          "dalli"
+        ],
+        "gu": [
+          "દલાલી"
+        ],
+        "gu_latn": [
+          "dalali"
+        ],
+        "mr_latn": [
+          "dalali"
+        ],
+        "bn_latn": [
+          "dalali"
+        ],
+        "mwr_latn": [
+          "dalali"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dalali",
+          "brokerage",
+          "broker"
+        ],
+        "regex": [
+          "(?i)\\bdal+a+li\\b",
+          "(?i)brokerage"
+        ],
+        "co_occurs_with": [
+          "fld.textiles_apparel.broker_name"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "net_bill_value_before_gst * dalali_pct/100",
+        "typical_range": {
+          "pct": [
+            0.5,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9961/9962",
+        "notes": "Separate supply by the broker (own invoice, 18%, broker registers if above threshold). Payer deducts TDS 194H 2% above Rs 20,000 p.a. (it_1961: 194H; it_2025: section 393 table - commission/brokerage, verify sl. no.). Not a discount to the buyer even if shown as \"less dalali\".",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.broker",
+          "role.commission_agent",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Brokerage paid",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.agent_commission",
+      "name": "Agent / adat commission (yarn and cotton)",
+      "kind": "charge",
+      "description": "Commission agent (aadatiya) commission on yarn/cotton sales, 0.5-2%.",
+      "aliases": {
+        "en": [
+          "commission",
+          "agency commission"
+        ],
+        "hi_latn": [
+          "aadat",
+          "adat",
+          "aarhat",
+          "arhat"
+        ],
+        "pa_latn": [
+          "aadhat"
+        ],
+        "gu_latn": [
+          "aadat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "aadat",
+          "arhat"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "sale_value * comm_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9961",
+        "notes": "Agent raises own invoice; TDS 194H (it_2025 sec 393, verify). If the agent sells in own name (del credere / principal-agent under Schedule I) agent bills goods instead.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.commission_agent"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Commission paid",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.goods_return",
+      "name": "Goods return (GR / maal vapsi)",
+      "kind": "adjustment",
+      "description": "Return of unsold/defective goods by buyer, adjusted by credit note (\"GR note\"); common in Surat/Delhi wholesale with sale-or-return understanding.",
+      "aliases": {
+        "en": [
+          "GR",
+          "goods return",
+          "sales return",
+          "return"
+        ],
+        "hi_latn": [
+          "maal vapsi",
+          "vaapsi",
+          "return maal"
+        ],
+        "gu_latn": [
+          "maal parat",
+          "parat"
+        ],
+        "mr_latn": [
+          "parat maal"
+        ],
+        "bn_latn": [
+          "ferot"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gr",
+          "goods return",
+          "return",
+          "vapsi",
+          "parat"
+        ],
+        "regex": [
+          "(?i)\\bg\\.?r\\.?\\s*(no|note)?\\b",
+          "(?i)maal\\s*va+psi"
+        ],
+        "negative_keywords": [
+          "GR no (lorry receipt)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "returned_qty * original_rate (less original discount)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Credit note u/s 34 reduces output tax if issued by 30 Nov of next FY and buyer reverses ITC. \"GR\" also means goods receipt (bilty) - disambiguate by context.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales return",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.rate_difference",
+      "name": "Rate difference (bhav fark / RD)",
+      "kind": "adjustment",
+      "description": "Post-sale reduction (or increase) of rate agreed after market fall or negotiation.",
+      "aliases": {
+        "en": [
+          "rate difference",
+          "RD",
+          "rate diff"
+        ],
+        "hi_latn": [
+          "bhav fark",
+          "bhaav farak",
+          "rate farak"
+        ],
+        "gu_latn": [
+          "bhav fer",
+          "bhav farak"
+        ],
+        "mr_latn": [
+          "dar pharak"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rate difference",
+          "rate diff",
+          "bhav fark",
+          "r.d."
+        ],
+        "regex": [
+          "(?i)rate\\s*diff",
+          "(?i)bha+v\\s*fa?r(a)?k"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "qty * (old_rate - new_rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Credit note with GST only if linked to invoices and agreed before supply (sec 15(3)(b)) or as sec 34 price revision; else commercial credit note. Upward RD → debit note with GST.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Rate difference",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.short_length",
+      "name": "Short length / short metre deduction",
+      "kind": "deduction",
+      "description": "Deduction when re-measured taka metres are less than billed.",
+      "aliases": {
+        "en": [
+          "short length",
+          "shortage",
+          "short mtr"
+        ],
+        "hi_latn": [
+          "kam meter",
+          "ghat",
+          "kami"
+        ],
+        "gu_latn": [
+          "ochhu meetar",
+          "ghat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "short",
+          "shortage",
+          "kam meter"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length"
+        ],
+        "basis": "fld.textiles_apparel.total_metres",
+        "formula": "short_metres * rate_per_metre",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Via credit note; if known before invoicing simply bill the correct metres.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales return / claims",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.fault_claim",
+      "name": "Fault / damage claim (dhabba, phat, weaving fault)",
+      "kind": "deduction",
+      "description": "Claim for stains, holes, colour variation, printing misregistration, weaving faults; settled as a deduction or by downgrading to seconds.",
+      "aliases": {
+        "en": [
+          "fault",
+          "damage",
+          "claim",
+          "defect"
+        ],
+        "hi_latn": [
+          "dhabba",
+          "daag",
+          "phata",
+          "kharabi",
+          "fault less"
+        ],
+        "gu_latn": [
+          "dagh",
+          "fatelu"
+        ],
+        "ta_latn": [
+          "kurai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fault",
+          "claim",
+          "damage",
+          "dhabba",
+          "defect"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.flat"
+        ],
+        "formula": "claimed_metres * rate * claim_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Credit note u/s 34; job worker fault claims against processor are separate (deducted from processing bill).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Claims",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.seconds_discount",
+      "name": "Seconds / B-grade / fents discount",
+      "kind": "discount",
+      "description": "Lower rate for seconds, fents, cut pieces (chindi/katpiece) and rejects.",
+      "aliases": {
+        "en": [
+          "seconds",
+          "B grade",
+          "fents",
+          "cut piece",
+          "rejects"
+        ],
+        "hi_latn": [
+          "chindi",
+          "katpiece",
+          "kat-peace",
+          "tukda"
+        ],
+        "gu_latn": [
+          "chindi",
+          "katka"
+        ],
+        "ta_latn": [
+          "seconds"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "seconds",
+          "fents",
+          "cut piece",
+          "chindi",
+          "b grade"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_length"
+        ],
+        "formula": "kg * rate_per_kg (fents often sold by weight)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Rags/chindi by weight may fall under 6310 (verify rate).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.scheme_discount_brand",
+      "name": "Brand / season-end scheme discount",
+      "kind": "discount",
+      "description": "Distributor and retailer schemes from apparel brands (EOSS support, slab schemes, quantity targets).",
+      "aliases": {
+        "en": [
+          "scheme",
+          "EOSS",
+          "season discount",
+          "target incentive"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "scheme",
+          "eoss",
+          "target"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal",
+          "calc.slab"
+        ],
+        "formula": "per scheme slab",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "On-invoice → reduces value; post-supply incentive → credit note (may be financial, no GST).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.distributor"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.mrp_markdown",
+      "name": "Retail markdown / % off MRP",
+      "kind": "discount",
+      "description": "Retail \"flat 30% off\", \"buy 2 get 1\" at counter; reduces transaction value and may move an item from 18% to 5%.",
+      "aliases": {
+        "en": [
+          "flat off",
+          "% off",
+          "sale",
+          "markdown",
+          "B2G1"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "sale",
+          "discount"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "off",
+          "sale",
+          "b2g1",
+          "discount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "mrp * pct/100; taxable = (mrp - disc)/(1+gst_rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Per-piece value after markdown decides the slab. For buy-X-get-Y, divide total price over all pieces supplied.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.bale_packing",
+      "name": "Bale / parcel packing charge",
+      "kind": "charge",
+      "description": "Charge per bale/parcel (gaanth/gathri) for HDPE/hessian wrapping, strapping and marking.",
+      "aliases": {
+        "en": [
+          "packing",
+          "bale packing",
+          "parcel charges"
+        ],
+        "hi_latn": [
+          "gathri bandhai",
+          "gaanth packing",
+          "bandhai"
+        ],
+        "gu_latn": [
+          "gaansdi packing",
+          "parcel kharch"
+        ],
+        "bn_latn": [
+          "gaant bandha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "packing",
+          "bale",
+          "parcel"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "basis": "fld.textiles_apparel.bale_count",
+        "formula": "bales * rate_per_bale",
+        "typical_range": {
+          "INR_per_bale": [
+            50,
+            400
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "Incidental to supply → included in value (sec 15(2)(c)); for apparel it is added to per-piece value for the threshold test.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Packing charges recovered",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.folding_charge",
+      "name": "Folding / packing per metre (processing house)",
+      "kind": "charge",
+      "description": "Processor charge per metre for folding, rolling, pressing and packing finished fabric.",
+      "aliases": {
+        "en": [
+          "folding",
+          "folding & packing",
+          "rolling"
+        ],
+        "hi_latn": [
+          "tah lagai",
+          "folding"
+        ],
+        "gu_latn": [
+          "folding"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "folding",
+          "rolling",
+          "fold"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length"
+        ],
+        "basis": "fld.textiles_apparel.finished_metres",
+        "formula": "finished_metres * folding_rate",
+        "typical_range": {
+          "INR_per_m": [
+            0.2,
+            1.5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.booking_charges",
+      "name": "Transport booking / bilty charges",
+      "kind": "charge",
+      "description": "Local tempo to transport godown plus bilty/booking fee recovered from buyer.",
+      "aliases": {
+        "en": [
+          "booking",
+          "cartage",
+          "tempo",
+          "delivery"
+        ],
+        "hi_latn": [
+          "gaadi bhada",
+          "tempo bhada",
+          "bilty kharch",
+          "cartage"
+        ],
+        "gu_latn": [
+          "tempo bhadu"
+        ],
+        "mr_latn": [
+          "gaadi bhade"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "booking",
+          "cartage",
+          "tempo",
+          "bilty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "flat or bales * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "If recovered by seller as part of the supply → follows principal; if seller merely pays on buyer behalf as pure agent with conditions → excluded.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.polybag_hanger",
+      "name": "Polybag / hanger / tag / barcode charges",
+      "kind": "charge",
+      "description": "Packing accessories and barcode/price tagging per piece charged by garment maker or packing contractor.",
+      "aliases": {
+        "en": [
+          "polybag",
+          "hanger",
+          "tagging",
+          "barcode",
+          "tag"
+        ],
+        "hi_latn": [
+          "thaili",
+          "tag lagai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "polybag",
+          "hanger",
+          "barcode",
+          "tagging"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.job_worker"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.dyeing_charge",
+      "name": "Dyeing job charge",
+      "kind": "charge",
+      "description": "Processing charge for dyeing customer-owned grey fabric (per metre) or yarn/fibre (per kg).",
+      "aliases": {
+        "en": [
+          "dyeing",
+          "dyeing charges",
+          "process charges"
+        ],
+        "hi_latn": [
+          "rangai",
+          "rangaai",
+          "dyeing"
+        ],
+        "gu_latn": [
+          "rangai",
+          "dying"
+        ],
+        "ta_latn": [
+          "saayam",
+          "dyeing"
+        ],
+        "mr_latn": [
+          "rangkam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dyeing",
+          "process",
+          "rangai",
+          "job charges"
+        ],
+        "co_occurs_with": [
+          "fld.textiles_apparel.grey_metres",
+          "fld.textiles_apparel.finished_metres",
+          "fld.textiles_apparel.shrinkage_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length",
+          "calc.per_weight"
+        ],
+        "formula": "grey_or_finished_metres * rate  |  kg * rate_per_kg",
+        "typical_range": {
+          "INR_per_m": [
+            4,
+            30
+          ],
+          "INR_per_kg_yarn": [
+            40,
+            200
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Textile job work 5% for a registered principal; to unregistered person sometimes treated at 18% (verify GST 2.0 entry and ITC condition). Contract states whether billed on grey or finished metres.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Job work income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.printing_charge",
+      "name": "Printing job charge (rotary / flat-bed / table / digital)",
+      "kind": "charge",
+      "description": "Per-metre printing charge on principal fabric; digital print often per metre with ink extra.",
+      "aliases": {
+        "en": [
+          "printing",
+          "print charges",
+          "digital print"
+        ],
+        "hi_latn": [
+          "chhapai",
+          "chapai",
+          "chhapaai",
+          "printing"
+        ],
+        "gu_latn": [
+          "chhapkam",
+          "chhapai"
+        ],
+        "ta_latn": [
+          "achchu"
+        ],
+        "mwr_latn": [
+          "chhapai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "printing",
+          "print",
+          "rotary",
+          "digital",
+          "chhapai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length"
+        ],
+        "formula": "metres * print_rate (+ colours surcharge)",
+        "typical_range": {
+          "INR_per_m": [
+            6,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Job work income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.screen_design_charge",
+      "name": "Screen / design / engraving charges",
+      "kind": "charge",
+      "description": "One-time charge for screen making, rotary engraving, CAD design or sample strike-off.",
+      "aliases": {
+        "en": [
+          "screen charges",
+          "design charges",
+          "engraving",
+          "strike off",
+          "CAD"
+        ],
+        "hi_latn": [
+          "screen kharch",
+          "design kharcha"
+        ],
+        "gu_latn": [
+          "screen"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "screen",
+          "engraving",
+          "design charges",
+          "strike-off"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "screens * rate_per_screen",
+        "typical_range": {
+          "INR_per_screen": [
+            600,
+            6000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Part of the job work supply.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.bleach_finish_charge",
+      "name": "Bleaching / mercerising / finishing charge",
+      "kind": "charge",
+      "description": "Pre-treatment and finishing (bleaching, mercerising, calendering, sanforising, peach, softener).",
+      "aliases": {
+        "en": [
+          "bleaching",
+          "mercerising",
+          "finishing",
+          "calendering",
+          "sanforising"
+        ],
+        "hi_latn": [
+          "dhulai",
+          "safedi",
+          "finish"
+        ],
+        "gu_latn": [
+          "dholai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bleach",
+          "mercer",
+          "finish",
+          "calender",
+          "sanfor"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length"
+        ],
+        "formula": "metres * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.weaving_charge",
+      "name": "Weaving job charge (per pick)",
+      "kind": "charge",
+      "description": "Powerloom job weaving on principal beam/yarn billed per pick per metre (Bhiwandi, Malegaon, Ichalkaranji, Surat, Erode).",
+      "aliases": {
+        "en": [
+          "weaving charges",
+          "per pick",
+          "job weaving",
+          "loom charges"
+        ],
+        "hi_latn": [
+          "bunai",
+          "buanai",
+          "pik rate"
+        ],
+        "mr_latn": [
+          "vinai",
+          "pik"
+        ],
+        "ta_latn": [
+          "neyyal kooli"
+        ],
+        "gu_latn": [
+          "vanat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per pick",
+          "pick",
+          "weaving",
+          "job weaving"
+        ],
+        "regex": [
+          "(?i)\\bpaise\\s*/\\s*pick\\b",
+          "(?i)per\\s*pick"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "basis": "fld.textiles_apparel.picks_per_inch",
+        "formula": "metres * picks_per_inch * rate_per_pick",
+        "typical_range": {
+          "paise_per_pick_per_m": [
+            12,
+            40
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Typical rate range is indicative only (verify locally).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": [
+          "state.MH",
+          "state.GJ",
+          "state.TN",
+          "state.KA",
+          "state.TS"
+        ]
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.sizing_warping_charge",
+      "name": "Sizing / warping / beam charge",
+      "kind": "charge",
+      "description": "Charge for warping and sizing yarn on beams before weaving, per kg or per beam.",
+      "aliases": {
+        "en": [
+          "sizing",
+          "warping",
+          "beam charges"
+        ],
+        "hi_latn": [
+          "taana",
+          "tana bharai",
+          "sizing"
+        ],
+        "mr_latn": [
+          "sizing"
+        ],
+        "ta_latn": [
+          "paavu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sizing",
+          "warping",
+          "beam"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_unit"
+        ],
+        "formula": "kg * rate | beams * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.knitting_charge",
+      "name": "Knitting job charge",
+      "kind": "charge",
+      "description": "Knitting yarn into fabric per kg (Tiruppur/Ludhiana); compacting, raising, brushing extra.",
+      "aliases": {
+        "en": [
+          "knitting charges",
+          "per kg knitting",
+          "compacting"
+        ],
+        "ta_latn": [
+          "knitting kooli",
+          "pinnal"
+        ],
+        "pa_latn": [
+          "bunai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "knitting",
+          "compacting",
+          "per kg"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "fabric_kg * rate_per_kg",
+        "typical_range": {
+          "INR_per_kg": [
+            8,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": [
+          "state.TN",
+          "state.PB"
+        ]
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.embroidery_charge",
+      "name": "Embroidery charge (per 1,000 stitches / per piece)",
+      "kind": "charge",
+      "description": "Machine embroidery (Surat Sachin/Varachha, Ludhiana, Delhi) billed per 1,000 stitches × pieces, or per piece/metre.",
+      "aliases": {
+        "en": [
+          "embroidery",
+          "per 1000 stitches",
+          "stitch rate"
+        ],
+        "hi": [
+          "कढ़ाई"
+        ],
+        "hi_latn": [
+          "kadhai",
+          "karhai",
+          "kadai"
+        ],
+        "gu_latn": [
+          "bharat",
+          "bharatkam"
+        ],
+        "bn_latn": [
+          "sutor kaj"
+        ],
+        "ur_latn": [
+          "kashidakari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "embroidery",
+          "stitches",
+          "1000 stitch",
+          "kadhai"
+        ],
+        "regex": [
+          "(?i)per\\s*1000\\s*stitch",
+          "(?i)\\bk\\s*stitch"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula",
+          "calc.per_piece",
+          "calc.per_length"
+        ],
+        "basis": "fld.textiles_apparel.stitch_count",
+        "formula": "pieces * stitch_count_k * rate_per_1000",
+        "typical_range": {
+          "INR_per_1000_stitches": [
+            0.25,
+            2.5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988 / 5810",
+        "notes": "Job work on principal fabric 5% (verify). Own-fabric embroidered fabric sold = goods 5% (5810); embroidered garment = apparel threshold.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.handwork_charge",
+      "name": "Hand-work / zari / zardosi / aari / chikan charge",
+      "kind": "charge",
+      "description": "Karigar hand embroidery per piece (zardosi, aari, mirror work, Lucknow chikankari, Kashmiri sozni).",
+      "aliases": {
+        "en": [
+          "handwork",
+          "zari work",
+          "zardosi",
+          "aari",
+          "chikan"
+        ],
+        "hi_latn": [
+          "haath ka kaam",
+          "zari",
+          "zardozi",
+          "chikankari",
+          "gota"
+        ],
+        "ur_latn": [
+          "zardozi",
+          "kaamdani"
+        ],
+        "bn_latn": [
+          "karchupi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "handwork",
+          "zari",
+          "zardosi",
+          "chikan",
+          "aari",
+          "gota"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces * rate_per_piece",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Unregistered karigars below threshold issue no invoice; registered principal pays no RCM (9(4) not notified for this).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.stone_hotfix_charge",
+      "name": "Stone / hot-fix / sequence work",
+      "kind": "charge",
+      "description": "Diamond/stone fixing and sequins per piece or per 1,000 stones (Surat saree embellishment).",
+      "aliases": {
+        "en": [
+          "hotfix",
+          "stone work",
+          "sequence",
+          "sequins"
+        ],
+        "hi_latn": [
+          "stone lagai",
+          "sitara",
+          "tikki"
+        ],
+        "gu_latn": [
+          "diamond kam",
+          "tikki"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hotfix",
+          "stone",
+          "sequins",
+          "tikki"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_unit"
+        ],
+        "formula": "pieces * rate | stones/1000 * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": [
+          "state.GJ"
+        ]
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.cmt_charge",
+      "name": "CMT / stitching job charge (cut-make-trim)",
+      "kind": "charge",
+      "description": "Garment job work: cutting, stitching, trimming per piece on principal fabric.",
+      "aliases": {
+        "en": [
+          "CMT",
+          "stitching charges",
+          "making charges",
+          "labour"
+        ],
+        "hi_latn": [
+          "silai",
+          "silaai",
+          "majduri",
+          "cutting"
+        ],
+        "ta_latn": [
+          "thaiyal kooli"
+        ],
+        "bn_latn": [
+          "selai",
+          "mojuri"
+        ],
+        "kn_latn": [
+          "holige"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cmt",
+          "stitching",
+          "silai",
+          "per pc labour"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces * cmt_rate",
+        "typical_range": {
+          "INR_per_piece": [
+            8,
+            400
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Payer deducts TDS 194C (it_1961: 194C; it_2025: section 393 contractor payments - verify sl. no.).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker",
+          "role.contract_manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.washing_charge",
+      "name": "Garment washing (denim stone/enzyme/acid wash)",
+      "kind": "charge",
+      "description": "Per-piece washing and finishing of garments.",
+      "aliases": {
+        "en": [
+          "washing",
+          "stone wash",
+          "enzyme wash"
+        ],
+        "hi_latn": [
+          "dhulai",
+          "wash"
+        ],
+        "ta_latn": [
+          "salavai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "washing",
+          "wash",
+          "stone wash"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.pressing_charge",
+      "name": "Ironing / pressing charge",
+      "kind": "charge",
+      "description": "Per-piece pressing (dhobi/press-wala) or finishing in garment units.",
+      "aliases": {
+        "en": [
+          "pressing",
+          "ironing",
+          "press"
+        ],
+        "hi_latn": [
+          "istri",
+          "press"
+        ],
+        "ta_latn": [
+          "istri"
+        ],
+        "bn_latn": [
+          "istri"
+        ],
+        "mr_latn": [
+          "istri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "press",
+          "iron",
+          "istri"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.mending_charge",
+      "name": "Mending / rafoo charge",
+      "kind": "charge",
+      "description": "Repair of weaving faults (mending) at mills or darning (rafoo) of garments/shawls.",
+      "aliases": {
+        "en": [
+          "mending",
+          "darning"
+        ],
+        "hi_latn": [
+          "rafoo",
+          "rafu"
+        ],
+        "ur_latn": [
+          "rafugari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mending",
+          "rafoo",
+          "darning"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_length"
+        ],
+        "formula": "pieces * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.shrinkage_allowance",
+      "name": "Shrinkage allowance (grey vs finished)",
+      "kind": "adjustment",
+      "description": "Agreed process loss; processor bills on grey metres while principal receives fewer finished metres; excess shrinkage claimed back.",
+      "aliases": {
+        "en": [
+          "shrinkage",
+          "process loss",
+          "shortage"
+        ],
+        "hi_latn": [
+          "sikudan",
+          "ghat",
+          "ghatti"
+        ],
+        "gu_latn": [
+          "ghat",
+          "sankoch"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "shrinkage",
+          "process loss",
+          "ghat"
+        ],
+        "co_occurs_with": [
+          "fld.textiles_apparel.grey_metres",
+          "fld.textiles_apparel.finished_metres"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "allowed_finished = grey * (1 - allowed_pct/100); claim = max(0, allowed_finished - actual_finished) * fabric_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Informational quantity reconciliation; claims settled via debit/credit note on job charges.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.tailoring_charge",
+      "name": "Tailoring / stitching charge (consumer)",
+      "kind": "charge",
+      "description": "Neighbourhood tailor or boutique stitching of customer cloth: blouse, salwar suit, kurta, shirt, pant, safari suit.",
+      "aliases": {
+        "en": [
+          "stitching",
+          "tailoring",
+          "making"
+        ],
+        "hi": [
+          "सिलाई"
+        ],
+        "hi_latn": [
+          "silai",
+          "silaai",
+          "silayi"
+        ],
+        "bn_latn": [
+          "selai"
+        ],
+        "ta_latn": [
+          "thaiyal"
+        ],
+        "te_latn": [
+          "kuttu"
+        ],
+        "kn_latn": [
+          "holige"
+        ],
+        "mr_latn": [
+          "shilai"
+        ],
+        "gu_latn": [
+          "silai"
+        ],
+        "ml_latn": [
+          "thayyal"
+        ],
+        "pa_latn": [
+          "silai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stitching",
+          "silai",
+          "tailoring",
+          "blouse stitching"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces * rate_per_item",
+        "typical_range": {
+          "INR_blouse": [
+            250,
+            3000
+          ],
+          "INR_shirt": [
+            300,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Tailoring services 5% (verify GST 2.0 entry); most tailors are below threshold and unregistered. If tailor supplies fabric + stitching, the supply is a garment (apparel rate by per-piece value).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.fall_pico",
+      "name": "Fall-pico / saree finishing",
+      "kind": "charge",
+      "description": "Attaching fall and pico edging to sarees; tassels (latkan) extra.",
+      "aliases": {
+        "en": [
+          "fall pico",
+          "fall & pico",
+          "pico"
+        ],
+        "hi_latn": [
+          "fall pico",
+          "phal piko"
+        ],
+        "ta_latn": [
+          "fall"
+        ],
+        "bn_latn": [
+          "fall pico"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fall",
+          "pico",
+          "fall-pico"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "sarees * rate",
+        "typical_range": {
+          "INR": [
+            40,
+            200
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.lining_extra",
+      "name": "Lining / padding / cups extra",
+      "kind": "charge",
+      "description": "Lining cloth, padding, cups, hooks charged over basic stitching rate.",
+      "aliases": {
+        "en": [
+          "lining",
+          "padding",
+          "cups",
+          "canvas"
+        ],
+        "hi_latn": [
+          "astar",
+          "ashtar",
+          "lining"
+        ],
+        "ur_latn": [
+          "astar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lining",
+          "astar",
+          "padding"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_length"
+        ],
+        "formula": "flat or metres * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.trims_accessories",
+      "name": "Trims / lace / buttons / latkan",
+      "kind": "charge",
+      "description": "Lace, piping, buttons, zips, latkans, tassels added to stitched items.",
+      "aliases": {
+        "en": [
+          "lace",
+          "buttons",
+          "zip",
+          "latkan",
+          "piping"
+        ],
+        "hi_latn": [
+          "lais",
+          "button",
+          "latkan",
+          "gota",
+          "kinari"
+        ],
+        "bn_latn": [
+          "paar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lace",
+          "latkan",
+          "button",
+          "zip"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "qty * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Goods sold separately carry own rates (e.g. lace 5810 5%, buttons/zips own HSN) - verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.alteration_charge",
+      "name": "Alteration charge",
+      "kind": "charge",
+      "description": "Length/fit alteration; often free with purchase in retail, chargeable otherwise.",
+      "aliases": {
+        "en": [
+          "alteration",
+          "fitting"
+        ],
+        "hi_latn": [
+          "alteration",
+          "kat-chhaant",
+          "fitting"
+        ],
+        "ta_latn": [
+          "alter"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "alteration",
+          "altr"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "pieces * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Free alteration with sale = part of the garment supply.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.service_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.size_premium",
+      "name": "Oversize premium (XXL+)",
+      "kind": "charge",
+      "description": "Extra per piece for plus sizes in wholesale rate cards.",
+      "aliases": {
+        "en": [
+          "XXL extra",
+          "plus size extra",
+          "size difference"
+        ],
+        "hi_latn": [
+          "bade size extra"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "xxl extra",
+          "size extra",
+          "3xl"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces_in_size * premium",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.logo_branding",
+      "name": "Logo embroidery / name printing (uniforms, corporate)",
+      "kind": "charge",
+      "description": "Per-piece logo embroidery or printing on school/corporate uniforms.",
+      "aliases": {
+        "en": [
+          "logo",
+          "monogram",
+          "name printing",
+          "school logo"
+        ],
+        "hi_latn": [
+          "logo kadhai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "logo",
+          "monogram",
+          "badge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of the garment supply when supplier makes the garment; separate 5% job work if on customer garment.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.institutional_supplier",
+          "role.manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.sample_swatch",
+      "name": "Sample / swatch / shade card charge",
+      "kind": "charge",
+      "description": "Catalogue sets, header cards, sample yardage; often free, sometimes chargeable and refundable on order.",
+      "aliases": {
+        "en": [
+          "sample",
+          "swatch",
+          "shade card",
+          "catalogue set"
+        ],
+        "hi_latn": [
+          "namuna",
+          "sample",
+          "catalog set"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sample",
+          "swatch",
+          "shade card",
+          "catalogue"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "sets * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Free samples: no consideration, ITC on them must be reversed (sec 17(5)(h)).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.cone_tare",
+      "name": "Cone / bag tare deduction (yarn)",
+      "kind": "deduction",
+      "description": "Weight of paper/plastic cones and bag deducted from gross to get net billable yarn weight.",
+      "aliases": {
+        "en": [
+          "tare",
+          "cone weight",
+          "less cone"
+        ],
+        "hi_latn": [
+          "baardana",
+          "kon vajan"
+        ],
+        "ta_latn": [
+          "cone edai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tare",
+          "cone wt",
+          "less tare"
+        ],
+        "co_occurs_with": [
+          "fld.textiles_apparel.cones",
+          "fld.textiles_apparel.net_weight"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "basis": "fld.textiles_apparel.gross_weight",
+        "formula": "net = gross - cones*cone_tare - bags*bag_tare",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.count_variation_claim",
+      "name": "Count / strength / moisture variation claim (yarn)",
+      "kind": "deduction",
+      "description": "Claim when actual count (CSP, CV%, moisture regain) deviates from contracted; settled as rate cut.",
+      "aliases": {
+        "en": [
+          "count variation",
+          "moisture claim",
+          "quality claim",
+          "CSP"
+        ],
+        "ta_latn": [
+          "count kurai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "count variation",
+          "moisture",
+          "csp",
+          "quality claim"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.per_weight"
+        ],
+        "formula": "kg * rate_cut",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Via credit note.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.hank_yarn_obligation",
+      "name": "Hank yarn packing (informational)",
+      "kind": "informational",
+      "description": "Spinning mills must pack a notified share of yarn in hank form for handlooms; hank yarn bills by bundle (4.54 kg) or kg.",
+      "aliases": {
+        "en": [
+          "hank yarn",
+          "hank",
+          "bundle"
+        ],
+        "ta_latn": [
+          "hank"
+        ],
+        "te_latn": [
+          "hank"
+        ],
+        "hi_latn": [
+          "lacchi",
+          "lachchhi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hank",
+          "bundle",
+          "lachchi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "bundles * 4.54 kg * rate_per_kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "Hank Yarn Packing Notification percentage (verify current %).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.gst_5",
+      "name": "GST @5% on textile goods / job work",
+      "kind": "tax",
+      "description": "CGST 2.5% + SGST 2.5% intra-state, IGST 5% inter-state for fibre, yarn, fabric, apparel <= Rs 2,500, made-ups, textile job work.",
+      "aliases": {
+        "en": [
+          "GST 5%",
+          "CGST 2.5%",
+          "SGST 2.5%",
+          "IGST 5%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cgst 2.5",
+          "sgst 2.5",
+          "igst 5"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable_value_5 * 0.05",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.gst_18",
+      "name": "GST @18% on apparel > Rs 2,500 per piece",
+      "kind": "tax",
+      "description": "CGST 9% + SGST 9% / IGST 18% on garments and made-ups whose per-piece transaction value exceeds Rs 2,500; also brokerage, design services.",
+      "aliases": {
+        "en": [
+          "GST 18%",
+          "CGST 9%",
+          "SGST 9%",
+          "IGST 18%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cgst 9",
+          "sgst 9",
+          "igst 18"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable_value_18 * 0.18",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.rcm_raw_cotton",
+      "name": "RCM on raw cotton / silk yarn bought from agriculturist",
+      "kind": "tax",
+      "description": "Buyer (ginner/spinner/trader) pays GST under reverse charge on raw cotton bought from agriculturists and on notified silk yarn.",
+      "aliases": {
+        "en": [
+          "RCM",
+          "reverse charge"
+        ],
+        "hi_latn": [
+          "ulta kar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reverse charge",
+          "rcm",
+          "kapas"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "purchase_value * 5%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "rcm",
+        "rate_pct": 5,
+        "hsn_sac": "5201",
+        "notes": "Self-invoice + payment voucher; ITC after payment (verify exact notified entries).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.tds_194q",
+      "name": "TDS on purchase of goods (194Q) by buyer",
+      "kind": "tax_withholding",
+      "description": "Buyer with turnover > Rs 10 cr deducts 0.1% on purchases from a seller above Rs 50 L in the year (yarn, fabric, garment purchases by mills/brands).",
+      "aliases": {
+        "en": [
+          "TDS 194Q",
+          "TDS on purchase"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194q",
+          "tds 0.1"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "(cumulative_purchase - 5000000) * 0.1% on excess",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "rate_pct": 0.1,
+        "notes": "it_1961: 194Q; it_2025: section 393 table - purchase of goods (verify sl. no.). Deducted at payment, not on invoice. TCS 206C(1H) omitted from 1 Apr 2025.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.tds_194c_jobwork",
+      "name": "TDS on job work payments (194C)",
+      "kind": "tax_withholding",
+      "description": "Principal deducts 1% (individual/HUF) or 2% (others) on job charges (dyeing, printing, CMT, weaving) above Rs 30,000 single / Rs 1 L aggregate.",
+      "aliases": {
+        "en": [
+          "TDS 194C",
+          "TDS on job work"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194c",
+          "tds 1%",
+          "tds 2%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "job_charges_excl_gst * 1% or 2%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194C; it_2025: section 393 table - contractor payments (verify sl. no.). Material value excluded if shown separately.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.principal"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.textiles_apparel.marketplace_tcs",
+      "name": "Marketplace GST TCS and IT TDS deductions",
+      "kind": "tax_withholding",
+      "description": "E-commerce operator deducts GST TCS 0.5% (sec 52) and income-tax TDS 0.1% (194O) from apparel seller payouts.",
+      "aliases": {
+        "en": [
+          "TCS",
+          "TDS 194O",
+          "GST TCS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tcs",
+          "194o",
+          "settlement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "net_taxable_supplies * 0.5% (GST TCS); gross_sales * 0.1% (TDS)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194O; it_2025: section 393 (verify sl. no.).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.quantity_discount",
+    "chg.scheme_discount",
+    "chg.festive_offer_discount",
+    "chg.free_goods",
+    "chg.rate_difference",
+    "chg.freight_outward",
+    "chg.freight_inward",
+    "chg.packing_forwarding",
+    "chg.packing_material",
+    "chg.insurance_transit",
+    "chg.hamali_labour",
+    "chg.loading",
+    "chg.late_payment_interest",
+    "chg.brokerage_commission",
+    "chg.round_off",
+    "chg.advance_adjusted",
+    "chg.previous_balance",
+    "chg.credit_note_adjusted",
+    "chg.damage_deduction",
+    "chg.shortage_deduction",
+    "chg.quality_deduction",
+    "chg.sample_free",
+    "chg.carry_bag",
+    "chg.gift_wrapping",
+    "chg.loyalty_redemption",
+    "chg.coupon_discount",
+    "chg.dharmada_charity",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.gst_tcs",
+    "chg.platform_fee",
+    "chg.cod_fee",
+    "chg.tax_inclusive_adjustment"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Quantity",
+      "formula": "metres = sum(taka_metres) | net_kg = gross_kg − tare | pieces = dozens×12 or sets×sum(ratio)",
+      "output": "billable_qty"
+    },
+    {
+      "step": 2,
+      "name": "Line gross",
+      "formula": "billable_qty × rate",
+      "output": "line_gross"
+    },
+    {
+      "step": 3,
+      "name": "Line discounts",
+      "formula": "line_gross − line trade/scheme/markdown discount",
+      "output": "line_net"
+    },
+    {
+      "step": 4,
+      "name": "Invoice-level on-bill discounts (kasar / bataav / special)",
+      "formula": "subtotal × pct; allocate pro-rata to lines",
+      "output": "line_after_invoice_discount"
+    },
+    {
+      "step": 5,
+      "name": "Incidental charges (packing, folding, booking, screens)",
+      "formula": "add; allocate pro-rata by value across rate groups",
+      "output": "line_taxable"
+    },
+    {
+      "step": 6,
+      "name": "Apparel slab test",
+      "formula": "per_piece = line_taxable / pieces (for tax-inclusive retail: try sp/1.05); <= 2500 → 5% else 18% (ch 61/62/63 only)",
+      "output": "gst_rate_per_line"
+    },
+    {
+      "step": 7,
+      "name": "GST",
+      "formula": "intra: CGST = SGST = taxable × rate/2; inter / SEZ: IGST = taxable × rate (paise rounding)",
+      "output": "tax_amounts"
+    },
+    {
+      "step": 8,
+      "name": "Round off",
+      "formula": "invoice_total = round(taxable + tax) to rupee",
+      "output": "invoice_total"
+    },
+    {
+      "step": 9,
+      "name": "Due date and interest",
+      "formula": "due = date + dhara_days; interest = overdue × rate_pa × days/365 → debit note with GST",
+      "output": "interest_debit_note"
+    },
+    {
+      "step": 10,
+      "name": "Post-supply adjustments",
+      "formula": "GR / RD / claims / dhara discount via credit notes (sec 34 / 15(3)(b)); dalali on broker invoice; TDS 194Q/194C at payment",
+      "output": "net_receivable"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "every taxable sale or job work bill by a registered person",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "composition dealer (1%) or exempt khadi supply",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "unregistered tailors/karigars, cash wholesale \"estimate\", parallel kacha bills",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "small retail shops",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.pos_receipt",
+      "when": "chain retail",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "goods on approval, to processor before invoice, sale-or-return",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.job_work_challan",
+      "when": "principal sends grey/yarn/cut panels to processor/karigar (sec 143)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.approval_memo",
+      "when": "sarees/bridal wear on approval (jangad)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "consignment > Rs 50,000 inter-state (state limits intra-state); inter-state job-work movement and handicraft goods by unregistered irrespective of value (verify)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "AATO > Rs 5 cr for B2B",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "bales booked through transport",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "bale-wise taka/meter or size-wise piece list",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "goods return, rate difference, claims, kasar/dhara discount after supply",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "interest after dhara, upward rate revision",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "raw cotton / silk yarn bought under RCM",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.purchase_order",
+      "when": "brands/distributors/uniform tenders",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "monthly party ledger in wholesale",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "bahi-khata running account with dhara",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.hundi",
+      "when": "traditional credit/financing in Marwari/Gujarati cloth trade (declining)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "advance/bayana against orders",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.export_invoice",
+      "when": "garment/home-textile exports",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.shipping_bill",
+      "when": "exports",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.marketplace_settlement",
+      "when": "online apparel sellers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "yarn/fabric test reports, uniform tender specs",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.gem_contract",
+      "when": "govt uniform/blanket purchases on GeM",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state",
+      "notes": "2.5% or 9%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": "2.5% or 9%"
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "intra-UT without legislature",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state, SEZ, export with payment",
+      "notes": "5% or 18%"
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "raw cotton from agriculturist, notified silk yarn, GTA under RCM, unregistered commercial landlord",
+      "notes": "verify silk yarn entry"
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "marketplace sales",
+      "notes": "0.5%"
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "govt uniform/blanket contracts > Rs 2.5 L",
+      "notes": "2%"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194Q purchases, 194C job work, 194H dalali, 194O marketplace",
+      "notes": "it_1961: 194Q/194C/194H/194O; it_2025: section 393 table rows (verify sl. nos.)"
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "imported fabric/yarn/garments",
+      "notes": "Rates vary; anti-dumping on some MMF yarns/fibres (verify)"
+    },
+    {
+      "tax": "tax.customs.anti_dumping",
+      "when": "notified MMF inputs/fabrics from specific countries",
+      "notes": "verify"
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "imports",
+      "notes": "5%/18%"
+    },
+    {
+      "tax": "tax.state.professional_tax",
+      "when": "employers in PT states (payroll, not invoice)",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.textiles_apparel.slab_2500",
+      "name": "Apparel / made-ups Rs 2,500 per-piece slab",
+      "applies_when": "any supply of ch 61/62/63 goods",
+      "detail": "Sale value per piece <= Rs 2,500 → 5%, else 18%; value after on-invoice discount, before GST, including incidental charges.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.textiles_apparel.legacy_slab",
+      "name": "No 12% / 28% after 22 Sep 2025",
+      "applies_when": "documents dated on/after 22 Sep 2025",
+      "detail": "Old 12% for MMF yarn/ apparel > Rs 1,000 and 18% on MMF fibre ended; flag legacy rates.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.textiles_apparel.job_work_143",
+      "name": "Job work procedure (sec 143) and ITC-04",
+      "applies_when": "principal sends goods to job worker without tax",
+      "detail": "Challan; inputs back in 1 year, capital goods/moulds in 3 years, else deemed supply; ITC-04 half-yearly (AATO > Rs 5 cr) / annually (others) - verify frequency.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.textiles_apparel.msme_45_day",
+      "name": "MSME 45-day payment and 43B(h)",
+      "applies_when": "supplier is a micro/small manufacturer or service provider (weaver, processor, garment maker) with Udyam",
+      "detail": "Pay within agreed period max 45 days (15 days if no agreement); else interest at 3× RBI bank rate and buyer cannot deduct the expense until paid (43B(h) of 1961 Act; corresponding provision of 2025 Act - verify). Trader-only Udyam registrations are for priority lending and not covered by delayed-payment protection.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.textiles_apparel.eway_bill",
+      "name": "E-way bill",
+      "applies_when": "inter-state > Rs 50,000; intra-state per state limit; job-work inter-state any value",
+      "detail": "Textiles are not exempt (unlike chapter 71). Validity 1 day per 200 km.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.textiles_apparel.e_invoice",
+      "name": "E-invoice",
+      "applies_when": "AATO > Rs 5 cr",
+      "detail": "B2B invoices, credit/debit notes need IRN; 30-day reporting for AATO >= Rs 10 cr.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.textiles_apparel.rcm_cotton_silk",
+      "name": "RCM on raw cotton and silk yarn",
+      "applies_when": "purchase from agriculturist / notified suppliers",
+      "detail": "Buyer self-invoices and pays GST; check current RCM goods list.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.textiles_apparel.legal_metrology",
+      "name": "Legal Metrology (Packaged Commodities) declarations",
+      "applies_when": "pre-packed garments/made-ups for retail",
+      "detail": "MRP (incl. taxes), net quantity/number, size, month-year of manufacture/import, manufacturer/packer address, consumer care. Some exemptions for loose/unpacked textiles (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.textiles_apparel.fibre_labelling",
+      "name": "Fibre content / care labelling and QCOs",
+      "applies_when": "certain MMF fibres/yarns (polyester, viscose) and technical textiles",
+      "detail": "BIS Quality Control Orders on PSF/PFY/VSF and some technical textiles; several were deferred or withdrawn - verify current status.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.textiles_apparel.hank_yarn",
+      "name": "Hank yarn obligation",
+      "applies_when": "spinning mills",
+      "detail": "Pack a notified percentage of yarn in hank form for handloom sector (verify %).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.textiles_apparel.marks_gi",
+      "name": "Silk Mark / Handloom Mark / India Handloom brand / GI",
+      "applies_when": "silk and handloom products marketed as such",
+      "detail": "Voluntary quality labels; GI-tagged sarees (Kanchipuram, Banarasi, Pochampally, Chanderi, Paithani, Sambalpuri, Muga) - misuse is an offence under GI Act.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.textiles_apparel.cash_pan",
+      "name": "Cash limit and PAN",
+      "applies_when": "cash receipts / high-value sales",
+      "detail": "No cash receipt >= Rs 2 L from one person per day/transaction/event (269ST of 1961 Act; equivalent in 2025 Act - verify section); PAN quote for sale > Rs 2 L.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.textiles_apparel.export_incentives",
+      "name": "Export incentives (RoSCTL / RoDTEP / drawback)",
+      "applies_when": "apparel and made-ups exporters",
+      "detail": "Rebate rates and scheme validity change; claim via shipping bill (verify current scheme period).",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Tailor, karigar, handloom weaver, hawker (pheriwala), small saree shop in a kasba: carbon-book parchi or no bill; naap slip doubles as bill with advance and balance; rates per item from memory; no GSTIN/HSN; khata for regular customers; UPI QR. Karigars for Surat/Lucknow traders receive work on a kacha challan and get paid weekly per piece/stitches.",
+    "scale.micro": "One-shop wholesaler or retailer, small embroidery unit (2-6 machines), 10-20 loom weaver: Vyapar/Busy/Marg/Tally on one PC or mobile, often composition (1%, bill of supply) for retail; wholesalers regular scheme with 4-digit HSN; meter list typed; dhara and interest terms printed in footer; dalali tracked in a register; kacha estimate for cash buyers still common.",
+    "scale.small": "Surat/Delhi/Kolkata trader with 2-10 staff: Tally/Busy with textile add-ons (taka-wise stock, catalogue, broker-wise outstanding, dhara due reports, GR register); e-way bills via portal; prints jurisdiction, interest, \"no claim after cutting\"; retail showroom uses POS with barcode and MRP.",
+    "scale.medium": "Processing house, garment exporter, hosiery manufacturer: ERP (Tally + TDL, Logic ERP, Busy enterprise, textile ERPs) with lot/shade/roll tracking; e-invoice IRN; 6-digit HSN; job-work challans and ITC-04; TDS 194Q/194C automation; size-ratio packing lists; export documentation.",
+    "scale.large": "Integrated mills, denim/shirting manufacturers, large retail chains: SAP/Oracle/MS Dynamics; EDI with brands/marketplaces; customer-wise price lists and scheme engines; credit notes systemised; multi-GSTIN branch transfers; e-invoice API.",
+    "scale.enterprise_listed": "Listed textile and apparel companies and national chains: SAP S/4 with GST/e-invoice/e-way integration, POS (thousands of stores) tax-inclusive with per-piece slab logic in POS, loyalty and gift cards, related-party disclosures, export incentive accounting, segment reporting; printed invoices omit trade slang entirely."
+  },
+  "role_variations": {
+    "role.manufacturer": "Mill/weaver/garment factory bills ex-factory per kg/metre/dozen, 6-digit HSN, e-invoice; schemes and freight terms; garment maker prints MRP on tags but bills distributor at MRP less margin (rate per piece/dozen).",
+    "role.job_worker": "Processor/embroiderer/CMT unit bills only job charges (SAC 9988, 5%) on quantities from the principal's challan; returns goods on challan; fabric value never on its invoice.",
+    "role.principal": "Finished-fabric trader or brand sends grey/cut panels on job-work challan, receives job worker bill, deducts TDS 194C, files ITC-04, then sells finished goods on own invoice.",
+    "role.wholesaler": "Market trader bills taka-wise or per piece with catalogue/design, kasar/bataav, dhara and interest terms, through a dalal; GR and RD credit notes routine.",
+    "role.distributor": "Brand distributor bills retailers at MRP less retailer margin (typically 25-40%), with schemes; per-piece slab test on distributor price (lower than MRP) - the rate may differ from the retailer's rate for the same item.",
+    "role.retailer": "POS tax-inclusive MRP less markdown; per-line 5/18 decided on post-discount taxable; exchange vouchers; alterations.",
+    "role.broker": "Dalal raises brokerage bill (18%) to seller/buyer monthly; tracks deals in a sauda book; not a party to the goods invoice.",
+    "role.commission_agent": "Yarn/cotton aadatiya: commission invoice; if selling in own name, bills goods itself.",
+    "role.brand_owner": "Supplies via distributors/marketplaces; MRP labelling; consignment/SOR with large retail (outright vs SOR invoices).",
+    "role.exporter": "Export invoice in FC under LUT (zero-rated) or with IGST refund; packing lists by size/colour; RoDTEP/RoSCTL.",
+    "role.ecommerce_seller": "Marketplace invoice in seller name; settlement report net of commission, GST TCS 0.5%, TDS 194O 0.1%; high return rates → credit notes.",
+    "role.institutional_supplier": "Uniform/blanket supplier to schools, govt: per set pricing, logo charges, GeM; GST TDS 2% by govt buyers.",
+    "retail_plus_wholesale_combo": "Same shop issues B2B tax invoices (per metre/per set with kasar, GSTIN of buyer) and B2C POS bills (MRP less discount); one GSTIN, two numbering series; composition not possible if any inter-state B2B sale."
+  },
+  "state_variations": [
+    {
+      "state": "state.GJ",
+      "detail": "Surat: synthetic fabric/saree capital - Ring Road markets (hundreds of textile markets), taka meter lists, kasar/bataav, dhara 30-90 days, dalali 1-2% (some markets insist on broker), \"Subject to Surat jurisdiction\"; processing in Pandesara/Sachin/Palsana; embroidery in Varachha/Katargam; POY/DTY at Silvassa/Surat belt. Ahmedabad: cotton/denim, Maskati Market, Narol processing. Jetpur: printing (cotton sarees, chunari). Rajkot/Jamnagar: bandhani.",
+      "terms": [
+        "taka",
+        "kasar",
+        "bataav",
+        "dhara",
+        "dalali",
+        "haste",
+        "gaansdi",
+        "tako",
+        "GR"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Mumbai Mangaldas Market / Swadeshi Market / Kalbadevi (fabric wholesale), Ulhasnagar (jeans, readymade), Bhiwandi and Malegaon powerlooms (job weaving per pick, grey cloth), Ichalkaranji (cotton grey \"Manchester of Maharashtra\"), Solapur (chaddar/terry towels, uniforms), Yeola Paithani, Nagpur. Taga/taka and \"pick\" rates; dalals; interest after dhara.",
+      "terms": [
+        "taga",
+        "pik",
+        "dalali",
+        "vinai",
+        "chaddar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Tiruppur knitwear (per dozen, export, long job-work chain: knitting → dyeing → compacting → printing → stitching per piece), Coimbatore spinning (yarn per kg, cotton per candy), Erode (handloom/powerloom market, weekly Gani market), Karur (home textiles made-ups export), Salem, Kanchipuram silk (per saree, zari weight, Silk Mark, cooperatives), Madurai Sungudi, Kumbakonam. Tamil bill words: vilai, kooli, thaiyal, nool.",
+      "terms": [
+        "dazan",
+        "kooli",
+        "nool",
+        "pudavai",
+        "thaiyal kooli",
+        "saayam"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru Chickpet (silk saree and fabric wholesale), garment export clusters (Bengaluru, Mysuru) on CMT, Mysore silk (state undertaking), Ilkal and Molakalmuru sarees, Doddaballapur powerloom, Belagavi/Gadag handloom.",
+      "terms": [
+        "seere",
+        "holige",
+        "kooli"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Gandhi Nagar (largest readymade wholesale; per piece, sets, cash/credit via commission agents), Chandni Chowk / Katra (sarees, lehengas, fabrics), Tank Road Karol Bagh (jeans), Shanti Mohalla. Kacha + pakka billing mix reported; GR common.",
+      "terms": [
+        "set",
+        "katra",
+        "GR",
+        "maal vapsi",
+        "kat-piece"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Varanasi Banarasi silk via gaddidars (master traders) buying from handloom/powerloom weavers; Lucknow chikankari (per piece hand-work, karigar networks); Bareilly zari-zardozi; Bhadohi-Mirzapur carpets (per sq ft/sq m, knots per inch; see also furnishing); Noida garment exports; Kanpur hosiery/tents; Mau and Tanda powerlooms.",
+      "terms": [
+        "gaddidar",
+        "chikankari",
+        "zardozi",
+        "karigar",
+        "bunkar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata Burrabazar (Marwari gaddis; sarees, fabrics, hosiery; dhara and interest culture; hundi historically), Metiabruz/Garden Reach garment tailoring hub (ostagar master tailors, per piece), Harisava haat, Shantipur/Fulia/Dhaniakhali tant sarees, Murshidabad silk, Baluchari (Bishnupur).",
+      "terms": [
+        "gaddi",
+        "ostagar",
+        "tant",
+        "shari",
+        "dhara",
+        "mahajan"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Bhilwara (PV suiting \"Textile city\", per metre), Pali/Balotra/Jasol (processing, discharge printing), Jaipur Sanganer/Bagru block printing (per metre, per piece), Jaipur razai (quilts per piece/kg), Jodhpur bandhej; Marwari trade terms (dharo, kasar, bataav).",
+      "terms": [
+        "dharo",
+        "kasar",
+        "bataav",
+        "chhapai",
+        "bandhej"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Ludhiana hosiery and woollen knitwear (per dozen/per piece, winter season dating), yarn/acrylic spinning, Amritsar shawls/woollens; aadhat terms.",
+      "terms": [
+        "aadhat",
+        "darjan",
+        "bunai"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Panipat handloom home furnishings, blankets and recycled (shoddy) yarn per kg; Gurugram/Manesar/Faridabad garment exports (CMT per piece).",
+      "terms": [
+        "shoddy",
+        "kambal",
+        "durrie"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Indore (Siyaganj/Rajwada cloth markets, readymade), Burhanpur powerloom grey, Chanderi and Maheshwari handloom sarees (GI).",
+      "terms": [
+        "chanderi",
+        "maheshwari"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Pochampally ikat (GI), Gadwal, Narayanpet sarees; Siricilla powerloom (state saree/uniform orders); Hyderabad Begum Bazaar/General Bazaar wholesale.",
+      "terms": [
+        "ikat",
+        "cheera",
+        "kooli"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Dharmavaram silk, Venkatagiri, Mangalagiri, Uppada jamdani, Chirala handloom; cooperative (APCO) billing.",
+      "terms": [
+        "cheera",
+        "pattu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Balaramapuram kasavu, Kannur handloom (export), Chendamangalam; large multi-floor textile showrooms (sarees, wedding wear) with POS; Kerala flood cess on goods ended in 2021 (legacy only).",
+      "terms": [
+        "kasavu",
+        "mundu",
+        "thayyal"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Sambalpuri and Bomkai ikat handloom; state cooperative (Boyanika) billing.",
+      "terms": [
+        "sambalpuri",
+        "bandha"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Sualkuchi silk (Muga, Pat, Eri), gamosa, mekhela chador per set/piece; handloom cooperatives.",
+      "terms": [
+        "muga",
+        "mekhela chador",
+        "gamosa"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Bhagalpur tussar silk (per metre/per saree), weaver clusters with master-weaver billing.",
+      "terms": [
+        "tussar",
+        "bunkar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Tussar cocoon/yarn and fabric clusters; cooperative procurement.",
+      "terms": [
+        "tussar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Champa kosa silk sarees and fabrics.",
+      "terms": [
+        "kosa"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Pashmina (GI) and Kani shawls per piece with authenticity certificates; sozni embroidery per piece; handmade.",
+      "terms": [
+        "pashmina",
+        "kani",
+        "sozni"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Kullu and Kinnauri shawls (GI) per piece; cooperative societies.",
+      "terms": [
+        "kullu shawl",
+        "pattu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MN",
+      "detail": "Handloom (phanek, innaphi) via women weaver cooperatives; Ima Keithel market. Lower GST registration threshold (special category: Rs 20 L goods / Rs 10 L services).",
+      "terms": [
+        "phanek"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.NL",
+      "detail": "Naga shawls, handloom; special-category thresholds.",
+      "terms": [
+        "naga shawl"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Handloom (risa) clusters; special-category thresholds.",
+      "terms": [
+        "risa"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "Puan handloom; special-category thresholds.",
+      "terms": [
+        "puan"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Woollens and handloom (Pithoragarh, Munsiyari); special-category goods threshold Rs 40 L opted (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CH",
+      "detail": "Sector 22 / Shastri market retail apparel; UT (UTGST).",
+      "terms": [],
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "taka",
+      "lang": "gu_latn",
+      "means": "fld.textiles_apparel.taka_no"
+    },
+    {
+      "term": "than / thaan",
+      "lang": "hi_latn",
+      "means": "fld.textiles_apparel.taka_no"
+    },
+    {
+      "term": "taga",
+      "lang": "mr_latn",
+      "means": "fld.textiles_apparel.taka_no"
+    },
+    {
+      "term": "gaanth / gathri",
+      "lang": "hi_latn",
+      "means": "fld.textiles_apparel.bale_count"
+    },
+    {
+      "term": "gaansdi",
+      "lang": "gu_latn",
+      "means": "fld.textiles_apparel.bale_count"
+    },
+    {
+      "term": "dhara / dharo",
+      "lang": "hi_latn",
+      "means": "fld.textiles_apparel.dhara_days"
+    },
+    {
+      "term": "kasar",
+      "lang": "gu_latn",
+      "means": "chg.textiles_apparel.kasar"
+    },
+    {
+      "term": "bataav / vatav",
+      "lang": "gu_latn",
+      "means": "chg.textiles_apparel.bataav"
+    },
+    {
+      "term": "dalali",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.dalali"
+    },
+    {
+      "term": "haste",
+      "lang": "gu_latn",
+      "means": "fld.textiles_apparel.broker_name"
+    },
+    {
+      "term": "aadat / arhat",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.agent_commission"
+    },
+    {
+      "term": "byaj / vyaj",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.dhara_interest"
+    },
+    {
+      "term": "maal vapsi",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.goods_return"
+    },
+    {
+      "term": "bhav fark",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.rate_difference"
+    },
+    {
+      "term": "rokda",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.dhara_discount"
+    },
+    {
+      "term": "chindi / katpiece",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.seconds_discount"
+    },
+    {
+      "term": "dhabba",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.fault_claim"
+    },
+    {
+      "term": "panna",
+      "lang": "hi_latn",
+      "means": "fld.textiles_apparel.width"
+    },
+    {
+      "term": "kora kapda",
+      "lang": "hi_latn",
+      "means": "fld.textiles_apparel.grey_metres"
+    },
+    {
+      "term": "rangai",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.dyeing_charge"
+    },
+    {
+      "term": "chhapai",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.printing_charge"
+    },
+    {
+      "term": "kadhai",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.embroidery_charge"
+    },
+    {
+      "term": "bharatkam",
+      "lang": "gu_latn",
+      "means": "chg.textiles_apparel.embroidery_charge"
+    },
+    {
+      "term": "silai",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.tailoring_charge"
+    },
+    {
+      "term": "thaiyal kooli",
+      "lang": "ta_latn",
+      "means": "chg.textiles_apparel.cmt_charge"
+    },
+    {
+      "term": "neyyal kooli",
+      "lang": "ta_latn",
+      "means": "chg.textiles_apparel.weaving_charge"
+    },
+    {
+      "term": "pik",
+      "lang": "mr_latn",
+      "means": "fld.textiles_apparel.picks_per_inch"
+    },
+    {
+      "term": "nool",
+      "lang": "ta_latn",
+      "means": "chg.textiles_apparel.yarn_value"
+    },
+    {
+      "term": "sut / soot",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.yarn_value"
+    },
+    {
+      "term": "rui / kapas",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.fibre_value"
+    },
+    {
+      "term": "darjan / dazan",
+      "lang": "hi_latn",
+      "means": "fld.textiles_apparel.dozens"
+    },
+    {
+      "term": "astar",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.lining_extra"
+    },
+    {
+      "term": "tanka",
+      "lang": "hi_latn",
+      "means": "fld.textiles_apparel.stitch_count"
+    },
+    {
+      "term": "naap",
+      "lang": "hi_latn",
+      "means": "fld.textiles_apparel.size"
+    },
+    {
+      "term": "tah",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.folding_charge"
+    },
+    {
+      "term": "baardana",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.cone_tare"
+    },
+    {
+      "term": "ostagar",
+      "lang": "bn_latn",
+      "means": "role.job_worker"
+    },
+    {
+      "term": "gaddidar",
+      "lang": "hi_latn",
+      "means": "role.wholesaler"
+    },
+    {
+      "term": "pudavai / cheera / seere / shari",
+      "lang": "ta_latn",
+      "means": "chg.textiles_apparel.saree_value"
+    },
+    {
+      "term": "istri",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.pressing_charge"
+    },
+    {
+      "term": "rafoo",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.mending_charge"
+    },
+    {
+      "term": "sikudan / ghat",
+      "lang": "hi_latn",
+      "means": "chg.textiles_apparel.shrinkage_allowance"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "taka",
+      "meter list",
+      "mtrs",
+      "rate/mtr",
+      "dhara",
+      "kasar",
+      "bataav",
+      "dalali",
+      "haste",
+      "GSM",
+      "denier",
+      "Ne count",
+      "DTY/FDY/POY",
+      "per dozen",
+      "size ratio",
+      "grey mtr",
+      "finished mtr",
+      "shrinkage",
+      "per 1000 stitches",
+      "saree with blouse",
+      "subject to Surat jurisdiction",
+      "HSN 50-63"
+    ],
+    "medium": [
+      "panna",
+      "width 44\"/58\"",
+      "catalogue",
+      "design no",
+      "shade",
+      "MRP + size",
+      "silai",
+      "fall pico",
+      "job work challan + process",
+      "bales",
+      "cones",
+      "goods return",
+      "rate difference"
+    ],
+    "weak": [
+      "pcs",
+      "set",
+      "kg",
+      "interest 24% p.a.",
+      "transport/LR"
+    ],
+    "hsn_prefixes": [
+      "50",
+      "51",
+      "52",
+      "53",
+      "54",
+      "55",
+      "56",
+      "57",
+      "58",
+      "59",
+      "60",
+      "61",
+      "62",
+      "63",
+      "9988"
+    ],
+    "units": [
+      "unit.metre",
+      "unit.taka",
+      "unit.than",
+      "unit.yard",
+      "unit.gaj",
+      "unit.kilogram",
+      "unit.piece",
+      "unit.dozen",
+      "unit.set",
+      "unit.bale",
+      "unit.roll",
+      "unit.bundle",
+      "unit.candy",
+      "unit.thousand",
+      "unit.pair"
+    ],
+    "negative": [
+      "HUID",
+      "gross wt + stone wt",
+      "making charges per gram",
+      "per bag cement",
+      "per sq ft installation",
+      "batch no + expiry (pharma)",
+      "IMEI",
+      "per running ft"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.textiles_apparel.taka_sum",
+      "check": "total_metres = sum(taka_metres) (±0.05 m)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.textiles_apparel.line_amount",
+      "check": "amount = qty × rate (±0.50) where qty is metres/net kg/pieces/dozens/sets per rate_unit",
+      "severity": "error"
+    },
+    {
+      "id": "rule.textiles_apparel.apparel_slab",
+      "check": "for HSN 61/62/63: per_piece_value = line_taxable / pieces; <= 2500 ⇒ gst_rate 5; > 2500 ⇒ 18",
+      "severity": "error"
+    },
+    {
+      "id": "rule.textiles_apparel.inclusive_slab",
+      "check": "tax-inclusive retail: if price/1.05 <= 2500 then 5%, else 18% — the Rs 2,625.01–2,950 band defaults to 18% by policy; flag a 5% rate in that band",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.textiles_apparel.fabric_rate",
+      "check": "HSN 50-60 (fibre/yarn/fabric incl. unstitched sarees) and 9988 textile job work ⇒ 5%; 18% on these ⇒ flag",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.textiles_apparel.legacy_slab",
+      "check": "invoice_date >= 2025-09-22 and gst_rate in (12, 28) ⇒ legacy slab error",
+      "severity": "error"
+    },
+    {
+      "id": "rule.textiles_apparel.dozen",
+      "check": "pieces = dozens × 12",
+      "severity": "error"
+    },
+    {
+      "id": "rule.textiles_apparel.size_set",
+      "check": "pieces = sets × sum(size_ratio)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.textiles_apparel.yarn_net",
+      "check": "net_weight = gross_weight − tare_weight (±0.1 kg); net/bag ≈ 45.36 or 50 kg (±1%)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.textiles_apparel.shrinkage",
+      "check": "shrinkage_pct = (grey − finished)/grey × 100 (±0.1); 0-15% else flag",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.textiles_apparel.gsm_weight",
+      "check": "kg ≈ metres × width_in × 0.0254 × GSM/1000 (±5%)",
+      "severity": "info"
+    },
+    {
+      "id": "rule.textiles_apparel.embroidery",
+      "check": "amount = pieces × stitch_count_k × rate_per_1000 (±1.00)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.textiles_apparel.weaving_pick",
+      "check": "amount = metres × picks_per_inch × rate_per_pick (±1.00)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.textiles_apparel.kasar_range",
+      "check": "kasar/bataav pct 0-6% typical; > 10% flag",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.textiles_apparel.due_date",
+      "check": "due_date = invoice_date + dhara_days",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.textiles_apparel.interest",
+      "check": "interest = overdue × rate_pa/100 × days/365 (±1.00) and debit note carries GST at goods rate",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.textiles_apparel.msme_days",
+      "check": "supplier Udyam micro/small manufacturer or service provider and dhara_days > 45 ⇒ flag 43B(h) risk",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.textiles_apparel.tax_type",
+      "check": "place_of_supply state ≠ seller state ⇒ IGST only; same ⇒ CGST = SGST",
+      "severity": "error"
+    },
+    {
+      "id": "rule.textiles_apparel.eway",
+      "check": "inter-state consignment value > 50,000 or inter-state job-work ⇒ e-way bill number expected",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.textiles_apparel.composition",
+      "check": "bill of supply / composition legend ⇒ no GST charged and no inter-state supply",
+      "severity": "error"
+    },
+    {
+      "id": "rule.textiles_apparel.hsn_digits",
+      "check": "e-invoice present ⇒ 6-digit HSN expected (AATO > 5 cr)",
+      "severity": "info"
+    },
+    {
+      "id": "rule.textiles_apparel.dalali_not_discount",
+      "check": "\"less dalali\" on a goods invoice must not reduce taxable value",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Surat finished-fabric wholesaler to Kolkata Burrabazar trader (taka-wise, kasar, dhara, IGST 5%)",
+      "scale": "scale.small",
+      "state": "state.GJ",
+      "header": {
+        "seller": "Shop 2045, Millennium Textile Market, Ring Road, Surat (GSTIN 24XXXXX1234X1Z5)",
+        "buyer": "Burrabazar, Kolkata (GSTIN 19XXXXX5678X1Z2)",
+        "invoice_no": "MT/25-26/1187",
+        "invoice_date": "2026-11-14",
+        "place_of_supply": "19-West Bengal",
+        "broker": "Haste: Shree Ambika Agency (dalali 1% payable by seller, not on bill)",
+        "dhara_days": 60,
+        "due_date": "2027-01-13",
+        "interest_after_due": "24% p.a.",
+        "transport": "Surat-Kolkata road transport",
+        "lr_no": "SK/88213",
+        "bales": 2,
+        "eway_bill": "required (inter-state, > Rs 50,000)",
+        "jurisdiction": "Subject to Surat jurisdiction",
+        "terms": "No claim after cutting; complaints within 7 days; GR only with prior approval"
+      },
+      "lines": [
+        {
+          "quality": "60 GSM Georgette Digital Print 44\"",
+          "hsn": "5407",
+          "taka_no": "T-101 to T-106",
+          "meter_list": [
+            108.5,
+            110.0,
+            106.0,
+            112.5,
+            109.0,
+            104.0
+          ],
+          "total_metres": 650.0,
+          "rate_per_m": 72.5,
+          "amount": 47125.0,
+          "gst_pct": 5
+        },
+        {
+          "quality": "Chiffon saree 6.3 m with blouse piece, catalogue \"Mehfil\" D.1001-1008",
+          "hsn": "5407",
+          "pieces": 120,
+          "rate_per_pc": 315.0,
+          "amount": 37800.0,
+          "gst_pct": 5,
+          "note": "Unstitched saree = fabric, 5% irrespective of price"
+        }
+      ],
+      "totals": {
+        "subtotal": 84925.0,
+        "less_kasar_3pct": 2547.75,
+        "after_kasar": 82377.25,
+        "bale_packing_2_x_150": 300.0,
+        "taxable_value": 82677.25,
+        "igst_5pct": 4133.86,
+        "total_before_round_off": 86811.11,
+        "round_off": -0.11,
+        "invoice_total": 86811.0
+      },
+      "notes": "Kasar is printed on the bill (known at time of supply) so it reduces taxable value. Packing follows principal at 5%. Dalali 1% (Rs 826.77) goes on the broker's own 18% invoice to the seller. Interest after 60 days via debit note with 5% GST."
+    },
+    {
+      "title": "Tiruppur knit innerwear manufacturer to Bengaluru distributor (per dozen, size sets, IGST 5%, e-invoice)",
+      "scale": "scale.medium",
+      "state": "state.TN",
+      "header": {
+        "seller": "Knitwear manufacturer, Tiruppur (AATO > Rs 5 cr, e-invoice)",
+        "buyer": "Distributor, Chickpet, Bengaluru (GSTIN 29...)",
+        "invoice_no": "TPR/2526/04412",
+        "invoice_date": "2026-10-03",
+        "place_of_supply": "29-Karnataka",
+        "irn": "present with QR",
+        "eway_bill": "required",
+        "freight": "to pay",
+        "credit_days": 45,
+        "hsn_digits": 6
+      },
+      "lines": [
+        {
+          "item": "Men RN vest 100% cotton, sizes 75/80/85/90 cm ratio 1-2-2-1 (6 pcs/set)",
+          "hsn": "610910",
+          "dozens": 50,
+          "pieces": 600,
+          "sets": 100,
+          "rate_per_dozen": 960.0,
+          "amount": 48000.0,
+          "per_piece_after_discount": 76.0,
+          "gst_pct": 5
+        },
+        {
+          "item": "Men brief, sizes 80/85/90/95 ratio 1-1-1-1",
+          "hsn": "610711",
+          "dozens": 40,
+          "pieces": 480,
+          "rate_per_dozen": 1140.0,
+          "amount": 45600.0,
+          "per_piece_after_discount": 90.25,
+          "gst_pct": 5
+        }
+      ],
+      "totals": {
+        "subtotal": 93600.0,
+        "trade_discount_5pct": 4680.0,
+        "taxable_value": 88920.0,
+        "igst_5pct": 4446.0,
+        "invoice_total": 93366.0,
+        "round_off": 0.0
+      },
+      "notes": "Per-piece value (rate/12 after discount) far below Rs 2,500 → 5%. If the distributor's turnover > Rs 10 cr and yearly purchases from this seller > Rs 50 L, distributor deducts TDS 0.1% (194Q / 393) at payment. Seller is a micro/small manufacturer: 45-day payment rule applies to the buyer."
+    },
+    {
+      "title": "Delhi (Karol Bagh) multi-brand apparel showroom POS bill - MRP less discount, per-piece slab test",
+      "scale": "scale.small",
+      "state": "state.DL",
+      "header": {
+        "doc": "tax invoice (B2C) printed from POS (Tally/Busy/retail POS)",
+        "invoice_no": "KB/26/009871",
+        "invoice_date": "2026-10-20",
+        "customer": "walk-in (name/mobile optional)",
+        "payment": "UPI"
+      },
+      "lines": [
+        {
+          "item": "Men blazer poly-viscose",
+          "hsn": "620333",
+          "qty": 1,
+          "mrp": 4999,
+          "discount_pct": 50,
+          "selling_price_incl_gst": 2499.5,
+          "gst_pct": 5,
+          "taxable_value": 2380.48,
+          "cgst": 59.51,
+          "sgst": 59.51
+        },
+        {
+          "item": "Women cotton kurta",
+          "hsn": "620442",
+          "qty": 1,
+          "mrp": 1899,
+          "discount_pct": 30,
+          "selling_price_incl_gst": 1329.3,
+          "gst_pct": 5,
+          "taxable_value": 1266.0,
+          "cgst": 31.65,
+          "sgst": 31.65
+        },
+        {
+          "item": "Banarasi silk saree (unstitched)",
+          "hsn": "500720",
+          "qty": 1,
+          "mrp": 6500,
+          "discount_pct": 0,
+          "selling_price_incl_gst": 6500.0,
+          "gst_pct": 5,
+          "taxable_value": 6190.48,
+          "cgst": 154.76,
+          "sgst": 154.76
+        },
+        {
+          "item": "Men wool overcoat",
+          "hsn": "620111",
+          "qty": 1,
+          "mrp": 7999,
+          "discount_pct": 20,
+          "selling_price_incl_gst": 6399.2,
+          "gst_pct": 18,
+          "taxable_value": 5423.05,
+          "cgst": 488.08,
+          "sgst": 488.07
+        }
+      ],
+      "totals": {
+        "taxable_value_5pct": 9836.96,
+        "taxable_value_18pct": 5423.05,
+        "cgst_total": 734.0,
+        "sgst_total": 733.99,
+        "invoice_total": 16728.0,
+        "round_off": 0.0,
+        "payable": 16728.0
+      },
+      "notes": "Blazer MRP 4,999 at 50% off = 2,499.50 incl. → taxable at 5% = 2,380.48 <= 2,500 → 5% (would be 18% without discount). Saree is fabric → 5% despite price. Overcoat taxable > 2,500 → 18%. Free alteration offered = part of supply."
+    },
+    {
+      "title": "Village/kasba ladies tailor, handwritten parchi (unregistered, no GST)",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "header": {
+        "doc": "kacha parchi / naap slip from a carbon book",
+        "printed_as": "\"Sharma Ladies Tailor\" rubber stamp, slip no. 412, naap book page 37",
+        "customer": "name + mobile",
+        "order_date": "2026-11-02",
+        "delivery_date": "2026-11-09 (Saturday shaam)",
+        "gstin": "none"
+      },
+      "lines": [
+        {
+          "item": "Blouse silai (customer cloth) with astar",
+          "qty": 2,
+          "rate": 350,
+          "amount": 700
+        },
+        {
+          "item": "Fall-pico",
+          "qty": 2,
+          "rate": 60,
+          "amount": 120
+        },
+        {
+          "item": "Salwar suit silai",
+          "qty": 1,
+          "rate": 550,
+          "amount": 550
+        },
+        {
+          "item": "Lining cloth (astar) 1.5 m",
+          "qty": 1.5,
+          "rate": 80,
+          "amount": 120
+        }
+      ],
+      "totals": {
+        "total": 1490,
+        "advance_received": 500,
+        "balance_due_on_delivery": 990
+      },
+      "notes": "No GSTIN, no HSN, no tax. Measurements written on same slip. Detect as doc.estimate_kacha_bill; do not compute GST. Turnover well below Rs 20 L services threshold."
+    },
+    {
+      "title": "Surat (Pandesara/Sachin) dyeing-printing mill job work bill to finished-fabric trader",
+      "scale": "scale.medium",
+      "state": "state.GJ",
+      "header": {
+        "seller": "Processing house, Pandesara GIDC, Surat",
+        "buyer": "Finished-fabric trader, Ring Road, Surat (principal)",
+        "invoice_no": "PDP/JW/2526/3381",
+        "invoice_date": "2026-09-29",
+        "job_work_challan_ref": "principal challan JW-219 dt 2026-09-12 (50 takas grey)",
+        "place_of_supply": "24-Gujarat",
+        "credit_days": 30
+      },
+      "lines": [
+        {
+          "process": "Rotary printing 4 colours on 60 GSM georgette (rate on grey metres)",
+          "sac": "9988",
+          "grey_metres": 5000.0,
+          "finished_metres": 4620.0,
+          "shrinkage_pct": 7.6,
+          "rate_per_m": 14.5,
+          "amount": 72500.0,
+          "gst_pct": 5
+        },
+        {
+          "process": "Folding & packing",
+          "sac": "9988",
+          "finished_metres": 4620.0,
+          "rate_per_m": 0.4,
+          "amount": 1848.0,
+          "gst_pct": 5
+        },
+        {
+          "process": "Rotary screens new design (6 nos)",
+          "sac": "9988",
+          "qty": 6,
+          "rate": 1200,
+          "amount": 7200.0,
+          "gst_pct": 5
+        }
+      ],
+      "totals": {
+        "taxable_value": 81548.0,
+        "cgst_2_5": 2038.7,
+        "sgst_2_5": 2038.7,
+        "total_before_round_off": 85625.4,
+        "round_off": -0.4,
+        "invoice_total": 85625.0
+      },
+      "notes": "Principal deducts TDS 194C (2% if processor is a company/firm; it_2025 sec 393) on Rs 81548.0. Shrinkage 7.6% within agreed 8%; no claim. Principal reports goods sent/received in ITC-04."
+    },
+    {
+      "title": "Coimbatore spinning mill to Bhiwandi powerloom weaver - cotton yarn per kg, IGST, e-invoice",
+      "scale": "scale.large",
+      "state": "state.TN",
+      "header": {
+        "seller": "Spinning mill, Coimbatore (listed group company)",
+        "buyer": "Powerloom unit, Bhiwandi (GSTIN 27...)",
+        "invoice_no": "CBE/YN/26/18820",
+        "invoice_date": "2026-12-01",
+        "place_of_supply": "27-Maharashtra",
+        "irn": "yes",
+        "eway_bill": "yes",
+        "freight": "FOR destination (included in rate)",
+        "agent": "yarn agent, Bhiwandi (0.5% commission billed separately to mill)"
+      },
+      "lines": [
+        {
+          "item": "40s Ne combed cotton hosiery/weaving yarn, 24 cones x 1.89 kg per bag",
+          "hsn": "520524",
+          "bags": 120,
+          "cones": 2880,
+          "net_weight_kg": 5443.2,
+          "rate_per_kg": 285.0,
+          "amount": 1551312.0,
+          "gst_pct": 5
+        }
+      ],
+      "totals": {
+        "taxable_value": 1551312.0,
+        "igst_5pct": 77565.6,
+        "total_before_round_off": 1628877.6,
+        "round_off": 0.4,
+        "invoice_total": 1628878.0
+      },
+      "notes": "Net weight = bags × 45.36 kg (100 lb standard bag). Buyer may deduct 194Q TDS 0.1% on purchases above Rs 50 L in the year. Weaver's output (grey fabric 5%) - no inverted duty after GST 2.0."
+    }
+  ],
+  "edge_cases": [
+    "Unstitched sarees, dress-material sets (unstitched top+bottom+dupatta fabric) and suit lengths are fabric (5%) regardless of price; the same design stitched into a lehenga/kurta set is ch 62 and needs the Rs 2,500 per-piece test.",
+    "Per-piece value is after on-invoice discount and includes incidental charges (packing, freight billed by seller); a Rs 2,450 garment with Rs 80/pc freight crosses into 18%.",
+    "Tax-inclusive MRP dead band: selling price Rs 2,625.01–2,950 gives taxable > 2,500 at 5% but ≤ 2,500 at 18% (circular). Policy (decided 2026-12-16): default to 18%. Re-check if CBIC issues a clarification.",
+    "Buy-2-get-1 / combos: divide total consideration over all pieces supplied; free piece is not a separate free supply.",
+    "Post-supply credit notes (season-end, rate difference) do not change the slab originally applied; GST reduction only if sec 15(3)(b)/34 conditions met.",
+    "Suit sets sold at one price per set: whether the set or each component is the \"piece\" is disputed - capture both set price and pieces per set (verify).",
+    "Goods return after 30 Nov of next FY: GST credit note not allowed; the returning registered buyer issues its own tax invoice instead.",
+    "\"GR\" is ambiguous: goods return note vs goods receipt/bilty number (GR no.) on transport documents.",
+    "\"Less dalali\" printed on a bill is the seller's broker cost, not a buyer discount - must not reduce taxable value.",
+    "Dhara interest debit notes carry GST at the goods rate (sec 15(2)(d)); most small traders collect interest without GST - flag for review, not as invoice error.",
+    "Job-worker processing loss: processor bills on grey metres, principal stock moves on finished metres; reconcile via shrinkage; job-work waste (chindi) sold by the job worker if registered, else by principal.",
+    "Inputs not returned by job worker within 1 year = deemed supply by principal on the day sent out.",
+    "Trader-only Udyam registration does not give MSMED sec 15 protection; 43B(h) disallowance applies only for micro/small manufacturers/service providers (weavers, processors, garment makers) - Surat traders re-negotiated dhara to <= 45 days in 2024 because of this.",
+    "Kacha + pakka dual billing in wholesale markets (estimate without GSTIN alongside a partial tax invoice); estimate numbering and \"rough\"/\"estimate\" text are tell-tale signs.",
+    "Composition retailer cannot sell inter-state, issues bill of supply; a showroom with online inter-state sales cannot be composition (except notified ECO supplies - verify).",
+    "Handicraft goods (handloom sarees, hand-embroidered items) moved inter-state by unregistered/casual artisans need an e-way bill irrespective of value (verify).",
+    "Raw cotton bought from farmers: ginner pays GST under RCM; kapas weighed per quintal in mandi - mandi fee and ginning detail are in vert.agro_processing / vert.agri_mandi_apmc.",
+    "Uniform supplier providing fabric + stitching = supply of garments (apparel slab); if school supplies fabric and tailor only stitches = tailoring/job work 5%.",
+    "Blended items (e.g. saree with stitched blouse) - principal supply classification; a stitched blouse sold separately is apparel.",
+    "Luxury designer garments > Rs 10 lakh are not on the luxury-goods TCS list (which covers handbags, shoes, sportswear, watches etc. - verify) - do not apply 1% TCS to ordinary apparel."
+  ],
+  "related_verticals": [
+    "vert.agro_processing",
+    "vert.agri_mandi_apmc",
+    "vert.manufacturing_job_work",
+    "vert.footwear_leather",
+    "vert.furniture_home_furnishing",
+    "vert.ecommerce_marketplace_seller",
+    "vert.import_export_trade",
+    "vert.road_transport_gta",
+    "vert.government_supply_b2g",
+    "vert.chemicals_plastics_packaging",
+    "vert.printing_publishing"
+  ],
+  "sources_to_verify": [
+    "CBIC GST 2.0 rate notifications (Notifications 09-17/2025-CTR, effective 22 Sep 2025) - chapters 50-63 and SAC 9988 entries",
+    "Apparel/made-ups Rs 2,500 per-piece threshold wording and ch 63 coverage",
+    "MMF fibre/yarn and sewing thread rates after GST 2.0",
+    "Tailoring services and textile job-work rate entries and ITC conditions under GST 2.0",
+    "RCM goods notification (raw cotton, silk yarn entries)",
+    "Rule 138 CGST Rules (e-way bill) - job work and handicraft provisos; state intra-state limits",
+    "Income-tax Act, 2025 section 393 table serial numbers for 194Q/194C/194H/194O equivalents",
+    "MSMED Act sec 15/16 and Income-tax Act 2025 equivalent of 43B(h); Udyam trader clarification (OM 2 Jul 2021)",
+    "Hank Yarn Packing Notification (current %)",
+    "BIS QCOs on PSF/PFY/VSF and technical textiles - current status",
+    "RoSCTL / RoDTEP schedule validity for apparel and made-ups",
+    "Legal Metrology (Packaged Commodities) Rules applicability to garments",
+    "CBDT notification of luxury goods for TCS > Rs 10 lakh (22 Apr 2025)"
+  ]
+}

@@ -1,0 +1,5498 @@
+{
+  "id": "vert.footwear_leather",
+  "name": "Footwear, leather and leather goods",
+  "sector": "mixed",
+  "summary": "Covers raw hides & skins trade, tanneries and tannery job work (per piece / per sq ft with grade selection, CETP recovery), footwear manufacturing and fabrication job work (per pair labour), wholesale size-set/carton billing from Agra, Delhi, Kanpur, Kolkata, Chennai/Ambur, Kozhikode, Jalandhar and Bahadurgarh clusters, brand distribution off MRP, showroom POS billing with the Rs 2,500 per-pair 5%/18% rule, ethnic handmade footwear (Kolhapuri GI, mojari, Punjabi jutti), leather goods (bags, belts, wallets) incl. luxury TCS, cobbler/repair services and marketplace sellers — from kacha parchis to SAP-run listed brands.",
+  "subsegments": [
+    {
+      "id": "vert.footwear_leather.branded_footwear_retail",
+      "name": "Branded footwear showrooms / EBOs / MBOs",
+      "notes": "Bata, Relaxo, Metro, Liberty, Campus, Woodland, Red Chief, Khadim's, sports brands; franchise and company-owned stores.",
+      "billing_specifics": [
+        "MRP-inclusive POS bill; GST back-calculated per pair",
+        "rate 5% or 18% decided per pair on post-discount value (Rs 2,500 rule)",
+        "season-end (EOSS) flat %/BOGO offers apportioned per pair before deciding rate",
+        "size exchange within 7-15 days without fresh invoice",
+        "carry bag, socks, polish billed as separate lines at their own rates",
+        "loyalty points / gift vouchers redeemed as payment, not discount (if voucher was sold)"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.unbranded_footwear_retail",
+      "name": "Local chappal / joota shop",
+      "notes": "Single-counter shops in bazaars selling PU/PVC/EVA chappals, sandals, school shoes, local leather shoes.",
+      "billing_specifics": [
+        "often unregistered or composition (1%, bill of supply)",
+        "paper kacha bill or no bill; price per pair ('jodi')",
+        "MRP sticker often absent on unbranded goods — Legal Metrology requires MRP on pre-packaged",
+        "bargaining 'kam-zyada' shown as round-off/discount"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.footwear_manufacturer_wholesale",
+      "name": "Footwear manufacturers selling to wholesalers/retailers",
+      "notes": "Agra, Delhi/Bahadurgarh, Kanpur, Kolkata, Chennai/Ambur, Kozhikode, Jalandhar clusters; MSME units and large brand OEMs.",
+      "billing_specifics": [
+        "billed by size set (e.g. 6-10 = 5 pairs) or by carton (12/18/24 pairs); quantity unit = pair (UQC PRS)",
+        "rate per pair ex-factory; MRP printed on box",
+        "trade discount, cash discount for payment in X days (dhara), freight to-pay/paid",
+        "goods-return for manufacturing defects within season; 'fault maal' credit note",
+        "e-way bill above Rs 50,000; transporter LR no. on invoice"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.brand_distribution",
+      "name": "Brand C&F / super stockist / distributor",
+      "notes": "Distribution of national brands to retailers, margin off MRP.",
+      "billing_specifics": [
+        "invoice rate = MRP less retailer margin (25–40%) back-calculated ex-GST",
+        "scheme discounts and display schemes settled by credit note",
+        "secondary sales on DMS (brand distributor management system)",
+        "stock transfer from C&F (branch transfer invoice if different state)"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.raw_hides_skins_trade",
+      "name": "Raw hides and skins trade",
+      "notes": "Collection of raw salted/fresh hides and skins from slaughterhouses, collectors and kasai to tanneries.",
+      "billing_specifics": [
+        "sold per piece (pcs) or per kg; grade by size/weight/defects",
+        "salt/moisture deduction ('namak kat') on weight",
+        "commission agent (arhatiya) on hide mandi sales",
+        "purchase from unregistered collectors on purchase bill (URD); no RCM",
+        "TCS/TDS n/a generally; cash limits 269ST/2025-Act equivalent apply"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.tannery",
+      "name": "Tanneries (raw to wet-blue, crust, finished leather)",
+      "notes": "Kanpur/Unnao, Kolkata (Bantala), Ambur/Vaniyambadi/Ranipet/Pernambut/Dindigul/Erode, Jalandhar, Chennai Pallavaram.",
+      "billing_specifics": [
+        "finished leather sold per sq ft (measured by machine), grade-wise (TR/A/B/C/D/rejection)",
+        "wet-blue/crust per piece or per sq ft or per kg",
+        "selection report attached; claims for grain defects",
+        "substance (thickness mm), colour, finish, tannage (chrome/veg/EOC) on invoice"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.tannery_job_work",
+      "name": "Tannery job work (contract tanning)",
+      "notes": "Processing principal's hides/skins at per sq ft or per piece rates; principal owns material.",
+      "billing_specifics": [
+        "5% GST as job work on hides, skins and leather (ch 41) for registered principal",
+        "rate per sq ft finished area or per piece raw",
+        "CETP/effluent and chemical cost recovered on invoice as part of job charge",
+        "job work challan in; return within 1 year (inputs)",
+        "TDS 194C deducted by principal"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.footwear_job_work",
+      "name": "Footwear fabrication job work (upper stitching, lasting, sole pasting)",
+      "notes": "Fabricators in Agra/Delhi/Kolkata doing upper making or complete making on brand's material.",
+      "billing_specifics": [
+        "per pair labour ('mazdoori per jodi')",
+        "rate verify: job work on goods of others generally 5% for textile/leather; footwear-specific confirm",
+        "often unregistered karigars paid via kacha slips; principal pays TDS above limits"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.leather_goods",
+      "name": "Leather goods: bags, belts, wallets, gloves, garments",
+      "notes": "Kolkata, Chennai, Kanpur (saddlery), Mumbai Dharavi, Delhi; export-oriented.",
+      "billing_specifics": [
+        "per piece; HSN 4202/4203/4205",
+        "rate per GST 2.0 schedule — verify handbag/belt rates",
+        "luxury handbags > Rs 10 lakh attract 1% income-tax TCS",
+        "customisation/monogram charges"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.ethnic_handmade_footwear",
+      "name": "Ethnic/handicraft footwear (Kolhapuri, mojari, Punjabi jutti, paduka)",
+      "notes": "Artisan clusters; GI tags (Kolhapuri chappal 2019).",
+      "billing_specifics": [
+        "artisans mostly unregistered; sold via kacha bill or haat",
+        "handicraft treatment 5% where applicable; else footwear rate",
+        "pair-wise, sized by inches or 'number'",
+        "exhibition/fair sales via casual registration"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.non_leather_mass_footwear",
+      "name": "PU/PVC/EVA/rubber mass footwear (hawai, slides, school shoes)",
+      "notes": "Kozhikode, Delhi Tri Nagar/Narela, Bahadurgarh, Kolkata, Gujarat; injection-moulded.",
+      "billing_specifics": [
+        "cartons of 12/24/36 pairs, assorted colours",
+        "almost always 5% (value per pair << Rs 2,500)",
+        "mould development charge billed separately to brand",
+        "high-volume van sales to rural retailers"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.safety_sports_footwear",
+      "name": "Safety and sports footwear",
+      "notes": "Safety shoes to factories (B2B tenders, GeM); sports shoes from Jalandhar/Meerut.",
+      "billing_specifics": [
+        "institutional supply with IS-mark (BIS) certificate",
+        "GeM contracts; GST TDS 2% where govt contract > Rs 2.5 lakh",
+        "size-wise breakup demanded by buyer; delivery challan + POD"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.repair_cobbler",
+      "name": "Cobbler / shoe repair / shoe laundry",
+      "notes": "Roadside mochi to mall shoe-care kiosks.",
+      "billing_specifics": [
+        "service; mostly unregistered, cash",
+        "resoling, heel tip, stitching, polishing per job",
+        "organised shoe laundries bill 18% (SAC 9987/9997 — verify)",
+        "job card with token"
+      ]
+    },
+    {
+      "id": "vert.footwear_leather.marketplace_d2c",
+      "name": "Marketplace and D2C footwear sellers",
+      "notes": "Sellers on Myntra/Flipkart/Amazon/Ajio and own websites.",
+      "billing_specifics": [
+        "invoice per order; rate decided per pair on selling price ex-GST",
+        "GST TCS 0.5% and IT 194O 0.1% deducted by marketplace",
+        "high return/RTO ratio; credit notes on returns",
+        "free shipping embedded in price"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.manufacturer",
+    "role.brand_owner",
+    "role.contract_manufacturer",
+    "role.job_worker",
+    "role.c_and_f_agent",
+    "role.super_stockist",
+    "role.distributor",
+    "role.wholesaler",
+    "role.retailer",
+    "role.franchisee",
+    "role.ecommerce_seller",
+    "role.d2c_brand",
+    "role.exporter",
+    "role.trader_stockist",
+    "role.commission_agent",
+    "role.repairer"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.b2c_retail",
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.general_trade",
+    "chan.modern_trade",
+    "chan.dealer_network",
+    "chan.marketplace",
+    "chan.d2c_website",
+    "chan.van_sales",
+    "chan.export",
+    "chan.exhibition_fair",
+    "chan.gem_portal",
+    "chan.institutional",
+    "chan.branch_transfer",
+    "chan.csd_canteen"
+  ],
+  "hsn_sac": [
+    {
+      "code": "6401",
+      "description": "Waterproof footwear, rubber/plastic, uppers not fixed by stitching",
+      "gst_rate_pct": 5,
+      "notes": "5% if value per pair ≤ Rs 2,500, else 18%",
+      "confidence": "statutory"
+    },
+    {
+      "code": "6402",
+      "description": "Other footwear, outer soles and uppers of rubber or plastics (PVC/EVA/PU chappals, slides, sports)",
+      "gst_rate_pct": 5,
+      "notes": "5% ≤ Rs 2,500/pair; 18% above",
+      "confidence": "statutory"
+    },
+    {
+      "code": "6403",
+      "description": "Footwear with outer soles of rubber/plastics/leather and uppers of leather",
+      "gst_rate_pct": 5,
+      "notes": "5% ≤ Rs 2,500/pair; 18% above",
+      "confidence": "statutory"
+    },
+    {
+      "code": "6404",
+      "description": "Footwear with uppers of textile materials (canvas, mesh sports shoes)",
+      "gst_rate_pct": 5,
+      "notes": "5% ≤ Rs 2,500/pair; 18% above",
+      "confidence": "statutory"
+    },
+    {
+      "code": "6405",
+      "description": "Other footwear (jute, wood, cork, etc.)",
+      "gst_rate_pct": 5,
+      "notes": "5% ≤ Rs 2,500/pair; 18% above",
+      "confidence": "statutory"
+    },
+    {
+      "code": "6406",
+      "description": "Parts of footwear: uppers, soles, insoles, heels, gaiters",
+      "gst_rate_pct": 5,
+      "notes": "Rate for parts after GST 2.0 — verify (earlier 18%)",
+      "confidence": "verify"
+    },
+    {
+      "code": "4101",
+      "description": "Raw hides and skins of bovine/equine (fresh, salted, dried)",
+      "gst_rate_pct": 5,
+      "notes": "Raw hides — verify current entry (earlier 5%)",
+      "confidence": "verify"
+    },
+    {
+      "code": "4102",
+      "description": "Raw skins of sheep or lambs",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4103",
+      "description": "Other raw hides and skins (goat, kid, reptile)",
+      "gst_rate_pct": 5,
+      "notes": "verify; exotic/protected species prohibited",
+      "confidence": "verify"
+    },
+    {
+      "code": "4104",
+      "description": "Tanned or crust hides of bovine/equine (wet-blue, crust)",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4105",
+      "description": "Tanned or crust skins of sheep or lambs",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4106",
+      "description": "Tanned or crust hides of other animals (goat etc.)",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4107",
+      "description": "Leather further prepared after tanning (finished), bovine/equine",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4112",
+      "description": "Leather further prepared, sheep or lamb",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4113",
+      "description": "Leather further prepared, other animals (goat etc.)",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4114",
+      "description": "Chamois, patent and metallised leather",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4115",
+      "description": "Composition leather; leather parings/dust",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4201",
+      "description": "Saddlery and harness",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4202",
+      "description": "Trunks, suitcases, handbags, wallets, purses, cases (leather/plastic/textile)",
+      "gst_rate_pct": 18,
+      "notes": "18% general; GST 2.0 may have lowered certain handbags/handicraft items to 5% — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4203",
+      "description": "Articles of apparel and clothing accessories of leather (garments, gloves, belts)",
+      "gst_rate_pct": 18,
+      "notes": "Leather garments/gloves/belts — verify rate after GST 2.0 (belts 4203 30)",
+      "confidence": "verify"
+    },
+    {
+      "code": "4205",
+      "description": "Other articles of leather (watch straps, shoe laces of leather, technical articles)",
+      "gst_rate_pct": 18,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "3405",
+      "description": "Shoe polish and creams",
+      "gst_rate_pct": 18,
+      "notes": "Accessory sold with footwear — own rate",
+      "confidence": "verify"
+    },
+    {
+      "code": "6115",
+      "description": "Socks (hosiery)",
+      "gst_rate_pct": 5,
+      "notes": "Apparel rule ≤ Rs 2,500 per piece 5%",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9021",
+      "description": "Orthopaedic appliances (custom diabetic/orthopaedic footwear, insoles)",
+      "gst_rate_pct": 5,
+      "notes": "Orthopaedic footwear may fall under 9021 — classification fact-specific; verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "9988",
+      "description": "Job work: manufacturing services on physical inputs owned by others — hides, skins, leather (ch 41)",
+      "gst_rate_pct": 5,
+      "notes": "5% for registered principal (treatment/processing of hides, skins and leather)",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998882",
+      "description": "Job work for footwear/leather articles (upper stitching, lasting)",
+      "gst_rate_pct": 5,
+      "notes": "Whether footwear job work is 5% (textile/leather entry) or 18% (residual) — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "998719",
+      "description": "Repair of footwear and leather goods / shoe laundry",
+      "gst_rate_pct": 18,
+      "notes": "Repair services residual 18% — verify SAC",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.per_piece",
+    "bm.mrp_based",
+    "bm.area_based",
+    "bm.weight_based",
+    "bm.job_work_conversion",
+    "bm.commission",
+    "bm.consignment_sale",
+    "bm.contract_rate"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.footwear_leather.invoice_type",
+      "name": "Invoice type",
+      "type": "enum",
+      "enum": [
+        "tax_invoice",
+        "bill_of_supply",
+        "kacha_estimate",
+        "job_work_invoice",
+        "export_invoice",
+        "credit_note"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "tax invoice",
+          "bill of supply",
+          "estimate",
+          "cash memo"
+        ],
+        "hi_latn": [
+          "bill",
+          "parchi",
+          "kacha bill"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.sale_basis",
+      "name": "Sale basis",
+      "type": "enum",
+      "enum": [
+        "per_pair",
+        "per_set",
+        "per_carton",
+        "per_sq_ft",
+        "per_piece",
+        "per_kg"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "unit of sale",
+          "per pair",
+          "per set",
+          "per carton",
+          "per feet"
+        ],
+        "hi_latn": [
+          "jodi",
+          "set",
+          "peti",
+          "foot rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.price_list_ref",
+      "name": "Price list / rate card reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "price list",
+          "rate list",
+          "PL no"
+        ],
+        "hi_latn": [
+          "rate list"
+        ]
+      },
+      "examples": [
+        "PL-SS26-03"
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.season_code",
+      "name": "Season / collection",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "season",
+          "collection",
+          "SS",
+          "AW"
+        ],
+        "hi_latn": [
+          "season"
+        ]
+      },
+      "examples": [
+        "SS26",
+        "AW25",
+        "Diwali 2026"
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.buyer_po",
+      "name": "Buyer PO / order no.",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PO no",
+          "order no",
+          "indent"
+        ],
+        "hi_latn": [
+          "order",
+          "aadesh"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.transporter_lr",
+      "name": "Transporter and LR no.",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LR no",
+          "GR no",
+          "bilty",
+          "transport"
+        ],
+        "hi_latn": [
+          "bilty",
+          "builty",
+          "GR"
+        ]
+      },
+      "examples": [
+        "Agra Golden Transport GR 45821"
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.freight_terms",
+      "name": "Freight terms",
+      "type": "enum",
+      "enum": [
+        "to_pay",
+        "paid",
+        "paid_and_billed",
+        "ex_godown",
+        "door_delivery"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "freight",
+          "to pay",
+          "paid"
+        ],
+        "hi_latn": [
+          "bhada",
+          "bhaada to-pay"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.credit_days",
+      "name": "Credit period / dhara days",
+      "type": "number",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "credit days",
+          "payment terms",
+          "due days"
+        ],
+        "hi_latn": [
+          "dhara",
+          "mudat",
+          "udhaar din"
+        ]
+      },
+      "validation": "If buyer is micro/small (Udyam) and seller MSE, flag > 45 days (MSMED sec 15)",
+      "examples": [
+        30,
+        45,
+        60,
+        90
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.cash_discount_terms",
+      "name": "Cash discount terms",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CD terms",
+          "cash discount"
+        ],
+        "hi_latn": [
+          "nakad chhoot",
+          "CD"
+        ]
+      },
+      "examples": [
+        "3% if paid in 7 days",
+        "1.5% within 30 days"
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.job_work_challan_ref",
+      "name": "Job work challan reference (principal's)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "JW challan",
+          "inward challan",
+          "jobwork challan"
+        ],
+        "hi_latn": [
+          "challan no"
+        ]
+      },
+      "validation": "Required on job work invoice; material return within 1 year (inputs) / 3 years (capital goods)"
+    },
+    {
+      "id": "fld.footwear_leather.cetp_member_id",
+      "name": "CETP membership / consent no.",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CETP",
+          "consent to operate",
+          "CTO"
+        ]
+      },
+      "notes": "Tanneries; useful negative/positive signal"
+    },
+    {
+      "id": "fld.footwear_leather.bis_licence_no",
+      "name": "BIS licence (CM/L) no. under footwear QCO",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ISI",
+          "CM/L",
+          "BIS licence",
+          "IS 6721",
+          "IS 15844"
+        ]
+      },
+      "validation": "Format CM/L-XXXXXXXXXX (verify)"
+    },
+    {
+      "id": "fld.footwear_leather.brand_authorisation",
+      "name": "Brand authorisation / distributor code",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "distributor code",
+          "dealer code",
+          "authorised dealer"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.pricing_mode",
+      "name": "Pricing mode",
+      "type": "enum",
+      "enum": [
+        "mrp_inclusive",
+        "rate_exclusive"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "inclusive",
+          "exclusive",
+          "MRP incl. taxes"
+        ],
+        "hi_latn": [
+          "tax sahit",
+          "tax alag"
+        ]
+      },
+      "validation": "POS retail is MRP inclusive; B2B usually exclusive"
+    },
+    {
+      "id": "fld.footwear_leather.measurement_basis",
+      "name": "Leather measurement basis",
+      "type": "enum",
+      "enum": [
+        "machine_measured",
+        "hand_measured",
+        "pin_wheel",
+        "electronic"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "measured",
+          "measuring machine",
+          "machine feet"
+        ],
+        "hi_latn": [
+          "machine naap"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.selection_report_ref",
+      "name": "Selection / grading report reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "selection",
+          "grading report",
+          "assortment"
+        ],
+        "ta_latn": [
+          "selection"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.iec_rcmc",
+      "name": "IEC / CLE RCMC (exporters)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IEC",
+          "RCMC",
+          "CLE"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.ecommerce_order_id",
+      "name": "Marketplace order id",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "order id",
+          "sub-order",
+          "AWB"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.buyer_pan",
+      "name": "Buyer PAN (required > Rs 2 lakh; and for luxury TCS)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PAN"
+        ]
+      },
+      "validation": "[A-Z]{5}[0-9]{4}[A-Z]"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.footwear_leather.article_no",
+      "name": "Article / style no.",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "article",
+          "art no",
+          "style",
+          "design no",
+          "SKU"
+        ],
+        "hi_latn": [
+          "article",
+          "design"
+        ]
+      },
+      "examples": [
+        "RC-3141",
+        "8571-BLK",
+        "KOL-ML-07"
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.brand",
+      "name": "Brand",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "brand",
+          "make"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.category",
+      "name": "Category / gender",
+      "type": "enum",
+      "enum": [
+        "gents",
+        "ladies",
+        "kids",
+        "unisex",
+        "school",
+        "sports",
+        "safety",
+        "ethnic"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "gents",
+          "ladies",
+          "kids",
+          "men",
+          "women"
+        ],
+        "hi_latn": [
+          "gents",
+          "ladies",
+          "bachcha"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.footwear_type",
+      "name": "Footwear type",
+      "type": "enum",
+      "enum": [
+        "shoe",
+        "sandal",
+        "chappal",
+        "slipper",
+        "slide",
+        "boot",
+        "sneaker",
+        "mojari",
+        "jutti",
+        "kolhapuri",
+        "loafer",
+        "school_shoe",
+        "safety_shoe",
+        "hawai"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "shoe",
+          "sandal",
+          "slipper",
+          "flip flop"
+        ],
+        "hi_latn": [
+          "joota",
+          "chappal",
+          "sandil"
+        ],
+        "ta_latn": [
+          "seruppu"
+        ],
+        "ml_latn": [
+          "cheruppu"
+        ],
+        "te_latn": [
+          "cheppulu"
+        ],
+        "bn_latn": [
+          "juto"
+        ],
+        "gu_latn": [
+          "joda",
+          "mojdi"
+        ],
+        "pa_latn": [
+          "jutti"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.colour",
+      "name": "Colour",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "colour",
+          "color",
+          "clr",
+          "shade"
+        ],
+        "hi_latn": [
+          "rang"
+        ]
+      },
+      "examples": [
+        "BLK",
+        "TAN",
+        "BRN",
+        "NAVY"
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.size",
+      "name": "Size",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "size",
+          "sz",
+          "UK",
+          "number"
+        ],
+        "hi_latn": [
+          "number",
+          "nambar"
+        ]
+      },
+      "validation": "UK/IND 1–13, kids 5C–13C, EU 35–47; Bharat size (BIS) 1–12 (verify adoption)",
+      "examples": [
+        "7",
+        "UK 8",
+        "EU 41",
+        "5C"
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.size_run",
+      "name": "Size run / size range",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "size run",
+          "size range",
+          "assortment",
+          "6x10"
+        ],
+        "hi_latn": [
+          "set 6-10"
+        ]
+      },
+      "examples": [
+        "6-10",
+        "5-9",
+        "1-5",
+        "11-13 big size"
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.size_ratio",
+      "name": "Size ratio within set",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ratio",
+          "size ratio",
+          "breakup"
+        ],
+        "hi_latn": [
+          "ratio"
+        ]
+      },
+      "validation": "sum(ratio) = pairs_per_set",
+      "examples": [
+        "1-1-1-1-1",
+        "1-2-2-2-1",
+        "1-1-2-2-1-1"
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.pairs_per_set",
+      "name": "Pairs per set",
+      "type": "quantity",
+      "unit": "unit.pair",
+      "required": false,
+      "aliases": {
+        "en": [
+          "prs/set",
+          "pairs per set"
+        ],
+        "hi_latn": [
+          "jodi per set"
+        ]
+      },
+      "examples": [
+        5,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.sets",
+      "name": "No. of sets",
+      "type": "quantity",
+      "unit": "unit.set",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sets",
+          "set qty"
+        ],
+        "hi_latn": [
+          "set"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.cartons",
+      "name": "No. of cartons",
+      "type": "quantity",
+      "unit": "unit.carton",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ctn",
+          "cartons",
+          "boxes"
+        ],
+        "hi_latn": [
+          "peti",
+          "dabba",
+          "carton"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.pairs_per_carton",
+      "name": "Pairs per carton",
+      "type": "quantity",
+      "unit": "unit.pair",
+      "required": false,
+      "aliases": {
+        "en": [
+          "prs/ctn",
+          "pairs per carton"
+        ]
+      },
+      "examples": [
+        12,
+        18,
+        24,
+        36
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.pairs",
+      "name": "Total pairs",
+      "type": "quantity",
+      "unit": "unit.pair",
+      "required": true,
+      "aliases": {
+        "en": [
+          "prs",
+          "pairs",
+          "qty",
+          "PRS"
+        ],
+        "hi_latn": [
+          "jodi",
+          "joda"
+        ],
+        "mr_latn": [
+          "jod"
+        ],
+        "ta_latn": [
+          "jodi"
+        ]
+      },
+      "validation": "pairs = sets × pairs_per_set = cartons × pairs_per_carton (exact)"
+    },
+    {
+      "id": "fld.footwear_leather.mrp_per_pair",
+      "name": "MRP per pair",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MRP",
+          "M.R.P.",
+          "max retail price"
+        ],
+        "hi_latn": [
+          "MRP",
+          "chhapa daam"
+        ]
+      },
+      "validation": "selling price incl. GST ≤ MRP"
+    },
+    {
+      "id": "fld.footwear_leather.rate_per_pair",
+      "name": "Rate per pair",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "rate/pr",
+          "price",
+          "net rate"
+        ],
+        "hi_latn": [
+          "rate",
+          "bhav",
+          "daam"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.discount_pct",
+      "name": "Line discount %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "disc",
+          "dis%",
+          "less",
+          "TD"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "kat",
+          "kam"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.taxable_value_per_pair",
+      "name": "Taxable value per pair (after discount)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "value per pair",
+          "transaction value per piece"
+        ]
+      },
+      "validation": "decides GST rate: ≤ 2500 → 5%, > 2500 → 18% (ch 64)"
+    },
+    {
+      "id": "fld.footwear_leather.gst_rate",
+      "name": "GST rate",
+      "type": "enum",
+      "enum": [
+        "0",
+        "5",
+        "18",
+        "40"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "GST%",
+          "tax rate",
+          "IGST%",
+          "CGST%+SGST%"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.hsn",
+      "name": "HSN code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "HSN/SAC"
+        ]
+      },
+      "validation": "64xx footwear, 41xx leather, 42xx leather goods, 9988 job work",
+      "examples": [
+        "6403",
+        "640299",
+        "4107",
+        "4202"
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.upper_material",
+      "name": "Upper material",
+      "type": "enum",
+      "enum": [
+        "leather",
+        "synthetic_PU",
+        "PVC",
+        "textile_canvas",
+        "mesh",
+        "rubber",
+        "EVA",
+        "suede",
+        "nubuck"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "upper",
+          "material",
+          "upper mtrl"
+        ],
+        "hi_latn": [
+          "upar ka chamda",
+          "patta"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.sole_material",
+      "name": "Sole material",
+      "type": "enum",
+      "enum": [
+        "PU",
+        "PVC",
+        "TPR",
+        "rubber",
+        "EVA",
+        "leather",
+        "TPU",
+        "phylon"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "sole",
+          "outsole",
+          "bottom"
+        ],
+        "hi_latn": [
+          "tala",
+          "sole"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.construction",
+      "name": "Construction",
+      "type": "enum",
+      "enum": [
+        "cemented",
+        "goodyear_welted",
+        "blake_stitched",
+        "moulded_DIP",
+        "injection",
+        "stitchdown",
+        "hand_stitched"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "construction",
+          "welted",
+          "DIP",
+          "PU direct injection"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.leather_type",
+      "name": "Leather / animal type",
+      "type": "enum",
+      "enum": [
+        "cow",
+        "buff",
+        "goat",
+        "sheep",
+        "calf",
+        "exotic_prohibited"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "cow leather",
+          "buff",
+          "goat",
+          "kid",
+          "sheep nappa"
+        ],
+        "hi_latn": [
+          "gai ka chamda",
+          "bhains",
+          "bakri",
+          "bhed"
+        ],
+        "ta_latn": [
+          "maattu tholu",
+          "aattu tholu"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.tannage",
+      "name": "Tannage",
+      "type": "enum",
+      "enum": [
+        "chrome",
+        "vegetable",
+        "EOC",
+        "semi_chrome",
+        "chrome_free_wet_white"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "chrome tan",
+          "veg tan",
+          "E.I.",
+          "wet white"
+        ],
+        "ta_latn": [
+          "E.I. tanned"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.leather_stage",
+      "name": "Leather stage",
+      "type": "enum",
+      "enum": [
+        "raw_salted",
+        "raw_fresh",
+        "pickled",
+        "wet_blue",
+        "wet_white",
+        "crust",
+        "finished"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "wet blue",
+          "crust",
+          "finished",
+          "pickled",
+          "raw"
+        ],
+        "hi_latn": [
+          "kachcha chamda",
+          "pakka chamda",
+          "namak wala"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.substance_mm",
+      "name": "Substance / thickness (mm)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "substance",
+          "thickness",
+          "subs",
+          "mm"
+        ]
+      },
+      "validation": "typical 0.6–2.4 mm; e.g. '1.2-1.4'",
+      "examples": [
+        "1.2-1.4",
+        "1.8-2.0"
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.area_sqft",
+      "name": "Area (sq ft)",
+      "type": "quantity",
+      "unit": "unit.sq_foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sq ft",
+          "sqft",
+          "feet",
+          "SF",
+          "DM"
+        ],
+        "hi_latn": [
+          "foot",
+          "feet"
+        ],
+        "ta_latn": [
+          "adi",
+          "sq.adi"
+        ]
+      },
+      "validation": "area = sum of measured pieces; 1 sq ft = 9.2903 dm²; plausible per piece: goat 4–7, sheep 6–9, cow side 18–24, full cow hide 36–48, buff side 22–30"
+    },
+    {
+      "id": "fld.footwear_leather.pieces",
+      "name": "No. of hides/skins/sides (pcs)",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pcs",
+          "pieces",
+          "sides",
+          "skins",
+          "hides"
+        ],
+        "hi_latn": [
+          "nag",
+          "khal",
+          "peace"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.weight_kg",
+      "name": "Weight (raw hides by weight)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "weight",
+          "kg",
+          "wt"
+        ],
+        "hi_latn": [
+          "wajan",
+          "tol"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.grade",
+      "name": "Grade / selection",
+      "type": "enum",
+      "enum": [
+        "TR",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "rejection",
+        "I",
+        "II",
+        "III",
+        "IV",
+        "first",
+        "second"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "grade",
+          "selection",
+          "sel",
+          "TR",
+          "assortment"
+        ],
+        "ta_latn": [
+          "selection"
+        ],
+        "hi_latn": [
+          "chhant",
+          "grade"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.rate_per_sqft",
+      "name": "Rate per sq ft",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rate/sqft",
+          "Rs/ft",
+          "per feet"
+        ],
+        "hi_latn": [
+          "foot ka bhav"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.finish",
+      "name": "Finish / article (leather)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "finish",
+          "article",
+          "milled",
+          "nappa",
+          "nubuck",
+          "patent",
+          "printed"
+        ]
+      },
+      "examples": [
+        "Full grain milled",
+        "Crazy horse",
+        "Nappa",
+        "Corrected grain"
+      ]
+    },
+    {
+      "id": "fld.footwear_leather.mfg_month_year",
+      "name": "Month and year of manufacture",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mfd",
+          "mfg date",
+          "month of manufacture"
+        ]
+      },
+      "validation": "Legal Metrology declaration on pre-packed footwear"
+    },
+    {
+      "id": "fld.footwear_leather.defect_code",
+      "name": "Defect / claim code",
+      "type": "enum",
+      "enum": [
+        "sole_separation",
+        "stitch_open",
+        "size_mismatch",
+        "colour_bleed",
+        "grain_crack",
+        "brand_mark",
+        "tick_damage",
+        "loose_grain",
+        "short_measure"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "defect",
+          "fault",
+          "claim reason"
+        ],
+        "hi_latn": [
+          "fault",
+          "kharab"
+        ]
+      }
+    },
+    {
+      "id": "fld.footwear_leather.bis_mark",
+      "name": "BIS standard mark / IS no.",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ISI mark",
+          "IS 6721",
+          "IS 15298",
+          "standard mark"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.footwear_leather.pair_value",
+      "name": "Footwear value (per pair)",
+      "kind": "base_value",
+      "description": "Pairs × rate per pair — principal supply value of footwear.",
+      "aliases": {
+        "en": [
+          "rate per pair",
+          "amount",
+          "value",
+          "rate/pr"
+        ],
+        "hi": [
+          "जोड़ी",
+          "दाम"
+        ],
+        "hi_latn": [
+          "jodi",
+          "joda",
+          "bhav",
+          "daam"
+        ],
+        "ta_latn": [
+          "jodi vilai"
+        ],
+        "bn_latn": [
+          "joda dam"
+        ],
+        "mr_latn": [
+          "jod kimmat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "prs",
+          "pairs",
+          "rate/pr",
+          "per pair"
+        ],
+        "regex": [
+          "(?i)\\b(\\d+)\\s*(prs|pairs?|jodi)\\b"
+        ],
+        "co_occurs_with": [
+          "fld.footwear_leather.size_run"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "basis": "fld.footwear_leather.pairs",
+        "formula": "pairs * rate_per_pair",
+        "typical_range": {
+          "INR_per_pair": [
+            49,
+            25000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "6401-6405",
+        "notes": "Rate decided per pair: taxable value per pair ≤ Rs 2,500 → 5%, > Rs 2,500 → 18% (GST 2.0, ch 64).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.wholesaler",
+          "role.distributor",
+          "role.super_stockist",
+          "role.dealer",
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales - Footwear",
+        "side": "cr"
+      },
+      "printed_as": [
+        "Qty (PRS) × Rate"
+      ]
+    },
+    {
+      "id": "chg.footwear_leather.set_value",
+      "name": "Size-set value",
+      "kind": "base_value",
+      "description": "Wholesale billing by size set (one pair per size in the run, or per ratio); value = sets × pairs_per_set × rate.",
+      "aliases": {
+        "en": [
+          "set",
+          "size set",
+          "per set",
+          "assortment"
+        ],
+        "hi_latn": [
+          "set",
+          "set ka rate"
+        ],
+        "gu_latn": [
+          "set"
+        ],
+        "bn_latn": [
+          "set"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "set",
+          "6-10",
+          "5-9",
+          "size set",
+          "assorted"
+        ],
+        "regex": [
+          "(?i)\\b\\d{1,2}\\s*[-x×/]\\s*\\d{1,2}\\b\\s*(set|size)?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "basis": "fld.footwear_leather.sets",
+        "formula": "sets * pairs_per_set * rate_per_pair  |  sets * rate_per_set",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "6401-6405",
+        "notes": "Rate decided per pair: taxable value per pair ≤ Rs 2,500 → 5%, > Rs 2,500 → 18% (GST 2.0, ch 64). If quoted per set, divide by pairs_per_set to test the threshold.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.wholesaler",
+          "role.distributor",
+          "role.super_stockist",
+          "role.dealer"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "Sets × Prs/Set × Rate",
+        "per set rate"
+      ],
+      "edge_cases": [
+        "Set quoted '6x10 @ 3200/set' = Rs 640/pair; threshold applies per pair, not per set."
+      ]
+    },
+    {
+      "id": "chg.footwear_leather.carton_value",
+      "name": "Carton value",
+      "kind": "base_value",
+      "description": "Mass footwear (hawai, PVC) billed per carton of 12/24/36 assorted pairs.",
+      "aliases": {
+        "en": [
+          "carton",
+          "ctn",
+          "box",
+          "case"
+        ],
+        "hi_latn": [
+          "peti",
+          "dabba",
+          "carton"
+        ],
+        "ml_latn": [
+          "petti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ctn",
+          "carton",
+          "prs/ctn"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "basis": "fld.footwear_leather.cartons",
+        "formula": "cartons * pairs_per_carton * rate_per_pair",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "6402",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.wholesaler",
+          "role.distributor",
+          "role.super_stockist",
+          "role.dealer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.mrp_back_calc_value",
+      "name": "MRP-inclusive value back-calculated",
+      "kind": "base_value",
+      "description": "Retail POS price includes GST; taxable value = (MRP − discount) / (1 + rate).",
+      "aliases": {
+        "en": [
+          "MRP",
+          "incl. of all taxes",
+          "inclusive"
+        ],
+        "hi_latn": [
+          "MRP",
+          "tax sahit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "MRP",
+          "inclusive of all taxes",
+          "incl. taxes"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "taxable = selling_price_incl / (1 + r);  r = 5% if selling_price_incl ≤ 2625, else 18% (the Rs 2,625.01–2,950 band defaults to 18% by policy — see edge)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Selling price incl. GST between Rs 2,625.01 and Rs 2,950: the rate is circular (at 5% value > 2,500 → 18%; at 18% value ≤ 2,500 → 5%). Policy (decided 2026-12-16): default to 18%. Conservative: no short-payment exposure. Re-pricing to ≤ Rs 2,625 avoids the band."
+      ]
+    },
+    {
+      "id": "chg.footwear_leather.leather_value",
+      "name": "Leather value (per sq ft)",
+      "kind": "base_value",
+      "description": "Finished/crust leather sold by machine-measured area, grade-wise.",
+      "aliases": {
+        "en": [
+          "sq ft",
+          "sqft",
+          "feet",
+          "SF"
+        ],
+        "hi_latn": [
+          "foot",
+          "fut",
+          "feet ka rate"
+        ],
+        "ta_latn": [
+          "adi",
+          "sathura adi"
+        ],
+        "bn_latn": [
+          "fut"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sq ft",
+          "sqft",
+          "sq.ft",
+          "per ft",
+          "grade"
+        ],
+        "regex": [
+          "(?i)\\b\\d+(\\.\\d+)?\\s*(sq\\.?\\s*ft|sft|sqft)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area"
+        ],
+        "basis": "fld.footwear_leather.area_sqft",
+        "formula": "area_sqft * rate_per_sqft (per grade line)",
+        "typical_range": {
+          "INR_per_sqft": [
+            25,
+            450
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "4104-4107/4112-4113",
+        "notes": "Leather rate after GST 2.0 — verify",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler",
+          "role.trader_stockist"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales - Leather",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.hide_value",
+      "name": "Raw hide / skin value (per piece or kg)",
+      "kind": "base_value",
+      "description": "Raw salted/fresh hides and skins sold per piece (by size class) or per kg.",
+      "aliases": {
+        "en": [
+          "raw hides",
+          "skins",
+          "pcs",
+          "salted hides"
+        ],
+        "hi": [
+          "खाल",
+          "चमड़ा"
+        ],
+        "hi_latn": [
+          "khal",
+          "kachcha chamda",
+          "namak wala chamda"
+        ],
+        "ur_latn": [
+          "khaal"
+        ],
+        "ta_latn": [
+          "pachai tholu"
+        ],
+        "bn_latn": [
+          "kancha chamra"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "raw hides",
+          "salted",
+          "skins",
+          "goat skins",
+          "cow hides",
+          "buff hides"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_weight"
+        ],
+        "basis": "fld.footwear_leather.pieces",
+        "formula": "pieces * rate_per_piece  |  net_weight_kg * rate_per_kg",
+        "typical_range": {
+          "INR_per_goatskin": [
+            40,
+            250
+          ],
+          "INR_per_cow_hide": [
+            150,
+            1200
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "4101-4103",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.trader_stockist",
+          "role.wholesaler",
+          "role.commission_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.grade_rate_difference",
+      "name": "Grade / selection rate difference",
+      "kind": "adjustment",
+      "description": "Lot invoiced at average/assumed grade, then adjusted after buyer's selection (TR/A/B/C).",
+      "aliases": {
+        "en": [
+          "selection difference",
+          "grade difference",
+          "assortment diff"
+        ],
+        "hi_latn": [
+          "chhant farak",
+          "grade farak"
+        ],
+        "ta_latn": [
+          "selection difference"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "selection diff",
+          "grade diff",
+          "re-selection"
+        ],
+        "co_occurs_with": [
+          "fld.footwear_leather.grade"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "sum(area_grade * (agreed_rate_grade − invoiced_rate))",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Issue debit/credit note (sec 34) referencing original invoice.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.rejection_deduction",
+      "name": "Rejection deduction",
+      "kind": "deduction",
+      "description": "Value of hides/pairs rejected by buyer (rejection grade or defective pairs).",
+      "aliases": {
+        "en": [
+          "rejection",
+          "rejected",
+          "rej",
+          "reject"
+        ],
+        "hi_latn": [
+          "rijekshan",
+          "chhaant",
+          "radd"
+        ],
+        "ta_latn": [
+          "reject"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rejection",
+          "rej",
+          "rejected pcs"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_unit"
+        ],
+        "formula": "rejected_area * rate  |  rejected_pairs * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Reduces value via credit note or deducted in a settlement; GST adjusts only via credit note.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler",
+          "role.job_worker"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales Returns",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.measurement_shortage",
+      "name": "Measurement shortage claim",
+      "kind": "deduction",
+      "description": "Buyer's re-measurement shows less area than invoiced (beyond tolerance ~1–2%).",
+      "aliases": {
+        "en": [
+          "short measure",
+          "shortage",
+          "measurement difference",
+          "area shortage"
+        ],
+        "hi_latn": [
+          "naap kam",
+          "kasar",
+          "kami"
+        ],
+        "ta_latn": [
+          "short"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "short measure",
+          "shortage",
+          "re-measured"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area"
+        ],
+        "formula": "(invoiced_area − measured_area − tolerance_area) * rate",
+        "typical_range": {
+          "tolerance_pct": [
+            1,
+            2
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Wet vs dry measurement differ; machine calibration disputes common in Ambur–Kanpur trade."
+      ]
+    },
+    {
+      "id": "chg.footwear_leather.salt_moisture_deduction",
+      "name": "Salt / moisture weight deduction",
+      "kind": "deduction",
+      "description": "On raw hides sold by weight, a % is deducted for salt and moisture.",
+      "aliases": {
+        "en": [
+          "salt deduction",
+          "moisture",
+          "tare"
+        ],
+        "hi_latn": [
+          "namak kat",
+          "namak katauti",
+          "geela kat"
+        ],
+        "ur_latn": [
+          "namak kaat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "salt",
+          "namak kat",
+          "moisture"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "net_kg = gross_kg * (1 − salt_pct/100);  value = net_kg * rate",
+        "typical_range": {
+          "pct": [
+            5,
+            15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.trader_stockist",
+          "role.commission_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.tannery_job_charge",
+      "name": "Tanning / processing job charge",
+      "kind": "charge",
+      "description": "Contract processing of principal's hides (raw→wet blue→crust→finished) per sq ft or per piece.",
+      "aliases": {
+        "en": [
+          "job work",
+          "processing charges",
+          "conversion",
+          "tanning charges",
+          "labour"
+        ],
+        "hi_latn": [
+          "job kaam",
+          "processing",
+          "majduri"
+        ],
+        "ta_latn": [
+          "job work",
+          "conversion charges"
+        ],
+        "bn_latn": [
+          "job kaj"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "job work",
+          "processing charges",
+          "conversion",
+          "tanning"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_piece",
+          "calc.per_weight"
+        ],
+        "basis": "fld.footwear_leather.area_sqft",
+        "formula": "finished_area_sqft * rate_per_sqft  |  pieces * rate_per_piece",
+        "typical_range": {
+          "INR_per_sqft_finish": [
+            8,
+            30
+          ],
+          "INR_per_piece_wet_blue_goat": [
+            12,
+            40
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "itc": "available",
+        "notes": "Job work on hides, skins and leather (ch 41) for registered principal 5%; for unregistered principal 18% (verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Job Work Income",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Principal sends wet blue; tanner returns crust with area gain/loss — bill on returned (finished) area unless agreed on input."
+      ]
+    },
+    {
+      "id": "chg.footwear_leather.cetp_charge",
+      "name": "CETP / effluent treatment recovery",
+      "kind": "charge",
+      "description": "Effluent treatment cost recovered per sq ft/kg/piece from principal or added to leather rate.",
+      "aliases": {
+        "en": [
+          "CETP",
+          "ETP charges",
+          "effluent",
+          "pollution charges"
+        ],
+        "hi_latn": [
+          "CETP",
+          "ETP"
+        ],
+        "ta_latn": [
+          "CETP charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CETP",
+          "ETP",
+          "effluent"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_weight",
+          "calc.per_piece"
+        ],
+        "formula": "area_sqft * cetp_rate  |  raw_kg * rate_per_kg",
+        "typical_range": {
+          "INR_per_sqft": [
+            0.3,
+            2.0
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Part of composite job work → job work rate; if billed by the CETP society to tannery, its own SAC 9994 at 18% (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker",
+          "role.manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.chemical_charge",
+      "name": "Chemical / dye cost recovery",
+      "kind": "charge",
+      "description": "Chemicals, dyes, fatliquors supplied by tanner during job work.",
+      "aliases": {
+        "en": [
+          "chemical charges",
+          "dye cost",
+          "chemicals"
+        ],
+        "hi_latn": [
+          "chemical",
+          "rang kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "chemical",
+          "dyes",
+          "fatliquor"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_area"
+        ],
+        "formula": "actuals + markup  |  area * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Composite with job work; not a separate sale of chemicals unless billed separately with own HSN (risk of being treated as supply of goods at 18%).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.special_finish_charge",
+      "name": "Special finish / colour / embossing charge",
+      "kind": "charge",
+      "description": "Extra charge for special colours, embossing (croc print), milling, waxy/pull-up finishes, plating.",
+      "aliases": {
+        "en": [
+          "special colour",
+          "embossing",
+          "printing",
+          "milling",
+          "plating"
+        ],
+        "hi_latn": [
+          "emboss",
+          "chhapai",
+          "special rang"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "embossing",
+          "special colour",
+          "milled",
+          "printed",
+          "plating"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.flat"
+        ],
+        "formula": "area * extra_rate_per_sqft",
+        "typical_range": {
+          "INR_per_sqft": [
+            0.5,
+            6
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker",
+          "role.manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.upper_stitching_labour",
+      "name": "Upper making / stitching labour",
+      "kind": "charge",
+      "description": "Fabricator stitches uppers (closing) on brand's cut components; per pair.",
+      "aliases": {
+        "en": [
+          "upper making",
+          "closing",
+          "stitching",
+          "fitting"
+        ],
+        "hi_latn": [
+          "upar silai",
+          "fitting",
+          "majduri per jodi"
+        ],
+        "bn_latn": [
+          "upper selai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "upper",
+          "closing",
+          "stitching labour",
+          "fitting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "basis": "fld.footwear_leather.pairs",
+        "formula": "pairs * labour_per_pair",
+        "typical_range": {
+          "INR_per_pair": [
+            15,
+            120
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Footwear job work rate — 5% vs 18% verify; many fabricators unregistered (below threshold).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.lasting_sole_labour",
+      "name": "Lasting and sole pasting labour",
+      "kind": "charge",
+      "description": "Karigar labour for lasting, sole attaching, finishing — per pair or per dozen.",
+      "aliases": {
+        "en": [
+          "lasting",
+          "sole pasting",
+          "bottoming",
+          "finishing"
+        ],
+        "hi_latn": [
+          "lasting",
+          "tala chipkai",
+          "chipkai",
+          "karigari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lasting",
+          "sole pasting",
+          "bottoming"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "basis": "fld.footwear_leather.pairs",
+        "formula": "pairs * rate  |  dozens * rate_per_dozen",
+        "typical_range": {
+          "INR_per_pair": [
+            10,
+            80
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.mould_die_charge",
+      "name": "Mould / die / last development charge",
+      "kind": "charge",
+      "description": "One-time PU/PVC/EVA sole mould, cutting die, last set development billed to brand.",
+      "aliases": {
+        "en": [
+          "mould charges",
+          "die charges",
+          "tooling",
+          "development"
+        ],
+        "hi_latn": [
+          "saancha",
+          "dye charge",
+          "farma"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mould",
+          "die",
+          "tooling",
+          "last set"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "flat per size set of moulds",
+        "typical_range": {
+          "INR_per_mould_set": [
+            20000,
+            500000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "8480/9988",
+        "notes": "Sale of mould (8480) 18%; if amortised into pair price it follows principal.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.sampling_charge",
+      "name": "Sampling / development sample charge",
+      "kind": "charge",
+      "description": "Proto/salesman samples billed to buyer; often credited back on bulk order.",
+      "aliases": {
+        "en": [
+          "sample charges",
+          "proto",
+          "SMS",
+          "development samples"
+        ],
+        "hi_latn": [
+          "sample"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sample charges",
+          "proto",
+          "salesman sample"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "sample_pairs * sample_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.exporter"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Free samples: no consideration → no GST on supply but ITC reversal (sec 17(5)(h))."
+      ]
+    },
+    {
+      "id": "chg.footwear_leather.branding_charge",
+      "name": "Private-label branding / logo / hot-stamping",
+      "kind": "charge",
+      "description": "Logo embossing on insock/upper, custom labels, private label for retailers.",
+      "aliases": {
+        "en": [
+          "branding",
+          "logo",
+          "embossing",
+          "hot stamping",
+          "private label"
+        ],
+        "hi_latn": [
+          "logo",
+          "chhapai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "branding",
+          "logo charges",
+          "private label"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "pairs * rate_per_pair + setup",
+        "typical_range": {
+          "INR_per_pair": [
+            2,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.shoe_box_charge",
+      "name": "Shoe box / packing charge",
+      "kind": "charge",
+      "description": "Individual shoe box, tissue, silica gel, dust bag; sometimes billed separately by manufacturers.",
+      "aliases": {
+        "en": [
+          "box charges",
+          "packing",
+          "dust bag",
+          "packing charges"
+        ],
+        "hi_latn": [
+          "dabba",
+          "packing"
+        ],
+        "ta_latn": [
+          "box"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "box",
+          "packing",
+          "dust bag"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "basis": "fld.footwear_leather.pairs",
+        "formula": "pairs * box_rate",
+        "typical_range": {
+          "INR_per_pair": [
+            5,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite supply — principal is footwear; packing takes footwear rate. Include in per-pair value for threshold test (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.wholesaler",
+          "role.distributor",
+          "role.super_stockist",
+          "role.dealer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.carton_packing_charge",
+      "name": "Master carton / bundle packing",
+      "kind": "charge",
+      "description": "Corrugated master cartons, strapping, gunny bundles for transport.",
+      "aliases": {
+        "en": [
+          "carton charges",
+          "bundle",
+          "baling"
+        ],
+        "hi_latn": [
+          "peti kharcha",
+          "bori",
+          "gatthar"
+        ],
+        "ta_latn": [
+          "packing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "carton charges",
+          "bundle",
+          "baling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "cartons * rate",
+        "typical_range": {
+          "INR_per_carton": [
+            30,
+            150
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.wholesaler",
+          "role.distributor",
+          "role.super_stockist",
+          "role.dealer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.mrp_labelling_charge",
+      "name": "MRP sticker / barcode labelling",
+      "kind": "charge",
+      "description": "Brand asks fabricator/wholesaler to apply MRP/EAN labels; per pair.",
+      "aliases": {
+        "en": [
+          "labelling",
+          "barcode",
+          "MRP sticker",
+          "tagging"
+        ],
+        "hi_latn": [
+          "sticker"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "barcode",
+          "sticker",
+          "labelling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "pairs * rate",
+        "typical_range": {
+          "INR_per_pair": [
+            0.5,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker",
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.big_size_premium",
+      "name": "Big-size / extra-size premium",
+      "kind": "charge",
+      "description": "Sizes 11–13 (or EE/wide fit) priced higher per pair.",
+      "aliases": {
+        "en": [
+          "big size",
+          "extra size",
+          "11-13",
+          "wide fit"
+        ],
+        "hi_latn": [
+          "bada number",
+          "extra size"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "big size",
+          "11-13",
+          "extra size"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "pairs_big * extra_per_pair",
+        "typical_range": {
+          "INR_per_pair": [
+            10,
+            200
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.wholesaler",
+          "role.distributor",
+          "role.super_stockist",
+          "role.dealer",
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.retailer_margin",
+      "name": "Retailer margin off MRP",
+      "kind": "discount",
+      "description": "Distributor bills retailer at MRP less margin %, then back-calculates ex-GST rate.",
+      "aliases": {
+        "en": [
+          "retailer margin",
+          "margin",
+          "MRP less",
+          "off MRP"
+        ],
+        "hi_latn": [
+          "margin",
+          "MRP se kam",
+          "patti"
+        ],
+        "gu_latn": [
+          "margin"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "margin",
+          "MRP less",
+          "% off MRP"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "rate_ex_gst = MRP * (1 − margin_pct/100) / (1 + r)",
+        "typical_range": {
+          "pct": [
+            20,
+            45
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.super_stockist",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Rate for threshold test is the distributor's ex-GST rate to retailer, not MRP."
+      ]
+    },
+    {
+      "id": "chg.footwear_leather.distributor_margin",
+      "name": "Distributor / stockist margin",
+      "kind": "discount",
+      "description": "Brand bills distributor at MRP less retailer + distributor margin.",
+      "aliases": {
+        "en": [
+          "distributor margin",
+          "DB margin",
+          "SS margin"
+        ],
+        "hi_latn": [
+          "distributor margin"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "distributor margin",
+          "DB margin"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "rate_ex_gst = MRP * (1 − (rm + dm)/100) / (1 + r)",
+        "typical_range": {
+          "pct": [
+            5,
+            12
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.eoss_discount",
+      "name": "End-of-season sale (EOSS) discount",
+      "kind": "discount",
+      "description": "Flat % / upto % markdowns; reduces per-pair value and may move a pair from 18% to 5%.",
+      "aliases": {
+        "en": [
+          "EOSS",
+          "sale",
+          "flat off",
+          "upto off",
+          "clearance"
+        ],
+        "hi_latn": [
+          "sale",
+          "chhoot"
+        ],
+        "bn_latn": [
+          "chhar",
+          "sale"
+        ],
+        "ta_latn": [
+          "thallupadi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "EOSS",
+          "flat",
+          "% off",
+          "clearance",
+          "sale"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "line_value * disc_pct/100",
+        "typical_range": {
+          "pct": [
+            10,
+            70
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Discount shown on invoice before supply → reduces taxable value (sec 15(3)(a)); then re-test Rs 2,500."
+      ]
+    },
+    {
+      "id": "chg.footwear_leather.bogo_apportionment",
+      "name": "Buy-one-get-one / combo apportionment",
+      "kind": "discount",
+      "description": "BOGO or 'buy 2 at X' — price apportioned across pairs; free pair is not free supply but part of one transaction.",
+      "aliases": {
+        "en": [
+          "BOGO",
+          "buy 1 get 1",
+          "B1G1",
+          "buy 2 @",
+          "combo"
+        ],
+        "hi_latn": [
+          "ek ke saath ek free"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "BOGO",
+          "buy 1 get 1",
+          "B1G1",
+          "B2G1"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "per_pair_value = total_price_ex_gst / pairs  (or apportion by MRP ratio)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Two pairs MRP 2,999 each at BOGO → per-pair value ~1,428 ex-GST → 5% for both (if apportioned); showing one at 2,999 and one at 0 would wrongly attract 18% on the first."
+      ]
+    },
+    {
+      "id": "chg.footwear_leather.exchange_old_footwear",
+      "name": "Old footwear exchange discount",
+      "kind": "discount",
+      "description": "'Bring old shoes get Rs X off' — value of old pair is barter consideration; commonly shown as discount.",
+      "aliases": {
+        "en": [
+          "exchange offer",
+          "old shoe exchange",
+          "trade-in"
+        ],
+        "hi_latn": [
+          "purane joote ke badle"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "exchange",
+          "old shoes"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat_value_per_old_pair",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Strictly the old pair is non-monetary consideration (value includes it); in practice retailers reduce price. verify",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.defective_return_credit",
+      "name": "Defective / 'fault maal' return credit",
+      "kind": "adjustment",
+      "description": "Manufacturing defects returned by retailer; manufacturer issues credit note or replacement.",
+      "aliases": {
+        "en": [
+          "defective",
+          "fault",
+          "damage return",
+          "goods return",
+          "GR"
+        ],
+        "hi_latn": [
+          "fault maal",
+          "kharab maal",
+          "wapsi"
+        ],
+        "bn_latn": [
+          "fault mal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "defective",
+          "fault",
+          "goods return",
+          "damage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "returned_pairs * invoice_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Credit note sec 34 with GST reversal (by 30 Nov of next FY).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.wholesaler",
+          "role.distributor",
+          "role.super_stockist",
+          "role.dealer"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales Returns",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.warranty_replacement",
+      "name": "Warranty / guarantee replacement",
+      "kind": "informational",
+      "description": "Sole/stitch guarantee (e.g. 3–6 months) replacement pair; no fresh consideration.",
+      "aliases": {
+        "en": [
+          "warranty",
+          "guarantee",
+          "replacement"
+        ],
+        "hi_latn": [
+          "guarantee",
+          "badli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "warranty",
+          "guarantee",
+          "replacement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "0 (replacement); delivery challan for movement",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "No GST on free warranty replacement by manufacturer (circular on warranty replacements); ITC not reversed — verify applicability to retailer-supplied replacements.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.size_exchange",
+      "name": "Size / colour exchange",
+      "kind": "informational",
+      "description": "Same-value exchange within days; no new invoice or credit/debit pair if same value.",
+      "aliases": {
+        "en": [
+          "size exchange",
+          "exchange"
+        ],
+        "hi_latn": [
+          "size badalna",
+          "badli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "size exchange",
+          "exchange slip"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "0 if same price; difference billed/credited",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "If the exchanged pair crosses the 2,500 line (higher MRP), bill difference at new rate; better to reverse and rebill."
+      ]
+    },
+    {
+      "id": "chg.footwear_leather.repair_charge",
+      "name": "Footwear repair / cobbler charge",
+      "kind": "charge",
+      "description": "Stitching, sole repair, zip, heel fixing by cobbler or shoe-care kiosk.",
+      "aliases": {
+        "en": [
+          "repair",
+          "stitching",
+          "resoling",
+          "heel"
+        ],
+        "hi": [
+          "मरम्मत"
+        ],
+        "hi_latn": [
+          "marammat",
+          "silai",
+          "mochi",
+          "tala lagwai"
+        ],
+        "ta_latn": [
+          "seruppu thaippu"
+        ],
+        "bn_latn": [
+          "muchi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "repair",
+          "resole",
+          "heel tip",
+          "stitch"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "jobs * rate",
+        "typical_range": {
+          "INR_per_job": [
+            20,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9987",
+        "notes": "Repair services 18% — verify SAC; most cobblers unregistered.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.repairer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.polishing_cleaning",
+      "name": "Polishing / shoe laundry / cleaning",
+      "kind": "charge",
+      "description": "Shoe polishing, deep clean, sneaker restoration, dyeing.",
+      "aliases": {
+        "en": [
+          "polish",
+          "cleaning",
+          "shoe laundry",
+          "restoration"
+        ],
+        "hi_latn": [
+          "polish",
+          "safai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "polish",
+          "shoe laundry",
+          "deep clean"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "pairs * rate",
+        "typical_range": {
+          "INR_per_pair": [
+            10,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9997",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.repairer",
+          "role.service_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.customisation_charge",
+      "name": "Customisation / monogram / made-to-measure",
+      "kind": "charge",
+      "description": "Initials on bags/belts/shoes, bespoke last, colour customisation.",
+      "aliases": {
+        "en": [
+          "monogram",
+          "customisation",
+          "personalisation",
+          "MTM",
+          "bespoke"
+        ],
+        "hi_latn": [
+          "naam likhwai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "monogram",
+          "custom",
+          "bespoke",
+          "personalised"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "flat per article",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Included in value of the article — counts toward Rs 2,500 per pair test.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.d2c_brand",
+          "role.manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.belt_cutting_alteration",
+      "name": "Belt cutting / hole punching / strap alteration",
+      "kind": "charge",
+      "description": "Usually free; some showrooms charge.",
+      "aliases": {
+        "en": [
+          "belt cutting",
+          "alteration",
+          "hole punching"
+        ],
+        "hi_latn": [
+          "belt katai",
+          "ched"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "belt cutting",
+          "alteration"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.insole_orthotic_addon",
+      "name": "Insole / orthotic add-on",
+      "kind": "charge",
+      "description": "MCR/diabetic insoles, custom orthotics sold with footwear.",
+      "aliases": {
+        "en": [
+          "insole",
+          "orthotic",
+          "MCR",
+          "diabetic insole",
+          "arch support"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "insole",
+          "orthotic",
+          "MCR"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "units * price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9021/6406",
+        "notes": "Orthopaedic appliance (9021) vs footwear part (6406) — classification depends on nature; verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.accessory_addon",
+      "name": "Accessories: socks, laces, polish, shoe horn",
+      "kind": "charge",
+      "description": "Accessories on the same bill carry their own HSN and rate.",
+      "aliases": {
+        "en": [
+          "socks",
+          "laces",
+          "polish",
+          "shoe cream",
+          "shoe horn"
+        ],
+        "hi_latn": [
+          "moze",
+          "feeta",
+          "polish"
+        ],
+        "ta_latn": [
+          "socks"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "socks",
+          "laces",
+          "polish",
+          "cream"
+        ],
+        "negative_keywords": [
+          "sock machine"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty * price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "hsn_sac": "6115/5609/3405",
+        "notes": "Socks 5% (≤2,500), polish 18% (verify), laces (textile) 5% (verify). Not a composite supply — separate lines.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.franchisee",
+          "role.ecommerce_seller",
+          "role.d2c_brand"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.hide_brokerage",
+      "name": "Hide mandi brokerage / arhat",
+      "kind": "charge",
+      "description": "Commission agent's commission on raw hide sales (buyer or seller side).",
+      "aliases": {
+        "en": [
+          "brokerage",
+          "commission",
+          "dalali",
+          "arhat"
+        ],
+        "hi": [
+          "दलाली",
+          "आढ़त"
+        ],
+        "hi_latn": [
+          "dalali",
+          "aadhat",
+          "arhat"
+        ],
+        "ur_latn": [
+          "dalaali"
+        ],
+        "bn_latn": [
+          "dalali"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dalali",
+          "arhat",
+          "brokerage",
+          "commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "sale_value * pct/100",
+        "typical_range": {
+          "pct": [
+            1,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9961/9962",
+        "itc": "available",
+        "notes": "Commission agent service 18%; TDS 194H (1961) / 393 (2025 Act) 2% above Rs 20,000 (verify sl. no.).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.commission_agent",
+          "role.broker"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.hide_market_fee",
+      "name": "Market fee on hides & skins",
+      "kind": "charge",
+      "description": "Some states' APMC Acts notify hides & skins; market fee collected by licensed traders.",
+      "aliases": {
+        "en": [
+          "market fee",
+          "mandi fee",
+          "APMC fee"
+        ],
+        "hi_latn": [
+          "mandi shulk",
+          "market fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "market fee",
+          "mandi fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "sale_value * fee_pct/100",
+        "typical_range": {
+          "pct": [
+            0.5,
+            2
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "State levy outside GST; applicability to hides & skins state-specific — verify (e.g. WB, TN historically).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.development_rate_revision",
+      "name": "Price revision / rate difference (MRP change)",
+      "kind": "adjustment",
+      "description": "Post-GST-2.0 MRP revisions or rate disputes settled by debit/credit note.",
+      "aliases": {
+        "en": [
+          "rate difference",
+          "RD",
+          "price revision"
+        ],
+        "hi_latn": [
+          "rate farak",
+          "bhav farak"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rate diff",
+          "price revision",
+          "RD"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "pairs * (new_rate − old_rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Credit note with GST if agreed before/at supply and linked to invoices (sec 15(3)(b) conditions).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.brand_owner",
+          "role.contract_manufacturer",
+          "role.wholesaler",
+          "role.distributor",
+          "role.super_stockist",
+          "role.dealer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.display_scheme_credit",
+      "name": "Display / visibility scheme credit",
+      "kind": "adjustment",
+      "description": "Brand pays retailer for window/shelf display — retailer bills brand for service or brand gives financial credit note.",
+      "aliases": {
+        "en": [
+          "display scheme",
+          "visibility",
+          "shop-in-shop support"
+        ],
+        "hi_latn": [
+          "display scheme"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "display",
+          "visibility"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per month",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9983",
+        "notes": "Retailer's display service to brand 18%; financial CN without GST if not linked (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.rto_return_fee",
+      "name": "Marketplace return / RTO fee",
+      "kind": "deduction",
+      "description": "Marketplace deducts reverse logistics fee for returned footwear orders.",
+      "aliases": {
+        "en": [
+          "RTO",
+          "return fee",
+          "reverse shipping"
+        ],
+        "hi_latn": [
+          "return charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RTO",
+          "reverse pickup",
+          "return fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "returned_orders * fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9985",
+        "notes": "Marketplace service invoice to seller, 18% with ITC.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.custom_order_advance",
+      "name": "Booking advance for custom order",
+      "kind": "advance",
+      "description": "Advance for made-to-measure juttis/mojaris, bulk uniform/safety shoe orders.",
+      "aliases": {
+        "en": [
+          "advance",
+          "booking",
+          "token"
+        ],
+        "hi_latn": [
+          "advance",
+          "bayana",
+          "peshgi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "booking amount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "amount received",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "No GST on advance for goods (notification 66/2017-CT); adjust on final invoice. For job work (service), GST due on advance.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.luxury_goods_tcs",
+      "name": "TCS on notified luxury goods (> Rs 10 lakh)",
+      "kind": "tax_withholding",
+      "description": "Seller collects 1% income-tax TCS on notified luxury goods (shoes, handbags/purses, etc.) where sale value exceeds Rs 10 lakh.",
+      "aliases": {
+        "en": [
+          "TCS",
+          "TCS 206C(1F)",
+          "luxury TCS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TCS",
+          "206C(1F)",
+          "luxury goods"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "sale_value * 1% when sale_value > 10,00,000",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "rate_pct": 1,
+        "notes": "it_1961: 206C(1F) (notified from 22 Apr 2025); it_2025: 394 (verify sl. no.). Whether computed on value incl. GST and on full value — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "TCS Payable",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.cutting_yield_wastage",
+      "name": "Cutting yield / wastage (informational)",
+      "kind": "informational",
+      "description": "Leather consumption per pair and cutting wastage in job work reconciliation; not billed but appears on challans.",
+      "aliases": {
+        "en": [
+          "yield",
+          "consumption",
+          "wastage",
+          "cutting loss"
+        ],
+        "hi_latn": [
+          "katran",
+          "wastage",
+          "khapat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "consumption",
+          "wastage",
+          "yield"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "consumption_sqft_per_pair * pairs + wastage_allowance",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Scrap/katran retained by job worker may be treated as consideration (verify); leather scrap 4115.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker",
+          "role.principal"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.export_incentive_info",
+      "name": "Export incentives (RoDTEP / drawback) reference",
+      "kind": "informational",
+      "description": "Shipping bill claims RoDTEP and duty drawback on footwear/leather exports; shown on export invoice.",
+      "aliases": {
+        "en": [
+          "RoDTEP",
+          "drawback",
+          "DBK"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RoDTEP",
+          "drawback",
+          "DBK"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "FOB * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.footwear_leather.courier_shipping",
+      "name": "Shipping / delivery charge (online/D2C)",
+      "kind": "charge",
+      "description": "Delivery fee on D2C orders below free-shipping threshold.",
+      "aliases": {
+        "en": [
+          "shipping",
+          "delivery",
+          "convenience"
+        ],
+        "hi_latn": [
+          "delivery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "shipping",
+          "delivery charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per order",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite — footwear rate; apportion to pairs for the 2,500 test (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.d2c_brand",
+          "role.ecommerce_seller"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.quantity_discount",
+    "chg.scheme_discount",
+    "chg.special_discount",
+    "chg.festive_offer_discount",
+    "chg.coupon_discount",
+    "chg.loyalty_redemption",
+    "chg.free_goods",
+    "chg.rate_difference",
+    "chg.turnover_discount",
+    "chg.freight_outward",
+    "chg.freight_inward",
+    "chg.packing_forwarding",
+    "chg.insurance_transit",
+    "chg.hamali_labour",
+    "chg.delivery_charge",
+    "chg.carry_bag",
+    "chg.gift_wrapping",
+    "chg.round_off",
+    "chg.advance_adjusted",
+    "chg.previous_balance",
+    "chg.credit_note_adjusted",
+    "chg.damage_deduction",
+    "chg.shortage_deduction",
+    "chg.quality_deduction",
+    "chg.sample_free",
+    "chg.exchange_buyback",
+    "chg.late_payment_interest",
+    "chg.card_surcharge",
+    "chg.platform_fee",
+    "chg.cod_fee",
+    "chg.brokerage_commission",
+    "chg.testing_inspection",
+    "chg.certification_fee",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tcs_income_tax",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.gst_tcs",
+    "chg.tax_inclusive_adjustment"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Quantity",
+      "formula": "pairs = sets * pairs_per_set  |  cartons * pairs_per_carton  |  sum(size-wise pairs); leather: area_sqft per grade; raw: pieces or net_kg = gross_kg * (1 − salt_pct/100)",
+      "output": "qty"
+    },
+    {
+      "step": 2,
+      "name": "Gross line value",
+      "formula": "pairs * rate_per_pair (+ big_size_premium)  |  area_sqft * rate_per_sqft  |  B2C: selling_price_incl = MRP − markdown",
+      "output": "gross_line"
+    },
+    {
+      "step": 3,
+      "name": "Line discounts",
+      "formula": "gross_line − trade/EOSS/margin discounts shown on invoice (BOGO apportioned by MRP ratio)",
+      "output": "net_line"
+    },
+    {
+      "step": 4,
+      "name": "Invoice-level pre-agreed discounts and charges apportioned",
+      "formula": "apportion invoice discount and composite charges (box, packing, freight if part of supply) to lines pro-rata to net_line",
+      "output": "taxable_line"
+    },
+    {
+      "step": 5,
+      "name": "Per-pair value and GST rate (ch 64 / ch 61-63 accessories)",
+      "formula": "v = taxable_line / pairs; rate = 5% if v ≤ 2500 else 18%. B2C inclusive: v5 = price_incl/1.05; if v5 ≤ 2500 → 5%; else v18 = price_incl/1.18; if v18 > 2500 → 18%; else ambiguous band (flag)",
+      "output": "gst_rate_line"
+    },
+    {
+      "step": 6,
+      "name": "GST",
+      "formula": "per rate group: intra → CGST = SGST = taxable * rate/2; inter/SEZ → IGST = taxable * rate; round each to paise",
+      "output": "gst"
+    },
+    {
+      "step": 7,
+      "name": "Non-GST and TCS",
+      "formula": "market fee (raw hides, where levied) outside taxable value; luxury TCS = 1% of sale value if notified good and > Rs 10 lakh (verify base)",
+      "output": "levies"
+    },
+    {
+      "step": 8,
+      "name": "Invoice total and round-off",
+      "formula": "total = Σ taxable + Σ GST + non-GST levies + TCS; round_off = round(total) − total",
+      "output": "invoice_total"
+    },
+    {
+      "step": 9,
+      "name": "Post-invoice adjustments",
+      "formula": "credit/debit notes for selection difference, rejection, measurement shortage, fault returns, rate difference; settlement deducts TDS (194C job work/194H brokerage/194Q) and marketplace TCS/194O",
+      "output": "net_receivable"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "every taxable sale by registered person (B2B and B2C)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "composition dealer (1%) or exempt supply",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "unregistered chappal shops, karigars, bazaar wholesale 'kacha parchi' (not a tax document)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "small retail counter sales",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.pos_receipt",
+      "when": "showroom POS bill (tax invoice format) with barcode/article/size",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.sales_order",
+      "when": "wholesale booking at fairs/by salesmen with size-wise breakup",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "carton-wise article/colour/size breakup for wholesale and export",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "approval/sample movement, warranty replacements, branch transfer within state",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.job_work_challan",
+      "when": "principal sends hides/uppers/components to job worker and back (rule 45)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "consignment > Rs 50,000 inter-state (intra-state per state limit); also job work movements irrespective of value for inter-state job work (verify)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "B2B invoices when AATO > Rs 5 cr",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "transport bilty/GR from Agra/Kanpur/Chennai transporters",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "fault returns, rejection, selection difference, measurement shortage, post-sale scheme",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "upward rate/selection revision",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.purchase_bill_urd",
+      "when": "tannery/trader buys raw hides from unregistered collectors/butchers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.weighbridge_slip",
+      "when": "raw hides by weight",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.warranty_card",
+      "when": "branded footwear guarantee",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.job_card",
+      "when": "repair/shoe laundry token",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "advance for custom orders (job work advance attracts GST)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.export_invoice",
+      "when": "leather/footwear exports (LUT or IGST paid)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.shipping_bill",
+      "when": "exports; RoDTEP/drawback claims",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.certificate_of_origin",
+      "when": "exports under FTAs (EU/UK/UAE etc.)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "azo/chrome VI/REACH test reports for export; IS test reports for BIS",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.marketplace_settlement",
+      "when": "online sellers reconcile commission, TCS, 194O, returns",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tcs_certificate",
+      "when": "luxury TCS collected / marketplace TCS",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.branch_transfer_invoice",
+      "when": "C&F/depot transfer to another state (distinct person)",
+      "mandatory": true
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state",
+      "notes": "2.5% (≤ Rs 2,500/pair) or 9% (> Rs 2,500/pair); leather 2.5% (verify)"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state (states)",
+      "notes": "equal to CGST"
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "intra-UT without legislature (CH, DH, LD, LA, AN)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state, SEZ, exports with IGST, imports",
+      "notes": "5% / 18%"
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "marketplace sales",
+      "notes": "0.5% (0.25 CGST + 0.25 SGST or 0.5 IGST) collected by e-commerce operator"
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "supply of safety/uniform footwear to government/PSU > Rs 2.5 lakh contract",
+      "notes": "2%"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "job work payments, brokerage, purchase > Rs 50 L",
+      "notes": "194C contractor 1%/2% (it_2025: 393 table — verify sl. no.); 194H commission 2% (393 — verify); 194Q 0.1% (393 — verify); 194O 0.1% by marketplace"
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "notified luxury goods (shoes, handbags/purses) sale > Rs 10 lakh",
+      "notes": "1%; it_1961: 206C(1F); it_2025: 394 (verify sl. no.)"
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "import of footwear/leather/parts",
+      "notes": "BCD on footwear (ch 64) and leather — rates changed in recent budgets; verify current tariff"
+    },
+    {
+      "tax": "tax.customs.sws",
+      "when": "imports",
+      "notes": "10% of BCD (verify exemptions)"
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "imports",
+      "notes": "5% / 18% per value rule"
+    },
+    {
+      "tax": "tax.customs.anti_dumping",
+      "when": "certain imported footwear components/PU leather from specified countries",
+      "notes": "verify current ADD notifications"
+    },
+    {
+      "tax": "tax.customs.export_duty",
+      "when": "export of raw hides/skins and wet-blue/crust leather",
+      "notes": "Export duty on raw/semi-processed hides and skins (historically 40%/20%); changes in recent budgets — verify"
+    },
+    {
+      "tax": "tax.state.mandi_fee",
+      "when": "raw hides & skins where state APMC notifies them",
+      "notes": "verify state list"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.footwear_leather.rate_threshold",
+      "name": "Rs 2,500 per pair rate test",
+      "applies_when": "every footwear line (ch 64)",
+      "detail": "5% if sale value per pair ≤ Rs 2,500, else 18% (GST 2.0 from 22 Sep 2025). Value = transaction value after invoice discounts, before GST. Packing/box/shipping that form part of the composite supply should be included (verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.footwear_leather.bis_qco",
+      "name": "BIS Quality Control Orders for footwear",
+      "applies_when": "manufacture/import/sale of notified footwear (leather, PVC/rubber, sports, safety, etc.)",
+      "detail": "Footwear QCOs (leather and other materials) require IS-marked footwear under BIS licence (e.g. IS 6721, IS 15844, IS 15298 safety). Effective dates were staggered by enterprise size; micro units and some categories got extensions; further deferrals reported — verify current applicability.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.footwear_leather.legal_metrology",
+      "name": "Legal Metrology (Packaged Commodities) declarations",
+      "applies_when": "pre-packaged footwear for retail",
+      "detail": "Box/label: manufacturer/packer/importer name & address, common/generic name, size (footwear sizes), month and year of manufacture, MRP inclusive of all taxes, consumer care details, country of origin for imports. Sale above MRP is an offence.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.footwear_leather.tannery_pollution",
+      "name": "Pollution consent / CETP / ZLD for tanneries",
+      "applies_when": "tanneries (red category)",
+      "detail": "Consent to establish/operate from SPCB; CETP membership; ZLD in Tamil Nadu tannery clusters; Kanpur/Unnao closures ordered during Kumbh/Magh Mela and NGT directions on Ganga; chrome recovery; hazardous waste authorisation.",
+      "confidence": "regional_practice"
+    },
+    {
+      "id": "comp.footwear_leather.wildlife",
+      "name": "Wildlife Protection Act — prohibited leathers",
+      "applies_when": "exotic leathers",
+      "detail": "Trade in skins of protected species (snake, crocodile, monitor lizard etc.) is prohibited; 'croc' must be embossed cow/PU. Detect 'genuine snake/croc' as a red flag.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.footwear_leather.gi_kolhapuri",
+      "name": "GI — Kolhapuri chappal",
+      "applies_when": "products sold as 'Kolhapuri chappal'",
+      "detail": "GI registered 2019 for 8 districts: Kolhapur, Sangli, Satara, Solapur (MH) and Belagavi, Dharwad, Bagalkot, Vijayapura (KA). Use of GI tag limited to authorised users.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.footwear_leather.job_work_rule45",
+      "name": "Job work challan and return period",
+      "applies_when": "principal–job worker movements",
+      "detail": "Inputs returned within 1 year (capital goods 3 years) else deemed supply by principal; ITC-04 filing by principal (half-yearly/annual by AATO — verify). Waste/scrap at job worker's premises may be supplied by job worker.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.footwear_leather.ewaybill",
+      "name": "E-way bill",
+      "applies_when": "consignment value > Rs 50,000 inter-state; intra-state per state limit",
+      "detail": "Footwear and leather are NOT in the chapter-71 style exempt list; job work consignments to another state require e-way bill irrespective of value (rule 138(1) proviso — verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.footwear_leather.luxury_tcs",
+      "name": "Luxury goods TCS",
+      "applies_when": "sale of notified goods (incl. shoes, handbags/purses, sunglasses, wrist watches) > Rs 10 lakh",
+      "detail": "1% TCS; collect PAN; file TCS returns; it_1961 206C(1F) → it_2025 section 394 (verify sl. no.).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.footwear_leather.msme_45_day",
+      "name": "MSME 45-day payment",
+      "applies_when": "buyer purchasing from Udyam-registered micro/small manufacturer or service provider",
+      "detail": "Pay within 45 days (written agreement) or 15 days (none); interest 3× bank rate; deduction disallowed until paid (43B(h) 1961 / corresponding 2025 Act provision — verify). Long 'dhara' credit (60–120 days) common in Agra/Delhi footwear trade conflicts with this; traders (retail/wholesale Udyam) are outside sec 15 protection (verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.footwear_leather.pan_cash",
+      "name": "PAN and cash limits",
+      "applies_when": "sale > Rs 2 lakh; cash receipts",
+      "detail": "Quote PAN for sale > Rs 2 lakh; no cash receipt ≥ Rs 2 lakh from a person in a day/transaction/event (269ST 1961; 2025 Act equivalent — verify section).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.footwear_leather.export_testing",
+      "name": "Export chemical compliance",
+      "applies_when": "exports to EU/UK/US",
+      "detail": "Azo dyes, Cr(VI), PCP, REACH SVHC tests; CLE RCMC; LWG audits for tanneries supplying global brands.",
+      "confidence": "common_practice"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Roadside mochi, haat chappal seller, Kolhapuri/jutti artisan, home-based karigar doing lasting at Rs 15–25 per pair. No GST registration; kacha parchi in Hindi/Marathi/Punjabi with item, 'jodi', rate, total and 'kam' (bargain cut); often no bill at all. Karigar labour tracked in a diary per 'dozen jodi'. Prices round (Rs 250, 350). No MRP on loose goods.",
+    "scale.micro": "Single chappal/shoe shop or small fabricator in Agra/Delhi; composition 1% (bill of supply, no tax shown) or regular with Vyapar/Marg/Busy/Tally; prints HSN 64xx 4-digit, pairs, rate, GST 5%; size not printed; manual size-set orders on WhatsApp; credit to retailers via 'dhara' 30–90 days with ledger (khata).",
+    "scale.small": "Multi-counter showroom or MSME manufacturer (Rs 5–50 cr): Tally/Busy/Marg with item-wise article-colour-size masters; POS barcode billing; prints MRP, discount, per-pair GST rate split 5%/18% in tax summary; e-way bills from portal; e-invoice if AATO > 5 cr; size-set and carton billing with packing lists.",
+    "scale.medium": "Regional brands / exporters / large tanneries: ERP (Tally Prime with TDLs, SAP B1, Navision, Fibre2Fashion-type ERPs) with size-matrix item masters, selection reports, auto e-invoice/e-way bill APIs, distributor DMS, schemes engine, export docs (LUT, RoDTEP).",
+    "scale.large": "National brands and large contract manufacturers: SAP/Oracle with size-grid variants (style-colour-size SKU), EBO POS (Ginesys, Retail Pro), C&F network across states with branch transfer invoices, GST rate determination per SKU price post-discount, BIS licence tracking, marketplace integrations, automated credit notes for EOSS/returns.",
+    "scale.enterprise_listed": "Listed footwear companies (e.g. Bata India, Relaxo, Metro Brands, Campus, Liberty, Khadim, Mirza, Superhouse): SAP S/4 HANA, omnichannel POS, ind-AS revenue for returns/loyalty, IRN on all B2B, segment reporting, related-party royalty, franchise invoices, TCS/TDS automation, ESG/LWG disclosures. Print full HSN (6-digit), size, MRP, EAN, store GSTIN."
+  },
+  "role_variations": {
+    "role.manufacturer": "Bills per pair/set/carton ex-factory, exclusive of GST, to wholesalers/distributors; packing and freight either in rate or billed; 5% for most wholesale rates even for products retailing > Rs 2,500 (since wholesale value per pair ≤ 2,500) — the retailer's B2C sale of the same pair may be 18%.",
+    "role.brand_owner": "Bills distributors at MRP less margins (back-calculated); issues scheme/credit notes; manages royalty from licensees/franchisees (18% service).",
+    "role.contract_manufacturer": "Bills brand per pair on brand's design; may use own material (sale of goods 5%/18% per pair value) or brand's material (job work — verify 5%).",
+    "role.job_worker": "Tannery job work per sq ft/piece at 5% (ch 41); footwear fabrication per pair (verify 5% vs 18%); returns material under principal's challan; receives TDS 194C.",
+    "role.c_and_f_agent": "Does not sell; bills brand for C&F commission/handling (18%); goods move on branch transfer/delivery challan.",
+    "role.super_stockist": "Buys from brand, sells to distributors at small margin; same per-pair test on its selling price.",
+    "role.distributor": "Buys at brand price, bills retailers at MRP less retailer margin; schemes passed through; DMS invoices.",
+    "role.wholesaler": "Bazaar wholesaler (Agra Hing ki Mandi, Delhi Ajmal Khan Rd / Sadar, Kolkata Bentinck St): size-set billing, cash/credit, kacha + pakka mix, freight to-pay via bilty.",
+    "role.retailer": "B2C MRP-inclusive POS bill; tests each pair after discount; separate lines for socks/polish/bags; same pair may be 18% at retail and 5% at wholesale.",
+    "role.franchisee": "Bills customer in own GSTIN using brand POS; receives stock invoice from brand; pays royalty/franchise fee with GST 18%.",
+    "role.ecommerce_seller": "Invoice per order with marketplace TCS 0.5% and 194O 0.1%; returns via credit notes; seller decides rate on selling price after marketplace-funded vs seller-funded discount (only seller-funded discount on invoice reduces value).",
+    "role.d2c_brand": "Own website invoices; free shipping embedded; COD fee shown separately (follows principal).",
+    "role.exporter": "Export invoice in USD with FOB/CIF, LUT (zero-rated) or IGST paid; per pair/per sq ft; packing list carton-wise; RoDTEP.",
+    "role.trader_stockist": "Raw hide/leather traders buying from collectors (URD purchase bills) and selling per piece/kg/sq ft to tanneries/manufacturers.",
+    "role.commission_agent": "Hide mandi arhatiya: bills commission 18% to principal; sale bill may be in principal's name.",
+    "role.repairer": "Cobbler/shoe laundry: service invoice 18% if registered; else cash, no bill.",
+    "retail_plus_wholesale_combo": "Retail+wholesale shops (common in tier-2 bazaars): B2B tax invoice for retailers (exclusive, set/carton) and B2C inclusive bill at counter; same software, two price lists; watch that B2C-inclusive pair crossing Rs 2,500 is 18% though the B2B rate for the same article is 5%."
+  },
+  "state_variations": [
+    {
+      "state": "state.UP",
+      "detail": "Agra: largest domestic footwear hub (Hing ki Mandi, Jagdish Pura, Nai ki Mandi markets; thousands of cottage units, gharelu karigars). Billing by 'set' (6-10 gents, 4-8 ladies), 'jodi', 'darjan' (dozen pairs); bilty via Agra transport nagar; long dhara credit; mix of pakka and kacha bills; job workers paid per pair. Agra Footwear Manufacturers & Exporters Chamber (AFMEC) exporters.",
+      "terms": [
+        "set",
+        "jodi",
+        "darjan",
+        "karigar",
+        "kacha bill",
+        "dhara"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Kanpur/Unnao (Jajmau): tanneries for buff/cow leather, saddlery, safety shoes, harness; job work per piece/sq ft; frequent closures for Ganga pollution/Kumbh; CETP Jajmau; buff hides.",
+      "terms": [
+        "Jajmau",
+        "buff",
+        "saddlery",
+        "wet blue"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Vellore district cluster — Ambur, Vaniyambadi, Ranipet, Pernambut, Melvisharam: goat/sheep and cow leather tanning (E.I. tanned), shoe uppers and export footwear; Chennai (Pallavaram, Madhavaram, Ambattur) leather and garments; Erode/Dindigul tanneries; ZLD required; Tamil terms 'tholu' (leather), 'seruppu' (footwear), area 'adi' (feet); Cheyyar/Tada (AP) non-leather footwear SEZs.",
+      "terms": [
+        "tholu",
+        "seruppu",
+        "E.I. tanned",
+        "adi",
+        "selection"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Kolhapur: Kolhapuri chappal (GI 2019) — artisans in Kolhapur/Subhash Nagar, sold per pair by size in inches; vegetable tanned buff leather, hand stitching ('wadi', 'kapshi' styles). Mumbai Dharavi: leather goods (bags, belts, jackets) by small units, cash/kacha + pakka; Bhiwandi: footwear brand warehouses/C&F for western India. Marathi: 'vahana' (footwear), 'chappal', 'jod'.",
+      "terms": [
+        "Kolhapuri",
+        "kapshi",
+        "vahana",
+        "jod",
+        "Dharavi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Athani (Belagavi) and Nippani: Kolhapuri chappal production (within GI area: Belagavi, Dharwad, Bagalkot, Vijayapura); Bengaluru retail and brand offices. Kannada 'chappali', 'charma' (leather).",
+      "terms": [
+        "chappali",
+        "charma",
+        "Athani chappal"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata: tanneries relocated from Tangra/Topsia to Calcutta Leather Complex (Bantala); leather goods export hub (bags, wallets, gloves); Bentinck Street/Chandni shoe market (Chinese-origin shoe shops historically); Khadim's/Sreeleathers; Bengali 'juto' (shoe), 'chamra' (leather), 'muchi' (cobbler).",
+      "terms": [
+        "juto",
+        "chamra",
+        "muchi",
+        "Bantala",
+        "Bentinck Street"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Jalandhar: tanneries (Leather Complex), sports goods and sports footwear, safety footwear; Patiala/Muktsar/Amritsar: hand-embroidered Punjabi jutti (tilla/kasab work) by pair, often sold at Tripuri market / Adalat Bazar; Punjabi 'jutti', 'khussa'.",
+      "terms": [
+        "jutti",
+        "khussa",
+        "tilla jutti",
+        "Leather Complex"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Bahadurgarh: non-leather footwear park (PU/PVC/EVA, sports shoes) — large organised units supplying brands; Sonipat/Panipat trading; heavy e-way-bill movement to Delhi.",
+      "terms": [
+        "Bahadurgarh footwear park",
+        "PU sole",
+        "DIP"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Delhi: Karol Bagh (Regharpura/Beadonpura footwear units & wholesale), Inderlok/Tri Nagar/Narela PVC & hawai units, Ajmal Khan Road and Sadar Bazar wholesale; Ballimaran/Chandni Chowk ladies' footwear; Hindi trade slang 'maal', 'set', 'peti'.",
+      "terms": [
+        "Karol Bagh",
+        "Regharpura",
+        "peti",
+        "set"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Kozhikode/Feroke/Malappuram: PU/PVC/EVA mass footwear (hawai, slides, sandals) by large Kerala brands; cartons of 12/24 assorted; van sales across South India; Malayalam 'cheruppu' (footwear), 'petti' (carton).",
+      "terms": [
+        "cheruppu",
+        "petti",
+        "hawai",
+        "PU chappal"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Jodhpur/Jaipur/Bikaner/Barmer: mojari/jutti (camel/goat leather, embroidered) — artisans, sold to tourists and exporters; handicraft classification possible (5%); exhibition sales; Rajasthani 'mojdi', 'jooti'.",
+      "terms": [
+        "mojari",
+        "mojdi",
+        "jooti",
+        "Jodhpuri jutti"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Ahmedabad/Rajkot/Surat: footwear wholesale and PU sandal manufacturing; Kutch embroidered mojdi (handicraft); Gujarati 'joda', 'chappal', 'mojdi'.",
+      "terms": [
+        "joda",
+        "mojdi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Nellore/Tada (Sri City) large non-leather footwear export units (contract manufacturing for global brands); Telugu 'cheppulu'.",
+      "terms": [
+        "cheppulu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad wholesale (Begum Bazar/Moazzam Jahi market) for footwear distribution; Telugu 'cheppulu', 'charmam' (leather).",
+      "terms": [
+        "cheppulu",
+        "charmam"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Muzaffarpur/Patna footwear units and a leather/footwear policy push; large migrant karigar base working in Agra/Kolkata; mostly kacha billing at rural haats.",
+      "terms": [
+        "joota",
+        "chappal"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Indore/Dewas footwear trading and hub for Agra-made goods into central India; Dewas leather units historically.",
+      "terms": [
+        "set",
+        "jodi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Kashmir: leather/fur restrictions (fur trade banned), pashmina is textile; local footwear trade mostly from Punjab/Delhi.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Cuttack/Bhubaneswar: Odia 'joto' (shoe), cottage chappal makers; rural haats.",
+      "terms": [
+        "joto"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Guwahati Fancy Bazar wholesale for NE distribution; special-category state (goods threshold Rs 20 L for some NE states — Assam opted Rs 40 L, verify).",
+      "terms": [],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "jodi",
+      "lang": "hi_latn",
+      "means": "fld.footwear_leather.pairs"
+    },
+    {
+      "term": "joda",
+      "lang": "gu_latn",
+      "means": "fld.footwear_leather.pairs"
+    },
+    {
+      "term": "jod",
+      "lang": "mr_latn",
+      "means": "fld.footwear_leather.pairs"
+    },
+    {
+      "term": "darjan",
+      "lang": "hi_latn",
+      "means": "unit.dozen"
+    },
+    {
+      "term": "peti",
+      "lang": "hi_latn",
+      "means": "fld.footwear_leather.cartons"
+    },
+    {
+      "term": "petti",
+      "lang": "ml_latn",
+      "means": "fld.footwear_leather.cartons"
+    },
+    {
+      "term": "set",
+      "lang": "hi_latn",
+      "means": "fld.footwear_leather.sets"
+    },
+    {
+      "term": "number",
+      "lang": "hi_latn",
+      "means": "fld.footwear_leather.size"
+    },
+    {
+      "term": "tala",
+      "lang": "hi_latn",
+      "means": "fld.footwear_leather.sole_material"
+    },
+    {
+      "term": "patta / upar",
+      "lang": "hi_latn",
+      "means": "fld.footwear_leather.upper_material"
+    },
+    {
+      "term": "astar",
+      "lang": "hi_latn",
+      "means": "lining (informational)"
+    },
+    {
+      "term": "khal",
+      "lang": "hi_latn",
+      "means": "chg.footwear_leather.hide_value"
+    },
+    {
+      "term": "kachcha chamda",
+      "lang": "hi_latn",
+      "means": "chg.footwear_leather.hide_value"
+    },
+    {
+      "term": "pakka chamda",
+      "lang": "hi_latn",
+      "means": "chg.footwear_leather.leather_value"
+    },
+    {
+      "term": "tholu",
+      "lang": "ta_latn",
+      "means": "chg.footwear_leather.leather_value"
+    },
+    {
+      "term": "chamra",
+      "lang": "bn_latn",
+      "means": "chg.footwear_leather.leather_value"
+    },
+    {
+      "term": "adi / sathura adi",
+      "lang": "ta_latn",
+      "means": "fld.footwear_leather.area_sqft"
+    },
+    {
+      "term": "foot / fut",
+      "lang": "hi_latn",
+      "means": "fld.footwear_leather.area_sqft"
+    },
+    {
+      "term": "chhant / selection",
+      "lang": "hi_latn",
+      "means": "fld.footwear_leather.grade"
+    },
+    {
+      "term": "namak kat",
+      "lang": "hi_latn",
+      "means": "chg.footwear_leather.salt_moisture_deduction"
+    },
+    {
+      "term": "naap kam / kasar",
+      "lang": "hi_latn",
+      "means": "chg.footwear_leather.measurement_shortage"
+    },
+    {
+      "term": "majduri per jodi",
+      "lang": "hi_latn",
+      "means": "chg.footwear_leather.lasting_sole_labour"
+    },
+    {
+      "term": "fitting / upar silai",
+      "lang": "hi_latn",
+      "means": "chg.footwear_leather.upper_stitching_labour"
+    },
+    {
+      "term": "saancha / farma",
+      "lang": "hi_latn",
+      "means": "chg.footwear_leather.mould_die_charge"
+    },
+    {
+      "term": "fault maal",
+      "lang": "hi_latn",
+      "means": "chg.footwear_leather.defective_return_credit"
+    },
+    {
+      "term": "dalali / aadhat",
+      "lang": "hi_latn",
+      "means": "chg.footwear_leather.hide_brokerage"
+    },
+    {
+      "term": "mochi / muchi",
+      "lang": "hi_latn",
+      "means": "chg.footwear_leather.repair_charge"
+    },
+    {
+      "term": "seruppu",
+      "lang": "ta_latn",
+      "means": "fld.footwear_leather.footwear_type"
+    },
+    {
+      "term": "cheruppu",
+      "lang": "ml_latn",
+      "means": "fld.footwear_leather.footwear_type"
+    },
+    {
+      "term": "cheppulu",
+      "lang": "te_latn",
+      "means": "fld.footwear_leather.footwear_type"
+    },
+    {
+      "term": "chappali",
+      "lang": "kn_latn",
+      "means": "fld.footwear_leather.footwear_type"
+    },
+    {
+      "term": "juto",
+      "lang": "bn_latn",
+      "means": "fld.footwear_leather.footwear_type"
+    },
+    {
+      "term": "vahana",
+      "lang": "mr_latn",
+      "means": "fld.footwear_leather.footwear_type"
+    },
+    {
+      "term": "jutti / khussa",
+      "lang": "pa_latn",
+      "means": "fld.footwear_leather.footwear_type"
+    },
+    {
+      "term": "mojdi / mojari",
+      "lang": "gu_latn",
+      "means": "fld.footwear_leather.footwear_type"
+    },
+    {
+      "term": "kam / kami (bargain cut)",
+      "lang": "hi_latn",
+      "means": "chg.round_off"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "PRS / pairs with size run (6-10, 5-9)",
+      "Rs per sq ft with grade TR/A/B/C",
+      "wet blue / crust / finished leather",
+      "article no + colour + size matrix",
+      "HSN 6401–6405",
+      "lasting / upper / sole job work per pair",
+      "Kolhapuri / mojari / jutti",
+      "CETP charges"
+    ],
+    "medium": [
+      "MRP + size + 'incl. of all taxes' with 5%/18% split",
+      "set / carton (12/24 prs)",
+      "substance mm",
+      "selection report",
+      "chrome / veg tan / E.I.",
+      "hawai / slides / EVA"
+    ],
+    "weak": [
+      "box",
+      "sole",
+      "size",
+      "black/tan",
+      "socks",
+      "polish"
+    ],
+    "hsn_prefixes": [
+      "6401",
+      "6402",
+      "6403",
+      "6404",
+      "6405",
+      "6406",
+      "4101",
+      "4102",
+      "4103",
+      "4104",
+      "4105",
+      "4106",
+      "4107",
+      "4112",
+      "4113",
+      "4114",
+      "4115",
+      "4201",
+      "4202",
+      "4203",
+      "4205",
+      "9988"
+    ],
+    "units": [
+      "unit.pair",
+      "unit.set",
+      "unit.carton",
+      "unit.dozen",
+      "unit.sq_foot",
+      "unit.piece",
+      "unit.kilogram"
+    ],
+    "negative": [
+      "fabric per metre (textiles)",
+      "per gram / purity / HUID (jewellery)",
+      "sq ft with tiles/ply/laminate (building materials)",
+      "brake shoe / shoe brake (auto parts)",
+      "shoe rack (furniture)",
+      "leatherette seat cover (auto accessories)",
+      "rexine per metre (textile/PVC coated fabric, ch 59/39)"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.footwear_leather.pairs_from_sets",
+      "check": "pairs = sets × pairs_per_set (exact) and pairs_per_set = Σ size_ratio",
+      "severity": "error"
+    },
+    {
+      "id": "rule.footwear_leather.pairs_from_cartons",
+      "check": "pairs = cartons × pairs_per_carton (exact; loose pairs listed separately)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.footwear_leather.line_amount",
+      "check": "line_amount = pairs × rate_per_pair × (1 − disc%/100) ±0.50",
+      "severity": "error"
+    },
+    {
+      "id": "rule.footwear_leather.rate_threshold",
+      "check": "ch 64 line: taxable_value_per_pair ≤ 2500 ⇒ gst_rate = 5; > 2500 ⇒ 18 (tolerance ±0.01 on value)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.footwear_leather.inclusive_band",
+      "check": "B2C inclusive price per pair in (2625, 2950] ⇒ expect 18% (policy default); flag if billed at 5%",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.footwear_leather.mrp_ceiling",
+      "check": "selling_price_incl_gst per pair ≤ MRP (+0.50 rounding)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.footwear_leather.discount_before_rate",
+      "check": "rate must be decided after invoice-level pre-agreed discounts apportioned per pair; if invoice shows discount below GST line, recompute",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.footwear_leather.area_amount",
+      "check": "leather line amount = area_sqft × rate_per_sqft ±1.00",
+      "severity": "error"
+    },
+    {
+      "id": "rule.footwear_leather.area_per_piece",
+      "check": "area_sqft / pieces within plausible range for leather_type (goat 4–7, sheep 6–9, cow side 18–24, full cow 36–48, buff side 22–30) else warn",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.footwear_leather.salt_deduction",
+      "check": "net_kg = gross_kg × (1 − salt%/100); salt% 5–15",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.footwear_leather.job_work_rate",
+      "check": "SAC 9988 job work on ch 41 goods for registered principal at 5%; 18% ⇒ warn (unless principal unregistered)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.footwear_leather.mixed_rates",
+      "check": "accessories (polish/socks/bags) carry own HSN/rate — must not inherit footwear rate",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.footwear_leather.tax_sum",
+      "check": "CGST = SGST = Σ taxable × rate/2 per rate group (±0.02); IGST for inter-state",
+      "severity": "error"
+    },
+    {
+      "id": "rule.footwear_leather.luxury_tcs",
+      "check": "notified luxury item (shoe/handbag) with sale value > 10,00,000 ⇒ TCS 1% present and buyer PAN present",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.footwear_leather.composition_no_tax",
+      "check": "bill of supply / composition legend ⇒ no GST charged; no inter-state outward supply",
+      "severity": "error"
+    },
+    {
+      "id": "rule.footwear_leather.ewaybill",
+      "check": "consignment > 50,000 inter-state ⇒ e-way bill no. expected; job work inter-state ⇒ e-way bill regardless of value (verify)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.footwear_leather.hsn_digits",
+      "check": "AATO > 5 cr ⇒ 6-digit HSN on B2B invoice",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Agra leather shoe manufacturer to Indore retailer — size-set billing, inter-state",
+      "scale": "scale.small",
+      "state": "state.UP",
+      "header": {
+        "invoice_type": "tax_invoice",
+        "invoice_no": "AF/26-27/1142",
+        "date": "2026-11-18",
+        "seller_gstin_state": "09 (UP)",
+        "buyer_gstin_state": "23 (MP)",
+        "place_of_supply": "Madhya Pradesh",
+        "sale_basis": "per_set",
+        "transporter_lr": "Agra–Indore Roadways GR 45821",
+        "freight_terms": "paid_and_billed",
+        "credit_days": 60,
+        "e_way_bill": "required (value > 50,000)",
+        "software": "Busy"
+      },
+      "lines": [
+        {
+          "article_no": "RC-3141 BLK",
+          "footwear_type": "shoe",
+          "upper_material": "leather",
+          "construction": "cemented",
+          "hsn": "6403",
+          "size_run": "6-10",
+          "size_ratio": "1-1-1-1-1",
+          "pairs_per_set": 5,
+          "sets": 20,
+          "pairs": 100,
+          "mrp_per_pair": 1999,
+          "rate_per_pair": 640,
+          "gross": 64000,
+          "discount_pct": 5,
+          "discount": 3200.0,
+          "net": 60800.0,
+          "taxable_value_per_pair": 608.0,
+          "gst_rate": 5
+        },
+        {
+          "article_no": "LS-208 TAN",
+          "footwear_type": "sandal",
+          "upper_material": "synthetic_PU",
+          "hsn": "6402",
+          "size_run": "4-8",
+          "size_ratio": "1-1-1-1-1",
+          "pairs_per_set": 5,
+          "sets": 12,
+          "pairs": 60,
+          "mrp_per_pair": 1199,
+          "rate_per_pair": 380,
+          "gross": 22800,
+          "discount_pct": 5,
+          "discount": 1140.0,
+          "net": 21660.0,
+          "taxable_value_per_pair": 361.0,
+          "gst_rate": 5
+        },
+        {
+          "charge": "chg.footwear_leather.carton_packing_charge",
+          "desc": "8 master cartons @ 60",
+          "amount": 480,
+          "gst_rate": 5
+        },
+        {
+          "charge": "chg.freight_outward",
+          "desc": "Freight to Indore (part of supply)",
+          "amount": 1200,
+          "gst_rate": 5
+        }
+      ],
+      "totals": {
+        "gross": 86800,
+        "trade_discount": 4340.0,
+        "taxable_value": 84140.0,
+        "igst_5": 4207.0,
+        "round_off": 0.0,
+        "invoice_total": 88347.0,
+        "check": "per-pair value after discount + apportioned packing/freight ≈ 616.6 and 366.1 → 5%"
+      },
+      "notes": "Same RC-3141 retails at MRP 1,999 → also 5% at retail. Buyer (retailer) not an MSE beneficiary vs seller? Seller is Udyam micro manufacturer → 60-day credit exceeds 45-day limit; interest exposure for buyer."
+    },
+    {
+      "title": "Chennai branded showroom POS bill — MRP inclusive, 5% and 18% pairs on one bill",
+      "scale": "scale.small",
+      "state": "state.TN",
+      "header": {
+        "invoice_type": "tax_invoice",
+        "invoice_no": "TNG/POS/26/08812",
+        "date": "2026-12-05",
+        "pricing_mode": "mrp_inclusive",
+        "customer": "walk-in (B2C)",
+        "payment": "card",
+        "software": "POS (Ginesys-type) + Tally"
+      },
+      "lines": [
+        {
+          "item": "Sports shoe SPX-90",
+          "hsn": "6404",
+          "qty": 1,
+          "mrp": 3499,
+          "discount_pct": 10,
+          "selling_price_incl": 3149.1,
+          "gst_rate": 18,
+          "taxable_value": 2668.73,
+          "cgst": 240.19,
+          "sgst": 240.18
+        },
+        {
+          "item": "Formal shoe Derby-12",
+          "hsn": "6403",
+          "qty": 1,
+          "mrp": 1999,
+          "discount_pct": 0,
+          "selling_price_incl": 1999.0,
+          "gst_rate": 5,
+          "taxable_value": 1903.81,
+          "cgst": 47.6,
+          "sgst": 47.59
+        },
+        {
+          "item": "Socks 3-pack",
+          "hsn": "6115",
+          "qty": 1,
+          "mrp": 399,
+          "discount_pct": 0,
+          "selling_price_incl": 399.0,
+          "gst_rate": 5,
+          "taxable_value": 380.0,
+          "cgst": 9.5,
+          "sgst": 9.5
+        },
+        {
+          "item": "Shoe polish 40 g",
+          "hsn": "3405",
+          "qty": 1,
+          "mrp": 120,
+          "discount_pct": 0,
+          "selling_price_incl": 120.0,
+          "gst_rate": 18,
+          "taxable_value": 101.69,
+          "cgst": 9.16,
+          "sgst": 9.15
+        }
+      ],
+      "totals": {
+        "tax_summary": {
+          "18%": {
+            "taxable": 2770.42,
+            "cgst": 249.35,
+            "sgst": 249.33
+          },
+          "5%": {
+            "taxable": 2283.81,
+            "cgst": 57.1,
+            "sgst": 57.09
+          }
+        },
+        "invoice_total_incl": 5667.1,
+        "round_off": -0.1,
+        "amount_paid": 5667.0
+      },
+      "notes": "Sports shoe: 3,499 less 10% = 3,149.10 incl.; at 5% value 2,999.14 > 2,500 and at 18% value 2,668.73 > 2,500 → 18% consistent. Formal 1,999 → 5%. Polish 18% (verify). Socks pack Rs 399 → 5%."
+    },
+    {
+      "title": "Kanpur (Jajmau) tannery job work — wet blue to finished buff leather, per sq ft",
+      "scale": "scale.medium",
+      "state": "state.UP",
+      "header": {
+        "invoice_type": "job_work_invoice",
+        "invoice_no": "JT/JW/26-27/0317",
+        "date": "2026-10-22",
+        "principal": "Kanpur safety-shoe manufacturer (registered, private ltd)",
+        "job_work_challan_ref": "PRN/JWC/26/221 dt 2026-09-10",
+        "measurement_basis": "machine_measured",
+        "cetp_member_id": "Jajmau CETP member",
+        "software": "Tally Prime"
+      },
+      "lines": [
+        {
+          "desc": "Processing wet blue buff sides to finished (1.8–2.0 mm, black milled)",
+          "hsn": "9988",
+          "area_sqft": 4200,
+          "rate_per_sqft": 14,
+          "amount": 58800,
+          "gst_rate": 5
+        },
+        {
+          "charge": "chg.footwear_leather.cetp_charge",
+          "area_sqft": 4200,
+          "rate_per_sqft": 0.8,
+          "amount": 3360.0,
+          "gst_rate": 5
+        },
+        {
+          "charge": "chg.footwear_leather.special_finish_charge",
+          "desc": "Special milling + wax finish",
+          "area_sqft": 4200,
+          "rate_per_sqft": 1.5,
+          "amount": 6300.0,
+          "gst_rate": 5
+        }
+      ],
+      "totals": {
+        "taxable_value": 68460.0,
+        "cgst_2_5": 1711.5,
+        "sgst_2_5": 1711.5,
+        "invoice_total": 71883.0,
+        "tds_194C_by_principal_2pct": 1369.2,
+        "net_receivable": 70513.8
+      },
+      "notes": "TDS 194C (1961) / sec 393 table (2025 Act, verify sl. no.) 2% on value excluding GST (when GST shown separately). Leather returned under principal's challan; e-way bill for return movement if > 50,000 intra-UP limit (verify UP limit)."
+    },
+    {
+      "title": "Kolhapur artisan stall — kacha parchi (unregistered)",
+      "scale": "scale.nano",
+      "state": "state.MH",
+      "header": {
+        "invoice_type": "kacha_estimate",
+        "printed_heading": "पावती / Estimate",
+        "seller": "Kolhapuri chappal karigar, Subhash Nagar",
+        "gstin": "none (below threshold)",
+        "payment": "UPI / cash"
+      },
+      "lines": [
+        {
+          "item": "Kolhapuri kapshi gents, veg-tan, size 9 in",
+          "pairs": 3,
+          "rate_per_pair": 650,
+          "amount": 1950
+        },
+        {
+          "item": "Kolhapuri kids, size 6 in",
+          "pairs": 1,
+          "rate_per_pair": 350,
+          "amount": 350
+        },
+        {
+          "charge": "chg.round_off",
+          "desc": "कमी / kami (bargain)",
+          "amount": -100
+        }
+      ],
+      "totals": {
+        "total": 2200,
+        "gst": 0
+      },
+      "notes": "No HSN/GST; handwritten 'jod' and 'kami'. Parser should classify as non-tax document; if buyer is a registered reseller, no ITC. GI authorised-user tag may be stamped."
+    },
+    {
+      "title": "Ambur tannery sells finished cow leather to Agra shoe unit — grade-wise per sq ft",
+      "scale": "scale.medium",
+      "state": "state.TN",
+      "header": {
+        "invoice_type": "tax_invoice",
+        "invoice_no": "AMB/26-27/2210",
+        "date": "2026-09-30",
+        "place_of_supply": "Uttar Pradesh",
+        "sale_basis": "per_sq_ft",
+        "measurement_basis": "machine_measured",
+        "selection_report_ref": "SEL-2210",
+        "e_invoice": "IRN generated (AATO > 5 cr)",
+        "e_way_bill": "required",
+        "software": "SAP B1"
+      },
+      "lines": [
+        {
+          "article": "Cow finished, 1.4–1.6 mm, black full grain",
+          "hsn": "4107",
+          "grade": "TR/A",
+          "area_sqft": 3000,
+          "rate_per_sqft": 95,
+          "amount": 285000,
+          "gst_rate": 5
+        },
+        {
+          "article": "Cow finished, 1.4–1.6 mm, black full grain",
+          "hsn": "4107",
+          "grade": "B",
+          "area_sqft": 1500,
+          "rate_per_sqft": 80,
+          "amount": 120000,
+          "gst_rate": 5
+        },
+        {
+          "article": "Cow finished, 1.4–1.6 mm, black full grain",
+          "hsn": "4107",
+          "grade": "C",
+          "area_sqft": 500,
+          "rate_per_sqft": 62,
+          "amount": 31000,
+          "gst_rate": 5
+        },
+        {
+          "charge": "chg.cash_discount",
+          "desc": "2% cash discount (pre-agreed, on invoice)",
+          "amount": -8720.0
+        },
+        {
+          "charge": "chg.freight_outward",
+          "amount": 3500,
+          "gst_rate": 5
+        }
+      ],
+      "totals": {
+        "subtotal": 436000,
+        "taxable_value": 430780.0,
+        "igst_5": 21539.0,
+        "invoice_total": 452319.0
+      },
+      "notes": "Leather 5% — verify post-GST-2.0 rate. Later measurement shortage claim (buyer measured 4,930 sq ft vs 5,000; tolerance 1% = 50 sq ft) → shortage 20 sq ft credited by credit note at grade rates."
+    },
+    {
+      "title": "Mumbai luxury boutique — leather handbag above Rs 10 lakh with 1% TCS",
+      "scale": "scale.enterprise_listed",
+      "state": "state.MH",
+      "header": {
+        "invoice_type": "tax_invoice",
+        "invoice_no": "LUX/BOM/26/0045",
+        "date": "2026-12-12",
+        "buyer_pan": "captured",
+        "pricing_mode": "mrp_inclusive",
+        "software": "SAP S/4 + POS"
+      },
+      "lines": [
+        {
+          "item": "Leather handbag (calf, exotic-embossed)",
+          "hsn": "4202",
+          "qty": 1,
+          "price_incl": 1180000,
+          "gst_rate": 18,
+          "taxable_value": 1000000.0,
+          "cgst": 90000.0,
+          "sgst": 90000.0
+        }
+      ],
+      "totals": {
+        "price_incl_gst": 1180000,
+        "tcs_1pct": 11800.0,
+        "amount_collected": 1191800.0
+      },
+      "notes": "TCS under 206C(1F) / 2025 Act sec 394 (verify base — computed here on GST-inclusive sale value, which is common for motor-vehicle TCS). Handbag rate 18% — verify GST 2.0 entry. Payment must be non-cash (≥ 2 lakh)."
+    },
+    {
+      "title": "Kozhikode-sourced chappal shop under composition — bill of supply (village bazaar, Bihar)",
+      "scale": "scale.micro",
+      "state": "state.BR",
+      "header": {
+        "invoice_type": "bill_of_supply",
+        "legend": "composition taxable person, not eligible to collect tax on supplies",
+        "gstin_type": "composition_goods",
+        "software": "Vyapar"
+      },
+      "lines": [
+        {
+          "item": "Hawai slipper assorted",
+          "hsn": "6402",
+          "pairs": 24,
+          "rate_per_pair": 85,
+          "amount": 2040
+        },
+        {
+          "item": "School shoe black",
+          "hsn": "6402",
+          "pairs": 6,
+          "rate_per_pair": 349,
+          "amount": 2094
+        }
+      ],
+      "totals": {
+        "total": 4134,
+        "tax_shown": 0,
+        "composition_tax_paid_by_dealer_1pct_quarterly": 41.34
+      },
+      "notes": "Dealer pays 1% (0.5 CGST + 0.5 SGST) from own pocket on turnover via CMP-08; customer bill shows no tax."
+    }
+  ],
+  "edge_cases": [
+    "Rs 2,500 test is per pair on transaction value after discount, not on MRP and not per set/carton — a set of 5 pairs billed at Rs 3,200 is Rs 640/pair (5%).",
+    "MRP-inclusive dead band (Rs 2,625.01–2,950 incl. per pair): the rate is circular. Policy (decided 2026-12-16): default to 18%. A bill at 5% in this band is flagged.",
+    "Same article: wholesale invoice 5% (value Rs 1,800) and retail B2C invoice 18% (selling price Rs 3,499 incl.) — not an error.",
+    "EOSS discount can move a pair from 18% to 5%; post-sale discounts by credit note do not change the rate charged on the original invoice.",
+    "BOGO: apportion price across both pairs; billing one pair at full price and one at zero inflates the first pair's value above Rs 2,500.",
+    "Marketplace-funded discount (not on seller invoice) does not reduce taxable value; seller-funded discount on the invoice does.",
+    "Accessories (polish, socks, laces, bags) sold together are not a composite supply — each line at its own rate.",
+    "Leather measured wet vs dry, or by different machines, differs 1–3%; shortage claims settled by credit note within tolerance rules.",
+    "Raw hides bought from unregistered butchers/collectors: no RCM; tannery records URD purchase bill; cash payment limits apply.",
+    "Job worker retains leather scrap/katran — may be considered additional consideration; raw-material shortfall beyond agreed yield billed to job worker as deemed supply.",
+    "Uppers sent to another state for fabrication need e-way bill irrespective of value (verify); return not made in 1 year → principal's deemed supply on original date.",
+    "Warranty replacement pair goes on delivery challan, not a fresh invoice; replacement from retailer's own stock needs CN/DN alignment with brand.",
+    "'Genuine croc/snake leather' on an invoice is a compliance red flag (Wildlife Protection Act) — likely embossed cow; classify by actual material.",
+    "Kolhapuri/mojari/jutti may be claimed as handicraft (5%) — but footwear rule (5% ≤ 2,500 / 18% above) usually applies; luxury handmade juttis above Rs 2,500 → 18%.",
+    "Safety shoes to a PSU: GST TDS 2% deducted if contract > Rs 2.5 lakh; plus income-tax TDS 194Q if buyer turnover > 10 cr and purchases > 50 L.",
+    "Luxury TCS applies only when the notified item's sale value exceeds Rs 10 lakh — a pair of shoes at Rs 12 lakh triggers it; an order of 10 shoes at Rs 1.5 lakh each — per-item vs per-transaction reading — verify.",
+    "Composition dealers cannot make inter-state outward supplies — an Agra composition fabricator invoicing an MP buyer is non-compliant.",
+    "GST 2.0 transition (22 Sep 2025): stock with old MRP sold after rate cut — retailers re-stickered or sold at old MRP; credit notes for rate difference to distributors common."
+  ],
+  "related_verticals": [
+    "vert.textiles_apparel",
+    "vert.ecommerce_marketplace_seller",
+    "vert.manufacturing_job_work",
+    "vert.chemicals_plastics_packaging",
+    "vert.import_export_trade",
+    "vert.optical_watches_accessories",
+    "vert.kirana_general_retail",
+    "vert.repair_maintenance_amc",
+    "vert.government_supply_b2g",
+    "vert.dairy_poultry_fisheries_meat"
+  ],
+  "sources_to_verify": [
+    "CBIC rate notifications under GST 2.0 (effective 22 Sep 2025) — footwear ch 64 Rs 2,500 per pair entry; ch 41 leather; 4202/4203 leather goods; 6406 parts",
+    "Notification 11/2017-CTR (as amended) — job work entry for hides, skins and leather; footwear job work entry",
+    "CBDT notification of luxury goods for TCS 206C(1F) (22 Apr 2025) and Income-tax Act 2025 section 394 table",
+    "BIS Footwear Quality Control Orders (leather and other materials) — current dates, MSME extensions",
+    "Legal Metrology (Packaged Commodities) Rules 2011 as amended — footwear declarations",
+    "Customs tariff ch 41/64 — BCD, export duty on raw hides/skins and semi-finished leather (Budget 2025-26/2026-27)",
+    "GI Registry — Kolhapuri chappal (application and authorised users)",
+    "State APMC notifications covering hides and skins (market fee)",
+    "Rule 138 CGST Rules — e-way bill for job work movements",
+    "CBIC circular on warranty replacements (GST on replacement parts/goods)"
+  ]
+}

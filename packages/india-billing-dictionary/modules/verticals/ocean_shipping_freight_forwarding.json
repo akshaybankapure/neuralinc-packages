@@ -1,0 +1,5579 @@
+{
+  "id": "vert.ocean_shipping_freight_forwarding",
+  "name": "Ocean shipping, NVOCC, freight forwarding, CFS and customs brokerage",
+  "sector": "services",
+  "summary": "Billing around sea freight in India: shipping lines and their agents, NVOCCs issuing house BLs, freight forwarders (principal or agent), CFS/ICD/port terminal operators and customs brokers (CHA). Invoices mix foreign-currency freight (USD/EUR per container or per W/M for LCL, with BAF/EBS/LSS/CAF/PSS/GRI/ETS surcharges) converted at a stated ROE, INR local charges (THC, BL/DO fee, seal, VGM, ISPS, CFS handling, ground rent, examination, scanning), time-based charges (line detention vs port/CFS demurrage), and pure-agent reimbursements (duty, CFS, line charges at actuals) excluded from GST value under rule 33. GST splits into 5% on freight and freight surcharges and 18% on supporting services; POS rules decide IGST vs CGST+SGST; import-freight RCM no longer applies after Mohit Minerals (verify current position).",
+  "subsegments": [
+    {
+      "id": "vert.ocean_shipping_freight_forwarding.shipping_line_agent",
+      "name": "Shipping line / line agent in India",
+      "notes": "Maersk, MSC, CMA CGM, Hapag-Lloyd, ONE, COSCO, Evergreen and Indian agents.",
+      "billing_specifics": [
+        "Freight invoice in USD with ROE; local charges in INR",
+        "Detention per diem tariff with slabs and free days",
+        "DO release only after all dues + container deposit/undertaking",
+        "IGM/EGM filing under SCMTR"
+      ]
+    },
+    {
+      "id": "vert.ocean_shipping_freight_forwarding.nvocc",
+      "name": "NVOCC / consolidator",
+      "notes": "Issues HBL, buys MBL space, consolidates LCL.",
+      "billing_specifics": [
+        "HBL freight + destination charges billed to importer/exporter",
+        "LCL W/M pricing with minimum 1 W/M",
+        "Co-loading between NVOCCs; back-to-back MBL/HBL reconciliation",
+        "Own DO fee + line DO collected separately"
+      ]
+    },
+    {
+      "id": "vert.ocean_shipping_freight_forwarding.freight_forwarder",
+      "name": "Freight forwarder (principal / agent)",
+      "notes": "Sells door-to-port/door-to-door solutions.",
+      "billing_specifics": [
+        "Principal: single invoice, freight 5% + services 18%; margin embedded",
+        "Agent: commission/handling 18% + pass-through at actuals",
+        "Multi-currency invoicing; profit share with overseas agents (debit/credit notes in USD)"
+      ]
+    },
+    {
+      "id": "vert.ocean_shipping_freight_forwarding.cfs_icd_operator",
+      "name": "CFS / ICD / terminal operator",
+      "notes": "Container freight stations near ports; dry ports inland.",
+      "billing_specifics": [
+        "Tariff per container size: handling, ground rent slabs, examination, scanning, weighment",
+        "DPD (direct port delivery) clients skip CFS",
+        "Invoices in importer's name → used as pure-agent proof by CHA"
+      ]
+    },
+    {
+      "id": "vert.ocean_shipping_freight_forwarding.customs_broker",
+      "name": "Customs broker (CHA)",
+      "notes": "Licensed under Customs Brokers Licensing Regulations 2018.",
+      "billing_specifics": [
+        "Agency fee + EDI + documentation at 18%",
+        "Reimbursement statement: duty, CFS, line, port, transport with vendor bills",
+        "Often also arranges transport (GTA leg) – separate classification"
+      ]
+    },
+    {
+      "id": "vert.ocean_shipping_freight_forwarding.coastal_shipping",
+      "name": "Coastal shipping / Andaman & Lakshadweep supply",
+      "notes": "India–India sea legs.",
+      "billing_specifics": [
+        "INR freight per container; 5% GST; some essential goods exempt (verify)"
+      ]
+    },
+    {
+      "id": "vert.ocean_shipping_freight_forwarding.break_bulk_project",
+      "name": "Break-bulk / project / chartering",
+      "notes": "Per freight ton, lump-sum charters, laytime and vessel demurrage/despatch.",
+      "billing_specifics": [
+        "Freight per FRT (W/M) or lump sum; laytime statement → vessel demurrage/despatch",
+        "Stevedoring, wharfage at port tariffs",
+        "Charter hire of vessel – rental of water vessel (SAC 996602, verify rate)"
+      ]
+    },
+    {
+      "id": "vert.ocean_shipping_freight_forwarding.inland_waterways",
+      "name": "Inland waterways (NW-1 Ganga, NW-2 Brahmaputra, Indo-Bangladesh protocol)",
+      "notes": "Barge freight per tonne.",
+      "billing_specifics": [
+        "Per tonne-km barge freight; terminal charges at IWAI terminals (verify)"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.freight_forwarder",
+    "role.customs_broker",
+    "role.pure_agent",
+    "role.service_provider",
+    "role.commission_agent",
+    "role.transporter",
+    "role.importer",
+    "role.exporter",
+    "role.merchant_exporter"
+  ],
+  "typical_channels": [
+    "chan.export",
+    "chan.import",
+    "chan.b2b_credit"
+  ],
+  "hsn_sac": [
+    {
+      "code": "9965",
+      "description": "Goods transport services",
+      "gst_rate_pct": 5,
+      "notes": "Transport of goods by vessel 5%.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996521",
+      "description": "Coastal and transoceanic water transport of goods",
+      "gst_rate_pct": 5,
+      "notes": "ITC of input services only (verify).",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996522",
+      "description": "Inland water transport of goods",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "996602",
+      "description": "Rental of water vessels with operator (charter)",
+      "gst_rate_pct": 18,
+      "notes": "verify GST 2.0 rate",
+      "confidence": "verify"
+    },
+    {
+      "code": "996711",
+      "description": "Container handling services",
+      "gst_rate_pct": 18,
+      "notes": "CFS/terminal handling",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996712",
+      "description": "Customs house agency services",
+      "gst_rate_pct": 18,
+      "notes": "CHA fees",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996713",
+      "description": "Clearing and forwarding services",
+      "gst_rate_pct": 18,
+      "notes": "Forwarder handling",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996719",
+      "description": "Other cargo and baggage handling",
+      "gst_rate_pct": 18,
+      "notes": "THC, DO, BL fee, detention as billed by lines",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996729",
+      "description": "Other storage and warehousing",
+      "gst_rate_pct": 18,
+      "notes": "Ground rent / demurrage",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996751",
+      "description": "Port and waterway operation services",
+      "gst_rate_pct": 18,
+      "notes": "Port dues, ISPS, wharfage",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996752",
+      "description": "Pilotage and berthing services",
+      "gst_rate_pct": 18,
+      "notes": "Vessel-side; line cost",
+      "confidence": "common_practice"
+    }
+  ],
+  "billing_models": [
+    "bm.contract_rate",
+    "bm.volume_based",
+    "bm.weight_based",
+    "bm.chargeable_weight",
+    "bm.time_based",
+    "bm.cost_plus",
+    "bm.commission",
+    "bm.package",
+    "bm.tariff_slab"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.bl_no",
+      "name": "Bill of lading number (MBL / HBL)",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "B/L No",
+          "BL No",
+          "MBL",
+          "HBL",
+          "OBL",
+          "MBL No",
+          "HBL No",
+          "BOL",
+          "sea waybill no"
+        ],
+        "hi_latn": [
+          "bilti (jahaz)",
+          "BL number"
+        ]
+      },
+      "validation": "MBL usually SCAC (4 letters) + 8–12 alphanumerics (e.g. MAEU240123456, MEDUxx…, ONEY…, HLCU…); HBL forwarder-specific prefix.",
+      "examples": [
+        "MAEU245678901",
+        "ONEYMAAE12345600",
+        "NVO/NSA/HAM/2611/045"
+      ]
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.bl_type",
+      "name": "BL type / release",
+      "type": "enum",
+      "enum": [
+        "master_bl",
+        "house_bl",
+        "sea_waybill",
+        "telex_release",
+        "express_release",
+        "original_3_3"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "MBL",
+          "HBL",
+          "seaway bill",
+          "telex release",
+          "surrender",
+          "OBL 3/3",
+          "express BL"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.booking_no",
+      "name": "Carrier booking number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "booking no",
+          "booking ref",
+          "BKG",
+          "DO booking"
+        ]
+      },
+      "examples": [
+        "NSA0123456"
+      ]
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.vessel_voyage",
+      "name": "Vessel / voyage",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "vessel",
+          "voyage",
+          "VOY",
+          "vessel/voy",
+          "mother vessel",
+          "feeder vessel",
+          "rotation no"
+        ],
+        "hi_latn": [
+          "jahaz",
+          "jahaj"
+        ]
+      },
+      "examples": [
+        "MSC ANNA / 2547W"
+      ]
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.pol",
+      "name": "Port of loading",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "POL",
+          "port of loading",
+          "load port"
+        ]
+      },
+      "validation": "UN/LOCODE e.g. INNSA (Nhava Sheva), INMUN (Mundra); customs port codes INNSA1, INMUN1, INMAA1 (verify list)"
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.pod",
+      "name": "Port of discharge",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "POD",
+          "port of discharge",
+          "discharge port"
+        ]
+      },
+      "examples": [
+        "DEHAM",
+        "INNSA"
+      ]
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.place_of_receipt",
+      "name": "Place of receipt (ICD/CFS)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "place of receipt",
+          "POR",
+          "origin ICD"
+        ]
+      },
+      "examples": [
+        "ICD Ludhiana",
+        "ICD Tughlakabad"
+      ]
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.final_destination",
+      "name": "Place of delivery / final destination",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "place of delivery",
+          "FPD",
+          "final place of delivery",
+          "FND"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.shipment_mode",
+      "name": "Shipment mode",
+      "type": "enum",
+      "enum": [
+        "FCL",
+        "LCL",
+        "break_bulk",
+        "ro_ro",
+        "coastal_FCL",
+        "coastal_LCL",
+        "bulk"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "FCL",
+          "LCL",
+          "CY/CY",
+          "CFS/CFS",
+          "break bulk",
+          "consol"
+        ],
+        "hi_latn": [
+          "poora container",
+          "part container"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.freight_terms",
+      "name": "Freight terms",
+      "type": "enum",
+      "enum": [
+        "prepaid",
+        "collect",
+        "elsewhere"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "freight prepaid",
+          "freight collect",
+          "payable at",
+          "PP",
+          "CC"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.incoterm",
+      "name": "Incoterm 2020",
+      "type": "enum",
+      "enum": [
+        "EXW",
+        "FCA",
+        "FAS",
+        "FOB",
+        "CFR",
+        "CIF",
+        "CPT",
+        "CIP",
+        "DAP",
+        "DPU",
+        "DDP"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "incoterms",
+          "terms of delivery",
+          "FOB",
+          "CIF",
+          "C&F",
+          "CNF"
+        ]
+      },
+      "validation": "Decides who pays freight & destination charges; CIF/CFR → shipper pays ocean freight."
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.shipping_line",
+      "name": "Shipping line / carrier (SCAC)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "carrier",
+          "line",
+          "shipping line",
+          "liner",
+          "SCAC"
+        ]
+      },
+      "examples": [
+        "MAEU",
+        "MSCU",
+        "CMDU",
+        "HLCU",
+        "ONEY",
+        "COSU",
+        "EGLV"
+      ]
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.nvocc",
+      "name": "NVOCC / forwarder issuing HBL",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "NVOCC",
+          "forwarder",
+          "consolidator",
+          "co-loader"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.igm_egm_no",
+      "name": "IGM / EGM number & date, line no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IGM No",
+          "EGM No",
+          "line no",
+          "sub line no",
+          "item no"
+        ]
+      },
+      "validation": "IGM no. + line + sub-line ties BL to bill of entry."
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.sb_be_ref",
+      "name": "Shipping bill / bill of entry number & date",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SB No",
+          "shipping bill no",
+          "BE No",
+          "bill of entry no",
+          "LEO date"
+        ]
+      },
+      "validation": "7-digit SB/BE number + date + port code"
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.roe",
+      "name": "Rate of exchange applied",
+      "type": "number",
+      "required": true,
+      "aliases": {
+        "en": [
+          "ROE",
+          "ex rate",
+          "exchange rate",
+          "conversion rate",
+          "USD rate"
+        ]
+      },
+      "validation": "Line/forwarder ROE vs customs notified rate (goods) vs RBI/GAAP rate (services, rule 34); flag if > customs rate + 1.5%.",
+      "examples": [
+        "84.50"
+      ]
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.invoice_currency",
+      "name": "Invoice currency",
+      "type": "enum",
+      "enum": [
+        "INR",
+        "USD",
+        "EUR",
+        "AED",
+        "SGD",
+        "CNY",
+        "GBP",
+        "JPY"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "currency",
+          "curr"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.iec",
+      "name": "Importer-Exporter Code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IEC",
+          "IE code"
+        ]
+      },
+      "validation": "10 characters (PAN-based)"
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.etd_eta",
+      "name": "ETD / ETA / sailing date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ETD",
+          "ETA",
+          "sailed on",
+          "on board date",
+          "SOB"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.free_days",
+      "name": "Free days (detention / demurrage)",
+      "type": "number",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "free days",
+          "free time",
+          "DND free days",
+          "combined free days"
+        ]
+      },
+      "validation": "Separate counts for line detention and port/CFS storage; some lines offer combined D&D."
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.cfs_name",
+      "name": "CFS / terminal / ICD",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CFS",
+          "terminal",
+          "ICD",
+          "DPD",
+          "nominated CFS"
+        ]
+      },
+      "examples": [
+        "CFS at JNPT",
+        "ICD TKD"
+      ]
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.cha_licence",
+      "name": "Customs broker licence no. / CHA code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CB licence",
+          "CHA no",
+          "CHA code",
+          "customs broker"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.shipper_consignee",
+      "name": "Shipper / consignee / notify party",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "shipper",
+          "consignee",
+          "notify party",
+          "exporter",
+          "importer"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.supplier_gstin_pos",
+      "name": "Supplier GSTIN and place of supply",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "place of supply",
+          "POS"
+        ]
+      },
+      "validation": "POS: registered recipient location; transport of goods to outside India = destination (IGST)."
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.container_no",
+      "name": "Container number (ISO 6346)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "container no",
+          "cntr no",
+          "CTN no",
+          "equipment no"
+        ],
+        "hi_latn": [
+          "dabba no",
+          "container number"
+        ]
+      },
+      "validation": "4 letters (3 owner code + U/J/Z category) + 6 digits + check digit; check = (Σ val(ch_i)·2^i for i=0..9) mod 11 mod 10, letters A=10,B=12…Z=38 skipping 11,22,33",
+      "examples": [
+        "MSKU1234565",
+        "TGHU8765436"
+      ]
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.container_type",
+      "name": "Container size/type (ISO)",
+      "type": "enum",
+      "enum": [
+        "20GP",
+        "40GP",
+        "40HC",
+        "45HC",
+        "20RF",
+        "40RH",
+        "20FR",
+        "40FR",
+        "20OT",
+        "40OT",
+        "20TK",
+        "20PL"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "20'",
+          "40'",
+          "40HC",
+          "HQ",
+          "22G1",
+          "42G1",
+          "45G1",
+          "45R1",
+          "reefer",
+          "flat rack",
+          "open top",
+          "ISO tank",
+          "dry van"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.teu",
+      "name": "TEU count",
+      "type": "quantity",
+      "unit": "unit.teu",
+      "required": false,
+      "aliases": {
+        "en": [
+          "TEU",
+          "FEU"
+        ]
+      },
+      "validation": "20' = 1 TEU, 40'/45' = 2 TEU"
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.seal_no",
+      "name": "Seal number (line / customs e-seal)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "seal no",
+          "line seal",
+          "customs seal",
+          "RFID e-seal"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.packages",
+      "name": "Packages",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pkgs",
+          "packages",
+          "cartons",
+          "pallets"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.commodity",
+      "name": "Commodity description / HS code",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "commodity",
+          "description of goods",
+          "HS code",
+          "said to contain"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.gross_weight",
+      "name": "Gross weight / VGM",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "G.W.",
+          "gross wt",
+          "VGM",
+          "cargo weight"
+        ]
+      },
+      "validation": "VGM = cargo + packing + tare; must not exceed container max gross"
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.cbm",
+      "name": "Volume (CBM)",
+      "type": "quantity",
+      "unit": "unit.cubic_metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CBM",
+          "cu m",
+          "m3",
+          "measurement"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.wm",
+      "name": "Revenue ton / W/M",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "W/M",
+          "RT",
+          "revenue ton",
+          "freight ton",
+          "FRT"
+        ]
+      },
+      "validation": "LCL: max(CBM, gross_kg/1000), min 1 W/M"
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.charge_code",
+      "name": "Charge code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "charge code",
+          "code",
+          "chg code"
+        ]
+      },
+      "examples": [
+        "OFR",
+        "BAF",
+        "THC",
+        "DOC",
+        "SEAL",
+        "DO",
+        "DET"
+      ]
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.charge_desc",
+      "name": "Charge description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "description",
+          "particulars",
+          "charge"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.basis",
+      "name": "Charge basis",
+      "type": "enum",
+      "enum": [
+        "per_container",
+        "per_teu",
+        "per_bl",
+        "per_wm",
+        "per_cbm",
+        "per_ton",
+        "per_day",
+        "per_shipment",
+        "lump_sum",
+        "at_actuals"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "per cntr",
+          "per BL",
+          "per W/M",
+          "per day",
+          "lumpsum",
+          "at actuals"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.qty",
+      "name": "Quantity",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "qty",
+          "units",
+          "no of cntrs"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.rate_fc",
+      "name": "Rate in foreign currency",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rate",
+          "USD rate",
+          "rate (USD)"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.currency",
+      "name": "Line currency",
+      "type": "enum",
+      "enum": [
+        "INR",
+        "USD",
+        "EUR",
+        "AED",
+        "SGD",
+        "CNY"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "curr",
+          "currency"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.amount_fc",
+      "name": "Amount in foreign currency",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "amount USD",
+          "FC amount"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.exchange_rate",
+      "name": "Exchange rate (line)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ROE",
+          "ex rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.amount_inr",
+      "name": "Amount in INR",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount INR",
+          "INR",
+          "taxable value"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.sac",
+      "name": "SAC",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SAC",
+          "HSN/SAC"
+        ]
+      },
+      "examples": [
+        "996521",
+        "996719",
+        "996712"
+      ]
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %",
+          "IGST %",
+          "rate of tax"
+        ]
+      },
+      "validation": "5 for freight & freight surcharges; 18 for supporting services; 0 for pure-agent reimbursements (outside value)"
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.taxable_flag",
+      "name": "Taxable / reimbursement flag",
+      "type": "enum",
+      "enum": [
+        "taxable",
+        "pure_agent_reimbursement",
+        "exempt",
+        "non_gst",
+        "outside_scope"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "taxable",
+          "reimbursement",
+          "at actuals",
+          "non-taxable"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.days_used",
+      "name": "Days used / chargeable days",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "days",
+          "chargeable days",
+          "detention days",
+          "storage days"
+        ]
+      }
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.slab",
+      "name": "Tariff slab",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "slab",
+          "day slab",
+          "1st slab",
+          "2nd slab"
+        ]
+      },
+      "examples": [
+        "days 15-21",
+        "22+"
+      ]
+    },
+    {
+      "id": "fld.ocean_shipping_freight_forwarding.ref_doc",
+      "name": "Supporting document (third-party invoice) ref",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "vendor invoice",
+          "receipt no",
+          "CFS invoice no"
+        ]
+      },
+      "validation": "Required for pure-agent reimbursement lines (rule 33)"
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.ocean_freight_fcl",
+      "name": "Ocean freight – FCL per container",
+      "kind": "base_value",
+      "description": "Base sea freight for a full container from POL to POD (or through-rate from ICD).",
+      "aliases": {
+        "en": [
+          "ocean freight",
+          "sea freight",
+          "OFR",
+          "O/F",
+          "basic ocean freight",
+          "BOF",
+          "all-in rate",
+          "freight"
+        ],
+        "hi": [
+          "समुद्री भाड़ा"
+        ],
+        "hi_latn": [
+          "samudri bhada",
+          "jahaz bhada",
+          "sea bhada"
+        ],
+        "ta_latn": [
+          "kappal kattanam"
+        ],
+        "bn_latn": [
+          "jahaj bhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ocean freight",
+          "sea freight",
+          "OFR",
+          "O/F",
+          "BOF"
+        ],
+        "regex": [
+          "(?i)\\b(o\\.?f\\.?r|b\\.?o\\.?f|o/f)\\b",
+          "(?i)(ocean|sea)\\s*freight"
+        ],
+        "co_occurs_with": [
+          "fld.ocean_shipping_freight_forwarding.container_no",
+          "fld.ocean_shipping_freight_forwarding.bl_no"
+        ],
+        "negative_keywords": [
+          "air freight",
+          "lorry freight"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.flat"
+        ],
+        "basis": "fld.ocean_shipping_freight_forwarding.container_type",
+        "formula": "containers × rate_per_container (USD) × ROE",
+        "typical_range": {
+          "USD_per_40HC_INNSA_to_NEurope": [
+            800,
+            4500
+          ],
+          "USD_per_20GP_INNSA_to_Jebel_Ali": [
+            250,
+            1200
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "itc": "input_services_only",
+        "notes": "Transport of goods by vessel (SAC 996521): 5% (ITC of input services only – verify). Export freight: exemption lapsed 30 Sep 2022 → taxable (verify); Indian supplier + Indian recipient → POS = destination outside India → IGST (sec 12(8) proviso). Import freight: RCM on CIF imports struck down (UOI v Mohit Minerals, SC May 2022) and the RCM entry later omitted (verify date ~Oct 2023); freight-collect import freight billed by an Indian NVOCC/forwarder – GST position verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Freight Income (forwarder) / Freight Outward (exporter)",
+        "side": "cr"
+      },
+      "printed_as": [
+        "Ocean Freight",
+        "O/F",
+        "OFR"
+      ],
+      "edge_cases": [
+        "All-in rates bundle BAF/CAF/THC – split for GST because THC is 18% and freight 5%.",
+        "Freight shown in USD; INR value uses supplier's ROE – check against rule 34."
+      ]
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.ocean_freight_lcl",
+      "name": "Ocean freight – LCL per W/M",
+      "kind": "base_value",
+      "description": "Consolidated cargo charged per revenue ton = max(CBM, metric tonnes) with minimum 1 W/M.",
+      "aliases": {
+        "en": [
+          "LCL freight",
+          "W/M freight",
+          "per CBM",
+          "consol freight",
+          "co-load freight"
+        ],
+        "hi_latn": [
+          "part container bhada",
+          "CBM bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "W/M",
+          "per CBM",
+          "LCL",
+          "revenue ton",
+          "RT"
+        ],
+        "regex": [
+          "(?i)\\bw\\s*/\\s*m\\b",
+          "(?i)per\\s*cbm"
+        ],
+        "co_occurs_with": [
+          "fld.ocean_shipping_freight_forwarding.cbm",
+          "fld.ocean_shipping_freight_forwarding.wm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.chargeable_weight",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.ocean_shipping_freight_forwarding.wm",
+        "formula": "max(1, max(cbm, kg/1000)) × rate_per_wm × ROE",
+        "typical_range": {
+          "USD_per_WM": [
+            0,
+            80
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Transport of goods by vessel (SAC 996521): 5% (ITC of input services only – verify). Export freight: exemption lapsed 30 Sep 2022 → taxable (verify); Indian supplier + Indian recipient → POS = destination outside India → IGST (sec 12(8) proviso). Import freight: RCM on CIF imports struck down (UOI v Mohit Minerals, SC May 2022) and the RCM entry later omitted (verify date ~Oct 2023); freight-collect import freight billed by an Indian NVOCC/forwarder – GST position verify. Many LCL export rates are zero or negative ('rebate') to the forwarder; revenue is in origin charges.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.coastal_freight",
+      "name": "Coastal shipping freight (India–India)",
+      "kind": "base_value",
+      "description": "Domestic container/bulk freight between Indian ports (e.g. Mundra–Tuticorin, Kolkata–Port Blair).",
+      "aliases": {
+        "en": [
+          "coastal freight",
+          "domestic sea freight",
+          "coastal container freight"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "coastal",
+          "domestic container",
+          "Port Blair"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_weight"
+        ],
+        "formula": "containers × rate (INR)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "5% (ITC of input services) – verify; certain goods by vessel within India exempt (agri produce, food grains, milk, salt, relief material, defence, newspapers, organic manure – verify list).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.baf",
+      "name": "Bunker adjustment factor (BAF / BSC / FAF)",
+      "kind": "charge",
+      "description": "Fuel surcharge on ocean freight, revised monthly/quarterly per bunker index.",
+      "aliases": {
+        "en": [
+          "BAF",
+          "bunker surcharge",
+          "BSC",
+          "FAF",
+          "fuel adjustment factor",
+          "bunker adjustment factor",
+          "marine fuel recovery",
+          "MFR"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "BAF",
+          "bunker",
+          "BSC",
+          "FAF",
+          "MFR"
+        ],
+        "regex": [
+          "(?i)\\b(b\\.?a\\.?f|b\\.?s\\.?c|f\\.?a\\.?f|m\\.?f\\.?r)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_volume"
+        ],
+        "formula": "containers × baf_per_container (USD) × ROE",
+        "typical_range": {
+          "USD_per_TEU": [
+            50,
+            900
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.ebs",
+      "name": "Emergency bunker surcharge (EBS)",
+      "kind": "charge",
+      "description": "Ad-hoc bunker surcharge added when fuel spikes between BAF reviews.",
+      "aliases": {
+        "en": [
+          "EBS",
+          "emergency bunker surcharge",
+          "emergency fuel surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "EBS",
+          "emergency bunker"
+        ],
+        "regex": [
+          "(?i)\\be\\.?b\\.?s\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × ebs_rate × ROE",
+        "typical_range": {
+          "USD_per_TEU": [
+            25,
+            300
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.lss",
+      "name": "Low sulphur surcharge (LSS / IMO 2020)",
+      "kind": "charge",
+      "description": "Recovery of very-low-sulphur fuel cost after IMO 2020 0.5% sulphur cap.",
+      "aliases": {
+        "en": [
+          "LSS",
+          "low sulphur surcharge",
+          "IMO 2020 surcharge",
+          "LSF",
+          "ECA surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "LSS",
+          "low sulphur",
+          "IMO2020",
+          "ECA"
+        ],
+        "regex": [
+          "(?i)\\bl\\.?s\\.?s\\b",
+          "(?i)low\\s*sulph?ur"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × lss_rate × ROE",
+        "typical_range": {
+          "USD_per_TEU": [
+            20,
+            250
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.ets_surcharge",
+      "name": "EU ETS / emissions surcharge",
+      "kind": "charge",
+      "description": "Surcharge recovering EU Emissions Trading System costs on voyages to/from EU ports (phased from 2024; FuelEU from 2025).",
+      "aliases": {
+        "en": [
+          "ETS surcharge",
+          "EU ETS",
+          "emission surcharge",
+          "ECS",
+          "green surcharge",
+          "FuelEU surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ETS",
+          "emission",
+          "FuelEU",
+          "green surcharge"
+        ],
+        "regex": [
+          "(?i)\\b(eu\\s*)?ets\\b",
+          "(?i)fuel\\s*eu"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × ets_rate × ROE",
+        "typical_range": {
+          "USD_per_TEU": [
+            5,
+            120
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.caf",
+      "name": "Currency adjustment factor (CAF)",
+      "kind": "charge",
+      "description": "% of freight to offset currency movements.",
+      "aliases": {
+        "en": [
+          "CAF",
+          "currency adjustment factor",
+          "currency surcharge",
+          "YAS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CAF",
+          "currency adjustment"
+        ],
+        "regex": [
+          "(?i)\\bc\\.?a\\.?f\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_freight"
+        ],
+        "formula": "ocean_freight × caf_pct/100",
+        "typical_range": {
+          "pct_of_freight": [
+            2,
+            15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.pss",
+      "name": "Peak season surcharge (PSS)",
+      "kind": "charge",
+      "description": "Seasonal surcharge during peak demand.",
+      "aliases": {
+        "en": [
+          "PSS",
+          "peak season surcharge",
+          "peak surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PSS",
+          "peak season"
+        ],
+        "regex": [
+          "(?i)\\bp\\.?s\\.?s\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × pss_rate × ROE",
+        "typical_range": {
+          "USD_per_TEU": [
+            100,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.gri",
+      "name": "General rate increase (GRI)",
+      "kind": "charge",
+      "description": "Announced across-the-board freight increase added on top of contracted base.",
+      "aliases": {
+        "en": [
+          "GRI",
+          "general rate increase",
+          "rate restoration",
+          "FAK increase"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "GRI",
+          "rate increase"
+        ],
+        "regex": [
+          "(?i)\\bg\\.?r\\.?i\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × gri × ROE",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.war_risk_surcharge",
+      "name": "War risk / security / Red Sea surcharge",
+      "kind": "charge",
+      "description": "Additional premium for routings through high-risk areas (Red Sea, Gulf of Aden).",
+      "aliases": {
+        "en": [
+          "war risk surcharge",
+          "WRS",
+          "contingency surcharge",
+          "Red Sea surcharge",
+          "transit disruption surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "war risk",
+          "WRS",
+          "contingency",
+          "Red Sea"
+        ],
+        "regex": [
+          "(?i)\\bw\\.?r\\.?s\\b",
+          "(?i)war\\s*risk"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × rate × ROE",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.congestion_surcharge",
+      "name": "Port congestion surcharge",
+      "kind": "charge",
+      "description": "Surcharge for congested discharge/load ports.",
+      "aliases": {
+        "en": [
+          "PCS",
+          "port congestion surcharge",
+          "congestion surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "congestion",
+          "PCS"
+        ],
+        "regex": [
+          "(?i)congestion"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × rate × ROE",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.canal_surcharge",
+      "name": "Suez / Panama canal transit surcharge",
+      "kind": "charge",
+      "description": "Recovery of canal dues increases.",
+      "aliases": {
+        "en": [
+          "Suez canal surcharge",
+          "SCS",
+          "Panama canal surcharge",
+          "canal transit fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "Suez",
+          "Panama",
+          "canal"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × rate × ROE",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.equipment_imbalance",
+      "name": "Container imbalance / equipment surcharge (CIC / EIS)",
+      "kind": "charge",
+      "description": "Recovery of empty repositioning cost to deficit locations (common on Indian inland ICDs).",
+      "aliases": {
+        "en": [
+          "CIC",
+          "container imbalance charge",
+          "EIS",
+          "equipment imbalance surcharge",
+          "equipment management fee",
+          "EMF"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CIC",
+          "imbalance",
+          "EMF",
+          "EIS"
+        ],
+        "regex": [
+          "(?i)\\bc\\.?i\\.?c\\b",
+          "(?i)imbalance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × rate",
+        "typical_range": {
+          "USD_per_TEU": [
+            25,
+            300
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight). Some lines bill CIC in INR at 18% as equipment charge – verify per line.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.thc_origin",
+      "name": "Terminal handling charges – origin (export THC)",
+      "kind": "charge",
+      "description": "Line's charge for handling the box at the load terminal, billed in INR to the shipper.",
+      "aliases": {
+        "en": [
+          "THC",
+          "terminal handling",
+          "OTHC",
+          "origin THC",
+          "export THC",
+          "CHC"
+        ],
+        "hi_latn": [
+          "terminal kharcha",
+          "THC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "THC",
+          "OTHC",
+          "terminal handling"
+        ],
+        "regex": [
+          "(?i)\\b(o|d)?\\.?t\\.?h\\.?c\\b",
+          "(?i)terminal\\s*handling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_volume"
+        ],
+        "formula": "containers × thc_rate_inr (by size/type); LCL: W/M × rate",
+        "typical_range": {
+          "INR_per_20GP_INNSA": [
+            6000,
+            12000
+          ],
+          "INR_per_40HC_INNSA": [
+            9000,
+            18000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify). Lines bill THC at 18%; contention that it is part of 5% ocean freight not generally accepted – verify per case.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.thc_destination",
+      "name": "Terminal handling charges – destination (import THC)",
+      "kind": "charge",
+      "description": "Import THC billed by the line/agent to the consignee before DO release.",
+      "aliases": {
+        "en": [
+          "DTHC",
+          "destination THC",
+          "import THC",
+          "THD"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DTHC",
+          "THD",
+          "import THC"
+        ],
+        "regex": [
+          "(?i)\\bd\\.?t\\.?h\\.?c\\b",
+          "(?i)\\bthd\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_volume"
+        ],
+        "formula": "containers × rate | W/M × rate (LCL)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.bl_fee",
+      "name": "Documentation / BL fee",
+      "kind": "charge",
+      "description": "Per-BL issuance fee (export) or import documentation fee.",
+      "aliases": {
+        "en": [
+          "BL fee",
+          "B/L charges",
+          "documentation fee",
+          "DOC fee",
+          "BL issuance",
+          "import documentation"
+        ],
+        "hi_latn": [
+          "BL kharcha",
+          "documentation kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "BL fee",
+          "documentation",
+          "DOC fee",
+          "B/L charge"
+        ],
+        "regex": [
+          "(?i)\\b(b/?l|doc(umentation)?)\\s*(fee|chg|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per BL",
+        "typical_range": {
+          "INR_per_BL": [
+            2500,
+            6500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.seal_fee",
+      "name": "Seal fee (line seal / e-seal)",
+      "kind": "charge",
+      "description": "Charge for bolt seal; RFID e-seal for self-sealed export containers.",
+      "aliases": {
+        "en": [
+          "seal charges",
+          "seal fee",
+          "e-seal",
+          "RFID seal",
+          "bolt seal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "seal"
+        ],
+        "regex": [
+          "(?i)(e-?|rfid\\s*)?seal\\s*(fee|chg|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × seal_rate",
+        "typical_range": {
+          "INR_per_container": [
+            300,
+            1000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.isps",
+      "name": "ISPS / port security charge",
+      "kind": "charge",
+      "description": "Port facility security (ISPS Code) recovery per container.",
+      "aliases": {
+        "en": [
+          "ISPS",
+          "port security",
+          "security surcharge",
+          "ISPS charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ISPS",
+          "port security"
+        ],
+        "regex": [
+          "(?i)\\bi\\.?s\\.?p\\.?s\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × isps_rate",
+        "typical_range": {
+          "USD_or_INR_per_container": [
+            5,
+            1200
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996751",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.ihc",
+      "name": "Inland haulage – carrier haulage ICD↔port (IHC)",
+      "kind": "charge",
+      "description": "Rail/road haulage arranged by the line between ICD and gateway port under a through BL.",
+      "aliases": {
+        "en": [
+          "IHC",
+          "inland haulage",
+          "carrier haulage",
+          "ICD haulage",
+          "rail haulage",
+          "inland freight"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "IHC",
+          "inland haulage",
+          "carrier haulage"
+        ],
+        "regex": [
+          "(?i)\\bi\\.?h\\.?c\\b",
+          "(?i)inland\\s*haulage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × ihc_rate (by size & weight slab)",
+        "typical_range": {
+          "INR_per_40_ICD_Ludhiana_to_INNSA": [
+            55000,
+            90000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Treatment varies: part of through-BL ocean transport (5%) or separate rail/multimodal transport (verify rate after GST 2.0). Merchant haulage instead is billed by CTO/GTA directly.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.cfs_handling",
+      "name": "CFS handling / stuffing / destuffing",
+      "kind": "charge",
+      "description": "Container freight station charges for receiving, stuffing, destuffing, lift on/off.",
+      "aliases": {
+        "en": [
+          "CFS charges",
+          "CFS handling",
+          "stuffing charges",
+          "destuffing",
+          "de-stuffing",
+          "LOLO",
+          "lift on lift off"
+        ],
+        "hi_latn": [
+          "CFS kharcha",
+          "stuffing kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CFS",
+          "stuffing",
+          "destuffing",
+          "LOLO",
+          "handling"
+        ],
+        "regex": [
+          "(?i)c\\.?f\\.?s\\s*(charges?|handling)",
+          "(?i)de-?stuffing",
+          "(?i)\\blolo\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_volume",
+          "calc.per_weight"
+        ],
+        "formula": "containers × rate | W/M × rate (LCL)",
+        "typical_range": {
+          "INR_per_20_import_handling": [
+            8000,
+            18000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996711",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.cfs_ground_rent",
+      "name": "CFS / ICD ground rent (storage)",
+      "kind": "charge",
+      "description": "Storage beyond free days at CFS/ICD, per container or per W/M per day in slabs.",
+      "aliases": {
+        "en": [
+          "ground rent",
+          "storage",
+          "CFS storage",
+          "warehousing",
+          "GR"
+        ],
+        "hi_latn": [
+          "ground rent",
+          "godown kiraya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ground rent",
+          "storage",
+          "warehousing"
+        ],
+        "regex": [
+          "(?i)ground\\s*rent"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.tiered"
+        ],
+        "formula": "Σ slabs: days_in_slab × rate_slab × containers",
+        "typical_range": {
+          "INR_per_TEU_per_day": [
+            100,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996729",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.cfs_examination",
+      "name": "Customs examination / grounding / seal cutting",
+      "kind": "charge",
+      "description": "CFS charges when customs orders examination (grounding, opening, re-stuffing, seal cutting).",
+      "aliases": {
+        "en": [
+          "examination charges",
+          "grounding",
+          "customs exam",
+          "seal cutting",
+          "100% examination",
+          "re-stuffing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "examination",
+          "grounding",
+          "seal cutting"
+        ],
+        "regex": [
+          "(?i)(examination|grounding)\\s*(chg|charges?)?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.flat"
+        ],
+        "formula": "per container per exam",
+        "typical_range": {
+          "INR_per_container": [
+            2000,
+            8000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996711",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.scanning_charge",
+      "name": "Container scanning charge",
+      "kind": "charge",
+      "description": "Container scanner (customs non-intrusive inspection) movement and scanning fees.",
+      "aliases": {
+        "en": [
+          "scanning",
+          "scanning charges",
+          "X-ray scanning",
+          "scanner movement"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "scanning",
+          "scanner"
+        ],
+        "regex": [
+          "(?i)scann?(ing|er)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996711",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.port_charges",
+      "name": "Port / terminal operator charges (wharfage, port dues pass-through)",
+      "kind": "charge",
+      "description": "Port authority wharfage on cargo, terminal charges, DPD charges billed to cargo.",
+      "aliases": {
+        "en": [
+          "wharfage",
+          "port charges",
+          "terminal charges",
+          "DPD charges",
+          "port dues",
+          "berth hire"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "wharfage",
+          "port charges",
+          "DPD"
+        ],
+        "regex": [
+          "(?i)wharfage",
+          "(?i)\\bdpd\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_weight"
+        ],
+        "formula": "per tariff (TAMP-era scale of rates / port's own)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996751",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.line_detention",
+      "name": "Line detention (container days)",
+      "kind": "charge",
+      "description": "Shipping line's charge when the container is kept beyond free days outside the terminal (with importer/exporter). Indian usage often calls this 'demurrage'.",
+      "aliases": {
+        "en": [
+          "detention",
+          "container detention",
+          "line detention",
+          "DET",
+          "container demurrage",
+          "per diem",
+          "equipment detention"
+        ],
+        "hi_latn": [
+          "detention",
+          "dabba rukai",
+          "container kiraya"
+        ],
+        "gu_latn": [
+          "detention"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "detention",
+          "per diem",
+          "DET",
+          "container days"
+        ],
+        "regex": [
+          "(?i)\\b(container\\s*)?detention\\b",
+          "(?i)per\\s*diem"
+        ],
+        "co_occurs_with": [
+          "fld.ocean_shipping_freight_forwarding.days_used",
+          "fld.ocean_shipping_freight_forwarding.free_days"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.tiered"
+        ],
+        "basis": "fld.ocean_shipping_freight_forwarding.days_used",
+        "formula": "Σ slab_days × slab_rate (USD/day) × containers × ROE; days = gate-out to empty return − free days",
+        "typical_range": {
+          "USD_per_20_per_day_slab1": [
+            10,
+            40
+          ],
+          "USD_per_40_per_day_slab1": [
+            20,
+            80
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Treated as consideration for extended use of container (taxable 18%) by most lines; argument that it is compensation (CBIC 2024 LD circular) – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Detention waiver obtained after billing → credit note.",
+        "Exporter's detention when cargo is rolled over by the line is disputable."
+      ]
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.port_demurrage",
+      "name": "Port / CFS demurrage (cargo storage)",
+      "kind": "charge",
+      "description": "Storage charges by port/terminal/CFS for cargo/containers beyond free time inside the facility.",
+      "aliases": {
+        "en": [
+          "demurrage",
+          "port demurrage",
+          "terminal demurrage",
+          "port storage",
+          "CFS demurrage"
+        ],
+        "hi_latn": [
+          "demurrage",
+          "damrej",
+          "damraj"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "demurrage",
+          "port storage"
+        ],
+        "regex": [
+          "(?i)demurr?age"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.tiered"
+        ],
+        "formula": "Σ slab_days × rate × units",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996729",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.do_fee",
+      "name": "Delivery order (DO) fee",
+      "kind": "charge",
+      "description": "Line/NVOCC fee to issue delivery order to consignee/CHA after charges are paid and OBL surrendered.",
+      "aliases": {
+        "en": [
+          "DO charges",
+          "delivery order fee",
+          "D/O fee",
+          "DO release",
+          "e-DO"
+        ],
+        "hi_latn": [
+          "DO kharcha",
+          "DO charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DO",
+          "delivery order",
+          "D/O"
+        ],
+        "regex": [
+          "(?i)\\bd\\.?/?o\\.?\\s*(fee|chg|charges?)",
+          "(?i)delivery\\s*order"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_container"
+        ],
+        "formula": "per BL + per container",
+        "typical_range": {
+          "INR_per_BL": [
+            2500,
+            7000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.container_cleaning",
+      "name": "Container cleaning / washing",
+      "kind": "charge",
+      "description": "Cleaning or chemical washing of returned empties.",
+      "aliases": {
+        "en": [
+          "cleaning charges",
+          "washing",
+          "container wash",
+          "sweeping"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cleaning",
+          "washing",
+          "wash"
+        ],
+        "regex": [
+          "(?i)(container\\s*)?(cleaning|washing)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × rate",
+        "typical_range": {
+          "INR_per_container": [
+            300,
+            3000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.eir_charge",
+      "name": "EIR / container monitoring / empty handling charge",
+      "kind": "charge",
+      "description": "Equipment interchange receipt and empty container handling/monitoring at line's yard.",
+      "aliases": {
+        "en": [
+          "EIR charges",
+          "CMC",
+          "container maintenance charge",
+          "empty handling",
+          "MNR"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "EIR",
+          "CMC",
+          "empty handling"
+        ],
+        "regex": [
+          "(?i)\\be\\.?i\\.?r\\b",
+          "(?i)\\bc\\.?m\\.?c\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.vgm_charge",
+      "name": "VGM declaration / weighment fee",
+      "kind": "charge",
+      "description": "Verified gross mass weighment/declaration fee (SOLAS, from 1 Jul 2016).",
+      "aliases": {
+        "en": [
+          "VGM",
+          "VGM charges",
+          "weighment",
+          "verified gross mass"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "VGM",
+          "verified gross mass"
+        ],
+        "regex": [
+          "(?i)\\bv\\.?g\\.?m\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × rate",
+        "typical_range": {
+          "INR_per_container": [
+            150,
+            800
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.bl_amendment",
+      "name": "BL / manifest amendment fee",
+      "kind": "charge",
+      "description": "Correction of BL data or IGM/EGM after cut-off.",
+      "aliases": {
+        "en": [
+          "amendment fee",
+          "BL correction",
+          "manifest amendment",
+          "COD change",
+          "switch BL"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "amendment",
+          "correction",
+          "switch BL"
+        ],
+        "regex": [
+          "(?i)amendment\\s*(fee|chg|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per amendment",
+        "typical_range": {
+          "USD_per_amendment": [
+            25,
+            150
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.manifest_filing",
+      "name": "Advance manifest filing (AMS / ENS / ACI / ACD / IGM-EGM)",
+      "kind": "charge",
+      "description": "Electronic manifest filing fees for US AMS, EU ENS (ICS2), Canada ACI, China etc., and Indian SCMTR filings.",
+      "aliases": {
+        "en": [
+          "AMS",
+          "ENS",
+          "ACI",
+          "ACD",
+          "ISF",
+          "manifest filing",
+          "ICS2",
+          "IGM filing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "AMS",
+          "ENS",
+          "ACI",
+          "ISF",
+          "ICS2"
+        ],
+        "regex": [
+          "(?i)\\b(ams|ens|aci|isf|acd|ics2)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per BL",
+        "typical_range": {
+          "USD_per_BL": [
+            25,
+            50
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.telex_release",
+      "name": "Telex release / BL surrender fee",
+      "kind": "charge",
+      "description": "Fee for releasing cargo without original BL at destination.",
+      "aliases": {
+        "en": [
+          "telex release",
+          "surrender fee",
+          "express release fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "telex",
+          "surrender"
+        ],
+        "regex": [
+          "(?i)telex\\s*release"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per BL",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.late_cutoff_fee",
+      "name": "Late documentation / late VGM / late gate-in fee",
+      "kind": "charge",
+      "description": "Penalty-like fee for missing SI/VGM/gate cut-offs.",
+      "aliases": {
+        "en": [
+          "late SI fee",
+          "late documentation",
+          "late VGM",
+          "late gate in",
+          "cut-off extension"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late SI",
+          "late VGM",
+          "cut-off"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per BL / per container",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.container_damage",
+      "name": "Container damage / repair recovery",
+      "kind": "charge",
+      "description": "Repair cost of damage found at empty return (EIR inspection).",
+      "aliases": {
+        "en": [
+          "damage repair",
+          "MNR",
+          "container repair",
+          "damage recovery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "damage",
+          "repair",
+          "MNR"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "surveyed repair estimate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Treated as service/recovery by lines (18%); compensation view possible – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.reefer_charges",
+      "name": "Reefer plug-in / monitoring / PTI",
+      "kind": "charge",
+      "description": "Electricity and monitoring for reefers at terminal/CFS; pre-trip inspection.",
+      "aliases": {
+        "en": [
+          "reefer plugging",
+          "plug in",
+          "reefer monitoring",
+          "PTI",
+          "genset"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reefer",
+          "plug",
+          "PTI",
+          "genset"
+        ],
+        "regex": [
+          "(?i)reefer\\s*(plug|monitor)",
+          "(?i)\\bp\\.?t\\.?i\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "hours_or_days × rate × containers",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.dg_surcharge",
+      "name": "Hazardous / DG surcharge",
+      "kind": "charge",
+      "description": "IMDG cargo premium and DG documentation/approval fees.",
+      "aliases": {
+        "en": [
+          "DG surcharge",
+          "HAZ surcharge",
+          "IMO surcharge",
+          "dangerous goods fee",
+          "IMDG"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DG",
+          "HAZ",
+          "IMO",
+          "IMDG"
+        ],
+        "regex": [
+          "(?i)\\b(dg|haz|imo|imdg)\\s*(surcharge|fee)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight). DG approval/documentation fees billed separately → 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.oog_surcharge",
+      "name": "Out-of-gauge / flat rack / open top surcharge & lashing",
+      "kind": "charge",
+      "description": "Premium for OOG cargo (lost slots) plus lashing/choking/securing charges.",
+      "aliases": {
+        "en": [
+          "OOG",
+          "out of gauge",
+          "lost slot",
+          "lashing",
+          "choking",
+          "securing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "OOG",
+          "lashing",
+          "flat rack",
+          "open top"
+        ],
+        "regex": [
+          "(?i)\\bo\\.?o\\.?g\\b",
+          "(?i)lashing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.flat"
+        ],
+        "formula": "containers × oog_rate + lashing at actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Freight surcharge – part of ocean freight value → same 5% treatment as freight (composite with freight). Lashing/securing by contractor billed separately → 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.forwarder_handling",
+      "name": "Forwarder handling / agency fee",
+      "kind": "charge",
+      "description": "Forwarder's own fee for booking, coordination, documentation (origin/destination handling).",
+      "aliases": {
+        "en": [
+          "handling charges",
+          "agency fee",
+          "service charge",
+          "freight forwarding charges",
+          "coordination fee",
+          "forwarding fee"
+        ],
+        "hi_latn": [
+          "handling kharcha",
+          "agency"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "handling",
+          "agency",
+          "forwarding",
+          "service charge"
+        ],
+        "regex": [
+          "(?i)(agency|handling|forwarding)\\s*(fee|chg|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_container",
+          "calc.per_volume"
+        ],
+        "formula": "per shipment | per container | per W/M",
+        "typical_range": {
+          "INR_per_shipment": [
+            1500,
+            10000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996713",
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.forwarder_margin",
+      "name": "Freight margin / mark-up (principal basis)",
+      "kind": "informational",
+      "description": "Forwarder acting as principal resells freight bought from the line; margin is embedded in the sold freight (not a separate line).",
+      "aliases": {
+        "en": [
+          "margin",
+          "spread",
+          "mark-up",
+          "net freight vs sell rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "margin",
+          "mark up",
+          "buy rate",
+          "sell rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "sell_rate − buy_rate (per container)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Principal: entire freight is forwarder's supply (5% / 18% per component). Agent: only commission is its supply (18%); freight passed at actuals as pure agent if rule 33 met.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.freight_commission",
+      "name": "Freight commission / brokerage from line",
+      "kind": "charge",
+      "description": "Commission paid by line to IATA-like ocean freight agents/forwarders for bookings.",
+      "aliases": {
+        "en": [
+          "freight commission",
+          "brokerage",
+          "FAC",
+          "booking commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "brokerage",
+          "FAC"
+        ],
+        "regex": [
+          "(?i)\\bf\\.?a\\.?c\\b",
+          "(?i)brokerage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_freight"
+        ],
+        "formula": "ocean_freight × pct/100",
+        "typical_range": {
+          "pct_of_freight": [
+            1.25,
+            5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996713",
+        "notes": "Commission from foreign line to Indian agent: intermediary service – POS = supplier location (sec 13(8)(b)) → taxable 18%, not export (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.commission_agent",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.cha_agency_fee",
+      "name": "Customs broker (CHA) agency / clearance fee",
+      "kind": "charge",
+      "description": "Customs clearance service fee per shipment/BE/SB.",
+      "aliases": {
+        "en": [
+          "agency charges",
+          "clearance charges",
+          "CHA charges",
+          "customs clearance",
+          "service charges",
+          "custom clearing"
+        ],
+        "hi_latn": [
+          "CHA kharcha",
+          "clearing kharcha",
+          "custom kharcha"
+        ],
+        "gu_latn": [
+          "clearing charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "agency",
+          "clearance",
+          "CHA",
+          "customs clearing"
+        ],
+        "regex": [
+          "(?i)(agency|clearance|clearing)\\s*(fee|chg|charges?)",
+          "(?i)\\bc\\.?h\\.?a\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_container",
+          "calc.percent_of_base"
+        ],
+        "formula": "per BE/SB | per container | % of assessable value with min",
+        "typical_range": {
+          "INR_per_BE": [
+            2000,
+            15000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996712",
+        "notes": "Customs house agency services 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.customs_broker",
+          "role.pure_agent"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Clearing & Forwarding Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.edi_filing",
+      "name": "EDI / BE-SB filing / e-Sanchit upload charges",
+      "kind": "charge",
+      "description": "Filing via ICEGATE service centres or own EDI; document upload.",
+      "aliases": {
+        "en": [
+          "EDI charges",
+          "filing charges",
+          "e-sanchit",
+          "ICEGATE filing",
+          "documentation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "EDI",
+          "filing",
+          "e-sanchit"
+        ],
+        "regex": [
+          "(?i)\\bedi\\b",
+          "(?i)e-?sanchit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per document",
+        "typical_range": {
+          "INR_per_document": [
+            250,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996712",
+        "notes": "Part of customs house agency service.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.customs_broker",
+          "role.pure_agent"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.duty_reimbursement",
+      "name": "Customs duty paid on behalf (pure agent)",
+      "kind": "reimbursement",
+      "description": "BCD/SWS/IGST/ADD paid by the CHA from its account for the importer, recovered at actuals.",
+      "aliases": {
+        "en": [
+          "customs duty",
+          "duty paid",
+          "duty reimbursement",
+          "IGST paid at customs",
+          "duty at actuals"
+        ],
+        "hi_latn": [
+          "duty",
+          "custom duty",
+          "chungi (galat)"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "duty",
+          "customs duty",
+          "challan"
+        ],
+        "regex": [
+          "(?i)(customs?\\s*)?duty\\s*(paid|reimb)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "exact duty per ICEGATE challan",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Excluded from value under rule 33 if: paid as pure agent with recipient's authorisation, recipient liable for duty, shown separately, recovered at actuals. Import IGST credit goes to importer via BE, not via CHA invoice.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.customs_broker",
+          "role.pure_agent"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Recoverable from Client",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.pure_agent_reimbursement",
+      "name": "Line / CFS / port charges reimbursed at actuals",
+      "kind": "reimbursement",
+      "description": "Third-party invoices in the client's name paid by forwarder/CHA and recovered without margin.",
+      "aliases": {
+        "en": [
+          "reimbursement",
+          "at actuals",
+          "paid on your behalf",
+          "disbursement",
+          "PAOB"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "at actuals",
+          "reimbursement",
+          "paid on behalf",
+          "PAOB"
+        ],
+        "regex": [
+          "(?i)at\\s*actuals?",
+          "(?i)paid\\s*on\\s*(your\\s*)?behalf"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "Σ third-party invoice amounts (incl. their GST)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Rule 33 CGST Rules: recipient liable to pay third party, authorisation, separately indicated, actual amount, services procured are in addition to own supply. If third-party invoice is in forwarder's own name → not pure agent; include in value at applicable rate.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.pure_agent",
+          "role.customs_broker",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.duty_facilitation_fee",
+      "name": "Duty payment facilitation / finance charge",
+      "kind": "charge",
+      "description": "Fee or interest for funding duty/line charges on behalf of client.",
+      "aliases": {
+        "en": [
+          "duty payment charges",
+          "finance charges",
+          "funding charges",
+          "interest on duty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "finance",
+          "funding",
+          "duty payment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "funded_amount × pct/100 | flat",
+        "typical_range": {
+          "pct": [
+            0.1,
+            1.0
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996712",
+        "notes": "Part of agency service; interest proper on a loan would be exempt – verify characterisation.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.customs_broker",
+          "role.pure_agent"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.cfs_to_factory_transport",
+      "name": "Transportation CFS/port → factory (and empty return)",
+      "kind": "charge",
+      "description": "Road transport of container/cargo arranged by forwarder/CHA.",
+      "aliases": {
+        "en": [
+          "transportation",
+          "trailer charges",
+          "cartage",
+          "local transport",
+          "empty return"
+        ],
+        "hi_latn": [
+          "gaadi bhada",
+          "trailer bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transportation",
+          "trailer",
+          "cartage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_trip"
+        ],
+        "formula": "containers × trip rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996791",
+        "notes": "If forwarder issues consignment note → GTA (5% RCM / 5% / 18%); if bundled with clearing service, composite at 18% possible – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.fumigation",
+      "name": "Fumigation / ISPM-15 treatment",
+      "kind": "charge",
+      "description": "Methyl bromide/ALP fumigation of cargo/wood packaging for export.",
+      "aliases": {
+        "en": [
+          "fumigation",
+          "MBR fumigation",
+          "ISPM 15",
+          "phyto treatment"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fumigation",
+          "ISPM"
+        ],
+        "regex": [
+          "(?i)fumigat"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × rate",
+        "typical_range": {
+          "INR_per_container": [
+            1200,
+            4000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "18%; fumigation of agri produce in warehouse exempt – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.document_courier",
+      "name": "Original documents courier",
+      "kind": "charge",
+      "description": "Courier of OBL/documents to consignee/bank.",
+      "aliases": {
+        "en": [
+          "courier charges",
+          "DHL charges",
+          "document courier"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "courier"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per set",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996812",
+        "notes": "Courier 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.container_deposit",
+      "name": "Container / detention security deposit",
+      "kind": "deposit",
+      "description": "Refundable deposit (or cheque/insurance bond) demanded by line before DO for empty return.",
+      "aliases": {
+        "en": [
+          "container deposit",
+          "security deposit",
+          "detention deposit",
+          "CSD"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "deposit",
+          "CSD"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "containers × deposit",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not consideration until forfeited/adjusted against detention (then taxable).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.roe_difference",
+      "name": "Exchange-rate (ROE) difference",
+      "kind": "adjustment",
+      "description": "Difference arising from line's ROE vs customs/RBI rate, or between invoice and payment dates.",
+      "aliases": {
+        "en": [
+          "ROE difference",
+          "exchange difference",
+          "ex-rate difference",
+          "currency difference"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ROE",
+          "exchange difference"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "amount_fc × (roe_supplier − roe_reference)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Taxable value for services in foreign currency: rate per GAAP on date of time of supply (rule 34); later forex gain/loss is not supply.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.gst_freight_5",
+      "name": "GST on freight (IGST/CGST+SGST 5%)",
+      "kind": "tax",
+      "description": "GST on ocean freight and freight surcharges.",
+      "aliases": {
+        "en": [
+          "IGST 5%",
+          "GST 5%",
+          "CGST 2.5%",
+          "SGST 2.5%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "IGST",
+          "CGST",
+          "SGST",
+          "5%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "freight_group_taxable × 5/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996521",
+        "notes": "Transport of goods by vessel (SAC 996521): 5% (ITC of input services only – verify). Export freight: exemption lapsed 30 Sep 2022 → taxable (verify); Indian supplier + Indian recipient → POS = destination outside India → IGST (sec 12(8) proviso). Import freight: RCM on CIF imports struck down (UOI v Mohit Minerals, SC May 2022) and the RCM entry later omitted (verify date ~Oct 2023); freight-collect import freight billed by an Indian NVOCC/forwarder – GST position verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.gst_services_18",
+      "name": "GST on supporting services 18%",
+      "kind": "tax",
+      "description": "GST on THC, DO, documentation, CFS, agency fees.",
+      "aliases": {
+        "en": [
+          "IGST 18%",
+          "CGST 9%",
+          "SGST 9%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "IGST",
+          "CGST",
+          "SGST",
+          "18%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "services_taxable × 18/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Supporting service in transport (SAC 9967) at 18% with ITC. POS for registered domestic recipient = recipient location (sec 12(2)); for foreign principal recipients sec 13 rules apply (verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.ocean_shipping_freight_forwarding.tds_freight",
+      "name": "TDS on freight / clearing (194C) or nil for foreign lines",
+      "kind": "tax_withholding",
+      "description": "Resident forwarders/CHAs/agents: 194C 1%/2%; payments to foreign shipping companies or their agents for freight: no TDS (taxed u/s 172; CBDT Circular 723/1995).",
+      "aliases": {
+        "en": [
+          "TDS",
+          "TDS 194C",
+          "TDS on freight"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TDS",
+          "194C",
+          "393"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable_value_excl_gst × (1|2)/100; 0 for foreign line freight",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194C / s.172 + Circular 723; it_2025: s.393 Table (contractor) and the non-resident shipping provision (verify section numbers). Commission to agents: 194H. TDS on reimbursements shown separately with supporting bills – generally not deducted (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.documentation_fee",
+    "chg.handling",
+    "chg.detention",
+    "chg.demurrage",
+    "chg.insurance_transit",
+    "chg.fuel_surcharge",
+    "chg.surcharge",
+    "chg.reimbursement_pure_agent",
+    "chg.bank_charges",
+    "chg.testing_inspection",
+    "chg.weighment",
+    "chg.packing_forwarding",
+    "chg.loading",
+    "chg.unloading",
+    "chg.deposit_refundable",
+    "chg.late_payment_interest",
+    "chg.round_off",
+    "chg.igst",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.tds_income_tax",
+    "chg.brokerage_commission"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "LCL revenue ton",
+      "formula": "wm = max(1, max(cbm, gross_kg/1000))",
+      "output": "wm"
+    },
+    {
+      "step": 2,
+      "name": "Base freight (FC)",
+      "formula": "FCL: Σ containers × rate(type) | LCL: wm × rate_per_wm | break bulk: FRT × rate",
+      "output": "freight_fc"
+    },
+    {
+      "step": 3,
+      "name": "Freight surcharges (FC)",
+      "formula": "BAF + EBS + LSS + ETS + PSS + GRI + war risk + congestion + canal + CIC (per container) ; CAF = freight_fc × caf_pct",
+      "output": "surcharges_fc"
+    },
+    {
+      "step": 4,
+      "name": "Convert to INR",
+      "formula": "freight_inr = (freight_fc + surcharges_fc) × ROE; ROE = supplier's stated rate; reference: CBIC customs rate (goods) / GAAP-RBI rate (services, rule 34)",
+      "output": "freight_group_inr"
+    },
+    {
+      "step": 5,
+      "name": "Local charges (INR)",
+      "formula": "THC + BL/doc + seal + VGM + ISPS + DO + EIR + cleaning + amendment + AMS/ENS + telex + forwarder handling",
+      "output": "local_inr"
+    },
+    {
+      "step": 6,
+      "name": "Time-based",
+      "formula": "detention = Σ_slabs days × rate × containers × ROE; days = empty_return − gate_out + 1 − free_days (line's counting convention); ground rent / port demurrage similarly per facility tariff",
+      "output": "time_inr"
+    },
+    {
+      "step": 7,
+      "name": "CHA services",
+      "formula": "agency + EDI + facilitation",
+      "output": "cha_inr"
+    },
+    {
+      "step": 8,
+      "name": "Split GST groups",
+      "formula": "group5 = freight_group_inr (+ freight-like surcharges); group18 = local_inr + time_inr + cha_inr",
+      "output": "groups"
+    },
+    {
+      "step": 9,
+      "name": "GST",
+      "formula": "group5 × 5% + group18 × 18%; IGST if POS state ≠ supplier state or export transport (destination outside India); else CGST+SGST",
+      "output": "gst"
+    },
+    {
+      "step": 10,
+      "name": "Pure-agent reimbursements",
+      "formula": "Σ third-party invoices in client's name at actuals (no GST added by agent)",
+      "output": "reimb"
+    },
+    {
+      "step": 11,
+      "name": "Invoice total",
+      "formula": "group5 + group18 + gst + reimb ± round_off",
+      "output": "invoice_total"
+    },
+    {
+      "step": 12,
+      "name": "TDS by payer",
+      "formula": "resident supplier: (group5 + group18) × 1%/2% (194C); foreign line freight: nil",
+      "output": "tds"
+    },
+    {
+      "step": 13,
+      "name": "Net payable",
+      "formula": "invoice_total − tds − deposits_adjusted",
+      "output": "net_payable"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.commercial_invoice",
+      "when": "Exporter's invoice; basis of shipping bill value and incoterm",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.export_invoice",
+      "when": "GST export invoice (LUT or IGST paid)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "Every export/import shipment",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.shipping_bill",
+      "when": "Export customs declaration (SB no., LEO date, port code)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "Import customs declaration linked to IGM/line no.",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_lading_master",
+      "when": "Issued by line to NVOCC/shipper",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_lading_house",
+      "when": "Issued by NVOCC/forwarder to actual shipper",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.sea_waybill",
+      "when": "Non-negotiable alternative to BL (open account shipments)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_order",
+      "when": "Issued by line/NVOCC after charges paid; needed by CFS/port to release",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.gate_pass",
+      "when": "Equipment Interchange Receipt (EIR) for empty pick-up/return and CFS/port gate passes",
+      "mandatory": true,
+      "local_name": "EIR / gate-in-gate-out"
+    },
+    {
+      "doc": "doc.weighbridge_slip",
+      "when": "VGM declaration (SOLAS) with weighbridge slip before gate-in",
+      "mandatory": true,
+      "local_name": "VGM certificate"
+    },
+    {
+      "doc": "doc.certificate_of_origin",
+      "when": "FTA/preferential origin",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.letter_of_credit",
+      "when": "LC shipments – BL terms must match LC",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.insurance_policy",
+      "when": "CIF/CIP shipments – marine cargo policy",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Line / forwarder / CFS / CHA invoices (5% freight, 18% services)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "Detention, amendments, profit-share with overseas agent",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "Detention waiver, rate correction",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "Reimbursement statement from CHA with vendor bills",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "Road movement port/CFS ↔ factory (export goods to port; imports from CFS)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "Trailer movement",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.railway_receipt",
+      "when": "ICD–port rail leg",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ebrc",
+      "when": "Export proceeds realisation",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "Forwarder/CHA/line with AATO > ₹5 cr (transport-of-goods-by-vessel services are not in the e-invoice exclusion list except GTA/passenger – verify)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "TDS deducted by client",
+      "mandatory": false
+    }
+  ],
+  "document_flows": [
+    {
+      "name": "Export FCL",
+      "flow": [
+        "doc.commercial_invoice",
+        "doc.packing_list",
+        "doc.export_invoice",
+        "doc.gate_pass",
+        "doc.weighbridge_slip",
+        "doc.e_way_bill",
+        "doc.shipping_bill",
+        "doc.bill_of_lading_master",
+        "doc.bill_of_lading_house",
+        "doc.tax_invoice",
+        "doc.ebrc"
+      ],
+      "notes": "Booking → empty pick-up (EIR) → stuffing → VGM → gate-in → SB/LEO → on-board → BL → freight & local charges invoice."
+    },
+    {
+      "name": "Import FCL",
+      "flow": [
+        "doc.bill_of_lading_master",
+        "doc.bill_of_entry",
+        "doc.tax_invoice",
+        "doc.delivery_order",
+        "doc.gate_pass",
+        "doc.e_way_bill",
+        "doc.lorry_receipt",
+        "doc.gate_pass",
+        "doc.debit_note"
+      ],
+      "notes": "Arrival notice → pay line charges → DO → BE assessment/duty → CFS out-of-charge → transport → empty return (EIR) → detention invoice."
+    },
+    {
+      "name": "Import LCL via NVOCC",
+      "flow": [
+        "doc.bill_of_lading_house",
+        "doc.tax_invoice",
+        "doc.delivery_order",
+        "doc.bill_of_entry",
+        "doc.statement_of_account"
+      ]
+    },
+    {
+      "name": "CHA billing",
+      "flow": [
+        "doc.bill_of_entry",
+        "doc.tax_invoice",
+        "doc.statement_of_account"
+      ],
+      "notes": "Agency invoice (18%) + reimbursement statement with duty challans, CFS and line invoices in importer's name."
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.igst",
+      "when": "Inter-state POS; export transport (destination outside India) between Indian parties",
+      "notes": "5% freight, 18% services"
+    },
+    {
+      "tax": "tax.gst.cgst",
+      "when": "Intra-state supporting services",
+      "notes": "9% (or 2.5% freight if intra-state POS)"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "Intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "Intra-UT",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "Import of services from foreign forwarder/agent by Indian business (e.g. destination handling paid abroad); import ocean freight RCM no longer applies (verify)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "On imported goods, paid via BE (CHA reimbursement)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.sws",
+      "when": "Imports",
+      "notes": "10% of BCD (verify exemptions)"
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "Imports",
+      "notes": "Credit to importer"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Resident forwarders/CHA/CFS (194C), agents (194H); none on foreign line freight",
+      "notes": "it_2025: s.393 (verify)"
+    },
+    {
+      "tax": "tax.foreign.vat",
+      "when": "Destination charges abroad passed through by overseas agents",
+      "notes": "Not Indian GST"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.ocean_shipping_freight_forwarding.cblr_2018",
+      "name": "Customs Brokers Licensing Regulations 2018",
+      "applies_when": "Any person acting as CHA",
+      "detail": "Licence, KYC of clients, obligations; G-card/H-card staff.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.ocean_shipping_freight_forwarding.scmtr_manifest",
+      "name": "IGM/EGM and manifest filing (SCMTR 2018)",
+      "applies_when": "Shipping lines/agents/NVOCCs (consol manifests)",
+      "detail": "Arrival/departure manifests filed electronically; amendments attract fees/penalties.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.ocean_shipping_freight_forwarding.vgm",
+      "name": "Verified Gross Mass (SOLAS)",
+      "applies_when": "Every export container",
+      "detail": "Shipper declares VGM before gate-in (Method 1 or 2); from 1 Jul 2016.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.ocean_shipping_freight_forwarding.mto_registration",
+      "name": "MTO registration (Multimodal Transportation of Goods Act 1993)",
+      "applies_when": "Forwarders issuing multimodal transport documents/through BLs",
+      "detail": "Registration with Directorate General of Shipping (competent authority) – validity and renewal.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.ocean_shipping_freight_forwarding.rule33_pure_agent",
+      "name": "Pure agent conditions (rule 33)",
+      "applies_when": "CHA/forwarder recovering third-party costs",
+      "detail": "Contractual authorisation, recipient liability, invoice in recipient's name, separate disclosure, actual amount.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.ocean_shipping_freight_forwarding.rule34_exchange",
+      "name": "Exchange rate for taxable value (rule 34)",
+      "applies_when": "Invoices in foreign currency",
+      "detail": "Goods: CBIC customs notified rate on date of time of supply; services: rate per GAAP on date of time of supply.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.ocean_shipping_freight_forwarding.be_timelines",
+      "name": "Bill of entry filing timeline & late-filing charges",
+      "applies_when": "Imports",
+      "detail": "BE to be filed before end of day preceding arrival (advance filing regime, verify) – late filing charges per day.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.ocean_shipping_freight_forwarding.lut_irrelevant_services",
+      "name": "Export of services documentation",
+      "applies_when": "Forwarder billing overseas principal",
+      "detail": "LUT for zero-rated export of services, FIRC/eFIRC for realisation; else IGST and refund.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.ocean_shipping_freight_forwarding.tds_foreign_line",
+      "name": "No TDS on freight to foreign shipping lines",
+      "applies_when": "Payment of freight to non-resident shipping companies/agents",
+      "detail": "Covered by s.172 regime; CBDT Circular 723/1995 (verify 2025-Act equivalent).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.ocean_shipping_freight_forwarding.e_invoice",
+      "name": "E-invoice (IRN)",
+      "applies_when": "Line/forwarder/CHA/CFS with AATO > ₹5 cr",
+      "detail": "Report B2B invoices to IRP; 30-day limit for AATO ≥ ₹10 cr.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.ocean_shipping_freight_forwarding.eway_bill_port",
+      "name": "E-way bill for port/CFS movements",
+      "applies_when": "Road movement of export goods to port or imports from CFS",
+      "detail": "Export: from factory to port; imports: BE no. in EWB; transit to ICD under customs bond (verify exemptions for customs-sealed containers).",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Unregistered sub-agents/runners at ports (Tuticorin, Kolkata, Mundra) handling paperwork for small exporters: kacha lump-sum bills ('line + CFS kharcha'), receipts of line/CFS payments attached, no GST if below ₹20 L. Informal 'speed money' entries appear in their own notes – never billable.",
+    "scale.micro": "Single-office CHA or small forwarder: Tally invoices with agency fee 18% + reimbursement sheet; rates from co-loaders; WhatsApp quotes in USD per container 'all-in'.",
+    "scale.small": "Regional NVOCC/forwarder with 2–5 branches: freight invoices in USD+INR, HBL issuance, LCL consolidation, detention tracking in spreadsheets; LUT not relevant (services), IGST on export freight.",
+    "scale.medium": "Multi-port forwarder/CFS operator: ERP/freight software (CargoWise-type), e-invoicing (AATO > ₹5 cr), multi-GSTIN, customer credit, overseas agent profit-share settlements.",
+    "scale.large": "Large 3PL/forwarder, port-based CFS chains: API bookings, auto-ROE from bank feeds, automated detention billing from EIR feeds, e-DO platforms.",
+    "scale.enterprise_listed": "Global lines' Indian arms and listed logistics/port companies (e.g. port terminal operators, listed CFS/ICD operators, CONCOR-type): tariff publications, ESG surcharges, centralised billing and collection portals, segment reporting."
+  },
+  "role_variations": {
+    "role.service_provider": "Shipping line/agent: freight (5%) + local charges (18%); detention; DO; files IGM/EGM.",
+    "role.freight_forwarder": "Principal (buys/sells space, issues HBL as NVOCC, margin taxable) or agent (commission + pure-agent pass-through). MTO registration with DGS for through multimodal documents.",
+    "role.customs_broker": "Agency fees 18%; reimbursements at actuals under rule 33; obligations under CBLR 2018 (KYC, advising compliance).",
+    "role.pure_agent": "Recovery of third-party charges strictly at actuals with invoices in client's name.",
+    "role.importer": "Pays destination charges (CFR/CIF) or all freight (FOB); claims ITC on 18% services; detention exposure.",
+    "role.exporter": "Pays origin charges (FOB) or freight too (CFR/CIF); IGST on export freight is ITC; VGM responsibility.",
+    "role.commission_agent": "Freight commission from foreign line – intermediary, taxable in India (verify).",
+    "role.transporter": "Trailer operators for port/CFS haulage (GTA rules)."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "JNPT/Nhava Sheva (INNSA1; JNPCT, NSICT, GTI, BMCT/PSA, NSFT terminals) – India's largest container port with many CFSs (Dronagiri, Uran, Panvel); Mumbai port (break bulk); ICDs at Nagpur (MIHAN), Pune (Talegaon/Chakan). DPD widely used. Mathadi labour at CFS. Western DFC linking to North Indian ICDs.",
+      "terms": [
+        "Nhava Sheva",
+        "JNPT",
+        "Dronagiri",
+        "DPD"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Mundra (APSEZ, INMUN1) – largest private port; Kandla/Deendayal (INIXY1) bulk & containers; Pipavav (APM); Hazira (Adani/AMNS); ICD Khodiyar (Ahmedabad). Port-led rail to NCR via Western DFC.",
+      "terms": [
+        "Mundra",
+        "Kandla",
+        "Deendayal",
+        "Pipavav",
+        "Hazira",
+        "Khodiyar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Chennai port (INMAA1), Kattupalli (Adani), Ennore/Kamarajar (bulk & cars), Tuticorin/VOC (coir, granite, textiles). Chennai CFS cluster on Manali/Ponneri roads.",
+      "terms": [
+        "Chennai",
+        "Kattupalli",
+        "Ennore",
+        "VOC",
+        "Tuticorin"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Visakhapatnam (VCT), Gangavaram, Krishnapatnam (Adani). Pharma/aquaculture exports; reefer charges common.",
+      "terms": [
+        "Vizag",
+        "Krishnapatnam",
+        "Gangavaram"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata (KPD) and Haldia (HDC) riverine ports with draft limits – feeder services, higher THC/feeder surcharges; Nepal/Bhutan transit cargo under transit treaties (customs transit declarations).",
+      "terms": [
+        "Kolkata",
+        "Haldia",
+        "Nepal transit"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Cochin – Vallarpadam ICTT (DP World); Vizhinjam deep-water transhipment port (opened 2024-25 – verify tariffs); spices/seafood reefer exports; headload workers' rules at CFS.",
+      "terms": [
+        "Vallarpadam",
+        "ICTT",
+        "Vizhinjam"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "New Mangalore port (NMPA, INNML1); ICD Whitefield (Bengaluru, CONCOR) and private ICDs; Bengaluru exporters move via Chennai/Kattupalli.",
+      "terms": [
+        "Mangalore",
+        "Whitefield"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Paradip (bulk, some containers), Dhamra, Gopalpur – mostly bulk/break-bulk; coal/iron ore laytime billing.",
+      "terms": [
+        "Paradip",
+        "Dhamra"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Mormugao (iron ore bulk, small container volumes).",
+      "terms": [
+        "Mormugao"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "ICD Tughlakabad (INTKD6, CONCOR) and ICD Patparganj (INPPG6) – import BEs filed at ICD; ground rent and rail haulage to JNPT/Mundra; IHC on through BLs.",
+      "terms": [
+        "ICD TKD",
+        "Patparganj"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "ICD Dadri (Greater Noida, multiple CFS operators), ICD Kanpur, Moradabad (handicrafts); Eastern/Western DFC junction at Dadri.",
+      "terms": [
+        "Dadri",
+        "ICD Dadri"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "ICD Garhi Harsaru (Gurugram), Rewari, Ballabgarh, Sonipat private ICDs.",
+      "terms": [
+        "Garhi Harsaru",
+        "Rewari"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "ICDs at Ludhiana (Dhandari Kalan, Sahnewal), Mandi Gobindgarh area – hosiery, cycles, auto parts exports via Mundra/JNPT; high IHC & CIC (imbalance).",
+      "terms": [
+        "ICD Ludhiana",
+        "Dhandari Kalan",
+        "Sahnewal"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "ICD Jaipur (Kanakpura), Jodhpur (Bhagat ki Kothi), Bhilwara – handicraft/stone exports.",
+      "terms": [
+        "ICD Jaipur",
+        "Kanakpura"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "ICD Pithampur/Indore, Mandideep (Bhopal).",
+      "terms": [
+        "Pithampur",
+        "Mandideep"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "ICD Sanathnagar/Hyderabad dry ports; pharma exports via Chennai/Krishnapatnam/Vizag.",
+      "terms": [
+        "ICD Hyderabad"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CG",
+      "detail": "ICD Raipur/Naya Raipur – steel and rice exports via Vizag.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "ICD Amingaon (Guwahati); Pandu IWT terminal on NW-2; Indo-Bangladesh protocol route barge freight.",
+      "terms": [
+        "Amingaon",
+        "Pandu",
+        "NW-2"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Kalughat IWT terminal (NW-1); ICD Patna/Bihta – verify operations.",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Sahibganj multimodal terminal on NW-1; ICD Jamshedpur.",
+      "terms": [
+        "Sahibganj"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AN",
+      "detail": "Coastal shipping from Chennai/Kolkata/Vizag to Port Blair; Shipping Corporation/Directorate of Shipping Services; essential goods freight concessions (verify).",
+      "terms": [
+        "Port Blair"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.LD",
+      "detail": "Supplies by sea from Kochi/Beypore/Mangalore; barge and ship freight per tonne.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PY",
+      "detail": "Karaikal port (bulk) – coal/cement; Puducherry small port.",
+      "terms": [
+        "Karaikal"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "ICD near Rudrapur/Kashipur (private) – verify.",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HP",
+      "detail": "No port/ICD of note (Baddi pharma exports via ICD Ludhiana/Garhi Harsaru).",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "No sea access; cargo via Punjab/Delhi ICDs; Ladakh/JK special carrier tariffs inland.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DH",
+      "detail": "Silvassa/Daman exporters via JNPT/Hazira – short road haul.",
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "samudri bhada / jahaz bhada",
+      "lang": "hi_latn",
+      "means": "chg.ocean_shipping_freight_forwarding.ocean_freight_fcl"
+    },
+    {
+      "term": "dabba",
+      "lang": "hi_latn",
+      "means": "fld.ocean_shipping_freight_forwarding.container_no",
+      "note": "slang for container"
+    },
+    {
+      "term": "detention / damrej",
+      "lang": "hi_latn",
+      "means": "chg.ocean_shipping_freight_forwarding.line_detention",
+      "note": "Indian trade often says 'demurrage' for line detention – resolve by issuer (line = detention, CFS/port = demurrage)"
+    },
+    {
+      "term": "ground rent",
+      "lang": "en",
+      "means": "chg.ocean_shipping_freight_forwarding.cfs_ground_rent"
+    },
+    {
+      "term": "CHA kharcha",
+      "lang": "hi_latn",
+      "means": "chg.ocean_shipping_freight_forwarding.cha_agency_fee"
+    },
+    {
+      "term": "DO kharcha",
+      "lang": "hi_latn",
+      "means": "chg.ocean_shipping_freight_forwarding.do_fee"
+    },
+    {
+      "term": "all-in",
+      "lang": "en",
+      "means": "chg.ocean_shipping_freight_forwarding.ocean_freight_fcl",
+      "note": "rate bundling surcharges – needs split"
+    },
+    {
+      "term": "C&F / CNF",
+      "lang": "en",
+      "means": "fld.ocean_shipping_freight_forwarding.incoterm",
+      "note": "= CFR"
+    },
+    {
+      "term": "PAOB",
+      "lang": "en",
+      "means": "chg.ocean_shipping_freight_forwarding.pure_agent_reimbursement",
+      "note": "paid on account of buyer"
+    },
+    {
+      "term": "telex",
+      "lang": "en",
+      "means": "chg.ocean_shipping_freight_forwarding.telex_release"
+    },
+    {
+      "term": "rebate / negative freight",
+      "lang": "en",
+      "means": "chg.ocean_shipping_freight_forwarding.ocean_freight_lcl",
+      "note": "LCL export rate below zero to forwarder"
+    },
+    {
+      "term": "kappal kattanam",
+      "lang": "ta_latn",
+      "means": "chg.ocean_shipping_freight_forwarding.ocean_freight_fcl"
+    },
+    {
+      "term": "jahaj bhara",
+      "lang": "bn_latn",
+      "means": "chg.ocean_shipping_freight_forwarding.ocean_freight_fcl"
+    },
+    {
+      "term": "speed money",
+      "lang": "en",
+      "means": "chg.ocean_shipping_freight_forwarding.pure_agent_reimbursement",
+      "note": "Informal payment – NOT a reimbursement; exclude and flag"
+    },
+    {
+      "term": "DPD",
+      "lang": "en",
+      "means": "chg.ocean_shipping_freight_forwarding.port_charges",
+      "note": "Direct port delivery – bypass CFS"
+    },
+    {
+      "term": "Mathadi",
+      "lang": "mr_latn",
+      "means": "chg.ocean_shipping_freight_forwarding.cfs_handling",
+      "note": "union labour at CFS in Maharashtra"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "B/L No",
+      "MBL / HBL",
+      "container no matching ISO 6346",
+      "vessel / voyage",
+      "POL / POD",
+      "ocean freight + BAF/THC",
+      "ROE",
+      "DO charges",
+      "detention days with free days",
+      "IGM / line no",
+      "SAC 996521 / 996719 / 996712",
+      "W/M"
+    ],
+    "medium": [
+      "CFS",
+      "ground rent",
+      "seal",
+      "VGM",
+      "ISPS",
+      "LCL",
+      "FCL",
+      "20GP / 40HC",
+      "telex release",
+      "shipping bill no / bill of entry no"
+    ],
+    "weak": [
+      "USD",
+      "freight",
+      "port",
+      "handling"
+    ],
+    "hsn_prefixes": [
+      "9965",
+      "996521",
+      "996522",
+      "996602",
+      "9967",
+      "996711",
+      "996712",
+      "996713",
+      "996719",
+      "996729",
+      "996751"
+    ],
+    "units": [
+      "unit.container_20",
+      "unit.container_40",
+      "unit.teu",
+      "unit.cubic_metre",
+      "unit.metric_ton",
+      "unit.kilogram",
+      "unit.day"
+    ],
+    "regex": {
+      "container_iso6346": "\\b[A-Z]{3}[UJZ]\\s?\\d{6}\\s?\\d\\b",
+      "container_check_digit": "values: 0-9 = face; A=10,B=12,C=13,D=14,E=15,F=16,G=17,H=18,I=19,J=20,K=21,L=23,M=24,N=25,O=26,P=27,Q=28,R=29,S=30,T=31,U=32,V=34,W=35,X=36,Y=37,Z=38; check = (Σ_{i=0..9} v_i × 2^i) mod 11, 10→0",
+      "mbl_scac": "\\b(MAEU|MSCU|MEDU|CMDU|HLCU|ONEY|COSU|EGLV|OOLU|YMLU|ZIMU|HDMU|SUDU|APLU|WHLC|KMTC|SMLM)[A-Z0-9]{6,12}\\b",
+      "bl_generic": "(?i)\\b(?:M|H|O)?B/?L\\s*(?:no\\.?|#|number)?\\s*[:\\-]?\\s*([A-Z0-9/\\-]{6,20})",
+      "shipping_bill_or_be": "(?i)\\b(?:S\\.?B\\.?|shipping\\s*bill|B\\.?E\\.?|bill\\s*of\\s*entry)\\s*(?:no\\.?)?\\s*[:\\-]?\\s*(\\d{7})\\b",
+      "indian_port_code": "\\bIN[A-Z]{3}[1-6]\\b",
+      "unlocode": "\\b[A-Z]{2}[A-Z2-9]{3}\\b",
+      "igm_line": "(?i)IGM\\s*(?:no\\.?)?\\s*\\d{5,7}.*?line\\s*(?:no\\.?)?\\s*\\d+",
+      "container_type": "\\b(20|40|45)\\s?(GP|DV|HC|HQ|RF|RH|FR|OT|TK)\\b|\\b(22G1|42G1|45G1|22R1|45R1|22U1|42U1|22P1|42P1|22T1)\\b"
+    },
+    "negative": [
+      "MAWB",
+      "HAWB",
+      "IATA",
+      "per kg chargeable weight",
+      "lorry receipt",
+      "railway receipt",
+      "docket"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.container_check_digit",
+      "check": "container_no passes ISO 6346 check digit",
+      "severity": "error"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.lcl_wm",
+      "check": "wm = max(1, max(cbm, kg/1000)); freight = wm × rate (± 0.01 FC)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.fcl_freight",
+      "check": "freight_fc = Σ containers(type) × rate(type)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.caf_pct",
+      "check": "CAF = freight × caf_pct/100",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.inr_conversion",
+      "check": "amount_inr = amount_fc × ROE (± ₹1 per line)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.roe_deviation",
+      "check": "ROE within +1.5% of CBIC customs rate (goods) / RBI reference (services) for invoice date",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.detention_arith",
+      "check": "detention = Σ_slab (days_in_slab × rate) × containers; days = empty_return − gate_out (+1 if inclusive) − free_days ≥ 0",
+      "severity": "error"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.gst_split",
+      "check": "Freight & freight surcharges at 5%; THC/DO/BL/CFS/agency at 18%; reimbursements 0% and outside taxable value",
+      "severity": "error"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.pos_export_freight",
+      "check": "Export transport between Indian parties → IGST regardless of states",
+      "severity": "error"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.pure_agent_proof",
+      "check": "Every reimbursement line has third-party invoice ref in client's name",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.vgm_vs_max_gross",
+      "check": "VGM ≤ container max gross (e.g. 20GP ~30,480 kg, 40HC ~30,480–32,500 kg)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.bl_matches_containers",
+      "check": "Containers on invoice ⊆ containers on BL; types consistent",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.tds_foreign_line_nil",
+      "check": "No TDS deducted on freight paid to foreign line; TDS on resident forwarder services only on taxable value excl. GST",
+      "severity": "info"
+    },
+    {
+      "id": "rule.ocean_shipping_freight_forwarding.ihc_rate",
+      "check": "IHC GST rate consistent with supplier's declared treatment (5% vs 18%) across invoices",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Export FCL – Mumbai forwarder (principal) to Ludhiana exporter, 2×40HC Nhava Sheva → Hamburg, CIF",
+      "scale": "scale.medium",
+      "state": "state.MH",
+      "header": {
+        "invoice_no": "MUM/EXP/26-27/1182",
+        "date": "2026-12-04",
+        "supplier_state": "MH",
+        "recipient": "Ludhiana hosiery exporter (GSTIN 03…)",
+        "bl_no": "NVO/NSA/HAM/2612/045 (HBL); MBL HLCU…",
+        "pol": "INNSA",
+        "pod": "DEHAM",
+        "incoterm": "CIF",
+        "freight_terms": "prepaid",
+        "roe": 84.5,
+        "customs_export_rate_reference": 83.95,
+        "containers": "HLXU1234561, HLXU7654324 (40HC)"
+      },
+      "lines": [
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.ocean_freight_fcl",
+          "qty": 2,
+          "rate_fc": "USD 1,450",
+          "amount_fc": 2900,
+          "amount_inr": 245050,
+          "gst_pct": 5
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.baf",
+          "qty": 2,
+          "rate_fc": "USD 150",
+          "amount_fc": 300,
+          "amount_inr": 25350,
+          "gst_pct": 5
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.ets_surcharge",
+          "qty": 2,
+          "rate_fc": "USD 45",
+          "amount_fc": 90,
+          "amount_inr": 7605,
+          "gst_pct": 5
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.thc_origin",
+          "qty": 2,
+          "rate": 16500,
+          "amount_inr": 33000,
+          "gst_pct": 18
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.bl_fee",
+          "amount_inr": 4500,
+          "gst_pct": 18
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.seal_fee",
+          "qty": 2,
+          "rate": 600,
+          "amount_inr": 1200,
+          "gst_pct": 18
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.vgm_charge",
+          "qty": 2,
+          "rate": 300,
+          "amount_inr": 600,
+          "gst_pct": 18
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.forwarder_handling",
+          "amount_inr": 2500,
+          "gst_pct": 18
+        }
+      ],
+      "totals": {
+        "freight_group_usd": 3290,
+        "freight_group_inr": 278005,
+        "igst_5": 13900.25,
+        "services_group_inr": 41800,
+        "igst_18": 7524,
+        "round_off": -0.25,
+        "invoice_total": 341229,
+        "tds_194c_2pct_by_exporter": 6396,
+        "net_receivable": 334833
+      },
+      "notes": "Export transport between Indian parties → POS destination outside India → IGST on freight even though THC is a domestic supporting service (POS = recipient PB ≠ MH → IGST anyway). At customs rate 83.95 the freight group would be ₹2,76,195.50 – ROE uplift ₹1,809.50 (0.65%, within tolerance). IHC from ICD Ludhiana billed separately by CTO (see rail vertical)."
+    },
+    {
+      "title": "Import LCL – Chennai NVOCC destination invoice to small importer, 3.2 CBM / 850 kg ex Shenzhen, FOB (freight collect)",
+      "scale": "scale.small",
+      "state": "state.TN",
+      "header": {
+        "invoice_no": "MAA/IMP/1906",
+        "date": "2026-11-21",
+        "hbl_no": "CNSZX/MAA/26/0912",
+        "igm_line": "IGM 2345678 line 41 sub-line 3",
+        "recipient": "Chennai hardware importer (GSTIN 33…)",
+        "roe": 85.1,
+        "wm": 3.2
+      },
+      "lines": [
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.ocean_freight_lcl",
+          "desc": "USD 35/W/M × 3.2 W/M (freight collect)",
+          "amount_fc": 112,
+          "amount_inr": 9531.2,
+          "gst": "not charged – import freight (verify current position)"
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.do_fee",
+          "amount_inr": 3500,
+          "gst_pct": 18
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.thc_destination",
+          "desc": "₹750/W/M × 3.2",
+          "amount_inr": 2400,
+          "gst_pct": 18
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.bl_fee",
+          "desc": "Import documentation",
+          "amount_inr": 1500,
+          "gst_pct": 18
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.pure_agent_reimbursement",
+          "desc": "CFS charges at actuals – CFS invoice in importer's name",
+          "amount_inr": 6840
+        }
+      ],
+      "totals": {
+        "taxable_18": 7400,
+        "cgst_9": 666,
+        "sgst_9": 666,
+        "non_taxed_freight": 9531.2,
+        "reimbursement": 6840,
+        "round_off": -0.2,
+        "invoice_total": 25103
+      },
+      "notes": "Intra-state (TN supplier, TN registered recipient) → CGST+SGST on services. Freight-collect GST treatment flagged for verification. LCL W/M = max(3.2 CBM, 0.85 t) = 3.2."
+    },
+    {
+      "title": "CHA bill – Mundra clearance of PVC resin for Ahmedabad importer (agency + reimbursements)",
+      "scale": "scale.micro",
+      "state": "state.GJ",
+      "header": {
+        "invoice_no": "CHA/26-27/0377",
+        "date": "2026-12-09",
+        "be_no": "1234567 dt 2026-12-06, INMUN1",
+        "cha_licence": "CB licence (Kandla)",
+        "recipient": "Ahmedabad PVC pipe maker (GSTIN 24…)"
+      },
+      "lines": [
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.cha_agency_fee",
+          "amount_inr": 3500,
+          "gst_pct": 18
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.edi_filing",
+          "amount_inr": 750,
+          "gst_pct": 18
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.duty_facilitation_fee",
+          "amount_inr": 500,
+          "gst_pct": 18
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.duty_reimbursement",
+          "desc": "BCD+SWS+IGST per ICEGATE challan",
+          "amount_inr": 482560
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.pure_agent_reimbursement",
+          "desc": "CFS invoice (importer's name)",
+          "amount_inr": 18420
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.pure_agent_reimbursement",
+          "desc": "Line DO & THC invoice (importer's name, incl. line's GST)",
+          "amount_inr": 9440
+        }
+      ],
+      "totals": {
+        "taxable_18": 4750,
+        "cgst_9": 427.5,
+        "sgst_9": 427.5,
+        "reimbursements": 510420,
+        "invoice_total": 516025,
+        "tds_194c_2pct_on_fees": 95,
+        "net_payable": 515930
+      },
+      "notes": "Only ₹4,750 is the CHA's supply; IGST on imports in the duty challan is the importer's ITC (via BE), not via this invoice. Whether TDS applies on reimbursements – verify (common practice: TDS only on fee when bills support reimbursements)."
+    },
+    {
+      "title": "Sub-agent kacha bill – Tuticorin coir pith exporter, 1×40HC (unregistered)",
+      "scale": "scale.nano",
+      "state": "state.TN",
+      "header": {
+        "document": "handwritten bill on letterhead, no GSTIN",
+        "exporter": "small coir pith unit, Pollachi",
+        "container": "1×40HC",
+        "port": "VOC Tuticorin (INTUT1)"
+      },
+      "lines": [
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.pure_agent_reimbursement",
+          "desc": "Line charges (THC+BL+seal) – receipts attached",
+          "amount_inr": 21960
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.cfs_handling",
+          "desc": "CFS stuffing & handling – receipt attached",
+          "amount_inr": 7800
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.fumigation",
+          "desc": "Fumigation (vendor receipt)",
+          "amount_inr": 2200
+        },
+        {
+          "charge": "chg.hamali_labour",
+          "desc": "Labour / coolie",
+          "amount_inr": 1500
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.forwarder_handling",
+          "desc": "Our service charges",
+          "amount_inr": 3000
+        }
+      ],
+      "totals": {
+        "total": 36460,
+        "gst": 0,
+        "payment": "bank transfer / cash"
+      },
+      "notes": "Unregistered (turnover < ₹20 L) so no GST on service charge; line/CFS receipts themselves carry the providers' 18% GST in the exporter's name (exporter can claim ITC only if invoices are in its name/GSTIN). Sub-agent's own diary shows '₹1,000 office' (informal) – not billed and not to be normalised."
+    },
+    {
+      "title": "Line detention invoice – import 1×20GP via ICD Tughlakabad, 23 days used vs 14 free",
+      "scale": "scale.large",
+      "state": "state.DL",
+      "header": {
+        "invoice_no": "DET/DEL/26/55821",
+        "supplier": "line agent (GSTIN 27…, MH)",
+        "recipient": "Delhi importer (GSTIN 07…)",
+        "container": "MSKU1234565 (20GP)",
+        "free_days": 14,
+        "days_used": 23,
+        "roe": 85.3
+      },
+      "lines": [
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.line_detention",
+          "slab": "days 15–21",
+          "qty_days": 7,
+          "rate_fc": "USD 20",
+          "amount_fc": 140
+        },
+        {
+          "charge": "chg.ocean_shipping_freight_forwarding.line_detention",
+          "slab": "days 22+",
+          "qty_days": 2,
+          "rate_fc": "USD 40",
+          "amount_fc": 80
+        }
+      ],
+      "totals": {
+        "amount_fc": 220,
+        "taxable_inr": 18766,
+        "igst_18": 3377.88,
+        "round_off": 0.12,
+        "invoice_total": 22144
+      },
+      "notes": "Inter-state (MH → DL recipient) → IGST. ICD ground rent is billed separately by the ICD operator (rail vertical). Container deposit of ₹20,000 adjusted on settlement."
+    }
+  ],
+  "edge_cases": [
+    "All-in freight quotes that include THC/BL fee must be split: THC/doc 18%, freight 5%.",
+    "Import CIF shipment: importer receives no freight invoice; destination charges only (18%). No RCM on ocean freight after Mohit Minerals and omission of the entry (verify).",
+    "FOB import with freight collect billed by an Indian NVOCC: GST on the freight component is unsettled – check current CBIC position (verify) before charging/claiming.",
+    "Export freight billed by Indian forwarder to Indian exporter: POS = destination outside India → IGST even if both in same state.",
+    "Forwarder billing a foreign agent for Indian origin services: may qualify as export of service if POS outside India (sec 13(9) omitted from 1 Oct 2023 → POS = recipient location – verify) and payment in convertible foreign exchange.",
+    "Detention vs demurrage naming: Indian importers often call line detention 'demurrage'; classify by issuer (line/NVOCC vs port/CFS) and by what is stored (container vs cargo).",
+    "Line ROE higher than customs/RBI rate: taxable value per rule 34 for services; disputes over ROE mark-ups are commercial – flag deviation > 1.5%.",
+    "CHA reimbursement lines with vendor invoices in the CHA's own name fail rule 33 → must be included in taxable value at the vendor service's rate.",
+    "Container deposit forfeited against detention becomes consideration → invoice detention with GST.",
+    "LCL minimum 1 W/M: 0.4 CBM, 150 kg shipment charged as 1 W/M.",
+    "Negative LCL freight (rebate) from co-loader to forwarder – appears as credit; GST on rebate via credit note.",
+    "High-seas sale before BE: line DO endorsed to buyer; freight already in CIF; BL endorsements; no GST on the high-seas sale itself.",
+    "Shipping line invoice issued by agent on behalf of foreign principal – GSTIN of agent; the agent may be intermediary for its commission.",
+    "Coastal movement of export cargo to transhipment hub (e.g. Mundra→Colombo is foreign; Mundra→Vizhinjam is coastal) – rate & POS differ.",
+    "Free-days counting conventions (calendar vs working days, gate-out day counted or not) produce ±1-day detention differences."
+  ],
+  "related_verticals": [
+    "vert.import_export_trade",
+    "vert.road_transport_gta",
+    "vert.rail_freight_multimodal",
+    "vert.air_freight_cargo",
+    "vert.warehousing_cold_storage_3pl",
+    "vert.courier_express_parcel"
+  ],
+  "sources_to_verify": [
+    "CBIC Notification 11/2017-CTR as amended (transport of goods by vessel 5%; GST 2.0 changes Sep 2025)",
+    "CBIC Notification 12/2017-CTR & 9/2017-IT(R) – lapse of export freight exemption after 30 Sep 2022; goods exempt when transported by vessel within India",
+    "Union of India v Mohit Minerals (SC, 19 May 2022) and subsequent omission of import ocean-freight RCM entry (date/notification to verify)",
+    "IGST Act sec 12(8) proviso and sec 13(9) omission (Finance Act 2023, effective 1 Oct 2023 – verify)",
+    "Rule 33 (pure agent) and Rule 34 (exchange rate) CGST Rules",
+    "Customs Brokers Licensing Regulations 2018; Sea Cargo Manifest and Transhipment Regulations 2018",
+    "DG Shipping VGM guidelines (SOLAS, 2016); DG Shipping / Ministry advisories on shipping line charges transparency (verify)",
+    "CBIC fortnightly customs exchange rate notifications",
+    "Income-tax: s.172 and CBDT Circular 723/1995 (1961 Act); Income-tax Act 2025 equivalents and s.393 table (verify)",
+    "CBIC circular on liquidated damages/compensation (2024) – detention characterisation",
+    "Major Port Authorities Act 2021 – port scale of rates (replaced TAMP)"
+  ]
+}

@@ -1,0 +1,3266 @@
+{
+  "id": "vert.government_supply_b2g",
+  "name": "Government & PSU supply overlay (B2G: tenders, GeM, works, Railways, Defence, local bodies)",
+  "sector": "mixed",
+  "summary": "Overlay applied on top of any goods/services vertical when the buyer is a government department, PSU, local body or govt agency. Adds tender economics (EMD 2-5%, PBG 3-10%, security deposit/retention, tender fee, MSE EMD exemption and purchase preference), GeM specifics (contract number, PRC/CRAC, transaction charges above ₹10 L — verify), inspection (consignee/RITES/RDSO/DGQA) and receipt documents (R-note, CRV, GRN), price-variation formulae, and deductions at payment: GST TDS 2% (sec 51, contract > ₹2.5 L, on taxable value excl. GST), income-tax TDS 194C/194J (→ s.393 Income-tax Act 2025), BOCW cess 1%, royalty, LD (0.5%/week, cap 10% — verify), risk-purchase recovery, mobilisation-advance recovery, then payment via PFMS/IFMS/IREPS/CDA. Pure services to govt/local bodies for 243G/243W functions are exempt (Notification 12/2017-CT(R) entry 3). From a village stationery shop supplying a gram panchayat to listed EPC companies on CPWD/NHAI contracts.",
+  "subsegments": [
+    {
+      "id": "vert.government_supply_b2g.gem_goods",
+      "name": "GeM goods supply",
+      "notes": "Direct purchase (≤ ₹50k — verify), L1 purchase, bid/RA.",
+      "billing_specifics": [
+        "Invoice generated/uploaded on GeM against GeM contract no.",
+        "PRC on receipt, CRAC within 10 days (verify)",
+        "Payment within 10 days of CRAC (GeM GTC — verify)",
+        "Transaction charges above ₹10 L",
+        "ePBG if specified"
+      ]
+    },
+    {
+      "id": "vert.government_supply_b2g.gem_services",
+      "name": "GeM services (manpower, cab hiring, AMC, cleaning)",
+      "notes": "",
+      "billing_specifics": [
+        "Monthly invoices per SLA",
+        "Minimum wage compliance, PF/ESI challans as annexure",
+        "GST TDS + 194C",
+        "Exempt if pure service for 243G/243W function to govt"
+      ]
+    },
+    {
+      "id": "vert.government_supply_b2g.tender_supply_order",
+      "name": "Tender supply orders (CPPP / state e-procurement)",
+      "notes": "",
+      "billing_specifics": [
+        "Supply order with DP and LD clause",
+        "Pre-dispatch inspection & IC",
+        "Bill in triplicate with consignee receipt",
+        "95% on receipt + 5% after acceptance (varies)"
+      ]
+    },
+    {
+      "id": "vert.government_supply_b2g.works_contracts",
+      "name": "Works contracts (CPWD, State PWD, NHAI, municipalities, irrigation)",
+      "notes": "",
+      "billing_specifics": [
+        "RA bills from measurement book",
+        "Tender premium %",
+        "Deductions: SD, IT TDS, GST TDS, BOCW cess, royalty, MA recovery",
+        "Price variation (10CC)",
+        "Final bill & DLP release"
+      ]
+    },
+    {
+      "id": "vert.government_supply_b2g.railways_ireps",
+      "name": "Railways supplies & works (IREPS)",
+      "notes": "",
+      "billing_specifics": [
+        "IREPS e-tender & reverse auction",
+        "RDSO/RITES inspection; IC mandatory for payment",
+        "R-note (receipt note) from consignee",
+        "e-bill submission; IPAS payment"
+      ]
+    },
+    {
+      "id": "vert.government_supply_b2g.defence_csd",
+      "name": "Defence procurement & CSD supplies",
+      "notes": "",
+      "billing_specifics": [
+        "DGQA/CQA inspection",
+        "CRV (certified receipt voucher)",
+        "Bills to CDA/PCDA",
+        "CSD price list & URC supplies",
+        "E-way bill exemption for defence formation movement (verify)"
+      ]
+    },
+    {
+      "id": "vert.government_supply_b2g.psu_procurement",
+      "name": "PSU / CPSE procurement",
+      "notes": "Own portals (SRM), GeM, TReDS.",
+      "billing_specifics": [
+        "e-invoice mandatory B2B",
+        "194Q TDS by PSU buyers",
+        "TReDS for MSE invoices",
+        "GST TDS only if PSU notified (govt-owned ≥ 51%) — verify"
+      ]
+    },
+    {
+      "id": "vert.government_supply_b2g.local_bodies",
+      "name": "Local bodies (municipalities, panchayats, zilla parishads)",
+      "notes": "",
+      "billing_specifics": [
+        "Small purchases via quotations",
+        "Revenue stamp on receipt",
+        "Pure services exempt (243G/243W)",
+        "Payments via state treasury/PFMS (15th FC grants)"
+      ]
+    },
+    {
+      "id": "vert.government_supply_b2g.pds_ration",
+      "name": "PDS / ration supply chain",
+      "notes": "FPS dealers, transport/handling contractors, millers.",
+      "billing_specifics": [
+        "Commission per quintal",
+        "Custom milling charges",
+        "Exempt pure services to govt (verify)"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.govt_supplier",
+    "role.institutional_supplier",
+    "role.contractor",
+    "role.sub_contractor",
+    "role.manufacturer",
+    "role.dealer",
+    "role.service_provider"
+  ],
+  "typical_channels": [
+    "chan.b2g_tender",
+    "chan.gem_portal",
+    "chan.csd_canteen",
+    "chan.institutional",
+    "chan.b2b_credit"
+  ],
+  "hsn_sac": [
+    {
+      "code": "995411",
+      "description": "Construction services of buildings / works contract (govt)",
+      "gst_rate_pct": 18,
+      "notes": "Concessional govt works rates pre-GST 2.0 (12%/5%) — verify current",
+      "confidence": "verify"
+    },
+    {
+      "code": "995421",
+      "description": "Roads, highways, bridges (general construction)",
+      "gst_rate_pct": 18,
+      "notes": "verify concessional entries",
+      "confidence": "verify"
+    },
+    {
+      "code": "9994",
+      "description": "Sewage & waste collection, sanitation (to municipality)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt as pure service for 243W function",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998346",
+      "description": "Technical testing & inspection (RITES/TPI)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "998599",
+      "description": "Other support services (GeM transaction charges, e-procurement fees)",
+      "gst_rate_pct": 18,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "any",
+      "description": "Underlying goods/services HSN of the supplying vertical",
+      "gst_rate_pct": 18,
+      "notes": "Rate follows the item",
+      "confidence": "common_practice"
+    }
+  ],
+  "billing_models": [
+    "bm.contract_rate",
+    "bm.milestone",
+    "bm.running_account",
+    "bm.per_piece",
+    "bm.subscription",
+    "bm.cost_plus"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.government_supply_b2g.buyer_org",
+      "name": "Buying organisation / department",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "ministry",
+          "department",
+          "PSU",
+          "office",
+          "indenter"
+        ]
+      },
+      "examples": [
+        "CPWD Division 4",
+        "Western Railway",
+        "Zilla Parishad Pune",
+        "Gram Panchayat Kherdi"
+      ]
+    },
+    {
+      "id": "fld.government_supply_b2g.buyer_gstin_tds",
+      "name": "Buyer GSTIN (TDS deductor registration)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "TDS GSTIN",
+          "deductor GSTIN"
+        ]
+      },
+      "validation": "15-char; govt deductors register under gstreg.tds_deductor; PSU with regular GSTIN"
+    },
+    {
+      "id": "fld.government_supply_b2g.tender_no",
+      "name": "Tender / bid / RFP number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tender no",
+          "NIT no",
+          "bid no",
+          "RFP no",
+          "tender ID"
+        ]
+      },
+      "examples": [
+        "GEM/2026/B/6123456",
+        "2026_PWD_123456_1",
+        "IREPS tender 04261234"
+      ]
+    },
+    {
+      "id": "fld.government_supply_b2g.contract_no",
+      "name": "Contract / supply order / work order no.",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "contract no",
+          "supply order",
+          "SO no",
+          "work order",
+          "PO no",
+          "GeM contract no"
+        ]
+      },
+      "examples": [
+        "GEMC-511687712345678",
+        "WO/EE/PWD/2026/88"
+      ]
+    },
+    {
+      "id": "fld.government_supply_b2g.contract_date",
+      "name": "Contract / order date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SO date",
+          "WO date",
+          "order date"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.contract_value_excl_gst",
+      "name": "Contract value excluding GST",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "contract value",
+          "order value",
+          "PAC"
+        ]
+      },
+      "validation": "GST TDS applies if > ₹2,50,000 (excluding GST)"
+    },
+    {
+      "id": "fld.government_supply_b2g.delivery_period",
+      "name": "Delivery / completion period",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DP",
+          "delivery period",
+          "completion period",
+          "stipulated date"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.extended_dp",
+      "name": "Extended DP (with/without LD)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "extension",
+          "EOT",
+          "DP extension"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.consignee",
+      "name": "Consignee / receiving officer",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "consignee",
+          "receiving officer",
+          "stores",
+          "ship to"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.ddo_pao_code",
+      "name": "DDO / PAO / paying authority code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DDO code",
+          "PAO",
+          "paying authority",
+          "CDA",
+          "treasury code"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.pfms_beneficiary_id",
+      "name": "PFMS / IFMS vendor / beneficiary code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PFMS code",
+          "vendor code",
+          "beneficiary ID",
+          "IFMS vendor ID"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.udyam_no",
+      "name": "Udyam registration number (MSE)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Udyam",
+          "UAM",
+          "MSME no"
+        ]
+      },
+      "validation": "UDYAM-XX-00-0000000",
+      "examples": [
+        "UDYAM-MH-26-0012345"
+      ]
+    },
+    {
+      "id": "fld.government_supply_b2g.mse_category",
+      "name": "MSE / startup category",
+      "type": "enum",
+      "enum": [
+        "micro",
+        "small",
+        "medium",
+        "mse_sc_st",
+        "mse_women",
+        "dpiit_startup",
+        "none"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "MSE",
+          "category"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.inspection_authority",
+      "name": "Inspection authority",
+      "type": "enum",
+      "enum": [
+        "consignee",
+        "rites",
+        "rdso",
+        "dgqa",
+        "cqa",
+        "third_party",
+        "self_certification",
+        "pdi_buyer"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "inspection by",
+          "IA"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.budget_head",
+      "name": "Budget head / sanction no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "head of account",
+          "sanction no",
+          "budget head"
+        ]
+      }
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.government_supply_b2g.item_spec",
+      "name": "Item description with specification",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "description",
+          "specification",
+          "item",
+          "nomenclature",
+          "PL no"
+        ]
+      },
+      "examples": [
+        "Office chair high-back as per GeM catalogue",
+        "LED luminaire 36W IS 10322",
+        "Brake block RDSO spec"
+      ]
+    },
+    {
+      "id": "fld.government_supply_b2g.pl_catalogue_no",
+      "name": "PL no. / GeM catalogue / item code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PL no",
+          "catalogue no",
+          "item code",
+          "NSN"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.hsn_sac",
+      "name": "HSN / SAC",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "SAC"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.qty_ordered",
+      "name": "Quantity ordered",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty ordered",
+          "order qty"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.qty_supplied",
+      "name": "Quantity supplied",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "qty supplied",
+          "dispatched"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.qty_accepted",
+      "name": "Quantity accepted",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "accepted",
+          "qty accepted"
+        ]
+      },
+      "validation": "accepted ≤ supplied; payment only on accepted"
+    },
+    {
+      "id": "fld.government_supply_b2g.qty_rejected",
+      "name": "Quantity rejected",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rejected",
+          "qty rejected"
+        ]
+      },
+      "validation": "supplied = accepted + rejected"
+    },
+    {
+      "id": "fld.government_supply_b2g.unit_price",
+      "name": "Unit price (FOR destination)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "unit rate",
+          "rate",
+          "price FOR destination",
+          "contract rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.gst_rate",
+      "name": "GST rate %",
+      "type": "percent",
+      "enum": [
+        "0",
+        "5",
+        "18",
+        "40"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.delivery_date_actual",
+      "name": "Actual delivery date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "delivered on",
+          "receipt date"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.delay_weeks",
+      "name": "Delay (weeks or part)",
+      "type": "quantity",
+      "unit": "unit.week",
+      "required": false,
+      "aliases": {
+        "en": [
+          "delay",
+          "weeks late"
+        ]
+      },
+      "validation": "LD computed per week or part thereof"
+    },
+    {
+      "id": "fld.government_supply_b2g.ld_rate_pct",
+      "name": "LD rate % per week",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LD rate",
+          "liquidated damages %"
+        ]
+      },
+      "validation": "typically 0.5%/week, max 10% (verify contract)",
+      "examples": [
+        0.5
+      ]
+    },
+    {
+      "id": "fld.government_supply_b2g.inspection_cert_no",
+      "name": "Inspection certificate / IC no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IC no",
+          "inspection certificate",
+          "RITES IC",
+          "release note"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.prc_date",
+      "name": "Provisional receipt certificate date (GeM)",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PRC",
+          "provisional receipt"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.crac_no_date",
+      "name": "CRAC number & date (GeM)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CRAC",
+          "consignee receipt and acceptance certificate"
+        ]
+      },
+      "validation": "payment clock starts at CRAC"
+    },
+    {
+      "id": "fld.government_supply_b2g.receipt_note_no",
+      "name": "Receipt note / CRV / GRN / MRC",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "R note",
+          "Material receipt certificate"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.ra_bill_no",
+      "name": "RA bill no. (works)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RA bill",
+          "running account bill",
+          "running bill no",
+          "final bill"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.mb_no",
+      "name": "Measurement book no. / page",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MB no",
+          "measurement book"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.work_done_value",
+      "name": "Value of work done (cumulative / this bill)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "upto date value",
+          "since previous",
+          "this bill"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.pvc_index_base",
+      "name": "Price variation base index & date",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "base index",
+          "PVC base",
+          "IEEMA base",
+          "WPI base"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.pvc_index_current",
+      "name": "Price variation current index",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "current index",
+          "IEEMA current"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.bg_no_amount",
+      "name": "Bank guarantee no. / amount / validity",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "BG",
+          "PBG",
+          "ePBG",
+          "BG no"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.emd_amount",
+      "name": "EMD / bid security amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EMD",
+          "bid security",
+          "earnest money"
+        ]
+      }
+    },
+    {
+      "id": "fld.government_supply_b2g.line_amount",
+      "name": "Line amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "value"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.government_supply_b2g.supply_value",
+      "name": "Supply value (contract rate × accepted qty)",
+      "kind": "base_value",
+      "description": "Payable value for accepted quantity at contract (FOR destination) rate incl. freight/insurance unless separately priced.",
+      "aliases": {
+        "en": [
+          "supply value",
+          "contract value",
+          "bill value",
+          "order value"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "supply order",
+          "contract rate",
+          "for destination"
+        ],
+        "co_occurs_with": [
+          "fld.government_supply_b2g.contract_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "basis": "fld.government_supply_b2g.qty_accepted",
+        "formula": "qty_accepted * unit_price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "GST at the goods'/services' own rate; B2G is B2B if buyer has GSTIN (e-invoice if supplier AATO > ₹5 cr).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.tender_fee",
+      "name": "Tender / bid document fee & e-procurement processing fee",
+      "kind": "charge",
+      "description": "Non-refundable tender document cost and portal processing fee paid by bidder (MSEs often exempt).",
+      "aliases": {
+        "en": [
+          "tender fee",
+          "tender cost",
+          "document fee",
+          "processing fee",
+          "e-tender fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tender fee",
+          "tender cost",
+          "processing fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per NIT",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998599",
+        "itc": "available",
+        "notes": "Govt tender document fee: supply by govt to business → RCM by bidder? (services by govt to business entity under RCM) — portal service provider fee 18% forward. Verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.emd",
+      "name": "Earnest money deposit (EMD) / bid security",
+      "kind": "deposit",
+      "description": "2-5% of estimated value (GFR 2017 r.170), refunded to unsuccessful bidders; forfeited on withdrawal; exempt for Udyam MSEs & DPIIT startups; bid-security declaration allowed in many cases.",
+      "aliases": {
+        "en": [
+          "EMD",
+          "earnest money",
+          "bid security",
+          "bid security declaration"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "emd",
+          "earnest money",
+          "bid security"
+        ],
+        "co_occurs_with": [
+          "chg.deposit_refundable"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "basis": "fld.government_supply_b2g.emd_amount",
+        "formula": "estimated_value * emd_pct (2-5%)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Forfeited EMD: not consideration for supply (Circular 178/10/2022 — verify).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Deposits received (liability)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.performance_security",
+      "name": "Performance security / PBG / ePBG",
+      "kind": "deposit",
+      "description": "3-10% of contract value (GFR r.171) as BG/FDR/ePBG valid 60 days beyond warranty.",
+      "aliases": {
+        "en": [
+          "PBG",
+          "performance bank guarantee",
+          "performance security",
+          "ePBG",
+          "security deposit BG"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pbg",
+          "performance security",
+          "epbg",
+          "bank guarantee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "basis": "fld.government_supply_b2g.bg_no_amount",
+        "formula": "contract_value * pbg_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "BG commission charged by bank to supplier at 18% (supplier's cost).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Deposits received (liability)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.security_deposit_deduction",
+      "name": "Security deposit deducted from bills (works)",
+      "kind": "deduction",
+      "description": "Percentage deducted from each RA bill until a cap (e.g., 2.5% performance guarantee + SD per CPWD/State PWD; state rules differ).",
+      "aliases": {
+        "en": [
+          "security deposit",
+          "SD",
+          "retention",
+          "SD deduction"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "security deposit",
+          "s.d.",
+          "retention"
+        ],
+        "co_occurs_with": [
+          "chg.security_deposit_deduction",
+          "chg.retention_money"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "gross_bill * sd_pct until cumulative cap",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not a reduction in taxable value; GST on full bill.",
+        "confidence": "regional_practice"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.retention_release",
+      "name": "Retention / SD release after defect liability",
+      "kind": "payment",
+      "description": "Release of retained amounts after DLP/warranty against no-dues/NOC.",
+      "aliases": {
+        "en": [
+          "retention release",
+          "SD refund",
+          "release of security"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "release",
+          "sd refund"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "retained_total - recoveries",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Cash / Bank / Receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.gem_transaction_charge",
+      "name": "GeM transaction charges (seller)",
+      "kind": "charge",
+      "description": "Charged to seller on GeM orders: revised policy (2024) — nil up to ₹10 L; 0.30% of order value above ₹10 L capped at ₹3 L (verify current), plus 18% GST.",
+      "aliases": {
+        "en": [
+          "GeM transaction charge",
+          "GeM fee",
+          "transaction charges",
+          "GeM caution money"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gem transaction",
+          "transaction charge",
+          "gem fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.slab"
+        ],
+        "basis": "fld.government_supply_b2g.line_amount",
+        "formula": "if order_value > 10,00,000: min(order_value * 0.30%, 3,00,000) else 0; + 18% GST",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998599",
+        "itc": "available",
+        "notes": "Rates/thresholds — verify GeM incidence of transaction charges circular; caution money (seller registration) separate.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.gem_caution_money",
+      "name": "GeM caution money / vendor assessment fee",
+      "kind": "deposit",
+      "description": "Seller caution money (by turnover band) and OEM vendor assessment fee (QCI) — verify current amounts.",
+      "aliases": {
+        "en": [
+          "caution money",
+          "vendor assessment",
+          "VA fee",
+          "QCI fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "caution money",
+          "vendor assessment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per GeM schedule",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "VA fee to QCI-type agency taxable 18% (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Deposits received (liability)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.freight_insurance_for",
+      "name": "Freight & transit insurance to consignee (FOR destination)",
+      "kind": "charge",
+      "description": "Usually included in FOR destination price; separately priced in some contracts.",
+      "aliases": {
+        "en": [
+          "freight",
+          "transit insurance",
+          "FOR charges",
+          "delivery charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "freight",
+          "transit insurance",
+          "for destination"
+        ],
+        "co_occurs_with": [
+          "chg.freight_outward",
+          "chg.insurance_transit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "as quoted",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Composite with goods (principal supply rate).",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.installation_commissioning",
+      "name": "Installation, commissioning, training (IC&T)",
+      "kind": "charge",
+      "description": "Separate price line for IC&T and operator training.",
+      "aliases": {
+        "en": [
+          "installation",
+          "commissioning",
+          "IC&T",
+          "training",
+          "demonstration"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "installation",
+          "commissioning",
+          "training"
+        ],
+        "co_occurs_with": [
+          "chg.installation",
+          "chg.commissioning"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "as quoted",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Composite with goods or separate service at 18%.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.inspection_charges",
+      "name": "Pre-dispatch / third-party inspection charges (RITES, TPI)",
+      "kind": "charge",
+      "description": "Inspection fee payable by supplier or buyer (RITES call letters; % of value or per call).",
+      "aliases": {
+        "en": [
+          "inspection charges",
+          "RITES fee",
+          "TPI charges",
+          "inspection call"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "inspection",
+          "rites",
+          "tpi",
+          "call letter"
+        ],
+        "co_occurs_with": [
+          "chg.testing_inspection"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "value * insp_pct | per call",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998346",
+        "itc": "available",
+        "notes": "When borne by supplier: supplier's cost (ITC on RITES invoice). When recovered from bill by buyer: deduction.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.testing_charges",
+      "name": "Lab testing / sample testing charges",
+      "kind": "charge",
+      "description": "NABL lab tests, sample destructive tests (cost borne per contract).",
+      "aliases": {
+        "en": [
+          "testing charges",
+          "sample testing",
+          "lab test"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "testing",
+          "sample"
+        ],
+        "co_occurs_with": [
+          "chg.testing_inspection"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual lab invoice",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998346",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.price_variation",
+      "name": "Price variation / escalation (PVC, 10CC, IEEMA)",
+      "kind": "adjustment",
+      "description": "Formula-based variation: P1 = P0 × (a + b·M1/M0 + c·L1/L0) − P0 (IEEMA for electrical; WPI/CPI for works; CPWD 10CC).",
+      "aliases": {
+        "en": [
+          "price variation",
+          "PV",
+          "PVC",
+          "escalation",
+          "10CC",
+          "IEEMA"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "price variation",
+          "pvc",
+          "escalation",
+          "10cc",
+          "ieema"
+        ],
+        "co_occurs_with": [
+          "fld.government_supply_b2g.pvc_index_base"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "basis": "fld.government_supply_b2g.pvc_index_current",
+        "formula": "P0*(a + b*M1/M0 + c*L1/L0) - P0, capped (e.g., ±10-20%)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Upward PV via supplementary invoice/debit note; downward via credit note — both affect GST.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Adjustment / Round off",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.statutory_variation",
+      "name": "Statutory variation (tax / duty change)",
+      "kind": "adjustment",
+      "description": "Contract clause passing on changes in GST/duties after bid date (e.g., GST 2.0 rate cut must be passed on).",
+      "aliases": {
+        "en": [
+          "statutory variation",
+          "tax variation",
+          "change in law"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "statutory variation",
+          "change in gst",
+          "tax variation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "qty_after_change * (new_rate - old_rate) * taxable_unit_price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "itc": "available",
+        "notes": "GST 2.0 (22 Sep 2025) rate reductions passed on to govt buyers by revised invoices; anti-profiteering scrutiny (verify current framework).",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Adjustment / Round off",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.gst_tds_sec51",
+      "name": "GST TDS (sec 51) 2%",
+      "kind": "tax_withholding",
+      "description": "Govt depts, local authorities, govt agencies, notified PSUs/bodies deduct 2% (1% CGST + 1% SGST, or 2% IGST) of taxable value when total contract value > ₹2.5 L (excl. GST).",
+      "aliases": {
+        "en": [
+          "GST TDS",
+          "TDS u/s 51",
+          "TDS-CGST",
+          "TDS-SGST",
+          "TDS-IGST"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gst tds",
+          "tds cgst",
+          "tds sgst",
+          "tds igst",
+          "section 51"
+        ],
+        "co_occurs_with": [
+          "chg.gst_tds",
+          "tax.gst.tds_sec51"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable_value_this_payment * 2%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not deducted where location of supplier and place of supply are in a state other than recipient's registration state; not on exempt supplies; not on GST component. Credit visible in supplier's electronic cash ledger after accepting in GSTR-2X (verify form) — deductor files GSTR-7 by 10th.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes / TDS receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.it_tds_194c",
+      "name": "Income-tax TDS on contracts (194C → s.393)",
+      "kind": "tax_withholding",
+      "description": "1% individual/HUF, 2% others on works/service contracts (not on pure sale of goods).",
+      "aliases": {
+        "en": [
+          "TDS",
+          "194C",
+          "income tax TDS",
+          "IT deduction"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194c",
+          "tds",
+          "income tax"
+        ],
+        "co_occurs_with": [
+          "chg.tds_income_tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "value_excl_GST * 1%/2% (thresholds ₹30k single/₹1 L aggregate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194C; it_2025: 393(1) Table — contractor (verify sl. no.).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes / TDS receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.it_tds_194j",
+      "name": "Income-tax TDS on professional/technical services (194J → s.393)",
+      "kind": "tax_withholding",
+      "description": "10% professional; 2% technical services.",
+      "aliases": {
+        "en": [
+          "194J",
+          "TDS professional",
+          "technical services TDS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194j",
+          "professional",
+          "technical"
+        ],
+        "co_occurs_with": [
+          "chg.tds_income_tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "value_excl_GST * 10% | 2%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_2025: 393(1) Table (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes / TDS receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.it_tds_194q_psu",
+      "name": "TDS on purchase of goods by PSU (194Q → s.393)",
+      "kind": "tax_withholding",
+      "description": "PSU/company buyers with turnover > ₹10 cr deduct 0.1% on purchases from a seller exceeding ₹50 L in FY; central/state govt departments are excluded as 'buyer'.",
+      "aliases": {
+        "en": [
+          "194Q",
+          "TDS on purchase"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194q"
+        ],
+        "co_occurs_with": [
+          "chg.tds_income_tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "(cumulative purchase - 50,00,000) * 0.1%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_2025: 393 (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes / TDS receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.labour_welfare_cess",
+      "name": "Building & other construction workers' welfare cess (1%)",
+      "kind": "deduction",
+      "description": "1% of cost of construction deducted from works bills (BOCW Cess Act 1996).",
+      "aliases": {
+        "en": [
+          "labour cess",
+          "BOCW cess",
+          "welfare cess",
+          "construction cess"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "labour cess",
+          "bocw",
+          "welfare cess"
+        ],
+        "co_occurs_with": [
+          "tax.cess.bocw"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "gross_work_value * 1%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.royalty_recovery",
+      "name": "Royalty / seigniorage on minerals used in works",
+      "kind": "deduction",
+      "description": "Recovered from contractor bills for minor minerals (sand, aggregate) unless royalty paid receipts produced; plus DMF contribution.",
+      "aliases": {
+        "en": [
+          "royalty",
+          "seigniorage",
+          "mineral royalty",
+          "DMF"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "royalty",
+          "seigniorage",
+          "dmf"
+        ],
+        "co_occurs_with": [
+          "tax.mining.royalty",
+          "tax.mining.dmf"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.percent_of_base"
+        ],
+        "formula": "quantity_cum * state_royalty_rate (+ DMF %)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "GST on royalty (RCM) — post SC 2024 Mineral Area Development judgment, GST on royalty under RCM is contested (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.liquidated_damages",
+      "name": "Liquidated damages (LD) for delay",
+      "kind": "deduction",
+      "description": "Typically 0.5% of delayed portion per week or part, max 10% of contract value (verify contract).",
+      "aliases": {
+        "en": [
+          "LD",
+          "liquidated damages",
+          "penalty for delay",
+          "late delivery charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ld",
+          "liquidated damages",
+          "delay penalty"
+        ],
+        "co_occurs_with": [
+          "chg.liquidated_damages",
+          "fld.government_supply_b2g.ld_rate_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "basis": "fld.government_supply_b2g.delay_weeks",
+        "formula": "min(delayed_value * ld_rate * weeks, cap * contract_value)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Circular 178/10/2022-GST: LD as compensation for breach (not tolerating an act) not consideration → no GST; govt earlier charged 18% — verify specific contracts.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.risk_purchase_recovery",
+      "name": "Risk purchase / extra cost recovery",
+      "kind": "deduction",
+      "description": "Extra cost of procuring from another vendor at defaulter's risk, recovered from dues/BG.",
+      "aliases": {
+        "en": [
+          "risk purchase",
+          "RP recovery",
+          "extra expenditure",
+          "general damages"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "risk purchase",
+          "extra cost"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "(RP price - contract price) * qty + incidental",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Compensation — generally not consideration (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.rejection_shortage_deduction",
+      "name": "Rejection / shortage / quality deduction",
+      "kind": "deduction",
+      "description": "Rejected or short-received qty not paid; reduced price for accepted-with-deviation lots.",
+      "aliases": {
+        "en": [
+          "rejection",
+          "short receipt",
+          "price reduction",
+          "quality deduction"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rejected",
+          "short",
+          "price reduction"
+        ],
+        "co_occurs_with": [
+          "chg.shortage_deduction",
+          "chg.quality_deduction"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.percent_of_base"
+        ],
+        "formula": "rejected_qty * unit_price | lot_value * reduction_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Invoice should be revised (credit note) so GST reflects accepted value.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.mobilisation_advance",
+      "name": "Mobilisation / secured advance & recovery",
+      "kind": "advance",
+      "description": "Mobilisation advance (e.g., up to 10% at interest, against BG) and secured advance on materials at site (e.g., 75%), recovered from RA bills.",
+      "aliases": {
+        "en": [
+          "mobilisation advance",
+          "MA",
+          "secured advance",
+          "advance recovery",
+          "interest on MA"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mobilisation",
+          "mobilization",
+          "secured advance",
+          "advance recovery"
+        ],
+        "co_occurs_with": [
+          "chg.advance_adjusted"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "recovery = pct of each RA bill until advance + interest recovered",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "GST on advance for works contract at receipt (services); interest on MA recovered — exempt interest? (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Advance from customers (liability)",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.works_contract_value",
+      "name": "Works contract (govt) value",
+      "kind": "base_value",
+      "description": "Construction/repair works for govt, local bodies (roads, buildings, canals).",
+      "aliases": {
+        "en": [
+          "works contract",
+          "civil work",
+          "RA bill value",
+          "work done"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "work done",
+          "ra bill",
+          "works contract",
+          "measurement"
+        ],
+        "co_occurs_with": [
+          "fld.government_supply_b2g.mb_no",
+          "fld.government_supply_b2g.ra_bill_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.formula"
+        ],
+        "basis": "fld.government_supply_b2g.work_done_value",
+        "formula": "Σ BOQ qty_measured * BOQ rate (± tender premium %)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "995411",
+        "itc": "available",
+        "notes": "Concessional rates for specified govt works (12% pre-GST 2.0; earthwork-predominant 5%) — post 22 Sep 2025 rates verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.tender_premium_rebate",
+      "name": "Tender premium / rebate (% above/below estimate)",
+      "kind": "adjustment",
+      "description": "Contractor's quoted % above/below SOR estimate applied to work done.",
+      "aliases": {
+        "en": [
+          "tender premium",
+          "above estimate",
+          "below estimate",
+          "rebate %",
+          "at par"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "above",
+          "below",
+          "tender premium",
+          "at par"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "work_done_at_SOR * (1 ± premium%)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Adjustment / Round off",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.pure_service_exempt",
+      "name": "Pure services to govt/local body for 243G/243W functions (exempt)",
+      "kind": "base_value",
+      "description": "Pure services (no goods) to Central/State Govt, UT or local authority in relation to Panchayat (243G) or Municipality (243W) functions — e.g., sanitation, solid-waste, water supply O&M, PDS-related.",
+      "aliases": {
+        "en": [
+          "exempt service",
+          "Notification 12/2017 entry 3",
+          "243W",
+          "243G"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "243w",
+          "243g",
+          "entry 3",
+          "exempt"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "contract amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Notification 12/2017-CT(R) entry 3; entry 3A for composite supply with goods ≤ 25% of value. PSUs/govt companies are not 'government' for this exemption.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.pds_commission",
+      "name": "Fair price shop / PDS handling commission",
+      "kind": "base_value",
+      "description": "Commission/margin per quintal paid by state to FPS dealers / handling & transport contractors.",
+      "aliases": {
+        "en": [
+          "FPS commission",
+          "dealer margin",
+          "ration commission",
+          "handling charges"
+        ],
+        "hi_latn": [
+          "rashan dukaan commission",
+          "kotedar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fps",
+          "ration",
+          "dealer margin",
+          "per quintal"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "quintals_distributed * margin_per_qtl (centre+state shares)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "PDS is an Eleventh Schedule (243G) item → pure services to govt likely exempt under entry 3 (verify). Transport of food grains by GTA exempt.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.csd_supply",
+      "name": "CSD / URC supply (defence canteen)",
+      "kind": "base_value",
+      "description": "Supplies to Canteen Stores Department at CSD price list; URC sales to personnel.",
+      "aliases": {
+        "en": [
+          "CSD",
+          "canteen",
+          "URC",
+          "CSD price"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "csd",
+          "canteen stores",
+          "urc"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty * CSD price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Refund of 50% of GST paid by CSD on certain supplies (notification — verify); Exchange of goods to URCs.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.msme_delayed_interest",
+      "name": "Interest on delayed payment to MSE (MSMED s.16)",
+      "kind": "charge",
+      "description": "Compound interest at 3× RBI bank rate with monthly rests for payments beyond agreed term (max 45 days).",
+      "aliases": {
+        "en": [
+          "MSME interest",
+          "delayed payment interest",
+          "section 16 interest"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "msme interest",
+          "delayed payment",
+          "section 16"
+        ],
+        "co_occurs_with": [
+          "chg.late_payment_interest"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "principal * ((1 + 3*bank_rate/12)^(months) - 1)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Interest for delayed payment is part of value (sec 15(2)(d)) → GST at supply rate when charged (verify). MSME Samadhaan for disputes.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.revenue_stamp",
+      "name": "Revenue stamp on receipt",
+      "kind": "reimbursement",
+      "description": "₹1 revenue stamp on receipts above ₹5,000 (Indian Stamp Act Art. 53 / state Acts — threshold varies).",
+      "aliases": {
+        "en": [
+          "revenue stamp",
+          "stamp on receipt"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "revenue stamp"
+        ],
+        "co_occurs_with": [
+          "chg.stamp_duty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "₹1 per receipt (state rule)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.tpqm_deduction",
+      "name": "Third-party quality monitoring / QC fee deduction (state works)",
+      "kind": "deduction",
+      "description": "Some states deduct a % for quality control/third-party monitoring or welfare funds from contractor bills.",
+      "aliases": {
+        "en": [
+          "QC charges",
+          "quality control deduction",
+          "TPQM",
+          "NAC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "quality control",
+          "tpqm",
+          "qc deduction"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "gross_bill * pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "State-specific; verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.bg_commission",
+      "name": "Bank guarantee commission (supplier cost)",
+      "kind": "informational",
+      "description": "Bank's BG commission + 18% GST, borne by supplier (cost of bidding).",
+      "aliases": {
+        "en": [
+          "BG commission",
+          "guarantee commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bg commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "BG_amount * rate p.a.",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997113",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Memo (no ledger)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.treds_discount",
+      "name": "TReDS discounting charges",
+      "kind": "deduction",
+      "description": "Discount charged when supplier sells invoice on TReDS (mandatory onboarding for companies with turnover ≥ ₹250 cr and CPSEs).",
+      "aliases": {
+        "en": [
+          "TReDS",
+          "invoice discounting",
+          "RXIL",
+          "M1xchange",
+          "Invoicemart"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "treds",
+          "discounting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "invoice * discount_rate * days/365",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Discount is interest-like (exempt); platform fee 18%.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.pfms_payment",
+      "name": "Payment via PFMS / IFMS / IREPS / CDA",
+      "kind": "payment",
+      "description": "Net payment credited through PFMS (Central), state IFMS/treasury, Railways (IPAS/IREPS e-bill), Defence CDA.",
+      "aliases": {
+        "en": [
+          "PFMS",
+          "e-payment",
+          "treasury payment",
+          "CDA payment",
+          "IPAS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pfms",
+          "e-payment",
+          "treasury",
+          "cda"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "gross_invoice - GST TDS - IT TDS - LD - SD - cess - other recoveries",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Cash / Bank / Receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.mse_purchase_preference",
+      "name": "MSE purchase preference / L1 matching",
+      "kind": "informational",
+      "description": "MSEs within L1+15% may match L1 for up to 25% of quantity; 25% annual procurement target (4% SC/ST, 3% women MSEs).",
+      "aliases": {
+        "en": [
+          "purchase preference",
+          "L1 matching",
+          "MSE preference",
+          "PPP-MSE"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "purchase preference",
+          "l1 match",
+          "mse"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "basis": "fld.government_supply_b2g.udyam_no",
+        "formula": "allotted_qty = up to 25% (or as per bid) at L1 price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Public Procurement Policy for MSEs Order 2012 (amended 2018). Make-in-India (PPP-MII) class-I/II local content preferences also apply.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Memo (no ledger)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.ma_interest_recovery",
+      "name": "Interest on mobilisation advance (recovery)",
+      "kind": "deduction",
+      "description": "Simple interest on outstanding mobilisation advance (e.g., SBI MCLR/bank rate + margin per contract) recovered with instalments.",
+      "aliases": {
+        "en": [
+          "interest on MA",
+          "MA interest",
+          "interest on advance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "interest on ma",
+          "interest on mobilisation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "outstanding_MA * rate * days/365",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Interest on advance — exempt (entry 27) from the department's side; not a GST adjustment for contractor (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.secured_advance",
+      "name": "Secured advance on materials at site",
+      "kind": "advance",
+      "description": "Advance (e.g., up to 75%) against non-perishable materials brought to site, recovered when used in work.",
+      "aliases": {
+        "en": [
+          "secured advance",
+          "material advance",
+          "advance on materials"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "secured advance",
+          "material at site"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "material_value_at_site * 75%; recovered as consumed",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Treatment per CPWD manual; GST implications on advance for works — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Advance from customers (liability)",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.early_completion_bonus",
+      "name": "Early completion bonus / incentive",
+      "kind": "charge",
+      "description": "Bonus for completion before stipulated date (some state/NHAI contracts).",
+      "aliases": {
+        "en": [
+          "bonus",
+          "early completion bonus",
+          "incentive"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bonus",
+          "early completion"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_time"
+        ],
+        "formula": "contract_value * bonus_pct per month early (capped)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Additional consideration for the works supply → GST.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.labour_compliance_withheld",
+      "name": "Amount withheld for labour / statutory compliance",
+      "kind": "deduction",
+      "description": "Withheld pending PF/ESI challans, wage registers, insurance; released on compliance.",
+      "aliases": {
+        "en": [
+          "withheld",
+          "hold amount",
+          "PF ESI withheld",
+          "compliance hold"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "withheld",
+          "hold",
+          "pf esi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "as decided by EIC",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.government_supply_b2g.agreement_stamp_duty",
+      "name": "Stamp duty on contract agreement / BG",
+      "kind": "reimbursement",
+      "description": "State stamp duty on works agreement and bank guarantees, borne by contractor.",
+      "aliases": {
+        "en": [
+          "stamp duty",
+          "agreement stamp",
+          "e-stamp"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stamp duty",
+          "e-stamp"
+        ],
+        "co_occurs_with": [
+          "tax.state.stamp_duty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.percent_of_base"
+        ],
+        "formula": "state rate on contract value (often capped)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "State-specific rates — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.gst_tds",
+    "chg.tds_income_tax",
+    "chg.liquidated_damages",
+    "chg.retention_money",
+    "chg.security_deposit_deduction",
+    "chg.testing_inspection",
+    "chg.certification_fee",
+    "chg.freight_outward",
+    "chg.insurance_transit",
+    "chg.installation",
+    "chg.commissioning",
+    "chg.advance_adjusted",
+    "chg.shortage_deduction",
+    "chg.quality_deduction",
+    "chg.deposit_refundable",
+    "chg.stamp_duty",
+    "chg.late_payment_interest",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.utgst",
+    "chg.round_off"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Accepted value",
+      "formula": "Σ qty_accepted * unit_price (works: Σ measured qty * BOQ rate × (1 ± tender premium))",
+      "output": "taxable_value"
+    },
+    {
+      "step": 2,
+      "name": "Price variation / statutory variation",
+      "formula": "PV = P0*(a + b*M1/M0 + c*L1/L0) - P0 (capped); SV for tax changes",
+      "output": "pv"
+    },
+    {
+      "step": 3,
+      "name": "GST on invoice",
+      "formula": "GST = (taxable_value + pv) * rate; CGST+SGST if POS = supplier state else IGST",
+      "output": "gst"
+    },
+    {
+      "step": 4,
+      "name": "Invoice total",
+      "formula": "taxable_value + pv + gst",
+      "output": "invoice_total"
+    },
+    {
+      "step": 5,
+      "name": "GST TDS",
+      "formula": "if contract_value_excl_gst > 2,50,000 and not (supplier_state ≠ recipient_state and POS ≠ recipient_state): GST_TDS = 2% × (taxable_value + pv)  [1% CGST + 1% SGST intra; 2% IGST inter]",
+      "output": "gst_tds"
+    },
+    {
+      "step": 6,
+      "name": "Income-tax TDS",
+      "formula": "194C: 1%/2% × value excl. GST (works/services); 194J: 10%/2%; 194Q: 0.1% (PSU buyers on goods beyond ₹50 L); none on pure goods by govt dept",
+      "output": "it_tds"
+    },
+    {
+      "step": 7,
+      "name": "Cess & royalty",
+      "formula": "BOCW cess 1% × gross work value; royalty = qty × rate (unless receipts produced)",
+      "output": "cess_royalty"
+    },
+    {
+      "step": 8,
+      "name": "LD / penalties",
+      "formula": "LD = min(Σ delayed_portion_value × ld_rate × weeks_or_part, cap% × contract_value)",
+      "output": "ld"
+    },
+    {
+      "step": 9,
+      "name": "Security deposit / retention / advances",
+      "formula": "SD = sd% × gross bill (until cap); MA recovery = pct × bill (+ interest)",
+      "output": "retentions"
+    },
+    {
+      "step": 10,
+      "name": "Net payment",
+      "formula": "invoice_total - gst_tds - it_tds - cess_royalty - ld - retentions - other recoveries",
+      "output": "net_payment"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.gem_contract",
+      "when": "every GeM order",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.purchase_order",
+      "when": "supply order outside GeM",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.work_order",
+      "when": "works / service contracts",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "every supply (e-invoice IRN if AATO > ₹5 cr and buyer has GSTIN)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "B2G with registered buyer, AATO > ₹5 cr",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "goods movement > ₹50,000 (inter-state) or state limit",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "goods sent with challan for inspection/approval",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "material test certificates, IC from RITES/RDSO/DGQA",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.goods_receipt_note",
+      "when": "R-note/CRV/GRN/MRC/CRAC from consignee",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.running_account_bill",
+      "when": "works RA bills",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.measurement_book",
+      "when": "works measurements",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "GST TDS certificate (GSTR-7A) and IT TDS certificate",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_receipt",
+      "when": "pre-receipt with revenue stamp (small local-body purchases)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "price variation upward",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "rejection, downward PV, rate reduction (GST 2.0)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.warranty_card",
+      "when": "warranty obligations under contract",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "govt/local authority/govt agency/notified PSU; contract > ₹2.5 L",
+      "notes": "2%; GSTR-7 by 10th; certificate to supplier"
+    },
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "UTs without legislature",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "services by govt to business (e.g., certain fees/royalty — verify), security services by non-body-corporate to registered govt entity",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194C/194J/194Q/194I as applicable",
+      "notes": "→ s.393 Income-tax Act 2025 (verify sl. no.)"
+    },
+    {
+      "tax": "tax.cess.bocw",
+      "when": "construction works",
+      "notes": "1%"
+    },
+    {
+      "tax": "tax.mining.royalty",
+      "when": "minor minerals used in works",
+      "notes": "state rates"
+    },
+    {
+      "tax": "tax.mining.dmf",
+      "when": "with royalty",
+      "notes": ""
+    },
+    {
+      "tax": "tax.state.stamp_duty",
+      "when": "agreements/BGs; revenue stamp on receipts",
+      "notes": "state-specific"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.government_supply_b2g.gfr_2017",
+      "name": "General Financial Rules 2017 & Manuals for Procurement (Goods/Works/Services)",
+      "applies_when": "Central govt procurement",
+      "detail": "EMD 2-5% (r.170), performance security 3-10% (r.171), GeM mandatory for available items (r.149), bid security declaration option; procurement manuals (2022/2024 updates — verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.government_supply_b2g.mse_policy",
+      "name": "Public Procurement Policy for MSEs Order 2012",
+      "applies_when": "Central ministries/CPSEs",
+      "detail": "25% procurement from MSEs (4% SC/ST, 3% women), EMD/tender fee exemption, L1+15% purchase preference; Udyam number on bids/invoices.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.government_supply_b2g.make_in_india",
+      "name": "Public Procurement (Preference to Make in India) Order 2017 (revised)",
+      "applies_when": "Central procurement",
+      "detail": "Class-I (≥50% local content) / Class-II (≥20%) preference; self-certification of local content.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.government_supply_b2g.msmed_45_days",
+      "name": "MSMED Act s.15-16 & IT s.43B(h)",
+      "applies_when": "buyers of MSE goods/services",
+      "detail": "Pay within agreed period max 45 days; compound interest at 3× bank rate; MSME Samadhaan; MSME-1 half-yearly return by companies.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.government_supply_b2g.gst_tds_registration",
+      "name": "GST TDS deductor registration & returns",
+      "applies_when": "govt deductors",
+      "detail": "Register as TDS deductor; GSTR-7 by 10th; supplier accepts credit; deductor issues certificate.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.government_supply_b2g.gem_gtc",
+      "name": "GeM General Terms & Conditions",
+      "applies_when": "GeM sellers/buyers",
+      "detail": "Seller rating, incident management, PRC/CRAC timelines, payment timelines, transaction charges, caution money — verify current version.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.government_supply_b2g.treds",
+      "name": "TReDS onboarding",
+      "applies_when": "companies with turnover ≥ ₹250 cr and CPSEs buying from MSEs",
+      "detail": "Mandatory registration on TReDS (MCA notification Nov 2024 — verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.government_supply_b2g.state_procurement_acts",
+      "name": "State procurement transparency Acts",
+      "applies_when": "state procurement",
+      "detail": "Karnataka KTPP Act 1999 (SC/ST contractor reservation), TN Transparency in Tenders Act 1998, Rajasthan RTPP Act 2012, Assam/Punjab/others — verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.government_supply_b2g.minimum_wages_contract_labour",
+      "name": "Contract labour & minimum wages in govt service contracts",
+      "applies_when": "manpower/cleaning/security on GeM or tenders",
+      "detail": "Pay ≥ notified minimum wage + VDA, PF/ESI; principal employer verifies challans before releasing bills; labour codes (verify commencement).",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Village/kasba shop supplying a gram panchayat, school or PHC: quotation + hand-written bill/cash memo, revenue stamp receipt, payment by treasury/PFMS after weeks; usually unregistered; no GST TDS (< ₹2.5 L); no 194C on pure goods.",
+    "scale.micro": "Udyam micro firm on GeM: EMD exempt, small L1 orders, PRC/CRAC tracking; GST registered; cash-flow pain from delayed payments (MSME Samadhaan).",
+    "scale.small": "Regular tender participant: BGs, inspection calls, LD disputes, state e-procurement portals, contract labour compliance for services.",
+    "scale.medium": "Approved vendor for Railways/PSUs (RDSO-approved), e-invoicing, PVC claims, TReDS discounting.",
+    "scale.large": "EPC/works contractors: RA bills, MA/secured advances, 10CC escalation, BOCW cess, royalty, arbitration on LD.",
+    "scale.enterprise_listed": "Listed EPC/defence/IT companies: large CPSE/MoD contracts, milestone billing, ePBG portfolios, revenue recognition under Ind AS 115 on long-term contracts.",
+    "scale.government": "Buyer side: DDO/PAO process bills, deduct GST TDS/IT TDS/cess, file GSTR-7 and TDS returns, pay via PFMS/IFMS/IPAS/CDA."
+  },
+  "role_variations": {
+    "role.govt_supplier": "Goods supplier on GeM/tenders.",
+    "role.institutional_supplier": "Supplies to hospitals/schools/hostels under rate contracts.",
+    "role.contractor": "Works contractor: RA bills and statutory deductions.",
+    "role.sub_contractor": "Back-to-back with main contractor; no GST TDS from govt (TDS only on main contractor) but 194C from main contractor.",
+    "role.manufacturer": "OEM with RDSO/DGQA approvals; inspection-based dispatch.",
+    "role.dealer": "Authorised dealer bidding with OEM authorisation (MAF).",
+    "role.service_provider": "Manpower/cleaning/AMC/cab hire to govt; exempt if 243G/243W pure service."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "Mahatenders (mahatenders.gov.in); PWD SSR rates; Maharashtra revenue stamp on receipts > ₹5,000 (verify); MSE preference via state policy.",
+      "terms": [
+        "SSR",
+        "RA bill",
+        "deyak"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "KPPP portal (kppp.karnataka.gov.in); KTPP Act 1999 with SC/ST reservation in works up to notified value (extended to goods/services 2024-25 — verify).",
+      "terms": [
+        "KPPP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "tntenders.gov.in; TN Transparency in Tenders Act 1998 & Rules 2000.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "tender.telangana.gov.in (e-Procurement); state contractor registration classes.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "apeprocurement.gov.in; reverse tendering policy (2019) for works.",
+      "terms": [
+        "reverse tendering"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "nProcure (nprocure.com) and GeM; Gujarat MSE procurement preference.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "eproc.rajasthan.gov.in; RTPP Act 2012 & Rules 2013; IFMS-Rajasthan payments.",
+      "terms": [
+        "RTPP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "etender.up.nic.in; UP e-procurement; UP Koshvani/treasury payments.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "wbtenders.gov.in; WB Finance Dept e-billing (IFMS).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "etenders.kerala.gov.in; KPWD manual; Kerala revenue stamp rules.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DL",
+      "detail": "govtprocurement.delhi.gov.in; Delhi PWD/MCD/DJB works.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "eproc.punjab.gov.in.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "etenders.hry.nic.in.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "mptenders.gov.in; MP Store Purchase Rules (MSE preference).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.OD",
+      "detail": "tendersodisha.gov.in.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "eproc2.bihar.gov.in.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AS",
+      "detail": "assamtenders.gov.in; Assam Public Procurement Act 2017.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "jktenders.gov.in (UT).",
+      "terms": [],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "R-note",
+      "lang": "en",
+      "means": "fld.government_supply_b2g.receipt_note_no"
+    },
+    {
+      "term": "CRV",
+      "lang": "en",
+      "means": "fld.government_supply_b2g.receipt_note_no"
+    },
+    {
+      "term": "CRAC",
+      "lang": "en",
+      "means": "fld.government_supply_b2g.crac_no_date"
+    },
+    {
+      "term": "RA bill / chalu deyak",
+      "lang": "hi_latn",
+      "means": "fld.government_supply_b2g.ra_bill_no"
+    },
+    {
+      "term": "zamanat rashi",
+      "lang": "hi_latn",
+      "means": "chg.government_supply_b2g.emd"
+    },
+    {
+      "term": "dhara 51 TDS",
+      "lang": "hi_latn",
+      "means": "chg.government_supply_b2g.gst_tds_sec51"
+    },
+    {
+      "term": "vilamb dand",
+      "lang": "hi_latn",
+      "means": "chg.government_supply_b2g.liquidated_damages"
+    },
+    {
+      "term": "kotedar",
+      "lang": "hi_latn",
+      "means": "chg.government_supply_b2g.pds_commission"
+    },
+    {
+      "term": "SSR / DSR",
+      "lang": "en",
+      "means": "chg.government_supply_b2g.works_contract_value"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "GeM contract no (GEMC-)",
+      "bid no GEM/20xx/B/",
+      "CRAC",
+      "supply order",
+      "consignee",
+      "DDO",
+      "GST TDS u/s 51",
+      "IREPS",
+      "R-note",
+      "CRV",
+      "RITES IC",
+      "EMD",
+      "PBG",
+      "RA bill + measurement book",
+      "PFMS"
+    ],
+    "medium": [
+      "LD",
+      "price variation",
+      "security deposit",
+      "labour cess",
+      "royalty",
+      "Udyam",
+      "tender no"
+    ],
+    "weak": [
+      "government",
+      "office of",
+      "executive engineer"
+    ],
+    "hsn_prefixes": [
+      "9954",
+      "995411",
+      "995421",
+      "9994",
+      "998346"
+    ],
+    "units": [
+      "unit.unit_generic",
+      "unit.cubic_metre",
+      "unit.sq_metre",
+      "unit.running_metre",
+      "unit.month"
+    ],
+    "negative": [
+      "B2C walk-in retail",
+      "marketplace settlement"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.government_supply_b2g.gst_tds_base",
+      "check": "GST TDS = 2% of taxable value (excluding GST) when contract value > ₹2.5 L; ±₹1",
+      "severity": "error"
+    },
+    {
+      "id": "rule.government_supply_b2g.gst_tds_interstate_exclusion",
+      "check": "no GST TDS if supplier location and POS are both outside the recipient's registration state",
+      "severity": "error"
+    },
+    {
+      "id": "rule.government_supply_b2g.it_tds_base",
+      "check": "IT TDS computed on value excluding GST where GST shown separately",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.government_supply_b2g.no_194c_on_goods",
+      "check": "pure sale of goods to govt dept: no 194C deduction",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.government_supply_b2g.ld_cap",
+      "check": "LD ≤ cap% × contract value; LD on delayed portion only",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.government_supply_b2g.qty_balance",
+      "check": "qty_supplied = qty_accepted + qty_rejected; billed qty = accepted",
+      "severity": "error"
+    },
+    {
+      "id": "rule.government_supply_b2g.net_payment",
+      "check": "net payment = invoice total - Σ deductions (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.government_supply_b2g.exempt_entity",
+      "check": "entry-3 exemption only for govt/local authority recipients (not PSUs/companies) and pure services (or goods ≤ 25%)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.government_supply_b2g.msme_45_days",
+      "check": "payment date - acceptance date ≤ 45 days for MSE suppliers else interest liability",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.government_supply_b2g.gem_charge",
+      "check": "GeM transaction charge = 0 for order ≤ ₹10 L; else 0.30% capped ₹3 L (verify)",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "GeM order — 50 high-back office chairs to a central ministry office, New Delhi (micro MSE seller, Delhi)",
+      "scale": "scale.micro",
+      "state": "state.DL",
+      "header": {
+        "document": "doc.tax_invoice",
+        "gem_contract": "GEMC-511687xxxxxxxxx",
+        "contract_value_excl_gst": 425000,
+        "buyer_gstin_tds": "07xxxxxxxxxxD (TDS)",
+        "udyam_no": "UDYAM-DL-xx-xxxxxxx",
+        "prc_date": "2026-10-12",
+        "crac": "2026-10-19",
+        "emd": "exempt (MSE)"
+      },
+      "lines": [
+        {
+          "item": "Office chair high-back (GeM catalogue)",
+          "hsn": "9401",
+          "qty": 50,
+          "unit_price": 8500,
+          "amount": 425000,
+          "gst_rate": 18
+        }
+      ],
+      "totals": {
+        "taxable": 425000,
+        "cgst_9": 38250.0,
+        "sgst_9": 38250.0,
+        "invoice_total": 501500.0,
+        "gst_tds_cgst_1": 4250.0,
+        "gst_tds_sgst_1": 4250.0,
+        "it_tds": 0,
+        "gem_transaction_charge": 0,
+        "net_paid_pfms": 493000.0
+      },
+      "notes": "Contract > ₹2.5 L → GST TDS 2% on ₹4,25,000. No 194C on goods; govt dept not a 194Q buyer. GeM charge nil ≤ ₹10 L (verify). Payment due within 10 days of CRAC (verify)."
+    },
+    {
+      "title": "State PWD building works — RA bill 3, Nashik (medium contractor)",
+      "scale": "scale.medium",
+      "state": "state.MH",
+      "header": {
+        "document": "doc.running_account_bill",
+        "work_order": "WO/EE/PWD-NSK/2026/88",
+        "ra_bill_no": "RA-3",
+        "mb_no": "MB 214 pp 12-40",
+        "tender_premium": "4.5% below SSR (already applied)",
+        "gst_rate_note": "18% assumed post GST 2.0 — verify concessional entry"
+      },
+      "lines": [
+        {
+          "desc": "Value of work done this bill (RCC, masonry, plaster)",
+          "sac": "995411",
+          "amount": 4800000,
+          "gst_rate": 18
+        }
+      ],
+      "totals": {
+        "taxable": 4800000,
+        "cgst_9": 432000.0,
+        "sgst_9": 432000.0,
+        "gross_bill": 5664000.0,
+        "less_gst_tds_2pct": 96000.0,
+        "less_it_tds_194c_2pct": 96000.0,
+        "less_security_deposit_5pct": 240000.0,
+        "less_bocw_cess_1pct": 48000.0,
+        "less_royalty_sand_aggregate": 38500,
+        "less_mobilisation_advance_recovery_10pct": 480000.0,
+        "net_payable": 4665500.0
+      },
+      "notes": "SD % and MA recovery % illustrative; state rules vary. Deductions don't change GST value."
+    },
+    {
+      "title": "Railways supply via IREPS — LED fittings from Vadodara to Western Railway stores, Mumbai (IGST, GST TDS, LD)",
+      "scale": "scale.small",
+      "state": "state.GJ",
+      "header": {
+        "document": "doc.tax_invoice",
+        "contract_no": "WR/IREPS/PO/2026/04xxxx",
+        "inspection_authority": "rites",
+        "inspection_cert_no": "RITES/IC/26/xxxx",
+        "receipt_note_no": "R-note 1123 dt 2026-09-30",
+        "buyer_gstin_tds": "27xxxxxxxxxxD",
+        "place_of_supply": "27-Maharashtra"
+      },
+      "lines": [
+        {
+          "item": "LED luminaire 36W (RDSO spec)",
+          "hsn": "9405",
+          "qty": 4000,
+          "unit_price": 300,
+          "amount": 1200000,
+          "gst_rate": 18
+        }
+      ],
+      "totals": {
+        "taxable": 1200000,
+        "igst_18": 216000.0,
+        "invoice_total": 1416000.0,
+        "less_gst_tds_igst_2pct": 24000.0,
+        "less_ld_0_5pct_x_2wks_on_40pct": 4800.0,
+        "net_paid_ipas": 1387200.0
+      },
+      "notes": "POS (MH) = recipient's state → GST TDS applies even though supplier is in GJ. LD on delayed 40% only. No GST on LD (Circular 178 — verify)."
+    },
+    {
+      "title": "Kasba stationery shop → Gram Panchayat office, Sangli (nano, unregistered)",
+      "scale": "scale.nano",
+      "state": "state.MH",
+      "header": {
+        "document": "doc.cash_memo",
+        "registered_gst": false,
+        "quotation_ref": "3 quotations obtained by GP",
+        "payment": "PFMS cheque/e-payment from 15th FC grant after 3-4 weeks"
+      },
+      "lines": [
+        {
+          "item": "A4 paper ream",
+          "qty": 10,
+          "rate": 260,
+          "amount": 2600
+        },
+        {
+          "item": "Register 200 pages",
+          "qty": 15,
+          "rate": 120,
+          "amount": 1800
+        },
+        {
+          "item": "Ball pens (box of 10)",
+          "qty": 5,
+          "rate": 80,
+          "amount": 400
+        }
+      ],
+      "totals": {
+        "total": 4800,
+        "gst": 0,
+        "gst_tds": 0,
+        "it_tds": 0,
+        "revenue_stamp": "₹1 on receipt only if > ₹5,000 (state rule — verify); not needed here",
+        "net_paid": 4800
+      },
+      "notes": "Below ₹2.5 L and supplier unregistered → no GST TDS; goods → no 194C."
+    },
+    {
+      "title": "Door-to-door solid-waste collection for Pune Municipal Corporation — exempt pure service (243W)",
+      "scale": "scale.medium",
+      "state": "state.MH",
+      "header": {
+        "document": "doc.bill_of_supply",
+        "work_order": "PMC/SWM/2025/xx",
+        "period": "Nov-2026"
+      },
+      "lines": [
+        {
+          "desc": "Door-to-door collection & transport of MSW — monthly lump sum",
+          "sac": "999423",
+          "amount": 1850000,
+          "gst": 0,
+          "exemption": "Notification 12/2017-CT(R) entry 3 (243W function)"
+        }
+      ],
+      "totals": {
+        "value": 1850000,
+        "gst": 0,
+        "gst_tds": 0,
+        "less_it_tds_194c_2pct": 37000.0,
+        "less_sla_penalty": 25000,
+        "net_paid": 1788000.0
+      },
+      "notes": "Exempt → no GST TDS. If vehicles/bins (goods) exceed 25% of value, entry 3A test applies. SAC code 999423 illustrative — verify."
+    },
+    {
+      "title": "GeM bid — 80 laptops to a CPSE (company), inter-state; GeM transaction charge & 194Q",
+      "scale": "scale.large",
+      "state": "state.KA",
+      "header": {
+        "document": "doc.tax_invoice",
+        "gem_contract": "GEMC-511687xxxxxxxxx",
+        "buyer": "CPSE (Companies Act company) — GST TDS only if notified (verify)",
+        "e_invoice_irn": "present"
+      },
+      "lines": [
+        {
+          "item": "Laptop i5/16GB/512GB",
+          "hsn": "8471",
+          "qty": 80,
+          "unit_price": 60000,
+          "amount": 4800000,
+          "gst_rate": 18
+        }
+      ],
+      "totals": {
+        "taxable": 4800000,
+        "igst_18": 864000.0,
+        "invoice_total": 5664000.0,
+        "gem_transaction_charge_0_30pct": 14400.0,
+        "gst_on_gem_charge_18": 2592.0,
+        "tds_194q_0_1pct_over_50L_cumulative_assumed_first_order": 0.0,
+        "net_receipt_before_gem_charge": 5664000.0
+      },
+      "notes": "194Q base assumes this is the only purchase from the seller in FY (excess over ₹50 L = 0 here). GeM charge rate/cap verify."
+    }
+  ],
+  "edge_cases": [
+    "Contract value > ₹2.5 L split across several invoices each below ₹2.5 L: TDS still applies (contract value test).",
+    "Supplier in Gujarat, consignee in Maharashtra, buyer registered in Delhi: POS (MH) and supplier (GJ) both differ from DL → no GST TDS.",
+    "LD recovered by department: supplier shouldn't reduce GST unless credit note issued; post Circular 178 LD is not consideration (verify).",
+    "GST 2.0 rate cut mid-contract (22 Sep 2025): statutory variation clause requires passing benefit; revise invoices for supplies after the date.",
+    "PSU that is a company (e.g., listed CPSE) is not 'government' for entry-3 exemption; GST TDS applies only if notified (govt share ≥ 51% — verify).",
+    "Unregistered small supplier to panchayat with value > ₹2.5 L: GST TDS not applicable (deductee must be registered) — but supplier may have crossed registration threshold.",
+    "Rejected lot replaced after DP: LD on replacement delay, inspection charges for re-inspection borne by supplier.",
+    "Works RA bill: GST on gross bill; deductions (SD, cess, royalty) don't reduce GST value.",
+    "Mobilisation advance received: GST at receipt (services), recovered from RA bills — adjust advance GST properly to avoid double payment.",
+    "CSD supply price includes GST; 50% refund mechanism for CSD (verify) affects net price.",
+    "Defence e-way bill exemption applies only to movement by defence formations, not to private supplier's dispatch to a depot — verify.",
+    "Payment withheld for want of labour compliance documents (PF/ESI) — not an LD, just retention.",
+    "TDS mismatch: department deducts GST TDS on GST-inclusive amount — excess TDS refund claim needed."
+  ],
+  "related_verticals": [
+    "vert.construction_contracting_real_estate",
+    "vert.manpower_security_facility",
+    "vert.repair_maintenance_amc",
+    "vert.it_software_saas",
+    "vert.stationery_books_toys_gifts",
+    "vert.pharma_medical_distribution",
+    "vert.industrial_machinery_spares",
+    "vert.rail_freight_multimodal"
+  ],
+  "sources_to_verify": [
+    "CGST Act s.51 & Notification 50/2018-CT (GST TDS applicability) — verify",
+    "Notification 12/2017-CT(R) entries 3 and 3A",
+    "GST 2.0 rate notifications for works contracts to govt",
+    "CBIC Circular 178/10/2022-GST (LD, EMD forfeiture)",
+    "GFR 2017 r.149, 170, 171; Manuals for Procurement of Goods/Works/Services",
+    "Public Procurement Policy for MSEs Order 2012 (amended 2018)",
+    "GeM incidence of transaction charges policy (2024) and GeM GTC",
+    "BOCW Welfare Cess Act 1996",
+    "Income-tax Act 2025 s.393 table (194C/194J/194Q equivalents)",
+    "MSMED Act s.15-16; IT s.43B(h)",
+    "State e-procurement portals & procurement Acts",
+    "Supreme Court Mineral Area Development Authority (2024) & GST on royalty"
+  ]
+}

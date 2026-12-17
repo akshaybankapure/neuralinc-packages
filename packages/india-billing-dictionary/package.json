@@ -1,0 +1,80 @@
+{
+  "name": "@neuralinc1/india-billing-dictionary",
+  "version": "1.0.0",
+  "description": "Machine-readable dictionary of Indian billing: GST/TDS/TCS rules, 55 industries, 36 states/UTs, documents, units, charges and multilingual trade terms — with lookup, GSTIN, HSN, detection and profile-resolution helpers.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./modules/*": "./modules/*",
+    "./generated/*": "./generated/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "modules",
+    "generated/alias_index.json",
+    "generated/id_index.json",
+    "generated/detection_index.json",
+    "generated/stats.json",
+    "SCHEMA.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "india",
+    "gst",
+    "invoice",
+    "billing",
+    "hsn",
+    "sac",
+    "gstin",
+    "e-way-bill",
+    "e-invoice",
+    "tds",
+    "tcs",
+    "msme",
+    "invoice-parsing",
+    "ocr",
+    "taxonomy"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akshaybankapure/neuralinc-packages.git",
+    "directory": "packages/india-billing-dictionary"
+  },
+  "homepage": "https://github.com/akshaybankapure/neuralinc-packages/tree/main/packages/india-billing-dictionary#readme",
+  "bugs": "https://github.com/akshaybankapure/neuralinc-packages/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:data": "python3 build.py",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/api.test.mjs test/cjs.test.cjs",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,4104 @@
+{
+  "id": "vert.manpower_security_facility",
+  "name": "Manpower supply, security, housekeeping and facility services",
+  "sector": "services",
+  "summary": "Labour-intensive services billed per head per month on a cost-plus build-up: minimum wage (basic+VDA by state/zone/skill) + employer PF 13% + ESI 3.25% + bonus + leave + holidays + gratuity + uniform + margin %, prorated by attendance, plus consumables/machinery for FM and per-visit/area pricing for pest control. GST 18% on the whole value (wages included); security by non-body-corporate suppliers to registered recipients is RCM; services to schools (up to HS) and pure services to local bodies can be exempt. TDS 194C (2025 Act sec 393). State minimum wage revisions (Apr/Oct VDA) drive arrears bills.",
+  "subsegments": [
+    {
+      "id": "vert.manpower_security_facility.manpower_supply",
+      "name": "Manpower supply / contract staffing",
+      "notes": "Agency employs workers and deploys them under client's supervision. GST 18% on gross consideration incl. wages and statutory contributions — pure-agent exclusion generally not available because wages/PF/ESI are the agency's own liability (AAR line of rulings).",
+      "billing_specifics": [
+        "Cost sheet per head: basic + VDA (≥ state minimum wage) + HRA/allowances",
+        "Employer PF 13% (12% + EDLI 0.5% + admin 0.5%) on PF wages capped ₹15,000 unless contract says actual",
+        "Employer ESI 3.25% on gross where gross ≤ ₹21,000",
+        "Bonus 8.33%–20%, leave wages, national & festival holidays, gratuity provision ~4.81%",
+        "Service charge / margin % on total cost (3–15%)",
+        "Attendance-based: monthly rate × present days / 26 (or 30)",
+        "Arrears bill on minimum-wage/VDA revision (Apr/Oct)"
+      ]
+    },
+    {
+      "id": "vert.manpower_security_facility.payroll_outsourcing",
+      "name": "Payroll outsourcing / EOR / staffing-on-payroll",
+      "notes": "Employees sourced by client but on agency payroll ('pay-rolling'). Agency bills CTC at actuals + fixed fee/%; still GST on whole unless genuine pure-agent arrangement (rare). Payroll processing only (client is employer): 998223, GST on processing fee only.",
+      "billing_specifics": [
+        "CTC reimbursement + management fee per employee/month or %",
+        "Gross-up for statutory, insurance (GMC/GPA), laptop allowances",
+        "Full & final settlement pass-through"
+      ]
+    },
+    {
+      "id": "vert.manpower_security_facility.security_services",
+      "name": "Private security agencies (guards, supervisors, gunmen)",
+      "notes": "PSARA 2005 licence. Rates per guard per month for 8-h or 12-h shift, 26 or 30 days. RCM: security services by a person other than a body corporate to a registered person (except govt depts registered only for TDS and composition taxpayers) — recipient pays GST.",
+      "billing_specifics": [
+        "Per post (24×7 post = 3 guards × 8 h + relievers ≈ 3.5 heads) or per guard",
+        "Guard / lady guard / supervisor / armed guard (gunman with licensed weapon) / bouncer / PSO",
+        "12-hour shifts: 4 h overtime at double rate (Factories Act/OSH) built into rate",
+        "Weekly-off reliever charge (1/6 of wage)",
+        "Deduction for absent guards / missing posts",
+        "Uniform, torch, lathi, walkie-talkie",
+        "Bill with PF ECR & ESI challan copies"
+      ]
+    },
+    {
+      "id": "vert.manpower_security_facility.housekeeping_fm",
+      "name": "Housekeeping / integrated facility management (IFM)",
+      "notes": "Per head for housekeepers + consumables extra (or included) + machinery hire (scrubbers, vacuum) + supervisor; IFM adds technicians (MEP), helpdesk.",
+      "billing_specifics": [
+        "Manpower per head per month",
+        "Consumables at actuals + handling % or fixed per month",
+        "Machinery hire per machine per month",
+        "Deep cleaning one-time per sq ft",
+        "Fixed lump-sum per sq ft per month for output-based contracts"
+      ]
+    },
+    {
+      "id": "vert.manpower_security_facility.pantry_cafeteria",
+      "name": "Pantry / office boy / cafeteria staffing",
+      "notes": "Pantry staff supply = manpower 18%; if contractor also supplies tea/food = outdoor catering/canteen (5% without ITC as restaurant service, or 18% — verify), different vertical.",
+      "billing_specifics": [
+        "Pantry boy per head",
+        "Tea/coffee consumables per cup or monthly",
+        "Vending machine rental"
+      ]
+    },
+    {
+      "id": "vert.manpower_security_facility.gardening_landscape",
+      "name": "Gardening / landscape maintenance",
+      "notes": "Gardeners (mali) per head; plants & manure supply. SAC 998597 landscape care 18%.",
+      "billing_specifics": [
+        "Mali per head per month",
+        "Manure, pots, saplings at cost (goods — nil/5% rates for plants/manure vary; verify)",
+        "Lawn mowing per sq ft"
+      ]
+    },
+    {
+      "id": "vert.manpower_security_facility.pest_control",
+      "name": "Pest control / disinfection / termite treatment",
+      "notes": "SAC 998531; AMC per sq ft or per visit; termite pre-construction treatment per sq ft with warranty.",
+      "billing_specifics": [
+        "General pest control per visit/monthly AMC",
+        "Anti-termite pre-construction per sq m with 5–10 yr warranty",
+        "Rodent control per bait station",
+        "Fumigation per cubic metre (export containers)",
+        "Chemicals included"
+      ]
+    },
+    {
+      "id": "vert.manpower_security_facility.labour_contractor",
+      "name": "Labour contractors (loading, production helpers, construction labour)",
+      "notes": "CLRA licence (now OSH Code single licence — verify thresholds). Piece-rate or per-day labour. Pure labour contract for construction of specified affordable/govt/single residential unit may be exempt (verify current entries).",
+      "billing_specifics": [
+        "Per worker per day (hajri) or piece rate",
+        "Contractor commission per worker per day",
+        "Overtime hours",
+        "Wages paid in principal's representative presence; principal liable for unpaid wages"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.service_provider",
+    "role.contractor",
+    "role.sub_contractor"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2g_tender",
+    "chan.gem_portal",
+    "chan.institutional"
+  ],
+  "typical_customer_types": [
+    "cust.b2b_registered",
+    "cust.b2b_unregistered",
+    "cust.govt",
+    "cust.sez"
+  ],
+  "hsn_sac": [
+    {
+      "code": "998511",
+      "description": "Executive/retained personnel search services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998512",
+      "description": "Permanent placement services",
+      "gst_rate_pct": 18,
+      "notes": "Recruitment fee (8.33%–20% of annual CTC)",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998513",
+      "description": "Contract staffing services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998514",
+      "description": "Temporary staffing services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998515",
+      "description": "Long-term staffing (pay rolling) services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998516",
+      "description": "Temporary staffing-to-permanent placement",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998517",
+      "description": "Co-employment staffing services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998519",
+      "description": "Other employment and labour supply services n.e.c.",
+      "gst_rate_pct": 18,
+      "notes": "Labour contractors",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998223",
+      "description": "Payroll services (processing only)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998521",
+      "description": "Investigation services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998522",
+      "description": "Security consulting services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998523",
+      "description": "Security systems services (alarm monitoring, CCTV)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998524",
+      "description": "Armoured car services (cash vans)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998525",
+      "description": "Guard services",
+      "gst_rate_pct": 18,
+      "notes": "RCM if supplier not body corporate and recipient registered",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998526",
+      "description": "Other security services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998531",
+      "description": "Disinfecting and exterminating services (pest control)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998532",
+      "description": "Window cleaning services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998533",
+      "description": "General cleaning services (housekeeping)",
+      "gst_rate_pct": 18,
+      "notes": "Exempt to schools up to higher secondary (entry 66, Notfn 12/2017-CT(R))",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998534",
+      "description": "Specialised cleaning services (deep cleaning, sanitisation)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998535",
+      "description": "Swimming pool cleaning and maintenance",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998536",
+      "description": "Other cleaning services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998597",
+      "description": "Landscape care and maintenance (gardening)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998594",
+      "description": "Combined office administrative services",
+      "gst_rate_pct": 18,
+      "notes": "IFM/admin support",
+      "confidence": "verify"
+    },
+    {
+      "code": "997212",
+      "description": "Facility management of non-residential property (sometimes 997221 property management)",
+      "gst_rate_pct": 18,
+      "notes": "Use 9985xx where manpower-centric",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.per_head",
+    "bm.cost_plus",
+    "bm.time_based",
+    "bm.contract_rate",
+    "bm.area_based",
+    "bm.running_account",
+    "bm.per_piece"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.manpower_security_facility.psara_licence",
+      "name": "PSARA licence no. and validity",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PSARA Lic. No.",
+          "Private Security Agency Licence",
+          "Controlling Authority Licence"
+        ]
+      },
+      "validation": "State-specific; 5-year validity; state(s) of operation",
+      "examples": [
+        "PSARA/DL/2022/0456"
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.clra_licence",
+      "name": "CLRA / OSH Code contractor licence no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Labour licence",
+          "CLRA Lic.",
+          "Form VI",
+          "Contractor licence"
+        ]
+      },
+      "validation": "Number of workers ≤ licensed number",
+      "examples": [
+        "LC/HYD/2025/1123"
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.pf_code",
+      "name": "EPFO establishment code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "PF Code",
+          "EPF Est. Code",
+          "PF No."
+        ]
+      },
+      "validation": "e.g., DLCPM0012345000",
+      "examples": [
+        "MHBAN0123456000"
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.esic_code",
+      "name": "ESIC employer code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "ESI Code",
+          "ESIC No."
+        ]
+      },
+      "validation": "17 digits",
+      "examples": [
+        "31000123450001001"
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.contract_period",
+      "name": "Contract / work order period",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Work order",
+          "Contract period",
+          "Agreement dated"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.billing_month",
+      "name": "Billing month",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "For the month of",
+          "Bill month",
+          "Period"
+        ]
+      },
+      "examples": [
+        "Nov-2026"
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.days_basis",
+      "name": "Rate basis days",
+      "type": "enum",
+      "enum": [
+        "26",
+        "30",
+        "calendar_days",
+        "actual"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "26 days",
+          "30 days",
+          "Duty days"
+        ]
+      },
+      "validation": "Monthly rate ÷ basis days = per-day rate"
+    },
+    {
+      "id": "fld.manpower_security_facility.site_location",
+      "name": "Site / deployment location",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Site",
+          "Location",
+          "Deployment",
+          "Unit"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.minimum_wage_zone",
+      "name": "Minimum wage zone / schedule",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Zone",
+          "Area",
+          "Schedule of employment",
+          "Category"
+        ]
+      },
+      "validation": "State notification zone (e.g., MH Zone I/II/III; Central Area A/B/C)",
+      "examples": [
+        "Central sphere — Area A",
+        "Karnataka Zone I",
+        "MH Zone I"
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.supplier_constitution",
+      "name": "Supplier constitution (for security RCM)",
+      "type": "enum",
+      "enum": [
+        "body_corporate",
+        "llp",
+        "partnership",
+        "proprietorship",
+        "individual",
+        "society_trust"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "Proprietor",
+          "Partnership",
+          "Pvt Ltd",
+          "LLP"
+        ]
+      },
+      "validation": "Body corporate → forward charge; else RCM if recipient registered"
+    },
+    {
+      "id": "fld.manpower_security_facility.rcm_legend",
+      "name": "RCM legend",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Tax payable on reverse charge: Yes"
+        ]
+      },
+      "examples": [
+        "GST payable by recipient under RCM — security services by non-body-corporate"
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.pf_challan_ref",
+      "name": "PF ECR / TRRN and ESI challan ref for previous month",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ECR",
+          "TRRN",
+          "ESI challan",
+          "Challan copy attached"
+        ]
+      },
+      "validation": "Principal pays only on proof (principal-employer liability)"
+    },
+    {
+      "id": "fld.manpower_security_facility.headcount_contracted",
+      "name": "Contracted headcount / posts",
+      "type": "quantity",
+      "unit": "unit.person",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Sanctioned strength",
+          "Posts",
+          "Manpower deployed"
+        ]
+      },
+      "examples": [
+        24
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.client_category",
+      "name": "Client category",
+      "type": "enum",
+      "enum": [
+        "registered_business",
+        "unregistered",
+        "school_upto_hs",
+        "higher_education",
+        "govt_dept_tds_only",
+        "local_authority",
+        "rwa",
+        "sez"
+      ],
+      "required": true,
+      "aliases": {
+        "en": []
+      },
+      "validation": "Drives exemption (school up to HS; govt pure services) and RCM"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.manpower_security_facility.designation",
+      "name": "Designation / category",
+      "type": "enum",
+      "enum": [
+        "unskilled",
+        "semi_skilled",
+        "skilled",
+        "highly_skilled",
+        "security_guard",
+        "lady_guard",
+        "head_guard",
+        "supervisor",
+        "armed_guard_gunman",
+        "bouncer",
+        "pso",
+        "housekeeper",
+        "janitor",
+        "pantry_boy",
+        "gardener_mali",
+        "electrician",
+        "plumber",
+        "data_entry_operator",
+        "driver",
+        "helper",
+        "loader"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "Category",
+          "Designation",
+          "Post",
+          "Skill"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.headcount",
+      "name": "No. of persons",
+      "type": "quantity",
+      "unit": "unit.person",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Nos",
+          "Heads",
+          "Manpower",
+          "Persons"
+        ]
+      },
+      "examples": [
+        12
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.shift_hours",
+      "name": "Shift hours",
+      "type": "enum",
+      "enum": [
+        "8",
+        "9",
+        "10",
+        "12",
+        "24x7_post"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Shift",
+          "Duty hours"
+        ]
+      },
+      "validation": "12-h implies 4 h OT/day"
+    },
+    {
+      "id": "fld.manpower_security_facility.duty_days",
+      "name": "Duty days / man-days present",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Days present",
+          "Attendance",
+          "Man-days",
+          "Duties"
+        ]
+      },
+      "validation": "≤ headcount × days in month",
+      "examples": [
+        312
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.basic_vda",
+      "name": "Basic + VDA (minimum wage)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Basic",
+          "Basic+DA",
+          "VDA",
+          "Minimum wages",
+          "Basic + Spl. Allowance"
+        ]
+      },
+      "validation": "≥ applicable state/central minimum wage for zone & skill",
+      "examples": [
+        20371
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.hra",
+      "name": "HRA / other allowances",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HRA",
+          "Conveyance",
+          "Washing allowance",
+          "Special allowance"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.gross_wage",
+      "name": "Gross wage per head per month",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Gross",
+          "Gross salary",
+          "Total wages"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.pf_wage",
+      "name": "PF wages",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PF wages",
+          "EPF wages"
+        ]
+      },
+      "validation": "Usually min(basic+DA, 15000) unless 'PF on actual'; Code on Wages 50% rule (verify transition)",
+      "examples": [
+        15000
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.employer_pf",
+      "name": "Employer PF (13%)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Employer PF",
+          "PF @13%",
+          "PF 13.00%",
+          "EPF + EPS + EDLI + Admin"
+        ]
+      },
+      "validation": "= pf_wage × 13% (12 + 0.5 + 0.5)",
+      "examples": [
+        1950
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.employer_esi",
+      "name": "Employer ESI (3.25%)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ESIC @3.25%",
+          "Employer ESI"
+        ]
+      },
+      "validation": "= gross × 3.25% when gross ≤ ₹21,000",
+      "examples": [
+        662.06
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.bonus",
+      "name": "Bonus (8.33%)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Bonus @8.33%",
+          "Statutory bonus"
+        ]
+      },
+      "validation": "8.33% × max(7,000, min wage) min; up to 20%",
+      "examples": [
+        1696.9
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.leave_wages",
+      "name": "Leave wages / EL provision",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Leave",
+          "EL",
+          "Leave with wages"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.nfh",
+      "name": "National & festival holidays",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "NFH",
+          "National holidays",
+          "Festival holidays"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.gratuity",
+      "name": "Gratuity provision (4.81%)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Gratuity @4.81%"
+        ]
+      },
+      "validation": "15/26/12 = 4.81% of basic+DA",
+      "examples": [
+        979.85
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.uniform",
+      "name": "Uniform / kit charges",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Uniform",
+          "Kit",
+          "Shoes",
+          "Dress"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.lwf_employer",
+      "name": "Labour Welfare Fund (employer)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LWF",
+          "MLWF",
+          "Welfare fund"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.cost_per_head",
+      "name": "Total cost per head",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "CTC per head",
+          "Cost to company",
+          "Total cost"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.service_charge_pct",
+      "name": "Service charge / margin %",
+      "type": "percent",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Service charge",
+          "Agency commission",
+          "Margin",
+          "Management fee",
+          "Supervision charges"
+        ]
+      },
+      "validation": "Typical 3–15%; govt tenders 3.85%–10% (GeM bids can be lower)",
+      "examples": [
+        10
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.rate_per_head",
+      "name": "Billing rate per head per month",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Rate",
+          "Rate per guard",
+          "Per head"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.ot_hours",
+      "name": "Overtime hours",
+      "type": "quantity",
+      "unit": "unit.hour",
+      "required": false,
+      "aliases": {
+        "en": [
+          "OT hrs",
+          "Extra duty",
+          "Double duty"
+        ]
+      },
+      "examples": [
+        48
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.ot_rate",
+      "name": "Overtime rate per hour",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "OT rate"
+        ]
+      },
+      "validation": "= 2 × (gross/26/8)",
+      "examples": [
+        195.88
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.absent_deduction",
+      "name": "Absence / vacant post deduction",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Absent",
+          "Less absent duties",
+          "Vacancy deduction",
+          "Shortfall"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.consumables",
+      "name": "Consumables",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Consumables",
+          "Housekeeping material",
+          "Chemicals",
+          "Tissue/soap"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.machinery_hire",
+      "name": "Machinery hire",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Machine rent",
+          "Scrubber",
+          "Single disc",
+          "Vacuum cleaner",
+          "Jet machine"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.area_sqft",
+      "name": "Area covered (pest/cleaning)",
+      "type": "quantity",
+      "unit": "unit.sq_foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Area",
+          "Sq ft",
+          "Carpet area"
+        ]
+      },
+      "examples": [
+        25000
+      ]
+    },
+    {
+      "id": "fld.manpower_security_facility.line_amount",
+      "name": "Amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Amount",
+          "Total"
+        ]
+      }
+    },
+    {
+      "id": "fld.manpower_security_facility.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "required": true,
+      "aliases": {
+        "en": [
+          "GST %"
+        ]
+      },
+      "validation": "18 (0 exempt categories)",
+      "examples": [
+        18
+      ]
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.manpower_security_facility.basic_wage",
+      "name": "Basic wage + VDA (minimum wages)",
+      "kind": "base_value",
+      "description": "Wage per head; must be ≥ applicable minimum wage (basic + variable DA) for skill and zone.",
+      "aliases": {
+        "en": [
+          "basic",
+          "basic + DA",
+          "basic + VDA",
+          "minimum wages",
+          "wages"
+        ],
+        "hi": [
+          "मूल वेतन",
+          "महंगाई भत्ता"
+        ],
+        "hi_latn": [
+          "mool vetan",
+          "mahangai bhatta",
+          "tankhwah",
+          "pagaar",
+          "majdoori"
+        ],
+        "mr_latn": [
+          "pagar",
+          "kimaan vetan"
+        ],
+        "ta_latn": [
+          "sambalam"
+        ],
+        "kn_latn": [
+          "sambala"
+        ],
+        "te_latn": [
+          "jeetham"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "basic",
+          "VDA",
+          "DA",
+          "minimum wage",
+          "wages"
+        ],
+        "co_occurs_with": [
+          "fld.manpower_security_facility.duty_days",
+          "fld.manpower_security_facility.designation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "basic_vda_monthly × duty_days / days_basis",
+        "rounding": "paise",
+        "basis": "fld.manpower_security_facility.duty_days",
+        "typical_range": {
+          "INR_per_month": [
+            9000,
+            26000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "998513|998525",
+        "itc": "available",
+        "notes": "Wages are part of agency's consideration — taxable (not pure agent).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.hra_allowances",
+      "name": "HRA / allowances",
+      "kind": "base_value",
+      "description": "HRA, conveyance, washing, special allowance.",
+      "aliases": {
+        "en": [
+          "HRA",
+          "conveyance",
+          "washing allowance",
+          "special allowance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "HRA",
+          "allowance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_line"
+        ],
+        "formula": "per head",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.employer_pf",
+      "name": "Employer PF contribution (13%)",
+      "kind": "charge",
+      "description": "12% employer (3.67% EPF + 8.33% EPS capped) + 0.5% EDLI + 0.5% admin on PF wages.",
+      "aliases": {
+        "en": [
+          "PF",
+          "EPF",
+          "employer PF",
+          "PF @13%",
+          "PF @13.61%"
+        ],
+        "hi_latn": [
+          "PF",
+          "bhavishya nidhi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PF",
+          "EPF",
+          "13%",
+          "EDLI",
+          "admin charges"
+        ],
+        "regex": [
+          "(?i)p\\.?f\\.?\\s*@?\\s*1[23](\\.\\d+)?\\s*%"
+        ],
+        "co_occurs_with": [
+          "fld.manpower_security_facility.pf_wage",
+          "fld.manpower_security_facility.employer_pf"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "min(basic_vda, 15000) × 13%  (or basic_vda × 13% if PF on actual)",
+        "rounding": "paise",
+        "typical_range": {
+          "pct": [
+            12,
+            13.61
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Statutory cost of agency — taxable within manpower value.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.employer_esi",
+      "name": "Employer ESI contribution (3.25%)",
+      "kind": "charge",
+      "description": "On gross wages where gross ≤ ₹21,000 (₹25,000 for persons with disability).",
+      "aliases": {
+        "en": [
+          "ESI",
+          "ESIC",
+          "ESI @3.25%",
+          "employer ESI"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ESI",
+          "ESIC",
+          "3.25%"
+        ],
+        "regex": [
+          "(?i)e\\.?s\\.?i\\.?c?\\.?\\s*@?\\s*3\\.25"
+        ],
+        "co_occurs_with": [
+          "fld.manpower_security_facility.employer_esi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "gross × 3.25% if gross ≤ 21000",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Contribution period rule: coverage continues for the contribution period even if wage crosses ceiling.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.bonus",
+      "name": "Statutory bonus (8.33%–20%)",
+      "kind": "charge",
+      "description": "Payment of Bonus Act / Code on Wages: eligible if wage ≤ ₹21,000; calc on max(₹7,000, min wage).",
+      "aliases": {
+        "en": [
+          "bonus",
+          "bonus @8.33%",
+          "statutory bonus"
+        ],
+        "hi_latn": [
+          "bonus",
+          "diwali bonus"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bonus",
+          "8.33%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "max(7000, min_wage) × 8.33%",
+        "rounding": "paise",
+        "typical_range": {
+          "pct": [
+            8.33,
+            20
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.leave_wages",
+      "name": "Leave with wages / EL",
+      "kind": "charge",
+      "description": "Earned leave provision — 1 day per 20 days worked (Factories Act/OSH) or contract days.",
+      "aliases": {
+        "en": [
+          "leave",
+          "EL",
+          "leave wages",
+          "leave with wages"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "leave",
+          "EL"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "basic_vda / days_basis × leave_days_per_month",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.national_festival_holidays",
+      "name": "National & festival holidays (NFH)",
+      "kind": "charge",
+      "description": "Paid holidays per state NFH Act (e.g., 3 national + 5–6 festival).",
+      "aliases": {
+        "en": [
+          "NFH",
+          "national holidays",
+          "festival holidays",
+          "paid holidays"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "NFH",
+          "holidays"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "basic_vda / days_basis × holidays_per_year / 12",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "State NFH Acts set days (e.g., TN, KA, MH ~8–10).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.gratuity_provision",
+      "name": "Gratuity provision (4.81%)",
+      "kind": "charge",
+      "description": "15 days per completed year ÷ 26 working days ÷ 12 months ≈ 4.81% of basic+DA.",
+      "aliases": {
+        "en": [
+          "gratuity",
+          "gratuity @4.81%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gratuity",
+          "4.81"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "basic_vda × 4.81%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Code on Social Security: fixed-term employees eligible after 1 year (labour codes from 21 Nov 2025 — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.relieving_charges",
+      "name": "Relieving / weekly-off reliever charges",
+      "kind": "charge",
+      "description": "Extra for reliever covering weekly off on 24×7/7-day posts — usually 1/6 of wage.",
+      "aliases": {
+        "en": [
+          "reliever",
+          "relieving charges",
+          "weekly off",
+          "1/6th"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reliever",
+          "relieving",
+          "weekly off"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "wage × 1/6",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.overtime",
+      "name": "Overtime / extra duty",
+      "kind": "charge",
+      "description": "OT at twice ordinary rate; 12-h shift contracts embed 4 h OT/day.",
+      "aliases": {
+        "en": [
+          "OT",
+          "overtime",
+          "extra duty",
+          "double duty"
+        ],
+        "hi_latn": [
+          "OT",
+          "double duty",
+          "extra ghante"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "OT",
+          "overtime",
+          "double duty",
+          "extra duty"
+        ],
+        "co_occurs_with": [
+          "fld.manpower_security_facility.ot_hours",
+          "fld.manpower_security_facility.ot_rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "ot_hours × 2 × (gross / days_basis / 8)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.night_shift_allowance",
+      "name": "Night shift allowance",
+      "kind": "charge",
+      "description": "Per night duty or % of wage.",
+      "aliases": {
+        "en": [
+          "night allowance",
+          "night shift"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "night shift",
+          "night allowance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "nights × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.uniform_kit",
+      "name": "Uniform / kit / equipment",
+      "kind": "charge",
+      "description": "Uniform, shoes, torch, lathi, whistle, raincoat — monthly amortised.",
+      "aliases": {
+        "en": [
+          "uniform",
+          "uniform charges",
+          "kit",
+          "dress allowance"
+        ],
+        "hi_latn": [
+          "vardi",
+          "uniform"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "uniform",
+          "kit",
+          "shoes"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "heads × uniform_per_month",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.lwf_employer",
+      "name": "Labour Welfare Fund — employer share",
+      "kind": "charge",
+      "description": "State LWF contribution (monthly/half-yearly/annual).",
+      "aliases": {
+        "en": [
+          "LWF",
+          "MLWF",
+          "labour welfare fund"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "LWF",
+          "welfare fund"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "state_rate × heads (periodic)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "State LWF Acts — rates vary (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.insurance_ec_gpa",
+      "name": "Employee compensation / GPA / GMC insurance",
+      "kind": "charge",
+      "description": "Insurance for staff not covered by ESI (gross > ₹21,000).",
+      "aliases": {
+        "en": [
+          "EC policy",
+          "workmen compensation",
+          "GPA",
+          "GMC",
+          "mediclaim"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "EC policy",
+          "WC policy",
+          "GPA",
+          "mediclaim"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "heads × premium/12",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.service_charge_margin",
+      "name": "Service charge / agency margin",
+      "kind": "charge",
+      "description": "Agency fee as % of total cost (wages + statutory) or flat per head.",
+      "aliases": {
+        "en": [
+          "service charge",
+          "agency commission",
+          "management fee",
+          "margin",
+          "supervision charges",
+          "overheads & profit"
+        ],
+        "hi_latn": [
+          "commission",
+          "service charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "service charge",
+          "management fee",
+          "agency charges",
+          "margin",
+          "commission"
+        ],
+        "regex": [
+          "(?i)service\\s*charges?\\s*@?\\s*\\d+(\\.\\d+)?\\s*%"
+        ],
+        "co_occurs_with": [
+          "fld.manpower_security_facility.service_charge_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal",
+          "calc.per_unit"
+        ],
+        "formula": "Σ cost × margin_pct/100  |  heads × fee",
+        "rounding": "paise",
+        "typical_range": {
+          "pct": [
+            3,
+            15
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.supervisor_charge",
+      "name": "Supervisor / field officer charges",
+      "kind": "base_value",
+      "description": "Dedicated supervisor or field-officer visits per month.",
+      "aliases": {
+        "en": [
+          "supervisor",
+          "field officer",
+          "site in-charge",
+          "area manager visit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "supervisor",
+          "field officer"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "supervisors × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.guard_rate_per_month",
+      "name": "Guard rate per month (all-inclusive)",
+      "kind": "base_value",
+      "description": "All-in rate per guard per month for given shift — common for small agencies.",
+      "aliases": {
+        "en": [
+          "rate per guard",
+          "per guard per month",
+          "guard charges",
+          "security charges",
+          "watch & ward"
+        ],
+        "hi_latn": [
+          "chowkidar",
+          "chaukidaar ka paisa",
+          "guard ka rate"
+        ],
+        "mr_latn": [
+          "rakhwaldar"
+        ],
+        "ta_latn": [
+          "kaaval"
+        ],
+        "bn_latn": [
+          "darwan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "guard",
+          "security guard",
+          "per guard",
+          "watch and ward",
+          "chowkidar",
+          "lady guard"
+        ],
+        "co_occurs_with": [
+          "fld.manpower_security_facility.headcount",
+          "fld.manpower_security_facility.shift_hours"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "formula": "guards × rate × duty_days / days_basis",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_guard_month_8h": [
+            12000,
+            32000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998525",
+        "itc": "available",
+        "notes": "RCM if supplier is not body corporate and recipient is registered.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.armed_guard_premium",
+      "name": "Armed guard / gunman premium",
+      "kind": "charge",
+      "description": "Extra for ex-servicemen gunmen with licensed weapon; cartridge cost.",
+      "aliases": {
+        "en": [
+          "gunman",
+          "armed guard",
+          "PSO",
+          "ex-serviceman"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gunman",
+          "armed",
+          "PSO",
+          "weapon"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "gunmen × premium",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.post_rate_24x7",
+      "name": "Per-post rate (24×7)",
+      "kind": "base_value",
+      "description": "Rate per round-the-clock post (3 shifts + reliever ≈ 3.5 persons).",
+      "aliases": {
+        "en": [
+          "per post",
+          "24x7 post",
+          "round the clock"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per post",
+          "24x7",
+          "24 hrs"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "posts × post_rate × days/days_in_month",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998525",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.absent_deduction",
+      "name": "Deduction for absent duties / vacant posts",
+      "kind": "deduction",
+      "description": "Client deducts for missing guards at per-day rate (sometimes with penalty).",
+      "aliases": {
+        "en": [
+          "less absent",
+          "absent deduction",
+          "short duty",
+          "vacant post deduction"
+        ],
+        "hi_latn": [
+          "gair hazri katauti",
+          "absent kata"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "absent",
+          "short duty",
+          "vacant",
+          "less"
+        ],
+        "co_occurs_with": [
+          "fld.manpower_security_facility.absent_deduction"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "−absent_days × (rate/days_basis)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Pre-agreed per-day reduction reduces value; penalty portion (over pro-rata) → LD treatment (Circular 178/10/2022).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.penalty_deduction",
+      "name": "Penalty / performance deduction",
+      "kind": "deduction",
+      "description": "Penalty for sleeping on duty, theft, uniform lapse.",
+      "aliases": {
+        "en": [
+          "penalty",
+          "fine",
+          "performance deduction",
+          "LD"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "penalty",
+          "fine",
+          "deduction"
+        ],
+        "co_occurs_with": [
+          "chg.liquidated_damages"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "−penalty",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Generally not a supply by client (Circular 178/10/2022) — does not reduce agency's GST value unless contract treats as price reduction.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.housekeeping_per_head",
+      "name": "Housekeeping staff per head",
+      "kind": "base_value",
+      "description": "Housekeeper/janitor per month.",
+      "aliases": {
+        "en": [
+          "housekeeping",
+          "housekeeper",
+          "janitor",
+          "cleaning staff",
+          "sweeper"
+        ],
+        "hi_latn": [
+          "safai karmachari",
+          "jamadar",
+          "sweeper",
+          "aaya",
+          "bai"
+        ],
+        "mr_latn": [
+          "safai kamgar"
+        ],
+        "ta_latn": [
+          "suththam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "housekeeping",
+          "janitor",
+          "cleaning staff",
+          "sweeper"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "heads × rate × days/days_basis",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998533",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.consumables",
+      "name": "Housekeeping consumables",
+      "kind": "charge",
+      "description": "Chemicals, tissue, garbage bags, phenyl, mops — at actuals + handling or fixed.",
+      "aliases": {
+        "en": [
+          "consumables",
+          "housekeeping material",
+          "chemicals",
+          "toiletries"
+        ],
+        "hi_latn": [
+          "saman",
+          "phenyl",
+          "jhadu pocha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "consumables",
+          "chemicals",
+          "material",
+          "tissue",
+          "phenyl"
+        ],
+        "co_occurs_with": [
+          "fld.manpower_security_facility.consumables"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.flat"
+        ],
+        "formula": "Σ items × rate (+ handling %)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Composite supply with housekeeping → 18% even if item rates differ.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.consumable_handling",
+      "name": "Handling charge on consumables",
+      "kind": "charge",
+      "description": "% markup on consumables bought at actuals.",
+      "aliases": {
+        "en": [
+          "handling charges",
+          "procurement charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "handling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "consumables × handling_pct",
+        "rounding": "paise",
+        "typical_range": {
+          "pct": [
+            5,
+            15
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.machinery_hire",
+      "name": "Cleaning machinery hire",
+      "kind": "charge",
+      "description": "Scrubber/drier, single-disc, vacuum, high-pressure jet per machine per month.",
+      "aliases": {
+        "en": [
+          "machine rent",
+          "machinery charges",
+          "scrubber",
+          "vacuum cleaner",
+          "single disc"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "machine",
+          "scrubber",
+          "vacuum",
+          "single disc"
+        ],
+        "co_occurs_with": [
+          "fld.manpower_security_facility.machinery_hire"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "machines × monthly_rent",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.deep_cleaning",
+      "name": "Deep cleaning / sanitisation (one-time)",
+      "kind": "base_value",
+      "description": "Per sq ft or lump sum.",
+      "aliases": {
+        "en": [
+          "deep cleaning",
+          "sanitisation",
+          "disinfection",
+          "façade cleaning"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "deep cleaning",
+          "sanitisation",
+          "façade"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.flat"
+        ],
+        "formula": "area_sqft × rate",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_sqft": [
+            2,
+            12
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998534",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.pest_control_amc",
+      "name": "Pest control AMC / per visit",
+      "kind": "base_value",
+      "description": "General pest management per visit/month or annual contract.",
+      "aliases": {
+        "en": [
+          "pest control",
+          "GPC",
+          "cockroach treatment",
+          "rodent control",
+          "AMC pest"
+        ],
+        "hi_latn": [
+          "keet niyantran",
+          "dawa chhidkav"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pest control",
+          "GPC",
+          "rodent",
+          "cockroach",
+          "termite",
+          "fumigation"
+        ],
+        "co_occurs_with": [
+          "fld.manpower_security_facility.area_sqft"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_area",
+          "calc.flat"
+        ],
+        "formula": "visits × rate | area × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998531",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.anti_termite_treatment",
+      "name": "Anti-termite treatment (pre/post-construction)",
+      "kind": "base_value",
+      "description": "Per sq m with warranty years.",
+      "aliases": {
+        "en": [
+          "anti-termite",
+          "ATT",
+          "pre-construction termite",
+          "post-construction termite"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "termite",
+          "ATT"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area"
+        ],
+        "formula": "area_sqm × rate",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_sqm": [
+            15,
+            120
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998531",
+        "itc": "available",
+        "notes": "Pre-construction treatment as part of works contract may be 18% WCS.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.fumigation",
+      "name": "Fumigation (containers / warehouses)",
+      "kind": "base_value",
+      "description": "Methyl bromide/ALP per container or per cubic metre; ISPM-15 certificates.",
+      "aliases": {
+        "en": [
+          "fumigation",
+          "MBR",
+          "ALP",
+          "fumigation certificate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fumigation",
+          "methyl bromide",
+          "phosphine"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_volume"
+        ],
+        "formula": "containers × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998531",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.gardener_per_head",
+      "name": "Gardener (mali) per head",
+      "kind": "base_value",
+      "description": "Gardening staff per month.",
+      "aliases": {
+        "en": [
+          "gardener",
+          "mali",
+          "horticulture staff"
+        ],
+        "hi_latn": [
+          "mali",
+          "baagwan"
+        ],
+        "ta_latn": [
+          "thottakkaran"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gardener",
+          "mali",
+          "landscape"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "heads × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998597",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.plants_manure_supply",
+      "name": "Plants, manure, pots supply",
+      "kind": "charge",
+      "description": "Goods supplied with gardening — composite with service or separate.",
+      "aliases": {
+        "en": [
+          "saplings",
+          "plants",
+          "manure",
+          "fertiliser",
+          "pots",
+          "khad"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "plants",
+          "manure",
+          "pots",
+          "saplings"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_weight"
+        ],
+        "formula": "qty × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "If separately priced and separable, goods rates apply (live plants nil; organic manure 5%; pots 18% — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.pantry_staff",
+      "name": "Pantry / office boy per head",
+      "kind": "base_value",
+      "description": "Pantry staff supply.",
+      "aliases": {
+        "en": [
+          "pantry boy",
+          "office boy",
+          "peon",
+          "tea boy"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pantry",
+          "office boy",
+          "peon"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "heads × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998513",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.labour_per_day",
+      "name": "Labour per day (hajri) / piece rate",
+      "kind": "base_value",
+      "description": "Daily-rated workers or piece-rate gangs.",
+      "aliases": {
+        "en": [
+          "per day labour",
+          "daily wages",
+          "hajri",
+          "piece rate",
+          "per bag loading"
+        ],
+        "hi_latn": [
+          "hajri",
+          "dihadi",
+          "mazdoori",
+          "theka"
+        ],
+        "mr_latn": [
+          "roj",
+          "hajeri"
+        ],
+        "gu_latn": [
+          "rojmdari"
+        ],
+        "ta_latn": [
+          "kooli"
+        ],
+        "te_latn": [
+          "kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hajri",
+          "dihadi",
+          "per day",
+          "man-days",
+          "piece rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "man_days × daily_rate | pieces × piece_rate",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_day": [
+            400,
+            1000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998519",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.contractor_commission_per_worker",
+      "name": "Contractor commission per worker-day",
+      "kind": "charge",
+      "description": "Labour contractor's commission (e.g., ₹20–₹60 per worker per day).",
+      "aliases": {
+        "en": [
+          "commission per head",
+          "contractor charges",
+          "munshi charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "per head per day"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "man_days × commission",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.recruitment_fee",
+      "name": "Permanent placement / recruitment fee",
+      "kind": "base_value",
+      "description": "% of annual CTC of hired candidate (8.33%–20%); replacement guarantee.",
+      "aliases": {
+        "en": [
+          "placement fee",
+          "recruitment fee",
+          "hiring fee",
+          "% of CTC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "placement",
+          "recruitment",
+          "CTC"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "annual_ctc × fee_pct",
+        "rounding": "paise",
+        "typical_range": {
+          "pct_of_ctc": [
+            5,
+            25
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998512",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.payroll_processing_fee",
+      "name": "Payroll processing fee",
+      "kind": "base_value",
+      "description": "Per payslip/employee/month when client is employer.",
+      "aliases": {
+        "en": [
+          "payroll processing",
+          "per payslip",
+          "per employee per month"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "payroll",
+          "payslip"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "employees × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998223",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.ctc_reimbursement_payrolling",
+      "name": "CTC at actuals (pay-rolling)",
+      "kind": "base_value",
+      "description": "Salaries & statutory paid by agency recovered at actuals.",
+      "aliases": {
+        "en": [
+          "salary reimbursement",
+          "CTC at actuals",
+          "payroll cost",
+          "pass-through salary"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CTC",
+          "salary reimbursement",
+          "at actuals"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "Σ CTC",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Not pure agent — agency is the employer of record; GST on full amount (AAR rulings).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.min_wage_arrears",
+      "name": "Minimum wage / VDA revision arrears",
+      "kind": "adjustment",
+      "description": "Supplementary bill for wage difference after Apr/Oct VDA revision with statutory loading and margin.",
+      "aliases": {
+        "en": [
+          "arrears",
+          "VDA arrears",
+          "wage revision difference",
+          "differential bill"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "arrears",
+          "VDA",
+          "revision",
+          "differential"
+        ],
+        "co_occurs_with": [
+          "chg.rate_difference"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "Δwage × days × heads × (1 + statutory% ) × (1 + margin%)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Issue supplementary tax invoice/debit note (sec 34) — GST time of supply = date of debit note.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.gst_rcm_security",
+      "name": "GST under RCM — security services",
+      "kind": "tax",
+      "description": "Non-body-corporate supplier → registered recipient: recipient pays 18%.",
+      "aliases": {
+        "en": [
+          "RCM",
+          "reverse charge",
+          "tax payable by recipient"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reverse charge",
+          "RCM"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable_value × 18% (recipient)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "hsn_sac": "998525",
+        "itc": "available to recipient",
+        "notes": "Exceptions: govt depts registered only for TDS; composition dealers — supplier pays forward charge. Notfn 13/2017-CT(R) as amended (security entry from 1 Jan 2019 — verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.exempt_school_services",
+      "name": "Exempt — security/cleaning/housekeeping for schools",
+      "kind": "informational",
+      "description": "Services to educational institution (pre-school to higher secondary) by way of security, cleaning, housekeeping performed in it — exempt.",
+      "aliases": {
+        "en": [
+          "exempt",
+          "school",
+          "entry 66"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "school",
+          "exempt"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "GST 0",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "itc": "reverse proportionately",
+        "notes": "Not for colleges/universities (higher education) — taxable 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.exempt_pure_services_govt",
+      "name": "Exempt — pure services to govt/local authority (Art. 243G/243W functions)",
+      "kind": "informational",
+      "description": "e.g., sanitation/conservancy to municipality; no goods involved.",
+      "aliases": {
+        "en": [
+          "pure services",
+          "municipal",
+          "conservancy",
+          "sanitation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "municipal",
+          "nagar nigam",
+          "conservancy"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "GST 0",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "itc": "reverse proportionately",
+        "notes": "Manpower supply to govt offices generally taxable — function test applies (verify case-wise).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.tds_194c",
+      "name": "TDS u/s 194C (contractor)",
+      "kind": "tax_withholding",
+      "description": "1%/2% on value excluding GST.",
+      "aliases": {
+        "en": [
+          "TDS 194C",
+          "TDS @2%",
+          "TDS @1%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194C",
+          "TDS"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable_value × (1 or 2)%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "TDS 194C (1961) / sec 393(1) Table — payments to contractors (2025 Act, verify sl. no.): 1% individual/HUF contractor, 2% others; threshold ₹30,000 single / ₹1 L aggregate per FY; on value excluding GST if shown separately.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.gst_tds_govt",
+      "name": "GST TDS by government (sec 51)",
+      "kind": "tax_withholding",
+      "description": "2% on taxable value of contract > ₹2.5 L by govt/PSU recipients.",
+      "aliases": {
+        "en": [
+          "GST TDS",
+          "TDS under GST",
+          "sec 51"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "GST TDS",
+          "sec 51"
+        ],
+        "co_occurs_with": [
+          "chg.gst_tds"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable_value × 2%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Credit in electronic cash ledger after deductor files GSTR-7.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.retention_pf_compliance",
+      "name": "Retention pending PF/ESI compliance proof",
+      "kind": "deduction",
+      "description": "Principal withholds until challans/ECR produced.",
+      "aliases": {
+        "en": [
+          "retention",
+          "held for PF",
+          "withheld pending ESI"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "retention",
+          "withheld",
+          "held"
+        ],
+        "co_occurs_with": [
+          "chg.retention_money"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "−amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "No effect on GST value.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manpower_security_facility.statutory_actuals_reimb",
+      "name": "PF/ESI at actuals (as per challan)",
+      "kind": "reimbursement",
+      "description": "Some contracts bill statutory at actual challan amount instead of %.",
+      "aliases": {
+        "en": [
+          "PF as per challan",
+          "ESI at actuals",
+          "statutory at actuals"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "as per challan",
+          "at actuals"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "challan_amount (employer share)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Still taxable (agency's own liability).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.service_charge",
+    "chg.retention_money",
+    "chg.liquidated_damages",
+    "chg.rate_difference",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.advance_adjusted",
+    "chg.previous_balance",
+    "chg.security_deposit_deduction",
+    "chg.credit_note_adjusted"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Wage per head",
+      "formula": "basic_vda (≥ min wage for zone/skill) + HRA/allowances",
+      "output": "gross_wage"
+    },
+    {
+      "step": 2,
+      "name": "Employer statutory",
+      "formula": "PF = min(basic_vda,15000) × 13%; ESI = gross × 3.25% (if gross ≤ 21000); bonus = max(7000, min_wage) × 8.33%; leave = basic_vda/26 × leave_days; NFH = basic_vda/26 × NFH_days/12; gratuity = basic_vda × 4.81%; LWF",
+      "output": "statutory_cost"
+    },
+    {
+      "step": 3,
+      "name": "Other cost",
+      "formula": "uniform + insurance + reliever (1/6 if 7-day post) + OT (hours × 2 × gross/26/8)",
+      "output": "other_cost"
+    },
+    {
+      "step": 4,
+      "name": "Cost per head",
+      "formula": "gross_wage + statutory_cost + other_cost",
+      "output": "cost_per_head"
+    },
+    {
+      "step": 5,
+      "name": "Margin",
+      "formula": "cost_per_head × service_charge_pct/100",
+      "output": "margin"
+    },
+    {
+      "step": 6,
+      "name": "Rate per head",
+      "formula": "cost_per_head + margin",
+      "output": "rate_per_head"
+    },
+    {
+      "step": 7,
+      "name": "Attendance proration",
+      "formula": "Σ heads × rate_per_head × duty_days / days_basis − absent deductions",
+      "output": "manpower_value"
+    },
+    {
+      "step": 8,
+      "name": "Add non-manpower",
+      "formula": "+ consumables (+handling) + machinery hire + supervisor + deep cleaning/pest",
+      "output": "taxable_value"
+    },
+    {
+      "step": 9,
+      "name": "GST",
+      "formula": "18% forward charge; RCM (0 on bill) for security by non-body-corporate to registered recipient; 0 for school/pure-govt exemptions",
+      "output": "gst"
+    },
+    {
+      "step": 10,
+      "name": "Invoice total & net",
+      "formula": "taxable_value + gst ± round_off; net = total − TDS 194C (1/2% of taxable) − GST TDS 2% (govt) − retention − penalties",
+      "output": "net_receivable"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Monthly manpower/security/housekeeping bill (forward charge)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "Exempt services (school, pure govt services) or unregistered small agency (no GST)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "Recipient's self-invoice for security services from unregistered non-body-corporate supplier",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "Wage-revision arrears",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "Absent deductions after invoice",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.work_order",
+      "when": "Contract/work order with rate schedule",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.purchase_order",
+      "when": "Corporate clients",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.gem_contract",
+      "when": "Govt manpower/security procured on GeM (category-wise bids, service charge %)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "Monthly with attendance sheet, wage register, PF ECR, ESI challan",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "194C TDS / GST TDS (GSTR-7A)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "AATO > ₹5 cr",
+      "mandatory": true
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "Intra-state",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "Intra-state",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "Inter-state (agency registered in other state — usually register in each state of deployment)",
+      "notes": "18%"
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "Security services by non-body-corporate → registered recipient",
+      "notes": "Recipient pays 18%; supplier bill shows no GST"
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "Govt/PSU/local authority contracts > ₹2.5 L",
+      "notes": "2%"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Contract payments",
+      "notes": "TDS 194C (1961) / sec 393(1) Table — payments to contractors (2025 Act, verify sl. no.): 1% individual/HUF contractor, 2% others; threshold ₹30,000 single / ₹1 L aggregate per FY; on value excluding GST if shown separately.",
+      "it_1961": "194C",
+      "it_2025": "393(1) Table — payments to contractors (verify sl. no.)"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Recruitment/placement fee (professional/commission debate — usually 194J or 194C)",
+      "notes": "Verify per contract",
+      "it_1961": "194J/194C",
+      "it_2025": "393 Table (verify)"
+    },
+    {
+      "tax": "tax.state.professional_tax",
+      "when": "Agency deducts PT from employees' wages in PT states",
+      "notes": "State slabs; employee cost, not billed separately usually"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.manpower_security_facility.psara",
+      "name": "PSARA licence",
+      "applies_when": "Private security agency",
+      "detail": "State controlling authority licence; guards trained & verified; licence no. on letterhead/bill; separate licence per state.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.manpower_security_facility.clra_osh_licence",
+      "name": "Contract labour licence (CLRA → OSH Code)",
+      "applies_when": "Contractors above threshold workers",
+      "detail": "CLRA 1970: 20+ workers; OSH Code 2020 (effective with labour codes 21 Nov 2025 — verify): 50+ workers, single/all-India licence. Principal employer registration; wage payment by contractor in presence of principal's nominee; principal liable for unpaid wages/PF/ESI.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.manpower_security_facility.minimum_wages",
+      "name": "State/central minimum wages & VDA",
+      "applies_when": "All deployed workers",
+      "detail": "Basic+VDA ≥ notified rate for zone and skill; VDA revised half-yearly (Apr & Oct in central sphere and many states); Code on Wages floor wage. Bills must be revised from effective date → arrears.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.manpower_security_facility.epf_esi",
+      "name": "EPF & ESI registration and monthly remittance",
+      "applies_when": "EPF: 20+ employees; ESI: 10+ employees (notified areas)",
+      "detail": "PF by 15th of following month (ECR); ESI by 15th; challans attached to client bills.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.manpower_security_facility.bonus_gratuity",
+      "name": "Bonus and gratuity",
+      "applies_when": "Bonus: 20+ employees, wage ≤ ₹21,000; gratuity: 10+ employees, 5 yrs (1 yr for fixed-term under Social Security Code — verify)",
+      "detail": "Provisions billed monthly; actual payout responsibility of agency.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.manpower_security_facility.security_rcm",
+      "name": "Security services RCM",
+      "applies_when": "Supplier not body corporate; recipient registered (not TDS-only govt, not composition)",
+      "detail": "Supplier shows no GST; recipient self-invoices and pays.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.manpower_security_facility.lwf",
+      "name": "Labour Welfare Fund",
+      "applies_when": "LWF states (MH, KA, TN, GJ, HR, PB, DL, WB, KL, AP, TS, MP, CG, OD, GA, CH)",
+      "detail": "Employee + employer contributions monthly/half-yearly/annual (verify rates).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.manpower_security_facility.gem_service_charge",
+      "name": "GeM manpower bids",
+      "applies_when": "Govt buyers",
+      "detail": "Bidder quotes service charge %; GeM computes statutory components; 0% service charge bids disputed (verify current GeM policy).",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Single proprietor 'security services' or a local mukadam: handwritten/Excel bill 'Chowkidar charges Nov — 2 × ₹13,000', no PF/ESI (below 10/20 employees), often unregistered; RWA/shop clients pay cash/UPI; no minimum-wage arithmetic shown. Labour contractor's hajri register with per-day wages + commission.",
+    "scale.micro": "Small agency (20–100 guards): Tally/Busy invoice with cost sheet annexure; PF/ESI registered; proprietorship → RCM legend for registered clients; bills accompanied by attendance sheet and challans.",
+    "scale.small": "Regional agency (100–1,000 staff): payroll software (Greythr/Keka/Saral), site-wise invoices, multi-state GSTINs, arrears bills each Apr/Oct; GeM bids for govt.",
+    "scale.medium": "Multi-state FM company: ERP (SAP B1/Dynamics), cost-plus contracts, consumables + machinery, SLAs and KPIs with penalty deductions, e-invoicing.",
+    "scale.large": "National IFM/staffing firm (body corporate): e-invoicing, centralised billing per client per state GSTIN, automated statutory computation, CLRA/OSH licences per state, client portals with attendance integration.",
+    "scale.enterprise_listed": "Listed staffing/FM majors: tens of thousands of associates; SAP-driven billing, pay-rolling for clients at actuals + fee, GST on gross value, DSO management, labour-code compliance tooling; quarterly arrears true-ups across states."
+  },
+  "role_variations": {
+    "role.service_provider": "Agency bills client; employer of record.",
+    "role.contractor": "Labour contractor under CLRA/OSH; principal employer liability shapes bill attachments.",
+    "role.sub_contractor": "Sub-agency deploying under a larger FM firm — B2B forward charge (security RCM if non-body-corporate)."
+  },
+  "state_variations": [
+    {
+      "state": "state.DL",
+      "detail": "Highest minimum wages; revised Apr & Oct. Illustrative (Apr 2025 notification): unskilled ₹18,456, semi-skilled ₹20,371, skilled ₹22,411 per month — verify current. No PT. LWF small monthly amounts (verify).",
+      "terms": [
+        "chowkidar",
+        "guard"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Minimum wages by zone (I/II/III) and scheduled employment (security: 'Security Guards Board' for Mumbai/Thane/Pune under MH Private Security Guards Act 1981 — registered guards via board, board levy). PT ₹200/month (₹300 Feb). MLWF half-yearly (verify ₹25/₹75).",
+      "terms": [
+        "Security Guards Board",
+        "MLWF"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Zone-wise minimum wages (Zone I Bengaluru); 2025 draft revision major hike (verify). PT ₹200/month above ₹25,000. LWF annual (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Minimum wages per G.O. by employment; LWF annual; PT half-yearly by local bodies.",
+      "terms": [
+        "kaaval"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "High minimum wages; Kerala Private Security Agencies rules; PT half-yearly; welfare fund boards.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Minimum wages revised (2025 — verify large revision); LWF 0.2% of wages capped (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Minimum wages revised Apr & Oct (VDA); no PT.",
+      "terms": [
+        "chaukidaar"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Minimum wages by zone (Municipal Corporation / Municipality / other); PT ₹200/month above ₹12,000; LWF half-yearly.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Minimum wages half-yearly VDA; PT ₹200 top slab; 'darwan' term.",
+      "terms": [
+        "darwan"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "PT on salaries; minimum wages by employment.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "PT; minimum wages by employment.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Punjab LWF; development tax ₹200/month (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Minimum wages; no PT.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Minimum wages with VDA Apr/Oct; PT; LWF.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CH",
+      "detail": "UT — UTGST instead of SGST; Punjab-linked rates (verify).",
+      "terms": [],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "chowkidar",
+      "lang": "hi_latn",
+      "means": "chg.manpower_security_facility.guard_rate_per_month"
+    },
+    {
+      "term": "darwan",
+      "lang": "bn_latn",
+      "means": "chg.manpower_security_facility.guard_rate_per_month"
+    },
+    {
+      "term": "rakhwaldar",
+      "lang": "mr_latn",
+      "means": "chg.manpower_security_facility.guard_rate_per_month"
+    },
+    {
+      "term": "safai karmachari",
+      "lang": "hi_latn",
+      "means": "chg.manpower_security_facility.housekeeping_per_head"
+    },
+    {
+      "term": "jamadar",
+      "lang": "hi_latn",
+      "means": "chg.manpower_security_facility.housekeeping_per_head"
+    },
+    {
+      "term": "mali",
+      "lang": "hi_latn",
+      "means": "chg.manpower_security_facility.gardener_per_head"
+    },
+    {
+      "term": "hajri",
+      "lang": "hi_latn",
+      "means": "chg.manpower_security_facility.labour_per_day"
+    },
+    {
+      "term": "dihadi",
+      "lang": "hi_latn",
+      "means": "chg.manpower_security_facility.labour_per_day"
+    },
+    {
+      "term": "theka mazdoor",
+      "lang": "hi_latn",
+      "means": "chg.manpower_security_facility.labour_per_day"
+    },
+    {
+      "term": "kooli",
+      "lang": "ta_latn",
+      "means": "chg.manpower_security_facility.labour_per_day"
+    },
+    {
+      "term": "mukadam",
+      "lang": "mr_latn",
+      "means": "chg.manpower_security_facility.contractor_commission_per_worker"
+    },
+    {
+      "term": "pagaar",
+      "lang": "mr_latn",
+      "means": "chg.manpower_security_facility.basic_wage"
+    },
+    {
+      "term": "mahangai bhatta",
+      "lang": "hi_latn",
+      "means": "chg.manpower_security_facility.basic_wage"
+    },
+    {
+      "term": "double duty",
+      "lang": "hi_latn",
+      "means": "chg.manpower_security_facility.overtime"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "PF @13%",
+      "ESI @3.25%",
+      "bonus @8.33%",
+      "service charge %",
+      "security guard",
+      "PSARA",
+      "per guard per month",
+      "housekeeping staff",
+      "manpower supply",
+      "minimum wages",
+      "VDA",
+      "relieving charges",
+      "CLRA licence",
+      "PF code + ESI code on bill"
+    ],
+    "medium": [
+      "supervisor",
+      "attendance",
+      "duty days",
+      "26 days",
+      "consumables",
+      "machinery",
+      "pest control",
+      "gardener",
+      "OT hours"
+    ],
+    "weak": [
+      "staff",
+      "charges",
+      "per month"
+    ],
+    "hsn_prefixes": [
+      "9985",
+      "99851",
+      "99852",
+      "99853",
+      "998597",
+      "998223"
+    ],
+    "units": [
+      "unit.person",
+      "unit.day",
+      "unit.month",
+      "unit.shift",
+      "unit.hour",
+      "unit.sq_foot"
+    ],
+    "negative": [
+      "licence key",
+      "rent",
+      "tuition",
+      "kg",
+      "freight"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.manpower_security_facility.min_wage_floor",
+      "check": "basic_vda ≥ notified minimum wage (state, zone, skill, effective date) — else flag non-compliance",
+      "severity": "error"
+    },
+    {
+      "id": "rule.manpower_security_facility.pf_calc",
+      "check": "employer_pf = min(basic_vda, 15000) × 13% (±₹1) unless contract 'PF on actual'",
+      "severity": "error"
+    },
+    {
+      "id": "rule.manpower_security_facility.esi_calc",
+      "check": "employer_esi = gross × 3.25% if gross ≤ 21000; 0 otherwise (subject to contribution-period rule)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.manpower_security_facility.bonus_calc",
+      "check": "bonus ≥ max(7000, min_wage) × 8.33% and ≤ 20%",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.manpower_security_facility.cost_sheet_sum",
+      "check": "cost_per_head = gross + PF + ESI + bonus + leave + NFH + gratuity + uniform + LWF + insurance (±₹1); rate_per_head = cost × (1 + margin%)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.manpower_security_facility.attendance_proration",
+      "check": "amount = heads × rate × duty_days / days_basis; duty_days ≤ heads × days in month",
+      "severity": "error"
+    },
+    {
+      "id": "rule.manpower_security_facility.ot_rate",
+      "check": "ot_rate = 2 × gross / days_basis / 8 (±₹1)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.manpower_security_facility.security_rcm",
+      "check": "If supplier_constitution ≠ body_corporate and client registered and service = security → GST on bill must be 0 with RCM legend",
+      "severity": "error"
+    },
+    {
+      "id": "rule.manpower_security_facility.gst_on_whole",
+      "check": "GST computed on wages + statutory + margin (not only on margin) unless genuine pure-agent conditions documented",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.manpower_security_facility.school_exempt",
+      "check": "Client school_upto_hs + security/cleaning/housekeeping → GST 0; higher education → 18%",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.manpower_security_facility.arrears_period",
+      "check": "Arrears debit note period starts from VDA effective date; Δ × days × heads with statutory loading",
+      "severity": "info"
+    },
+    {
+      "id": "rule.manpower_security_facility.tds_194c",
+      "check": "TDS memo 1% (individual/HUF) or 2% (others) on taxable value",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Chowkidar for a housing society, Lucknow — informal (nano)",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "header": {
+        "supplier": "Ram Naresh Singh Security (proprietor, unregistered)",
+        "pan": "BQRPS4455K",
+        "gstin": null,
+        "bill_no": "12",
+        "date": "2026-12-01",
+        "client": "Gomti Vihar Residents Welfare Samiti (unregistered RWA)"
+      },
+      "lines": [
+        {
+          "desc": "Day chowkidar Nov 2026 — 30 days",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.month",
+          "rate": 12500,
+          "gst": 0,
+          "amount": 12500.0
+        },
+        {
+          "desc": "Night chowkidar Nov 2026 — 28 of 30 nights (2 absent)",
+          "sac": null,
+          "qty": 28,
+          "unit": "unit.day",
+          "rate": 450,
+          "gst": 0,
+          "amount": 12600.0
+        },
+        {
+          "desc": "Torch cells & whistle",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 150,
+          "gst": 0,
+          "amount": 150.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 25250.0,
+        "total_tax": 0.0,
+        "gross_total": 25250.0,
+        "invoice_total": 25250.0
+      },
+      "notes": "No GST (unregistered); no PF/ESI (below coverage thresholds). Per-night ₹450 × 28 = ₹12,600. Pays by UPI/cash; minimum-wage compliance not shown — flag.",
+      "tax_mode": "none"
+    },
+    {
+      "title": "Delhi security agency (Pvt Ltd) — 12 guards + 1 supervisor to warehouse, full cost sheet",
+      "scale": "scale.small",
+      "state": "state.DL",
+      "header": {
+        "supplier": "Shieldline Protection Services Pvt Ltd (07AAKCS3344B1Z6)",
+        "psara": "PSARA/DL/2022/0456",
+        "pf_code": "DLCPM0012345000",
+        "esic_code": "11000123450001001",
+        "invoice_no": "SPS/DL/26/1123",
+        "date": "2026-12-01",
+        "client": "Northgate Logistics Pvt Ltd, Delhi (07AAHCN5566K1Z2)",
+        "billing_month": "Nov-2026",
+        "days_basis": 26,
+        "cost_sheet_per_guard": {
+          "basic_vda_semi_skilled": 20371.0,
+          "employer_pf_13pct_on_15000": 1950.0,
+          "employer_esi_3_25pct": 662.06,
+          "bonus_8_33pct": 1696.9,
+          "leave_1_5_days": 1175.25,
+          "nfh_9_days_per_year": 587.63,
+          "gratuity_4_81pct": 979.85,
+          "uniform": 500.0,
+          "cost_per_head": 27922.69,
+          "service_charge_10pct": 2792.27,
+          "rate_per_guard": 30714.96
+        }
+      },
+      "lines": [
+        {
+          "desc": "Security guards (8 h, semi-skilled) — 12 × 26 days, 310 duties present",
+          "sac": "998525",
+          "qty": 310,
+          "unit": "unit.day",
+          "rate": 1181.34,
+          "gst": 18,
+          "amount": 366215.4
+        },
+        {
+          "desc": "Supervisor — 1 × full month",
+          "sac": "998525",
+          "qty": 1,
+          "unit": "unit.month",
+          "rate": 32000.0,
+          "gst": 18,
+          "amount": 32000.0
+        },
+        {
+          "desc": "Overtime 48 h @ 2 × (20,371/26/8)",
+          "sac": "998525",
+          "qty": 48,
+          "unit": "unit.hour",
+          "rate": 195.88,
+          "gst": 18,
+          "amount": 9402.24
+        }
+      ],
+      "totals": {
+        "taxable_value": 407617.64,
+        "gst_breakup": [
+          {
+            "rate_pct": 18,
+            "taxable": 407617.64,
+            "cgst": 36685.59,
+            "sgst": 36685.59
+          }
+        ],
+        "total_tax": 73371.18,
+        "gross_total": 480988.82,
+        "round_off": 0.18,
+        "invoice_total": 480989.0,
+        "tds_memo": {
+          "section": "194C / 393 Table (contractor)",
+          "rate_pct": 2,
+          "on": 407617.64,
+          "amount": 8152.0
+        },
+        "net_receivable": 472837.0
+      },
+      "notes": "Minimum wage figure illustrative (Delhi Apr 2025 semi-skilled) — verify current VDA. Body corporate supplier → forward charge 18% on whole value incl. wages. Contracted 312 duties; 2 absent duties prorated out.",
+      "tax_mode": "intra"
+    },
+    {
+      "title": "Gurugram proprietor security agency → registered company (RCM)",
+      "scale": "scale.micro",
+      "state": "state.HR",
+      "header": {
+        "supplier": "Jai Bajrang Security Services (proprietorship, 06ABCPB7788N1ZQ)",
+        "invoice_no": "JBS/26-27/087",
+        "date": "2026-11-30",
+        "client": "Aravalli Auto Parts Pvt Ltd (06AACCA9900L1Z4)",
+        "legend": "Tax payable on reverse charge: YES — security services by a person other than body corporate",
+        "billing_month": "Nov-2026"
+      },
+      "lines": [
+        {
+          "desc": "Guards 12-h shift (incl. 4 h OT) — 6 × ₹24,500 × 30/30",
+          "sac": "998525",
+          "qty": 6,
+          "unit": "unit.month",
+          "rate": 24500,
+          "gst": 18,
+          "amount": 147000.0
+        },
+        {
+          "desc": "Lady guard 8 h — 1 × ₹19,000 × 27/30",
+          "sac": "998525",
+          "qty": 1,
+          "unit": "unit.month",
+          "rate": 17100,
+          "gst": 18,
+          "amount": 17100.0
+        },
+        {
+          "desc": "Weekly-off reliever 1/6 on 7-day posts",
+          "sac": "998525",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 24500,
+          "gst": 18,
+          "amount": 24500.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 188600.0,
+        "rcm_tax_payable_by_recipient": 33948.0,
+        "rcm_breakup_memo": [
+          {
+            "rate_pct": 18,
+            "taxable": 188600.0,
+            "cgst": 16974.0,
+            "sgst": 16974.0
+          }
+        ],
+        "total_tax": 0.0,
+        "gross_total": 188600.0,
+        "round_off": 0.0,
+        "invoice_total": 188600.0,
+        "tds_memo": {
+          "section": "194C individual / 393 Table",
+          "rate_pct": 1,
+          "on": 188600.0,
+          "amount": 1886.0
+        },
+        "net_receivable": 186714.0
+      },
+      "notes": "Recipient pays CGST+SGST under RCM. TDS 1% as proprietor. Reliever = (6 × 24,500)/6.",
+      "tax_mode": "rcm_intra"
+    },
+    {
+      "title": "Bengaluru IFM — housekeeping + consumables + machinery to IT park office",
+      "scale": "scale.medium",
+      "state": "state.KA",
+      "header": {
+        "supplier": "CleanSphere Facility Services Pvt Ltd (29AAFCC1234H1ZP)",
+        "invoice_no": "CSF/KA/2627/2210",
+        "date": "2026-12-02",
+        "client": "Tessaract Labs India Pvt Ltd (29AAGCT4455J1Z1)",
+        "billing_month": "Nov-2026"
+      },
+      "lines": [
+        {
+          "desc": "Housekeepers (unskilled, Zone I) — 18 × ₹27,850 all-in rate, 462/468 duties",
+          "sac": "998533",
+          "qty": 462,
+          "unit": "unit.day",
+          "rate": 1071.15,
+          "gst": 18,
+          "amount": 494871.3
+        },
+        {
+          "desc": "HK supervisor — 2 × ₹36,500",
+          "sac": "998533",
+          "qty": 2,
+          "unit": "unit.month",
+          "rate": 36500,
+          "gst": 18,
+          "amount": 73000.0
+        },
+        {
+          "desc": "Consumables at actuals (annexure)",
+          "sac": "998533",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 38640,
+          "gst": 18,
+          "amount": 38640.0
+        },
+        {
+          "desc": "Handling on consumables @8%",
+          "sac": "998533",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": 3091.2,
+          "gst": 18,
+          "amount": 3091.2
+        },
+        {
+          "desc": "Scrubber-drier hire 1 + vacuum 2",
+          "sac": "998533",
+          "qty": 1,
+          "unit": "unit.month",
+          "rate": 14500,
+          "gst": 18,
+          "amount": 14500.0
+        },
+        {
+          "desc": "Less: penalty — washroom audit score < 85% (as price reduction per SLA)",
+          "sac": "998533",
+          "qty": 1,
+          "unit": "unit.unit_generic",
+          "rate": -5000,
+          "gst": 18,
+          "amount": -5000.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 619102.5,
+        "gst_breakup": [
+          {
+            "rate_pct": 18,
+            "taxable": 619102.5,
+            "cgst": 55719.23,
+            "sgst": 55719.23
+          }
+        ],
+        "total_tax": 111438.46,
+        "gross_total": 730540.96,
+        "round_off": 0.04,
+        "invoice_total": 730541.0,
+        "tds_memo": {
+          "section": "194C / 393 Table (contractor)",
+          "rate_pct": 2,
+          "on": 619102.5,
+          "amount": 12382.0
+        },
+        "net_receivable": 718159.0
+      },
+      "notes": "All-in rate built on Karnataka minimum wage + statutory + 9% margin (cost sheet in annexure; verify current KA wage).",
+      "tax_mode": "intra"
+    },
+    {
+      "title": "Kolkata housekeeping & security for a CBSE school (exempt)",
+      "scale": "scale.small",
+      "state": "state.WB",
+      "header": {
+        "supplier": "Eastern Guards & Services Pvt Ltd (19AACCE2233R1ZS)",
+        "invoice_no": "EGS/2627/0456",
+        "date": "2026-10-31",
+        "client": "St. Aurobindo Senior Secondary School (classes Nursery–XII)",
+        "legend": "Exempt — services to educational institution (security/cleaning/housekeeping), entry 66(b)(iii) Notfn 12/2017-CT(R)"
+      },
+      "lines": [
+        {
+          "desc": "Security guards 4 × ₹19,800",
+          "sac": "998525",
+          "qty": 4,
+          "unit": "unit.month",
+          "rate": 19800,
+          "gst": 0,
+          "amount": 79200.0
+        },
+        {
+          "desc": "Housekeeping staff 6 × ₹17,600",
+          "sac": "998533",
+          "qty": 6,
+          "unit": "unit.month",
+          "rate": 17600,
+          "gst": 0,
+          "amount": 105600.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 184800.0,
+        "total_tax": 0.0,
+        "gross_total": 184800.0,
+        "round_off": 0.0,
+        "invoice_total": 184800.0
+      },
+      "notes": "Exempt because school provides education up to higher secondary. If the client were a college, 18% would apply. Issue bill of supply.",
+      "tax_mode": "intra"
+    },
+    {
+      "title": "Ahmedabad pest control — annual contract instalment to restaurant",
+      "scale": "scale.micro",
+      "state": "state.GJ",
+      "header": {
+        "supplier": "Bugfree Pest Solutions (24AAIFB6677C1Z0)",
+        "invoice_no": "BPS/26/318",
+        "date": "2026-09-05",
+        "client": "Swad Thali Restaurant (24ABAFS1122M1ZV)"
+      },
+      "lines": [
+        {
+          "desc": "General pest control — monthly visit (Sep)",
+          "sac": "998531",
+          "qty": 1,
+          "unit": "unit.trip",
+          "rate": 1800,
+          "gst": 18,
+          "amount": 1800.0
+        },
+        {
+          "desc": "Rodent control — 12 bait stations × ₹75",
+          "sac": "998531",
+          "qty": 12,
+          "unit": "unit.piece",
+          "rate": 75,
+          "gst": 18,
+          "amount": 900.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 2700.0,
+        "gst_breakup": [
+          {
+            "rate_pct": 18,
+            "taxable": 2700.0,
+            "cgst": 243.0,
+            "sgst": 243.0
+          }
+        ],
+        "total_tax": 486.0,
+        "gross_total": 3186.0,
+        "round_off": 0.0,
+        "invoice_total": 3186.0
+      },
+      "notes": "Restaurant (5% no-ITC scheme) cannot take ITC — still charged 18%.",
+      "tax_mode": "intra"
+    }
+  ],
+  "edge_cases": [
+    "Agencies try to bill GST only on service charge treating wages as pure agent — AARs reject this; GST on full value unless contract makes the client the employer (payroll processing model).",
+    "Security RCM depends on supplier constitution: LLP is a body corporate? LLP is a body corporate under LLP Act — forward charge (verify); partnership firm/proprietor → RCM.",
+    "Recipient is a govt department registered only for TDS → supplier (non-body-corporate) pays forward charge, not RCM.",
+    "Composition-scheme recipient → supplier pays tax (RCM exclusion).",
+    "VDA revision mid-contract: arrears invoices with PF/ESI/bonus loading and margin; GST on debit note in the month issued.",
+    "26-day vs 30-day basis disputes: per-day rate differs (rate/26 vs rate/30); absent deduction should use the same basis.",
+    "12-hour shift rates must embed OT at double rate for hours beyond 8/9 — otherwise minimum-wage violation.",
+    "ESI ceiling crossed mid-contribution-period: ESI continues till period end; cost sheet may wrongly drop ESI.",
+    "Housekeeping to college/university (higher education) is taxable 18%; to schools exempt.",
+    "Sanitation services to municipal corporation (pure services, 243W function) exempt; same agency's guard services to municipal office may be taxable — function-wise test.",
+    "Labour codes (effective 21 Nov 2025 — verify state-rule readiness): 'wages' definition with 50% cap on exclusions may increase PF/gratuity base; cost sheets need revision.",
+    "Principal deducting penalty from bill: not consideration of a separate supply (Circular 178/10/2022) — agency can't reduce output GST unless it is a contractual price reduction via credit note.",
+    "Maharashtra: security guards in Mumbai/Thane/Pune engaged via Security Guards Board (registered agencies exempted) — board levy on wages (verify current position).",
+    "Unregistered nano agency supplying to registered company: security → RCM applies even if supplier unregistered (recipient self-invoice); other manpower from unregistered → no GST."
+  ],
+  "related_verticals": [
+    "vert.professional_services",
+    "vert.rent_leasing_property",
+    "vert.education_training",
+    "vert.government_supply_b2g",
+    "vert.construction_contracting_real_estate",
+    "vert.hotels_hospitality",
+    "vert.warehousing_cold_storage_3pl"
+  ],
+  "sources_to_verify": [
+    "Notfn 13/2017-CT(R) as amended (security services RCM entry, exceptions)",
+    "Notfn 12/2017-CT(R) entries 3 (pure services to govt/local authority) and 66 (educational institutions)",
+    "Circular 178/10/2022-GST — liquidated damages/penalties",
+    "AAR rulings on manpower supply — wages and statutory part of value (e.g., Karnataka/Maharashtra/Tamil Nadu AARs — verify citations)",
+    "EPF & MP Act 1952 / EPF scheme rates; ESI rates (3.25%/0.75%) and ceiling ₹21,000",
+    "Payment of Bonus Act / Code on Wages 2019; Payment of Gratuity Act / Code on Social Security 2020; OSH Code 2020 (labour codes effective 21 Nov 2025 — verify state rules)",
+    "Central and state minimum wage/VDA notifications (Apr/Oct) — Delhi, MH zones, KA zones, HR, UP, GJ, TN, KL, WB",
+    "PSARA 2005 and state rules; Maharashtra Private Security Guards (Regulation of Employment and Welfare) Act 1981",
+    "State LWF Acts and PT Acts",
+    "Income-tax Act 2025 sec 393 Table — contractor payments serial"
+  ]
+}

@@ -1,0 +1,6233 @@
+{
+  "id": "vert.fmcg_distribution",
+  "name": "FMCG distribution (company → C&F → super stockist → distributor → wholesaler → retailer; modern trade, e-B2B, CSD)",
+  "sector": "trading",
+  "summary": "Fast-moving consumer goods (packaged food, beverages, personal care, home care, OTC-like wellness, tobacco-adjacent) move from the brand owner's plant or contract manufacturer by stock transfer to a C&F/depot (same company, other-state GSTIN), then by primary sale to super stockists (rural/upcountry) or distributors (urban 'redistribution stockists'), then by secondary sale to wholesalers/sub-stockists and retailers on fixed beats, and finally tertiary sale to consumers at or below MRP. The whole price ladder is anchored to the tax-inclusive MRP: PTR, PTD/PTS, PTSS are derived from MRP by fixed margins. Most money in the trade moves through schemes (on-invoice, free goods, QPS, slab, display, target) and their claim settlement by credit notes; the GST value of each depends on sec 15(3) conditions. Modern trade adds PO/ASN/GRN-driven billing with back margins and deductions; e-B2B apps and company retailer apps add platform-generated bills. A one-man sub-stockist in a village writes a kacha parchi by the 'peti' and 'ladi'; a listed FMCG company runs SAP with e-invoice, DMS integration and automated claim settlement.",
+  "typical_roles": [
+    "role.brand_owner",
+    "role.manufacturer",
+    "role.contract_manufacturer",
+    "role.c_and_f_agent",
+    "role.super_stockist",
+    "role.distributor",
+    "role.sub_distributor",
+    "role.wholesaler",
+    "role.retailer",
+    "role.institutional_supplier",
+    "role.trader_stockist",
+    "role.importer",
+    "role.d2c_brand"
+  ],
+  "typical_channels": [
+    "chan.general_trade",
+    "chan.modern_trade",
+    "chan.van_sales",
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.marketplace",
+    "chan.quick_commerce",
+    "chan.csd_canteen",
+    "chan.institutional",
+    "chan.horeca",
+    "chan.branch_transfer",
+    "chan.tele_order",
+    "chan.dealer_network",
+    "chan.d2c_website"
+  ],
+  "billing_models": [
+    "bm.mrp_based",
+    "bm.per_piece",
+    "bm.contract_rate",
+    "bm.consignment_sale",
+    "bm.free_of_cost",
+    "bm.running_account",
+    "bm.commission"
+  ],
+  "subsegments": [
+    {
+      "id": "vert.fmcg_distribution.company_primary",
+      "name": "Brand owner / manufacturer primary billing",
+      "notes": "Plant → depot/C&F is a stock transfer between distinct persons (different GSTINs) on a tax invoice; depot → distributor/super stockist is the primary sale.",
+      "billing_specifics": [
+        "Stock transfer invoice valued at 90% of price charged to unrelated customers or cost+10% under Rule 28/30 (full ITC recipient: invoice value deemed OMV)",
+        "Primary invoice priced at PTD/PTSS ex-tax, by case (CS/CB) with units-per-case (UPC)",
+        "On-invoice scheme discount (OID) and trade discount shown before GST; CD shown as 'CD available if paid by <date>' not deducted",
+        "IRN + QR (e-invoice) and e-way bill Part A/B mandatory at this scale",
+        "Batch, MFG/PKD date, best-before and MRP printed per line; HSN 6/8 digit",
+        "Claims/schemes settled monthly by credit note referencing scheme code"
+      ]
+    },
+    {
+      "id": "vert.fmcg_distribution.cnf_agent",
+      "name": "Carrying & forwarding (C&F/CFA) agent",
+      "notes": "Holds company stock on consignment in the company's name/GSTIN (company registers the premises as additional place of business). C&F does not own stock.",
+      "billing_specifics": [
+        "Invoices to distributors are raised in the company's name and GSTIN (C&F operates the company's ERP/DMS terminal)",
+        "C&F bills company only for its service: commission % of dispatches or per-case handling + godown rent + local freight, 18% GST (SAC 9967/9985 — verify)",
+        "TDS on C&F commission by company (194H 2% or 194C — depends on contract; 2025 Act sec 393 table — verify)",
+        "Stock statements, transit damage reports, and GRN of company stock transfer"
+      ]
+    },
+    {
+      "id": "vert.fmcg_distribution.super_stockist",
+      "name": "Super stockist (SS)",
+      "notes": "Buys from company at PTSS, sells to sub-stockists/rural distributors at PTS/PTD; common for rural, upcountry, NE and hill states.",
+      "billing_specifics": [
+        "Margin 2–5% on PTSS; often 'commission on secondary' paid by company credit note",
+        "Bills sub-stockists in full cases; transport subsidy claim for remote towns",
+        "Usually Tally/Busy/Marg; e-invoice if AATO > ₹5 cr"
+      ]
+    },
+    {
+      "id": "vert.fmcg_distribution.redistribution_stockist",
+      "name": "Distributor / redistribution stockist (RS)",
+      "notes": "Exclusive territory distributor for one or several companies; employs or is supported with company-paid salesmen (DSR/ISR); runs company-mandated DMS.",
+      "billing_specifics": [
+        "Secondary invoice at PTR (ex-tax) to retailers, at PTW/PTS to wholesalers",
+        "Bill generated from salesman's handheld order (beat/route, outlet code)",
+        "Scheme lines: free qty (0 value), slab %, QPS accrual, display payouts",
+        "Mixed GST rates 5/18/40 on one bill with rate-wise summary",
+        "Claims to company: scheme pass-through, damage/expiry, rate difference, DSR salary, transport",
+        "Separate DMS invoice series per company (multi-company distributors keep one GSTIN but several series)"
+      ]
+    },
+    {
+      "id": "vert.fmcg_distribution.sub_stockist_wholesaler",
+      "name": "Sub-stockist / wholesaler / semi-wholesaler (mandi bazaar)",
+      "notes": "Buys in cases from distributor/SS, sells to small retailers and rural shops; cash-and-carry or on short credit; price-driven ('rate pe maal').",
+      "billing_specifics": [
+        "Rates quoted per case/dozen/ladi rather than per unit; 'net rate' after all schemes",
+        "Often composition dealer or unregistered; kacha parchi + pakka bill only on demand",
+        "Mixes multiple companies' goods on one bill; schemes passed or kept",
+        "Wholesale markets: Sadar Bazar (Delhi), Masjid Bunder (Mumbai), Burrabazar (Kolkata), Kalupur (Ahmedabad), Parrys/Kothawal Chavadi (Chennai), Chickpet (Bengaluru)"
+      ]
+    },
+    {
+      "id": "vert.fmcg_distribution.retail_cum_distributor",
+      "name": "Retail + distributor combination",
+      "notes": "Same owner runs a kirana/supermarket and holds a distributorship; one GSTIN, two activities.",
+      "billing_specifics": [
+        "Retail counter bills at MRP/selling price (B2C), distribution bills at PTR (B2B)",
+        "Must not claim retailer schemes on own retail (companies audit 'self-billing')",
+        "Separate invoice series recommended (e.g. R/ and D/ prefixes)"
+      ]
+    },
+    {
+      "id": "vert.fmcg_distribution.van_sales",
+      "name": "Van sales / ready-stock selling",
+      "notes": "Salesman loads a van, bills on the spot via handheld printer, collects cash/UPI; common for beverages, ice cream, biscuits, rural reach.",
+      "billing_specifics": [
+        "Load-out challan (delivery challan) for stock in van, settled at day end against bills",
+        "Thermal 2/3-inch receipts with outlet code, GSTIN if available, round-off",
+        "Spot schemes (free goods) printed at zero value",
+        "E-way bill for van stock when value exceeds state limit (movement for supply where recipient unknown — challan basis)"
+      ]
+    },
+    {
+      "id": "vert.fmcg_distribution.modern_trade",
+      "name": "Modern trade (MT) / key accounts",
+      "notes": "Supermarket/hypermarket chains and cash & carry (e.g. DMart, Reliance Retail, More, Spencer's, Star, Lulu, Metro/Reliance cash & carry).",
+      "billing_specifics": [
+        "Invoice only against a valid PO; PO number, line item, quantity and cost price must match (PO compliance)",
+        "ASN (advance shipping notice) before delivery; delivery appointment slot",
+        "Payment on GRN quantity, not invoice quantity; shortage/damage/expired debited",
+        "Front margin (in cost price), back margin (periodic credit note), listing fee, display/gondola/catalogue fees billed by retailer at 18%",
+        "Shelf-life rule at receipt (commonly ≥ 60–75% remaining — verify per chain)",
+        "EAN/GTIN barcode mandatory on each SKU; article code of retailer mapped"
+      ]
+    },
+    {
+      "id": "vert.fmcg_distribution.ecom_b2b",
+      "name": "e-B2B apps and company retailer apps",
+      "notes": "Platforms (e.g. Udaan, Jumbotail, JioMart Partner/ Reliance retail partner apps) and company apps (e.g. HUL Shikhar — verify) let retailers order directly.",
+      "billing_specifics": [
+        "Invoice issued by platform's own trading entity or by the mapped distributor (marketplace model)",
+        "Platform scheme/coupon funded by brand or platform; delivery fee",
+        "Payment via app wallet/credit line (BNPL); GST TCS 0.5% only where a marketplace (ECO) model applies"
+      ]
+    },
+    {
+      "id": "vert.fmcg_distribution.csd_institutional",
+      "name": "CSD canteen / CPC / institutional supply",
+      "notes": "Canteen Stores Department supplies URCs (unit run canteens) for defence personnel; CPC (Kendriya Police Kalyan Bhandar) for CAPF.",
+      "billing_specifics": [
+        "Supplier quotes CSD-specific net price, lower than trade, on CSD rate contract",
+        "CSD retail price below MRP; 50% GST refund concession on CSD supplies to URCs/authorised customers (verify current notification)",
+        "Supply against CSD indent/purchase order to CSD depots; no trade schemes"
+      ]
+    },
+    {
+      "id": "vert.fmcg_distribution.horeca_institutional",
+      "name": "HoReCa and institutional packs",
+      "notes": "Bulk packs (5 kg ketchup, 1 kg tea, 15 L oil) supplied to hotels, caterers, offices.",
+      "billing_specifics": [
+        "Contract price per pack; credit 30–60 days",
+        "No MRP back-calc for institutional packs labelled 'not for retail sale'"
+      ]
+    },
+    {
+      "id": "vert.fmcg_distribution.export_import",
+      "name": "Imported FMCG distribution",
+      "notes": "Importer-distributors of imported chocolates, cosmetics, food; MRP sticker must show importer name.",
+      "billing_specifics": [
+        "Landed cost includes BCD + SWS + IGST (credit) + clearing",
+        "MRP sticker and FSSAI import clearance number",
+        "Best-before driven discounting"
+      ]
+    }
+  ],
+  "hsn_sac": [
+    {
+      "code": "1905",
+      "description": "Biscuits, cakes, rusk, bread products",
+      "gst_rate_pct": 5,
+      "notes": "Plain bread/khakhra/roti nil (1905 90 specific) — verify sub-headings",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1704",
+      "description": "Sugar confectionery (toffees, candy, chewing gum)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "1806",
+      "description": "Chocolate and cocoa preparations",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2106 90",
+      "description": "Namkeen, bhujia, mixtures, ready-to-eat snacks, food preparations n.e.s.",
+      "gst_rate_pct": 5,
+      "notes": "Pan masala within 2106 90 is 40%",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2105",
+      "description": "Ice cream and edible ice",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0405",
+      "description": "Butter, ghee, dairy spreads",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0406",
+      "description": "Cheese; pre-packaged paneer nil",
+      "gst_rate_pct": 5,
+      "notes": "Pre-packaged and labelled paneer 0% from 22 Sep 2025",
+      "confidence": "verify"
+    },
+    {
+      "code": "0401",
+      "description": "Milk incl. UHT milk",
+      "gst_rate_pct": 0,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0403",
+      "description": "Curd, lassi, buttermilk (pre-packaged)",
+      "gst_rate_pct": 5,
+      "notes": "Loose curd/lassi nil; pre-packaged labelled — verify post GST 2.0",
+      "confidence": "verify"
+    },
+    {
+      "code": "1902",
+      "description": "Pasta, noodles, vermicelli",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1904",
+      "description": "Cornflakes, cereal flakes, muesli",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "1901",
+      "description": "Malt extract, health drinks, infant food preparations",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2103",
+      "description": "Sauces, ketchup, mixed condiments, mustard",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2101",
+      "description": "Instant coffee, tea/coffee extracts",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0902",
+      "description": "Tea (packaged)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0901",
+      "description": "Coffee (roasted/ground)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0910",
+      "description": "Spices, masala blends (packaged)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1006/1101",
+      "description": "Rice, atta pre-packaged & labelled",
+      "gst_rate_pct": 5,
+      "notes": "Loose/unbranded nil",
+      "confidence": "verify"
+    },
+    {
+      "code": "1507-1515",
+      "description": "Edible oils (soyabean, sunflower, mustard, groundnut, palm)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1701",
+      "description": "Sugar",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2201",
+      "description": "Packaged drinking water / mineral water",
+      "gst_rate_pct": 5,
+      "notes": "GST 2.0 cut from 18%/12% — verify sub-heading split",
+      "confidence": "verify"
+    },
+    {
+      "code": "2202 10",
+      "description": "Aerated waters, sugared or flavoured beverages, caffeinated beverages",
+      "gst_rate_pct": 40,
+      "notes": "Demerit; compensation cess gone",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2202 99",
+      "description": "Fruit-pulp/juice based drinks, plant-based milk",
+      "gst_rate_pct": 5,
+      "notes": "Carbonated fruit drinks 40% — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "2009",
+      "description": "Fruit and vegetable juices",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3401",
+      "description": "Toilet soap bars, washing soap bars",
+      "gst_rate_pct": 5,
+      "notes": "Toilet soap 5% post GST 2.0; detergent cakes may differ — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "3402",
+      "description": "Detergent powder, liquid detergent, dishwash liquid",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3305",
+      "description": "Hair oil, shampoo, hair cream",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3306",
+      "description": "Toothpaste, tooth powder, dental floss",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9603 21",
+      "description": "Toothbrushes",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3307",
+      "description": "Shaving cream, deodorants, agarbatti (3307 41)",
+      "gst_rate_pct": 18,
+      "notes": "Shaving cream/after-shave 5% post GST 2.0; deodorant/perfume 18%; agarbatti 5% — verify split",
+      "confidence": "verify"
+    },
+    {
+      "code": "3304",
+      "description": "Cosmetics, talcum/face powder, creams",
+      "gst_rate_pct": 18,
+      "notes": "Talcum/face powder 5% post GST 2.0 — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "9619",
+      "description": "Sanitary napkins (nil), diapers (5%)",
+      "gst_rate_pct": 5,
+      "notes": "Sanitary napkins nil",
+      "confidence": "verify"
+    },
+    {
+      "code": "4818",
+      "description": "Toilet paper, tissues, napkins",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "3808",
+      "description": "Insecticides, mosquito coils/repellents",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3605",
+      "description": "Safety matches",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "3406",
+      "description": "Candles",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2402",
+      "description": "Cigarettes",
+      "gst_rate_pct": 40,
+      "notes": "Valued on retail sale price from 1 Feb 2026; central excise also applies (outside GST)",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2403",
+      "description": "Chewing tobacco, zarda, khaini",
+      "gst_rate_pct": 40,
+      "notes": "From 1 Feb 2026 on RSP basis; see vert.tobacco_pan_masala",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2106 90 20",
+      "description": "Pan masala",
+      "gst_rate_pct": 40,
+      "notes": "Health Security se National Security Cess outside GST",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9985/9983",
+      "description": "Services billed by distributors/retailers to brands (display, promotion)",
+      "gst_rate_pct": 18,
+      "notes": "SAC 998397/998361 depending on nature — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "9967",
+      "description": "C&F/warehousing services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    }
+  ],
+  "header_fields": [
+    {
+      "id": "fld.fmcg_distribution.dms_invoice_no",
+      "name": "DMS invoice number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Bill No",
+          "Inv No",
+          "Invoice #",
+          "Doc No",
+          "Sales Inv No"
+        ],
+        "hi_latn": [
+          "bill number",
+          "parchi no"
+        ]
+      },
+      "validation": "≤16 chars, unique per FY per GSTIN; DMS often prefixes company code (e.g. HUL/2526/00123)",
+      "examples": [
+        "SI/25-26/004512",
+        "D0012-2627-1188"
+      ]
+    },
+    {
+      "id": "fld.fmcg_distribution.invoice_type",
+      "name": "Primary / secondary / tertiary flag",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "primary",
+        "secondary",
+        "tertiary",
+        "stock_transfer",
+        "sales_return",
+        "claim_cn"
+      ],
+      "aliases": {
+        "en": [
+          "Sale Type",
+          "Bill Type"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.distributor_code",
+      "name": "Distributor / stockist code (company-assigned)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Dist Code",
+          "RS Code",
+          "SS Code",
+          "Party Code",
+          "Customer Code"
+        ]
+      },
+      "examples": [
+        "RS102345",
+        "SS0451"
+      ]
+    },
+    {
+      "id": "fld.fmcg_distribution.outlet_code",
+      "name": "Retailer / outlet code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Retailer Code",
+          "Outlet ID",
+          "Party Code",
+          "Cust Code",
+          "UID"
+        ]
+      },
+      "examples": [
+        "OUT-77821"
+      ]
+    },
+    {
+      "id": "fld.fmcg_distribution.outlet_channel",
+      "name": "Outlet channel/class",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "grocery",
+        "chemist",
+        "cosmetic",
+        "pan_plus",
+        "general_store",
+        "wholesale",
+        "semi_wholesale",
+        "horeca",
+        "mt_local",
+        "eatery",
+        "rural"
+      ],
+      "aliases": {
+        "en": [
+          "Channel",
+          "Outlet Type",
+          "Class",
+          "Category"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.beat",
+      "name": "Beat / route",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Beat",
+          "Route",
+          "Beat Name",
+          "Line",
+          "Market"
+        ],
+        "hi_latn": [
+          "line",
+          "route"
+        ],
+        "mr_latn": [
+          "line"
+        ]
+      },
+      "examples": [
+        "Tue-Sitabuldi",
+        "Beat 4 - Sadar"
+      ]
+    },
+    {
+      "id": "fld.fmcg_distribution.salesman",
+      "name": "Salesman / DSR / ISR name and code",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Salesman",
+          "DSR",
+          "ISR",
+          "SR",
+          "S/M",
+          "Order Booker",
+          "PSR"
+        ],
+        "hi_latn": [
+          "salesman",
+          "seth ka ladka"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.van_no",
+      "name": "Van / delivery vehicle number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Van No",
+          "Vehicle No",
+          "Veh No",
+          "Delivery Van"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.order_ref",
+      "name": "Order no / PO no / app order id",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Order No",
+          "PO No",
+          "PO Ref",
+          "SO No",
+          "App Order ID"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.po_date_validity",
+      "name": "PO date and expiry (MT)",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PO Date",
+          "PO Valid Till",
+          "Delivery Date",
+          "Appointment Date"
+        ]
+      },
+      "validation": "Invoice date ≤ PO expiry; MT rejects deliveries after PO expiry"
+    },
+    {
+      "id": "fld.fmcg_distribution.asn_no",
+      "name": "ASN number (MT)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ASN",
+          "Advance Shipping Notice",
+          "Shipment No"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.grn_no",
+      "name": "GRN number and GRN qty (MT/receiver)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GRN",
+          "GRN No",
+          "MRN",
+          "Inward No",
+          "SRN"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.credit_days",
+      "name": "Credit days / due date",
+      "type": "number",
+      "required": false,
+      "unit": "unit.day",
+      "aliases": {
+        "en": [
+          "Credit Days",
+          "Due Date",
+          "Payment Terms",
+          "Terms"
+        ],
+        "hi_latn": [
+          "udhaar din",
+          "mudat"
+        ],
+        "gu_latn": [
+          "mudat"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.cd_terms",
+      "name": "Cash discount terms",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CD",
+          "Cash Disc",
+          "CD if paid by",
+          "Prompt payment discount"
+        ]
+      },
+      "examples": [
+        "CD 1% if paid within 7 days",
+        "CD 2% on cheque with order"
+      ]
+    },
+    {
+      "id": "fld.fmcg_distribution.scheme_period",
+      "name": "Scheme period / scheme code",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Scheme",
+          "Scheme Code",
+          "Promo Code",
+          "Scheme ID",
+          "Offer"
+        ]
+      },
+      "examples": [
+        "SCH-DEC26-SLAB01"
+      ]
+    },
+    {
+      "id": "fld.fmcg_distribution.fssai_no",
+      "name": "FSSAI licence number of seller (14 digits)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FSSAI",
+          "FSSAI Lic No",
+          "Food Lic"
+        ]
+      },
+      "validation": "14 digits; mandatory on invoices of food businesses (FSSAI order — verify)"
+    },
+    {
+      "id": "fld.fmcg_distribution.previous_outstanding",
+      "name": "Previous outstanding / total due",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Prev Bal",
+          "O/S",
+          "Outstanding",
+          "Opening Bal",
+          "Total Due"
+        ],
+        "hi_latn": [
+          "pichla baki",
+          "baaki"
+        ],
+        "gu_latn": [
+          "agal ni baki"
+        ],
+        "mr_latn": [
+          "magil baki"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.total_cases_units",
+      "name": "Total cases / units / weight (summary)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Total Cs",
+          "Tot Qty",
+          "Cases/Units",
+          "C/U",
+          "Tot Wt"
+        ]
+      },
+      "examples": [
+        "12 CS / 37 PC"
+      ]
+    },
+    {
+      "id": "fld.fmcg_distribution.claim_ref",
+      "name": "Claim / scheme settlement reference",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Claim No",
+          "Claim Ref",
+          "CN Against",
+          "Settlement No"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.retailer_gstin_status",
+      "name": "Retailer GSTIN or 'URP' (unregistered)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Retailer GSTIN",
+          "URD",
+          "URP",
+          "Unregistered"
+        ]
+      },
+      "validation": "B2B if 15-char GSTIN valid; else B2C (secondary to unregistered kirana is B2C small)"
+    },
+    {
+      "id": "fld.fmcg_distribution.delivery_mode",
+      "name": "Delivery mode",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "delivered",
+        "van_spot",
+        "self_pickup",
+        "transporter",
+        "courier",
+        "platform_logistics"
+      ],
+      "aliases": {
+        "en": [
+          "Dispatch Through",
+          "Mode",
+          "Delivery"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.weight_volume_total",
+      "name": "Total gross weight / volume (for freight & e-way bill)",
+      "type": "quantity",
+      "required": false,
+      "unit": "unit.kilogram",
+      "aliases": {
+        "en": [
+          "Gross Wt",
+          "Tot Wt",
+          "Weight"
+        ]
+      }
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.fmcg_distribution.sku_code",
+      "name": "SKU / material code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Item Code",
+          "SKU",
+          "Mat Code",
+          "Product Code",
+          "Art Code"
+        ]
+      },
+      "examples": [
+        "67012345",
+        "LUXSOAP150X4"
+      ]
+    },
+    {
+      "id": "fld.fmcg_distribution.ean",
+      "name": "EAN / GTIN barcode",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EAN",
+          "Barcode",
+          "GTIN",
+          "UPC"
+        ]
+      },
+      "validation": "EAN-13 with check digit; India GS1 prefix 890",
+      "examples": [
+        "8901030865278"
+      ]
+    },
+    {
+      "id": "fld.fmcg_distribution.description",
+      "name": "Item description with pack size",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Item",
+          "Product",
+          "Particulars",
+          "Description"
+        ],
+        "hi_latn": [
+          "maal",
+          "vivran"
+        ]
+      },
+      "examples": [
+        "Detergent Pwdr 1kg",
+        "Soap 4x100g PP Rs.10 off"
+      ]
+    },
+    {
+      "id": "fld.fmcg_distribution.hsn",
+      "name": "HSN code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "HSN/SAC",
+          "Tariff"
+        ]
+      },
+      "validation": "4 digits if AATO ≤ ₹5 cr else 6"
+    },
+    {
+      "id": "fld.fmcg_distribution.pack_size",
+      "name": "Pack size / net quantity",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Pack",
+          "Size",
+          "Grammage",
+          "Net Qty",
+          "SKU size"
+        ]
+      },
+      "examples": [
+        "150 g",
+        "1 L",
+        "5 g sachet"
+      ]
+    },
+    {
+      "id": "fld.fmcg_distribution.upc",
+      "name": "Units per case (UPC) / conversion",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "UPC",
+          "Conv",
+          "Case Size",
+          "Pcs/Case",
+          "Units/CS"
+        ],
+        "hi_latn": [
+          "peti me nag"
+        ]
+      },
+      "examples": [
+        "48",
+        "144",
+        "12x12"
+      ]
+    },
+    {
+      "id": "fld.fmcg_distribution.qty_cases",
+      "name": "Quantity in cases",
+      "type": "quantity",
+      "required": false,
+      "unit": "unit.case",
+      "aliases": {
+        "en": [
+          "CS",
+          "Cases",
+          "Ctn",
+          "CB",
+          "Box"
+        ],
+        "hi_latn": [
+          "peti",
+          "khoka",
+          "carton"
+        ],
+        "mr_latn": [
+          "peti",
+          "khoke"
+        ],
+        "gu_latn": [
+          "peti"
+        ],
+        "ta_latn": [
+          "petti"
+        ],
+        "te_latn": [
+          "petti"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.qty_units",
+      "name": "Quantity in loose units/pieces",
+      "type": "quantity",
+      "required": false,
+      "unit": "unit.piece",
+      "aliases": {
+        "en": [
+          "PC",
+          "Pcs",
+          "EA",
+          "Units",
+          "Nos",
+          "Loose"
+        ],
+        "hi_latn": [
+          "nag",
+          "pis",
+          "khula"
+        ],
+        "gu_latn": [
+          "nang"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.qty_total_units",
+      "name": "Total billed units",
+      "type": "quantity",
+      "required": false,
+      "unit": "unit.piece",
+      "aliases": {
+        "en": [
+          "Tot Units",
+          "Total Qty",
+          "Qty"
+        ]
+      },
+      "validation": "= qty_cases × upc + qty_units"
+    },
+    {
+      "id": "fld.fmcg_distribution.free_qty",
+      "name": "Free quantity (scheme)",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Free",
+          "FQ",
+          "Sch Qty",
+          "Free Qty",
+          "Bonus"
+        ],
+        "hi_latn": [
+          "free maal",
+          "muft",
+          "schem"
+        ],
+        "gu_latn": [
+          "free mal"
+        ],
+        "ta_latn": [
+          "ilavasam"
+        ]
+      },
+      "validation": "Billed at zero value; total units dispatched = billed + free"
+    },
+    {
+      "id": "fld.fmcg_distribution.mrp",
+      "name": "MRP per unit (incl. all taxes)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "MRP",
+          "M.R.P.",
+          "Max Retail Price",
+          "Retail Price"
+        ],
+        "hi_latn": [
+          "em aar pee",
+          "printed rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.ptr",
+      "name": "Price to retailer (ex-tax unless stated)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PTR",
+          "Rate",
+          "Retailer Rate",
+          "Billing Rate",
+          "Basic Rate"
+        ],
+        "hi_latn": [
+          "retailer rate",
+          "dukandar rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.ptd",
+      "name": "Price to distributor (PTD) / distributor landing",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PTD",
+          "DLP",
+          "Dist Price",
+          "Distributor Rate",
+          "DP"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.ptss",
+      "name": "Price to super stockist (PTSS)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PTSS",
+          "SS Rate",
+          "SS Price"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.pts",
+      "name": "Price to sub-stockist / wholesaler (PTS/PTW)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PTS",
+          "PTW",
+          "Wholesale Rate",
+          "WS Rate",
+          "Sub-stockist Rate"
+        ],
+        "hi_latn": [
+          "wholesale bhav",
+          "thok rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.billing_rate",
+      "name": "Billing rate (gross rate before discounts)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Rate",
+          "Gross Rate",
+          "List Price",
+          "LP",
+          "Base Rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.net_rate",
+      "name": "Net rate per unit after all on-invoice discounts (ex- or incl. tax as labelled)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Net Rate",
+          "NR",
+          "Eff Rate",
+          "Landing",
+          "NLC"
+        ],
+        "hi_latn": [
+          "net bhav",
+          "padta"
+        ],
+        "gu_latn": [
+          "padtar"
+        ],
+        "mr_latn": [
+          "padta bhav"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.gross_amount",
+      "name": "Gross amount (qty × rate)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Gross",
+          "Gross Amt",
+          "Value",
+          "Amount"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.scheme_code",
+      "name": "Scheme code applied on line",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Sch Code",
+          "Promo",
+          "Offer Code"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.scheme_disc_pct",
+      "name": "Scheme discount %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Sch%",
+          "Scheme %",
+          "SD%",
+          "Promo %"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.scheme_disc_amt",
+      "name": "Scheme discount amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Sch Amt",
+          "Scheme Disc",
+          "Sch Disc",
+          "Promo Amt"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.trade_disc_pct",
+      "name": "Trade / special discount %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "TD%",
+          "Disc%",
+          "Spl Disc",
+          "KD%"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "kasar"
+        ],
+        "gu_latn": [
+          "vatav"
+        ],
+        "mr_latn": [
+          "sut"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.cd_pct",
+      "name": "Cash discount % on line",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CD%",
+          "Cash Disc %"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.taxable_value",
+      "name": "Taxable value",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Taxable",
+          "Taxable Amt",
+          "Assessable Value",
+          "Net Amt (ex-tax)"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "required": true,
+      "enum": [
+        "0",
+        "5",
+        "18",
+        "40"
+      ],
+      "aliases": {
+        "en": [
+          "GST%",
+          "Tax%",
+          "Rate of Tax"
+        ]
+      },
+      "validation": "Only 0/5/18/40 for FMCG goods after 22 Sep 2025 (3% only for jewellery-type items)"
+    },
+    {
+      "id": "fld.fmcg_distribution.cgst_sgst_igst",
+      "name": "CGST/SGST/IGST amounts",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CGST",
+          "SGST",
+          "IGST",
+          "UTGST",
+          "Tax Amt"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.line_total",
+      "name": "Line total incl. tax",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Net Amount",
+          "Total",
+          "Amount",
+          "Line Total"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.batch_no",
+      "name": "Batch / lot number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Batch",
+          "B.No",
+          "Lot",
+          "Batch No"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.mfg_date",
+      "name": "Mfg / packed date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MFD",
+          "Mfg",
+          "PKD",
+          "Pkd On",
+          "Date of Mfg"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.expiry_date",
+      "name": "Expiry / best before / use by",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EXP",
+          "Best Before",
+          "BB",
+          "Use By",
+          "BBD"
+        ],
+        "hi_latn": [
+          "expiry",
+          "date over"
+        ]
+      },
+      "validation": "> invoice date; MT: remaining shelf life ≥ chain threshold"
+    },
+    {
+      "id": "fld.fmcg_distribution.margin_pct",
+      "name": "Margin % (retailer/distributor)",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Margin",
+          "Mgn%",
+          "RM%",
+          "DM%"
+        ],
+        "hi_latn": [
+          "margin",
+          "bachat",
+          "kamai"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.landing_cost",
+      "name": "Landing cost per unit (incl. or ex-tax)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Landing",
+          "LC",
+          "NLC",
+          "Net Landing Cost"
+        ],
+        "hi_latn": [
+          "padta",
+          "padtar"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.return_reason",
+      "name": "Return reason (sales return / claim)",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "expired",
+        "damaged",
+        "leaked",
+        "short_shelf_life",
+        "wrong_supply",
+        "near_expiry",
+        "market_return_salable",
+        "rate_difference",
+        "recall"
+      ],
+      "aliases": {
+        "en": [
+          "Reason",
+          "Return Type",
+          "Remarks"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.salable_flag",
+      "name": "Salable / non-salable flag on return",
+      "type": "enum",
+      "required": false,
+      "enum": [
+        "salable",
+        "non_salable"
+      ],
+      "aliases": {
+        "en": [
+          "Saleable",
+          "Non-saleable",
+          "S/NS",
+          "Good/Bad"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.weight_per_unit",
+      "name": "Net weight/volume per unit",
+      "type": "quantity",
+      "required": false,
+      "unit": "unit.gram",
+      "aliases": {
+        "en": [
+          "Net Wt",
+          "Gms",
+          "ml",
+          "Wt/Unit"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.po_line_ref",
+      "name": "PO line / retailer article code (MT)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Article Code",
+          "PO Line",
+          "Item No (Buyer)",
+          "Vendor Article"
+        ]
+      }
+    },
+    {
+      "id": "fld.fmcg_distribution.rsp",
+      "name": "Retail sale price / selling price below MRP",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RSP",
+          "Selling Price",
+          "SP",
+          "Offer Price",
+          "Our Price"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.fmcg_distribution.mrp_tax_inclusive",
+      "name": "MRP (tax-inclusive ceiling price)",
+      "kind": "informational",
+      "description": "Legal Metrology maximum retail price printed on pack, inclusive of all taxes; anchors every trade price. Not charged by distributors but drives back-calculation.",
+      "aliases": {
+        "en": [
+          "MRP",
+          "M.R.P.",
+          "Max Retail Price",
+          "MRP Rs",
+          "Incl. of all taxes"
+        ],
+        "hi": [
+          "अधिकतम खुदरा मूल्य"
+        ],
+        "hi_latn": [
+          "em aar pee",
+          "printed rate",
+          "chhapa rate"
+        ],
+        "gu_latn": [
+          "chhapel bhav"
+        ],
+        "mr_latn": [
+          "chhapil kimmat"
+        ],
+        "ta_latn": [
+          "adhigapatcha vilai"
+        ],
+        "bn_latn": [
+          "sarbochcho khuchro mulyo"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mrp",
+          "m.r.p",
+          "incl. of all taxes",
+          "max retail price"
+        ],
+        "regex": [
+          "(?i)\\bm\\.?r\\.?p\\.?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp"
+        ],
+        "basis": "fld.fmcg_distribution.mrp",
+        "formula": "ex_tax_mrp = MRP / (1 + gst_rate/100); tax_in_mrp = MRP - ex_tax_mrp",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "MRP is not the taxable value for normal FMCG; taxable value is the actual transaction value. Exception: tobacco/pan masala at retail sale price from 1 Feb 2026.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "Post GST 2.0 (22 Sep 2025) stock carried old MRP; revised MRP stickers allowed for a transition period (till 31 Dec 2025 — verify) — same SKU, two MRPs, two PTRs.",
+        "Price-off packs ('₹10 off') print a lower MRP or 'offer price' — use the effective printed MRP."
+      ]
+    },
+    {
+      "id": "chg.fmcg_distribution.ptss",
+      "name": "Price to super stockist (PTSS)",
+      "kind": "base_value",
+      "description": "Ex-tax price at which the company bills a super stockist.",
+      "aliases": {
+        "en": [
+          "PTSS",
+          "SS Rate",
+          "SS Price",
+          "Super Stockist Rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ptss",
+          "ss rate",
+          "super stockist"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.formula"
+        ],
+        "basis": "fld.fmcg_distribution.ptss",
+        "formula": "PTSS = PTD / (1 + ss_margin%)  (ss_margin typically 2–5%)",
+        "typical_range": {
+          "ss_margin_pct": [
+            2,
+            5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Taxable value at item rate.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.super_stockist"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Purchase/Sales",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.ptd",
+      "name": "Price to distributor (PTD / DLP)",
+      "kind": "base_value",
+      "description": "Ex-tax price at which company/SS bills the distributor (distributor landing price).",
+      "aliases": {
+        "en": [
+          "PTD",
+          "DLP",
+          "DP",
+          "Dist Price",
+          "Distributor Landing Price"
+        ],
+        "hi_latn": [
+          "distributor rate",
+          "company rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ptd",
+          "dlp",
+          "dist price",
+          "distributor price"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.formula"
+        ],
+        "basis": "fld.fmcg_distribution.ptd",
+        "formula": "PTD = PTR / (1 + dist_margin%)  (markup convention) | PTR × (1 − dist_margin%) (on-selling-price convention)",
+        "typical_range": {
+          "dist_margin_pct": [
+            3,
+            8
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.distributor",
+          "role.super_stockist"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Purchase/Sales",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Some companies quote PTD incl. GST; check whether 'Rate' column already includes tax by recomputing line total."
+      ]
+    },
+    {
+      "id": "chg.fmcg_distribution.pts",
+      "name": "Price to sub-stockist / wholesaler (PTS / PTW)",
+      "kind": "base_value",
+      "description": "Ex-tax price for sub-stockists, semi-wholesalers and wholesalers; between PTD and PTR.",
+      "aliases": {
+        "en": [
+          "PTS",
+          "PTW",
+          "WS Rate",
+          "Wholesale Price"
+        ],
+        "hi_latn": [
+          "thok bhav",
+          "wholesale rate"
+        ],
+        "gu_latn": [
+          "jathak bhav"
+        ],
+        "mr_latn": [
+          "ghaoug bhav",
+          "wholesale bhav"
+        ],
+        "ta_latn": [
+          "mothavilai"
+        ],
+        "te_latn": [
+          "tokku dhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pts",
+          "ptw",
+          "wholesale rate",
+          "w/s rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.formula"
+        ],
+        "basis": "fld.fmcg_distribution.pts",
+        "formula": "PTS = PTR × (1 − ws_disc%) (ws_disc 2–4%)",
+        "typical_range": {
+          "ws_disc_pct": [
+            1.5,
+            4
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.super_stockist",
+          "role.wholesaler",
+          "role.sub_distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.ptr",
+      "name": "Price to retailer (PTR)",
+      "kind": "base_value",
+      "description": "Ex-tax price at which distributor bills retailer; derived from MRP by retailer margin.",
+      "aliases": {
+        "en": [
+          "PTR",
+          "Retailer Rate",
+          "Rate",
+          "Billing Rate",
+          "RLP"
+        ],
+        "hi_latn": [
+          "retailer rate",
+          "dukandar rate",
+          "bill rate"
+        ],
+        "ta_latn": [
+          "kadai vilai"
+        ],
+        "kn_latn": [
+          "angadi bele"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ptr",
+          "retailer rate",
+          "rlp"
+        ],
+        "regex": [
+          "(?i)\\bptr\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp",
+          "calc.per_unit"
+        ],
+        "basis": "fld.fmcg_distribution.mrp",
+        "formula": "PTR_incl_tax = MRP × (1 − rm%) ; PTR = PTR_incl_tax / (1 + gst%)   (rm = retailer margin on MRP: grocery 8–15%, cosmetics 15–25%, confectionery 15–20%)",
+        "typical_range": {
+          "retailer_margin_on_mrp_pct": [
+            6,
+            25
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.super_stockist",
+          "role.wholesaler",
+          "role.sub_distributor",
+          "role.retailer"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Margin may be stated on PTR (markup) by some brands: PTR_incl = MRP/(1+rm%). Detect by checking which convention reconciles."
+      ]
+    },
+    {
+      "id": "chg.fmcg_distribution.billing_rate_vs_net_rate",
+      "name": "Billing rate vs net rate (effective landing)",
+      "kind": "informational",
+      "description": "Billing rate is the list rate printed; net rate is after all on-invoice and off-invoice schemes. Trade compares net rate across suppliers.",
+      "aliases": {
+        "en": [
+          "Net Rate",
+          "NR",
+          "Effective Rate",
+          "NLC"
+        ],
+        "hi_latn": [
+          "net bhav",
+          "padta",
+          "padta rate"
+        ],
+        "gu_latn": [
+          "padtar",
+          "net padtar"
+        ],
+        "mr_latn": [
+          "padta"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "net rate",
+          "nlc",
+          "eff rate",
+          "effective"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "net_rate = (gross − scheme − TD − CD − (free_qty_value)) / (billed_qty + free_qty)  (tax-incl. variant × (1+gst))",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Informational; never a separate taxable line.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.landing_cost",
+      "name": "Landing cost (NLC)",
+      "kind": "informational",
+      "description": "Total cost to the buyer per unit including tax (if no ITC), freight and minus all schemes; used for margin checks.",
+      "aliases": {
+        "en": [
+          "Landing",
+          "Landing Cost",
+          "NLC",
+          "LC"
+        ],
+        "hi_latn": [
+          "padta",
+          "landing"
+        ],
+        "gu_latn": [
+          "padtar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "landing",
+          "nlc",
+          "landed"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "landing = net_rate_ex_tax + freight_per_unit (+ GST if buyer is composition/unregistered)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.retailer_margin",
+      "name": "Retailer margin",
+      "kind": "informational",
+      "description": "Margin earned by retailer if sold at MRP.",
+      "aliases": {
+        "en": [
+          "Retailer Margin",
+          "RM",
+          "Margin"
+        ],
+        "hi_latn": [
+          "margin",
+          "bachat",
+          "kamai"
+        ],
+        "mr_latn": [
+          "napha"
+        ],
+        "gu_latn": [
+          "nafo"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "margin",
+          "rm%",
+          "retailer margin"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "rm% = (MRP − PTR_incl_tax) / MRP × 100",
+        "typical_range": {
+          "pct": [
+            6,
+            25
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.distributor_margin",
+      "name": "Distributor margin",
+      "kind": "informational",
+      "description": "Margin between PTD and PTR (or PTS).",
+      "aliases": {
+        "en": [
+          "Distributor Margin",
+          "DM",
+          "Dist Margin",
+          "RS margin"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "distributor margin",
+          "dm%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "dm% = (PTR − PTD)/PTD × 100",
+        "typical_range": {
+          "pct": [
+            3,
+            8
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.consumer_price_off",
+      "name": "Consumer price-off on pack ('₹X off')",
+      "kind": "informational",
+      "description": "Price-off printed on pack; MRP itself is lower or an 'offer MRP' is printed. Trade margins computed on offer MRP.",
+      "aliases": {
+        "en": [
+          "Price Off",
+          "PO",
+          "Rs 10 Off",
+          "PP (price pack)"
+        ],
+        "hi_latn": [
+          "das rupaye kam",
+          "offer pack"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rs off",
+          "₹ off",
+          "price off",
+          "pp"
+        ],
+        "regex": [
+          "(?i)(rs\\.?|₹)\\s*\\d+\\s*off"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "offer_mrp = MRP − price_off",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Value is the actual lower transaction price.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.extra_grammage",
+      "name": "Extra grammage / bonus pack ('20% extra')",
+      "kind": "informational",
+      "description": "More quantity at same MRP; no separate billing line.",
+      "aliases": {
+        "en": [
+          "Extra Grammage",
+          "20% Extra",
+          "Bonus Pack",
+          "XG"
+        ],
+        "hi_latn": [
+          "extra maal",
+          "zyada maal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "% extra",
+          "extra free",
+          "bonus pack"
+        ],
+        "regex": [
+          "(?i)\\d+\\s*%\\s*extra"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "No GST on the extra quantity; single supply at transaction value.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.banded_freebie",
+      "name": "Banded / on-pack freebie (buy shampoo get comb)",
+      "kind": "informational",
+      "description": "Free item physically banded with main product; one SKU code, one price.",
+      "aliases": {
+        "en": [
+          "Banded Pack",
+          "Free Gift on Pack",
+          "Combo",
+          "Freebie"
+        ],
+        "hi_latn": [
+          "saath me free",
+          "gift free"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "free with",
+          "banded",
+          "combo pack"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Composite/mixed supply: if sold as one pack for one price, mixed supply taxed at highest rate of components (sec 8(b)) — verify when freebie has higher rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.consumer_coupon_reimbursement",
+      "name": "Consumer coupon redemption reimbursement",
+      "kind": "reimbursement",
+      "description": "Retailer accepts company coupon from consumer, claims face value back from distributor/company.",
+      "aliases": {
+        "en": [
+          "Coupon Claim",
+          "Coupon Reimb"
+        ],
+        "hi_latn": [
+          "coupon ka paisa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "coupon claim",
+          "coupon reimb"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "sum(coupon_face_value × count)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Consideration from third party (company) for the retail sale may form part of value under sec 15(2)(e)? Commonly treated as reduction of company's price via CN — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.on_invoice_scheme",
+      "name": "On-invoice scheme discount (OID / primary scheme)",
+      "kind": "discount",
+      "description": "Scheme discount deducted on the face of the invoice at time of supply.",
+      "aliases": {
+        "en": [
+          "OID",
+          "On Invoice Disc",
+          "Sch Disc",
+          "Scheme Discount",
+          "Promo Disc",
+          "SD"
+        ],
+        "hi": [
+          "योजना छूट"
+        ],
+        "hi_latn": [
+          "scheme chhoot",
+          "schem",
+          "skeem"
+        ],
+        "gu_latn": [
+          "scheme vatav"
+        ],
+        "mr_latn": [
+          "scheme sut"
+        ],
+        "ta_latn": [
+          "thittam thallupadi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sch disc",
+          "scheme disc",
+          "oid",
+          "promo disc",
+          "sch%"
+        ],
+        "regex": [
+          "(?i)\\bsch(eme)?\\.?\\s*(disc|amt|%)"
+        ],
+        "co_occurs_with": [
+          "fld.fmcg_distribution.scheme_code"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "basis": "fld.fmcg_distribution.gross_amount",
+        "formula": "gross × sch% | qty × ₹/unit",
+        "typical_range": {
+          "pct": [
+            1,
+            15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Excluded from value under sec 15(3)(a) when shown on invoice at the time of supply; GST on net.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.super_stockist",
+          "role.wholesaler",
+          "role.sub_distributor",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.slab_scheme",
+      "name": "Slab scheme (value/volume slabs)",
+      "kind": "discount",
+      "description": "Higher % discount at higher order value/volume slabs in the bill or period (e.g. ≥₹5,000: 2%, ≥₹10,000: 3%).",
+      "aliases": {
+        "en": [
+          "Slab Disc",
+          "Slab Scheme",
+          "Value Slab",
+          "Vol Slab"
+        ],
+        "hi_latn": [
+          "slab chhoot"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "slab",
+          "slab disc",
+          "value slab",
+          "vol slab"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "pct = slab_table(bill_value or period_volume); disc = base × pct",
+        "typical_range": {
+          "pct": [
+            0.5,
+            5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "On-invoice: deduct before GST (15(3)(a)). Period slab settled later: CN with GST only if 15(3)(b) met; else financial CN.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.qps_scheme",
+      "name": "QPS — quantity purchase scheme",
+      "kind": "discount",
+      "description": "Discount/free goods earned when cumulative purchase in the scheme period crosses a quantity; paid at period end by CN or free goods.",
+      "aliases": {
+        "en": [
+          "QPS",
+          "Quantity Purchase Scheme",
+          "Qty Scheme",
+          "Accrual Scheme"
+        ],
+        "hi_latn": [
+          "mahine ki scheme",
+          "target maal scheme"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "qps",
+          "quantity purchase scheme",
+          "cumulative"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.per_unit"
+        ],
+        "formula": "if Σqty_period ≥ threshold: benefit = Σqty × ₹/unit (or free_cases)",
+        "typical_range": {
+          "INR_per_case": [
+            5,
+            150
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Post-supply; CN with GST under 15(3)(b) if scheme circulated before supply, linked to invoices, and recipient reverses ITC; else commercial CN without GST. Circular 92/11/2019-GST (discounts, free goods, schemes) — verify paragraph references",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      },
+      "edge_cases": [
+        "QPS paid as free goods in a later invoice: free goods carry zero value; no GST, no ITC reversal for supplier (verify)."
+      ]
+    },
+    {
+      "id": "chg.fmcg_distribution.bxgy_free_goods",
+      "name": "Buy X get Y free goods (e.g. 12+1, 10+2)",
+      "kind": "discount",
+      "description": "Free quantity given with billed quantity; free units appear with zero rate or as a separate zero-value line.",
+      "aliases": {
+        "en": [
+          "Free",
+          "Free Qty",
+          "FQ",
+          "Sch Qty",
+          "12+1",
+          "Bonus Qty"
+        ],
+        "hi_latn": [
+          "free maal",
+          "muft",
+          "ek free",
+          "baarah pe ek"
+        ],
+        "gu_latn": [
+          "free mal",
+          "bonus"
+        ],
+        "mr_latn": [
+          "free mal"
+        ],
+        "ta_latn": [
+          "ilavasam"
+        ],
+        "te_latn": [
+          "uchitham"
+        ],
+        "kn_latn": [
+          "uchita"
+        ],
+        "bn_latn": [
+          "free mal",
+          "binamulye"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "free",
+          "fq",
+          "sch qty",
+          "+1",
+          "bonus"
+        ],
+        "regex": [
+          "\\b\\d+\\s*\\+\\s*\\d+\\b",
+          "(?i)free\\s*qty"
+        ],
+        "co_occurs_with": [
+          "fld.fmcg_distribution.free_qty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "basis": "fld.fmcg_distribution.free_qty",
+        "formula": "free_qty = floor(billed_qty / X) × Y; value 0; effective rate = gross/(billed+free)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not a free supply: consideration of the whole lot is the billed value; no GST on free units and supplier need not reverse ITC (Circular 92/11/2019 para on 'buy one get one'). Some ERPs print notional value and a 100% discount — still net zero.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "Free item of a different SKU/rate (buy detergent, get soap): value 0 but HSN of free item printed; some auditors want apportionment — verify.",
+        "Retailer claims free goods not received — free qty must be on delivery challan/GRN."
+      ]
+    },
+    {
+      "id": "chg.fmcg_distribution.value_scheme",
+      "name": "Value scheme (₹ off on bill value)",
+      "kind": "discount",
+      "description": "Flat ₹ discount when bill crosses a value (e.g. ₹250 off on ₹10,000).",
+      "aliases": {
+        "en": [
+          "Value Scheme",
+          "Bill Value Disc",
+          "Flat Off"
+        ],
+        "hi_latn": [
+          "bill par chhoot"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "value scheme",
+          "flat off",
+          "bill disc"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.flat"
+        ],
+        "formula": "disc = slab_amount(bill_value) apportioned to lines pro-rata taxable value",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Apportion across mixed-rate lines before GST (pro-rata).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.display_visibility_incentive",
+      "name": "Display / visibility scheme payout",
+      "kind": "adjustment",
+      "description": "Payment to retailer for displaying products (shelf strip, counter top, window, dangler) for a period, verified by photo audit.",
+      "aliases": {
+        "en": [
+          "Display Scheme",
+          "Visibility",
+          "Display Incentive",
+          "Shelf Rental",
+          "Window Display",
+          "CTU"
+        ],
+        "hi_latn": [
+          "display ka paisa",
+          "dukaan display"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "display",
+          "visibility",
+          "shelf rent",
+          "window"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "₹/month per display element × months",
+        "typical_range": {
+          "INR_per_month": [
+            100,
+            5000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998397",
+        "itc": "available",
+        "notes": "Retailer supplies a promotion/display service to the brand: retailer (if registered) issues tax invoice at 18%; not a discount on goods (Circular 92/11/2019 — verify). Unregistered retailers: often paid via distributor CN without GST.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "Paid as 'free goods' instead of cash — then it is barter for a service; valuation issue."
+      ]
+    },
+    {
+      "id": "chg.fmcg_distribution.claim_scheme_credit_note",
+      "name": "Claim-based scheme settled by credit note",
+      "kind": "adjustment",
+      "description": "Secondary schemes passed by distributor to retailers are claimed from company with proof (DMS data); company issues CN.",
+      "aliases": {
+        "en": [
+          "Scheme Claim",
+          "Claim CN",
+          "Secondary Claim",
+          "Claim Settlement"
+        ],
+        "hi_latn": [
+          "claim",
+          "claim ka CN"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "claim",
+          "claim cn",
+          "scheme claim",
+          "settlement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "Σ scheme passed in secondary invoices (DMS) − disallowed",
+        "typical_range": {
+          "pct_of_secondary": [
+            1,
+            6
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Company-to-distributor CN: with GST only if sec 15(3)(b) conditions (pre-agreed, invoice-linked, ITC reversed by distributor; certificate if needed under Circular 212/6/2024 — verify); else financial CN without GST (value not reduced). Circular 92/11/2019-GST (discounts, free goods, schemes) — verify paragraph references",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Claims receivable",
+        "side": "dr"
+      },
+      "edge_cases": [
+        "Claims rejected for missing outlet GPS/photo or late submission (typically 30–90 days) are a major dispute line."
+      ]
+    },
+    {
+      "id": "chg.fmcg_distribution.target_incentive",
+      "name": "Target achievement incentive",
+      "kind": "discount",
+      "description": "Monthly/quarterly incentive to distributor/retailer for achieving value/volume/lines targets.",
+      "aliases": {
+        "en": [
+          "Target Incentive",
+          "TI",
+          "Achievement Bonus",
+          "Growth Incentive"
+        ],
+        "hi_latn": [
+          "target bonus",
+          "target ka paisa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "target",
+          "incentive",
+          "achievement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.slab"
+        ],
+        "formula": "achieved_value × slab% (e.g. 90–100% ach: 1%, >100%: 1.5%)",
+        "typical_range": {
+          "pct": [
+            0.25,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Post-supply discount → 15(3)(b) test; commonly commercial CN without GST.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount received/allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.tot_terms_of_trade",
+      "name": "TOT — terms of trade (MT annual agreement)",
+      "kind": "discount",
+      "description": "Annual negotiated package of margins/rebates with a modern trade chain (front margin, back margin, rebates, fees).",
+      "aliases": {
+        "en": [
+          "TOT",
+          "Terms of Trade",
+          "Trade Terms",
+          "Rebate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tot",
+          "terms of trade",
+          "rebate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "Σ components % of purchase value",
+        "typical_range": {
+          "pct": [
+            3,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Components that are discounts follow 15(3); components that are services by retailer (listing, display) are retailer's 18% invoices.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.cd_on_invoice",
+      "name": "Cash discount (CD) — prompt payment",
+      "kind": "discount",
+      "description": "Discount for payment within N days (e.g. 1% in 7 days); either deducted on invoice (cash bills) or by CN after payment.",
+      "aliases": {
+        "en": [
+          "CD",
+          "Cash Disc",
+          "Prompt Payment Disc",
+          "CD%"
+        ],
+        "hi": [
+          "नकद छूट"
+        ],
+        "hi_latn": [
+          "cash chhoot",
+          "nakad kasar"
+        ],
+        "gu_latn": [
+          "rokad vatav",
+          "cash kasar"
+        ],
+        "mr_latn": [
+          "rokh sut"
+        ],
+        "ta_latn": [
+          "rokkam thallupadi"
+        ],
+        "bn_latn": [
+          "nagad chhar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cd",
+          "cash disc",
+          "c.d.",
+          "prompt"
+        ],
+        "regex": [
+          "(?i)\\bc\\.?d\\.?\\s*\\d"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable × cd%",
+        "typical_range": {
+          "pct": [
+            0.5,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "On-invoice CD reduces value (15(3)(a)). CD given later by CN: GST adjustable only if terms known at supply and linkable (15(3)(b)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.price_drop_protection",
+      "name": "Price-drop protection / rate difference claim",
+      "kind": "adjustment",
+      "description": "When company reduces PTD/PTR (or GST rate cut lowers MRP), stock in trade is protected by CN for the difference × closing stock.",
+      "aliases": {
+        "en": [
+          "Price Protection",
+          "Rate Difference",
+          "RD",
+          "Rate Diff",
+          "PDP",
+          "Stock Compensation"
+        ],
+        "hi_latn": [
+          "bhav antar",
+          "rate diff",
+          "rate ghatna"
+        ],
+        "gu_latn": [
+          "bhav fer"
+        ],
+        "mr_latn": [
+          "bhav farak"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rate diff",
+          "price protection",
+          "rd claim",
+          "price drop"
+        ],
+        "regex": [
+          "(?i)rate\\s*diff"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "(old_rate − new_rate) × eligible_closing_stock_units",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "CN with GST if the protection policy existed before supply and is invoice-linked (15(3)(b)); GST 2.0 rate cut: no tax CN needed for rate change itself — old stock sold at new rate; ITC on old purchases not reversed (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Claims receivable",
+        "side": "dr"
+      },
+      "edge_cases": [
+        "After 22 Sep 2025 rate cut, retailers holding stock bought at 12%/18% sold at 5% — ITC accumulation; companies issued price protection CNs."
+      ]
+    },
+    {
+      "id": "chg.fmcg_distribution.special_key_account_discount",
+      "name": "Special / key account discount",
+      "kind": "discount",
+      "description": "Negotiated extra discount for big wholesalers, institutional or key accounts.",
+      "aliases": {
+        "en": [
+          "Spl Disc",
+          "KD",
+          "Key A/c Disc",
+          "Additional Disc",
+          "Addl Disc"
+        ],
+        "hi_latn": [
+          "special chhoot",
+          "upar se chhoot"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "spl disc",
+          "addl disc",
+          "key account"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "line × spl%",
+        "typical_range": {
+          "pct": [
+            0.5,
+            5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.salable_return",
+      "name": "Salable market return",
+      "kind": "adjustment",
+      "description": "Unsold but good stock returned by retailer/distributor (e.g. slow-moving, wrong SKU).",
+      "aliases": {
+        "en": [
+          "Sales Return",
+          "SR",
+          "Salable Return",
+          "Good Return",
+          "GRN Return"
+        ],
+        "hi_latn": [
+          "wapas maal",
+          "maal wapsi",
+          "return"
+        ],
+        "gu_latn": [
+          "parat mal"
+        ],
+        "mr_latn": [
+          "parat maal"
+        ],
+        "ta_latn": [
+          "thirumbal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sales return",
+          "s/r",
+          "return",
+          "salable"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "return_qty × original_net_rate (incl. scheme reversal)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Credit note under sec 34 with GST (within 30 Nov of next FY); scheme benefits proportionately reversed.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales return",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.non_salable_return",
+      "name": "Non-salable return (damaged/expired/leaked)",
+      "kind": "adjustment",
+      "description": "Damaged, expired, leaked or pest-affected goods returned or destroyed on-site under company audit.",
+      "aliases": {
+        "en": [
+          "Damage Return",
+          "Expiry Return",
+          "NS Return",
+          "Non-saleable",
+          "Bad Stock",
+          "Breakage"
+        ],
+        "hi_latn": [
+          "kharab maal",
+          "tuta-phuta",
+          "expiry maal",
+          "date over maal",
+          "damage"
+        ],
+        "gu_latn": [
+          "kharab mal",
+          "bagdel mal"
+        ],
+        "mr_latn": [
+          "kharab maal",
+          "phutka"
+        ],
+        "ta_latn": [
+          "kettupona saman"
+        ],
+        "bn_latn": [
+          "nosto mal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "damage",
+          "expiry",
+          "breakage",
+          "non salable",
+          "leakage",
+          "ns"
+        ],
+        "regex": [
+          "(?i)\\b(dmg|exp)\\s*(ret|return|claim)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.percent_of_base"
+        ],
+        "formula": "qty × PTR (or PTD) × reimbursement% (often 100% PTR within cap; 50% for retailer-caused damage)",
+        "typical_range": {
+          "cap_pct_of_purchases": [
+            0.25,
+            1.5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Circular 72/46/2018-GST (expired goods): retailer may issue a tax invoice (return as supply) or supplier issues sec 34 CN; if destroyed, ITC on destroyed goods to be reversed by holder (sec 17(5)(h)). Financial CN without GST also common.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Damage/expiry claims",
+        "side": "dr"
+      },
+      "edge_cases": [
+        "Expiry claim beyond company cap (e.g. 0.5% of secondary) borne by distributor — partial CN.",
+        "Company sends auditor; goods destroyed with certificate; no physical return."
+      ]
+    },
+    {
+      "id": "chg.fmcg_distribution.damage_allowance_flat",
+      "name": "Flat damage / leakage allowance (in lieu of returns)",
+      "kind": "discount",
+      "description": "Fixed % allowance on invoice or periodic CN instead of accepting physical damage returns ('no-return policy').",
+      "aliases": {
+        "en": [
+          "Damage Allowance",
+          "DA",
+          "Leakage Allowance",
+          "Breakage Allowance",
+          "Non-return Disc"
+        ],
+        "hi_latn": [
+          "damage chhoot",
+          "tutan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "damage allowance",
+          "leakage",
+          "no return"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable × da% (0.25–1%)",
+        "typical_range": {
+          "pct": [
+            0.25,
+            1
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "On-invoice: pre-GST discount.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.near_expiry_liquidation",
+      "name": "Near-expiry liquidation discount",
+      "kind": "discount",
+      "description": "Deep discount on stock nearing best-before to clear it to wholesalers/discount stores.",
+      "aliases": {
+        "en": [
+          "NE Disc",
+          "Near Expiry",
+          "Liquidation",
+          "Clearance Disc"
+        ],
+        "hi_latn": [
+          "expiry pass maal chhoot",
+          "nikal maal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "near expiry",
+          "liquidation",
+          "clearance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "line × liq% (20–60%)",
+        "typical_range": {
+          "pct": [
+            10,
+            70
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.recall_reversal",
+      "name": "Product recall reversal",
+      "kind": "adjustment",
+      "description": "Company-ordered recall of a batch; full reversal of stock at billed value plus handling.",
+      "aliases": {
+        "en": [
+          "Recall",
+          "Batch Recall",
+          "Withdrawal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "recall",
+          "withdrawn"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "qty × billed net rate + handling",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "sec 34 CN with GST.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.transit_damage_claim",
+      "name": "Transit damage / shortage claim",
+      "kind": "deduction",
+      "description": "Short or damaged cases at receipt noted on LR/GRN; claimed against company/transporter.",
+      "aliases": {
+        "en": [
+          "Transit Damage",
+          "Short Receipt",
+          "Shortage",
+          "Transit Loss"
+        ],
+        "hi_latn": [
+          "raste me tuta",
+          "kam maal aaya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transit damage",
+          "short",
+          "shortage",
+          "transit loss"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "short_or_damaged_units × invoice net rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Supplier CN with GST (sec 34) or debit note by buyer; transporter claim is outside GST (compensation).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Claims receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.secondary_freight",
+      "name": "Secondary freight / delivery charge",
+      "kind": "charge",
+      "description": "Freight from distributor to retailer — usually absorbed in PTR; charged separately to far outlets or small drops.",
+      "aliases": {
+        "en": [
+          "Freight",
+          "Delivery Charges",
+          "Cartage",
+          "Transport"
+        ],
+        "hi_latn": [
+          "bhada",
+          "gaadi bhada",
+          "kiraya",
+          "cartage"
+        ],
+        "gu_latn": [
+          "bhadu"
+        ],
+        "mr_latn": [
+          "bhade"
+        ],
+        "ta_latn": [
+          "vandi vadagai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "freight",
+          "delivery",
+          "cartage",
+          "bhada"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_container"
+        ],
+        "formula": "₹ per drop | ₹ per case",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite supply: freight charged by supplier of goods follows principal supply rate; mixed-rate bill → apportion or take highest (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.transport_subsidy_claim",
+      "name": "Transport subsidy / freight claim from company",
+      "kind": "reimbursement",
+      "description": "Company reimburses SS/distributor freight for remote towns or primary freight paid by distributor (ex-depot terms).",
+      "aliases": {
+        "en": [
+          "Transport Subsidy",
+          "Freight Claim",
+          "Freight Reimbursement",
+          "TS"
+        ],
+        "hi_latn": [
+          "bhada claim"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transport subsidy",
+          "freight claim",
+          "freight reimb"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.actuals"
+        ],
+        "formula": "cases × ₹/case | actual LR value",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Usually CN against purchases (reduction of price, 15(3)(b) test) or distributor's service invoice — verify company policy.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.ss_commission",
+      "name": "Super stockist commission on secondary",
+      "kind": "charge",
+      "description": "Commission paid to SS on sales to sub-stockists where SS works on commission model.",
+      "aliases": {
+        "en": [
+          "SS Commission",
+          "Commission",
+          "Handling Margin"
+        ],
+        "hi_latn": [
+          "commission",
+          "dalali"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "ss commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "secondary_value × comm% (1.5–4%)",
+        "typical_range": {
+          "pct": [
+            1.5,
+            4
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9961",
+        "notes": "If SS acts as agent: commission is service 18% (SAC 996111 — verify); TDS 194H (2025 Act sec 393 — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.super_stockist"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.cnf_commission",
+      "name": "C&F agent commission / handling charge",
+      "kind": "charge",
+      "description": "C&F's fee billed to company: % of dispatch value or ₹ per case, plus godown rent and local freight.",
+      "aliases": {
+        "en": [
+          "C&F Commission",
+          "CFA Charges",
+          "Handling Charges",
+          "Godown Rent"
+        ],
+        "hi_latn": [
+          "godown kiraya",
+          "handling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "c&f",
+          "cfa",
+          "handling charges",
+          "godown rent"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_container"
+        ],
+        "formula": "dispatch_value × 0.5–2% | cases × ₹3–10",
+        "typical_range": {
+          "pct": [
+            0.5,
+            2.5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9967",
+        "notes": "Service 18%; TDS 194H/194C per contract (1961) → 2025 Act sec 393 table (verify sl. no.).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.c_and_f_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.salesman_salary_claim",
+      "name": "DSR/ISR salary & incentive support claim",
+      "kind": "reimbursement",
+      "description": "Company reimburses part of distributor salesman salary/van cost ('manpower support').",
+      "aliases": {
+        "en": [
+          "DSR Claim",
+          "Salesman Claim",
+          "Manpower Support",
+          "ISR Support",
+          "Van Support"
+        ],
+        "hi_latn": [
+          "salesman ka paisa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dsr",
+          "isr",
+          "salesman claim",
+          "manpower support"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_time"
+        ],
+        "formula": "₹/salesman/month × count",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Taxable as distributor's service to company (manpower/marketing support) — distributor invoice 18%; some treat as price reduction CN — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.van_load_challan",
+      "name": "Van load-out / load-in reconciliation",
+      "kind": "informational",
+      "description": "Stock loaded on van under delivery challan and reconciled with spot bills and returns.",
+      "aliases": {
+        "en": [
+          "Load Out",
+          "Load In",
+          "Van Challan",
+          "Loading Sheet"
+        ],
+        "hi_latn": [
+          "gaadi load",
+          "loading sheet"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "load out",
+          "load sheet",
+          "van challan"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Challan under Rule 55 for movement where supply happens on van; e-way bill if value > limit.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.crate_shell_deposit",
+      "name": "Crate / shell / bottle deposit (beverages, dairy, ice cream)",
+      "kind": "deposit",
+      "description": "Refundable deposit for returnable crates, glass bottles, ice cream freezers.",
+      "aliases": {
+        "en": [
+          "Crate Deposit",
+          "Shell Deposit",
+          "Bottle Deposit",
+          "Empties",
+          "RGB deposit"
+        ],
+        "hi_latn": [
+          "crate ka deposit",
+          "khali bottle"
+        ],
+        "ta_latn": [
+          "crate deposit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "crate",
+          "shell",
+          "empties",
+          "deposit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "crates × ₹/crate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Refundable deposit not consideration; forfeited deposit becomes taxable at goods rate — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.visi_cooler_freezer_rent",
+      "name": "Visi-cooler / freezer / rack placement",
+      "kind": "charge",
+      "description": "Brand-owned cooler/freezer/rack placed at outlet on deposit or free on loan with throughput target.",
+      "aliases": {
+        "en": [
+          "Visi Cooler",
+          "Freezer",
+          "Asset Deposit",
+          "Rack Rent",
+          "FOL"
+        ],
+        "hi_latn": [
+          "fridge deposit",
+          "freezer"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cooler",
+          "freezer",
+          "rack",
+          "asset"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "deposit or ₹/month",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9973",
+        "notes": "Rent charged = leasing service 18% (9973); refundable deposit outside value; free-on-loan no supply.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.mt_front_margin",
+      "name": "MT front margin (in cost price)",
+      "kind": "informational",
+      "description": "Retailer's margin built into PO cost price vs MRP.",
+      "aliases": {
+        "en": [
+          "Front Margin",
+          "FM",
+          "Margin on MRP",
+          "Buying Margin"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "front margin",
+          "fm%"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "fm% = (MRP_ex_tax − cost_price)/MRP_ex_tax × 100 (chains vary in base)",
+        "typical_range": {
+          "pct": [
+            10,
+            30
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.mt_back_margin",
+      "name": "MT back margin / rebate",
+      "kind": "discount",
+      "description": "Additional % of purchases returned to chain by supplier CN at month/quarter end.",
+      "aliases": {
+        "en": [
+          "Back Margin",
+          "BM",
+          "Back-end Margin",
+          "Rebate",
+          "Volume Rebate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "back margin",
+          "back-end",
+          "rebate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "period purchases × bm%",
+        "typical_range": {
+          "pct": [
+            1,
+            8
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Supplier CN; GST only if 15(3)(b) met (agreed in TOT before supply, invoice-linked) else commercial CN.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.distributor"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.mt_listing_fee",
+      "name": "MT listing / new SKU registration fee",
+      "kind": "charge",
+      "description": "Chain charges supplier to list new SKUs in stores/system.",
+      "aliases": {
+        "en": [
+          "Listing Fee",
+          "Listing Charges",
+          "New Article Fee",
+          "Slotting Fee",
+          "Registration Fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "listing fee",
+          "slotting",
+          "new article"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_piece"
+        ],
+        "formula": "₹ per SKU per store cluster",
+        "typical_range": {
+          "INR_per_sku": [
+            5000,
+            200000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998397",
+        "itc": "available",
+        "notes": "Chain's service invoice to supplier; supplier gets ITC.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.mt_display_promo_fee",
+      "name": "MT display / gondola end / catalogue / promotion fee",
+      "kind": "charge",
+      "description": "Fees for end-caps, gondola heads, leaflets, in-store sampling space, digital screens.",
+      "aliases": {
+        "en": [
+          "Display Fee",
+          "Gondola Charges",
+          "End Cap",
+          "Catalogue Fee",
+          "Promotion Fee",
+          "Visibility Fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gondola",
+          "end cap",
+          "catalogue",
+          "promo fee",
+          "visibility fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "₹ per fixture per store per month",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998397",
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.mt_shrinkage_allowance",
+      "name": "MT shrinkage allowance",
+      "kind": "deduction",
+      "description": "% of sales deducted by chain to cover theft/shrinkage of supplier's goods.",
+      "aliases": {
+        "en": [
+          "Shrinkage",
+          "Shrink Allowance",
+          "Pilferage Allowance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "shrinkage",
+          "shrink",
+          "pilferage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "sales × shrink% (0.5–2%)",
+        "typical_range": {
+          "pct": [
+            0.5,
+            2
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Contractual price reduction via debit note/CN; GST effect only under 15(3)(b) — commonly without GST.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.mt_fill_rate_penalty",
+      "name": "MT fill-rate / PO compliance penalty",
+      "kind": "deduction",
+      "description": "Penalty for short supply against PO (fill rate below agreed %) or late delivery.",
+      "aliases": {
+        "en": [
+          "Fill Rate Penalty",
+          "Short Supply Penalty",
+          "PO Penalty",
+          "Late Delivery Penalty",
+          "SLA Penalty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fill rate",
+          "short supply",
+          "penalty",
+          "late delivery"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "(PO value − supplied value) × penalty%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Liquidated damages: Circular 178/10/2022-GST says penalty for breach is generally not consideration for tolerating — not taxable unless it is a fee for a service (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.mt_grn_shortage_debit",
+      "name": "GRN shortage / damage debit by chain",
+      "kind": "deduction",
+      "description": "Chain pays only GRN quantity; difference with invoice debited.",
+      "aliases": {
+        "en": [
+          "GRN Short",
+          "Short Debit",
+          "Damage Debit",
+          "Rejection"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "grn short",
+          "rejection",
+          "short debit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "(invoice_qty − grn_qty) × cost_price × (1+gst)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Supplier issues sec 34 CN with GST matching rejection; buyer's debit note alone does not adjust supplier's output tax.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.mt_expired_rtv",
+      "name": "MT return to vendor (RTV) — expired/near-expiry",
+      "kind": "adjustment",
+      "description": "Chain returns expired/damaged stock or deducts it from payment.",
+      "aliases": {
+        "en": [
+          "RTV",
+          "Return to Vendor",
+          "Expiry Deduction",
+          "Vendor Return"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rtv",
+          "return to vendor",
+          "expiry deduction"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty × cost price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Chain issues tax invoice for return or supplier CN (sec 34).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.mt_new_store_support",
+      "name": "New store opening / anniversary support",
+      "kind": "charge",
+      "description": "Lump sum demanded for new store launches or chain anniversary sales.",
+      "aliases": {
+        "en": [
+          "NSO Support",
+          "New Store Support",
+          "Anniversary Support",
+          "Launch Fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "nso",
+          "new store",
+          "anniversary"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998397",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.mt_payment_term_discount",
+      "name": "Early payment / payment-term discount (MT)",
+      "kind": "discount",
+      "description": "Chain takes extra % for paying before standard GRN+N days.",
+      "aliases": {
+        "en": [
+          "Early Payment Disc",
+          "Prompt Pay",
+          "EPD"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "early payment",
+          "epd"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "payment × epd%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Post-supply CD — 15(3)(b) test.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.eb2b_platform_margin",
+      "name": "e-B2B platform margin / commission",
+      "kind": "charge",
+      "description": "Platform's commission on seller's sales (marketplace model) or margin (inventory model).",
+      "aliases": {
+        "en": [
+          "Platform Commission",
+          "Marketplace Fee",
+          "Commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "platform fee",
+          "commission",
+          "marketplace"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "GMV × comm% (2–8%)",
+        "typical_range": {
+          "pct": [
+            2,
+            8
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9985",
+        "notes": "Platform's service invoice; GST TCS 0.5% sec 52 deducted from payout if platform is ECO; TDS 194O 0.1% → 2025 Act sec 393 (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.eb2b_delivery_fee",
+      "name": "e-B2B delivery fee to retailer",
+      "kind": "charge",
+      "description": "Delivery fee charged to retailer on small orders below a minimum value.",
+      "aliases": {
+        "en": [
+          "Delivery Fee",
+          "Shipping",
+          "Small Order Fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "delivery fee",
+          "small order"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.minimum_charge"
+        ],
+        "formula": "₹ if order < min",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Supplier of goods charging delivery: composite with goods. Platform's own delivery charge: service 18% — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.bnpl_credit_charge",
+      "name": "Retailer credit line / BNPL charge",
+      "kind": "charge",
+      "description": "Interest or fee for app credit to retailer.",
+      "aliases": {
+        "en": [
+          "Credit Fee",
+          "BNPL Fee",
+          "Pay Later Charges",
+          "Interest"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pay later",
+          "bnpl",
+          "credit fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "amount × rate × days/365",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Interest on loans exempt; processing fee 18% — verify structure.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.csd_rate_differential",
+      "name": "CSD net price differential",
+      "kind": "informational",
+      "description": "Difference between trade PTD and CSD-agreed price; CSD sells to URCs at its own retail price below MRP.",
+      "aliases": {
+        "en": [
+          "CSD Price",
+          "CSD Rate",
+          "Canteen Rate",
+          "URC Price"
+        ],
+        "hi_latn": [
+          "canteen rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "csd",
+          "canteen",
+          "urc"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "GST charged on supplies to CSD at normal rate; CSD gets 50% refund on its supplies to URCs/authorised customers (verify notification).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.institutional_supplier"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.stock_transfer_value",
+      "name": "Inter-state stock transfer valuation (plant → depot/C&F)",
+      "kind": "base_value",
+      "description": "Valuation of branch transfers between distinct persons of same company.",
+      "aliases": {
+        "en": [
+          "Stock Transfer",
+          "STO",
+          "Branch Transfer",
+          "Depot Transfer"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stock transfer",
+          "sto",
+          "branch transfer"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "value = OMV | 90% of price to unrelated customer (Rule 28 second proviso, if recipient sells as such) | invoice value deemed OMV if recipient eligible for full ITC",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "IGST charged; recipient depot takes ITC.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.manufacturer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.pop_posm_free",
+      "name": "POP/POSM material and free samples",
+      "kind": "informational",
+      "description": "Danglers, shelf strips, posters, trial sachets given free to trade.",
+      "aliases": {
+        "en": [
+          "POSM",
+          "POP",
+          "Samples",
+          "Trial Packs",
+          "Gift Items"
+        ],
+        "hi_latn": [
+          "prachar samagri",
+          "namoona"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "posm",
+          "pop",
+          "sample",
+          "not for sale"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "No consideration → no supply (unless to related/distinct person); ITC on goods given as free samples blocked (sec 17(5)(h)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.commercial_credit_note_no_gst",
+      "name": "Commercial / financial credit note (without GST)",
+      "kind": "adjustment",
+      "description": "CN that reduces amount payable but does not reduce taxable value/GST (conditions of 15(3)(b) not met).",
+      "aliases": {
+        "en": [
+          "Financial CN",
+          "Commercial CN",
+          "CN w/o GST",
+          "Non-GST CN"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "financial cn",
+          "commercial credit note",
+          "without gst"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.actuals"
+        ],
+        "formula": "amount (no tax lines)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Supplier's output tax unchanged; recipient keeps full ITC. Circular 92/11/2019 para 3.3; Circular 212/6/2024 on ITC-reversal evidence for 15(3)(b) — verify numbers.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.cheque_bounce_charge",
+      "name": "Cheque return / bounce charge",
+      "kind": "charge",
+      "description": "Charge recovered from retailer for dishonoured cheque.",
+      "aliases": {
+        "en": [
+          "Cheque Bounce",
+          "Chq Return Chg",
+          "Bounce Charges"
+        ],
+        "hi_latn": [
+          "cheque wapas",
+          "bounce charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cheque bounce",
+          "chq return",
+          "dishonour"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "typical_range": {
+          "INR": [
+            100,
+            750
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Penalty/LD view (Circular 178/10/2022 — verify); bank charges recovered at actuals.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.fmcg_distribution.tds_194q_line",
+      "name": "TDS on purchase of goods 0.1% (buyer deducts)",
+      "kind": "tax_withholding",
+      "description": "Buyers with turnover > ₹10 cr deduct 0.1% on purchases from a seller above ₹50 L in the year.",
+      "aliases": {
+        "en": [
+          "TDS 194Q",
+          "TDS u/s 194Q",
+          "TDS 0.1%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194q",
+          "tds 0.1"
+        ],
+        "regex": [
+          "(?i)194\\s*q"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "0.1% × (purchases − ₹50 L threshold), on value excl. GST if GST shown separately",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194Q; it_2025: sec 393 table (purchase of goods — verify sl. no.). Big distributors deduct from company payments.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.mrp",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.quantity_discount",
+    "chg.scheme_discount",
+    "chg.special_discount",
+    "chg.free_goods",
+    "chg.rate_difference",
+    "chg.turnover_discount",
+    "chg.freight_outward",
+    "chg.freight_inward",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.delivery_charge",
+    "chg.late_payment_interest",
+    "chg.bank_charges",
+    "chg.round_off",
+    "chg.previous_balance",
+    "chg.credit_note_adjusted",
+    "chg.advance_adjusted",
+    "chg.deposit_refundable",
+    "chg.empty_return_credit",
+    "chg.sample_free",
+    "chg.damage_deduction",
+    "chg.shortage_deduction",
+    "chg.platform_fee",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.gst_tcs",
+    "chg.tax_inclusive_adjustment",
+    "chg.coupon_discount",
+    "chg.festive_offer_discount",
+    "chg.packing_material",
+    "chg.insurance_transit"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Units",
+      "formula": "total_units = qty_cases × upc + qty_units; dispatched_units = total_units + free_qty",
+      "output": "total_units"
+    },
+    {
+      "step": 2,
+      "name": "Rate selection by buyer role",
+      "formula": "rate = PTSS (super stockist) | PTD (distributor) | PTS/PTW (wholesaler) | PTR (retailer) | MT cost price (PO) | CSD price",
+      "output": "billing_rate"
+    },
+    {
+      "step": 3,
+      "name": "Price ladder back-calc (validation)",
+      "formula": "PTR = MRP × (1 − rm%) / (1 + gst%); PTD = PTR / (1 + dm%); PTSS = PTD / (1 + ssm%)",
+      "output": "expected_rates"
+    },
+    {
+      "step": 4,
+      "name": "Gross",
+      "formula": "gross = total_units × billing_rate (free units at 0)",
+      "output": "gross_amount"
+    },
+    {
+      "step": 5,
+      "name": "On-invoice scheme",
+      "formula": "scheme = gross × sch% | units × ₹/unit | slab(bill_value)",
+      "output": "scheme_disc_amt"
+    },
+    {
+      "step": 6,
+      "name": "Trade / special / key-account discount",
+      "formula": "td = (gross − scheme) × td%",
+      "output": "trade_disc_amt"
+    },
+    {
+      "step": 7,
+      "name": "Bill-level value scheme apportioned",
+      "formula": "value_disc_line = value_disc × line_net / Σ line_net (per GST rate)",
+      "output": "value_disc_line"
+    },
+    {
+      "step": 8,
+      "name": "On-invoice cash discount (cash bills only)",
+      "formula": "cd = (gross − scheme − td − value_disc) × cd%",
+      "output": "cd_amt"
+    },
+    {
+      "step": 9,
+      "name": "Taxable value",
+      "formula": "taxable = gross − scheme − td − value_disc − cd (+ freight if charged by supplier, composite)",
+      "output": "taxable_value"
+    },
+    {
+      "step": 10,
+      "name": "GST by rate",
+      "formula": "intra: CGST = SGST = taxable × rate/2 ; inter: IGST = taxable × rate (rates 0/5/18/40)",
+      "output": "tax_amounts"
+    },
+    {
+      "step": 11,
+      "name": "Rate-wise summary",
+      "formula": "Σ taxable and Σ tax per GST rate (DMS prints a tax summary table)",
+      "output": "rate_summary"
+    },
+    {
+      "step": 12,
+      "name": "Invoice total and round-off",
+      "formula": "total = Σ taxable + Σ tax; round_off = round(total) − total (|round_off| ≤ 0.50)",
+      "output": "invoice_total"
+    },
+    {
+      "step": 13,
+      "name": "Below-invoice items (not part of value)",
+      "formula": "+ crate deposit + previous outstanding − credit notes adjusted − advance = amount payable",
+      "output": "amount_payable"
+    },
+    {
+      "step": 14,
+      "name": "Withholding at payment",
+      "formula": "TDS 194Q/393 0.1% by buyer > ₹10 cr turnover on purchases above ₹50 L; GST TCS 0.5% if sold via ECO",
+      "output": "net_receivable"
+    },
+    {
+      "step": 15,
+      "name": "Period-end claims",
+      "formula": "CN_gst = QPS/target/price-protection where 15(3)(b) met; CN_financial otherwise; sec 34 CN for returns",
+      "output": "claim_credit_notes"
+    },
+    {
+      "step": 16,
+      "name": "Net rate & margin analytics",
+      "formula": "net_rate = (taxable − later_CNs) / dispatched_units; margin% = (MRP_ex_tax − net_rate)/MRP_ex_tax",
+      "output": "net_rate"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "every primary/secondary B2B sale and B2C sale by regular dealers",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "supplier AATO > ₹5 cr: B2B invoices, CNs, DNs (IRN + QR); report within 30 days if AATO ≥ ₹10 cr",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "movement > ₹50,000 inter-state; intra-state per state limit; van stock on challan basis",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "van load-out, stock sent on approval/consignment, C&F stock movement without sale",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.stock_transfer_challan",
+      "when": "plant → depot within same state (same GSTIN)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.branch_transfer_invoice",
+      "when": "plant → depot/C&F in another state (distinct person, IGST)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.purchase_order",
+      "when": "modern trade, CSD, institutional and company-to-SS indents",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.goods_receipt_note",
+      "when": "MT/DC receipt; distributor GRN of primary stock — payment basis in MT",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.dispatch_advice",
+      "when": "ASN to MT chains before delivery",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "returns (sec 34), schemes/QPS/price protection (15(3)(b)), financial CNs",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "MT deductions (shortage, penalty), rate increase, retailer debit for damage",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "composition wholesalers/retailers; exempt-only supplies",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "nano/informal sub-wholesale and rural trade",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "small cash sales by unregistered traders",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "monthly outstanding & claim ledger reconciliation with company and retailers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "primary movement by transporter",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "retailer udhaar with distributor/wholesaler",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.marketplace_settlement",
+      "when": "e-B2B and quick-commerce payouts",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "194Q/393 TDS deducted by large buyers/MT",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "advance received from retailer/distributor (cheque with order)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.pod",
+      "when": "proof of delivery signed by outlet / DC",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.loading_slip",
+      "when": "picking/loading sheet per beat",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state sale",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state sale",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "intra-UT sale (CH, LD, AN, DH, LA)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state primary sales, stock transfers to other-state depots, SEZ",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.compensation_cess",
+      "when": "legacy only: aerated drinks, tobacco, pan masala invoices before 1 Feb 2026 (and other goods before 22 Sep 2025)",
+      "notes": "Abolished — flag if present on invoices dated on/after 1 Feb 2026"
+    },
+    {
+      "tax": "tax.excise.central_tobacco",
+      "when": "cigarettes/tobacco carried by FMCG distributors",
+      "notes": "Outside GST; embedded in price"
+    },
+    {
+      "tax": "tax.cess.health_security_pan_masala",
+      "when": "pan masala",
+      "notes": "Outside GST"
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "sales via e-commerce operators (e-B2B marketplace model, quick commerce)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194Q / 2025 Act sec 393 by large buyers; 194H/194C on C&F/SS commission; 194R on business perquisites (free gifts to retailers > ₹20,000 — verify)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "GTA freight paid by distributor/company where GTA opts 5% RCM",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.fmcg_distribution.legal_metrology_mrp",
+      "name": "Legal Metrology (Packaged Commodities) Rules — MRP, net qty, unit sale price, manufacturer/importer details",
+      "applies_when": "every pre-packaged retail SKU",
+      "detail": "No sale above MRP; MRP incl. all taxes; unit sale price declaration on pack; stickering of revised MRP only as permitted (GST 2.0 transition — verify dates).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.fmcg_distribution.fssai_licence",
+      "name": "FSSAI licence/registration and number on invoice",
+      "applies_when": "food products at every tier (manufacturer, distributor, wholesaler, retailer)",
+      "detail": "Distributors/wholesalers need FSSAI licence (state/central by turnover); FSSAI number to be printed on invoices/cash memos (FSSAI direction — verify date).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.fmcg_distribution.best_before_shelf_life",
+      "name": "Best-before / expiry controls",
+      "applies_when": "food, personal care",
+      "detail": "Sale of expired food is an offence under FSS Act; remove from shelf; destroy with record.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.fmcg_distribution.sec15_3_discounts",
+      "name": "Sec 15(3) CGST Act — discounts",
+      "applies_when": "all schemes and credit notes",
+      "detail": "(a) before/at supply and recorded on invoice → excluded; (b) after supply → excluded only if agreement pre-exists, linked to invoices, and recipient reverses attributable ITC (sec 34(2) as amended — verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.fmcg_distribution.sec34_cn_timeline",
+      "name": "Credit note time limit",
+      "applies_when": "GST-bearing CNs",
+      "detail": "Issue by 30 Nov following the FY of supply, or annual return date if earlier.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.fmcg_distribution.einvoice",
+      "name": "E-invoicing",
+      "applies_when": "AATO > ₹5 cr",
+      "detail": "B2B invoices/CNs/DNs need IRN; e-way bill can be generated from IRN.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.fmcg_distribution.eway_bill",
+      "name": "E-way bill",
+      "applies_when": "goods movement above threshold",
+      "detail": "Inter-state > ₹50,000; intra-state per state notification (see 06_states); van-sales on delivery challan.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.fmcg_distribution.hsn_digits",
+      "name": "HSN on invoice",
+      "applies_when": "all tax invoices",
+      "detail": "4 digits if AATO ≤ ₹5 cr, 6 digits above; DMS master must carry correct HSN post GST 2.0 rate changes.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.fmcg_distribution.tobacco_cotpa",
+      "name": "COTPA — tobacco sale restrictions",
+      "applies_when": "distributors/retailers handling cigarettes/gutkha",
+      "detail": "No sale to minors, not within 100 yards of educational institutions; gutkha/pan masala with tobacco banned in many states under FSS regulations — see vert.tobacco_pan_masala.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.fmcg_distribution.plastic_epr",
+      "name": "Plastic packaging EPR",
+      "applies_when": "brand owners/importers",
+      "detail": "EPR registration on CPCB portal; obligations on multi-layered packaging; not on distributor bills but in brand cost.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.fmcg_distribution.competition_mrp_resale",
+      "name": "Resale price maintenance / trade practice",
+      "applies_when": "company-distributor agreements",
+      "detail": "Competition Act scrutiny of RPM and exclusive territories (verify current CCI stance).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.fmcg_distribution.msme_45_days",
+      "name": "MSMED Act 45-day payment",
+      "applies_when": "company/MT paying MSE distributors and suppliers",
+      "detail": "Payment within 45 days (agreed) else interest at 3× bank rate; IT disallowance 43B(h).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.fmcg_distribution.csd_supply",
+      "name": "CSD supply terms",
+      "applies_when": "suppliers to Canteen Stores Department",
+      "detail": "Rate contract, CSD price list, GST refund concession for CSD (verify current notification).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.fmcg_distribution.194r_gifts",
+      "name": "TDS on business perquisites (194R)",
+      "applies_when": "gifts/incentives in kind to retailers/distributors (trips, gold coins, appliances) > ₹20,000 per year",
+      "detail": "Company deducts 10% (1961: 194R; 2025 Act sec 393 table — verify sl. no.).",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Village sub-wholesaler or one-man sub-stockist: buys from distributor/wholesaler in cash, sells to 20–50 village shops by dozen, ladi (strip of sachets), bandal and peti; hand-written kacha parchi on carbon pad or nothing at all, no GST registration (turnover < ₹40 L), no HSN, no batch. Schemes reach him only as 'free maal'. Credit tracked in bahi-khata; payment weekly at haat day. Prints/omits: omits GSTIN, tax, HSN, batch, MRP; shows net rate per dozen and running baki.",
+    "scale.micro": "Small town distributor or wholesaler (₹40 L–₹5 cr): Vyapar, Marg ERP, Busy or Tally with a dot-matrix/thermal printer; may be composition (bill of supply, 1%) if only B2C/unregistered retail customers. Prints PTR, MRP, scheme %, free qty, GST rate-wise; HSN 4-digit; FSSAI number; e-way bill only for bigger lots. Company DMS mandated for primary-linked distributors even at this size.",
+    "scale.small": "Urban redistribution stockist (₹5–50 cr): company DMS (e.g. Bizom, Botree, FieldAssist, Salesforce CG — verify names per company) linked to salesman handhelds; bills per beat with outlet codes; e-invoice once AATO > ₹5 cr; separate series per principal; claims filed monthly from DMS; Tally/Marg for accounts. Prints batch, MRP, PTR, scheme codes, CD terms, outstanding.",
+    "scale.medium": "Multi-principal distributor / super stockist / MT vendor (₹50–500 cr): ERP (Tally Prime + DMS, Busy, Marg, GoFrugal for wholesale, or SAP B1), van fleet, e-invoice, e-way bill API, EDI/portal with MT chains (PO, ASN, GRN), automated claims, 194Q TDS deduction on company payments.",
+    "scale.large": "Regional FMCG brand / large C&F / national distributor (₹500–2,000 cr): SAP/Oracle/Microsoft Dynamics, own DMS, multi-state GSTINs, depots, stock transfers, scheme engine, trade-spend accruals, IRN at volume, automated sec 15(3)(b) CN workflows.",
+    "scale.enterprise_listed": "Listed FMCG company (HUL/ITC/Nestle/Dabur-type): SAP S/4HANA with country-wide depot GSTINs, C&F network, DMS for thousands of distributors, eB2B retailer app, MT key accounts on EDI, CSD rate contracts, e-invoice for every B2B document, Ind AS 115 trade-spend netting (schemes shown as reduction of revenue), audit of claims, EPR compliance. Invoices print 8-digit HSN, IRN QR, batch/MFG/BBD, scheme codes; secondary visibility via DMS.",
+    "scale.government": "PDS/cooperative/CSD/CPC procurement: rate contracts, tender-based supplies, indent-wise invoices; GST TDS 2% sec 51 applies where buyer is a notified govt entity and contract > ₹2.5 L."
+  },
+  "role_variations": {
+    "role.brand_owner": "Bills SS/distributors at PTSS/PTD ex-depot; stock transfers to depots at OMV/cost+10%; issues scheme/claim CNs; receives MT listing/display invoices.",
+    "role.c_and_f_agent": "Never bills the goods in own name — operates company GSTIN invoices; bills company commission/handling/rent at 18%.",
+    "role.super_stockist": "Buys at PTSS, sells same SKU at PTS/PTD to sub-stockists by full case; earns 2–5%; claims transport subsidy and SS commission.",
+    "role.distributor": "Buys at PTD, sells same SKU at PTR to retailers (or PTW to wholesalers) by beat; passes schemes, claims them back; same soap bar: PTD ₹22.10 → PTR ₹23.70 (ex-tax) for MRP ₹28 at 5%.",
+    "role.sub_distributor": "Sub-stockist in rural pockets: buys at PTS from SS/distributor, sells at PTR or slightly above to village shops; often composition/unregistered.",
+    "role.wholesaler": "Buys at PTW/PTS or net rate after schemes; sells to small retailers at 'net rate + small markup' per dozen/case; cash-heavy, quick turnover; may sell below PTR (scheme arbitrage).",
+    "role.retailer": "Buys at PTR; sells at or below MRP; B2C tax invoice/bill of supply/cash memo; earns display incentives and retailer schemes.",
+    "role.retailer+role.distributor": "Retail-cum-distributor: retail counter at MRP and distribution at PTR from one GSTIN; keep separate series; company forbids claiming retailer schemes on own retail.",
+    "role.institutional_supplier": "Supplies HoReCa/institutional/CSD at contract price; no trade schemes; PO-based.",
+    "role.trader_stockist": "Non-authorised trader buying from wholesalers/e-B2B for arbitrage; net-rate billing, often no batch control."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "Mumbai wholesale hub Masjid Bunder/Dana Bunder; 'peti' for case, 'line' for beat; LBT and octroi abolished (legacy invoices pre-2017 show them). Intra-state e-way bill limit higher than ₹50k (₹1 L — verify).",
+      "terms": [
+        "peti",
+        "line",
+        "khoka"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Ahmedabad Kalupur/Madhupura wholesale; 'vatav' for discount, 'kasar' for round-down, 'padtar' for landing cost; intra-state e-way bill exempt for most goods (verify current).",
+      "terms": [
+        "vatav",
+        "kasar",
+        "padtar",
+        "peti"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Sadar Bazar / Khari Baoli wholesale; heavy inter-state supply to UP/HR; 'thok', 'khula maal'.",
+      "terms": [
+        "thok",
+        "khula"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Super-stockist model dominant for upcountry; rural sub-stockists; intra-state e-way bill ₹50k (verify); bills often in Hindi; 'baaki', 'udhaar'.",
+      "terms": [
+        "baaki",
+        "udhaar",
+        "thok"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Sub-stockist heavy; cash trade; haat-day collections; many unregistered sub-wholesalers.",
+      "terms": [
+        "haat",
+        "baaki",
+        "ladi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Burrabazar Kolkata redistributes to NE and Bihar; Bengali bills 'chhar' (discount), 'joma' (credit), 'baki'; Kolkata hub for NE logistics.",
+      "terms": [
+        "chhar",
+        "joma",
+        "baki",
+        "maal"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Guwahati Fancy Bazar hub for NE; super stockists serve NE states; higher freight in PTR; special-category registration threshold ₹20 L for goods? Assam opted ₹40 L — verify.",
+      "terms": [
+        "fancy bazar"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AR",
+      "detail": "Inner Line Permit needed for outside salesmen; special category; long transit; e-way bill validity issues on hill roads.",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.NL",
+      "detail": "ILP; super stockist model; special-category threshold; multiple checkposts (unofficial levies reported — not on bills).",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "ILP; supplies via Silchar; special category threshold.",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MN",
+      "detail": "ILP (from 2019); supply disruptions; special category.",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Supplies via Assam; special category; services threshold ₹10 L.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.ML",
+      "detail": "Special category; Shillong distributor hub.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Special category; via Siliguri (WB); hill freight.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Tamil DMS print allowed; 'thallupadi' discount, 'kadan' credit, 'petti' case; Chennai Parrys/Kothawal Chavadi wholesale; strong distributor associations (TNCPDA-type) influence margins.",
+      "terms": [
+        "thallupadi",
+        "kadan",
+        "petti",
+        "kazhivu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru Chickpet/KR Market; Kannada 'riyayiti' discount, 'saala' credit; intra-state e-way bill ₹50k (verify).",
+      "terms": [
+        "riyayiti",
+        "saala",
+        "petti"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "High MT and Gulf-returnee trade; 'kizhivu' discount, 'kadam' credit; Kerala Flood Cess (1%) applied Aug 2019–Jul 2021 on B2C — legacy only.",
+      "terms": [
+        "kizhivu",
+        "kadam"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Telugu 'tagginpu' discount, 'appu' credit; Vijayawada wholesale hub.",
+      "terms": [
+        "tagginpu",
+        "appu",
+        "petti"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad Begum Bazar/Osmangunj wholesale; Telugu/Urdu terms.",
+      "terms": [
+        "appu",
+        "udhaar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Punjabi 'chhot' discount, 'udhaar'; Ludhiana/Amritsar wholesale; supplies to J&K/HP.",
+      "terms": [
+        "chhot",
+        "udhaar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Gurugram quick-commerce dark stores; e-B2B penetration; 'thok'.",
+      "terms": [
+        "thok"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Marwari trading families as distributors; 'kasar', 'bhav'; long rural beats; intra-state e-way bill limit (verify).",
+      "terms": [
+        "kasar",
+        "bhav",
+        "udhaar"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Indore Siyaganj wholesale hub serves MP; super stockists for tribal districts.",
+      "terms": [
+        "thok",
+        "baaki"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Raipur hub; super stockist model; Chhattisgarhi/Hindi bills.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Ranchi/Jamshedpur hubs; sub-stockist heavy.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Odia 'rihati' discount; Cuttack/Bhubaneswar wholesale; super stockists for interior districts.",
+      "terms": [
+        "rihati"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Special category for composition limit? HP not special for ₹20 L goods (verify); hill freight; SS from Chandigarh/Parwanoo.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Haridwar/Pantnagar FMCG plants (area-based exemption legacy) ship by stock transfer to depots nationwide.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Supplies via Jammu; winter road closures; special category threshold; separate GST code 01.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.LA",
+      "detail": "UTGST; very long supply chain via Jammu/Manali; seasonal stocking; state code 38.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Konkani/Marathi terms; tourism-driven HoReCa demand; small state, few distributors.",
+      "terms": [
+        "peti"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CH",
+      "detail": "UTGST (no SGST); Chandigarh hub for HP/PB/HR distribution.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AN",
+      "detail": "UTGST; island freight in landed cost; MRP compliance issues due to freight.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.LD",
+      "detail": "UTGST; supplies by ship from Kochi; very small trade.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DH",
+      "detail": "UTGST; Silvassa/Daman FMCG plants (legacy excise-free zone).",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PY",
+      "detail": "Puducherry SGST (has legislature); Karaikal/Mahe/Yanam enclaves billed from TN/KL/AP distributors — inter-state IGST issues.",
+      "terms": [],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "peti",
+      "lang": "hi_latn",
+      "means": "fld.fmcg_distribution.qty_cases"
+    },
+    {
+      "term": "khoka",
+      "lang": "hi_latn",
+      "means": "fld.fmcg_distribution.qty_cases"
+    },
+    {
+      "term": "petti",
+      "lang": "ta_latn",
+      "means": "fld.fmcg_distribution.qty_cases"
+    },
+    {
+      "term": "ladi",
+      "lang": "hi_latn",
+      "means": "fld.fmcg_distribution.qty_units"
+    },
+    {
+      "term": "nag",
+      "lang": "hi_latn",
+      "means": "fld.fmcg_distribution.qty_units"
+    },
+    {
+      "term": "bandal",
+      "lang": "hi_latn",
+      "means": "fld.fmcg_distribution.qty_cases"
+    },
+    {
+      "term": "dajan",
+      "lang": "hi_latn",
+      "means": "fld.fmcg_distribution.qty_units"
+    },
+    {
+      "term": "free maal",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.bxgy_free_goods"
+    },
+    {
+      "term": "muft",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.bxgy_free_goods"
+    },
+    {
+      "term": "ilavasam",
+      "lang": "ta_latn",
+      "means": "chg.fmcg_distribution.bxgy_free_goods"
+    },
+    {
+      "term": "schem",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.on_invoice_scheme"
+    },
+    {
+      "term": "chhoot",
+      "lang": "hi_latn",
+      "means": "chg.trade_discount"
+    },
+    {
+      "term": "vatav",
+      "lang": "gu_latn",
+      "means": "chg.trade_discount"
+    },
+    {
+      "term": "sut",
+      "lang": "mr_latn",
+      "means": "chg.trade_discount"
+    },
+    {
+      "term": "chhar",
+      "lang": "bn_latn",
+      "means": "chg.trade_discount"
+    },
+    {
+      "term": "thallupadi",
+      "lang": "ta_latn",
+      "means": "chg.trade_discount"
+    },
+    {
+      "term": "riyayiti",
+      "lang": "kn_latn",
+      "means": "chg.trade_discount"
+    },
+    {
+      "term": "tagginpu",
+      "lang": "te_latn",
+      "means": "chg.trade_discount"
+    },
+    {
+      "term": "kizhivu",
+      "lang": "ml_latn",
+      "means": "chg.trade_discount"
+    },
+    {
+      "term": "rihati",
+      "lang": "or_latn",
+      "means": "chg.trade_discount"
+    },
+    {
+      "term": "chhot",
+      "lang": "pa_latn",
+      "means": "chg.trade_discount"
+    },
+    {
+      "term": "kasar",
+      "lang": "gu_latn",
+      "means": "chg.round_off"
+    },
+    {
+      "term": "nakad kasar",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.cd_on_invoice"
+    },
+    {
+      "term": "rokad vatav",
+      "lang": "gu_latn",
+      "means": "chg.fmcg_distribution.cd_on_invoice"
+    },
+    {
+      "term": "bhav antar",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.price_drop_protection"
+    },
+    {
+      "term": "bhav fer",
+      "lang": "gu_latn",
+      "means": "chg.fmcg_distribution.price_drop_protection"
+    },
+    {
+      "term": "kharab maal",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.non_salable_return"
+    },
+    {
+      "term": "date over",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.non_salable_return"
+    },
+    {
+      "term": "tuta-phuta",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.non_salable_return"
+    },
+    {
+      "term": "parat maal",
+      "lang": "mr_latn",
+      "means": "chg.fmcg_distribution.salable_return"
+    },
+    {
+      "term": "wapsi",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.salable_return"
+    },
+    {
+      "term": "padta",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.landing_cost"
+    },
+    {
+      "term": "padtar",
+      "lang": "gu_latn",
+      "means": "chg.fmcg_distribution.landing_cost"
+    },
+    {
+      "term": "thok bhav",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.pts"
+    },
+    {
+      "term": "dukandar rate",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.ptr"
+    },
+    {
+      "term": "company rate",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.ptd"
+    },
+    {
+      "term": "bhada",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.secondary_freight"
+    },
+    {
+      "term": "vandi vadagai",
+      "lang": "ta_latn",
+      "means": "chg.fmcg_distribution.secondary_freight"
+    },
+    {
+      "term": "baaki",
+      "lang": "hi_latn",
+      "means": "fld.fmcg_distribution.previous_outstanding"
+    },
+    {
+      "term": "udhaar",
+      "lang": "hi_latn",
+      "means": "fld.fmcg_distribution.credit_days"
+    },
+    {
+      "term": "kadan",
+      "lang": "ta_latn",
+      "means": "fld.fmcg_distribution.credit_days"
+    },
+    {
+      "term": "appu",
+      "lang": "te_latn",
+      "means": "fld.fmcg_distribution.credit_days"
+    },
+    {
+      "term": "joma",
+      "lang": "bn_latn",
+      "means": "fld.fmcg_distribution.previous_outstanding"
+    },
+    {
+      "term": "line",
+      "lang": "mr_latn",
+      "means": "fld.fmcg_distribution.beat"
+    },
+    {
+      "term": "beat",
+      "lang": "en",
+      "means": "fld.fmcg_distribution.beat"
+    },
+    {
+      "term": "DSR",
+      "lang": "en",
+      "means": "fld.fmcg_distribution.salesman"
+    },
+    {
+      "term": "display ka paisa",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.display_visibility_incentive"
+    },
+    {
+      "term": "target bonus",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.target_incentive"
+    },
+    {
+      "term": "crate deposit",
+      "lang": "en",
+      "means": "chg.fmcg_distribution.crate_shell_deposit"
+    },
+    {
+      "term": "canteen rate",
+      "lang": "hi_latn",
+      "means": "chg.fmcg_distribution.csd_rate_differential"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "PTR",
+      "PTD",
+      "PTSS",
+      "PTS",
+      "DLP",
+      "scheme code",
+      "free qty",
+      "12+1",
+      "QPS",
+      "beat",
+      "DSR",
+      "outlet code",
+      "RS code",
+      "SS code",
+      "back margin",
+      "listing fee",
+      "ASN",
+      "GRN qty",
+      "claim CN",
+      "price protection"
+    ],
+    "medium": [
+      "MRP column next to rate",
+      "case/units (CS/PC) quantities",
+      "UPC",
+      "batch + best before",
+      "CD if paid within",
+      "mixed GST 5/18/40",
+      "rate-wise tax summary",
+      "FSSAI no.",
+      "EAN 890…"
+    ],
+    "weak": [
+      "dozen",
+      "pcs",
+      "carton",
+      "scheme",
+      "free"
+    ],
+    "hsn_prefixes": [
+      "0401",
+      "0402",
+      "0403",
+      "0405",
+      "0406",
+      "0901",
+      "0902",
+      "0910",
+      "1006",
+      "1101",
+      "1507",
+      "1508",
+      "1512",
+      "1514",
+      "1515",
+      "1701",
+      "1704",
+      "1806",
+      "1901",
+      "1902",
+      "1904",
+      "1905",
+      "2009",
+      "2101",
+      "2103",
+      "2105",
+      "2106",
+      "2201",
+      "2202",
+      "2402",
+      "2403",
+      "2501",
+      "3304",
+      "3305",
+      "3306",
+      "3307",
+      "3401",
+      "3402",
+      "3406",
+      "3605",
+      "3808",
+      "4818",
+      "9603",
+      "9619"
+    ],
+    "units": [
+      "unit.case",
+      "unit.carton",
+      "unit.box",
+      "unit.piece",
+      "unit.dozen",
+      "unit.pack",
+      "unit.strip",
+      "unit.bundle",
+      "unit.kilogram",
+      "unit.litre",
+      "unit.gram",
+      "unit.millilitre",
+      "unit.bottle"
+    ],
+    "negative": [
+      "drug licence no. 20B/21B (→ pharma)",
+      "Schedule H",
+      "HUID",
+      "net wt / gross wt for jewellery",
+      "IMEI (→ electronics)",
+      "freight per km (→ transport)",
+      "room night",
+      "consultation fee",
+      "per sq ft"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.fmcg_distribution.ladder_order",
+      "check": "PTSS < PTD ≤ PTS ≤ PTR < MRP_ex_tax for the same SKU/batch/date",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.ptr_le_mrp",
+      "check": "PTR × (1 + gst%) ≤ MRP (retailer must have non-negative margin); flag if margin < 3% or > 40%",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.mrp_back_calc",
+      "check": "Expected PTR = MRP × (1 − rm%)/(1 + gst%); |PTR − expected| ≤ 2% for known margin policy",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.fmcg_distribution.units_conversion",
+      "check": "total_units = qty_cases × upc + qty_units (exact)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.free_qty_zero_value",
+      "check": "Lines/units marked free have rate 0 or 100% discount; taxable value of free units = 0",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.free_ratio",
+      "check": "free_qty ≤ floor(billed_qty / X) × Y per scheme definition",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.fmcg_distribution.line_math",
+      "check": "taxable = gross − scheme − td − cd (±₹0.05 per line)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.gst_math",
+      "check": "tax = taxable × rate (±₹0.02 per line, ±₹1 per invoice); CGST = SGST",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.gst_rate_valid",
+      "check": "GST rate ∈ {0, 5, 18, 40} for invoices dated ≥ 22 Sep 2025; 12/28 only on earlier invoices",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.cess_after_feb26",
+      "check": "No compensation cess on invoices dated ≥ 1 Feb 2026 (any FMCG item)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.aerated_40",
+      "check": "HSN 2202 10 (aerated/sugared/caffeinated) taxed at 40% on/after 22 Sep 2025",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.fmcg_distribution.round_off",
+      "check": "|round_off| ≤ 0.50 and total = Σ taxable + Σ tax + round_off",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.expiry_after_bill",
+      "check": "expiry/best-before date > invoice date; warn if remaining shelf life < 30% (MT: < chain threshold)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.mfg_before_bill",
+      "check": "mfg/packed date ≤ invoice date",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.igst_intra",
+      "check": "IGST used only when place of supply state ≠ supplier state; CGST+SGST/UTGST otherwise",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.hsn_digits",
+      "check": "HSN length ≥ 4 (AATO ≤ ₹5 cr) or ≥ 6 (AATO > ₹5 cr); e-invoice present when AATO > ₹5 cr and buyer is B2B",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.fmcg_distribution.mt_po_match",
+      "check": "MT invoice: PO no. present, invoice date ≤ PO expiry, qty ≤ PO qty, rate = PO cost price (±0.01)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.mt_grn_payment",
+      "check": "MT payment = GRN-qty value − deductions; each deduction has matching CN/DN/tax invoice",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.fmcg_distribution.cn_gst_condition",
+      "check": "GST shown on scheme/QPS/target CN requires scheme reference dated before original invoices and invoice linkage; else expect financial CN without tax",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.fmcg_distribution.cn_time_limit",
+      "check": "GST-bearing CN date ≤ 30 Nov of FY following original invoice FY",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.return_cap",
+      "check": "Non-salable claims ≤ company cap % of secondary/purchases for period (typ. 0.5–1.5%)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.fmcg_distribution.composition_no_tax",
+      "check": "Composition seller bill shows no GST and carries the 'composition taxable person' legend; no inter-state outward supply",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.eway_threshold",
+      "check": "E-way bill no. present when consignment value > ₹50,000 inter-state or > state intra-state limit",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.fmcg_distribution.mrp_selling",
+      "check": "Retail selling price ≤ MRP (Legal Metrology)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.fmcg_distribution.fssai_on_food_invoice",
+      "check": "Food-item invoice carries 14-digit FSSAI number of seller",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Primary e-invoice: FMCG company depot (Bhiwandi) to Pune distributor — case billing, on-invoice scheme, CD offered not deducted",
+      "scale": "scale.enterprise_listed",
+      "state": "state.MH",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "irn": "64-char hash + signed QR (e-invoice)",
+        "invoice_no": "MH01/2627/0045871",
+        "date": "2026-12-14",
+        "seller": "XYZ Consumer Products Ltd, Bhiwandi depot (GSTIN 27AAACX0000X1Z5 — illustrative)",
+        "buyer": "Shree Ganesh Distributors, Pune (RS code RS102345, GSTIN 27ABCPS1234D1Z8)",
+        "place_of_supply": "27-Maharashtra",
+        "e_way_bill": "required (value > ₹1 L intra-state MH — verify limit); Part B vehicle MH12AB1234",
+        "credit_days": 7,
+        "cd_terms": "CD 1% of taxable value if paid within 7 days (by CN after payment)",
+        "fssai": "n/a (non-food)",
+        "hsn_digits": 8
+      },
+      "lines": [
+        {
+          "desc": "Toilet soap 4x100g (MRP ₹140/pack)",
+          "hsn": "34011190",
+          "sku": "TS4X100",
+          "upc": 36,
+          "cases": 20,
+          "qty": 720,
+          "rate": 96.0,
+          "gst": 5,
+          "sch_pct": 3,
+          "mrp": 140,
+          "batch": "B2611A",
+          "mfg": "2026-11",
+          "best_before": "36 months",
+          "gross": 69120.0,
+          "scheme_disc": 2073.6,
+          "trade_disc": 0.0,
+          "taxable": 67046.4,
+          "cgst": 1676.16,
+          "sgst": 1676.16,
+          "line_total": 70398.72
+        },
+        {
+          "desc": "Detergent powder 1 kg (MRP ₹125)",
+          "hsn": "34022010",
+          "sku": "DP1KG",
+          "upc": 24,
+          "cases": 30,
+          "qty": 720,
+          "rate": 85.5,
+          "gst": 18,
+          "sch_pct": 2,
+          "mrp": 125,
+          "batch": "D2611K",
+          "gross": 61560.0,
+          "scheme_disc": 1231.2,
+          "trade_disc": 0.0,
+          "taxable": 60328.8,
+          "cgst": 5429.59,
+          "sgst": 5429.59,
+          "line_total": 71187.98
+        },
+        {
+          "desc": "Shampoo 180 ml (MRP ₹199)",
+          "hsn": "33051090",
+          "sku": "SH180",
+          "upc": 48,
+          "cases": 5,
+          "qty": 240,
+          "rate": 145.2,
+          "gst": 5,
+          "mrp": 199,
+          "batch": "S2610C",
+          "gross": 34848.0,
+          "scheme_disc": 0.0,
+          "trade_disc": 0.0,
+          "taxable": 34848.0,
+          "cgst": 871.2,
+          "sgst": 871.2,
+          "line_total": 36590.4
+        },
+        {
+          "desc": "Toothpaste 150 g (MRP ₹110)",
+          "hsn": "33061020",
+          "sku": "TP150",
+          "upc": 72,
+          "cases": 10,
+          "qty": 720,
+          "rate": 79.5,
+          "gst": 5,
+          "sch_pct": 4,
+          "mrp": 110,
+          "batch": "T2611P",
+          "gross": 57240.0,
+          "scheme_disc": 2289.6,
+          "trade_disc": 0.0,
+          "taxable": 54950.4,
+          "cgst": 1373.76,
+          "sgst": 1373.76,
+          "line_total": 57697.92
+        }
+      ],
+      "totals": {
+        "gross": 222768.0,
+        "discounts": 5594.4,
+        "taxable": 217173.6,
+        "cgst": 9350.71,
+        "sgst": 9350.71,
+        "total_tax": 18701.42,
+        "rate_wise_summary": {
+          "5": {
+            "taxable": 156844.8,
+            "tax": 7842.24
+          },
+          "18": {
+            "taxable": 60328.8,
+            "tax": 10859.18
+          }
+        },
+        "invoice_total_before_round_off": 235875.02,
+        "round_off": -0.02,
+        "invoice_total": 235875.0
+      },
+      "notes": "Scheme discount shown on face of invoice → excluded from value (15(3)(a)). CD is not deducted because payment is uncertain; if earned, the CN is issued without GST unless 15(3)(b) conditions are met. Free-goods schemes and QPS accruals appear on the next month's claim CN. Units: 65 cases."
+    },
+    {
+      "title": "Secondary DMS bill: Indore distributor to kirana on Tuesday beat — mixed 5/18/40% GST, 12+1 free, scheme %, round-off",
+      "scale": "scale.small",
+      "state": "state.MP",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "SGD/26-27/08812",
+        "date": "2026-12-15",
+        "software": "DMS (company-mandated) / Marg",
+        "beat": "Tue - Rajwada",
+        "salesman": "Ramesh (DSR 014)",
+        "outlet_code": "OUT-77821",
+        "retailer": "Maa Kirana Stores, Indore (unregistered — B2C, URP)",
+        "place_of_supply": "23-Madhya Pradesh",
+        "credit_days": 7,
+        "previous_outstanding": 6240.0,
+        "payment_mode": "cash/UPI on delivery"
+      },
+      "lines": [
+        {
+          "desc": "Biscuits glucose 50 g (MRP ₹5) — 12 dozen",
+          "hsn": "1905",
+          "qty": 144,
+          "rate": 4.1,
+          "gst": 5,
+          "mrp": 5,
+          "free": 12,
+          "scheme": "12+1 dozen",
+          "note": "free 12 pcs at zero value",
+          "gross": 590.4,
+          "scheme_disc": 0.0,
+          "trade_disc": 0.0,
+          "taxable": 590.4,
+          "cgst": 14.76,
+          "sgst": 14.76,
+          "line_total": 619.92
+        },
+        {
+          "desc": "Namkeen bhujia 200 g (MRP ₹50)",
+          "hsn": "2106",
+          "qty": 24,
+          "rate": 40.8,
+          "gst": 5,
+          "sch_pct": 2.5,
+          "mrp": 50,
+          "gross": 979.2,
+          "scheme_disc": 24.48,
+          "trade_disc": 0.0,
+          "taxable": 954.72,
+          "cgst": 23.87,
+          "sgst": 23.87,
+          "line_total": 1002.46
+        },
+        {
+          "desc": "Detergent bar 250 g (MRP ₹20)",
+          "hsn": "3402",
+          "qty": 50,
+          "rate": 15.25,
+          "gst": 18,
+          "mrp": 20,
+          "gross": 762.5,
+          "scheme_disc": 0.0,
+          "trade_disc": 0.0,
+          "taxable": 762.5,
+          "cgst": 68.63,
+          "sgst": 68.63,
+          "line_total": 899.76
+        },
+        {
+          "desc": "Cola PET 750 ml (MRP ₹45)",
+          "hsn": "2202",
+          "qty": 24,
+          "rate": 27.05,
+          "gst": 40,
+          "mrp": 45,
+          "gross": 649.2,
+          "scheme_disc": 0.0,
+          "trade_disc": 0.0,
+          "taxable": 649.2,
+          "cgst": 129.84,
+          "sgst": 129.84,
+          "line_total": 908.88
+        },
+        {
+          "desc": "Hair oil 100 ml (MRP ₹80)",
+          "hsn": "3305",
+          "qty": 12,
+          "rate": 60.95,
+          "gst": 5,
+          "td_pct": 1,
+          "mrp": 80,
+          "gross": 731.4,
+          "scheme_disc": 0.0,
+          "trade_disc": 7.31,
+          "taxable": 724.09,
+          "cgst": 18.1,
+          "sgst": 18.1,
+          "line_total": 760.29
+        }
+      ],
+      "totals": {
+        "gross": 3712.7,
+        "discounts": 31.79,
+        "taxable": 3680.91,
+        "cgst": 255.2,
+        "sgst": 255.2,
+        "total_tax": 510.4,
+        "rate_wise_summary": {
+          "5": {
+            "taxable": 2269.21,
+            "tax": 113.46
+          },
+          "18": {
+            "taxable": 762.5,
+            "tax": 137.26
+          },
+          "40": {
+            "taxable": 649.2,
+            "tax": 259.68
+          }
+        },
+        "invoice_total_before_round_off": 4191.31,
+        "round_off": -0.31,
+        "invoice_total": 4191.0
+      },
+      "notes": "Retailer unregistered → B2C small, no ITC. Free biscuits (12 pcs) printed with zero value. Retailer margin check: biscuits PTR incl. tax 4.10×1.05 = 4.31 vs MRP 5 → 13.9% margin; cola 27.05×1.40 = 37.87 vs 45 → 15.8%. Total due after this bill: previous 6,240 + invoice total."
+    },
+    {
+      "title": "Super stockist (Gorakhpur) to rural sub-stockist (Deoria) — PTS billing by full cases, Busy software",
+      "scale": "scale.medium",
+      "state": "state.UP",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "GKP/2627/1932",
+        "date": "2026-12-12",
+        "seller": "Super stockist, Gorakhpur (GSTIN 09…)",
+        "buyer": "Sub-stockist, Deoria (GSTIN 09…, regular)",
+        "transport": "own tempo UP53 xx 4421",
+        "e_way_bill": "required (value > ₹50,000 intra-state UP — verify limit in 06_states)",
+        "credit_days": 15,
+        "transport_subsidy": "claimed from company at ₹6/case"
+      },
+      "lines": [
+        {
+          "desc": "Tea 250 g (MRP ₹150) — 10 cases × 40",
+          "hsn": "0902",
+          "qty": 400,
+          "rate": 118.6,
+          "gst": 5,
+          "sch_pct": 1.5,
+          "mrp": 150,
+          "gross": 47440.0,
+          "scheme_disc": 711.6,
+          "trade_disc": 0.0,
+          "taxable": 46728.4,
+          "cgst": 1168.21,
+          "sgst": 1168.21,
+          "line_total": 49064.82
+        },
+        {
+          "desc": "Salt 1 kg (MRP ₹28) — 20 bags × 25",
+          "hsn": "2501",
+          "qty": 500,
+          "rate": 21.9,
+          "gst": 0,
+          "mrp": 28,
+          "note": "iodised salt nil",
+          "gross": 10950.0,
+          "scheme_disc": 0.0,
+          "trade_disc": 0.0,
+          "taxable": 10950.0,
+          "cgst": 0.0,
+          "sgst": 0.0,
+          "line_total": 10950.0
+        },
+        {
+          "desc": "Glucose biscuit ₹10 pack — 15 cases × 96",
+          "hsn": "1905",
+          "qty": 1440,
+          "rate": 7.95,
+          "gst": 5,
+          "mrp": 10,
+          "gross": 11448.0,
+          "scheme_disc": 0.0,
+          "trade_disc": 0.0,
+          "taxable": 11448.0,
+          "cgst": 286.2,
+          "sgst": 286.2,
+          "line_total": 12020.4
+        },
+        {
+          "desc": "Mosquito coil 10 pc (MRP ₹40) — 4 cases × 60",
+          "hsn": "3808",
+          "qty": 240,
+          "rate": 28.4,
+          "gst": 18,
+          "mrp": 40,
+          "gross": 6816.0,
+          "scheme_disc": 0.0,
+          "trade_disc": 0.0,
+          "taxable": 6816.0,
+          "cgst": 613.44,
+          "sgst": 613.44,
+          "line_total": 8042.88
+        }
+      ],
+      "totals": {
+        "gross": 76654.0,
+        "discounts": 711.6,
+        "taxable": 75942.4,
+        "cgst": 2067.85,
+        "sgst": 2067.85,
+        "total_tax": 4135.7,
+        "rate_wise_summary": {
+          "5": {
+            "taxable": 58176.4,
+            "tax": 2908.82
+          },
+          "0": {
+            "taxable": 10950.0,
+            "tax": 0.0
+          },
+          "18": {
+            "taxable": 6816.0,
+            "tax": 1226.88
+          }
+        },
+        "invoice_total_before_round_off": 80078.1,
+        "round_off": -0.1,
+        "invoice_total": 80078.0
+      },
+      "notes": "SS margin ≈ 3% between PTSS and PTS; tea scheme 1.5% passed down on invoice. Salt nil-rated but on same tax invoice (combined invoice-cum-bill of supply permitted for registered person supplying taxable + exempt to unregistered; here buyer is registered so tax invoice lists nil line)."
+    },
+    {
+      "title": "Modern trade: distributor invoice to a hypermarket DC (Bengaluru) against PO, ASN; GRN shortage CN, back margin and listing fee netted at payment",
+      "scale": "scale.medium",
+      "state": "state.KA",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "KA/MT/2627/0311",
+        "date": "2026-12-10",
+        "po_no": "PO 4500987612 (valid till 2026-12-17)",
+        "asn_no": "ASN-778120",
+        "appointment": "2026-12-11 07:00 slot DC-Hoskote",
+        "grn_no": "GRN 5009912 (2026-12-11)",
+        "payment_terms": "GRN + 30 days",
+        "e_invoice": "IRN (supplier AATO > ₹5 cr)",
+        "shelf_life_at_receipt": "≥ 70% required (chain policy — verify)"
+      },
+      "lines": [
+        {
+          "desc": "Instant noodles 4-pack 280 g (MRP ₹60)",
+          "hsn": "1902",
+          "po_line": 10,
+          "article": "A100234",
+          "qty": 600,
+          "rate": 44.29,
+          "gst": 5,
+          "mrp": 60,
+          "gross": 26574.0,
+          "scheme_disc": 0.0,
+          "trade_disc": 0.0,
+          "taxable": 26574.0,
+          "cgst": 664.35,
+          "sgst": 664.35,
+          "line_total": 27902.7
+        },
+        {
+          "desc": "Ketchup 1 kg (MRP ₹160)",
+          "hsn": "2103",
+          "po_line": 20,
+          "article": "A100877",
+          "qty": 240,
+          "rate": 112.38,
+          "gst": 5,
+          "mrp": 160,
+          "gross": 26971.2,
+          "scheme_disc": 0.0,
+          "trade_disc": 0.0,
+          "taxable": 26971.2,
+          "cgst": 674.28,
+          "sgst": 674.28,
+          "line_total": 28319.76
+        },
+        {
+          "desc": "Dishwash liquid 750 ml (MRP ₹199)",
+          "hsn": "3402",
+          "po_line": 30,
+          "article": "A209911",
+          "qty": 180,
+          "rate": 126.54,
+          "gst": 18,
+          "mrp": 199,
+          "gross": 22777.2,
+          "scheme_disc": 0.0,
+          "trade_disc": 0.0,
+          "taxable": 22777.2,
+          "cgst": 2049.95,
+          "sgst": 2049.95,
+          "line_total": 26877.1
+        }
+      ],
+      "totals": {
+        "gross": 76322.4,
+        "discounts": 0.0,
+        "taxable": 76322.4,
+        "cgst": 3388.58,
+        "sgst": 3388.58,
+        "total_tax": 6777.16,
+        "rate_wise_summary": {
+          "5": {
+            "taxable": 53545.2,
+            "tax": 2677.26
+          },
+          "18": {
+            "taxable": 22777.2,
+            "tax": 4099.9
+          }
+        },
+        "invoice_total_before_round_off": 83099.56,
+        "round_off": 0.44,
+        "invoice_total": 83100.0
+      },
+      "settlement": {
+        "grn_shortage": {
+          "units": 12,
+          "sku": "Ketchup 1 kg",
+          "credit_note_sec34": {
+            "taxable": 1348.56,
+            "gst_5pct": 67.43,
+            "total": 1415.99
+          }
+        },
+        "back_margin_cn": {
+          "pct": 2.0,
+          "amount": 1526.45,
+          "gst": "commercial CN without GST (15(3)(b) conditions not met)"
+        },
+        "listing_fee_invoice_by_chain": {
+          "amount": 25000.0,
+          "gst_18pct": 4500.0,
+          "total": 29500.0,
+          "itc": "available to distributor"
+        },
+        "net_payment_received": 50657.56
+      },
+      "notes": "Cost prices are MRP-ex-tax less ~22–26% front margin. Payment = invoice total − GRN shortage CN − back margin − listing fee (incl. GST). Each deduction must be matched: shortage → supplier CN with GST; back margin → CN; listing fee → chain's tax invoice."
+    },
+    {
+      "title": "Nano: village sub-wholesaler's kacha parchi to a gaon dukaan (Samastipur, Bihar) — dozen/ladi/bandal, no GST, part udhaar",
+      "scale": "scale.nano",
+      "state": "state.BR",
+      "header": {
+        "doc": "doc.estimate_kacha_bill",
+        "printed": "hand-written on a carbon parchi pad, shop name stamp only",
+        "gstin": "none (unregistered, turnover < ₹40 L)",
+        "date": "16/12",
+        "party": "Ramu ji, Bhagwanpur"
+      },
+      "lines": [
+        {
+          "desc": "Parle-G type biscuit ₹5 — 2 dozen",
+          "qty": "24 nag",
+          "rate": "₹51/dozen",
+          "amount": 102
+        },
+        {
+          "desc": "Shampoo sachet ₹2 — 2 ladi (16 pc each)",
+          "qty": "32 nag",
+          "rate": "₹26/ladi",
+          "amount": 52
+        },
+        {
+          "desc": "Detergent ₹10 pouch — 1 dozen",
+          "qty": "12",
+          "rate": "₹105/dozen",
+          "amount": 105
+        },
+        {
+          "desc": "Matchbox — 1 bandal (10 pkt × 10)",
+          "qty": "1 bandal",
+          "rate": "₹90",
+          "amount": 90
+        },
+        {
+          "desc": "Mustard oil 1 L pouch",
+          "qty": "5 L",
+          "rate": "₹168/L",
+          "amount": 840
+        }
+      ],
+      "totals": {
+        "total": 1189,
+        "kasar_round_off": -9,
+        "net": 1180,
+        "paid_cash_upi": 800,
+        "udhaar_to_khata": 380
+      },
+      "notes": "No HSN, no tax, rates per dozen/ladi (string of sachets)/bandal (bundle). 'Kasar' ₹9 knocked off to round. Balance written in the bahi-khata. MRP back-calc impossible; detection relies on units (dozen, ladi, bandal, peti) and brand names. Supplier above (distributor) bills him as unregistered B2C."
+    },
+    {
+      "title": "Monthly claim settlement credit notes: company to Madurai distributor — QPS CN with GST (15(3)(b)), display pass-through as financial CN, damage CN",
+      "scale": "scale.large",
+      "state": "state.TN",
+      "header": {
+        "doc": "doc.credit_note",
+        "cn_no": "CN/TN/2627/00981",
+        "date": "2026-12-05",
+        "against": "Nov-2026 primary invoices TN01/2627/…",
+        "claim_ref": "CLM-NOV26-RS40211"
+      },
+      "lines": [
+        {
+          "desc": "QPS Nov-26: 1,800 units soap × ₹1.50 (scheme circular issued 25-Oct-2026; invoices listed)",
+          "taxable": 2700.0,
+          "cgst_2_5": 67.5,
+          "sgst_2_5": 67.5,
+          "total": 2835.0,
+          "gst_treatment": "sec 15(3)(b) — distributor must reverse ITC"
+        },
+        {
+          "desc": "Display scheme pass-through to 40 outlets × ₹150",
+          "amount": 6000.0,
+          "gst_treatment": "financial CN, no GST (outlets' display service, not a price reduction)"
+        },
+        {
+          "desc": "Non-salable (expired) return: 96 units × ₹38.10 PTD",
+          "taxable": 3657.6,
+          "cgst_2_5": 91.44,
+          "sgst_2_5": 91.44,
+          "total": 3840.48,
+          "gst_treatment": "sec 34 CN within 30 Nov of next FY"
+        }
+      ],
+      "totals": {
+        "gst_cn_taxable": 6357.6,
+        "gst_cn_tax": 317.88,
+        "financial_cn": 6000.0,
+        "total_credit": 12675.48
+      },
+      "notes": "One settlement, two kinds of credit: GST-bearing CNs reduce company's output tax and require the distributor's ITC reversal; financial CNs leave both untouched. Engine must split them."
+    }
+  ],
+  "edge_cases": [
+    "Two MRPs for one SKU after GST 2.0: stock packed before 22 Sep 2025 with old MRP + revised sticker; PTR differs by batch — match by batch, not SKU.",
+    "Free goods of a different rate (buy 18% detergent get 5% soap): free item value zero; engine must not compute tax on it nor treat it as supply.",
+    "Scheme discount shown on invoice but computed after GST (tax-inclusive scheme): some DMS apply scheme on MRP-incl price; back out to ex-tax before validating taxable value.",
+    "Commercial CN vs GST CN in the same settlement — split by presence of tax lines; financial CN must not reduce GSTR-1 value.",
+    "Distributor also runs retail counter (retail+distributor) — self-billing to own shop flagged by company DMS; one GSTIN, two series.",
+    "C&F invoices carry company's name and GSTIN — the printer/operator is C&F; do not attribute sale to C&F.",
+    "Van sales: stock moves on delivery challan; bills generated on the spot in retailer's state; e-way bill for van load if above limit.",
+    "Modern trade pays less than invoice: shortage, damage, back margin, listing fee, penalty netted in a remittance advice; each needs separate document matching.",
+    "QPS paid as free cases in next month's invoice: zero-value lines that relate to previous month's purchases.",
+    "Composition wholesaler buying from regular distributor: pays GST, no ITC; his bill to retailer is a bill of supply without tax; landing cost includes GST.",
+    "Tobacco/pan masala in FMCG distributor mix: 40% GST on RSP basis from 1 Feb 2026 — taxable value not the transaction value; plus excise/cess outside GST embedded.",
+    "CSD supplies: price lower than trade; no trade schemes; GST concession refund to CSD — supplier invoice still at full rate.",
+    "e-B2B app bills: invoice issued by the platform's trading entity, not the distributor; distributor sees a purchase order from platform.",
+    "Price-drop protection for rate cuts: stock in trade compensated by CN; if GST rate fell, old ITC stays; CN must not carry GST at old rate unless 15(3)(b) met.",
+    "Crate/bottle deposits appear below the total; not taxable unless forfeited.",
+    "Kacha parchi + pakka bill mismatch: pakka bill shows partial quantity — a known evasion pattern; engine should flag parchi totals far above GST bill totals for the same party/date."
+  ],
+  "related_verticals": [
+    "vert.kirana_general_retail",
+    "vert.tobacco_pan_masala",
+    "vert.cosmetics_personal_care",
+    "vert.dairy_poultry_fisheries_meat",
+    "vert.food_beverage_restaurants",
+    "vert.ecommerce_marketplace_seller",
+    "vert.pharma_medical_distribution",
+    "vert.road_transport_gta",
+    "vert.warehousing_cold_storage_3pl",
+    "vert.agro_processing",
+    "vert.liquor_alcobev",
+    "vert.government_supply_b2g"
+  ],
+  "sources_to_verify": [
+    "CGST Act 2017 sec 15(3), sec 34 (as amended by Finance Act 2024/2025 — verify)",
+    "CBIC Circular 92/11/2019-GST (sales promotion schemes, free goods, discounts)",
+    "CBIC Circular 72/46/2018-GST (return of expired goods)",
+    "CBIC Circular 212/6/2024-GST (evidence of ITC reversal for 15(3)(b) CNs — verify number)",
+    "CBIC Circular 178/10/2022-GST (liquidated damages, penalties)",
+    "GST rate notifications effective 22 Sep 2025 (GST 2.0) — check HSN-wise rate for each SKU",
+    "Legal Metrology (Packaged Commodities) Rules 2011 and GST 2.0 MRP stickering advisory (dates — verify)",
+    "FSSAI licensing & registration regulations; FSSAI direction on licence number on invoices (verify)",
+    "CGST Rules 28, 30 (valuation between distinct persons), Rule 55 (delivery challan)",
+    "Income-tax Act 2025 sec 393/394 tables (194Q, 194H, 194C, 194R, 194O equivalents)",
+    "E-way bill state notifications for intra-state limits (06_states)",
+    "CSD supplier guidelines and GST concession notification for CSD (verify)"
+  ]
+}

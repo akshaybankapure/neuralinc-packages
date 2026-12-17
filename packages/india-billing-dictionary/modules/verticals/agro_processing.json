@@ -1,0 +1,5755 @@
+{
+  "id": "vert.agro_processing",
+  "name": "Agro-processing: rice, flour, dal, oil, ginning, sugar, gur, spices, cashew, tea, poha",
+  "sector": "manufacturing",
+  "summary": "Billing in primary agro-processing: buying unprocessed produce (paddy, wheat, kapas, cane, oilseed, RCN, green leaf) with weight/quality cuts, mandi levies and RCM; conversion via out-turn ratios; custom milling for Govt (CMR); household job work (chakki/ghani/kolhu per kg); sale of output (nil when loose, 5% when pre-packaged or for oil/sugar/lint/molasses); and by-product credits (bran, husk, brokens, cake, cottonseed, molasses, bagasse).",
+  "subsegments": [
+    {
+      "id": "vert.agro_processing.rice_mill",
+      "name": "Rice mills (raw, parboiled, basmati, CMR)",
+      "notes": "Govt CMR and private trade.",
+      "billing_specifics": [
+        "Paddy net after moisture/FM cuts",
+        "OTR 67/68% rice due",
+        "Milling & transport charges to agency",
+        "Bran (5%), husk & brokens (nil) by-products",
+        "Packed ≤ 25 kg rice 5% vs loose nil"
+      ]
+    },
+    {
+      "id": "vert.agro_processing.flour_mill_chakki",
+      "name": "Flour mills & atta chakki",
+      "notes": "Roller mills and nano chakkis.",
+      "billing_specifics": [
+        "Pisai ₹/kg on customer's grain",
+        "Atta/maida/suji sale loose nil, packed 5%",
+        "Wheat bran (chokar) exempt"
+      ]
+    },
+    {
+      "id": "vert.agro_processing.dal_mill",
+      "name": "Dal / pulse mills",
+      "notes": "",
+      "billing_specifics": [
+        "Dal recovery 70–80%",
+        "Chuni/chilka (husk) cattle feed exempt",
+        "Dalai job charge per qtl"
+      ]
+    },
+    {
+      "id": "vert.agro_processing.oil_mill",
+      "name": "Oil mills (ghani, expeller, solvent)",
+      "notes": "",
+      "billing_specifics": [
+        "Pilai per kg on customer's seed",
+        "Oil 5% (loose too)",
+        "Khal/cake exempt for feed",
+        "Tanker/tin (15 kg/15 L) sales"
+      ]
+    },
+    {
+      "id": "vert.agro_processing.cotton_ginning",
+      "name": "Cotton ginning & pressing",
+      "notes": "",
+      "billing_specifics": [
+        "Kapas ₹/qtl with moisture price cut",
+        "RCM self-invoice on purchase from farmer",
+        "Lint ₹/candy (355.6 kg), 170 kg bales",
+        "Cottonseed ₹/qtl",
+        "G&P job charge per bale for CCI"
+      ]
+    },
+    {
+      "id": "vert.agro_processing.sugar_mill",
+      "name": "Sugar mills (cooperative & private)",
+      "notes": "",
+      "billing_specifics": [
+        "FRP/SAP per qtl/t; recovery-linked",
+        "H&T, loan, share deductions",
+        "14-day payment",
+        "Molasses 5% + excise pass",
+        "Bagasse/press mud"
+      ]
+    },
+    {
+      "id": "vert.agro_processing.jaggery_khandsari",
+      "name": "Gur / khandsari / kolhu",
+      "notes": "",
+      "billing_specifics": [
+        "Cane bought per qtl (often below SAP)",
+        "Gur loose nil, packed 5% (verify)",
+        "Gur mandi sale with mandi fee (UP)"
+      ]
+    },
+    {
+      "id": "vert.agro_processing.spice_processing",
+      "name": "Spice grinding / processing",
+      "notes": "",
+      "billing_specifics": [
+        "Whole dried & ground spices 5%",
+        "Cleaning/sortex/sterilisation job per kg",
+        "Turmeric polishing (Erode, Nizamabad)"
+      ]
+    },
+    {
+      "id": "vert.agro_processing.cashew_processing",
+      "name": "Cashew processing",
+      "notes": "",
+      "billing_specifics": [
+        "RCN 5% RCM from agriculturist",
+        "KOR lbs/80 kg adjustments",
+        "Kernel grades W180–W450, splits, pieces",
+        "Export via LUT"
+      ]
+    },
+    {
+      "id": "vert.agro_processing.tea_factory",
+      "name": "Tea factories (estate & bought-leaf)",
+      "notes": "",
+      "billing_specifics": [
+        "Green leaf ₹/kg by FLC slab (exempt)",
+        "Water deduction",
+        "Leaf agent commission",
+        "Made tea 5% via auction/private sale"
+      ]
+    },
+    {
+      "id": "vert.agro_processing.poha_murmura",
+      "name": "Poha, murmura, muri, chira units",
+      "notes": "",
+      "billing_specifics": [
+        "Per bag/kg loose nil",
+        "Packed status verify"
+      ]
+    },
+    {
+      "id": "vert.agro_processing.other_primary",
+      "name": "Makhana, millet, groundnut decorticating, guar, maize processing",
+      "notes": "",
+      "billing_specifics": [
+        "Per qtl processing charges",
+        "Mandi fee on purchase"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.manufacturer",
+    "role.job_worker",
+    "role.principal",
+    "role.cooperative_society",
+    "role.farmer_producer",
+    "role.trader_stockist",
+    "role.exporter",
+    "role.broker",
+    "role.brand_owner",
+    "role.govt_supplier"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.b2g_tender",
+    "chan.institutional",
+    "chan.general_trade",
+    "chan.modern_trade",
+    "chan.export",
+    "chan.auction"
+  ],
+  "hsn_sac": [
+    {
+      "code": "1006 10",
+      "description": "Paddy (rice in husk)",
+      "gst_rate_pct": 0,
+      "notes": "Unprocessed",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1006",
+      "description": "Rice (husked, milled, broken)",
+      "gst_rate_pct": 0,
+      "notes": "Pre-packaged & labelled ≤ 25 kg: 5% (verify GST 2.0)",
+      "confidence": "verify"
+    },
+    {
+      "code": "1101",
+      "description": "Wheat flour (atta, maida)",
+      "gst_rate_pct": 0,
+      "notes": "Pre-packaged labelled 5% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "0713",
+      "description": "Pulses / dal",
+      "gst_rate_pct": 0,
+      "notes": "Pre-packaged labelled 5% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "1507-1515",
+      "description": "Edible vegetable oils",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2306",
+      "description": "Oil cake / de-oiled cake",
+      "gst_rate_pct": 0,
+      "notes": "Cattle-feed use exempt; rice bran DOC 5% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "2302",
+      "description": "Bran (rice/wheat)",
+      "gst_rate_pct": 5,
+      "notes": "Wheat bran exempt; rice bran 5% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "5201",
+      "description": "Cotton, not carded or combed (kapas & lint)",
+      "gst_rate_pct": 5,
+      "notes": "RCM when kapas bought from agriculturist",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1207 29",
+      "description": "Cottonseed (not for sowing)",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "1404 20",
+      "description": "Cotton linters",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "1212 93",
+      "description": "Sugarcane",
+      "gst_rate_pct": 0,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1701",
+      "description": "Cane sugar; jaggery/gur; khandsari",
+      "gst_rate_pct": 5,
+      "notes": "Gur/jaggery not pre-packaged: nil; khandsari — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "1703",
+      "description": "Molasses",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2303 20",
+      "description": "Bagasse",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "0801 31",
+      "description": "Cashew nuts in shell (RCN)",
+      "gst_rate_pct": 5,
+      "notes": "RCM from agriculturist",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0801 32",
+      "description": "Cashew kernels",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0902",
+      "description": "Tea (green leaf exempt; made tea 5%)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0904/0910",
+      "description": "Dried/ground spices (chilli, turmeric, coriander)",
+      "gst_rate_pct": 5,
+      "notes": "Fresh: nil",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1904",
+      "description": "Muri, chira, khoi (puffed/flattened/parched rice)",
+      "gst_rate_pct": 0,
+      "notes": "Pre-packaged status — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "9988",
+      "description": "Job work / manufacturing services on others' goods (food, textiles)",
+      "gst_rate_pct": 5,
+      "notes": "Food & textile job work 5%; others 18%",
+      "confidence": "verify"
+    },
+    {
+      "code": "9986",
+      "description": "Support services to agriculture",
+      "gst_rate_pct": 0,
+      "notes": "Primary processing that doesn't change essential character can be exempt (cleaning, drying, grading) — verify",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.weight_based",
+    "bm.job_work_conversion",
+    "bm.contract_rate",
+    "bm.per_piece",
+    "bm.mrp_based",
+    "bm.auction",
+    "bm.running_account"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.agro_processing.mill_name",
+      "name": "Mill / factory name & type",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rice mill",
+          "flour mill",
+          "dal mill",
+          "oil mill",
+          "ginning factory",
+          "sugar mill",
+          "BLF"
+        ],
+        "hi_latn": [
+          "chawal mill",
+          "aata chakki",
+          "dal mill",
+          "tel ghani",
+          "ginning",
+          "chini mill"
+        ],
+        "mr_latn": [
+          "giranee",
+          "sakhar karkhana",
+          "jinning"
+        ],
+        "gu_latn": [
+          "ghani",
+          "jinning",
+          "khand"
+        ],
+        "te_latn": [
+          "rice mill",
+          "chakkera factory"
+        ],
+        "ta_latn": [
+          "arisi aalai",
+          "sakkarai aalai",
+          "chekku"
+        ],
+        "kn_latn": [
+          "akki girani",
+          "sakkare karkhane"
+        ],
+        "bn_latn": [
+          "chal kol",
+          "ghani",
+          "chini kol"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.fssai_licence",
+      "name": "FSSAI licence / registration no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FSSAI",
+          "Lic. No."
+        ]
+      },
+      "validation": "14-digit; mandatory on food sale bills (rice, atta, dal, oil, sugar, gur, spices)",
+      "examples": [
+        "10024021000123"
+      ]
+    },
+    {
+      "id": "fld.agro_processing.apmc_licence",
+      "name": "APMC trader / processor licence no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mandi licence",
+          "market licence",
+          "trader licence",
+          "kharidar licence"
+        ]
+      },
+      "validation": "Needed for buying notified produce in market area"
+    },
+    {
+      "id": "fld.agro_processing.cmr_agreement_no",
+      "name": "Custom milling agreement / allotment no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CMR agreement",
+          "milling agreement",
+          "allotment",
+          "release order"
+        ]
+      },
+      "examples": [
+        "PUNGRAIN/KMS2025-26/LDH/0412"
+      ]
+    },
+    {
+      "id": "fld.agro_processing.procuring_agency",
+      "name": "Procuring agency",
+      "type": "enum",
+      "enum": [
+        "FCI",
+        "state_civil_supplies",
+        "state_marketing_federation",
+        "NAFED",
+        "NCCF",
+        "CCI",
+        "private"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "FCI",
+          "state agency",
+          "civil supplies corporation",
+          "NAFED",
+          "CCI"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.marketing_season",
+      "name": "Marketing / crushing / cotton season",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "KMS",
+          "RMS",
+          "crushing season",
+          "cotton season Oct–Sep"
+        ]
+      },
+      "examples": [
+        "KMS 2025-26",
+        "SS 2025-26",
+        "CS 2025-26"
+      ]
+    },
+    {
+      "id": "fld.agro_processing.gate_pass_no",
+      "name": "Gate pass / inward slip no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "gate pass",
+          "inward no",
+          "token"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.vehicle_no",
+      "name": "Truck / tractor no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "truck no",
+          "gaadi no",
+          "trolley no"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.weighbridge_slip_no",
+      "name": "Weighbridge slip no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "kanta parchi",
+          "WB slip",
+          "dharam kanta"
+        ]
+      },
+      "validation": "Gross − tare = net on slip must match invoice"
+    },
+    {
+      "id": "fld.agro_processing.cane_parchi_no",
+      "name": "Cane supply ticket (parchi / slip) no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "cane slip",
+          "supply ticket",
+          "indent"
+        ],
+        "hi_latn": [
+          "parchi",
+          "ganna parchi",
+          "purchi"
+        ],
+        "mr_latn": [
+          "oos slip",
+          "tod chitthi"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.farmer_grower_code",
+      "name": "Farmer / grower / member code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "grower code",
+          "sabhasad no",
+          "society code",
+          "khata no"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.cane_society",
+      "name": "Cane cooperative society / centre",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sahkari ganna samiti",
+          "purchase centre",
+          "kanta centre"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.gin_registration",
+      "name": "Ginning factory / CCI empanelment / press mark",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "press mark",
+          "gin mark",
+          "CCI centre code",
+          "BIS ginning certificate"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.hvi_report_no",
+      "name": "HVI test report no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HVI",
+          "test report",
+          "lab report"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.lot_no",
+      "name": "Lot / ACK / stack no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "lot",
+          "ACK",
+          "stack",
+          "heap"
+        ]
+      },
+      "validation": "CMR rice is delivered in lots ('ACK'/acceptance notes) of fixed size per agency (verify size)"
+    },
+    {
+      "id": "fld.agro_processing.job_work_challan_ref",
+      "name": "Job work challan ref (principal's material)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "challan",
+          "JW challan",
+          "ITC-04 ref"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.excise_pass_no",
+      "name": "Molasses movement pass / permit no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "molasses pass",
+          "permit",
+          "excise pass",
+          "MF-4"
+        ]
+      },
+      "validation": "State excise permit for molasses movement (form names vary — verify)"
+    },
+    {
+      "id": "fld.agro_processing.tea_board_reg",
+      "name": "Tea Board factory registration / BLF code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Tea Board reg",
+          "manufacturing licence",
+          "BLF"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.cashew_kor_basis",
+      "name": "KOR basis declared in contract",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "KOR",
+          "outturn lbs/80kg",
+          "nut count"
+        ]
+      },
+      "examples": [
+        "48 lbs / 80 kg bag, nut count 190/kg"
+      ]
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.agro_processing.commodity",
+      "name": "Commodity",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "commodity",
+          "item"
+        ],
+        "hi_latn": [
+          "jins",
+          "maal",
+          "fasal"
+        ],
+        "mr_latn": [
+          "shetmal"
+        ],
+        "pa_latn": [
+          "jins"
+        ]
+      },
+      "examples": [
+        "paddy",
+        "rice",
+        "kapas",
+        "lint",
+        "wheat",
+        "sugarcane",
+        "molasses",
+        "RCN",
+        "green leaf"
+      ]
+    },
+    {
+      "id": "fld.agro_processing.variety",
+      "name": "Variety / grade",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "variety",
+          "kism",
+          "grade",
+          "quality"
+        ]
+      },
+      "examples": [
+        "PR-126",
+        "Pusa 1121",
+        "Pusa 1509",
+        "Shankar-6",
+        "Co 0238",
+        "W320",
+        "Common A"
+      ]
+    },
+    {
+      "id": "fld.agro_processing.gross_weight",
+      "name": "Gross weight",
+      "type": "quantity",
+      "unit": "unit.quintal",
+      "required": false,
+      "aliases": {
+        "en": [
+          "gross",
+          "gr wt",
+          "loaded"
+        ],
+        "hi_latn": [
+          "kul vajan",
+          "bharat"
+        ],
+        "mr_latn": [
+          "ekun vajan"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.tare_weight",
+      "name": "Tare weight (vehicle/bags)",
+      "type": "quantity",
+      "unit": "unit.quintal",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tare",
+          "khali vajan",
+          "bardana",
+          "less bags"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.net_weight",
+      "name": "Net weight",
+      "type": "quantity",
+      "unit": "unit.quintal",
+      "required": true,
+      "aliases": {
+        "en": [
+          "net",
+          "net wt"
+        ],
+        "hi_latn": [
+          "safi vajan",
+          "nett"
+        ],
+        "mr_latn": [
+          "nivval vajan"
+        ],
+        "gu_latn": [
+          "chokhkhu vajan"
+        ],
+        "te_latn": [
+          "nikaram baruvu"
+        ],
+        "ta_latn": [
+          "nikara edai"
+        ]
+      },
+      "validation": "net = gross − tare − moisture/quality cut weight (±0.005 qtl)"
+    },
+    {
+      "id": "fld.agro_processing.no_of_bags",
+      "name": "No. of bags",
+      "type": "quantity",
+      "unit": "unit.bag",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bags",
+          "bori",
+          "katta",
+          "nag"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.bag_weight_kg",
+      "name": "Bag weight / packing size",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "50 kg",
+          "25 kg",
+          "37.5 kg",
+          "10 kg"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.moisture_pct",
+      "name": "Moisture %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "moisture",
+          "MC",
+          "nami"
+        ],
+        "hi_latn": [
+          "nami",
+          "geelapan"
+        ],
+        "pa_latn": [
+          "nami"
+        ],
+        "mr_latn": [
+          "ola",
+          "ardrata"
+        ],
+        "te_latn": [
+          "thema"
+        ],
+        "ta_latn": [
+          "eerappadham"
+        ]
+      },
+      "validation": "Paddy FAQ ≤ 17%; rice ≤ 14%; kapas full price ≤ 8% (CCI) — verify"
+    },
+    {
+      "id": "fld.agro_processing.foreign_matter_pct",
+      "name": "Foreign matter / refraction %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FM",
+          "refraction",
+          "kachra",
+          "mitti",
+          "trash"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.damaged_discoloured_pct",
+      "name": "Damaged / discoloured / sprouted %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DD",
+          "damaged",
+          "discoloured",
+          "kala dana"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.broken_pct",
+      "name": "Broken %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "brokens",
+          "tukda",
+          "kanki",
+          "nuka"
+        ]
+      },
+      "validation": "CMR raw rice broken ≤ 25% (verify current spec)"
+    },
+    {
+      "id": "fld.agro_processing.out_turn_ratio_pct",
+      "name": "Out-turn ratio (OTR) %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "OTR",
+          "out turn",
+          "recovery",
+          "utaar"
+        ]
+      },
+      "validation": "FCI norm raw rice 67%, parboiled 68% (verify)"
+    },
+    {
+      "id": "fld.agro_processing.rice_due_qty",
+      "name": "Rice due (CMR) qty",
+      "type": "quantity",
+      "unit": "unit.quintal",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rice due",
+          "CMR due"
+        ]
+      },
+      "validation": "= paddy_net × OTR/100"
+    },
+    {
+      "id": "fld.agro_processing.ginning_outturn_pct",
+      "name": "Ginning out-turn (GOT) %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GOT",
+          "lint %",
+          "rui utaar",
+          "utara"
+        ]
+      },
+      "validation": "Typically 32–38% lint on kapas"
+    },
+    {
+      "id": "fld.agro_processing.lint_qty_kg",
+      "name": "Lint quantity",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "lint",
+          "rui",
+          "pañji"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.no_of_bales",
+      "name": "No. of bales",
+      "type": "quantity",
+      "unit": "unit.bale",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bales",
+          "gaanth",
+          "gathan",
+          "gatha"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.bale_weight_kg",
+      "name": "Bale net weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bale wt",
+          "170 kg"
+        ]
+      },
+      "validation": "Standard 170 kg lint per bale (±5 kg)"
+    },
+    {
+      "id": "fld.agro_processing.candy_qty",
+      "name": "Quantity in candies",
+      "type": "quantity",
+      "unit": "unit.candy",
+      "required": false,
+      "aliases": {
+        "en": [
+          "candy",
+          "khandi"
+        ]
+      },
+      "validation": "candy = lint_kg / 355.6"
+    },
+    {
+      "id": "fld.agro_processing.staple_length_mm",
+      "name": "Staple length (2.5% SL)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "staple",
+          "length",
+          "mm"
+        ]
+      },
+      "examples": [
+        "29",
+        "30.5"
+      ]
+    },
+    {
+      "id": "fld.agro_processing.micronaire",
+      "name": "Micronaire",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mic",
+          "micronaire"
+        ]
+      },
+      "examples": [
+        "3.8",
+        "4.2"
+      ]
+    },
+    {
+      "id": "fld.agro_processing.trash_pct",
+      "name": "Trash %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "trash",
+          "kachra"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.cottonseed_qty",
+      "name": "Cottonseed (binola/sarki) qty",
+      "type": "quantity",
+      "unit": "unit.quintal",
+      "required": false,
+      "aliases": {
+        "en": [
+          "binola",
+          "kapasiya",
+          "sarki",
+          "cotton seed"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.cane_qty_t",
+      "name": "Cane quantity",
+      "type": "quantity",
+      "unit": "unit.metric_ton",
+      "required": false,
+      "aliases": {
+        "en": [
+          "cane wt",
+          "ganna vajan",
+          "oos vajan"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.cane_variety_class",
+      "name": "Cane variety class (early / general / rejected)",
+      "type": "enum",
+      "enum": [
+        "early",
+        "general",
+        "rejected"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "early",
+          "agaiti",
+          "general",
+          "samanya",
+          "rejected"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.sugar_recovery_pct",
+      "name": "Sugar recovery % (basis for FRP)",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "recovery",
+          "utara",
+          "ups"
+        ]
+      },
+      "validation": "FRP base recovery 10.25%; premium per 0.1% above (verify for season)"
+    },
+    {
+      "id": "fld.agro_processing.frp_sap_rate",
+      "name": "Cane rate (FRP / SAP)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FRP",
+          "SAP",
+          "cane rate",
+          "ganna mulya",
+          "oos dar"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.kor_lbs",
+      "name": "Cashew kernel out-turn (KOR) lbs per 80 kg",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "KOR",
+          "outturn",
+          "lbs"
+        ]
+      },
+      "examples": [
+        "46",
+        "48",
+        "52"
+      ]
+    },
+    {
+      "id": "fld.agro_processing.nut_count_per_kg",
+      "name": "Nut count per kg",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "nut count",
+          "count"
+        ]
+      },
+      "examples": [
+        "180",
+        "200"
+      ]
+    },
+    {
+      "id": "fld.agro_processing.kernel_grade",
+      "name": "Cashew kernel grade",
+      "type": "enum",
+      "enum": [
+        "W180",
+        "W210",
+        "W240",
+        "W320",
+        "W450",
+        "SW320",
+        "S",
+        "B",
+        "LWP",
+        "SWP",
+        "BB",
+        "DW"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "W180",
+          "W240",
+          "W320",
+          "W450",
+          "SW",
+          "S",
+          "B",
+          "LWP",
+          "SWP",
+          "BB"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.fine_leaf_count_pct",
+      "name": "Tea green leaf fine-leaf count %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FLC",
+          "fine leaf",
+          "2 leaves and a bud"
+        ]
+      },
+      "validation": "Leaf price slabs keyed to FLC"
+    },
+    {
+      "id": "fld.agro_processing.oil_recovery_pct",
+      "name": "Oil recovery %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "oil %",
+          "tel utara",
+          "recovery"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.cake_qty",
+      "name": "Oil cake (khal/pend) qty",
+      "type": "quantity",
+      "unit": "unit.quintal",
+      "required": false,
+      "aliases": {
+        "en": [
+          "khal",
+          "khali",
+          "pend",
+          "punnakku",
+          "oil cake",
+          "DOC"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.job_qty_kg",
+      "name": "Job-work quantity (customer's material)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pisai qty",
+          "grinding kg",
+          "crushing kg"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.job_rate",
+      "name": "Job / conversion rate",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pisai",
+          "pilai",
+          "milling rate",
+          "conversion"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.rate",
+      "name": "Rate per unit (qtl / candy / kg / t)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "bhav",
+          "dar"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.hsn",
+      "name": "HSN / SAC",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN"
+        ]
+      },
+      "examples": [
+        "1006",
+        "1101",
+        "1201",
+        "5201",
+        "1701",
+        "1703",
+        "0801",
+        "0902",
+        "9988"
+      ]
+    },
+    {
+      "id": "fld.agro_processing.gst_rate",
+      "name": "GST rate %",
+      "type": "percent",
+      "enum": [
+        "0",
+        "5",
+        "18"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.taxable_value",
+      "name": "Taxable value",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "taxable",
+          "amount"
+        ]
+      }
+    },
+    {
+      "id": "fld.agro_processing.pre_packaged_labelled",
+      "name": "Pre-packaged & labelled (≤ 25 kg)?",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "branded",
+          "packed",
+          "LM declaration"
+        ]
+      },
+      "validation": "Cereals/atta/dal/rice: true → 5%, false (loose or > 25 kg bag) → nil (verify GST 2.0)"
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.agro_processing.raw_material_value",
+      "name": "Raw produce value (paddy / kapas / cane / oilseed / RCN / leaf)",
+      "kind": "base_value",
+      "description": "Purchase value of agricultural raw material from farmer, arhatiya or agency.",
+      "aliases": {
+        "en": [
+          "amount",
+          "value",
+          "purchase"
+        ],
+        "hi_latn": [
+          "rakam",
+          "maal ki keemat",
+          "kharid"
+        ],
+        "pa_latn": [
+          "raqam"
+        ],
+        "mr_latn": [
+          "rakkam",
+          "kharedi"
+        ],
+        "gu_latn": [
+          "rakam"
+        ],
+        "te_latn": [
+          "motham",
+          "konugolu"
+        ],
+        "ta_latn": [
+          "thogai",
+          "kolmudal"
+        ],
+        "kn_latn": [
+          "motta",
+          "kharidi"
+        ],
+        "bn_latn": [
+          "dam",
+          "kena"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "amount",
+          "net qtl",
+          "rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "net_weight_qtl * rate_per_qtl",
+        "basis": "fld.agro_processing.net_weight",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Unprocessed paddy/wheat/cane/green leaf exempt; raw cotton & raw cashew 5% under RCM when bought from agriculturist.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.trader_stockist"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Purchases",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.agro_processing.custom_milling_charge",
+      "name": "Custom milling charges (CMR) payable by agency",
+      "kind": "charge",
+      "description": "Milling charge per quintal of paddy paid by FCI/state agency to miller for converting govt paddy into rice.",
+      "aliases": {
+        "en": [
+          "milling charges",
+          "CMR charges",
+          "custom milling"
+        ],
+        "hi_latn": [
+          "milling kharcha",
+          "kutai"
+        ],
+        "pa_latn": [
+          "milling"
+        ],
+        "te_latn": [
+          "milling chaarjilu"
+        ],
+        "or_latn": [
+          "milling charge"
+        ],
+        "bn_latn": [
+          "bhanga khoroch"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "milling charges",
+          "custom milling",
+          "cmr"
+        ],
+        "co_occurs_with": [
+          "fld.agro_processing.cmr_agreement_no",
+          "fld.agro_processing.out_turn_ratio_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "paddy_qtl * rate (raw vs parboiled rate differs)",
+        "typical_range": {
+          "INR_per_qtl_paddy": [
+            10,
+            50
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "9988",
+        "notes": "Composite supply of milling to Govt for PDS exempt if goods value ≤ 25% (CBIC circular on paddy milling — verify); otherwise job work rate. States pay additional milling incentives.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Milling income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.agro_processing.job_grinding_charge",
+      "name": "Grinding / pisai charge (atta chakki, masala chakki)",
+      "kind": "charge",
+      "description": "Per kg charge for grinding customer's own wheat, bajra, jowar, rice, besan or spices.",
+      "aliases": {
+        "en": [
+          "grinding",
+          "pisai",
+          "milling charge"
+        ],
+        "hi": [
+          "पिसाई"
+        ],
+        "hi_latn": [
+          "pisai",
+          "pisaai",
+          "pisayi",
+          "chakki kharcha"
+        ],
+        "pa_latn": [
+          "pisai"
+        ],
+        "mr_latn": [
+          "dalan",
+          "dalnavalan",
+          "girni"
+        ],
+        "gu_latn": [
+          "dalamani",
+          "ghantu"
+        ],
+        "te_latn": [
+          "pindi pattu",
+          "visurudu"
+        ],
+        "ta_latn": [
+          "arappu kooli",
+          "maavu arappu"
+        ],
+        "kn_latn": [
+          "hittu beesuvudu",
+          "girani kooli"
+        ],
+        "bn_latn": [
+          "peshai",
+          "bhangano"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pisai",
+          "grinding",
+          "per kg"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.minimum_charge"
+        ],
+        "formula": "kg * rate_per_kg (min ₹10–20)",
+        "typical_range": {
+          "INR_per_kg": [
+            2,
+            8
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Job work on food products 5% (verify applicability when customer is unregistered); most chakkis below threshold → no GST.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.dal_milling_charge",
+      "name": "Dal milling / dehulling job charge",
+      "kind": "charge",
+      "description": "Per quintal for dehusking and splitting customer's pulses.",
+      "aliases": {
+        "en": [
+          "dal milling",
+          "dehulling",
+          "splitting"
+        ],
+        "hi_latn": [
+          "dal dalai",
+          "dalai"
+        ],
+        "mr_latn": [
+          "dal girni"
+        ],
+        "gu_latn": [
+          "dal paadvi"
+        ],
+        "te_latn": [
+          "pappu aadinchu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dal milling",
+          "dalai",
+          "dehulling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qtl * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.oil_crushing_charge",
+      "name": "Oil crushing / pilai charge (ghani, expeller)",
+      "kind": "charge",
+      "description": "Per kg/qtl charge for crushing customer's mustard, groundnut, sesame, coconut copra.",
+      "aliases": {
+        "en": [
+          "crushing",
+          "expelling",
+          "ghani charge"
+        ],
+        "hi_latn": [
+          "pilai",
+          "perai",
+          "ghani kharcha",
+          "kolhu"
+        ],
+        "pa_latn": [
+          "perai"
+        ],
+        "mr_latn": [
+          "ghana",
+          "telghani"
+        ],
+        "gu_latn": [
+          "pilaman",
+          "ghani"
+        ],
+        "te_latn": [
+          "gaanuga",
+          "aadinchu"
+        ],
+        "ta_latn": [
+          "chekku aatuthal",
+          "aattu kooli"
+        ],
+        "kn_latn": [
+          "gaana",
+          "ganige"
+        ],
+        "bn_latn": [
+          "ghani",
+          "tel bhangano"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "crushing",
+          "pilai",
+          "ghani",
+          "expeller"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg_seed * rate",
+        "typical_range": {
+          "INR_per_kg_seed": [
+            6,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.ginning_pressing_charge",
+      "name": "Ginning & pressing charge",
+      "kind": "charge",
+      "description": "Job charge per bale (or per qtl kapas) for ginning principal's kapas and pressing lint into 170 kg bales (CCI / trader as principal).",
+      "aliases": {
+        "en": [
+          "ginning charges",
+          "pressing charges",
+          "G&P"
+        ],
+        "hi_latn": [
+          "ginning kharcha",
+          "pressing",
+          "gathan bandhai"
+        ],
+        "mr_latn": [
+          "jinning-pressing"
+        ],
+        "gu_latn": [
+          "jinning bhadu",
+          "pressing"
+        ],
+        "te_latn": [
+          "ginning chaarjilu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ginning",
+          "pressing",
+          "per bale"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_weight"
+        ],
+        "formula": "bales * rate_per_bale  |  kapas_qtl * rate",
+        "typical_range": {
+          "INR_per_bale": [
+            900,
+            1800
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Job work on textiles (raw cotton) 5%; ginner keeps nothing — lint & seed belong to principal.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.spice_processing_charge",
+      "name": "Spice cleaning / sorting / steam sterilisation charge",
+      "kind": "charge",
+      "description": "Per kg/qtl job charge for cleaning, grading, polishing turmeric, sorting chilli, sterilising spices.",
+      "aliases": {
+        "en": [
+          "cleaning",
+          "sortex",
+          "polishing",
+          "sterilisation"
+        ],
+        "hi_latn": [
+          "safai",
+          "chhanai",
+          "polish"
+        ],
+        "te_latn": [
+          "shubhram",
+          "polish"
+        ],
+        "ta_latn": [
+          "suththam",
+          "polish"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cleaning",
+          "sortex",
+          "polish",
+          "sterilisation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qtl * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.parboiling_charge",
+      "name": "Parboiling / drying charge",
+      "kind": "charge",
+      "description": "Per qtl for soaking, steaming and drying paddy (ukhda/usna) or drying wet paddy in dryer.",
+      "aliases": {
+        "en": [
+          "parboiling",
+          "drying",
+          "dryer charges"
+        ],
+        "hi_latn": [
+          "usna",
+          "ubala",
+          "sukhai"
+        ],
+        "bn_latn": [
+          "siddho",
+          "shukano"
+        ],
+        "or_latn": [
+          "usuna"
+        ],
+        "te_latn": [
+          "uppudu biyyam",
+          "aarabettu"
+        ],
+        "ta_latn": [
+          "puzhungal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "parboil",
+          "usna",
+          "dryer",
+          "drying"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qtl * rate",
+        "typical_range": {
+          "INR_per_qtl": [
+            40,
+            120
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.sortex_polishing_charge",
+      "name": "Sortex / colour sorting / silky polishing charge",
+      "kind": "charge",
+      "description": "Per qtl charge for colour sorting and polishing rice (job or recovered from buyer).",
+      "aliases": {
+        "en": [
+          "sortex",
+          "colour sorter",
+          "silky polish",
+          "double polish"
+        ],
+        "hi_latn": [
+          "sortex",
+          "polish"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sortex",
+          "polish",
+          "colour sort"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qtl * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.cleaning_grading_charge",
+      "name": "Pre-cleaning / grading charge",
+      "kind": "charge",
+      "description": "Destoning, grading, sieving before milling (often deducted from customer at chakki).",
+      "aliases": {
+        "en": [
+          "cleaning",
+          "grading"
+        ],
+        "hi_latn": [
+          "safai",
+          "chalai",
+          "binai"
+        ],
+        "mr_latn": [
+          "saafsafai",
+          "chalni"
+        ],
+        "gu_latn": [
+          "saaf",
+          "chaarni"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cleaning",
+          "safai",
+          "grading"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.flat"
+        ],
+        "formula": "kg * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.cane_price",
+      "name": "Cane price (FRP / SAP)",
+      "kind": "base_value",
+      "description": "Sugarcane price paid to grower per quintal/tonne: Centre's FRP linked to recovery, or State Advised Price (UP, Punjab, Haryana, Uttarakhand, etc.).",
+      "aliases": {
+        "en": [
+          "FRP",
+          "SAP",
+          "cane price",
+          "cane value"
+        ],
+        "hi_latn": [
+          "ganna mulya",
+          "ganne ka bhav",
+          "ganna bhugtan"
+        ],
+        "pa_latn": [
+          "ganne da bhaa"
+        ],
+        "mr_latn": [
+          "oos dar",
+          "FRP",
+          "oos bil"
+        ],
+        "gu_latn": [
+          "sherdi bhav"
+        ],
+        "ta_latn": [
+          "karumbu vilai"
+        ],
+        "te_latn": [
+          "cheruku dhara"
+        ],
+        "kn_latn": [
+          "kabbu bele"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "frp",
+          "sap",
+          "cane price",
+          "ganna"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.formula"
+        ],
+        "formula": "FRP = base_frp + premium_per_0.1pct * max(0,(recovery-10.25)/0.1) (minus reduction below 10.25%, floor at 9.5%); value = cane_t * rate",
+        "typical_range": {
+          "FRP_2025_26_INR_per_qtl_at_10_25pct": [
+            355,
+            355
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "1212",
+        "notes": "Sugarcane exempt. FRP 2025-26 ₹355/qtl at 10.25% recovery, premium ₹3.46/qtl per 0.1% (verify; 2026-27 notification may apply).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.cooperative_society"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.harvest_transport_deduction",
+      "name": "Harvesting & transport (H&T / tod-vahatuk) deduction",
+      "kind": "deduction",
+      "description": "Mill-arranged harvesting gangs and transport recovered from cane price per tonne (Maharashtra/Karnataka model).",
+      "aliases": {
+        "en": [
+          "H&T",
+          "harvesting and transport",
+          "HT charges"
+        ],
+        "hi_latn": [
+          "katai dhulai"
+        ],
+        "mr_latn": [
+          "tod vahatuk",
+          "todni vahtuk",
+          "tod-vah"
+        ],
+        "kn_latn": [
+          "kataavu saagane"
+        ],
+        "gu_latn": [
+          "katai bhadu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "h&t",
+          "harvesting",
+          "transport",
+          "tod vahatuk"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "cane_t * ht_rate_per_t (distance slab)",
+        "typical_range": {
+          "INR_per_t": [
+            600,
+            1100
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Mill acts on farmer's behalf; H&T contractor payments may attract TDS 194C (393 in 2025 Act).",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.MH",
+          "state.KA",
+          "state.GJ",
+          "state.TN",
+          "state.AP",
+          "state.TS"
+        ]
+      }
+    },
+    {
+      "id": "chg.agro_processing.cane_society_commission",
+      "name": "Cane society commission (paid by mill)",
+      "kind": "charge",
+      "description": "Per quintal commission mill pays to cane cooperative society/council (UP, Uttarakhand, Bihar model).",
+      "aliases": {
+        "en": [
+          "society commission",
+          "cane commission"
+        ],
+        "hi_latn": [
+          "samiti kamishan",
+          "ganna samiti ansh"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "society commission",
+          "samiti"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "cane_qtl * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not deducted from grower; mill expense. Rate fixed by state (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.UP",
+          "state.UK",
+          "state.BR"
+        ]
+      }
+    },
+    {
+      "id": "chg.agro_processing.crop_loan_recovery",
+      "name": "Crop loan / advance recovery",
+      "kind": "deduction",
+      "description": "Bank/society crop loan, seed-fertiliser advance or mill advance recovered from cane/produce payment under tie-up.",
+      "aliases": {
+        "en": [
+          "loan recovery",
+          "advance recovery",
+          "society dues"
+        ],
+        "hi_latn": [
+          "karz katauti",
+          "rin vasooli",
+          "samiti katauti"
+        ],
+        "mr_latn": [
+          "karj vasuli",
+          "society kapat"
+        ],
+        "te_latn": [
+          "runam vasooli"
+        ],
+        "kn_latn": [
+          "saala vasuli"
+        ],
+        "pa_latn": [
+          "karza katauti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "loan recovery",
+          "advance",
+          "katauti",
+          "kapat"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "as per lien schedule",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.share_capital_deduction",
+      "name": "Cooperative share / deposit deduction",
+      "kind": "deduction",
+      "description": "Cooperative sugar factory / dairy deducts share money or deposit per tonne.",
+      "aliases": {
+        "en": [
+          "share deduction",
+          "deposit",
+          "share money"
+        ],
+        "mr_latn": [
+          "shares kapat",
+          "theva"
+        ],
+        "gu_latn": [
+          "shair"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "share",
+          "deposit",
+          "theva"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.flat"
+        ],
+        "formula": "cane_t * rate_per_t",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.cooperative_society"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.cane_development_deduction",
+      "name": "Cane development / other statutory deductions",
+      "kind": "deduction",
+      "description": "Per tonne deductions for cane development fund, CM relief fund, Gopinath Munde sugarcane workers fund (Maharashtra levy) etc.",
+      "aliases": {
+        "en": [
+          "cane development",
+          "relief fund",
+          "welfare fund"
+        ],
+        "mr_latn": [
+          "oos vikas",
+          "kamgar kalyan nidhi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "development fund",
+          "relief fund",
+          "welfare"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "cane_t * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Some levies are borne by mill, not farmer — verify each.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.MH",
+          "state.KA"
+        ]
+      }
+    },
+    {
+      "id": "chg.agro_processing.late_cane_payment_interest",
+      "name": "Interest on delayed cane payment",
+      "kind": "charge",
+      "description": "Cane price payable within 14 days of delivery; interest (15% p.a. under Sugarcane Control Order) for delay.",
+      "aliases": {
+        "en": [
+          "interest on delay",
+          "late payment interest"
+        ],
+        "hi_latn": [
+          "vilamb byaj",
+          "deri ka byaj"
+        ],
+        "mr_latn": [
+          "vilamb vyaj"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "delayed payment",
+          "interest",
+          "14 days"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "unpaid * 15%/365 * days_delayed",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Statutory compensation to farmer; not a supply by mill.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.moisture_cut",
+      "name": "Moisture cut / dryage",
+      "kind": "deduction",
+      "description": "Weight or price reduction when moisture exceeds norm (paddy 17%, kapas 8%, maize 14% etc.).",
+      "aliases": {
+        "en": [
+          "moisture cut",
+          "dryage",
+          "moisture deduction"
+        ],
+        "hi": [
+          "नमी कटौती"
+        ],
+        "hi_latn": [
+          "nami katauti",
+          "nami kat",
+          "sukhaai kat",
+          "geela kat"
+        ],
+        "pa_latn": [
+          "nami katt"
+        ],
+        "mr_latn": [
+          "ola ghat",
+          "ardrata kapat"
+        ],
+        "gu_latn": [
+          "bhej kapat"
+        ],
+        "te_latn": [
+          "thema tarugu"
+        ],
+        "ta_latn": [
+          "eerappadham kazhivu"
+        ],
+        "kn_latn": [
+          "thevaamsha kadita"
+        ],
+        "bn_latn": [
+          "bhija bad"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "moisture",
+          "nami",
+          "dryage",
+          "cut"
+        ],
+        "co_occurs_with": [
+          "fld.agro_processing.moisture_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_weight",
+          "calc.slab"
+        ],
+        "formula": "weight_cut = net * (moisture - norm)/100 (paddy) | price_cut = rate * 1% * (moisture-8) (kapas, CCI style)",
+        "typical_range": {
+          "pct_cut": [
+            0,
+            6
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Reduces purchase value.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Some buyers deduct 1 kg/qtl per 1% even inside norm — check against agency spec"
+      ]
+    },
+    {
+      "id": "chg.agro_processing.refraction_cut",
+      "name": "Foreign matter / refraction / kachra cut",
+      "kind": "deduction",
+      "description": "Deduction for dust, stones, immature grains, trash.",
+      "aliases": {
+        "en": [
+          "refraction",
+          "foreign matter",
+          "FM cut",
+          "trash"
+        ],
+        "hi_latn": [
+          "kachra",
+          "mitti kat",
+          "dhool kat"
+        ],
+        "mr_latn": [
+          "kachra",
+          "mati ghat"
+        ],
+        "gu_latn": [
+          "kachro"
+        ],
+        "te_latn": [
+          "chetta"
+        ],
+        "ta_latn": [
+          "kuppai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "refraction",
+          "kachra",
+          "foreign matter",
+          "trash"
+        ],
+        "co_occurs_with": [
+          "fld.agro_processing.foreign_matter_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_weight"
+        ],
+        "formula": "net * (fm - fm_norm)/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.quality_cut",
+      "name": "Damaged / discoloured / broken / low-grade cut",
+      "kind": "deduction",
+      "description": "Value cut for damaged, discoloured, sprouted grains or excess brokens; CMR rejection penalties.",
+      "aliases": {
+        "en": [
+          "quality cut",
+          "DD cut",
+          "broken cut",
+          "value cut"
+        ],
+        "hi_latn": [
+          "daag kat",
+          "kala dana kat",
+          "tukda kat"
+        ],
+        "pa_latn": [
+          "katt"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "damaged",
+          "discoloured",
+          "quality cut",
+          "value cut"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.percent_of_base"
+        ],
+        "formula": "as per agency value-cut slabs",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.otr_shortfall_recovery",
+      "name": "Out-turn shortfall recovery (CMR)",
+      "kind": "deduction",
+      "description": "Agency recovers value of rice short of OTR (e.g. 67%) at economic cost / penalty rate from miller.",
+      "aliases": {
+        "en": [
+          "shortage recovery",
+          "OTR shortfall",
+          "short delivery"
+        ],
+        "hi_latn": [
+          "kami vasooli",
+          "chawal kami"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "shortfall",
+          "short delivery",
+          "otr"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "(rice_due - rice_delivered) * recovery_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Recovery of value of govt-owned rice; may be treated as consideration for goods supplied by miller — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.gunny_charges",
+      "name": "Gunny / bag charges (bardana)",
+      "kind": "charge",
+      "description": "New/used jute or PP bags supplied with rice/atta/dal; or usage charges for miller's own used gunnies in CMR.",
+      "aliases": {
+        "en": [
+          "gunny",
+          "bags",
+          "bardana",
+          "packing"
+        ],
+        "hi_latn": [
+          "bardana",
+          "bori",
+          "boriya",
+          "katta"
+        ],
+        "pa_latn": [
+          "bardana",
+          "bori"
+        ],
+        "mr_latn": [
+          "baradan",
+          "goni"
+        ],
+        "gu_latn": [
+          "bardan",
+          "kothla"
+        ],
+        "te_latn": [
+          "gonela sanchulu",
+          "basta"
+        ],
+        "ta_latn": [
+          "gonipai",
+          "chakku"
+        ],
+        "kn_latn": [
+          "gooni chila"
+        ],
+        "bn_latn": [
+          "bosta",
+          "chot"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gunny",
+          "bardana",
+          "bags",
+          "katta"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "bags * rate_per_bag",
+        "typical_range": {
+          "INR_per_bag": [
+            12,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "When packing material is supplied with the goods, it takes the goods' rate. Separately sold jute bags 5%, HDPE/PP bags 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.frk_blending_cost",
+      "name": "Fortified rice kernel (FRK) blending cost",
+      "kind": "reimbursement",
+      "description": "FRK blended at ~1:100 in CMR rice; cost of FRK and blending reimbursed to miller by GoI/agency (verify mechanism).",
+      "aliases": {
+        "en": [
+          "FRK",
+          "fortified rice",
+          "fortification"
+        ],
+        "hi_latn": [
+          "fortified chawal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "frk",
+          "fortified",
+          "blending"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "rice_qtl * 1% * frk_rate + blending_charge",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "FRK itself taxable (5% — verify); reimbursement treatment depends on agreement.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.rice_transport_to_depot",
+      "name": "Transport of rice to FCI depot / paddy from mandi",
+      "kind": "charge",
+      "description": "Transport cost reimbursed per qtl by slab of distance for CMR (mandi → mill, mill → depot).",
+      "aliases": {
+        "en": [
+          "transport",
+          "cartage",
+          "freight"
+        ],
+        "hi_latn": [
+          "dhulai",
+          "bhada",
+          "gaadi bhada"
+        ],
+        "pa_latn": [
+          "dhoi",
+          "bhada"
+        ],
+        "te_latn": [
+          "ravana",
+          "kiraya"
+        ],
+        "or_latn": [
+          "paribahan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transport",
+          "dhulai",
+          "cartage",
+          "freight"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.slab"
+        ],
+        "formula": "qtl * rate(distance slab)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite with milling service to Govt; separately invoiced GTA → GTA rules.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.storage_custody_charge",
+      "name": "Storage / custody of govt paddy",
+      "kind": "charge",
+      "description": "Custody & maintenance of agency paddy stored at mill (some states pay per qtl per month).",
+      "aliases": {
+        "en": [
+          "storage",
+          "custody",
+          "godown"
+        ],
+        "hi_latn": [
+          "bhandaran",
+          "godam kiraya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "storage",
+          "custody",
+          "godown"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_weight"
+        ],
+        "formula": "qtl * months * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Storage/warehousing of rice/paddy exempt (agri produce storage).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.bran_value",
+      "name": "Rice bran / wheat bran (chokar) value",
+      "kind": "base_value",
+      "description": "By-product sold to solvent plants or cattle-feed buyers.",
+      "aliases": {
+        "en": [
+          "bran",
+          "rice bran",
+          "wheat bran",
+          "DORB"
+        ],
+        "hi_latn": [
+          "chokar",
+          "bhusi",
+          "kunda",
+          "polish"
+        ],
+        "pa_latn": [
+          "chokar",
+          "phuk"
+        ],
+        "mr_latn": [
+          "konda",
+          "bhusa"
+        ],
+        "gu_latn": [
+          "thulu",
+          "bhusu"
+        ],
+        "te_latn": [
+          "thavudu"
+        ],
+        "ta_latn": [
+          "thavidu"
+        ],
+        "kn_latn": [
+          "thavudu"
+        ],
+        "bn_latn": [
+          "kuro",
+          "bhushi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bran",
+          "chokar",
+          "thavidu",
+          "kunda"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qtl * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "2302",
+        "notes": "Rice bran & de-oiled rice bran 5%; wheat bran exempt (cattle feed) — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.husk_value",
+      "name": "Husk / bhusi value",
+      "kind": "base_value",
+      "description": "Rice husk sold as boiler fuel; pulse husk (chuni/chilka) as cattle feed.",
+      "aliases": {
+        "en": [
+          "husk",
+          "rice husk",
+          "chuni",
+          "chilka"
+        ],
+        "hi_latn": [
+          "bhoosi",
+          "bhusi",
+          "chhilka",
+          "chuni"
+        ],
+        "pa_latn": [
+          "phakk"
+        ],
+        "te_latn": [
+          "pottu",
+          "oka"
+        ],
+        "ta_latn": [
+          "umi"
+        ],
+        "kn_latn": [
+          "hottu"
+        ],
+        "bn_latn": [
+          "tush"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "husk",
+          "bhusi",
+          "chhilka",
+          "chuni"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_trip"
+        ],
+        "formula": "qtl * rate | per truck",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "1213/2302",
+        "notes": "Cereal husks unprepared and pulse husk (cattle feed) exempt — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.broken_rice_value",
+      "name": "Broken rice (kanki / nuka) value",
+      "kind": "base_value",
+      "description": "Brokens sold to ethanol/feed/idli-flour buyers.",
+      "aliases": {
+        "en": [
+          "broken rice",
+          "brokens",
+          "kanki"
+        ],
+        "hi_latn": [
+          "kanki",
+          "tukda chawal",
+          "khanda"
+        ],
+        "bn_latn": [
+          "khud"
+        ],
+        "te_latn": [
+          "nooka"
+        ],
+        "ta_latn": [
+          "noi arisi"
+        ],
+        "or_latn": [
+          "khuda"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "broken",
+          "kanki",
+          "khanda",
+          "nuka"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qtl * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "1006 40",
+        "notes": "Unbranded broken rice exempt; pre-packaged labelled 5%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.oil_cake_value",
+      "name": "Oil cake / khal / de-oiled cake value",
+      "kind": "base_value",
+      "description": "By-product of oil milling sold for cattle feed or fertiliser.",
+      "aliases": {
+        "en": [
+          "oil cake",
+          "DOC",
+          "khal",
+          "cake"
+        ],
+        "hi_latn": [
+          "khal",
+          "khali",
+          "khali gola"
+        ],
+        "pa_latn": [
+          "khal"
+        ],
+        "mr_latn": [
+          "pend"
+        ],
+        "gu_latn": [
+          "khol"
+        ],
+        "te_latn": [
+          "chekka",
+          "pinnakku"
+        ],
+        "ta_latn": [
+          "punnakku"
+        ],
+        "kn_latn": [
+          "hindi"
+        ],
+        "bn_latn": [
+          "khol"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "khal",
+          "oil cake",
+          "doc",
+          "pend",
+          "punnakku"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qtl * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "2306",
+        "notes": "Oil cake for cattle feed exempt (other than rice bran DOC, 5%); cake sold as manure/industrial — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.cottonseed_value",
+      "name": "Cottonseed (binola / kapasiya / sarki) value",
+      "kind": "base_value",
+      "description": "Ginning by-product sold to oil mills/cattle feed.",
+      "aliases": {
+        "en": [
+          "cotton seed",
+          "cottonseed",
+          "binola"
+        ],
+        "hi_latn": [
+          "binola",
+          "binaula",
+          "banola"
+        ],
+        "pa_latn": [
+          "vadeve",
+          "binola"
+        ],
+        "mr_latn": [
+          "sarki",
+          "sarki dhep"
+        ],
+        "gu_latn": [
+          "kapasiya"
+        ],
+        "te_latn": [
+          "patthi ginjalu"
+        ],
+        "ta_latn": [
+          "paruthi kottai"
+        ],
+        "kn_latn": [
+          "hatti beeja"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "binola",
+          "kapasiya",
+          "sarki",
+          "cotton seed"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qtl * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "1207 29",
+        "notes": "Cottonseed (not for sowing) 5% — verify; cottonseed oil cake exempt.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.lint_value",
+      "name": "Lint / cotton bale value (per candy)",
+      "kind": "base_value",
+      "description": "Ginned cotton sold per candy (355.6 kg) in bales of ~170 kg.",
+      "aliases": {
+        "en": [
+          "lint",
+          "bales",
+          "per candy",
+          "cotton bales"
+        ],
+        "hi_latn": [
+          "rui",
+          "gaanth",
+          "khandi"
+        ],
+        "mr_latn": [
+          "rui",
+          "gathan",
+          "khandi"
+        ],
+        "gu_latn": [
+          "ru",
+          "gaansdi",
+          "khandi"
+        ],
+        "te_latn": [
+          "dhoodi",
+          "bale"
+        ],
+        "ta_latn": [
+          "panju",
+          "pothi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "candy",
+          "lint",
+          "bale",
+          "rui",
+          "khandi"
+        ],
+        "co_occurs_with": [
+          "fld.agro_processing.candy_qty",
+          "fld.agro_processing.no_of_bales"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "lint_kg / 355.6 * rate_per_candy",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "5201",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.cotton_trash_moisture_deduction",
+      "name": "Kapas trash / moisture price deduction (CCI norm)",
+      "kind": "deduction",
+      "description": "CCI/trader reduces kapas price 1% per 1% moisture above 8% (up to 12%); trash and colour discounts.",
+      "aliases": {
+        "en": [
+          "moisture deduction",
+          "trash deduction"
+        ],
+        "hi_latn": [
+          "nami kat"
+        ],
+        "mr_latn": [
+          "ola kapat"
+        ],
+        "gu_latn": [
+          "bhej kapat"
+        ],
+        "te_latn": [
+          "thema kotha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "moisture",
+          "trash",
+          "deduction"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.slab"
+        ],
+        "formula": "rate * (moisture - 8)% for 8 < m ≤ 12",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.hvi_testing_charge",
+      "name": "HVI testing charge per bale/lot",
+      "kind": "charge",
+      "description": "High Volume Instrument test charges recovered from buyer or seller.",
+      "aliases": {
+        "en": [
+          "HVI",
+          "testing charges",
+          "lab charges"
+        ],
+        "hi_latn": [
+          "jaanch kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hvi",
+          "testing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "bales_tested * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9983",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.bale_packing_material",
+      "name": "Bale packing (hoops, wrapping cloth)",
+      "kind": "charge",
+      "description": "Steel hoops/strapping and cotton/HDPE wrapping per bale.",
+      "aliases": {
+        "en": [
+          "bale packing",
+          "hoops",
+          "patti",
+          "wrapping"
+        ],
+        "hi_latn": [
+          "patti",
+          "baardana"
+        ],
+        "gu_latn": [
+          "patta"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hoops",
+          "packing",
+          "wrapping"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "bales * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.dalali_per_candy",
+      "name": "Cotton / rice broker dalali (per candy / per bag)",
+      "kind": "charge",
+      "description": "Brokerage per candy/bale or per bag paid to sauda broker by seller and/or buyer.",
+      "aliases": {
+        "en": [
+          "brokerage",
+          "dalali",
+          "broker"
+        ],
+        "hi_latn": [
+          "dalali",
+          "dalaali",
+          "aadhat"
+        ],
+        "gu_latn": [
+          "dalali"
+        ],
+        "mr_latn": [
+          "dalali"
+        ],
+        "te_latn": [
+          "dalali",
+          "commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dalali",
+          "brokerage",
+          "per candy"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.percent_of_base"
+        ],
+        "formula": "candies * rate | value * pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9961",
+        "notes": "Broker's own invoice at 18%; agri produce commission agent exemption covers only unprocessed agri produce — lint is processed (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.market_fee_on_purchase",
+      "name": "Market fee / mandi shulk on processor's purchase",
+      "kind": "tax",
+      "description": "APMC market fee paid by processor/buyer on purchase of notified produce (paddy, kapas, oilseeds, pulses).",
+      "aliases": {
+        "en": [
+          "market fee",
+          "mandi fee",
+          "market cess"
+        ],
+        "hi_latn": [
+          "mandi shulk",
+          "mandi fee",
+          "bazar fee"
+        ],
+        "pa_latn": [
+          "market fee",
+          "mandi fee"
+        ],
+        "mr_latn": [
+          "bazar shulk",
+          "seas"
+        ],
+        "gu_latn": [
+          "bazar fee",
+          "seas"
+        ],
+        "te_latn": [
+          "market fee",
+          "sunkam"
+        ],
+        "ta_latn": [
+          "sandhai kattanam"
+        ],
+        "kn_latn": [
+          "marukatte shulka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "market fee",
+          "mandi fee",
+          "shulk",
+          "cess"
+        ],
+        "co_occurs_with": [
+          "fld.agro_processing.apmc_licence"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "purchase_value * fee_pct",
+        "typical_range": {
+          "pct": [
+            0.25,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "State levy under APMC Acts (tax.state.mandi_fee); not part of GST value of purchase. Rate per state (PB 3%, HR ~2%, UP ~1–2%, MP ~1–1.5%, MH ~1–1.05%, GJ per APMC — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.rural_development_fee",
+      "name": "Rural development fee / infra cess on purchase",
+      "kind": "tax",
+      "description": "Punjab RDF, Haryana HRDF, Rajasthan krishak kalyan fee etc. paid on purchase of notified produce.",
+      "aliases": {
+        "en": [
+          "RDF",
+          "rural development fee",
+          "HRDF",
+          "infrastructure cess",
+          "krishak kalyan fee"
+        ],
+        "hi_latn": [
+          "gramin vikas shulk",
+          "krishak kalyan shulk"
+        ],
+        "pa_latn": [
+          "dehati vikas fund"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rdf",
+          "rural development",
+          "krishak kalyan",
+          "hrdf"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "purchase_value * rdf_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "tax.state.rural_development_fee; PB RDF up to 3% (Centre caps reimbursement on central procurement — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.PB",
+          "state.HR",
+          "state.RJ",
+          "state.MP"
+        ]
+      }
+    },
+    {
+      "id": "chg.agro_processing.rcm_gst_on_purchase",
+      "name": "GST under reverse charge on raw cotton / raw cashew / tobacco leaf from agriculturist",
+      "kind": "tax",
+      "description": "Processor buying raw cotton (kapas) or cashew in shell from agriculturist pays GST under RCM and issues self-invoice + payment voucher.",
+      "aliases": {
+        "en": [
+          "RCM",
+          "reverse charge",
+          "self invoice"
+        ],
+        "hi_latn": [
+          "reverse charge"
+        ],
+        "gu_latn": [
+          "RCM"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rcm",
+          "reverse charge",
+          "self invoice"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "purchase_taxable_value * 5%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "rcm",
+        "rate_pct": 5,
+        "notes": "Notified RCM list (raw cotton, cashew not shelled/peeled, tobacco leaves, etc. — verify). ITC available to processor.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.green_leaf_price",
+      "name": "Tea green leaf price (bought leaf)",
+      "kind": "base_value",
+      "description": "Price per kg of green leaf from small tea growers, linked to quality (FLC) and Tea Board price-sharing formula.",
+      "aliases": {
+        "en": [
+          "green leaf price",
+          "GL rate",
+          "leaf price"
+        ],
+        "as_latn": [
+          "kesa paat"
+        ],
+        "bn_latn": [
+          "kancha pata",
+          "pata dam"
+        ],
+        "ta_latn": [
+          "pachai ilai vilai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "green leaf",
+          "gl",
+          "leaf price"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.slab"
+        ],
+        "formula": "kg_net * rate(FLC slab)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "0902",
+        "notes": "Green tea leaf exempt; made tea 5%. Price-sharing formula share % — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.leaf_water_deduction",
+      "name": "Surface water / wet leaf deduction",
+      "kind": "deduction",
+      "description": "Weight cut (e.g. 5–10%) for rain-wet leaf; bad leaf rejection.",
+      "aliases": {
+        "en": [
+          "water deduction",
+          "wet leaf",
+          "rejection"
+        ],
+        "bn_latn": [
+          "bhija pata kat"
+        ],
+        "as_latn": [
+          "pani kat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "water",
+          "wet leaf",
+          "rejection"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "gross_kg * deduction_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.AS",
+          "state.WB",
+          "state.TN",
+          "state.KL",
+          "state.KA"
+        ]
+      }
+    },
+    {
+      "id": "chg.agro_processing.leaf_agent_commission",
+      "name": "Leaf agent / collector commission",
+      "kind": "charge",
+      "description": "Per kg commission to leaf collection agent who aggregates small growers' leaf.",
+      "aliases": {
+        "en": [
+          "agent commission",
+          "leaf agent",
+          "collection charges"
+        ],
+        "bn_latn": [
+          "dalal commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "agent commission",
+          "collection"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Commission agent for unprocessed agri produce — exemption likely applies (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.kor_adjustment",
+      "name": "Cashew KOR price adjustment",
+      "kind": "adjustment",
+      "description": "RCN price adjusted up/down per lb of kernel out-turn above/below contract KOR.",
+      "aliases": {
+        "en": [
+          "KOR adjustment",
+          "outturn claim",
+          "quality claim"
+        ],
+        "ml_latn": [
+          "KOR kuravu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kor",
+          "outturn",
+          "claim"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "(actual_kor - contract_kor) * rate_per_lb_per_MT * MT",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.cashew_processing_job",
+      "name": "Cashew shelling / peeling / grading job charge",
+      "kind": "charge",
+      "description": "Per kg charge by job processors (cottage units) for shelling, peeling, grading RCN of principal.",
+      "aliases": {
+        "en": [
+          "shelling charges",
+          "peeling",
+          "processing charges"
+        ],
+        "ml_latn": [
+          "thallu kooli",
+          "thol kalayal"
+        ],
+        "kn_latn": [
+          "godambi sippe"
+        ],
+        "or_latn": [
+          "kaju chhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "shelling",
+          "peeling",
+          "processing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg_rcn * rate | kg_kernel * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.molasses_value",
+      "name": "Molasses value",
+      "kind": "base_value",
+      "description": "Molasses sold to distilleries; quantity per state molasses control/permit.",
+      "aliases": {
+        "en": [
+          "molasses",
+          "C-heavy",
+          "B-heavy"
+        ],
+        "hi_latn": [
+          "sheera",
+          "shira",
+          "rab"
+        ],
+        "mr_latn": [
+          "malli",
+          "molasses"
+        ],
+        "gu_latn": [
+          "mol"
+        ],
+        "ta_latn": [
+          "sakkarai kazhivu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "molasses",
+          "sheera",
+          "c-heavy",
+          "b-heavy"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qtl * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "1703",
+        "notes": "Molasses 5% (cut from 28% in Oct 2023).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.molasses_admin_fee",
+      "name": "Molasses administrative / permit fee (state excise)",
+      "kind": "tax",
+      "description": "State fee per quintal on molasses movement/sale (UP, Maharashtra etc.); paid to excise department.",
+      "aliases": {
+        "en": [
+          "admin fee",
+          "permit fee",
+          "molasses levy",
+          "excise fee"
+        ],
+        "hi_latn": [
+          "sheera shulk",
+          "pravahan shulk"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "admin fee",
+          "permit fee",
+          "molasses"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qtl * fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "State levy outside GST; may be borne by buyer.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.UP",
+          "state.MH",
+          "state.KA",
+          "state.BR",
+          "state.UK"
+        ]
+      }
+    },
+    {
+      "id": "chg.agro_processing.bagasse_pressmud_value",
+      "name": "Bagasse / press mud value",
+      "kind": "base_value",
+      "description": "Bagasse sold as fuel/paper raw material; press mud as manure.",
+      "aliases": {
+        "en": [
+          "bagasse",
+          "press mud",
+          "filter cake"
+        ],
+        "hi_latn": [
+          "khoi",
+          "maili"
+        ],
+        "mr_latn": [
+          "chipad",
+          "press mud"
+        ],
+        "ta_latn": [
+          "sakkai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bagasse",
+          "press mud",
+          "khoi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "t * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "2303/3101",
+        "notes": "Bagasse 5% (verify); press mud as manure may be exempt — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.kolhu_crushing_charge",
+      "name": "Kolhu / crusher custom crushing (gur making)",
+      "kind": "charge",
+      "description": "Per qtl charge by gur kolhu/khandsari unit for crushing farmer's cane and boiling into gur.",
+      "aliases": {
+        "en": [
+          "kolhu charges",
+          "crushing",
+          "gur making"
+        ],
+        "hi_latn": [
+          "kolhu kharcha",
+          "pelai",
+          "gur banai"
+        ],
+        "pa_latn": [
+          "velna"
+        ],
+        "mr_latn": [
+          "gurhal",
+          "gul banvane"
+        ],
+        "kn_latn": [
+          "aalemane"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kolhu",
+          "pelai",
+          "crushing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "cane_qtl * rate | gur_qtl * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.processed_product_value",
+      "name": "Processed product value (rice, atta, dal, oil, sugar, gur, spices, poha, kernels, made tea)",
+      "kind": "base_value",
+      "description": "Sale of processed output.",
+      "aliases": {
+        "en": [
+          "rice",
+          "atta",
+          "dal",
+          "oil",
+          "sugar",
+          "gur",
+          "jaggery",
+          "masala",
+          "poha",
+          "kernels",
+          "made tea"
+        ],
+        "hi_latn": [
+          "chawal",
+          "aata",
+          "dal",
+          "tel",
+          "cheeni",
+          "gud",
+          "masala",
+          "poha",
+          "murmura"
+        ],
+        "mr_latn": [
+          "tandul",
+          "peeth",
+          "dal",
+          "tel",
+          "sakhar",
+          "gul",
+          "pohe",
+          "churmure"
+        ],
+        "gu_latn": [
+          "chokha",
+          "lot",
+          "dal",
+          "tel",
+          "khand",
+          "gol",
+          "pauva",
+          "mamra"
+        ],
+        "te_latn": [
+          "biyyam",
+          "pindi",
+          "pappu",
+          "noone",
+          "chakkera",
+          "bellam",
+          "atukulu",
+          "borugulu"
+        ],
+        "ta_latn": [
+          "arisi",
+          "maavu",
+          "paruppu",
+          "ennai",
+          "sakkarai",
+          "vellam",
+          "aval",
+          "pori"
+        ],
+        "kn_latn": [
+          "akki",
+          "hittu",
+          "bele",
+          "enne",
+          "sakkare",
+          "bella",
+          "avalakki",
+          "mandakki"
+        ],
+        "bn_latn": [
+          "chal",
+          "ata",
+          "dal",
+          "tel",
+          "chini",
+          "gur",
+          "chire",
+          "muri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rice",
+          "atta",
+          "dal",
+          "oil",
+          "sugar",
+          "jaggery",
+          "poha"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_unit",
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "qty * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Loose/unbranded cereals, flour, pulses, jaggery, poha/muri: nil; pre-packaged & labelled ≤ 25 kg: 5%; edible oil, sugar, spices, kernels, made tea 5% regardless (verify GST 2.0 entries).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.packing_charge",
+      "name": "Packing charge (PP/BOPP/jute bags, cartons)",
+      "kind": "charge",
+      "description": "Per bag/carton packing charged to buyer.",
+      "aliases": {
+        "en": [
+          "packing",
+          "packing charges"
+        ],
+        "hi_latn": [
+          "packing",
+          "bharai",
+          "silai"
+        ],
+        "mr_latn": [
+          "bharai",
+          "shivai"
+        ],
+        "gu_latn": [
+          "bharti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "packing",
+          "bharai",
+          "silai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "bags * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Takes the rate of goods packed.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.dhalta_allowance",
+      "name": "Dhalta / dhara (trade weight allowance)",
+      "kind": "deduction",
+      "description": "Customary weight allowance (e.g. 0.5–1 kg per qtl or per bag) given by seller in grain/pulse trade.",
+      "aliases": {
+        "en": [
+          "dhalta",
+          "allowance",
+          "katta"
+        ],
+        "hi_latn": [
+          "dhalta",
+          "dhara",
+          "karda",
+          "kadta"
+        ],
+        "mwr_latn": [
+          "dhalta"
+        ],
+        "gu_latn": [
+          "dhalto",
+          "kas"
+        ],
+        "mr_latn": [
+          "kas"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dhalta",
+          "karda",
+          "dhara"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_unit"
+        ],
+        "formula": "bags * kg_allowance * rate/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.process_loss_allowance",
+      "name": "Process loss / wastage allowance (job work)",
+      "kind": "informational",
+      "description": "Allowed loss in job work (e.g. 1–2% in grinding, invisible loss in ginning) reconciled in ITC-04/challan.",
+      "aliases": {
+        "en": [
+          "process loss",
+          "wastage",
+          "shortage allowance"
+        ],
+        "hi_latn": [
+          "ghatt",
+          "ghati",
+          "chhijat"
+        ],
+        "gu_latn": [
+          "ghat"
+        ],
+        "mr_latn": [
+          "ghat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "wastage",
+          "ghatt",
+          "process loss"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "input_qty * loss_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agro_processing.advance_to_farmer",
+      "name": "Advance to farmer / grower",
+      "kind": "advance",
+      "description": "Pre-season advance (cane, kapas, leaf, RCN) recovered from produce payment.",
+      "aliases": {
+        "en": [
+          "advance",
+          "agrim"
+        ],
+        "hi_latn": [
+          "peshgi",
+          "advance",
+          "dadni"
+        ],
+        "bn_latn": [
+          "dadon"
+        ],
+        "mr_latn": [
+          "uchal"
+        ],
+        "gu_latn": [
+          "upad"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "peshgi",
+          "dadni",
+          "dadon",
+          "uchal"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.quantity_discount",
+    "chg.freight_outward",
+    "chg.freight_inward",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.weighment",
+    "chg.packing_material",
+    "chg.insurance_transit",
+    "chg.brokerage_commission",
+    "chg.quality_deduction",
+    "chg.shortage_deduction",
+    "chg.damage_deduction",
+    "chg.testing_inspection",
+    "chg.dharmada_charity",
+    "chg.late_payment_interest",
+    "chg.advance_adjusted",
+    "chg.previous_balance",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.compensation_cess_legacy"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Net weight",
+      "formula": "net = gross − tare (bags/vehicle)",
+      "output": "net_weight"
+    },
+    {
+      "step": 2,
+      "name": "Quality cuts",
+      "formula": "net_payable = net − net*(moisture−norm)/100 − net*(fm−fm_norm)/100  OR  rate_eff = rate*(1 − price_cut%)",
+      "output": "net_payable / rate_eff"
+    },
+    {
+      "step": 3,
+      "name": "Purchase value",
+      "formula": "value = net_payable_qtl * rate_eff (cane: t * FRP/SAP; kapas: qtl * rate; lint: kg/355.6 * rate_per_candy)",
+      "output": "purchase_value"
+    },
+    {
+      "step": 4,
+      "name": "Buyer-side levies",
+      "formula": "market_fee = value*fee%; rdf = value*rdf%; RCM GST = value*5% (raw cotton/RCN)",
+      "output": "levies"
+    },
+    {
+      "step": 5,
+      "name": "Farmer deductions",
+      "formula": "farmer_net = value − H&T − loan_recovery − share − weighment/hamali (if farmer-borne) − advances",
+      "output": "farmer_net"
+    },
+    {
+      "step": 6,
+      "name": "Conversion",
+      "formula": "rice_due = paddy_net*OTR; lint = kapas*GOT; oil = seed*oil%; cane → sugar by recovery",
+      "output": "output_qty"
+    },
+    {
+      "step": 7,
+      "name": "Job work bill",
+      "formula": "job_value = qty * job_rate (+ cleaning/packing); GST 5% food/textile job work",
+      "output": "job_invoice"
+    },
+    {
+      "step": 8,
+      "name": "Sale invoice",
+      "formula": "Σ qty*rate (+ packing, freight in value) ; GST per item (loose cereal 0, pre-packed 5, oil/sugar/lint 5); round off",
+      "output": "invoice_total"
+    },
+    {
+      "step": 9,
+      "name": "By-product credits",
+      "formula": "bran + husk + broken + cake + cottonseed + molasses values recognised separately",
+      "output": "byproduct_income"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.mandi_purchase_form",
+      "when": "purchase of notified produce through mandi (J/I form, 6R etc.)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "raw cotton / RCN / tobacco leaf bought from agriculturist",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.payment_voucher",
+      "when": "with RCM self-invoice",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.purchase_bill_urd",
+      "when": "direct purchase from unregistered farmer (exempt produce)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.weighbridge_slip",
+      "when": "every inward/outward truck",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.gate_pass",
+      "when": "inward/outward at mill and mandi",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.job_work_challan",
+      "when": "principal sends kapas/paddy/grain for job work",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "sale of taxable output (oil, sugar, lint, packed rice/atta, molasses) and job work",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "exempt output (loose rice, atta, husk, broken rice, green leaf)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "chakki/kolhu/ghani nano units",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.running_account_bill",
+      "when": "CMR milling bills to agency (periodic)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "fortnightly cane payment statement to grower",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.sauda_patrak",
+      "when": "cotton/rice sauda via broker",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "HVI report, rice quality analysis, oil lab test",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "taxable consignments above limit (lint, oil, sugar, molasses, cottonseed)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "AATO > ₹5 cr B2B",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.excise_permit",
+      "when": "molasses movement",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.export_invoice",
+      "when": "basmati / cashew / spice exports",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "GTA movement",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state taxable output / job work",
+      "notes": "5% → 2.5+2.5"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state (lint to TN/other states, cashew kernels)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "raw cotton, RCN, tobacco leaves bought from agriculturist",
+      "notes": "self-invoice"
+    },
+    {
+      "tax": "tax.state.mandi_fee",
+      "when": "purchase of notified produce in market area",
+      "notes": "rates vary by state"
+    },
+    {
+      "tax": "tax.state.rural_development_fee",
+      "when": "PB/HR/RJ etc.",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194Q (0.1%) purchases > ₹50 L; 194C on H&T/transport contractors; 194H on commission",
+      "notes": "it_1961: 194Q/194C/194H; it_2025: 393(1) Table (verify sl. nos.)"
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "imported RCN, pulses, edible oil",
+      "notes": "rates change frequently — verify"
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "supplies/services to Govt agencies above ₹2.5 L (milling bills where taxable)",
+      "notes": "verify"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.agro_processing.fssai",
+      "name": "FSSAI licence/registration",
+      "applies_when": "any food processing unit",
+      "detail": "Licence no. on bills and labels; state/central licence by capacity/turnover.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.agro_processing.cmr_agreement",
+      "name": "Custom milling agreement & security",
+      "applies_when": "rice mills milling govt paddy",
+      "detail": "State custom milling policy each KMS: OTR, delivery schedule, bank guarantee, FRK blending, penalties for delay/shortfall.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.agro_processing.sugarcane_control_order",
+      "name": "Sugarcane (Control) Order 1966 — FRP & 14-day payment",
+      "applies_when": "sugar mills",
+      "detail": "Pay at least FRP within 14 days; interest on delay; state cane acts (reservation of area, SAP).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.agro_processing.sugar_release",
+      "name": "Sugar monthly release quota & minimum selling price",
+      "applies_when": "sugar sale",
+      "detail": "DFPD monthly quota; minimum selling price of sugar (verify current ₹/kg).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.agro_processing.molasses_control",
+      "name": "State molasses control / permit",
+      "applies_when": "molasses storage/sale",
+      "detail": "Reservation quota for country liquor (UP), permit for movement, admin fee.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.agro_processing.cotton_ginning",
+      "name": "Ginning factory registration, press marks, BIS/quality norms",
+      "applies_when": "ginning & pressing",
+      "detail": "Bale marking (press mark, lot, bale no.), CCI empanelment, contamination control; cotton data reporting to Committee on Cotton Production & Consumption (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.agro_processing.legal_metrology",
+      "name": "Legal Metrology (Packaged Commodities) Rules",
+      "applies_when": "pre-packed rice/atta/dal/oil/spices",
+      "detail": "MRP, net qty, date, customer care; ≤ 25 kg pre-packaged triggers 5% GST status for cereals (verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.agro_processing.tea_board",
+      "name": "Tea Board licensing & price-sharing formula",
+      "applies_when": "tea factories (BLF)",
+      "detail": "Manufacturing licence; green leaf price sharing per Tea (Marketing) Control Order; mandatory auction share (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.agro_processing.itc04",
+      "name": "Job work ITC-04",
+      "applies_when": "principal sends goods for job work",
+      "detail": "Principal files ITC-04 (frequency by turnover); goods to return within 1 year (inputs).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.agro_processing.stock_limits",
+      "name": "Essential Commodities stock limits",
+      "applies_when": "pulses, wheat, edible oils when notified",
+      "detail": "Stock limits for processors/traders when imposed; disclosure on portal (verify current orders).",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Village atta chakki / masala chakki / tel ghani / gur kolhu: unregistered, charges ₹2–8/kg pisai on customer's grain, writes nothing or a slip; sells small loose atta/besan/oil; kolhu buys cane below SAP for cash.",
+    "scale.micro": "Mini rice huller, small dal mill, single-expeller oil mill, small ginning unit (DR gins) — kacha + pakka bills, mandi purchase forms, loose sales exempt; job work for traders.",
+    "scale.small": "Ginning & pressing factories (24–48 gins), sortex rice mills, regional oil mills: Tally, RCM self-invoices on kapas, e-way bills, broker saudas per candy, HVI.",
+    "scale.medium": "CMR rice millers with 5–10 TPH, branded atta/dal mills, cashew factories: agency portals, e-invoice, FSSAI state licence, branded packed goods at 5%.",
+    "scale.large": "Cooperative and private sugar mills, solvent extraction plants, large basmati exporters: cane accounting systems (parchi, recovery-based FRP), molasses permits, ERP, export documentation.",
+    "scale.enterprise_listed": "Listed sugar–ethanol companies, branded staples (atta, rice, oil) FMCG, listed cotton/spinning integrated groups, listed tea companies: SAP, multi-state GSTIN, e-invoice APIs, commodity hedging."
+  },
+  "role_variations": {
+    "role.manufacturer": "Buys raw produce, processes and sells under own name/brand; pays mandi fee, RCM where applicable.",
+    "role.job_worker": "Processes principal's goods (CMR for Govt, ginning for CCI, chakki for households); bills only conversion charges.",
+    "role.principal": "CCI, state agencies, traders who send kapas/paddy for job work and own output.",
+    "role.cooperative_society": "Cooperative sugar factories, oil federations, dairy feed plants — member growers, share deductions, patronage.",
+    "role.farmer_producer": "FPO-run mini dal/oil/rice mills selling members' produce value-added.",
+    "role.trader_stockist": "Buys output (lint, rice, oil, cake) and resells; broker saudas.",
+    "role.exporter": "Basmati, cashew kernels, spices, tea exports — LUT/zero-rated, APEDA/Spices Board/Tea Board registration.",
+    "role.broker": "Cotton/rice brokers on per-candy/per-bag dalali."
+  },
+  "state_variations": [
+    {
+      "state": "state.PB",
+      "detail": "Largest CMR state: paddy bought through arhtiyas (arhat 2.5%), market fee 3% + RDF (up to 3%, centre caps — verify); millers allotted paddy by PUNGRAIN/PUNSUP/Markfed/PSWC/FCI; basmati private trade.",
+      "terms": [
+        "sheller",
+        "CMR",
+        "ACK",
+        "jhona"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "CMR via HAFED/HWC/FCI; basmati shellers in Karnal/Kaithal export; market fee & HRDF (verify rates); sugar SAP among highest.",
+      "terms": [
+        "sheller",
+        "jhona"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Sugar: SAP for early/general/rejected varieties; payment via cane societies with society commission; gur/khandsari kolhus around Muzaffarnagar (largest gur mandi); molasses reserved quota for country liquor; rice mills CMR in east UP.",
+      "terms": [
+        "ganna parchi",
+        "SAP",
+        "kolhu",
+        "khandsari",
+        "sheera"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Cooperative sugar factories: FRP with H&T deduction, two-instalment FRP debate, share deductions; Vidarbha/Marathwada cotton ginning; dal mills (Latur, Akola); market fee on kapas & pulses.",
+      "terms": [
+        "tod vahatuk",
+        "FRP",
+        "sakhar karkhana",
+        "jinning",
+        "dal mill"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Saurashtra ginning hub (Rajkot, Amreli, Kadi): kapas bought in APMC (Gondal, Rajkot) with market fee; groundnut & cottonseed oil mills; RCM on kapas from farmers; ginners sell per candy.",
+      "terms": [
+        "kapas",
+        "khandi",
+        "jinning",
+        "pressing",
+        "kapasiya"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Mustard oil mills (Bharatpur, Alwar, Jaipur kachi ghani); guar gum processing (Jodhpur); mandi fee + krishak kalyan fee on purchases.",
+      "terms": [
+        "kachi ghani",
+        "khal",
+        "guar"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Soybean solvent plants (Indore, Ujjain), dal mills (Katni), rice CMR in Balaghat; mandi fee (verify current %).",
+      "terms": [
+        "soya DOC",
+        "dal mill"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Large CMR rice milling for state procurement (Markfed); millers get incentive per qtl; usna (parboiled) rice.",
+      "terms": [
+        "CMR",
+        "usna",
+        "arwa"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "CMR by OSCSC; parboiled rice; cashew processing (Ganjam).",
+      "terms": [
+        "usuna",
+        "arua"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Very large CMR volumes (raw/boiled), cotton ginning (Adilabad, Warangal) with CCI procurement; turmeric processing (Nizamabad).",
+      "terms": [
+        "CMR",
+        "ginning",
+        "pasupu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Godavari parboiled rice mills; Guntur chilli processing and cold storage; cotton ginning; sugar cooperatives.",
+      "terms": [
+        "mirapa",
+        "uppudu biyyam"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Erode turmeric polishing, Kangeyam coconut oil, modern rice mills (Kangeyam/Thanjavur), sugar cooperatives (SAP top-ups), Nilgiris BLF tea.",
+      "terms": [
+        "manjal",
+        "chekku ennai",
+        "BLF"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Kollam cashew factories (RCN imports + RCM on domestic), coconut oil mills, BLF tea in Idukki; no APMC regime for most produce.",
+      "terms": [
+        "andi parippu",
+        "velichenna",
+        "copra"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Sugar (FRP + H&T like MH), arecanut processing, coffee curing works, Mangaluru cashew, Davangere rice/maize.",
+      "terms": [
+        "kabbu",
+        "adike",
+        "curing"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Burdwan rice mills (parboiled), muri/chira cottage units, North Bengal BLF tea from small growers.",
+      "terms": [
+        "chal kol",
+        "muri",
+        "chire",
+        "kancha pata"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Bought-leaf factories buy from ~1 lakh+ small tea growers; leaf price per Tea Board formula; leaf agents.",
+      "terms": [
+        "BLF",
+        "kesa paat",
+        "STG"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "No APMC (abolished 2006): paddy/maize bought by PACS/vyapar mandals; makhana processing (Darbhanga, Purnia); CMR via SFC.",
+      "terms": [
+        "makhana",
+        "PACS"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Sugar mills (Kichha, Kashipur) with SAP; basmati rice in Udham Singh Nagar.",
+      "terms": [
+        "ganna"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Cashew processing & feni (feni outside GST as alcohol).",
+      "terms": [
+        "kaju"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Small rice mills, CMR via state food corporation.",
+      "terms": [
+        "CMR"
+      ],
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "pisai",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.job_grinding_charge"
+    },
+    {
+      "term": "dalan",
+      "lang": "mr_latn",
+      "means": "chg.agro_processing.job_grinding_charge"
+    },
+    {
+      "term": "arappu kooli",
+      "lang": "ta_latn",
+      "means": "chg.agro_processing.job_grinding_charge"
+    },
+    {
+      "term": "pilai",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.oil_crushing_charge"
+    },
+    {
+      "term": "chekku",
+      "lang": "ta_latn",
+      "means": "chg.agro_processing.oil_crushing_charge"
+    },
+    {
+      "term": "ganige",
+      "lang": "kn_latn",
+      "means": "chg.agro_processing.oil_crushing_charge"
+    },
+    {
+      "term": "khandi",
+      "lang": "gu_latn",
+      "means": "fld.agro_processing.candy_qty"
+    },
+    {
+      "term": "gaanth",
+      "lang": "hi_latn",
+      "means": "fld.agro_processing.no_of_bales"
+    },
+    {
+      "term": "binola",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.cottonseed_value"
+    },
+    {
+      "term": "kapasiya",
+      "lang": "gu_latn",
+      "means": "chg.agro_processing.cottonseed_value"
+    },
+    {
+      "term": "sarki",
+      "lang": "mr_latn",
+      "means": "chg.agro_processing.cottonseed_value"
+    },
+    {
+      "term": "khal",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.oil_cake_value"
+    },
+    {
+      "term": "pend",
+      "lang": "mr_latn",
+      "means": "chg.agro_processing.oil_cake_value"
+    },
+    {
+      "term": "punnakku",
+      "lang": "ta_latn",
+      "means": "chg.agro_processing.oil_cake_value"
+    },
+    {
+      "term": "chokar",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.bran_value"
+    },
+    {
+      "term": "thavidu",
+      "lang": "ta_latn",
+      "means": "chg.agro_processing.bran_value"
+    },
+    {
+      "term": "kanki",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.broken_rice_value"
+    },
+    {
+      "term": "nooka",
+      "lang": "te_latn",
+      "means": "chg.agro_processing.broken_rice_value"
+    },
+    {
+      "term": "bhoosi",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.husk_value"
+    },
+    {
+      "term": "umi",
+      "lang": "ta_latn",
+      "means": "chg.agro_processing.husk_value"
+    },
+    {
+      "term": "tod vahatuk",
+      "lang": "mr_latn",
+      "means": "chg.agro_processing.harvest_transport_deduction"
+    },
+    {
+      "term": "ganna parchi",
+      "lang": "hi_latn",
+      "means": "fld.agro_processing.cane_parchi_no"
+    },
+    {
+      "term": "sheera",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.molasses_value"
+    },
+    {
+      "term": "nami katauti",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.moisture_cut"
+    },
+    {
+      "term": "bardana",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.gunny_charges"
+    },
+    {
+      "term": "usna",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.parboiling_charge"
+    },
+    {
+      "term": "dadon",
+      "lang": "bn_latn",
+      "means": "chg.agro_processing.advance_to_farmer"
+    },
+    {
+      "term": "dhalta",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.dhalta_allowance"
+    },
+    {
+      "term": "kolhu",
+      "lang": "hi_latn",
+      "means": "chg.agro_processing.kolhu_crushing_charge"
+    },
+    {
+      "term": "kancha pata",
+      "lang": "bn_latn",
+      "means": "chg.agro_processing.green_leaf_price"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "custom milling / CMR",
+      "OTR 67%",
+      "ACK",
+      "per candy",
+      "bales × 170 kg",
+      "kapas + RCM self invoice",
+      "FRP / SAP + recovery %",
+      "H&T / tod vahatuk",
+      "ganna parchi",
+      "molasses pass",
+      "pisai per kg",
+      "ghani / kachi ghani",
+      "KOR lbs",
+      "W320",
+      "green leaf FLC",
+      "binola / kapasiya",
+      "khal / DOC"
+    ],
+    "medium": [
+      "paddy",
+      "lint",
+      "husk",
+      "bran",
+      "broken",
+      "moisture %",
+      "out-turn",
+      "gunny",
+      "parboiled / usna",
+      "dhalta"
+    ],
+    "weak": [
+      "quintal",
+      "bags",
+      "mill",
+      "weighbridge"
+    ],
+    "hsn_prefixes": [
+      "1006",
+      "1101",
+      "1102",
+      "0713",
+      "1507",
+      "1508",
+      "1512",
+      "1514",
+      "1515",
+      "2302",
+      "2303",
+      "2306",
+      "5201",
+      "1207",
+      "1212",
+      "1701",
+      "1703",
+      "0801",
+      "0902",
+      "0904",
+      "0910",
+      "1904",
+      "9988"
+    ],
+    "units": [
+      "unit.quintal",
+      "unit.candy",
+      "unit.bale",
+      "unit.metric_ton",
+      "unit.kilogram",
+      "unit.bag",
+      "unit.katta",
+      "unit.maund"
+    ],
+    "negative": [
+      "arhat commission only (pure mandi)",
+      "MRP fertiliser",
+      "KOT",
+      "room tariff",
+      "making charges"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.agro_processing.net_weight",
+      "check": "net = gross − tare (±0.005 qtl / ±1 kg on weighbridge slips)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.agro_processing.otr",
+      "check": "rice_due = paddy_net × OTR/100 (±0.01 qtl); OTR raw 67 / parboiled 68 unless state notifies otherwise",
+      "severity": "error"
+    },
+    {
+      "id": "rule.agro_processing.candy",
+      "check": "candy_qty = lint_kg / 355.6 (±0.001); amount = candy_qty × rate (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.agro_processing.bale_weight",
+      "check": "lint_kg / no_of_bales between 160 and 180 kg",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.agro_processing.got",
+      "check": "lint_kg / kapas_kg between 0.30 and 0.40; lint + seed + loss ≈ kapas (loss ≤ 3%)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.agro_processing.frp",
+      "check": "cane rate ≥ FRP(recovery) for season; FRP = base + premium×max(0,(rec−10.25)/0.1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.agro_processing.cane_payment_14d",
+      "check": "payment_date − delivery_date ≤ 14 days else interest due",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.agro_processing.moisture_cut",
+      "check": "moisture cut weight = net × (moisture − norm)/100 (±0.01) and only when moisture > norm",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.agro_processing.rcm_present",
+      "check": "kapas/RCN purchase from agriculturist ⇒ RCM self-invoice with 5% tax",
+      "severity": "error"
+    },
+    {
+      "id": "rule.agro_processing.packed_rate",
+      "check": "pre_packaged_labelled cereal/atta/dal line → 5%; loose → 0% (verify)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.agro_processing.job_rate",
+      "check": "chakki pisai rate ₹1–10/kg; ginning charge ₹700–2,000/bale — outliers flagged",
+      "severity": "info"
+    },
+    {
+      "id": "rule.agro_processing.oil_mass_balance",
+      "check": "oil_kg + cake_kg ≈ seed_kg × (1 − loss 1–3%)",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Neighbourhood atta chakki slip (Jaipur)",
+      "scale": "scale.nano",
+      "state": "state.RJ",
+      "document": "doc.estimate_kacha_bill",
+      "header": {
+        "shop": "Shree Shyam Aata Chakki",
+        "gst_status": "unregistered (turnover < ₹40 L)",
+        "date": "2026-12-10"
+      },
+      "lines": [
+        {
+          "item": "Wheat pisai (customer's grain)",
+          "qty_kg_or_L": 10,
+          "rate": 3.0,
+          "amount": 30.0
+        },
+        {
+          "item": "Bajra pisai",
+          "qty_kg_or_L": 5,
+          "rate": 4.0,
+          "amount": 20.0
+        },
+        {
+          "item": "Cleaning (safai) of wheat",
+          "qty_kg_or_L": 10,
+          "rate": 1.0,
+          "amount": 10.0
+        },
+        {
+          "item": "Besan loose (sale)",
+          "qty_kg_or_L": 1,
+          "rate": 110.0,
+          "amount": 110.0
+        },
+        {
+          "item": "Mustard oil kachi ghani loose 1 L (sale)",
+          "qty_kg_or_L": 1,
+          "rate": 190.0,
+          "amount": 190.0
+        }
+      ],
+      "totals": {
+        "total": 360.0,
+        "paid": "UPI",
+        "gst": 0.0
+      },
+      "notes": "Customer's grain ground per kg; ~1–2% process loss (ghatt) absorbed. No GST — unregistered. If registered, pisai = job work 5% (verify) and packed oil 5%."
+    },
+    {
+      "title": "Ginner buys kapas from farmer — RCM self-invoice (Rajkot APMC)",
+      "scale": "scale.small",
+      "state": "state.GJ",
+      "document": "doc.self_invoice_rcm",
+      "header": {
+        "buyer": "Saurashtra Cotton Ginning & Pressing",
+        "gstin": "24AAKFS1234H1ZQ",
+        "apmc_licence": "RJT/APMC/TR/0789",
+        "seller": "Bhaveshbhai Patel (agriculturist, unregistered)",
+        "weighbridge_slip_no": "WB-58231",
+        "vehicle_no": "GJ03 tractor trolley",
+        "date": "2026-11-18"
+      },
+      "lines": [
+        {
+          "commodity": "Kapas (seed cotton) Shankar-6",
+          "net_weight_qtl": 42.5,
+          "moisture_pct": 10.0,
+          "rate_quoted": 7450.0,
+          "price_cut_pct": 2.0,
+          "rate_effective": 7301.0,
+          "taxable_value": 310292.5,
+          "hsn": "5201"
+        }
+      ],
+      "totals": {
+        "purchase_value": 310292.5,
+        "rcm_cgst_2_5": 7757.32,
+        "rcm_sgst_2_5": 7757.31,
+        "rcm_total_payable_by_buyer": 15514.63,
+        "market_fee_0_5pct_paid_by_buyer": 1551.46,
+        "weighment_deducted_from_farmer": 60.0,
+        "paid_to_farmer_by_RTGS": 310232.5
+      },
+      "notes": "Moisture 10% → 2% price cut (CCI-style norm, verify). Market fee % per APMC (assumed 0.5% — verify). RCM ITC available to ginner. Payment > ₹2 L via bank (269ST/IT Act 2025 equivalent)."
+    },
+    {
+      "title": "Lint bale sale per candy, Gujarat ginner → Tamil Nadu spinning mill",
+      "scale": "scale.medium",
+      "state": "state.GJ",
+      "document": "doc.tax_invoice",
+      "header": {
+        "seller_gstin": "24AAKFS1234H1ZQ",
+        "buyer_gstin": "33AABCT5678M1Z4",
+        "place_of_supply": "Tamil Nadu (33)",
+        "press_mark": "SCG-RJT",
+        "lot_no": "L-114",
+        "hvi_report_no": "HVI/26/1142",
+        "irn": "yes",
+        "e_way_bill": "yes",
+        "sauda_ref": "Broker sauda 12-Nov-2026",
+        "date": "2026-11-25"
+      },
+      "lines": [
+        {
+          "commodity": "Cotton lint Shankar-6, 29 mm, mic 4.1",
+          "no_of_bales": 100,
+          "lint_kg": 17012.0,
+          "candy_qty": 47.8403,
+          "rate_per_candy": 55800.0,
+          "taxable_value": 2669487.06,
+          "hsn": "520100",
+          "igst_rate": 5
+        }
+      ],
+      "totals": {
+        "taxable_value": 2669487.06,
+        "igst": 133474.35,
+        "round_off": -0.41,
+        "invoice_total": 2802961.0,
+        "buyer_tds_194Q_0_1pct_if_applicable": 2669.49
+      },
+      "notes": "Amount = kg/355.6 × rate. Average bale 170.12 kg. Broker dalali billed separately (18%). Buyer TDS 194Q / 393 (2025 Act) is on value excluding GST and applies only once purchases exceed ₹50 L in FY."
+    },
+    {
+      "title": "Custom milling (CMR) bill to state agency, KMS 2025-26 (Ludhiana)",
+      "scale": "scale.medium",
+      "state": "state.PB",
+      "document": "doc.running_account_bill",
+      "header": {
+        "miller": "Guru Nanak Rice & General Mills",
+        "procuring_agency": "state_civil_supplies",
+        "cmr_agreement_no": "KMS2025-26/LDH/0412",
+        "marketing_season": "KMS 2025-26",
+        "date": "2026-03-31"
+      },
+      "lines": [
+        {
+          "item": "Paddy allotted & milled (raw, common)",
+          "qty_qtl": 20000.0,
+          "out_turn_ratio_pct": 67.0,
+          "rice_due_qtl": 13400.0,
+          "rice_delivered_qtl": 13400.0
+        },
+        {
+          "item": "Milling charges",
+          "basis_qtl_paddy": 20000.0,
+          "rate": 10.0,
+          "amount": 200000.0
+        },
+        {
+          "item": "Transport of rice to FCI depot (0–8 km slab)",
+          "basis_qtl_rice": 13400.0,
+          "rate": 12.0,
+          "amount": 160800.0
+        },
+        {
+          "item": "Less: quality value cut on 2 lots (excess brokens)",
+          "amount": -18500.0
+        }
+      ],
+      "totals": {
+        "gross_claim": 360800.0,
+        "less_cuts": 18500.0,
+        "net_claim": 342300.0,
+        "gst": 0.0
+      },
+      "notes": "Milling and transport rates illustrative (state notifies per KMS — verify). Treated as exempt composite supply to Govt for PDS where goods ≤ 25% (verify). OTR fully met so no shortfall recovery. FRK blending reimbursed separately (verify)."
+    },
+    {
+      "title": "Cooperative sugar factory cane bill — FRP less H&T (Kolhapur)",
+      "scale": "scale.large",
+      "state": "state.MH",
+      "document": "doc.statement_of_account",
+      "header": {
+        "factory": "Cooperative sakhar karkhana",
+        "farmer_grower_code": "G-11872",
+        "village": "Shirol",
+        "marketing_season": "SS 2025-26",
+        "fortnight": "16–30 Nov 2025",
+        "date": "2025-12-12"
+      },
+      "lines": [
+        {
+          "commodity": "Sugarcane Co 86032",
+          "cane_qty_t": 52.4,
+          "sugar_recovery_pct": 11.0,
+          "frp_base_per_t_at_10_25": 3550.0,
+          "premium_per_0_1pct_per_t": 34.6,
+          "frp_rate_per_t": 3809.5,
+          "gross_cane_value": 199617.8
+        }
+      ],
+      "charges": [
+        {
+          "charge": "chg.agro_processing.harvest_transport_deduction",
+          "rate_per_t": 890.0,
+          "amount": -46636.0
+        },
+        {
+          "charge": "chg.agro_processing.crop_loan_recovery",
+          "amount": -60000.0
+        },
+        {
+          "charge": "chg.agro_processing.share_capital_deduction",
+          "rate_per_t": 10.0,
+          "amount": -524.0
+        }
+      ],
+      "totals": {
+        "gross_cane_value": 199617.8,
+        "deductions": 107160.0,
+        "net_credited_to_bank": 92457.8,
+        "gst": 0.0
+      },
+      "notes": "FRP 2025-26 ₹355/qtl at 10.25%, premium ₹3.46/qtl per 0.1% (verify). H&T rate is factory-specific (verify). Sugarcane exempt; no GST on bill. Pay within 14 days or 15% p.a. interest."
+    },
+    {
+      "title": "Molasses sale to distillery with excise pass (western UP)",
+      "scale": "scale.enterprise_listed",
+      "state": "state.UP",
+      "document": "doc.tax_invoice",
+      "header": {
+        "seller": "Listed sugar company unit",
+        "buyer": "Distillery (same state)",
+        "excise_pass_no": "MF/2026/xxxx",
+        "irn": "yes",
+        "e_way_bill": "yes",
+        "date": "2026-02-15"
+      },
+      "lines": [
+        {
+          "commodity": "C-heavy molasses",
+          "qty_qtl": 2000.0,
+          "rate_per_qtl": 750.0,
+          "taxable_value": 1500000.0,
+          "hsn": "170310",
+          "gst_rate": 5
+        }
+      ],
+      "charges": [
+        {
+          "charge": "chg.agro_processing.molasses_admin_fee",
+          "basis_qtl": 2000.0,
+          "rate": 11.0,
+          "amount": 22000.0,
+          "gst": "non_gst"
+        }
+      ],
+      "totals": {
+        "taxable_value": 1500000.0,
+        "cgst_2_5": 37500.0,
+        "sgst_2_5": 37500.0,
+        "admin_fee_non_gst": 22000.0,
+        "invoice_total": 1597000.0
+      },
+      "notes": "Molasses 5% GST. Admin fee per qtl illustrative and often paid by buyer directly to excise (verify UP rate). Price illustrative."
+    }
+  ],
+  "edge_cases": [
+    "Chakki grinding the customer's own grain is job work; selling atta from the chakki's own grain is a sale of goods (loose = nil, packed & labelled = 5%).",
+    "CMR milling: if the miller supplies gunnies/FRK, goods may exceed 25% of the composite value, so the Govt exemption for composite supplies may not apply (verify).",
+    "Kapas bought from a trader (not an agriculturist) means forward-charge 5%, not RCM. Mis-tagging is common.",
+    "Ginner buys kapas at ₹/qtl and sells lint at ₹/candy plus seed at ₹/qtl, so margin needs a mass balance (GOT) to reconcile.",
+    "Sugar FRP for a mill with recovery below 9.5% is floored at the 9.5% rate. For UP mills, SAP overrides FRP, and early-variety rates differ.",
+    "H&T deducted from FRP is disputed: some farmers' organisations say FRP should be paid at the field level. Expect regional disputes and two-instalment FRP.",
+    "Molasses moves only under an excise permit. A GST invoice without the pass number signals diversion.",
+    "Rice sold in 26 kg or 30 kg bags to avoid the '≤ 25 kg pre-packaged' 5% rule. Watch for unusual pack sizes (verify current definition).",
+    "Tea BLF green leaf weighed after a 5–10% water deduction. Disputes over FLC slabs.",
+    "Cashew RCN imported (customs + IGST) and domestic RCN (RCM) mixed in one lot. KOR claims settled by credit note.",
+    "Oil ghani cake (khal) sold as cattle feed is exempt, but sold to a fertiliser/industrial buyer it may be taxable.",
+    "Gur kolhus buy cane below SAP for cash, which is outside the cane act. These are nano unregistered units with no documents.",
+    "Paddy dryage cut taken twice (at mandi by arhatiya and again at the mill)."
+  ],
+  "related_verticals": [
+    "vert.agri_mandi_apmc",
+    "vert.agri_inputs",
+    "vert.dairy_poultry_fisheries_meat",
+    "vert.fmcg_distribution",
+    "vert.manufacturing_job_work",
+    "vert.textiles_apparel",
+    "vert.liquor_alcobev",
+    "vert.warehousing_cold_storage_3pl",
+    "vert.import_export_trade",
+    "vert.government_supply_b2g",
+    "vert.road_transport_gta"
+  ],
+  "sources_to_verify": [
+    "FCI / DFPD custom milling policy, uniform specifications & OTR for KMS (raw 67%, parboiled 68%)",
+    "State custom milling policies (Punjab, Haryana, Telangana, Chhattisgarh, Odisha) for milling/transport rates",
+    "CBIC circular on milling of paddy for PDS (composite supply, 25% goods test)",
+    "Sugarcane (Control) Order 1966; CCEA FRP decision for sugar seasons 2025-26 / 2026-27; state SAP notifications (UP, Punjab, Haryana, Uttarakhand)",
+    "GST notification on molasses rate (Oct 2023) and GST 2.0 rate schedules (Sep 2025)",
+    "Notification 4/2017-CTR (RCM goods list: raw cotton, cashew, tobacco leaves) as amended",
+    "CCI MSP procurement norms (moisture 8–12% deduction rule)",
+    "Tea (Marketing) Control Order & Tea Board price-sharing formula for green leaf",
+    "Legal Metrology (Packaged Commodities) Rules — definition of pre-packaged and the 25 kg limit for GST 5% on cereals",
+    "State APMC Acts: market fee / RDF / krishak kalyan fee rates"
+  ]
+}

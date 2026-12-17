@@ -1,0 +1,6003 @@
+{
+  "id": "vert.dairy_poultry_fisheries_meat",
+  "name": "Dairy, poultry, fisheries and meat",
+  "sector": "mixed",
+  "summary": "Covers the animal-protein chain: village milk collection priced on fat/SNF with fortnightly member bills and deductions, dairy processing and distribution (mixed 0%/5% invoices), milk booths and doodhwalas, poultry (broiler/egg/hatchery, integrator–grower growing charges), fisheries (harbour auctions, commission agents, shrimp count pricing, exports) and meat (shops, slaughterhouses, exporters). Most primary produce is GST-exempt; processed dairy (ghee, butter, cheese, milk powder, flavoured milk, ice cream) is 5% after GST 2.0.",
+  "subsegments": [
+    {
+      "id": "vert.dairy_poultry_fisheries_meat.milk_collection_coop",
+      "name": "Village milk collection (cooperative society / private collection centre / BMC)",
+      "notes": "Farmer pours milk twice a day (morning/evening shift) at a village dairy cooperative society (DCS, 'dudh mandali', 'sankalan kendra') or private dairy's collection centre. Milk is weighed/measured, sampled for fat and SNF (Milkotester/ultrasonic analyser, lactometer CLR), and priced from a rate chart. Payment every 7/10/15 days (fortnightly common) by bank/DBT with deductions.",
+      "billing_specifics": [
+        "Per-shift slip (paavti/receipt) printed by Automatic Milk Collection System (AMCS/DPMCU) with qty, fat, SNF/CLR, rate, amount",
+        "Fortnightly/10-day 'milk bill' or 'payment statement' to member: total kg/litre, avg fat, avg SNF, kg fat, kg SNF, gross amount, deductions, net",
+        "Two-axis rate chart (fat % × SNF %) or kg-fat (+ kg-SNF) component pricing; cow and buffalo charts differ",
+        "Deductions: cattle feed (dan), mineral mixture, AI/vet charges, loan EMI, insurance premium, share capital, advance, previous dues",
+        "Annual price difference/bonus ('bhav fer', 'antim bhav', dividend) paid after union's year-end",
+        "State incentive (₹ per litre DBT) may be shown as a separate credit line",
+        "No GST on milk procurement (fresh milk exempt; farmer unregistered; no RCM)"
+      ]
+    },
+    {
+      "id": "vert.dairy_poultry_fisheries_meat.dairy_processing_wholesale",
+      "name": "Dairy plant / union / private dairy — sale to distributors, HoReCa, institutions",
+      "notes": "Processed pouch milk, curd, paneer, ghee, butter, cheese, flavoured milk, ice cream, milk powder sold to super-stockists/distributors/agents with mixed-rate tax invoices.",
+      "billing_specifics": [
+        "Same invoice carries exempt (milk, loose curd), 0% (UHT milk, pre-packaged paneer), and 5% (ghee, butter, cheese, milk powder, flavoured milk, ice cream) lines",
+        "Crate deposit/crate return tracking; leakage/damage (leak packets) credit; route/indent based daily billing",
+        "Advance payment (cash-before-indent) model for milk agents; distributor margin per litre built into price",
+        "E-invoice applies to unions/companies above ₹5 cr AATO; e-way bill mostly not needed for exempt milk (exempt goods) but needed for taxable lines over limit"
+      ]
+    },
+    {
+      "id": "vert.dairy_poultry_fisheries_meat.milk_retail_booth_doodhwala",
+      "name": "Milk booth / parlour / doodhwala doorstep delivery",
+      "notes": "Booth agents (Mother Dairy, Nandini, Aavin, Sudha, Verka booths) earn margin/commission per litre; doodhwalas deliver loose milk daily with a monthly card (hisaab).",
+      "billing_specifics": [
+        "Monthly milk card: day-wise ticks, litres per day, 'naga' (skipped days), rate per litre, monthly total",
+        "Booth: MRP-based sale; agent margin ₹/litre or % from dairy; crate deposit",
+        "Token/smart-card milk (Delhi Mother Dairy bulk vending)",
+        "Subscription apps (Country Delight, Akshayakalpa) bill monthly with wallet top-ups"
+      ]
+    },
+    {
+      "id": "vert.dairy_poultry_fisheries_meat.poultry_broiler_layer",
+      "name": "Poultry — broilers, layers, hatcheries, integrators",
+      "notes": "Live birds sold per kg (broiler) at daily rate; eggs per piece/tray/100 (NECC zone rate); day-old chicks per piece; integrator–grower contract farming pays growing charges per kg live weight with FCR and mortality incentives.",
+      "billing_specifics": [
+        "Broiler sale: no. of birds, gross crate weight, empty crate tare, net live weight, rate/kg",
+        "Egg sale per 100 / per tray of 30; NECC daily price; breakage allowance",
+        "Integrator–grower settlement ('GC bill'): chicks placed, mortality, birds lifted, live kg, feed kg, FCR, production cost, growing charge rate, incentives/penalties",
+        "Live birds, eggs, chicks, poultry feed exempt from GST; rearing service exempt (verify)"
+      ]
+    },
+    {
+      "id": "vert.dairy_poultry_fisheries_meat.fisheries_harbour",
+      "name": "Fisheries — harbour auction, fish mandi, aquaculture, seafood export",
+      "notes": "Catch auctioned at landing centre/harbour by auctioneer/commission agent per basket/box/lot; boat owner gets a 'patti' net of commission, ice, diesel advance and harbour fees; crew paid share (lay system). Aquaculture shrimp sold per count (pieces/kg) to processors.",
+      "billing_specifics": [
+        "Lot-wise auction slip: species, boxes/baskets, kg, bid rate",
+        "Settlement to boat owner: gross − auction commission − ice − loading − harbour/landing fee − diesel/ration advance",
+        "Shrimp sale by count grade (e.g. 40 count = 40 pcs/kg) with count-based price",
+        "Fresh/chilled/frozen fish exempt (frozen not pre-packaged — verify); dried/salted fish 5% (verify)"
+      ]
+    },
+    {
+      "id": "vert.dairy_poultry_fisheries_meat.meat_shop_slaughter",
+      "name": "Meat & chicken shops, slaughterhouses, meat processors/exporters",
+      "notes": "Retail mutton/chicken/fish shops sell per kg with cutting choices; municipal slaughterhouse levies per-animal fee; exporters (buffalo meat) bill per MT frozen cartons.",
+      "billing_specifics": [
+        "Chicken: live rate vs dressed (with skin) vs skinless rate; dressing/cutting charge sometimes separate",
+        "Mutton: curry cut, keema, chops, liver ('kaleji'), paya per piece",
+        "Fresh meat exempt; frozen pre-packaged & labelled meat 5% (verify)",
+        "Municipal slaughter fee per animal; meat inspection stamp"
+      ]
+    },
+    {
+      "id": "vert.dairy_poultry_fisheries_meat.cattle_feed_inputs",
+      "name": "Cattle/poultry/fish feed, veterinary and AI services billed inside dairy system",
+      "notes": "Unions sell cattle feed and mineral mixture to members through DCS, recovered from milk bills.",
+      "billing_specifics": [
+        "Cattle feed (2309) exempt; mineral mixture/feed supplements may be taxable (verify)",
+        "AI per insemination charge; vet visit fee — recovered from milk bill"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.farmer_producer",
+    "role.cooperative_society",
+    "role.manufacturer",
+    "role.distributor",
+    "role.retailer",
+    "role.principal",
+    "role.job_worker",
+    "role.auctioneer",
+    "role.commission_agent",
+    "role.wholesaler",
+    "role.exporter"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2c_retail",
+    "chan.walk_in_counter",
+    "chan.door_to_door",
+    "chan.subscription",
+    "chan.auction",
+    "chan.horeca",
+    "chan.institutional",
+    "chan.export",
+    "chan.van_sales",
+    "chan.general_trade",
+    "chan.modern_trade",
+    "chan.quick_commerce"
+  ],
+  "hsn_sac": [
+    {
+      "code": "0401",
+      "description": "Fresh milk, pasteurised milk (not concentrated, no sugar), incl. pouch milk",
+      "gst_rate_pct": 0,
+      "notes": "Exempt (nil-rated schedule).",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0401",
+      "description": "UHT milk",
+      "gst_rate_pct": 0,
+      "notes": "Reduced from 5% to 0% under GST 2.0 (22 Sep 2025).",
+      "confidence": "verify"
+    },
+    {
+      "code": "0402",
+      "description": "Milk powder, condensed milk (concentrated / sweetened)",
+      "gst_rate_pct": 5,
+      "notes": "Condensed milk moved 12%→5% under GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "0403",
+      "description": "Curd, lassi, buttermilk, dahi — loose (not pre-packaged & labelled)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0403",
+      "description": "Curd, lassi, buttermilk — pre-packaged and labelled",
+      "gst_rate_pct": 5,
+      "notes": "5% since 18 Jul 2022; confirm whether GST 2.0 changed it.",
+      "confidence": "verify"
+    },
+    {
+      "code": "0404",
+      "description": "Whey, whey powder",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "0405",
+      "description": "Butter, ghee, butter oil, dairy spreads",
+      "gst_rate_pct": 5,
+      "notes": "12%→5% under GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0406",
+      "description": "Cheese",
+      "gst_rate_pct": 5,
+      "notes": "12%→5% under GST 2.0.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0406",
+      "description": "Chena / paneer — pre-packaged and labelled",
+      "gst_rate_pct": 0,
+      "notes": "5%→0% under GST 2.0; loose paneer always exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0404/0406",
+      "description": "Khoa / mawa",
+      "gst_rate_pct": 5,
+      "notes": "Classification and rate vary by AAR; loose khoa may be exempt as chena-like product.",
+      "confidence": "verify"
+    },
+    {
+      "code": "2202 99 30",
+      "description": "Flavoured milk / milk-based beverages",
+      "gst_rate_pct": 5,
+      "notes": "12%→5% under GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "2105",
+      "description": "Ice cream and edible ice",
+      "gst_rate_pct": 5,
+      "notes": "18%→5% under GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "0407",
+      "description": "Birds' eggs, in shell, fresh/preserved/cooked",
+      "gst_rate_pct": 0,
+      "notes": "Exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0408",
+      "description": "Egg yolk / egg powder (not in shell)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "0105",
+      "description": "Live poultry (fowls, ducks, turkeys), day-old chicks",
+      "gst_rate_pct": 0,
+      "notes": "Live animals exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0102/0103/0104",
+      "description": "Live cattle, buffalo, sheep, goats",
+      "gst_rate_pct": 0,
+      "notes": "Exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0201-0208",
+      "description": "Meat and edible offal, fresh or chilled",
+      "gst_rate_pct": 0,
+      "notes": "Exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0201-0208",
+      "description": "Meat, frozen, pre-packaged and labelled",
+      "gst_rate_pct": 5,
+      "notes": "Frozen not pre-packaged: exempt. Check post-2022 'pre-packaged and labelled' definition (Legal Metrology ≤25 kg).",
+      "confidence": "verify"
+    },
+    {
+      "code": "0210",
+      "description": "Meat salted, dried, smoked (pre-packaged)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "0301",
+      "description": "Live fish, fish seed, fingerlings, prawn/shrimp seed",
+      "gst_rate_pct": 0,
+      "notes": "Exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0302/0306/0307",
+      "description": "Fish, crustaceans, molluscs — fresh or chilled",
+      "gst_rate_pct": 0,
+      "notes": "Exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0303/0304",
+      "description": "Frozen fish, fish fillets (not pre-packaged)",
+      "gst_rate_pct": 0,
+      "notes": "Frozen pre-packaged & labelled: 5%.",
+      "confidence": "verify"
+    },
+    {
+      "code": "0305",
+      "description": "Fish dried, salted, smoked; fish meal for human use",
+      "gst_rate_pct": 5,
+      "notes": "Dried fish not pre-packaged — exemption position differs; confirm.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1601/1602",
+      "description": "Sausages, prepared/preserved meat",
+      "gst_rate_pct": 5,
+      "notes": "12%→5% under GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1604/1605",
+      "description": "Prepared/preserved fish, canned tuna, prawn products",
+      "gst_rate_pct": 5,
+      "notes": "12%→5% under GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "2309",
+      "description": "Cattle feed, poultry feed, aquatic feed (incl. oil cake, bran used as feed)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt; feed supplements/premixes may be 18%/5% — verify.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2301",
+      "description": "Fish meal, meat meal (for feed)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt when for animal feed (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "0511",
+      "description": "Bovine semen; animal products n.e.s.",
+      "gst_rate_pct": 0,
+      "notes": "Bovine semen exempt.",
+      "confidence": "verify"
+    },
+    {
+      "code": "4101/4102",
+      "description": "Raw hides and skins (byproduct of slaughter)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2201 90 10",
+      "description": "Ice (for fish preservation)",
+      "gst_rate_pct": 18,
+      "notes": "Rate after GST 2.0 to be confirmed.",
+      "confidence": "verify"
+    },
+    {
+      "code": "SAC 9986",
+      "description": "Support services to animal husbandry — rearing of animals (integrator growing charges), AI, vet",
+      "gst_rate_pct": 0,
+      "notes": "Rearing of all life forms of animals except horses exempt; veterinary clinical services exempt (healthcare).",
+      "confidence": "verify"
+    },
+    {
+      "code": "SAC 9988",
+      "description": "Job work — slaughtering, milk processing, poultry dressing on owner's material",
+      "gst_rate_pct": 5,
+      "notes": "Food job work 5%; slaughtering of animals exempt (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "SAC 9961/9962",
+      "description": "Commission agent / auctioneer services for milk, fish, livestock",
+      "gst_rate_pct": 0,
+      "notes": "Exempt if agricultural produce (milk, eggs qualify as produce of rearing animals; captured fish status unclear). Otherwise 18%.",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.volume_based",
+    "bm.weight_based",
+    "bm.per_piece",
+    "bm.commission",
+    "bm.auction",
+    "bm.running_account",
+    "bm.subscription",
+    "bm.contract_rate",
+    "bm.mrp_based",
+    "bm.job_work_conversion"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.society_code",
+      "name": "Society / collection centre code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DCS code",
+          "society no",
+          "centre code",
+          "MCC code",
+          "BMC code"
+        ],
+        "hi_latn": [
+          "mandali kod",
+          "kendra kramank"
+        ],
+        "gu_latn": [
+          "mandali nambar"
+        ]
+      },
+      "examples": [
+        "GJ-ANA-0412",
+        "BMC-27"
+      ]
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.member_code",
+      "name": "Member / farmer / supplier code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "member no",
+          "producer code",
+          "supplier code",
+          "farmer ID",
+          "M. No."
+        ],
+        "hi_latn": [
+          "sadasya kramank",
+          "sabhasad"
+        ],
+        "mr_latn": [
+          "sabhasad kramank"
+        ],
+        "gu_latn": [
+          "sabhasad naṁ",
+          "sabhasad nambar"
+        ],
+        "ta_latn": [
+          "uruppinar en"
+        ],
+        "kn_latn": [
+          "sadasyara sankhye"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.bill_period_from",
+      "name": "Payment cycle from",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "period from",
+          "from date",
+          "cycle start"
+        ],
+        "hi_latn": [
+          "dinank se"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.bill_period_to",
+      "name": "Payment cycle to",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "period to",
+          "to date"
+        ],
+        "hi_latn": [
+          "dinank tak"
+        ]
+      },
+      "validation": "cycle is 7/10/15 days or a calendar fortnight"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.cycle_type",
+      "name": "Payment cycle",
+      "type": "enum",
+      "enum": [
+        "weekly",
+        "10_day",
+        "fortnightly",
+        "monthly"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "pay cycle",
+          "fortnight",
+          "pakhwada",
+          "dashak"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.milk_type",
+      "name": "Milk type / species",
+      "type": "enum",
+      "enum": [
+        "cow",
+        "buffalo",
+        "mixed",
+        "goat",
+        "camel"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "cow/buffalo",
+          "C/B",
+          "animal"
+        ],
+        "hi": [
+          "गाय",
+          "भैंस"
+        ],
+        "hi_latn": [
+          "gay",
+          "bhains",
+          "bhens"
+        ],
+        "mr_latn": [
+          "gai",
+          "mhais"
+        ],
+        "gu_latn": [
+          "gay",
+          "bhens"
+        ],
+        "ta_latn": [
+          "pasu",
+          "erumai"
+        ],
+        "te_latn": [
+          "aavu",
+          "gede"
+        ],
+        "kn_latn": [
+          "hasu",
+          "emme"
+        ],
+        "pa_latn": [
+          "gaan",
+          "majh"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.rate_chart_id",
+      "name": "Rate chart / price list effective date",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rate chart no",
+          "price chart",
+          "bhav patrak",
+          "rate w.e.f."
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.union_name",
+      "name": "Milk union / dairy name",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "union",
+          "sangh",
+          "dairy",
+          "milk federation"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.bank_account_last4",
+      "name": "Farmer bank account (masked) / DBT",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "A/c no",
+          "bank",
+          "DBT"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.fssai_no",
+      "name": "FSSAI licence / registration number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FSSAI",
+          "FSSAI Lic No",
+          "FSSAI Reg"
+        ]
+      },
+      "validation": "14 digits"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.route_no",
+      "name": "Milk route / vehicle route",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "route",
+          "route no",
+          "tanker route",
+          "van no"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.harbour_name",
+      "name": "Harbour / landing centre / fish market",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "harbour",
+          "jetty",
+          "landing centre",
+          "fish market"
+        ],
+        "ml_latn": [
+          "harbour",
+          "kadappuram"
+        ],
+        "ta_latn": [
+          "thurai mugam"
+        ],
+        "bn_latn": [
+          "machh arat",
+          "ghat"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.boat_reg_no",
+      "name": "Boat / vessel registration number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "boat no",
+          "vessel no",
+          "IND-KL-..."
+        ]
+      },
+      "examples": [
+        "IND-KL-02-MM-1234"
+      ]
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.batch_flock_no",
+      "name": "Flock / batch number (poultry)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "batch no",
+          "flock no",
+          "lot no",
+          "shed no"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.placement_date",
+      "name": "Chick placement date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "placement date",
+          "DOC in date",
+          "chick in"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.lifting_date",
+      "name": "Bird lifting / harvest date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "lifting date",
+          "sale date",
+          "harvest date"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.slaughter_licence_no",
+      "name": "Slaughterhouse / meat shop licence number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "slaughter licence",
+          "meat shop licence",
+          "municipal licence no"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.price_zone",
+      "name": "Egg/broiler price zone (NECC zone, market)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "NECC zone",
+          "zone",
+          "market rate"
+        ]
+      },
+      "examples": [
+        "Namakkal",
+        "Barwala",
+        "Hyderabad"
+      ]
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.shift",
+      "name": "Shift (morning/evening)",
+      "type": "enum",
+      "enum": [
+        "M",
+        "E"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "shift",
+          "M/E",
+          "AM/PM",
+          "session"
+        ],
+        "hi": [
+          "सुबह",
+          "शाम"
+        ],
+        "hi_latn": [
+          "subah",
+          "sham",
+          "savere"
+        ],
+        "mr_latn": [
+          "sakal",
+          "sandhyakal"
+        ],
+        "gu_latn": [
+          "savar",
+          "sanj"
+        ],
+        "ta_latn": [
+          "kaalai",
+          "maalai"
+        ],
+        "te_latn": [
+          "udayam",
+          "saayantram"
+        ],
+        "kn_latn": [
+          "beligge",
+          "sanje"
+        ],
+        "bn_latn": [
+          "sakal",
+          "bikal"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.collection_date",
+      "name": "Collection date",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "date",
+          "dt"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.milk_qty_litre",
+      "name": "Milk quantity (litre)",
+      "type": "quantity",
+      "unit": "unit.litre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "qty",
+          "litre",
+          "ltr",
+          "L"
+        ],
+        "hi_latn": [
+          "matra",
+          "litar"
+        ],
+        "ta_latn": [
+          "alavu"
+        ],
+        "kn_latn": [
+          "pramana"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.milk_qty_kg",
+      "name": "Milk quantity (kg)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "weight",
+          "kg",
+          "wt"
+        ]
+      },
+      "validation": "kg ≈ litre × 1.028–1.032 (density); societies using weighing scale bill in kg"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.fat_pct",
+      "name": "Fat %",
+      "type": "percent",
+      "required": true,
+      "aliases": {
+        "en": [
+          "fat",
+          "FAT%",
+          "F"
+        ],
+        "hi": [
+          "फैट",
+          "चिकनाई"
+        ],
+        "hi_latn": [
+          "phat",
+          "fat",
+          "chiknai"
+        ],
+        "mr_latn": [
+          "phat",
+          "snigdhansh"
+        ],
+        "gu_latn": [
+          "fat"
+        ],
+        "ta_latn": [
+          "kozhuppu"
+        ],
+        "te_latn": [
+          "venna shatam",
+          "fat"
+        ],
+        "kn_latn": [
+          "kobbu"
+        ]
+      },
+      "validation": "cow 3.0–6.0, buffalo 5.0–10.0; FSSAI minimums vary by state"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.snf_pct",
+      "name": "SNF % (solids-not-fat)",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SNF",
+          "S.N.F.",
+          "solids not fat"
+        ],
+        "hi_latn": [
+          "esenef",
+          "snf"
+        ],
+        "ta_latn": [
+          "kozhuppu illa thinmam"
+        ]
+      },
+      "validation": "typical 7.5–9.5; SNF = CLR/4 + 0.21×fat + 0.36 (ISI formula, verify) ±0.1"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.clr",
+      "name": "Corrected lactometer reading (CLR)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CLR",
+          "LR",
+          "lacto",
+          "degree",
+          "density"
+        ],
+        "hi_latn": [
+          "degree",
+          "digree",
+          "lacto"
+        ],
+        "mr_latn": [
+          "degree"
+        ]
+      },
+      "validation": "typical 24–32 (cow), 28–34 (buffalo) at 27°C"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.water_pct",
+      "name": "Added water %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "water",
+          "added water",
+          "AW%"
+        ]
+      },
+      "validation": "> 0 triggers rejection/penalty"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.kg_fat",
+      "name": "Kg fat",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "kg fat",
+          "fat kg",
+          "KGF"
+        ],
+        "gu_latn": [
+          "fat kilo"
+        ]
+      },
+      "validation": "kg_fat = milk_kg × fat_pct/100 (±0.001)"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.kg_snf",
+      "name": "Kg SNF",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "kg SNF",
+          "KGS"
+        ]
+      },
+      "validation": "kg_snf = milk_kg × snf_pct/100"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.rate_per_litre",
+      "name": "Rate per litre / kg",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "bhav",
+          "price/L",
+          "rate/kg"
+        ],
+        "hi_latn": [
+          "bhav",
+          "dar",
+          "rate"
+        ],
+        "mr_latn": [
+          "dar",
+          "bhav"
+        ],
+        "gu_latn": [
+          "bhav"
+        ],
+        "ta_latn": [
+          "vilai"
+        ],
+        "te_latn": [
+          "dhara"
+        ],
+        "kn_latn": [
+          "dara",
+          "bele"
+        ],
+        "bn_latn": [
+          "dam",
+          "dor"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.rate_per_kg_fat",
+      "name": "Rate per kg fat",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "kg fat rate",
+          "fat rate",
+          "rate/kg fat"
+        ],
+        "gu_latn": [
+          "fat no bhav"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.rate_per_kg_snf",
+      "name": "Rate per kg SNF",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SNF rate",
+          "rate/kg SNF"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.line_amount",
+      "name": "Amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "amt",
+          "rs"
+        ],
+        "hi_latn": [
+          "rakam",
+          "rashi"
+        ],
+        "mr_latn": [
+          "rakkam"
+        ],
+        "gu_latn": [
+          "rakam"
+        ],
+        "ta_latn": [
+          "thogai"
+        ],
+        "te_latn": [
+          "motham"
+        ],
+        "kn_latn": [
+          "motta"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.species",
+      "name": "Species / item (fish, meat, bird)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "item",
+          "variety",
+          "species"
+        ],
+        "bn_latn": [
+          "maachh",
+          "ilish",
+          "rui",
+          "katla"
+        ],
+        "ml_latn": [
+          "mathi",
+          "ayala",
+          "chemmeen"
+        ],
+        "ta_latn": [
+          "vanjaram",
+          "sankara",
+          "era"
+        ],
+        "mr_latn": [
+          "paplet",
+          "surmai",
+          "bangda",
+          "kolambi"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.no_of_birds",
+      "name": "Number of birds",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "birds",
+          "nos",
+          "count",
+          "pcs"
+        ],
+        "hi_latn": [
+          "murgi sankhya",
+          "nag"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.gross_weight_kg",
+      "name": "Gross weight incl. crates/baskets",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "gross wt",
+          "G.Wt",
+          "total wt"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.tare_weight_kg",
+      "name": "Tare (empty crate / basket / box / ice)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tare",
+          "crate wt",
+          "empty",
+          "less crate",
+          "box wt"
+        ],
+        "hi_latn": [
+          "khali crate",
+          "bardana"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.net_live_weight_kg",
+      "name": "Net live weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "net wt",
+          "live wt",
+          "N.Wt"
+        ]
+      },
+      "validation": "gross − tare (±0.05 kg per crate)"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.avg_bird_weight_kg",
+      "name": "Average bird weight",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "avg wt",
+          "ABW",
+          "average body weight"
+        ]
+      },
+      "validation": "net_live_weight / birds; broiler 1.8–2.6 kg"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.fcr",
+      "name": "Feed conversion ratio",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FCR",
+          "feed conversion"
+        ]
+      },
+      "validation": "feed_kg / live_kg; broiler 1.45–1.90"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.mortality_pct",
+      "name": "Mortality %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mortality",
+          "mort%",
+          "deaths"
+        ],
+        "ta_latn": [
+          "irappu"
+        ]
+      },
+      "validation": "(placed − lifted − shortage)/placed × 100"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.egg_count",
+      "name": "Egg count / trays",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "eggs",
+          "trays",
+          "per 100",
+          "dozen"
+        ],
+        "hi_latn": [
+          "anda",
+          "ande",
+          "tray"
+        ],
+        "ta_latn": [
+          "muttai"
+        ],
+        "te_latn": [
+          "guddu",
+          "kodi guddu"
+        ],
+        "kn_latn": [
+          "motte"
+        ],
+        "bn_latn": [
+          "dim"
+        ],
+        "ml_latn": [
+          "mutta"
+        ],
+        "mr_latn": [
+          "anda",
+          "andi"
+        ]
+      },
+      "validation": "tray = 30 eggs"
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.count_grade",
+      "name": "Shrimp/prawn count grade (pieces per kg)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "count",
+          "cnt",
+          "pcs/kg",
+          "U/10"
+        ]
+      },
+      "examples": [
+        "30",
+        "40",
+        "60",
+        "100"
+      ]
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.boxes_baskets",
+      "name": "Boxes / baskets / crates / lots",
+      "type": "quantity",
+      "unit": "unit.box",
+      "required": false,
+      "aliases": {
+        "en": [
+          "box",
+          "basket",
+          "crate",
+          "tub",
+          "lot",
+          "peti"
+        ],
+        "ml_latn": [
+          "kotta",
+          "petti"
+        ],
+        "ta_latn": [
+          "koodai",
+          "petti"
+        ],
+        "bn_latn": [
+          "jhuri",
+          "jhaka",
+          "peti"
+        ],
+        "mr_latn": [
+          "topli",
+          "patila"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.cut_type",
+      "name": "Meat cut / dressing type",
+      "type": "enum",
+      "enum": [
+        "live",
+        "with_skin",
+        "skinless",
+        "curry_cut",
+        "boneless",
+        "keema",
+        "offal",
+        "whole_dressed"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "cut",
+          "type",
+          "skinless",
+          "with skin",
+          "curry cut",
+          "boneless",
+          "keema"
+        ],
+        "hi_latn": [
+          "bina khaal",
+          "khal sahit",
+          "kima",
+          "boti",
+          "chaanp",
+          "kaleji",
+          "paya"
+        ],
+        "ta_latn": [
+          "kari",
+          "elumbu illa"
+        ],
+        "te_latn": [
+          "mamsam",
+          "boneless"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.gst_rate_line",
+      "name": "GST rate on line",
+      "type": "percent",
+      "enum": [
+        "0",
+        "5",
+        "18"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST%",
+          "tax%"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.hsn_line",
+      "name": "HSN code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HSN"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.mrp_per_unit",
+      "name": "MRP per pack",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MRP"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.crates_issued_returned",
+      "name": "Crates issued / returned",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "crates out",
+          "crates in",
+          "crate balance",
+          "trays issued"
+        ]
+      }
+    },
+    {
+      "id": "fld.dairy_poultry_fisheries_meat.feed_qty_kg",
+      "name": "Feed issued/consumed (kg/bags)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "feed",
+          "dana",
+          "dan bags",
+          "feed bags"
+        ],
+        "hi_latn": [
+          "dana",
+          "khal",
+          "pashu aahar"
+        ],
+        "gu_latn": [
+          "dan",
+          "khan"
+        ],
+        "mr_latn": [
+          "pashukhadya",
+          "pend"
+        ],
+        "ta_latn": [
+          "theevanam"
+        ],
+        "kn_latn": [
+          "pashu ahara"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.milk_value",
+      "name": "Milk value (gross milk amount)",
+      "kind": "base_value",
+      "description": "Value of milk supplied in the cycle: Σ over shifts of qty × rate(fat, SNF).",
+      "aliases": {
+        "en": [
+          "milk amount",
+          "gross amount",
+          "dudh rakam",
+          "total amount",
+          "payable"
+        ],
+        "hi": [
+          "दूध राशि",
+          "दूध रकम"
+        ],
+        "hi_latn": [
+          "doodh rakam",
+          "dudh rashi",
+          "kul rakam"
+        ],
+        "gu": [
+          "દૂધ રકમ"
+        ],
+        "gu_latn": [
+          "dudh rakam",
+          "dudh na paisa"
+        ],
+        "mr": [
+          "दूध बिल रक्कम"
+        ],
+        "mr_latn": [
+          "dudh bill rakkam"
+        ],
+        "pa_latn": [
+          "dudh di rakam"
+        ],
+        "ta": [
+          "பால் தொகை"
+        ],
+        "ta_latn": [
+          "paal thogai"
+        ],
+        "te_latn": [
+          "paala motham",
+          "paalu dabbulu"
+        ],
+        "kn_latn": [
+          "haalina motta",
+          "haalu bill"
+        ],
+        "bn_latn": [
+          "dudher dam"
+        ],
+        "ml_latn": [
+          "paal vila"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "milk amount",
+          "gross amount",
+          "dudh",
+          "total ltr",
+          "avg fat"
+        ],
+        "regex": [
+          "(?i)milk\\s*(amt|amount|value)",
+          "(?i)\\bavg\\.?\\s*fat\\b"
+        ],
+        "co_occurs_with": [
+          "fld.dairy_poultry_fisheries_meat.fat_pct",
+          "fld.dairy_poultry_fisheries_meat.snf_pct",
+          "fld.dairy_poultry_fisheries_meat.member_code"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula",
+          "calc.per_volume",
+          "calc.per_weight"
+        ],
+        "formula": "Σ shift_qty × rate(fat,snf)  |  kg_fat × rate_per_kg_fat + kg_snf × rate_per_kg_snf",
+        "basis": "fld.dairy_poultry_fisheries_meat.milk_qty_litre",
+        "typical_range": {
+          "INR_per_litre_cow": [
+            30,
+            45
+          ],
+          "INR_per_litre_buffalo": [
+            45,
+            70
+          ],
+          "INR_per_kg_fat": [
+            700,
+            950
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "0401",
+        "itc": "not_applicable",
+        "notes": "Purchase of fresh milk from farmers — exempt, no RCM, no GST on bill.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.farmer_producer",
+          "role.cooperative_society"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Purchases — Milk",
+        "side": "dr"
+      },
+      "printed_as": [
+        "gross amount",
+        "total amount"
+      ]
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.fat_value",
+      "name": "Fat value (kg fat × fat rate)",
+      "kind": "base_value",
+      "description": "Component pricing: kilograms of fat × rupees per kg fat. Gujarat/Punjab unions publish price as ₹ per kg fat.",
+      "aliases": {
+        "en": [
+          "fat value",
+          "kg fat amount",
+          "fat amt"
+        ],
+        "gu_latn": [
+          "fat kimat",
+          "fat na bhav"
+        ],
+        "pa_latn": [
+          "fat da mul"
+        ],
+        "hi_latn": [
+          "fat mulya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kg fat",
+          "fat rate",
+          "rate/kg fat"
+        ],
+        "regex": [
+          "(?i)kg\\.?\\s*fat",
+          "(?i)rs\\.?\\s*/\\s*kg\\s*fat"
+        ],
+        "co_occurs_with": [
+          "fld.dairy_poultry_fisheries_meat.kg_fat",
+          "fld.dairy_poultry_fisheries_meat.rate_per_kg_fat"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg_fat × rate_per_kg_fat",
+        "basis": "fld.dairy_poultry_fisheries_meat.kg_fat",
+        "typical_range": {
+          "INR_per_kg_fat": [
+            700,
+            950
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.GJ",
+          "state.PB",
+          "state.HR",
+          "state.RJ",
+          "state.MP"
+        ]
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.snf_value",
+      "name": "SNF value (kg SNF × SNF rate)",
+      "kind": "base_value",
+      "description": "Second axis of two-axis pricing: kg SNF × ₹/kg SNF (NDDB-recommended 2-axis; ratio fat:SNF price often ~ 60:40 or 2:1 per kg).",
+      "aliases": {
+        "en": [
+          "SNF value",
+          "kg SNF amount"
+        ],
+        "hi_latn": [
+          "snf mulya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kg snf",
+          "snf rate"
+        ],
+        "co_occurs_with": [
+          "fld.dairy_poultry_fisheries_meat.kg_snf",
+          "fld.dairy_poultry_fisheries_meat.rate_per_kg_snf"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg_snf × rate_per_kg_snf",
+        "basis": "fld.dairy_poultry_fisheries_meat.kg_snf",
+        "typical_range": {
+          "INR_per_kg_snf": [
+            200,
+            450
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.rate_chart_rate",
+      "name": "Rate from two-axis chart (base + fat/SNF steps)",
+      "kind": "base_value",
+      "description": "Per-litre rate read from a fat × SNF matrix: base rate at reference quality (e.g. cow 3.5/8.5) ± step per 0.1 fat and per 0.1 SNF. Below-minimum SNF often carries a steeper cut.",
+      "aliases": {
+        "en": [
+          "rate chart",
+          "bhav chart",
+          "price chart",
+          "rate as per chart"
+        ],
+        "hi_latn": [
+          "bhav patrak",
+          "dar talika"
+        ],
+        "mr_latn": [
+          "dar patrak",
+          "dudh dar"
+        ],
+        "ta_latn": [
+          "vilai pattiyal"
+        ],
+        "kn_latn": [
+          "dara pattike"
+        ],
+        "te_latn": [
+          "dhara patti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rate chart",
+          "3.5/8.5",
+          "base rate",
+          "6.0/9.0"
+        ],
+        "regex": [
+          "(?i)\\b3\\.5\\s*/\\s*8\\.5\\b",
+          "(?i)\\b6\\.0?\\s*/\\s*9\\.0?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula",
+          "calc.tiered"
+        ],
+        "formula": "rate = base + (fat − fat_ref)/0.1 × fat_step + (snf − snf_ref)/0.1 × snf_step",
+        "typical_range": {
+          "fat_step_INR_per_0.1": [
+            0.2,
+            0.6
+          ],
+          "snf_step_INR_per_0.1": [
+            0.2,
+            1.0
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Maharashtra govt notifies minimum cow milk price at 3.5/8.5 reference; chart steps vary per dairy (verify current notified price)."
+      ]
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.dairy_product_value",
+      "name": "Dairy product sale value (pouch milk, ghee, paneer, butter…)",
+      "kind": "base_value",
+      "description": "Taxable/exempt value of processed dairy goods on a sale invoice; rate per line by HSN.",
+      "aliases": {
+        "en": [
+          "ghee",
+          "butter",
+          "paneer",
+          "curd",
+          "dahi",
+          "milk pouch",
+          "lassi",
+          "chaas",
+          "cheese"
+        ],
+        "hi_latn": [
+          "ghee",
+          "makkhan",
+          "paneer",
+          "dahi",
+          "chhachh",
+          "matha"
+        ],
+        "gu_latn": [
+          "ghee",
+          "makhan",
+          "dahi",
+          "chhash"
+        ],
+        "mr_latn": [
+          "tup",
+          "loni",
+          "dahi",
+          "tak"
+        ],
+        "ta_latn": [
+          "nei",
+          "vennai",
+          "thayir",
+          "mor"
+        ],
+        "te_latn": [
+          "neyyi",
+          "venna",
+          "perugu",
+          "majjiga"
+        ],
+        "kn_latn": [
+          "tuppa",
+          "benne",
+          "mosaru",
+          "majjige"
+        ],
+        "ml_latn": [
+          "neyyu",
+          "vennai",
+          "thairu",
+          "moru"
+        ],
+        "bn_latn": [
+          "ghee",
+          "makhon",
+          "doi",
+          "ghol"
+        ],
+        "pa_latn": [
+          "ghyo",
+          "makhan",
+          "dahi",
+          "lassi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ghee",
+          "butter",
+          "paneer",
+          "dahi",
+          "curd",
+          "lassi",
+          "UHT"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_weight",
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "qty × rate (rate = MRP − distributor/retailer margin, ex-GST)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "hsn_sac": "0401-0406, 2105, 2202",
+        "notes": "0% milk/UHT/paneer; 5% ghee/butter/cheese/milk powder/flavoured milk/ice cream; pre-packaged curd 5% (verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.cooperative_society",
+          "role.distributor",
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.live_bird_value",
+      "name": "Live bird value (net live kg × rate)",
+      "kind": "base_value",
+      "description": "Broiler/desi birds sold live per kg at the day's rate (trader/paper rate, e.g. 'Hyderabad live').",
+      "aliases": {
+        "en": [
+          "live rate",
+          "broiler live",
+          "live wt amount",
+          "farm rate"
+        ],
+        "hi_latn": [
+          "zinda murga",
+          "live bhav",
+          "jinda"
+        ],
+        "te_latn": [
+          "live kodi rate",
+          "bratuku kodi"
+        ],
+        "ta_latn": [
+          "uyir kozhi",
+          "pannai vilai"
+        ],
+        "mr_latn": [
+          "jivant kombdi"
+        ],
+        "bn_latn": [
+          "jyanto murgi"
+        ],
+        "kn_latn": [
+          "jeevantha koli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "live",
+          "broiler",
+          "birds",
+          "crate"
+        ],
+        "co_occurs_with": [
+          "fld.dairy_poultry_fisheries_meat.no_of_birds",
+          "fld.dairy_poultry_fisheries_meat.net_live_weight_kg"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "net_live_weight_kg × rate_per_kg",
+        "basis": "fld.dairy_poultry_fisheries_meat.net_live_weight_kg",
+        "typical_range": {
+          "INR_per_kg_live": [
+            70,
+            160
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "0105",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.egg_value",
+      "name": "Egg value (per 100 / tray / dozen)",
+      "kind": "base_value",
+      "description": "Eggs priced per 100 off the NECC zone rate (± trader margin); retail per tray (30) or dozen or piece.",
+      "aliases": {
+        "en": [
+          "eggs",
+          "per 100",
+          "tray",
+          "NECC rate"
+        ],
+        "hi_latn": [
+          "ande",
+          "anda",
+          "sau ande"
+        ],
+        "ta_latn": [
+          "muttai"
+        ],
+        "te_latn": [
+          "kodi gudlu"
+        ],
+        "kn_latn": [
+          "motte"
+        ],
+        "bn_latn": [
+          "dim"
+        ],
+        "mr_latn": [
+          "andi"
+        ],
+        "ml_latn": [
+          "mutta"
+        ],
+        "gu_latn": [
+          "inda"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "eggs",
+          "tray",
+          "NECC",
+          "per 100"
+        ],
+        "regex": [
+          "(?i)necc",
+          "(?i)per\\s*100\\s*eggs?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_unit"
+        ],
+        "formula": "eggs/100 × rate_per_100  |  trays × rate_per_tray",
+        "basis": "fld.dairy_poultry_fisheries_meat.egg_count",
+        "typical_range": {
+          "INR_per_100": [
+            400,
+            700
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "0407",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.fish_lot_value",
+      "name": "Fish lot / auction value",
+      "kind": "base_value",
+      "description": "Highest bid per box/basket/kg for a lot at harbour or fish mandi.",
+      "aliases": {
+        "en": [
+          "lot amount",
+          "bid",
+          "auction value",
+          "sale value"
+        ],
+        "ml_latn": [
+          "lelam thuka",
+          "lelam"
+        ],
+        "ta_latn": [
+          "yelam thogai",
+          "ellam"
+        ],
+        "bn_latn": [
+          "daak",
+          "nilam"
+        ],
+        "mr_latn": [
+          "lilav"
+        ],
+        "te_latn": [
+          "velam"
+        ],
+        "kn_latn": [
+          "haraju"
+        ],
+        "gu_latn": [
+          "hraaj",
+          "harraj"
+        ],
+        "hi_latn": [
+          "boli",
+          "nilami"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lot",
+          "bid",
+          "auction",
+          "box",
+          "basket"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_container"
+        ],
+        "formula": "boxes × rate_per_box  |  kg × rate_per_kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "0302",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.auctioneer",
+          "role.commission_agent",
+          "role.wholesaler"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.meat_value",
+      "name": "Meat / chicken retail value",
+      "kind": "base_value",
+      "description": "Per-kg sale by cut; chicken quoted as live / with-skin / skinless rates.",
+      "aliases": {
+        "en": [
+          "mutton",
+          "chicken",
+          "skinless",
+          "with skin",
+          "boneless",
+          "keema",
+          "beef",
+          "pork"
+        ],
+        "hi_latn": [
+          "gosht",
+          "murga",
+          "bakra",
+          "bade ka",
+          "chhote ka",
+          "kima",
+          "kaleji"
+        ],
+        "ur_latn": [
+          "gosht",
+          "qeema"
+        ],
+        "ta_latn": [
+          "aatu kari",
+          "kozhi kari",
+          "maatu kari"
+        ],
+        "te_latn": [
+          "mamsam",
+          "kodi koora",
+          "mutton"
+        ],
+        "kn_latn": [
+          "mamsa",
+          "koli",
+          "kuri mamsa"
+        ],
+        "ml_latn": [
+          "irachi",
+          "kozhi",
+          "pothu irachi"
+        ],
+        "bn_latn": [
+          "mangsho",
+          "khasir mangsho",
+          "murgir mangsho"
+        ],
+        "mr_latn": [
+          "mutton",
+          "kombdi",
+          "khima"
+        ],
+        "pa_latn": [
+          "meat",
+          "murga"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mutton",
+          "chicken",
+          "skinless",
+          "keema",
+          "kg"
+        ],
+        "negative_keywords": [
+          "chicken biryani",
+          "butter chicken",
+          "tikka"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_piece"
+        ],
+        "formula": "kg × rate_per_kg(cut)",
+        "typical_range": {
+          "INR_per_kg_mutton": [
+            600,
+            1100
+          ],
+          "INR_per_kg_chicken_skinless": [
+            200,
+            340
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "0207",
+        "notes": "Fresh/chilled exempt; frozen pre-packaged labelled 5% (verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.growing_charge",
+      "name": "Growing charges (integrator → grower)",
+      "kind": "base_value",
+      "description": "Contract farming fee paid by integrator to grower per kg live weight lifted; integrator supplies chicks, feed, medicines; grower provides shed, labour, litter, power.",
+      "aliases": {
+        "en": [
+          "growing charges",
+          "GC",
+          "rearing charges",
+          "grower payment",
+          "GC rate"
+        ],
+        "ta_latn": [
+          "valarppu kooli",
+          "GC"
+        ],
+        "te_latn": [
+          "penchina charges"
+        ],
+        "hi_latn": [
+          "palan shulk"
+        ],
+        "mr_latn": [
+          "sangopan khara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "growing charge",
+          "GC",
+          "FCR",
+          "production cost"
+        ],
+        "regex": [
+          "(?i)\\bG\\.?C\\.?\\s*(rate|amt|bill)",
+          "(?i)production\\s*cost"
+        ],
+        "co_occurs_with": [
+          "fld.dairy_poultry_fisheries_meat.fcr",
+          "fld.dairy_poultry_fisheries_meat.mortality_pct",
+          "fld.dairy_poultry_fisheries_meat.batch_flock_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.formula"
+        ],
+        "formula": "live_kg_lifted × (base_gc + FCR incentive + mortality incentive − penalties)",
+        "basis": "fld.dairy_poultry_fisheries_meat.net_live_weight_kg",
+        "typical_range": {
+          "INR_per_kg": [
+            5,
+            12
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "9986",
+        "itc": "not_applicable",
+        "notes": "Rearing of animals (other than horses) — exempt support service to animal husbandry (verify entry). TDS 194C applied by many integrators (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.principal",
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.fcr_incentive",
+      "name": "FCR incentive / penalty",
+      "kind": "adjustment",
+      "description": "Bonus per kg when actual FCR beats standard; deduction when worse.",
+      "aliases": {
+        "en": [
+          "FCR incentive",
+          "FCR bonus",
+          "FCR penalty",
+          "feed efficiency bonus"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "FCR incentive",
+          "FCR bonus"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "(std_fcr − actual_fcr)/0.01 × incentive_per_0.01 × live_kg",
+        "typical_range": {
+          "INR_per_kg_per_0.01": [
+            0.05,
+            0.3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.mortality_incentive",
+      "name": "Mortality incentive / excess mortality recovery",
+      "kind": "adjustment",
+      "description": "Bonus if mortality below norm (e.g. < 5%); recovery at chick+feed cost for mortality above norm or missing birds (shortage).",
+      "aliases": {
+        "en": [
+          "mortality bonus",
+          "excess mortality",
+          "shortage birds recovery"
+        ],
+        "ta_latn": [
+          "irappu kazhivu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mortality",
+          "shortage birds"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula",
+          "calc.per_piece"
+        ],
+        "formula": "if mort% < norm: live_kg × bonus  else: (excess_birds × cost_per_bird)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.quality_incentive",
+      "name": "Quality / bonus incentive (milk)",
+      "kind": "adjustment",
+      "description": "Extra paise per litre for clean milk, BMC chilling at village, low SCC, or high SNF; union bonus.",
+      "aliases": {
+        "en": [
+          "quality incentive",
+          "bonus",
+          "incentive",
+          "chilling incentive"
+        ],
+        "hi_latn": [
+          "protsahan rashi",
+          "bonus"
+        ],
+        "gu_latn": [
+          "protsahan"
+        ],
+        "mr_latn": [
+          "protsahan",
+          "anudan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "incentive",
+          "bonus",
+          "quality bonus"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.flat"
+        ],
+        "formula": "litres × incentive_per_litre",
+        "typical_range": {
+          "INR_per_litre": [
+            0.1,
+            2
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.state_milk_incentive",
+      "name": "State government milk incentive (DBT ₹/litre)",
+      "kind": "adjustment",
+      "description": "State subsidy to dairy farmers per litre supplied to cooperatives (e.g. Karnataka, Rajasthan, Maharashtra, Tamil Nadu schemes); may be paid by DBT separately but often shown on statement.",
+      "aliases": {
+        "en": [
+          "govt incentive",
+          "subsidy",
+          "protsahan",
+          "DBT incentive",
+          "Ksheera incentive"
+        ],
+        "kn_latn": [
+          "protsaha dhana",
+          "ksheera dhare"
+        ],
+        "hi_latn": [
+          "sarkari protsahan",
+          "anudan"
+        ],
+        "mr_latn": [
+          "shasan anudan"
+        ],
+        "ta_latn": [
+          "arasu oodhavi thogai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "incentive",
+          "subsidy",
+          "DBT",
+          "per litre incentive"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume"
+        ],
+        "formula": "eligible_litres × ₹/litre (cow milk min quality often required)",
+        "typical_range": {
+          "INR_per_litre": [
+            2,
+            7
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Government subsidy to farmer — not consideration for supply; not in sale value.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.KA",
+          "state.RJ",
+          "state.MH",
+          "state.TN",
+          "state.TS",
+          "state.PB"
+        ]
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.price_difference_bonus",
+      "name": "Annual price difference / bonus ('bhav fer', dividend)",
+      "kind": "adjustment",
+      "description": "Year-end additional price paid by DCS/union to members in proportion to milk value supplied (plus dividend on share capital).",
+      "aliases": {
+        "en": [
+          "price difference",
+          "bonus",
+          "dividend",
+          "final price"
+        ],
+        "gu": [
+          "ભાવ ફેર"
+        ],
+        "gu_latn": [
+          "bhav fer",
+          "bhav pher",
+          "antim bhav"
+        ],
+        "hi_latn": [
+          "bhav antar",
+          "lābhansh"
+        ],
+        "mr_latn": [
+          "dar farak",
+          "rebet",
+          "rebate"
+        ],
+        "ta_latn": [
+          "oodhiya vithiyasam",
+          "bonus"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bhav fer",
+          "price difference",
+          "dividend",
+          "bonus"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_weight"
+        ],
+        "formula": "annual_milk_value × pct  |  annual_kg_fat × ₹/kg fat",
+        "typical_range": {
+          "pct_of_annual_value": [
+            2,
+            15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.GJ",
+          "state.MH",
+          "state.RJ"
+        ]
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.cattle_feed_recovery",
+      "name": "Cattle feed recovery (dan / pashu aahar)",
+      "kind": "deduction",
+      "description": "Value of cattle feed bags issued on credit to member, recovered from milk bill.",
+      "aliases": {
+        "en": [
+          "cattle feed",
+          "feed",
+          "dan",
+          "Amul Dan",
+          "Nandini feed"
+        ],
+        "hi": [
+          "पशु आहार",
+          "दाना"
+        ],
+        "hi_latn": [
+          "pashu aahar",
+          "dana",
+          "khal",
+          "binola khal"
+        ],
+        "gu": [
+          "દાણ"
+        ],
+        "gu_latn": [
+          "dan",
+          "daan",
+          "khan"
+        ],
+        "mr_latn": [
+          "pashukhadya",
+          "pend",
+          "sarki"
+        ],
+        "pa_latn": [
+          "feed",
+          "khal",
+          "wanda"
+        ],
+        "ta_latn": [
+          "theevanam",
+          "kalnadai theevanam"
+        ],
+        "te_latn": [
+          "dana",
+          "pasugrasam"
+        ],
+        "kn_latn": [
+          "pashu ahara",
+          "hindi"
+        ],
+        "bn_latn": [
+          "gobadi khadya",
+          "khol"
+        ],
+        "ml_latn": [
+          "kalitheetta"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cattle feed",
+          "dan",
+          "feed",
+          "bags"
+        ],
+        "co_occurs_with": [
+          "fld.dairy_poultry_fisheries_meat.feed_qty_kg"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "bags × rate_per_bag",
+        "typical_range": {
+          "INR_per_50kg_bag": [
+            1100,
+            1700
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Feed itself exempt (2309); this line is recovery of a separate sale.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.mineral_mixture_recovery",
+      "name": "Mineral mixture / supplements recovery",
+      "kind": "deduction",
+      "description": "Mineral mixture, calcium, bypass fat, deworming tablets issued by society, recovered.",
+      "aliases": {
+        "en": [
+          "mineral mixture",
+          "calcium",
+          "supplement",
+          "bypass protein"
+        ],
+        "hi_latn": [
+          "khanij mishran"
+        ],
+        "gu_latn": [
+          "minral mixar"
+        ],
+        "mr_latn": [
+          "khanij mishran"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mineral mixture",
+          "calcium"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Underlying supply may be taxable (feed supplement 18%?) — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.ai_vet_charges",
+      "name": "AI / veterinary / first-aid charges",
+      "kind": "deduction",
+      "description": "Artificial insemination per attempt, vet visit fee, medicine — recovered from milk bill.",
+      "aliases": {
+        "en": [
+          "AI charges",
+          "insemination",
+          "vet",
+          "doctor visit",
+          "treatment"
+        ],
+        "hi_latn": [
+          "kritrim garbhadhan",
+          "AI fees",
+          "dawai",
+          "doctor fees"
+        ],
+        "gu_latn": [
+          "bijdan",
+          "AI fee"
+        ],
+        "mr_latn": [
+          "kritrim retan",
+          "upchar"
+        ],
+        "ta_latn": [
+          "seyarkai karuvootal"
+        ],
+        "kn_latn": [
+          "kritaka garbha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "AI",
+          "insemination",
+          "vet",
+          "treatment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "attempts × rate + medicine actuals",
+        "typical_range": {
+          "INR_per_AI": [
+            20,
+            300
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Veterinary services exempt; AI support service exempt (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.loan_emi_recovery",
+      "name": "Loan / EMI recovery (cattle loan, KCC)",
+      "kind": "deduction",
+      "description": "Installment of cattle purchase loan, bank KCC, society advance — deducted under tripartite arrangement.",
+      "aliases": {
+        "en": [
+          "loan",
+          "EMI",
+          "installment",
+          "bank recovery",
+          "KCC"
+        ],
+        "hi_latn": [
+          "karz",
+          "rin",
+          "kisht"
+        ],
+        "gu_latn": [
+          "lon hapto",
+          "hafto"
+        ],
+        "mr_latn": [
+          "karj hapta",
+          "hapta"
+        ],
+        "ta_latn": [
+          "kadan thavanai"
+        ],
+        "te_latn": [
+          "appu kistee"
+        ],
+        "kn_latn": [
+          "saala kantu"
+        ],
+        "bn_latn": [
+          "rin kisti"
+        ],
+        "pa_latn": [
+          "karza kisht"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "loan",
+          "EMI",
+          "installment",
+          "hafto"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "fixed EMI per cycle",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.insurance_premium_recovery",
+      "name": "Cattle / member insurance premium",
+      "kind": "deduction",
+      "description": "Cattle insurance or group insurance premium share recovered.",
+      "aliases": {
+        "en": [
+          "insurance",
+          "premium",
+          "cattle insurance",
+          "pashu bima"
+        ],
+        "hi_latn": [
+          "pashu bima",
+          "bima"
+        ],
+        "gu_latn": [
+          "vimo",
+          "pashu vimo"
+        ],
+        "mr_latn": [
+          "vima"
+        ],
+        "ta_latn": [
+          "kaapeedu"
+        ],
+        "kn_latn": [
+          "vime"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "insurance",
+          "premium",
+          "bima",
+          "vimo"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_volume"
+        ],
+        "formula": "flat per cycle or paise per litre",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.share_capital_deduction",
+      "name": "Share capital / membership deduction",
+      "kind": "deduction",
+      "description": "Paise per litre or flat towards share money in the cooperative until share target reached.",
+      "aliases": {
+        "en": [
+          "share",
+          "share capital",
+          "membership",
+          "share money"
+        ],
+        "hi_latn": [
+          "ansh pooji",
+          "share rakam"
+        ],
+        "gu_latn": [
+          "sher fal",
+          "share"
+        ],
+        "mr_latn": [
+          "bhag bhandval"
+        ],
+        "ta_latn": [
+          "pangu thogai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "share",
+          "share capital"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.flat"
+        ],
+        "formula": "litres × paise or flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Members' share capital",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.society_fund_deduction",
+      "name": "Society development / welfare fund (paise per litre)",
+      "kind": "deduction",
+      "description": "Village society development fund, welfare board contribution (e.g. Kerala Dairy Farmers Welfare Fund), building fund.",
+      "aliases": {
+        "en": [
+          "development fund",
+          "welfare fund",
+          "building fund",
+          "kshemanidhi"
+        ],
+        "ml_latn": [
+          "kshema nidhi",
+          "kshemanidhi"
+        ],
+        "hi_latn": [
+          "vikas nidhi",
+          "kalyan kosh"
+        ],
+        "gu_latn": [
+          "vikas fand"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "welfare fund",
+          "development fund",
+          "kshemanidhi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.percent_of_base"
+        ],
+        "formula": "litres × paise  |  milk_value × pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.KL",
+          "state.GJ",
+          "state.KA"
+        ]
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.advance_recovery",
+      "name": "Advance / previous dues recovery",
+      "kind": "deduction",
+      "description": "Cash advance (upad), festival advance or overpaid amount recovered.",
+      "aliases": {
+        "en": [
+          "advance",
+          "previous due",
+          "adv recovery"
+        ],
+        "hi_latn": [
+          "upad",
+          "agrim",
+          "pichhla baki"
+        ],
+        "gu_latn": [
+          "upad",
+          "agaau"
+        ],
+        "mr_latn": [
+          "uchal",
+          "agau"
+        ],
+        "ta_latn": [
+          "munpanam"
+        ],
+        "te_latn": [
+          "advance",
+          "baaki"
+        ],
+        "kn_latn": [
+          "mungada"
+        ],
+        "bn_latn": [
+          "agrim",
+          "dadon"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "upad",
+          "previous balance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "outstanding advance (fully or EMI)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.transport_route_deduction",
+      "name": "Transport / chilling charges deduction",
+      "kind": "deduction",
+      "description": "Paise per litre deducted by private dairies/agents for carrying milk to chilling centre or BMC chilling costs.",
+      "aliases": {
+        "en": [
+          "transport",
+          "chilling charge",
+          "vahatuk",
+          "route charge"
+        ],
+        "hi_latn": [
+          "bhada",
+          "dhulai"
+        ],
+        "mr_latn": [
+          "vahatuk khara"
+        ],
+        "kn_latn": [
+          "sagane"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transport",
+          "chilling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume"
+        ],
+        "formula": "litres × paise_per_litre",
+        "typical_range": {
+          "INR_per_litre": [
+            0.2,
+            1.5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.sour_rejected_milk",
+      "name": "Sour / curdled / rejected milk",
+      "kind": "deduction",
+      "description": "Milk failing COB/alcohol test or adulteration test is rejected (zero value) or bought at low 'sour milk' rate.",
+      "aliases": {
+        "en": [
+          "rejected",
+          "sour",
+          "COB fail",
+          "curdled",
+          "khatta"
+        ],
+        "hi_latn": [
+          "khatta doodh",
+          "fata doodh",
+          "wapas"
+        ],
+        "mr_latn": [
+          "nasalel dudh",
+          "aambat"
+        ],
+        "ta_latn": [
+          "pulippu paal"
+        ],
+        "kn_latn": [
+          "hulida haalu"
+        ],
+        "gu_latn": [
+          "khatu dudh"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rejected",
+          "sour",
+          "COB"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.manual"
+        ],
+        "formula": "rejected_litres × (rate − sour_rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.adulteration_penalty",
+      "name": "Adulteration / added-water penalty",
+      "kind": "deduction",
+      "description": "Fine or price cut when water, urea, starch, sugar or detergent found; may lead to suspension.",
+      "aliases": {
+        "en": [
+          "penalty",
+          "adulteration fine",
+          "water penalty"
+        ],
+        "hi_latn": [
+          "milavat jurmana",
+          "dand",
+          "pani milawat"
+        ],
+        "gu_latn": [
+          "dand"
+        ],
+        "mr_latn": [
+          "bhesal dand"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "penalty",
+          "adulteration",
+          "water"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_volume"
+        ],
+        "formula": "flat fine or litres × cut",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.booth_margin",
+      "name": "Milk booth / agent margin (commission)",
+      "kind": "discount",
+      "description": "Per-litre margin to booth/agent built into dealer price or paid as commission per litre/crate.",
+      "aliases": {
+        "en": [
+          "agent margin",
+          "booth commission",
+          "dealer margin",
+          "commission per litre"
+        ],
+        "hi_latn": [
+          "commission",
+          "margin",
+          "kamishan"
+        ],
+        "kn_latn": [
+          "dalali"
+        ],
+        "ta_latn": [
+          "kazhivu",
+          "commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "booth",
+          "agent margin",
+          "commission per litre"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.percent_of_base"
+        ],
+        "formula": "litres × ₹/litre  |  MRP × pct",
+        "typical_range": {
+          "INR_per_litre": [
+            1,
+            3.5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If structured as commission for selling milk on dairy's behalf: agri-produce commission exemption may apply (verify); most dairies sell outright to agents (margin = discount).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.distributor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.crate_deposit",
+      "name": "Crate / tray / can deposit",
+      "kind": "deposit",
+      "description": "Refundable deposit per plastic crate, egg tray, milk can or fish box issued.",
+      "aliases": {
+        "en": [
+          "crate deposit",
+          "tray deposit",
+          "can deposit",
+          "box deposit"
+        ],
+        "hi_latn": [
+          "crate jama",
+          "jamanat"
+        ],
+        "ta_latn": [
+          "petti deposit"
+        ],
+        "kn_latn": [
+          "crate tevani"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "crate deposit",
+          "tray deposit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "crates × deposit_per_crate",
+        "typical_range": {
+          "INR_per_crate": [
+            100,
+            400
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Refundable deposit is not consideration until forfeited (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.leak_damage_credit",
+      "name": "Leak / damaged packet credit",
+      "kind": "adjustment",
+      "description": "Credit to agent for leaking pouches/broken eggs/spoiled curd as per allowed % (e.g. 0.1–0.5%).",
+      "aliases": {
+        "en": [
+          "leakage",
+          "leak packets",
+          "damage",
+          "breakage",
+          "spoiled"
+        ],
+        "hi_latn": [
+          "leak",
+          "tuta",
+          "kharab"
+        ],
+        "ta_latn": [
+          "udaivu"
+        ],
+        "kn_latn": [
+          "sorike"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "leakage",
+          "breakage",
+          "damage credit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_piece"
+        ],
+        "formula": "min(actual_leak, allowance_pct × qty) × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.chick_value",
+      "name": "Day-old chick (DOC) value",
+      "kind": "base_value",
+      "description": "Hatchery sale of chicks per piece; integrators charge chick cost into production cost.",
+      "aliases": {
+        "en": [
+          "DOC",
+          "chicks",
+          "day old chick",
+          "chick rate"
+        ],
+        "hi_latn": [
+          "chooze",
+          "chuja"
+        ],
+        "ta_latn": [
+          "kunju"
+        ],
+        "te_latn": [
+          "pilla"
+        ],
+        "kn_latn": [
+          "mari"
+        ],
+        "bn_latn": [
+          "chhana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DOC",
+          "chicks",
+          "chick rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "chicks × rate_per_chick (+ free 2% extra chicks)",
+        "typical_range": {
+          "INR_per_chick": [
+            20,
+            55
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "0105",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.free_extra_chicks",
+      "name": "Free extra chicks / mortality cover",
+      "kind": "informational",
+      "description": "Hatcheries supply 1–3% extra chicks free to cover transit mortality.",
+      "aliases": {
+        "en": [
+          "free chicks",
+          "extra chicks",
+          "2% free"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "free",
+          "extra chicks"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "ordered × pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.crate_tare_less",
+      "name": "Crate / basket tare deduction",
+      "kind": "deduction",
+      "description": "Weight of empty crates/baskets/boxes and (for fish) ice deducted to arrive at net weight.",
+      "aliases": {
+        "en": [
+          "less crate",
+          "tare",
+          "empty crate",
+          "box less",
+          "ice less"
+        ],
+        "hi_latn": [
+          "khali crate kam",
+          "tare",
+          "barfi kam"
+        ],
+        "ta_latn": [
+          "petti kazhivu",
+          "ice kazhivu"
+        ],
+        "bn_latn": [
+          "jhuri bad",
+          "baraf bad"
+        ],
+        "ml_latn": [
+          "kotta kurachu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tare",
+          "less crate",
+          "empty"
+        ],
+        "co_occurs_with": [
+          "fld.dairy_poultry_fisheries_meat.gross_weight_kg",
+          "fld.dairy_poultry_fisheries_meat.tare_weight_kg"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "crates × crate_wt (+ ice allowance kg)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.shrink_weight_loss",
+      "name": "Weight shrink / transit loss allowance",
+      "kind": "deduction",
+      "description": "Broiler lifting: 1–2% shrink allowance for weighing at farm vs delivery; fish: ice melt/water allowance.",
+      "aliases": {
+        "en": [
+          "shrink",
+          "shrinkage",
+          "weight loss",
+          "sukh"
+        ],
+        "hi_latn": [
+          "sukhi",
+          "ghatti"
+        ],
+        "ta_latn": [
+          "edai kuraivu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "shrink",
+          "weight loss"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "net_kg × shrink_pct",
+        "typical_range": {
+          "pct": [
+            0.5,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.auction_commission",
+      "name": "Auction / commission agent charges (fish, livestock)",
+      "kind": "deduction",
+      "description": "Commission retained by auctioneer/commission agent (tharakan, arathdar) from boat owner/farmer sale proceeds.",
+      "aliases": {
+        "en": [
+          "commission",
+          "auction charges",
+          "tharagu",
+          "lelam commission"
+        ],
+        "ml_latn": [
+          "tharakan commission",
+          "lelam kooli",
+          "tharagu"
+        ],
+        "ta_latn": [
+          "yelam kamishan",
+          "tharagu"
+        ],
+        "bn_latn": [
+          "arat commission",
+          "aratdari",
+          "dasturi"
+        ],
+        "mr_latn": [
+          "dalali",
+          "adat"
+        ],
+        "te_latn": [
+          "dalali",
+          "commission"
+        ],
+        "kn_latn": [
+          "dalali"
+        ],
+        "hi_latn": [
+          "aadhat",
+          "dalali",
+          "commission"
+        ],
+        "gu_latn": [
+          "dalali"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "tharagu",
+          "dalali",
+          "auction charges"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "gross_lot_value × commission_pct",
+        "typical_range": {
+          "pct": [
+            3,
+            10
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "hsn_sac": "9961",
+        "notes": "If the produce counts as 'agricultural produce', commission agent services exempt; captured fish may not qualify (rearing condition) → 18% (verify). Kerala regulates auctioneer fee by statute (verify %).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.auctioneer",
+          "role.commission_agent"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Commission paid",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.ice_charges",
+      "name": "Ice charges",
+      "kind": "charge",
+      "description": "Ice blocks/flake ice per block or per tonne for preserving catch; recovered from boat owner or charged to buyer.",
+      "aliases": {
+        "en": [
+          "ice",
+          "ice block",
+          "flake ice"
+        ],
+        "hi_latn": [
+          "barf",
+          "baraf"
+        ],
+        "bn_latn": [
+          "baraf"
+        ],
+        "ml_latn": [
+          "ice",
+          "ais"
+        ],
+        "ta_latn": [
+          "ice katti",
+          "panikatti"
+        ],
+        "mr_latn": [
+          "barf"
+        ],
+        "te_latn": [
+          "ice gadda"
+        ],
+        "kn_latn": [
+          "manjugadde"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ice",
+          "barf",
+          "ice block"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_weight"
+        ],
+        "formula": "blocks × rate_per_block",
+        "typical_range": {
+          "INR_per_block_50kg": [
+            40,
+            150
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "hsn_sac": "2201",
+        "notes": "Ice is a taxable good (18%? verify after GST 2.0); when bundled into fish sale price, follows principal (exempt).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.harbour_landing_fee",
+      "name": "Harbour / landing / berthing fee",
+      "kind": "charge",
+      "description": "Fishing harbour management society / port fee per boat landing or per box.",
+      "aliases": {
+        "en": [
+          "harbour fee",
+          "landing fee",
+          "berthing",
+          "toll",
+          "jetty fee"
+        ],
+        "ml_latn": [
+          "harbour fee"
+        ],
+        "ta_latn": [
+          "thurai kattanam"
+        ],
+        "mr_latn": [
+          "bandar shulk",
+          "dhakka fee"
+        ],
+        "bn_latn": [
+          "ghat kharach"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "harbour fee",
+          "landing fee",
+          "berthing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_container"
+        ],
+        "formula": "per boat landing or per box",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Port/harbour services generally 18% unless levied as a sovereign fee by govt body (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.diesel_ration_advance",
+      "name": "Diesel / ration advance (boat)",
+      "kind": "deduction",
+      "description": "Agent's advance for diesel, ice, rations for the trip, recovered from catch value.",
+      "aliases": {
+        "en": [
+          "diesel advance",
+          "ration",
+          "trip advance"
+        ],
+        "ml_latn": [
+          "diesel munkoor"
+        ],
+        "ta_latn": [
+          "diesel munpanam"
+        ],
+        "bn_latn": [
+          "dadan",
+          "dadon"
+        ],
+        "mr_latn": [
+          "diesel uchal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "diesel",
+          "ration",
+          "advance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual advances",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.crew_share",
+      "name": "Crew share (lay system)",
+      "kind": "informational",
+      "description": "After common expenses, net catch value split between owner and crew (e.g. 50:50 or 60:40) — internal settlement sheet.",
+      "aliases": {
+        "en": [
+          "crew share",
+          "pangu",
+          "share"
+        ],
+        "ml_latn": [
+          "pangu",
+          "oohari"
+        ],
+        "ta_latn": [
+          "pangu"
+        ],
+        "mr_latn": [
+          "vata",
+          "hissa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "crew share",
+          "pangu"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "(gross − common expenses) × crew_pct / crew_count",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.loading_packing_fish",
+      "name": "Packing / boxing / loading (fish & meat)",
+      "kind": "charge",
+      "description": "Thermocol box, gunny, ice-packing, loading to truck charged to buyer per box.",
+      "aliases": {
+        "en": [
+          "packing",
+          "box charge",
+          "thermocol",
+          "loading"
+        ],
+        "bn_latn": [
+          "packing kharach",
+          "kuli"
+        ],
+        "ml_latn": [
+          "packing kooli"
+        ],
+        "ta_latn": [
+          "packing kooli",
+          "yetrukooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "packing",
+          "thermocol box",
+          "loading"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "boxes × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite with exempt fish supply when buyer pays seller; separate packing service may be taxable (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.slaughter_fee",
+      "name": "Slaughter / abattoir fee (municipal)",
+      "kind": "charge",
+      "description": "Per-animal fee at municipal or licensed slaughterhouse; includes inspection stamp.",
+      "aliases": {
+        "en": [
+          "slaughter fee",
+          "abattoir fee",
+          "kamela fee",
+          "kattal fee"
+        ],
+        "hi_latn": [
+          "katal fees",
+          "kamela shulk",
+          "zabah fee"
+        ],
+        "ur_latn": [
+          "zabiha fees"
+        ],
+        "mr_latn": [
+          "katalkhana shulk"
+        ],
+        "ta_latn": [
+          "aadu vettu kattanam"
+        ],
+        "bn_latn": [
+          "kosaikhana fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "slaughter fee",
+          "abattoir",
+          "per animal"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "animals × fee_per_animal",
+        "typical_range": {
+          "INR_per_goat": [
+            10,
+            100
+          ],
+          "INR_per_buffalo": [
+            100,
+            500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Slaughtering of animals service exempt (verify); municipal fee as sovereign function outside scope.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.dressing_cutting_charge",
+      "name": "Dressing / cutting / cleaning charge",
+      "kind": "charge",
+      "description": "Separate charge for cleaning/cutting live bird or fish bought by customer (e.g. ₹10–30/bird, fish cleaning per kg).",
+      "aliases": {
+        "en": [
+          "dressing",
+          "cutting charge",
+          "cleaning",
+          "skinning"
+        ],
+        "hi_latn": [
+          "katai",
+          "safai",
+          "kataai"
+        ],
+        "ta_latn": [
+          "vettu kooli",
+          "suttham"
+        ],
+        "te_latn": [
+          "katting"
+        ],
+        "bn_latn": [
+          "kata",
+          "kutno"
+        ],
+        "ml_latn": [
+          "vetti tharunathu",
+          "clean cheyyal"
+        ],
+        "mr_latn": [
+          "kapne",
+          "saaf karne"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cutting",
+          "dressing",
+          "cleaning"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_weight"
+        ],
+        "formula": "birds × ₹/bird  |  kg × ₹/kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite with exempt fresh meat/fish supply in retail.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.offal_byproduct_credit",
+      "name": "Offal / skin / byproduct credit",
+      "kind": "adjustment",
+      "description": "Value of skin, offal, feathers retained by butcher/processor credited (or netted from dressing charge).",
+      "aliases": {
+        "en": [
+          "skin credit",
+          "offal",
+          "hide value",
+          "feathers"
+        ],
+        "hi_latn": [
+          "khal",
+          "chamda",
+          "ojhri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "skin",
+          "hide",
+          "offal"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "hsn_sac": "4101",
+        "notes": "Raw hides 5% (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.cold_storage_freezing",
+      "name": "Freezing / cold storage charges",
+      "kind": "charge",
+      "description": "Blast freezing, cold storage rent per kg/day for frozen fish/meat; separate service.",
+      "aliases": {
+        "en": [
+          "freezing",
+          "cold storage",
+          "blast freezing",
+          "storage"
+        ],
+        "hi_latn": [
+          "cold store bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cold storage",
+          "freezing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_time"
+        ],
+        "formula": "kg × days × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Storage of agricultural produce exempt; frozen fish/meat storage may be 18% (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.export_inspection_fee",
+      "name": "Export inspection / EIC / MPEDA / APEDA charges",
+      "kind": "charge",
+      "description": "Pre-shipment inspection, health certificate, lab test fees for seafood/meat export.",
+      "aliases": {
+        "en": [
+          "EIC fee",
+          "health certificate",
+          "lab test",
+          "MPEDA",
+          "APEDA"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "EIC",
+          "health certificate",
+          "MPEDA",
+          "APEDA"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.actuals"
+        ],
+        "formula": "per consignment",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.exporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.milk_testing_charge",
+      "name": "Milk/meat lab testing charge",
+      "kind": "charge",
+      "description": "Third-party lab test (antibiotic residue, aflatoxin M1) recovered from supplier/vendor.",
+      "aliases": {
+        "en": [
+          "testing charge",
+          "lab charges",
+          "residue test"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "testing",
+          "lab"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per sample",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.dairy_poultry_fisheries_meat.doodhwala_naga_adjustment",
+      "name": "Doodhwala 'naga' (skipped day) adjustment",
+      "kind": "adjustment",
+      "description": "Monthly milk card: days marked naga/absent are not billed; extra litres on festival days added.",
+      "aliases": {
+        "en": [
+          "naga",
+          "absent",
+          "extra",
+          "skipped days"
+        ],
+        "hi": [
+          "नागा"
+        ],
+        "hi_latn": [
+          "naga",
+          "nagha",
+          "chhutti"
+        ],
+        "mr_latn": [
+          "khada"
+        ],
+        "bn_latn": [
+          "bandh"
+        ],
+        "gu_latn": [
+          "naga"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "naga",
+          "extra milk",
+          "monthly card"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume"
+        ],
+        "formula": "(Σ daily litres − naga litres + extra) × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.round_off",
+    "chg.cash_discount",
+    "chg.trade_discount",
+    "chg.scheme_discount",
+    "chg.freight_outward",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.weighment",
+    "chg.packing_material",
+    "chg.delivery_charge",
+    "chg.advance_adjusted",
+    "chg.previous_balance",
+    "chg.deposit_refundable",
+    "chg.empty_return_credit",
+    "chg.damage_deduction",
+    "chg.shortage_deduction",
+    "chg.quality_deduction",
+    "chg.brokerage_commission",
+    "chg.testing_inspection",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.late_payment_interest",
+    "chg.mrp",
+    "chg.carry_bag",
+    "chg.compensation_cess_legacy"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Shift quantity",
+      "formula": "litres measured OR kg weighed; kg = litres × 1.03 if conversion needed (density 1.028–1.032)",
+      "output": "qty"
+    },
+    {
+      "step": 2,
+      "name": "Quality",
+      "formula": "fat% from analyser; SNF% from analyser or SNF = CLR/4 + 0.21×fat + 0.36 (ISI; verify formula used by the dairy)",
+      "output": "fat_pct, snf_pct"
+    },
+    {
+      "step": 3,
+      "name": "Rate",
+      "formula": "Two-axis component: rate_per_kg = fat%/100 × ₹/kg fat + snf%/100 × ₹/kg SNF  |  Chart: base + (fat − ref_fat)/0.1 × fat_step + (snf − ref_snf)/0.1 × snf_step  |  kg-fat only: rate_per_kg = fat%/100 × ₹/kg fat",
+      "output": "rate"
+    },
+    {
+      "step": 4,
+      "name": "Shift amount",
+      "formula": "qty × rate (round to paise)",
+      "output": "shift_amount"
+    },
+    {
+      "step": 5,
+      "name": "Cycle gross",
+      "formula": "Σ shift_amount (+ quality incentive + state incentive if shown)",
+      "output": "gross_milk_value"
+    },
+    {
+      "step": 6,
+      "name": "Deductions",
+      "formula": "cattle feed + mineral mixture + AI/vet + loan EMI + insurance + share + welfare fund + advance + transport + penalties",
+      "output": "total_deductions"
+    },
+    {
+      "step": 7,
+      "name": "Net payable",
+      "formula": "gross_milk_value − total_deductions (round to rupee; negative → carried forward as dues)",
+      "output": "net_payable"
+    },
+    {
+      "step": 8,
+      "name": "Poultry GC settlement",
+      "formula": "live_kg = Σ net crate weights; FCR = feed_kg/live_kg; mort% = (placed − lifted)/placed×100; GC = live_kg × (base + FCR incentive + mortality incentive) − recoveries; TDS 194C (verify)",
+      "output": "gc_net"
+    },
+    {
+      "step": 9,
+      "name": "Fish auction patti",
+      "formula": "gross = Σ lot bids; net to boat = gross − commission% − ice − harbour fee − loading − diesel/ration advance",
+      "output": "patti_net"
+    },
+    {
+      "step": 10,
+      "name": "Dairy product sale invoice",
+      "formula": "line taxable = qty × rate − discount; GST per line rate (0/5); CGST=SGST=half intra-state, IGST inter-state; total + round-off",
+      "output": "invoice_total"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.cash_receipt",
+      "when": "per-shift milk slip (AMCS printout) to farmer",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "10-day/fortnightly milk payment statement to member",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.payment_voucher",
+      "when": "DCS/union payment to farmer, GC payment to grower, patti payment to boat owner",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.purchase_bill_urd",
+      "when": "purchase from unregistered farmer/fisher (exempt goods) — internal record",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "sale of taxable dairy/meat/fish products (ghee, butter, frozen packaged) by registered seller",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "sale of only exempt goods (milk, eggs, live birds, fresh fish/meat) by registered seller; or composition dealer",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.invoice_cum_bill_of_supply",
+      "when": "mixed taxable + exempt lines to unregistered buyer",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "milk tanker transfer to chilling centre/plant; stock to own depot",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.weighbridge_slip",
+      "when": "tanker/broiler truck weighment",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "taxable goods consignment > ₹50,000 (exempt goods like milk, fresh fish, eggs not required)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "B2B taxable supplies by AATO > ₹5 cr (unions, integrators, processors)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "leak/damage credit, rate difference, returns",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "doodhwala monthly card, meat shop credit customers, egg trader khata",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "nano meat/chicken/fish shop sale",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "informal fish/chicken wholesale slips (kacha chitthi)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.export_invoice",
+      "when": "seafood/buffalo meat/egg powder export",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.shipping_bill",
+      "when": "exports",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "EIC health certificate, lab reports for export/institutional supply",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "TDS on growing charges/contract payments",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "advance from milk agents (cash-before-indent)",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state taxable dairy/meat products (5% → 2.5+2.5)",
+      "notes": "Milk, eggs, fresh meat/fish, live animals exempt"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state taxable supplies",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state taxable supplies (e.g. ghee from GJ to MH)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "supplies within UTs without legislature",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.compensation_cess",
+      "when": "never on these goods; only appears on legacy invoices for aerated milk beverages (pre-2025)",
+      "notes": "Abolished; legacy only"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194C on growing charges/transport/contract milk collection (it_2025 sec 393 contractor entry — verify sl. no.); 194Q 0.1% on large purchases (it_2025 sec 393 — verify)",
+      "notes": "Payments to farmers for milk are purchase of goods — TDS only under 194Q thresholds"
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "rare; 206C not applicable to milk/meat. Note: cooperative society cash payments to farmers above limits governed by sec 269ST/40A(3) exceptions (verify)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.state.mandi_fee",
+      "when": "some states levy APMC market fee on livestock, fish, eggs or poultry in notified markets (e.g. fish mandi in some states)",
+      "notes": "verify per state"
+    },
+    {
+      "tax": "tax.local.trade_licence",
+      "when": "municipal trade licence for meat/fish shops, dairies",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.dairy_poultry_fisheries_meat.fssai",
+      "name": "FSSAI licence / registration",
+      "applies_when": "every food business: registration ≤ ₹12 L turnover; state licence; central licence for large dairies (> 2 lakh L/day? verify) and meat processing/export",
+      "detail": "Licence number to be printed on bills/invoices (FSSAI direction effective 1 Oct 2021 — verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.dairy_poultry_fisheries_meat.fssai_milk_standards",
+      "name": "FSSAI milk composition standards",
+      "applies_when": "milk procurement and sale",
+      "detail": "Minimum fat and SNF by milk class and by state (e.g. buffalo milk fat 5–6%, cow 3.2–4%, SNF 8.5–9%) under FSS (Food Products Standards) Regulations — verify state table.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.dairy_poultry_fisheries_meat.coop_act",
+      "name": "State Cooperative Societies Act / MSCS Act",
+      "applies_when": "DCS, district unions, federations",
+      "detail": "Bye-laws govern share capital deductions, bonus distribution, audit.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.dairy_poultry_fisheries_meat.slaughter_licence",
+      "name": "Slaughterhouse licence & FSSAI Schedule 4 hygiene",
+      "applies_when": "abattoirs, meat shops",
+      "detail": "Municipal licence; Prevention of Cruelty to Animals (Slaughter House) Rules 2001; state cattle-slaughter prohibition laws.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.dairy_poultry_fisheries_meat.state_cattle_laws",
+      "name": "State cow/bovine slaughter prohibition laws",
+      "applies_when": "beef/buffalo trade",
+      "detail": "Vary widely: complete ban on cow progeny (GJ, MH bull/bullock, MP, UP, KA 2020 Act, HR), permitted in KL, WB, NE states, Goa (via supply).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.dairy_poultry_fisheries_meat.apeda_mpeda",
+      "name": "APEDA (meat) / MPEDA (seafood) registration, EIC approval",
+      "applies_when": "exports",
+      "detail": "Registered export units; EIC-approved processing plant; health certificates per consignment.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.dairy_poultry_fisheries_meat.legal_metrology",
+      "name": "Legal Metrology — verified weights/measures, packaged commodity labels",
+      "applies_when": "milk measuring, meat/fish weighing; pre-packaged goods",
+      "detail": "Stamped scales; MRP, net qty, manufacturer details on packs; milk measures verified.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.dairy_poultry_fisheries_meat.marine_fishing_regulation",
+      "name": "State Marine Fishing Regulation Acts / fish auction laws",
+      "applies_when": "harbour auctions, boats",
+      "detail": "Boat registration/licence; monsoon fishing ban (61 days on east and west coasts); Kerala fish auction & quality law fixes auctioneer fee (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.dairy_poultry_fisheries_meat.einvoice",
+      "name": "E-invoice for B2B taxable supplies above AATO ₹5 cr",
+      "applies_when": "unions, integrators, processors",
+      "detail": "Exempt-only supplies need no IRN (bill of supply) — check portal behaviour for mixed invoices.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Doodhwala with 5–20 households: monthly milk card (date grid, litres, naga), rate per litre, cash/UPI; roadside chicken/mutton shop with kacha slip or no bill; fisherwoman selling per pile ('kooru'/'vaata') or per kg on a balance; backyard egg seller per piece. No GST registration (exempt goods anyway), no FSSAI licence beyond basic registration (often missing).",
+    "scale.micro": "Village dairy society (DCS) with 100–500 members using AMCS/DPMCU printing shift slips and 10-day/fortnightly payment registers; small broiler grower under integrator; meat shop with FSSAI registration and handwritten cash memo; fish wholesaler (commission agent) issuing kacha patti.",
+    "scale.small": "Private milk chilling centre / BMC operator billing dairy per tanker with fat/SNF settlement; poultry trader moving 2–5 t live birds/day with crate-weight slips; seafood pre-processing shed; dairy distributor for Nandini/Amul with mixed-rate tax invoices, crate ledger.",
+    "scale.medium": "District milk union plant (1–5 lakh L/day), regional integrator (Suguna-type branch), seafood processor/exporter, licensed abattoir: ERP billing, e-invoice, TDS, route accounting, FSSAI central licence.",
+    "scale.large": "State federations (KMF, Aavin, Milma, Verka) and large private dairies (Heritage, Hatsun, Parag, Dodla): SAP, union-to-federation transfer pricing, dynamic farmer price revisions, DBT incentive integration, export of milk powder/ghee.",
+    "scale.enterprise_listed": "Listed dairy/poultry/seafood cos (e.g. Hatsun Agro, Heritage Foods, Dodla, Parag Milk Foods, Venky's, Avanti Feeds, Apex Frozen): mobile-app farmer payments, e-invoice + e-way bill automation, segment reporting, ESG disclosures, B2C apps for subscription milk."
+  },
+  "role_variations": {
+    "role.farmer_producer": "Pours milk/sells birds/fish; receives statements (not invoices); unregistered; payments by DBT/bank.",
+    "role.cooperative_society": "DCS buys from members, sells to district union at union rate + margin (society commission ~₹0.5–1.5/L); issues member statements; union pays DCS fortnightly.",
+    "role.manufacturer": "Dairy plant/processor: buys raw milk, sells processed products with HSN-wise GST; meat/seafood processor billing frozen cartons.",
+    "role.distributor": "Dairy distributor/super-stockist: buys from dairy at dealer price, sells to booths/retailers; crate and leak ledger.",
+    "role.retailer": "Booth/parlour/meat shop/fish stall: MRP-based or per-kg sale, mostly B2C cash.",
+    "role.principal": "Poultry integrator owning birds; pays growing charges to grower (role.job_worker), sells live birds to traders.",
+    "role.job_worker": "Contract grower rearing integrator's flock for growing charges.",
+    "role.auctioneer": "Harbour/fish mandi auctioneer; issues auction slips and settlement patti; retains commission.",
+    "role.commission_agent": "Fish/egg/poultry arhatiya; may advance diesel/ration; commission %.",
+    "role.wholesaler": "Egg/broiler/fish wholesaler; bills retailers per 100/tray/kg with credit.",
+    "role.exporter": "Seafood/buffalo meat/egg powder exporters: LUT, export invoices, shipping bills, EIC certificates."
+  },
+  "state_variations": [
+    {
+      "state": "state.GJ",
+      "detail": "Amul model (GCMMF + 18 district unions, ~18,000 village dudh mandalis). Price per kg fat (buffalo & cow, separate) announced by district union (e.g. Banas, Sabar, Amul-Anand); 10-day payments; year-end 'bhav fer' price difference; cattle feed 'Amul Dan'/'Banas Dan' recovered from bill. Veraval/Porbandar fishing harbours, Gujarati 'machhi'.",
+      "terms": [
+        "dudh mandali",
+        "bhav fer",
+        "dan",
+        "fat no bhav",
+        "sabhasad"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "KMF (Nandini) with 16 district unions; two-axis fat/SNF pricing; state milk incentive (₹ per litre DBT to farmers supplying DCS — amount revised periodically, verify); Nandini booths and parlours; Mangaluru/Malpe fish harbours; Karnataka cattle slaughter law 2020.",
+      "terms": [
+        "haalu utpadakara sahakara sangha",
+        "protsaha dhana",
+        "Nandini",
+        "haalu"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Aavin (TNCMPF) and district unions; procurement price fixed by state per litre for cow/buffalo at reference fat/SNF with chart; private dairies (Hatsun/Arokya). Namakkal: layer egg hub, NECC Namakkal rate drives South India egg prices; Palladam/Coimbatore: broiler integration (Suguna, Shanthi). Kasimedu/Thoothukudi harbours, 'yelam'.",
+      "terms": [
+        "paal kootturavu sangam",
+        "Aavin",
+        "muttai",
+        "yelam",
+        "valarppu kooli"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Milma (KCMMF) with three regional unions (TRCMPU, ERCMPU, MRCMPU); farmers contribute to Kerala Dairy Farmers Welfare Fund (kshemanidhi) — deducted on bill (verify rate). Fish auctions at harbours (Neendakara, Munambam, Kochi) via 'tharakan' commission agents; Kerala fish auction & quality management law regulates auction fee (verify %). Beef widely sold per kg; chicken largely from TN.",
+      "terms": [
+        "Milma",
+        "kshemanidhi",
+        "tharakan",
+        "lelam",
+        "irachi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Verka (Milkfed Punjab); price per kg fat for buffalo/cow; large private dairies; Ludhiana layer belt; Punjab dairy farmers sell to 'dodhi' (milk vendors on bikes) who sell to halwais.",
+      "terms": [
+        "Verka",
+        "dodhi",
+        "majh",
+        "gaan"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Vita (HDDCF); Barwala (Panchkula) egg hub with NECC Barwala rate; Murrah buffalo milk premium.",
+      "terms": [
+        "Vita",
+        "Barwala rate"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Saras (RCDF); Mukhyamantri Dugdh Utpadak Sambal Yojana incentive per litre to coop suppliers (amount verify); camel and goat milk niche; mandi fee on livestock fairs (pashu mela) — verify.",
+      "terms": [
+        "Saras",
+        "sambal yojana",
+        "pashu aahar"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Mahanand (state), Gokul (Kolhapur), Warana, Rajarambapu, Chitale and many private dairies; state notifies minimum cow milk procurement price at 3.5% fat / 8.5% SNF with per-litre subsidy to coop-supplying farmers at times (verify current scheme); 10-day payments ('dahavada'). Sassoon Dock, Ratnagiri fish auctions (Koli community). Bull/bullock slaughter banned (2015 amendment).",
+      "terms": [
+        "dudh sanstha",
+        "dar patrak",
+        "3.5/8.5",
+        "dahavada",
+        "kolambi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Parag (PCDF) plus large private and unorganised 'dudhiya' trade; largest buffalo meat export cluster (Aligarh, Unnao, Rampur) — APEDA-registered abattoirs; strict action on unlicensed slaughterhouses since 2017.",
+      "terms": [
+        "dudhiya",
+        "Parag",
+        "bade ka gosht",
+        "buffalo meat"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Sanchi (MPCDF), kg-fat based pricing in several unions; Indore/Bhopal unions.",
+      "terms": [
+        "Sanchi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Sudha (COMFED) model — strong village coop network; fortnightly payments; fish largely from AP; no APMC since 2006 so no mandi fee on fish/egg.",
+      "terms": [
+        "Sudha",
+        "COMFED",
+        "machhli"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Vijaya (APDDCF), Sangam, Visakha; Amul via state partnership; private Heritage, Dodla; aquaculture shrimp (Bhimavaram, Nellore) sold by count to processors; Visakhapatnam harbour.",
+      "terms": [
+        "Vijaya",
+        "Sangam",
+        "palu",
+        "royyalu",
+        "count"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Vijaya Telangana (TSDDCF), Karimnagar dairy, Mulkanoor women's dairy; Hyderabad broiler hub (daily 'paper rate' / live rate by traders' association) — chicken shops show live/skin/skinless boards.",
+      "terms": [
+        "Vijaya",
+        "live rate",
+        "skinless",
+        "kodi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Banglar Dairy / district unions, Mother Dairy Calcutta; Howrah wholesale fish market and Kolkata 'machh arat' with aratdars on commission; ilish season pricing per kg by size; broiler integrators (Arambagh).",
+      "terms": [
+        "machh arat",
+        "aratdar",
+        "dadon",
+        "ilish",
+        "murgir mangsho"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Omfed; Paradip/Balasore fishing; chilika prawn.",
+      "terms": [
+        "Omfed",
+        "machha"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Mother Dairy booths and token (bulk vending) milk; agent margin per litre; Ghazipur slaughterhouse and fish/poultry market (municipal fees).",
+      "terms": [
+        "token milk",
+        "booth",
+        "Ghazipur mandi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HP",
+      "detail": "HP Milkfed; hill DCS with low volumes; fat-based pricing.",
+      "terms": [
+        "Milkfed"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Aanchal (UCDF); hill collection with transport subsidy.",
+      "terms": [
+        "Aanchal"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Purabi (WAMUL); fish heavily imported from AP; Guwahati fish markets on commission.",
+      "terms": [
+        "Purabi",
+        "maas"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Medha (JMF).",
+      "terms": [
+        "Medha"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Devbhog (CGCDF).",
+      "terms": [
+        "Devbhog"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "JKMPCL (Snowcap) and private; mutton/wazwan demand; sheep/goat trade per animal.",
+      "terms": [
+        "Snowcap",
+        "wazwan"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Goa Dairy; Malim/Cutbona jetty fish auctions; beef supply from Karnataka.",
+      "terms": [
+        "Goa Dairy"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Sikkim Milk Union; organic state.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Gomati union; fish imported from AP/Bangladesh.",
+      "terms": [],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "dudh mandali",
+      "lang": "gu_latn",
+      "means": "vert.dairy_poultry_fisheries_meat.milk_collection_coop"
+    },
+    {
+      "term": "sankalan kendra",
+      "lang": "hi_latn",
+      "means": "vert.dairy_poultry_fisheries_meat.milk_collection_coop"
+    },
+    {
+      "term": "bhav fer",
+      "lang": "gu_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.price_difference_bonus"
+    },
+    {
+      "term": "dan",
+      "lang": "gu_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.cattle_feed_recovery"
+    },
+    {
+      "term": "pashu aahar",
+      "lang": "hi_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.cattle_feed_recovery"
+    },
+    {
+      "term": "pend",
+      "lang": "mr_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.cattle_feed_recovery"
+    },
+    {
+      "term": "phat",
+      "lang": "hi_latn",
+      "means": "fld.dairy_poultry_fisheries_meat.fat_pct"
+    },
+    {
+      "term": "kozhuppu",
+      "lang": "ta_latn",
+      "means": "fld.dairy_poultry_fisheries_meat.fat_pct"
+    },
+    {
+      "term": "degree",
+      "lang": "hi_latn",
+      "means": "fld.dairy_poultry_fisheries_meat.clr"
+    },
+    {
+      "term": "naga",
+      "lang": "hi_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.doodhwala_naga_adjustment"
+    },
+    {
+      "term": "upad",
+      "lang": "gu_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.advance_recovery"
+    },
+    {
+      "term": "hafto",
+      "lang": "gu_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.loan_emi_recovery"
+    },
+    {
+      "term": "kshemanidhi",
+      "lang": "ml_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.society_fund_deduction"
+    },
+    {
+      "term": "tharakan",
+      "lang": "ml_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.auction_commission"
+    },
+    {
+      "term": "lelam",
+      "lang": "ml_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.fish_lot_value"
+    },
+    {
+      "term": "yelam",
+      "lang": "ta_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.fish_lot_value"
+    },
+    {
+      "term": "aratdar",
+      "lang": "bn_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.auction_commission"
+    },
+    {
+      "term": "dadon",
+      "lang": "bn_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.diesel_ration_advance"
+    },
+    {
+      "term": "pangu",
+      "lang": "ml_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.crew_share"
+    },
+    {
+      "term": "GC",
+      "lang": "en",
+      "means": "chg.dairy_poultry_fisheries_meat.growing_charge"
+    },
+    {
+      "term": "valarppu kooli",
+      "lang": "ta_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.growing_charge"
+    },
+    {
+      "term": "zinda murga",
+      "lang": "hi_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.live_bird_value"
+    },
+    {
+      "term": "bade ka",
+      "lang": "hi_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.meat_value"
+    },
+    {
+      "term": "kaleji",
+      "lang": "hi_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.meat_value"
+    },
+    {
+      "term": "katai",
+      "lang": "hi_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.dressing_cutting_charge"
+    },
+    {
+      "term": "kamela",
+      "lang": "hi_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.slaughter_fee"
+    },
+    {
+      "term": "muttai",
+      "lang": "ta_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.egg_value"
+    },
+    {
+      "term": "dim",
+      "lang": "bn_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.egg_value"
+    },
+    {
+      "term": "barf",
+      "lang": "hi_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.ice_charges"
+    },
+    {
+      "term": "chhash",
+      "lang": "gu_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.dairy_product_value"
+    },
+    {
+      "term": "majjige",
+      "lang": "kn_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.dairy_product_value"
+    },
+    {
+      "term": "tup",
+      "lang": "mr_latn",
+      "means": "chg.dairy_poultry_fisheries_meat.dairy_product_value"
+    },
+    {
+      "term": "dodhi",
+      "lang": "pa_latn",
+      "means": "vert.dairy_poultry_fisheries_meat.milk_retail_booth_doodhwala"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "fat% + SNF% columns",
+      "kg fat",
+      "CLR",
+      "member code + shift M/E",
+      "milk bill / payment statement",
+      "growing charges + FCR",
+      "NECC rate",
+      "live wt + crate tare + birds",
+      "auction lot + commission + ice (fish)",
+      "skinless/with skin rate",
+      "cattle feed (dan) deduction"
+    ],
+    "medium": [
+      "litres",
+      "per 100 eggs",
+      "tray",
+      "mortality",
+      "harbour",
+      "slaughter fee",
+      "paneer/ghee/curd lines with HSN 0401–0406"
+    ],
+    "weak": [
+      "kg",
+      "rate",
+      "milk"
+    ],
+    "hsn_prefixes": [
+      "0401",
+      "0402",
+      "0403",
+      "0404",
+      "0405",
+      "0406",
+      "0407",
+      "0408",
+      "0102",
+      "0103",
+      "0104",
+      "0105",
+      "0201",
+      "0202",
+      "0203",
+      "0204",
+      "0207",
+      "0210",
+      "0301",
+      "0302",
+      "0303",
+      "0304",
+      "0305",
+      "0306",
+      "0307",
+      "1601",
+      "1602",
+      "1604",
+      "1605",
+      "2105",
+      "2309",
+      "9986"
+    ],
+    "units": [
+      "unit.litre",
+      "unit.kilogram",
+      "unit.piece",
+      "unit.dozen",
+      "unit.box",
+      "unit.bag",
+      "unit.can",
+      "unit.metric_ton",
+      "unit.quintal"
+    ],
+    "negative": [
+      "quintal of wheat",
+      "arhat on paddy",
+      "biryani",
+      "butter chicken (restaurant menu)",
+      "KOT",
+      "table no",
+      "covers",
+      "room no"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.two_axis_rate",
+      "check": "rate_per_kg_milk = fat_pct/100 × rate_per_kg_fat + snf_pct/100 × rate_per_kg_snf (±₹0.02); per litre = per kg × 1.03 if chart is in litres (state the factor)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.chart_rate",
+      "check": "chart rate = base + round((fat − ref_fat)/0.1) × fat_step + round((snf − ref_snf)/0.1) × snf_step (±₹0.01)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.kg_fat",
+      "check": "kg_fat = milk_kg × fat_pct/100 (±0.001 kg); kg_snf likewise",
+      "severity": "error"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.shift_amount",
+      "check": "shift amount = qty × rate (±₹0.01)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.snf_from_clr",
+      "check": "if CLR given: |snf − (CLR/4 + 0.21×fat + 0.36)| ≤ 0.15 (formula varies by dairy; verify)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.fat_range",
+      "check": "cow fat 2.5–7.0, buffalo fat 4.5–12.0, SNF 6.5–10.5; outside → likely data error",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.net_payable",
+      "check": "net payable = gross milk value + incentives − Σ deductions (±₹1 for round-off)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.net_live_wt",
+      "check": "net live weight = gross − crates × crate_tare (±0.1 kg per crate); avg bird wt 1.2–3.5 kg",
+      "severity": "error"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.fcr",
+      "check": "FCR = feed_kg / live_kg (±0.005); 1.3 ≤ FCR ≤ 2.2",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.mortality",
+      "check": "mortality% = (placed − lifted)/placed × 100 (±0.05)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.egg_tray",
+      "check": "eggs = trays × 30 (or stated tray size); amount = eggs/100 × rate_per_100",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.exempt_no_gst",
+      "check": "No GST on lines with HSN 0401 (fresh/UHT milk), 0407 eggs, 0105 live poultry, 0302 fresh fish, fresh meat 0201–0208, loose curd/paneer, 2309 feed; flag if GST charged",
+      "severity": "error"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.ghee_rate",
+      "check": "Ghee/butter/cheese invoices dated ≥ 22 Sep 2025 at 5%; 12% indicates pre-GST-2.0 invoice",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.dairy_poultry_fisheries_meat.commission_pct",
+      "check": "auction commission 2–12% of gross lot value; patti net = gross − Σ deductions",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Village dudh mandali 10-day buffalo milk bill (kg-fat pricing), Anand district",
+      "scale": "scale.micro",
+      "state": "state.GJ",
+      "header": {
+        "society": "Shri XYZ Dudh Utpadak Sahakari Mandali Ltd",
+        "member_code": "0147",
+        "milk_type": "buffalo",
+        "period": "2026-11-01 to 2026-11-10",
+        "rate_basis": "₹830 per kg fat (buffalo), rate per kg milk = fat%/100 × 830"
+      },
+      "lines": [
+        {
+          "date": "2026-11-01",
+          "shift": "M",
+          "milk_qty_kg": 6.2,
+          "fat_pct": 6.9,
+          "kg_fat": 0.428,
+          "rate_per_kg": 57.27,
+          "amount": 355.07
+        },
+        {
+          "date": "2026-11-01",
+          "shift": "E",
+          "milk_qty_kg": 5.8,
+          "fat_pct": 7.2,
+          "kg_fat": 0.418,
+          "rate_per_kg": 59.76,
+          "amount": 346.61
+        },
+        {
+          "date": "2026-11-02",
+          "shift": "M",
+          "milk_qty_kg": 6.4,
+          "fat_pct": 6.8,
+          "kg_fat": 0.435,
+          "rate_per_kg": 56.44,
+          "amount": 361.22
+        },
+        {
+          "date": "2026-11-02",
+          "shift": "E",
+          "milk_qty_kg": 6.0,
+          "fat_pct": 7.1,
+          "kg_fat": 0.426,
+          "rate_per_kg": 58.93,
+          "amount": 353.58
+        },
+        {
+          "date": "2026-11-03",
+          "shift": "M",
+          "milk_qty_kg": 6.3,
+          "fat_pct": 7.0,
+          "kg_fat": 0.441,
+          "rate_per_kg": 58.1,
+          "amount": 366.03
+        },
+        {
+          "date": "2026-11-03",
+          "shift": "E",
+          "milk_qty_kg": 5.9,
+          "fat_pct": 7.3,
+          "kg_fat": 0.431,
+          "rate_per_kg": 60.59,
+          "amount": 357.48
+        },
+        {
+          "date": "2026-11-04",
+          "shift": "M",
+          "milk_qty_kg": 6.1,
+          "fat_pct": 6.7,
+          "kg_fat": 0.409,
+          "rate_per_kg": 55.61,
+          "amount": 339.22
+        },
+        {
+          "date": "2026-11-04",
+          "shift": "E",
+          "milk_qty_kg": 6.0,
+          "fat_pct": 7.0,
+          "kg_fat": 0.42,
+          "rate_per_kg": 58.1,
+          "amount": 348.6
+        },
+        {
+          "date": "2026-11-05",
+          "shift": "M",
+          "milk_qty_kg": 6.5,
+          "fat_pct": 6.9,
+          "kg_fat": 0.449,
+          "rate_per_kg": 57.27,
+          "amount": 372.26
+        },
+        {
+          "date": "2026-11-05",
+          "shift": "E",
+          "milk_qty_kg": 6.2,
+          "fat_pct": 7.2,
+          "kg_fat": 0.446,
+          "rate_per_kg": 59.76,
+          "amount": 370.51
+        },
+        {
+          "date": "2026-11-06",
+          "shift": "M",
+          "milk_qty_kg": 5.7,
+          "fat_pct": 7.1,
+          "kg_fat": 0.405,
+          "rate_per_kg": 58.93,
+          "amount": 335.9
+        },
+        {
+          "date": "2026-11-06",
+          "shift": "E",
+          "milk_qty_kg": 6.1,
+          "fat_pct": 7.0,
+          "kg_fat": 0.427,
+          "rate_per_kg": 58.1,
+          "amount": 354.41
+        },
+        {
+          "date": "2026-11-07",
+          "shift": "M",
+          "milk_qty_kg": 6.3,
+          "fat_pct": 6.8,
+          "kg_fat": 0.428,
+          "rate_per_kg": 56.44,
+          "amount": 355.57
+        },
+        {
+          "date": "2026-11-07",
+          "shift": "E",
+          "milk_qty_kg": 5.8,
+          "fat_pct": 7.4,
+          "kg_fat": 0.429,
+          "rate_per_kg": 61.42,
+          "amount": 356.24
+        },
+        {
+          "date": "2026-11-08",
+          "shift": "M",
+          "milk_qty_kg": 6.2,
+          "fat_pct": 6.9,
+          "kg_fat": 0.428,
+          "rate_per_kg": 57.27,
+          "amount": 355.07
+        },
+        {
+          "date": "2026-11-08",
+          "shift": "E",
+          "milk_qty_kg": 6.0,
+          "fat_pct": 7.1,
+          "kg_fat": 0.426,
+          "rate_per_kg": 58.93,
+          "amount": 353.58
+        },
+        {
+          "date": "2026-11-09",
+          "shift": "M",
+          "milk_qty_kg": 6.4,
+          "fat_pct": 7.0,
+          "kg_fat": 0.448,
+          "rate_per_kg": 58.1,
+          "amount": 371.84
+        },
+        {
+          "date": "2026-11-09",
+          "shift": "E",
+          "milk_qty_kg": 5.9,
+          "fat_pct": 7.2,
+          "kg_fat": 0.425,
+          "rate_per_kg": 59.76,
+          "amount": 352.58
+        },
+        {
+          "date": "2026-11-10",
+          "shift": "M",
+          "milk_qty_kg": 6.1,
+          "fat_pct": 6.8,
+          "kg_fat": 0.415,
+          "rate_per_kg": 56.44,
+          "amount": 344.28
+        },
+        {
+          "date": "2026-11-10",
+          "shift": "E",
+          "milk_qty_kg": 6.0,
+          "fat_pct": 7.0,
+          "kg_fat": 0.42,
+          "rate_per_kg": 58.1,
+          "amount": 348.6
+        }
+      ],
+      "totals": {
+        "total_milk_kg": 121.9,
+        "total_kg_fat": 8.554,
+        "avg_fat_pct": 7.02,
+        "gross_milk_value": 7098.65,
+        "deductions": {
+          "cattle_feed_2_bags_x_1460": 2920.0,
+          "mineral_mixture_1kg": 120.0,
+          "ai_charge": 50.0,
+          "loan_emi": 1000.0,
+          "share_capital_0.10_per_kg": 12.19
+        },
+        "total_deductions": 4102.19,
+        "net_payable_exact": 2996.46,
+        "round_off": -0.46,
+        "net_paid_by_bank": 2996
+      },
+      "notes": "Per-shift rate rounded to paise then × qty. No GST anywhere (fresh milk exempt; recoveries are separate transactions). Union pays DCS; DCS pays members."
+    },
+    {
+      "title": "Private dairy collection centre, cow milk 3-day slip summary (two-axis chart), Ahilyanagar",
+      "scale": "scale.nano",
+      "state": "state.MH",
+      "header": {
+        "centre": "Collection centre of a private dairy",
+        "member_code": "M-2291",
+        "milk_type": "cow",
+        "chart": "base ₹35.00 at 3.5/8.5; ±₹0.30 per 0.1 fat; ±₹0.40 per 0.1 SNF (illustrative; verify actual dairy chart)"
+      },
+      "lines": [
+        {
+          "date": "2026-12-01",
+          "shift": "M",
+          "milk_qty_litre": 8.5,
+          "fat_pct": 3.8,
+          "snf_pct": 8.4,
+          "rate_per_litre": 35.5,
+          "amount": 301.75
+        },
+        {
+          "date": "2026-12-01",
+          "shift": "E",
+          "milk_qty_litre": 7.9,
+          "fat_pct": 3.6,
+          "snf_pct": 8.5,
+          "rate_per_litre": 35.3,
+          "amount": 278.87
+        },
+        {
+          "date": "2026-12-02",
+          "shift": "M",
+          "milk_qty_litre": 8.2,
+          "fat_pct": 3.9,
+          "snf_pct": 8.6,
+          "rate_per_litre": 36.6,
+          "amount": 300.12
+        },
+        {
+          "date": "2026-12-02",
+          "shift": "E",
+          "milk_qty_litre": 8.0,
+          "fat_pct": 3.5,
+          "snf_pct": 8.3,
+          "rate_per_litre": 34.2,
+          "amount": 273.6
+        },
+        {
+          "date": "2026-12-03",
+          "shift": "M",
+          "milk_qty_litre": 8.6,
+          "fat_pct": 4.0,
+          "snf_pct": 8.5,
+          "rate_per_litre": 36.5,
+          "amount": 313.9
+        },
+        {
+          "date": "2026-12-03",
+          "shift": "E",
+          "milk_qty_litre": 7.8,
+          "fat_pct": 3.7,
+          "snf_pct": 8.4,
+          "rate_per_litre": 35.2,
+          "amount": 274.56
+        }
+      ],
+      "totals": {
+        "total_litres": 49.0,
+        "gross": 1742.8,
+        "transport_0.50_per_litre": 24.5,
+        "advance_recovered": 300.0,
+        "net_payable": 1418.3
+      },
+      "notes": "Rate = 35 + steps; e.g. 3.8/8.4 → 35 + 3×0.30 − 1×0.40 = 35.50. Payment in 10-day cycle; state subsidy (if any) paid separately by DBT."
+    },
+    {
+      "title": "Broiler integrator growing-charge (GC) settlement, Palladam",
+      "scale": "scale.medium",
+      "state": "state.TN",
+      "header": {
+        "integrator": "Regional poultry integrator (principal)",
+        "grower": "Contract grower (job worker)",
+        "batch": "PLD-2611-073",
+        "placement": "2026-10-20",
+        "lifting": "2026-11-28 to 2026-11-30"
+      },
+      "lines": [
+        {
+          "item": "Chicks placed",
+          "qty": 5000
+        },
+        {
+          "item": "Birds lifted",
+          "qty": 4810
+        },
+        {
+          "item": "Live weight lifted (kg)",
+          "qty": 10582.0
+        },
+        {
+          "item": "Feed consumed (kg)",
+          "qty": 17460.0
+        },
+        {
+          "item": "FCR",
+          "value": 1.65
+        },
+        {
+          "item": "Mortality %",
+          "value": 3.8
+        },
+        {
+          "item": "Avg body weight (kg)",
+          "value": 2.2
+        },
+        {
+          "item": "Base GC ₹/kg",
+          "value": 7.0
+        },
+        {
+          "item": "FCR incentive ₹/kg (₹0.10 per 0.01 better than 1.70)",
+          "value": 0.5
+        },
+        {
+          "item": "Mortality incentive ₹/kg (mort < 5%)",
+          "value": 0.25
+        }
+      ],
+      "totals": {
+        "gc_rate_per_kg": 7.75,
+        "gross_growing_charges": 82010.5,
+        "tds_194C_1pct_individual": 820.11,
+        "litter_advance_recovered": 5000.0,
+        "net_payable": 76190.39
+      },
+      "notes": "Growing charges exempt from GST as rearing of animals (verify). TDS 194C (it_2025 sec 393 contractor entry — verify). Scheme rates illustrative."
+    },
+    {
+      "title": "Chicken centre counter slip (nano, no GST), Hyderabad",
+      "scale": "scale.nano",
+      "state": "state.TS",
+      "header": {
+        "doc": "kacha slip / no bill",
+        "board_rates": "Live ₹150, With skin ₹240, Skinless ₹280 per kg"
+      },
+      "lines": [
+        {
+          "item": "Chicken skinless curry cut",
+          "qty": 1.5,
+          "rate": 280.0,
+          "amount": 420.0
+        },
+        {
+          "item": "Chicken liver",
+          "qty": 0.25,
+          "rate": 200.0,
+          "amount": 50.0
+        },
+        {
+          "item": "Eggs (6 pcs)",
+          "qty": 6,
+          "rate": 7.0,
+          "amount": 42.0
+        }
+      ],
+      "totals": {
+        "total": 512.0,
+        "paid_upi": 512.0
+      },
+      "notes": "Unregistered (fresh chicken, eggs exempt). Customer's live bird dressed: weight drops ~30–35% live→skinless; shops price skinless higher to cover yield."
+    },
+    {
+      "title": "Fishing harbour auction settlement (patti) to boat owner, Kollam",
+      "scale": "scale.small",
+      "state": "state.KL",
+      "header": {
+        "harbour": "Neendakara",
+        "boat": "IND-KL-02-MM-XXXX",
+        "auctioneer": "Licensed auctioneer (tharakan)",
+        "date": "2026-12-12"
+      },
+      "lines": [
+        {
+          "species": "Mathi (oil sardine)",
+          "boxes": 40,
+          "rate_per_box": 1600.0,
+          "amount": 64000.0
+        },
+        {
+          "species": "Ayala (mackerel)",
+          "boxes": 18,
+          "rate_per_box": 3200.0,
+          "amount": 57600.0
+        },
+        {
+          "species": "Chemmeen (prawn) small",
+          "boxes": 6,
+          "rate_per_box": 7800.0,
+          "amount": 46800.0
+        }
+      ],
+      "totals": {
+        "gross_auction_value": 168400.0,
+        "auction_commission_5pct": 8420.0,
+        "ice_30_blocks_x_90": 2700.0,
+        "harbour_fee": 500.0,
+        "loading_64_boxes_x_15": 960.0,
+        "diesel_ration_advance": 18000.0,
+        "net_to_boat_owner": 137820.0
+      },
+      "notes": "Fish exempt. Commission % illustrative — Kerala law caps auctioneer fee (verify). Owner–crew share computed on net after common expenses."
+    },
+    {
+      "title": "Dairy distributor invoice-cum-bill of supply to restaurant (mixed 0%/5%), Bengaluru",
+      "scale": "scale.small",
+      "state": "state.KA",
+      "header": {
+        "seller": "Authorised dairy distributor (regular GSTIN 29…)",
+        "buyer": "Restaurant (GSTIN 29…)",
+        "doc": "doc.tax_invoice with exempt lines",
+        "place_of_supply": "Karnataka (29)"
+      },
+      "lines": [
+        {
+          "item": "Toned milk 1 L pouch",
+          "hsn": "0401",
+          "qty": 120,
+          "rate": 44.0,
+          "value": 5280.0,
+          "gst_pct": 0,
+          "cgst": 0.0,
+          "sgst": 0.0
+        },
+        {
+          "item": "Pre-packaged paneer 1 kg",
+          "hsn": "0406",
+          "qty": 10,
+          "rate": 380.0,
+          "value": 3800.0,
+          "gst_pct": 0,
+          "cgst": 0.0,
+          "sgst": 0.0
+        },
+        {
+          "item": "Ghee 1 L pouch",
+          "hsn": "0405",
+          "qty": 12,
+          "rate": 560.0,
+          "value": 6720.0,
+          "gst_pct": 5,
+          "cgst": 168.0,
+          "sgst": 168.0
+        },
+        {
+          "item": "Butter 500 g",
+          "hsn": "0405",
+          "qty": 8,
+          "rate": 265.0,
+          "value": 2120.0,
+          "gst_pct": 5,
+          "cgst": 53.0,
+          "sgst": 53.0
+        },
+        {
+          "item": "Curd 1 kg pouch (pre-packaged)",
+          "hsn": "0403",
+          "qty": 30,
+          "rate": 52.0,
+          "value": 1560.0,
+          "gst_pct": 5,
+          "cgst": 39.0,
+          "sgst": 39.0
+        }
+      ],
+      "totals": {
+        "exempt_value": 9080.0,
+        "taxable_value_5pct": 10400.0,
+        "cgst_2_5": 260.0,
+        "sgst_2_5": 260.0,
+        "invoice_total_exact": 20000.0,
+        "round_off": 0.0,
+        "invoice_total": 20000
+      },
+      "notes": "Milk and pre-packaged paneer 0%; ghee/butter 5%; pre-packaged curd 5% assumed (verify). Crate deposit tracked separately. Restaurant gets no ITC (5% restaurant scheme)."
+    }
+  ],
+  "edge_cases": [
+    "Same fat/SNF can price differently by milk type: cow chart vs buffalo chart; mixed milk billed on cow chart at many societies.",
+    "Litre vs kg: societies measuring by volume but paying per kg-fat convert with 1.03 (or 1.032); mismatched factor produces ~0.3% errors — detect the factor.",
+    "SNF printed but computed from CLR with different formulas (ISI, Richmond, dairy-specific constants); validation must allow ±0.15.",
+    "Negative net milk bill when cattle-feed recovery exceeds milk value — carried forward as 'baki'; statement shows previous balance.",
+    "State incentive shown on statement but paid by government directly — do not add twice to net payable.",
+    "Pre-packaged paneer became 0% only from 22 Sep 2025; older invoices at 5% are correct for their date.",
+    "Curd/lassi: loose exempt, pre-packaged labelled 5% (verify GST 2.0); a 'dahi' line taxed at 5% may be correct.",
+    "Integrator–grower contract: if structured as sale of chicks/feed to grower and buy-back of birds (not rearing service), the transaction is goods (exempt) both ways; TDS position differs.",
+    "Fish auctions: commission sometimes deducted from buyer side (buyer pays bid + commission) rather than from boat owner — detect which party bears it.",
+    "Meat shops: 'live rate' vs 'dressed rate' on same slip; customer's live bird weighed then dressed — amount uses live weight × live rate + cutting charge.",
+    "Frozen chicken in branded pouch (5%) vs fresh chilled tray (exempt) from same company — HSN 0207 with different GST.",
+    "Ice cream sold by dairy (5% goods) vs parlour serving sundaes (restaurant service 5% no ITC) — same rate, different ITC rules.",
+    "Egg trader invoices per 100 but retail per tray of 30 or dozen; rate conversion needed.",
+    "Monsoon fishing ban (61 days) — no landings; aquaculture and imports fill gap; patti absent."
+  ],
+  "related_verticals": [
+    "vert.agri_mandi_apmc",
+    "vert.agri_inputs",
+    "vert.agro_processing",
+    "vert.food_beverage_restaurants",
+    "vert.warehousing_cold_storage_3pl",
+    "vert.fmcg_distribution",
+    "vert.kirana_general_retail",
+    "vert.import_export_trade",
+    "vert.road_transport_gta"
+  ],
+  "sources_to_verify": [
+    "CBIC rate notifications under GST 2.0 (22 Sep 2025) for UHT milk, paneer, curd/lassi, condensed milk, flavoured milk, ice cream, prepared meat/fish",
+    "Exemption notification entries for rearing of animals, veterinary services, commission agents for agricultural produce, slaughtering",
+    "FSSAI direction on printing licence number on invoices (2021)",
+    "FSS (Food Products Standards) Regulations — milk fat/SNF state table",
+    "State milk incentive schemes (Karnataka, Rajasthan, Maharashtra, Tamil Nadu) — current ₹/litre",
+    "Kerala fish auction & quality management law — auctioneer fee cap",
+    "NDDB two-axis pricing guidance; dairy-specific SNF formula",
+    "Income-tax Act 2025 sec 393 table entries for 194C/194Q equivalents"
+  ]
+}

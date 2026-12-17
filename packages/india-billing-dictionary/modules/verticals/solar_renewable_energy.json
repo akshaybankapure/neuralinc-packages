@@ -1,0 +1,4671 @@
+{
+  "id": "vert.solar_renewable_energy",
+  "name": "Solar and renewable energy",
+  "sector": "mixed",
+  "summary": "Rooftop solar (residential PM Surya Ghar, C&I capex), off-grid kits sold by village electricians, solar pumps (PM-KUSUM), water heaters, utility-scale solar/wind EPC, O&M, and energy sale (RESCO/open-access PPA per kWh). Key billing quirks: per-Wp pricing, GST 2.0 5% on solar devices, 70:30 goods/services deeming for EPC (effective 8.9%), subsidies credited to consumer (memo only), DISCOM fees as pure-agent reimbursements, exempt electricity with non-GST surcharges.",
+  "subsegments": [
+    {
+      "id": "vert.solar_renewable_energy.rooftop_residential",
+      "name": "Residential rooftop (PM Surya Ghar)",
+      "notes": "1-10 kW on-grid net-metered systems by empanelled vendors.",
+      "billing_specifics": [
+        "turnkey ₹/Wp or per-kW price incl. 5-year CMC",
+        "single invoice with 70:30 deemed split",
+        "DCR ALMM modules mandatory for subsidy",
+        "subsidy shown as memo; credited to consumer",
+        "DISCOM application/meter fees separately"
+      ]
+    },
+    {
+      "id": "vert.solar_renewable_energy.rooftop_ci_capex",
+      "name": "Commercial & industrial rooftop (capex)",
+      "notes": "10 kW-5 MW for factories, hospitals, institutions.",
+      "billing_specifics": [
+        "milestone billing (advance/delivery/installation/commissioning)",
+        "split supply & installation contracts or single EPC (70:30)",
+        "e-way bills per consignment",
+        "PR/generation guarantees",
+        "TDS 194C/194Q by buyer",
+        "accelerated depreciation interest for owner"
+      ]
+    },
+    {
+      "id": "vert.solar_renewable_energy.resco_ppa",
+      "name": "RESCO / OPEX rooftop and open-access PPA",
+      "notes": "Developer owns plant and sells kWh.",
+      "billing_specifics": [
+        "monthly kWh x ₹/kWh bill of supply (exempt)",
+        "escalation per year",
+        "deemed generation",
+        "late payment surcharge, prompt payment rebate",
+        "DISCOM OA charges on consumer's bill"
+      ]
+    },
+    {
+      "id": "vert.solar_renewable_energy.utility_scale_ipp",
+      "name": "Utility-scale IPPs (SECI/NTPC/state auctions)",
+      "notes": "MW-scale solar, wind, hybrid, FDRE, BESS.",
+      "billing_specifics": [
+        "energy invoices to SECI/DISCOMs at auction tariff",
+        "EPC split into supply (goods), services, civil",
+        "LDs for delay, CUF shortfall penalties",
+        "ISTS waiver, DSM charges, REC/GTAM"
+      ]
+    },
+    {
+      "id": "vert.solar_renewable_energy.offgrid_retail",
+      "name": "Off-grid kits & component retail",
+      "notes": "Village/town electricians and dealers selling panels, PCUs, batteries, lights.",
+      "billing_specifics": [
+        "per-panel or per-item pricing",
+        "kacha estimates",
+        "battery exchange",
+        "mixed GST rates (5% panels, 18% batteries/wires) when registered"
+      ]
+    },
+    {
+      "id": "vert.solar_renewable_energy.solar_pumps_kusum",
+      "name": "Solar pumps and PM-KUSUM",
+      "notes": "Standalone pumps (component B), feeder solarisation/farmer plants (A, C).",
+      "billing_specifics": [
+        "invoice to state agency with farmer share receipt",
+        "pump by HP",
+        "5% GST on solar pump systems (verify)"
+      ]
+    },
+    {
+      "id": "vert.solar_renewable_energy.solar_thermal",
+      "name": "Solar water heaters",
+      "notes": "ETC/FPC by LPD.",
+      "billing_specifics": [
+        "per unit incl. installation",
+        "5% (verify)"
+      ]
+    },
+    {
+      "id": "vert.solar_renewable_energy.wind",
+      "name": "Wind energy (WTG OEM, EPC, O&M)",
+      "notes": "2-3 MW turbines; Tamil Nadu, Gujarat, Karnataka, Maharashtra, Rajasthan.",
+      "billing_specifics": [
+        "supply/erection/civil split contracts",
+        "per MW pricing",
+        "O&M per MW per year with availability guarantee",
+        "land lease per acre"
+      ]
+    },
+    {
+      "id": "vert.solar_renewable_energy.om_services",
+      "name": "O&M service providers",
+      "notes": "Preventive/corrective maintenance, cleaning, monitoring.",
+      "billing_specifics": [
+        "per kWp/MW per year, billed monthly/quarterly at 18%",
+        "PR shortfall credit notes"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.manufacturer",
+    "role.importer",
+    "role.distributor",
+    "role.dealer",
+    "role.retailer",
+    "role.contractor",
+    "role.sub_contractor",
+    "role.service_provider",
+    "role.landlord",
+    "role.pure_agent",
+    "role.govt_supplier"
+  ],
+  "typical_channels": [
+    "chan.dealer_network",
+    "chan.b2b_credit",
+    "chan.b2c_retail",
+    "chan.b2g_tender",
+    "chan.gem_portal",
+    "chan.walk_in_counter",
+    "chan.marketplace"
+  ],
+  "hsn_sac": [
+    {
+      "code": "854143",
+      "description": "Photovoltaic cells assembled in modules / panels",
+      "gst_rate_pct": 5,
+      "notes": "12% → 5% from 22 Sep 2025.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "854142",
+      "description": "Photovoltaic cells not assembled in modules",
+      "gst_rate_pct": 5,
+      "notes": "5% (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "850440",
+      "description": "Static converters — solar inverters / PCU",
+      "gst_rate_pct": 5,
+      "notes": "5% when solar power based device / part of SPGS; general inverters/UPS 18% (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "8541",
+      "description": "Solar power generating system (SPGS) under EPC — 70% deemed goods portion",
+      "gst_rate_pct": 5,
+      "notes": "70:30 deeming; effective 8.9% with 30% services at 18% — verify post GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "9954",
+      "description": "SPGS EPC — 30% deemed services portion / standalone installation",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8507",
+      "description": "Batteries — lithium-ion / lead-acid",
+      "gst_rate_pct": 18,
+      "notes": "Lead-acid 28% → 18% from 22 Sep 2025.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7308",
+      "description": "Mounting structures (steel) standalone",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8544",
+      "description": "Cables and wires",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8536",
+      "description": "Switchgear, MCB, SPD, connectors",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9028",
+      "description": "Electricity meters (net/generation)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8413",
+      "description": "Solar water pumps",
+      "gst_rate_pct": 5,
+      "notes": "As solar power based device (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "8419",
+      "description": "Solar water heaters and systems",
+      "gst_rate_pct": 5,
+      "notes": "12% → 5% (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "850231",
+      "description": "Wind operated electricity generators and parts",
+      "gst_rate_pct": 5,
+      "notes": "Renewable energy devices 12% → 5% (verify).",
+      "confidence": "verify"
+    },
+    {
+      "code": "2716",
+      "description": "Electrical energy",
+      "gst_rate_pct": 0,
+      "notes": "Exempt.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9987",
+      "description": "O&M, repair and maintenance services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9983",
+      "description": "Design / engineering / liaisoning",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9972",
+      "description": "Land lease for RE plant (non-agricultural use)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.per_piece",
+    "bm.milestone",
+    "bm.contract_rate",
+    "bm.metered_usage",
+    "bm.tariff_slab",
+    "bm.subscription",
+    "bm.time_based",
+    "bm.lease_rental"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.solar_renewable_energy.discom_consumer_no",
+      "name": "DISCOM consumer / account number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "consumer no",
+          "CA no",
+          "account no",
+          "service connection no",
+          "K no",
+          "BP no"
+        ],
+        "hi_latn": [
+          "upbhokta sankhya",
+          "K number"
+        ],
+        "ta_latn": [
+          "service number",
+          "SC no"
+        ]
+      },
+      "examples": [
+        "170012345678",
+        "K-No 2104567891"
+      ]
+    },
+    {
+      "id": "fld.solar_renewable_energy.discom_name",
+      "name": "Distribution licensee",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DISCOM",
+          "MSEDCL",
+          "BESCOM",
+          "TANGEDCO/TNPDCL",
+          "PVVNL",
+          "DHBVN",
+          "JVVNL",
+          "BSES",
+          "Tata Power-DDL"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.sanctioned_load",
+      "name": "Sanctioned load / contract demand",
+      "type": "quantity",
+      "unit": "unit.kw",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sanctioned load",
+          "connected load",
+          "contract demand"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.scheme",
+      "name": "Scheme",
+      "type": "enum",
+      "enum": [
+        "pm_surya_ghar",
+        "pm_kusum_a",
+        "pm_kusum_b",
+        "pm_kusum_c",
+        "state_scheme",
+        "capex_private",
+        "resco_opex",
+        "open_access",
+        "captive",
+        "none"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "scheme",
+          "yojana"
+        ],
+        "hi_latn": [
+          "yojana"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.portal_application_no",
+      "name": "National portal application / registration number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "application no",
+          "PM Surya Ghar reg no",
+          "portal ID"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.vendor_empanelment_no",
+      "name": "Vendor empanelment / registration ID",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "empanelled vendor",
+          "vendor ID",
+          "registered vendor"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.system_capacity_kwp",
+      "name": "System capacity (kWp DC)",
+      "type": "quantity",
+      "unit": "unit.kw",
+      "required": true,
+      "aliases": {
+        "en": [
+          "capacity",
+          "kWp",
+          "plant size",
+          "system size"
+        ],
+        "hi_latn": [
+          "kshamata"
+        ]
+      },
+      "validation": "= Σ module_qty * wp_rating / 1000"
+    },
+    {
+      "id": "fld.solar_renewable_energy.ac_capacity_kw",
+      "name": "Inverter AC capacity (kW)",
+      "type": "quantity",
+      "unit": "unit.kw",
+      "required": false,
+      "aliases": {
+        "en": [
+          "AC capacity",
+          "inverter capacity"
+        ]
+      },
+      "validation": "DC/AC ratio typically 1.0–1.4"
+    },
+    {
+      "id": "fld.solar_renewable_energy.net_metering_agreement_no",
+      "name": "Net-metering agreement number / date",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "net metering agreement",
+          "connection agreement"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.commissioning_date",
+      "name": "Commissioning / synchronisation date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "COD",
+          "commissioning date",
+          "date of synchronisation"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.ppa_reference",
+      "name": "PPA / RESCO agreement reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PPA no",
+          "power purchase agreement",
+          "energy supply agreement"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.billing_period",
+      "name": "Energy billing period",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "billing month",
+          "period",
+          "JMR date"
+        ]
+      },
+      "examples": [
+        "01-11-2026 to 30-11-2026"
+      ]
+    },
+    {
+      "id": "fld.solar_renewable_energy.metering_type",
+      "name": "Metering arrangement",
+      "type": "enum",
+      "enum": [
+        "net_metering",
+        "gross_metering",
+        "net_billing",
+        "net_feed_in",
+        "group_net_metering",
+        "virtual_net_metering",
+        "behind_the_meter"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "metering",
+          "net metering",
+          "gross metering",
+          "VNM",
+          "GNM"
+        ]
+      }
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.solar_renewable_energy.item_category",
+      "name": "Item category",
+      "type": "enum",
+      "enum": [
+        "module",
+        "inverter",
+        "structure",
+        "bos",
+        "earthing",
+        "battery",
+        "installation",
+        "civil",
+        "meter",
+        "liaison",
+        "om",
+        "energy"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "category",
+          "item"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.module_make_model",
+      "name": "Module make / model",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "make",
+          "brand",
+          "model"
+        ]
+      },
+      "examples": [
+        "540 Wp mono PERC DCR",
+        "580 Wp TOPCon bifacial"
+      ]
+    },
+    {
+      "id": "fld.solar_renewable_energy.wp_rating",
+      "name": "Module rating (Wp)",
+      "type": "number",
+      "unit": "unit.unit_generic",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Wp",
+          "watt",
+          "watt peak",
+          "panel watt"
+        ],
+        "hi_latn": [
+          "watt"
+        ]
+      },
+      "validation": "300–720 Wp typical"
+    },
+    {
+      "id": "fld.solar_renewable_energy.module_qty",
+      "name": "Number of modules",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": true,
+      "aliases": {
+        "en": [
+          "nos",
+          "panels",
+          "qty"
+        ],
+        "hi_latn": [
+          "plate sankhya"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.total_wp",
+      "name": "Total watt-peak",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "total Wp",
+          "total watts"
+        ]
+      },
+      "validation": "= module_qty * wp_rating"
+    },
+    {
+      "id": "fld.solar_renewable_energy.rate_per_wp",
+      "name": "Rate per Wp",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "₹/Wp",
+          "per watt",
+          "rate/Wp"
+        ],
+        "hi_latn": [
+          "watt ka rate"
+        ]
+      },
+      "validation": "₹13–₹60/Wp depending on scope"
+    },
+    {
+      "id": "fld.solar_renewable_energy.module_technology",
+      "name": "Cell technology",
+      "type": "enum",
+      "enum": [
+        "mono_perc",
+        "topcon",
+        "hjt",
+        "polycrystalline",
+        "bifacial",
+        "thin_film"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "technology",
+          "cell type"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.dcr_flag",
+      "name": "Domestic content (DCR) module",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DCR",
+          "domestic cell",
+          "non-DCR"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.almm_listed",
+      "name": "ALMM listed model",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ALMM",
+          "approved list"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.inverter_rating_kw",
+      "name": "Inverter rating (kW/kVA)",
+      "type": "quantity",
+      "unit": "unit.kw",
+      "required": false,
+      "aliases": {
+        "en": [
+          "inverter kW",
+          "kVA",
+          "PCU rating"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.inverter_type",
+      "name": "Inverter type",
+      "type": "enum",
+      "enum": [
+        "on_grid_string",
+        "central",
+        "hybrid",
+        "off_grid_pcu",
+        "micro_inverter"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "on-grid",
+          "hybrid",
+          "off-grid",
+          "string"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.battery_spec",
+      "name": "Battery Ah / voltage / kWh",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Ah",
+          "battery capacity",
+          "kWh"
+        ]
+      },
+      "examples": [
+        "150 Ah 12 V tubular",
+        "5.12 kWh LiFePO4"
+      ]
+    },
+    {
+      "id": "fld.solar_renewable_energy.structure_type",
+      "name": "Structure type & height",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "structure",
+          "elevated",
+          "tin shed",
+          "RCC roof"
+        ]
+      },
+      "examples": [
+        "GI HDG elevated 6 ft",
+        "Aluminium short rail on tin shed"
+      ]
+    },
+    {
+      "id": "fld.solar_renewable_energy.structure_weight_kg",
+      "name": "Structure weight (kg)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "structure kg",
+          "steel weight"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.cable_length_m",
+      "name": "Cable length (m) & size (sq mm)",
+      "type": "quantity",
+      "unit": "unit.metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DC cable m",
+          "AC cable m",
+          "4 sq mm",
+          "6 sq mm"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.hsn_code",
+      "name": "HSN / SAC",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HSN",
+          "SAC"
+        ]
+      },
+      "examples": [
+        "854143",
+        "850440",
+        "7308",
+        "8507",
+        "9954",
+        "9987",
+        "2716"
+      ]
+    },
+    {
+      "id": "fld.solar_renewable_energy.goods_portion_pct",
+      "name": "Deemed goods portion %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "70%",
+          "goods share"
+        ]
+      },
+      "validation": "70 for SPGS EPC (verify)"
+    },
+    {
+      "id": "fld.solar_renewable_energy.service_portion_pct",
+      "name": "Deemed service portion %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "30%",
+          "service share"
+        ]
+      },
+      "validation": "30 for SPGS EPC (verify)"
+    },
+    {
+      "id": "fld.solar_renewable_energy.gross_consideration",
+      "name": "Gross EPC consideration (pre-tax)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "contract value",
+          "system price",
+          "project cost"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.kwh_billed",
+      "name": "Energy billed (kWh)",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "units",
+          "kWh",
+          "energy supplied",
+          "JMR units"
+        ],
+        "hi_latn": [
+          "unit"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.tariff_per_kwh",
+      "name": "Tariff (₹/kWh)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tariff",
+          "rate per unit",
+          "₹/kWh"
+        ],
+        "hi_latn": [
+          "unit ka rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.meter_reading_import",
+      "name": "Import reading (kWh)",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "import",
+          "kWh imp"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.meter_reading_export",
+      "name": "Export reading (kWh)",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "export",
+          "kWh exp"
+        ]
+      }
+    },
+    {
+      "id": "fld.solar_renewable_energy.cuf_pct",
+      "name": "CUF / performance ratio",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CUF",
+          "PR",
+          "capacity utilisation factor"
+        ]
+      },
+      "validation": "rooftop CUF 14–20% India"
+    },
+    {
+      "id": "fld.solar_renewable_energy.degradation_pct",
+      "name": "Annual degradation guarantee",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "degradation",
+          "performance warranty"
+        ]
+      },
+      "examples": [
+        "first year 2%, then 0.55%/yr"
+      ]
+    },
+    {
+      "id": "fld.solar_renewable_energy.warranty_years",
+      "name": "Product / performance warranty (years)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "warranty",
+          "guarantee"
+        ],
+        "hi_latn": [
+          "warranty",
+          "guarantee"
+        ]
+      },
+      "examples": [
+        "12 product / 25-30 performance"
+      ]
+    },
+    {
+      "id": "fld.solar_renewable_energy.om_period",
+      "name": "O&M / AMC period",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "AMC period",
+          "O&M term"
+        ]
+      },
+      "examples": [
+        "5 years CMC (PM Surya Ghar vendor obligation)"
+      ]
+    },
+    {
+      "id": "fld.solar_renewable_energy.capacity_mw",
+      "name": "Plant capacity (MW)",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MW",
+          "MWp",
+          "MWac"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.solar_renewable_energy.module_supply",
+      "name": "Solar PV modules (per Wp)",
+      "kind": "base_value",
+      "description": "PV modules priced per watt-peak: qty x module Wp x ₹/Wp, or per panel. Mono PERC / TOPCon / bifacial; DCR (domestic cell) vs non-DCR; ALMM-listed makes.",
+      "aliases": {
+        "en": [
+          "solar panel",
+          "PV module",
+          "solar module",
+          "per Wp",
+          "per watt",
+          "DCR module",
+          "non-DCR",
+          "mono PERC",
+          "TOPCon",
+          "bifacial"
+        ],
+        "hi": [
+          "सोलर पैनल",
+          "सौर पैनल"
+        ],
+        "hi_latn": [
+          "solar panel",
+          "plate",
+          "solar plate",
+          "patti"
+        ],
+        "mr_latn": [
+          "solar panel",
+          "saur patra"
+        ],
+        "gu_latn": [
+          "solar panel",
+          "plate"
+        ],
+        "ta_latn": [
+          "solar thagadu",
+          "solar panel"
+        ],
+        "te_latn": [
+          "solar palaka"
+        ],
+        "kn_latn": [
+          "solar phalaka"
+        ],
+        "bn_latn": [
+          "solar plate"
+        ],
+        "pa_latn": [
+          "solar plate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "module",
+          "panel",
+          "wp",
+          "watt peak",
+          "dcr",
+          "almm",
+          "mono perc",
+          "topcon",
+          "bifacial"
+        ],
+        "regex": [
+          "(?i)\\d{3}\\s*w(p)?\\b",
+          "(?i)(mono\\s*perc|topcon|bifacial|poly(crystalline)?)",
+          "(?i)\\bD\\.?C\\.?R\\b"
+        ],
+        "co_occurs_with": [
+          "fld.solar_renewable_energy.wp_rating",
+          "fld.solar_renewable_energy.module_qty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "basis": "fld.solar_renewable_energy.total_wp",
+        "formula": "panels * wp_per_panel * rate_per_wp  |  panels * price_per_panel",
+        "typical_range": {
+          "INR_per_wp_non_dcr": [
+            13,
+            22
+          ],
+          "INR_per_wp_dcr": [
+            22,
+            32
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "854143",
+        "notes": "Solar PV cells/modules: 12% → 5% from 22 Sep 2025 (GST 2.0 'solar power based devices'). Under a single EPC contract the 70:30 deeming applies to the whole consideration instead.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.distributor",
+          "role.dealer",
+          "role.retailer",
+          "role.importer",
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales — solar modules",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.inverter_supply",
+      "name": "Inverter / PCU (on-grid, hybrid, off-grid)",
+      "kind": "base_value",
+      "description": "String/central inverter, hybrid inverter, off-grid PCU/solar charge controller priced per unit by kW/kVA rating.",
+      "aliases": {
+        "en": [
+          "inverter",
+          "PCU",
+          "grid-tie inverter",
+          "on-grid inverter",
+          "hybrid inverter",
+          "string inverter",
+          "MPPT",
+          "charge controller"
+        ],
+        "hi_latn": [
+          "inverter",
+          "invertor",
+          "PCU",
+          "machine"
+        ],
+        "mr_latn": [
+          "inverter"
+        ],
+        "ta_latn": [
+          "inverter"
+        ],
+        "te_latn": [
+          "inverter"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "inverter",
+          "pcu",
+          "mppt",
+          "grid tie",
+          "on-grid",
+          "hybrid",
+          "string inverter",
+          "kva"
+        ],
+        "regex": [
+          "(?i)\\d+(\\.\\d+)?\\s*k(w|va)\\s*(on[-\\s]?grid|hybrid|off[-\\s]?grid)?\\s*inverter",
+          "(?i)\\bPCU\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "units * price_per_unit (by kW)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "850440",
+        "notes": "Solar inverters/PCUs supplied as part of solar power generating system or as solar power based device: 5% (verify classification; general-purpose UPS/inverters 18%).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.distributor",
+          "role.dealer",
+          "role.retailer",
+          "role.importer",
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.mounting_structure",
+      "name": "Module mounting structure (GI / aluminium / MS HDG)",
+      "kind": "base_value",
+      "description": "Rooftop/ground-mount structure priced per kW, per kg of steel, or lumpsum; tin-shed (short rail), RCC roof (elevated) or ground-mount.",
+      "aliases": {
+        "en": [
+          "structure",
+          "MMS",
+          "mounting structure",
+          "GI structure",
+          "HDG structure",
+          "aluminium rail",
+          "stand"
+        ],
+        "hi_latn": [
+          "stand",
+          "structure",
+          "dhancha",
+          "frame"
+        ],
+        "mr_latn": [
+          "structure",
+          "stand"
+        ],
+        "gu_latn": [
+          "stand",
+          "structure"
+        ],
+        "ta_latn": [
+          "structure"
+        ],
+        "te_latn": [
+          "stand"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "structure",
+          "mms",
+          "hdg",
+          "gi",
+          "rail",
+          "stand",
+          "purlin"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_weight",
+          "calc.flat"
+        ],
+        "formula": "kWp * rate_per_kw | kg * rate_per_kg"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "7308",
+        "notes": "Standalone sale of structure 18% (7308/7610). As part of a solar power generating system/EPC it is covered by the system rate/70:30 deeming (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.distributor",
+          "role.dealer",
+          "role.retailer",
+          "role.importer",
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.elevated_structure_extra",
+      "name": "Elevated / high-rise structure extra",
+      "kind": "charge",
+      "description": "Extra for raised structures (e.g. 6-10 ft above roof for usable terrace) or pre-fab sheds, per kW or per ft of height.",
+      "aliases": {
+        "en": [
+          "elevated structure",
+          "high structure",
+          "extra height",
+          "raised structure"
+        ],
+        "hi_latn": [
+          "oonchai extra",
+          "uncha stand"
+        ],
+        "mr_latn": [
+          "unch stand"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "elevated",
+          "extra height",
+          "raised",
+          "high rise structure",
+          "per ft height"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "kWp * extra_per_kw | lumpsum"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Part of the EPC consideration (70:30) if billed under same contract; standalone fabrication 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.bos_cables_protection",
+      "name": "Balance of system — DC/AC cables, ACDB/DCDB, MC4, SPD, MCB",
+      "kind": "base_value",
+      "description": "Cables (per metre), junction boxes, ACDB/DCDB with SPD/MCB/fuses, MC4 connectors, conduits.",
+      "aliases": {
+        "en": [
+          "BOS",
+          "balance of system",
+          "DC cable",
+          "AC cable",
+          "ACDB",
+          "DCDB",
+          "MC4",
+          "SPD",
+          "junction box"
+        ],
+        "hi_latn": [
+          "taar",
+          "wire",
+          "DB box"
+        ],
+        "mr_latn": [
+          "wire",
+          "taar"
+        ],
+        "ta_latn": [
+          "wire"
+        ],
+        "te_latn": [
+          "wire"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bos",
+          "dc cable",
+          "ac cable",
+          "acdb",
+          "dcdb",
+          "mc4",
+          "spd",
+          "junction box",
+          "4 sq mm",
+          "6 sq mm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length",
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "rmt * rate + Σ items"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "8544",
+        "notes": "Standalone: cables 18%, switchgear 18%. Within a solar power generating system contract: covered by system/70:30 rate (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.distributor",
+          "role.dealer",
+          "role.retailer",
+          "role.importer",
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.earthing_lightning",
+      "name": "Earthing & lightning arrester",
+      "kind": "base_value",
+      "description": "Chemical/maintenance-free earthing pits (DC, AC, LA — typically 3 pits), copper-bonded rods, LA.",
+      "aliases": {
+        "en": [
+          "earthing",
+          "earthing kit",
+          "LA",
+          "lightning arrestor",
+          "chemical earthing",
+          "earth pit"
+        ],
+        "hi_latn": [
+          "earthing",
+          "arthing"
+        ],
+        "mr_latn": [
+          "arthing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "earthing",
+          "earth pit",
+          "lightning",
+          "la",
+          "arrester",
+          "arrestor"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pits * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Standalone 18%; inside EPC follows system treatment.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.battery_storage",
+      "name": "Battery (lead-acid tubular / lithium-ion / BESS)",
+      "kind": "base_value",
+      "description": "Off-grid/hybrid batteries priced per Ah or per kWh; utility BESS per MWh.",
+      "aliases": {
+        "en": [
+          "battery",
+          "tubular battery",
+          "lithium battery",
+          "LiFePO4",
+          "BESS",
+          "storage"
+        ],
+        "hi": [
+          "बैटरी"
+        ],
+        "hi_latn": [
+          "battery",
+          "betri",
+          "tubular"
+        ],
+        "mr_latn": [
+          "battery"
+        ],
+        "ta_latn": [
+          "battery"
+        ],
+        "te_latn": [
+          "battery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "battery",
+          "ah",
+          "tubular",
+          "lithium",
+          "lifepo4",
+          "bess",
+          "kwh storage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_unit"
+        ],
+        "formula": "units * price | kWh * rate_per_kwh"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "8507",
+        "notes": "Lithium-ion 18%; lead-acid batteries 28% → 18% from 22 Sep 2025. Not covered by 5% solar devices entry even when sold with system (verify for integrated systems).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.distributor",
+          "role.dealer",
+          "role.retailer",
+          "role.importer",
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.installation_commissioning",
+      "name": "Installation, testing & commissioning",
+      "kind": "charge",
+      "description": "Labour for structure erection, module mounting, wiring, earthing, testing, commissioning, DISCOM inspection support.",
+      "aliases": {
+        "en": [
+          "installation",
+          "I&C",
+          "erection",
+          "commissioning",
+          "fitting charges",
+          "labour"
+        ],
+        "hi_latn": [
+          "fitting",
+          "lagwai",
+          "majduri",
+          "installation"
+        ],
+        "mr_latn": [
+          "basavne",
+          "fitting majuri"
+        ],
+        "gu_latn": [
+          "fitting"
+        ],
+        "ta_latn": [
+          "porutthudhal"
+        ],
+        "te_latn": [
+          "amarchadam"
+        ],
+        "kn_latn": [
+          "alavadike"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "installation",
+          "erection",
+          "commissioning",
+          "i&c",
+          "fitting",
+          "labour"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "kWp * rate_per_kw | lumpsum"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9954",
+        "notes": "Standalone installation service 18%. When supplied with goods under one EPC contract: 30% of gross deemed services at 18% (70:30 rule).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.civil_foundation",
+      "name": "Civil work — foundations, pedestals, walkways",
+      "kind": "charge",
+      "description": "RCC pedestals/chemical anchors on roof, ground-mount piling, walkways, cable trenches.",
+      "aliases": {
+        "en": [
+          "civil work",
+          "foundation",
+          "pedestal",
+          "piling",
+          "walkway"
+        ],
+        "hi_latn": [
+          "civil kaam",
+          "foundation",
+          "pilla"
+        ],
+        "mr_latn": [
+          "paaya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "civil",
+          "foundation",
+          "pedestal",
+          "piling",
+          "trench",
+          "walkway"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "nos * rate | lumpsum"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Within EPC = part of the composite contract (70:30 deeming covers gross consideration); separate civil contract = works contract 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.design_engineering",
+      "name": "Design, engineering & shadow analysis",
+      "kind": "charge",
+      "description": "PVsyst simulation, structural design/stability certificate, SLD, layout; for C&I and utility projects.",
+      "aliases": {
+        "en": [
+          "design",
+          "engineering",
+          "PVsyst",
+          "shadow analysis",
+          "structural stability certificate",
+          "SLD"
+        ],
+        "hi_latn": [
+          "design"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "design",
+          "engineering",
+          "pvsyst",
+          "shadow analysis",
+          "stability certificate",
+          "sld"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "lumpsum | % of project"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9983",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.liaisoning_net_metering",
+      "name": "Liaisoning / net-metering processing charges (vendor)",
+      "kind": "charge",
+      "description": "Vendor's fee for DISCOM application, CEIG approval (above threshold), net-meter installation follow-up and subsidy portal processing.",
+      "aliases": {
+        "en": [
+          "liaisoning",
+          "liaison charges",
+          "net metering charges",
+          "documentation",
+          "approval charges",
+          "CEIG"
+        ],
+        "hi_latn": [
+          "file charge",
+          "net meter kharcha",
+          "liaisoning"
+        ],
+        "mr_latn": [
+          "net meter file kharch"
+        ],
+        "gu_latn": [
+          "file charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "liaison",
+          "liaisoning",
+          "net metering",
+          "approval",
+          "ceig",
+          "file charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "lumpsum per project"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9983",
+        "notes": "Vendor's own service = 18% (or part of EPC 70:30 if in same contract). DISCOM's own fees paid on consumer's behalf at actuals = pure agent (no GST by vendor).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.discom_application_fee",
+      "name": "DISCOM net-metering application / registration fee",
+      "kind": "reimbursement",
+      "description": "Fee charged by the distribution licensee for rooftop/net-metering application (often ₹/kW slab or flat; waived/reduced for residential in several states).",
+      "aliases": {
+        "en": [
+          "application fee",
+          "registration fee",
+          "net metering fee",
+          "DISCOM fee",
+          "processing fee"
+        ],
+        "hi_latn": [
+          "avedan shulk",
+          "bijli vibhag fees"
+        ],
+        "mr_latn": [
+          "MSEDCL arj shulk"
+        ],
+        "ta_latn": [
+          "TANGEDCO kattanam"
+        ],
+        "kn_latn": [
+          "BESCOM shulka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "application fee",
+          "registration fee",
+          "discom",
+          "processing fee",
+          "msedcl",
+          "bescom",
+          "tangedco",
+          "pvvnl",
+          "dhbvn"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "per state tariff order: flat | ₹/kW"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9969",
+        "notes": "Charged by DISCOM to consumer; DISCOM ancillary services (application, meter testing, connection) treated as taxable 18% by CBIC, but litigated — verify. If vendor pays on consumer's behalf and recovers at actuals, pure-agent reimbursement.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.pure_agent",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.bidirectional_meter",
+      "name": "Bi-directional / net meter (and generation meter)",
+      "kind": "charge",
+      "description": "Net meter supplied by DISCOM (charged to consumer) or bought by consumer/vendor from DISCOM-approved list; plus separate solar generation meter in some states.",
+      "aliases": {
+        "en": [
+          "net meter",
+          "bi-directional meter",
+          "bidirectional meter",
+          "generation meter",
+          "solar meter",
+          "ABT meter"
+        ],
+        "hi_latn": [
+          "net meter",
+          "do-tarfa meter",
+          "solar meter"
+        ],
+        "mr_latn": [
+          "net meter",
+          "dvidishi meter"
+        ],
+        "ta_latn": [
+          "net meter"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "net meter",
+          "bi-directional",
+          "bidirectional",
+          "generation meter",
+          "abt meter"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.actuals"
+        ],
+        "formula": "meter price + testing fee"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9028",
+        "notes": "Electricity meters 18% when sold as goods. If DISCOM supplies meter and recovers cost: DISCOM service/goods 18% (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider",
+          "role.dealer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.meter_testing_fee",
+      "name": "Meter testing / synchronisation / inspection fee",
+      "kind": "reimbursement",
+      "description": "DISCOM lab testing of net/generation meter and site inspection/synchronisation charges.",
+      "aliases": {
+        "en": [
+          "meter testing",
+          "testing fee",
+          "inspection fee",
+          "synchronisation charges"
+        ],
+        "hi_latn": [
+          "meter testing",
+          "janch shulk"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "meter testing",
+          "testing fee",
+          "inspection",
+          "synchroni"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per DISCOM schedule"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Same treatment as DISCOM application fee (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.pure_agent",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.load_enhancement",
+      "name": "Sanctioned load enhancement / feasibility fee",
+      "kind": "reimbursement",
+      "description": "Rooftop capacity may be capped at sanctioned load / transformer capacity; enhancement fee + security deposit paid to DISCOM.",
+      "aliases": {
+        "en": [
+          "load enhancement",
+          "load extension",
+          "feasibility",
+          "technical feasibility",
+          "additional security deposit"
+        ],
+        "hi_latn": [
+          "load badhana",
+          "bhaar vriddhi"
+        ],
+        "mr_latn": [
+          "bhaar vaadh"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "load enhancement",
+          "load extension",
+          "feasibility",
+          "sanctioned load"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "kW_added * fee_per_kw + deposit"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "DISCOM charges; security deposit is not consideration. Verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.pure_agent",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.transport_site_delivery",
+      "name": "Transport / delivery to site",
+      "kind": "charge",
+      "description": "Freight for modules/structure to site; for utility projects separate logistics contract.",
+      "aliases": {
+        "en": [
+          "transport",
+          "freight",
+          "delivery",
+          "cartage"
+        ],
+        "hi_latn": [
+          "bhada",
+          "gaadi bhada",
+          "transport"
+        ],
+        "mr_latn": [
+          "bhade",
+          "vahatuk"
+        ],
+        "ta_latn": [
+          "vandi vaadagai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transport",
+          "freight",
+          "delivery",
+          "cartage",
+          "bhada"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_trip"
+        ],
+        "formula": "lumpsum | trips * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Delivery bundled with supply = composite, follows principal (modules 5% or EPC deemed split).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.distributor",
+          "role.dealer",
+          "role.retailer",
+          "role.importer",
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.epc_goods_portion_70",
+      "name": "EPC deemed goods portion (70%)",
+      "kind": "informational",
+      "description": "For a solar power generating system supplied with services under a single contract, 70% of gross consideration is deemed value of goods taxed at the goods rate.",
+      "aliases": {
+        "en": [
+          "70% goods",
+          "goods portion",
+          "deemed supply of goods",
+          "supply portion 70%"
+        ],
+        "hi_latn": [
+          "70 pratishat maal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "70%",
+          "goods portion",
+          "deemed goods",
+          "70:30"
+        ],
+        "regex": [
+          "(?i)70\\s*:\\s*30",
+          "(?i)70\\s*%\\s*(goods|supply)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "gross_consideration * 0.70 ; tax = that * 5%"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "8541",
+        "notes": "Deeming introduced Oct 2021 (pre-2.0: 70%@12% + 30%@18% = 13.8% effective). Post GST 2.0 the goods portion is understood to be at 5%, effective 8.9% — verify that the 70:30 explanation was retained unchanged.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.epc_service_portion_30",
+      "name": "EPC deemed services portion (30%)",
+      "kind": "informational",
+      "description": "Remaining 30% of the gross consideration of an SPGS EPC contract is deemed services at 18%.",
+      "aliases": {
+        "en": [
+          "30% services",
+          "service portion",
+          "installation portion 30%",
+          "deemed services"
+        ],
+        "hi_latn": [
+          "30 pratishat seva"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "30%",
+          "service portion",
+          "deemed services",
+          "70:30"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "gross_consideration * 0.30 ; tax = that * 18%"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9954",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Effective rate = 0.7*5 + 0.3*18 = 8.9%; invoices that show 5% on the whole value or 18% on the whole value both indicate misapplication."
+      ]
+    },
+    {
+      "id": "chg.solar_renewable_energy.pm_surya_ghar_subsidy",
+      "name": "PM Surya Ghar central financial assistance (memo)",
+      "kind": "informational",
+      "description": "Central subsidy for residential rooftop: ₹30,000/kW for first 2 kW, ₹18,000 for the 3rd kW, max ₹78,000 (3 kW and above); higher in special-category states/UTs; group housing/RWA common facilities ₹18,000/kW. Credited to consumer's bank account after commissioning & net-meter installation via national portal — NOT deducted on the vendor's invoice.",
+      "aliases": {
+        "en": [
+          "subsidy",
+          "CFA",
+          "central financial assistance",
+          "PM Surya Ghar",
+          "Muft Bijli Yojana",
+          "MNRE subsidy"
+        ],
+        "hi": [
+          "सब्सिडी",
+          "अनुदान"
+        ],
+        "hi_latn": [
+          "subsidy",
+          "sabsidi",
+          "anudan",
+          "surya ghar"
+        ],
+        "mr_latn": [
+          "anudan",
+          "subsidy"
+        ],
+        "gu_latn": [
+          "sahay",
+          "subsidy"
+        ],
+        "ta_latn": [
+          "maaniyam"
+        ],
+        "te_latn": [
+          "subsidy",
+          "rayiti"
+        ],
+        "kn_latn": [
+          "sahaya dhana"
+        ],
+        "bn_latn": [
+          "bhortuki"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "subsidy",
+          "cfa",
+          "surya ghar",
+          "pm-sgmby",
+          "mnre",
+          "national portal"
+        ],
+        "regex": [
+          "(?i)surya\\s*ghar",
+          "(?i)\\bC\\.?F\\.?A\\.?\\b",
+          "(?i)subsid(y|i)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab"
+        ],
+        "formula": "min(kW,2)*30000 + (kW>=3 ? 18000 : max(0,kW-2)*18000)  → max 78000 (general states)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Subsidy is paid by government to the consumer, not to the supplier, so it is not a price-linked subsidy under sec 15(2)(e) of the supplier's supply and does not reduce taxable value; show as memo / 'expected subsidy' only (verify state practice where vendor-route financing applies).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "memo line below total",
+        "'subsidy amount will be credited to your account' note"
+      ]
+    },
+    {
+      "id": "chg.solar_renewable_energy.state_top_up_subsidy",
+      "name": "State top-up subsidy (memo)",
+      "kind": "informational",
+      "description": "Additional state subsidy in some states (e.g. UP ₹15,000/kW up to ₹30,000; Odisha, Assam, Goa, Delhi schemes) — credited to consumer.",
+      "aliases": {
+        "en": [
+          "state subsidy",
+          "state CFA",
+          "UPNEDA subsidy",
+          "top-up subsidy"
+        ],
+        "hi_latn": [
+          "rajya subsidy",
+          "UPNEDA anudan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "state subsidy",
+          "upneda",
+          "oreda",
+          "geda",
+          "top-up"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab"
+        ],
+        "formula": "per state scheme slab"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.kusum_farmer_share",
+      "name": "PM-KUSUM farmer contribution / subsidy split",
+      "kind": "informational",
+      "description": "Standalone solar pumps & feeder solarisation: typically 30% central + 30% state subsidy, farmer pays 10% (30% loanable); invoice to state nodal agency or farmer share receipt.",
+      "aliases": {
+        "en": [
+          "KUSUM",
+          "farmer share",
+          "beneficiary share",
+          "solar pump subsidy"
+        ],
+        "hi_latn": [
+          "kisan ansh",
+          "kusum yojana"
+        ],
+        "mr_latn": [
+          "shetkari hissa"
+        ],
+        "gu_latn": [
+          "khedut falo"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kusum",
+          "farmer share",
+          "beneficiary share",
+          "solar pump"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "system_cost * (0.10 farmer | 0.30 central | 0.30 state | 0.30 loan)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.solar_pump_supply",
+      "name": "Solar water pump set (AC/DC, HP rating)",
+      "kind": "base_value",
+      "description": "Solar pump systems priced per set by HP (3/5/7.5/10 HP) incl. panels, controller, structure.",
+      "aliases": {
+        "en": [
+          "solar pump",
+          "solar water pump",
+          "submersible solar pump",
+          "pump set"
+        ],
+        "hi_latn": [
+          "solar pump",
+          "solar motor"
+        ],
+        "mr_latn": [
+          "saur pump",
+          "solar pump"
+        ],
+        "gu_latn": [
+          "solar pump"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "solar pump",
+          "hp",
+          "submersible",
+          "surface pump",
+          "kusum"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "sets * price_per_set"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "8413",
+        "notes": "Solar water pumps under solar power based devices: 12% → 5% (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.distributor",
+          "role.dealer",
+          "role.retailer",
+          "role.importer",
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.solar_water_heater",
+      "name": "Solar water heater (per LPD)",
+      "kind": "base_value",
+      "description": "ETC/FPC solar water heaters priced per litres-per-day capacity (100/200/300 LPD) incl. installation.",
+      "aliases": {
+        "en": [
+          "solar water heater",
+          "SWH",
+          "LPD",
+          "ETC",
+          "FPC"
+        ],
+        "hi_latn": [
+          "solar geyser",
+          "garam pani solar"
+        ],
+        "mr_latn": [
+          "solar heater"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "solar water heater",
+          "lpd",
+          "etc",
+          "fpc",
+          "solar geyser"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "units * price"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "8419",
+        "notes": "Solar water heater & system: 12% → 5% (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.distributor",
+          "role.dealer",
+          "role.retailer",
+          "role.importer",
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.monitoring_dongle",
+      "name": "Remote monitoring (Wi-Fi/GSM dongle, SCADA)",
+      "kind": "charge",
+      "description": "Data logger / dongle for app monitoring; SCADA for MW plants; annual data subscription.",
+      "aliases": {
+        "en": [
+          "monitoring",
+          "wifi dongle",
+          "data logger",
+          "SCADA",
+          "remote monitoring"
+        ],
+        "hi_latn": [
+          "wifi device",
+          "app monitoring"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "monitoring",
+          "dongle",
+          "data logger",
+          "scada",
+          "wifi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_time"
+        ],
+        "formula": "units * price | annual fee"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider",
+          "role.manufacturer",
+          "role.distributor",
+          "role.dealer",
+          "role.retailer",
+          "role.importer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.system_insurance",
+      "name": "Plant / system insurance",
+      "kind": "charge",
+      "description": "Erection all-risk during construction, operational all-risk / module breakage cover; often bundled in EPC or charged at actuals.",
+      "aliases": {
+        "en": [
+          "insurance",
+          "EAR",
+          "CAR",
+          "plant insurance",
+          "module insurance"
+        ],
+        "hi_latn": [
+          "bima"
+        ],
+        "mr_latn": [
+          "vima"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "insurance",
+          "ear policy",
+          "all risk",
+          "breakage cover"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.percent_of_base"
+        ],
+        "formula": "premium at actuals | % of project"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.panel_cleaning",
+      "name": "Module cleaning (manual / robotic / water)",
+      "kind": "charge",
+      "description": "Per cleaning cycle per kWp or per module; robotic cleaning per MW per year.",
+      "aliases": {
+        "en": [
+          "module cleaning",
+          "panel cleaning",
+          "washing",
+          "robotic cleaning",
+          "dry cleaning"
+        ],
+        "hi_latn": [
+          "panel safai",
+          "dhulai"
+        ],
+        "mr_latn": [
+          "panel saaf"
+        ],
+        "ta_latn": [
+          "panel suththam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cleaning",
+          "washing",
+          "robotic",
+          "per cycle",
+          "per kwp"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "formula": "kWp * cycles * rate_per_kwp"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9987",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.om_service_fee",
+      "name": "O&M service fee (per kWp / per MW per year)",
+      "kind": "charge",
+      "description": "Comprehensive or non-comprehensive O&M: preventive maintenance, inverter servicing, vegetation, security; billed monthly/quarterly per MW.",
+      "aliases": {
+        "en": [
+          "O&M",
+          "operation and maintenance",
+          "CAMC",
+          "AMC",
+          "comprehensive O&M",
+          "service contract"
+        ],
+        "hi_latn": [
+          "rakh-rakhav",
+          "maintenance",
+          "AMC"
+        ],
+        "mr_latn": [
+          "deakhbhal"
+        ],
+        "ta_latn": [
+          "paramarippu"
+        ],
+        "te_latn": [
+          "nirvahana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "o&m",
+          "operation and maintenance",
+          "camc",
+          "amc",
+          "per mw",
+          "preventive maintenance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "formula": "MW * rate_per_mw_year / periods"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9987",
+        "notes": "18%; comprehensive O&M including spares still a service (verify mixed vs composite if spares billed separately). TDS 194C (or 194J if technical — verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.generation_guarantee_shortfall",
+      "name": "Generation guarantee / PR shortfall compensation",
+      "kind": "adjustment",
+      "description": "EPC/O&M contractor compensates owner for energy shortfall below guaranteed kWh or performance ratio, valued at tariff ₹/kWh.",
+      "aliases": {
+        "en": [
+          "generation guarantee",
+          "PR guarantee",
+          "shortfall compensation",
+          "CUF guarantee",
+          "LD for generation"
+        ],
+        "hi_latn": [
+          "generation kami ka harjana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "generation guarantee",
+          "performance ratio",
+          "pr guarantee",
+          "shortfall",
+          "cuf"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "(guaranteed_kwh - actual_kwh_weather_corrected) * tariff_per_kwh"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Typically raised as credit note reducing O&M/EPC value (GST adjusted) or as LD (no GST per CBIC LD circular) — depends on contract wording; verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.ppa_energy_charge",
+      "name": "PPA / RESCO energy charge (per kWh)",
+      "kind": "base_value",
+      "description": "Developer sells solar/wind energy to consumer (rooftop RESCO, open access, captive) at fixed ₹/kWh; units from JMR/ABT meter readings.",
+      "aliases": {
+        "en": [
+          "energy charges",
+          "PPA tariff",
+          "per unit",
+          "per kWh",
+          "RESCO tariff",
+          "units supplied"
+        ],
+        "hi_latn": [
+          "bijli unit",
+          "unit dar",
+          "per unit"
+        ],
+        "mr_latn": [
+          "unit dar",
+          "vij akar"
+        ],
+        "ta_latn": [
+          "min alavu kattanam"
+        ],
+        "te_latn": [
+          "unit dhara"
+        ],
+        "kn_latn": [
+          "vidyut shulka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "energy charges",
+          "ppa",
+          "tariff",
+          "per kwh",
+          "units",
+          "resco",
+          "jmr"
+        ],
+        "regex": [
+          "(?i)(rs\\.?|₹)\\s*\\d+(\\.\\d+)?\\s*/\\s*(kwh|unit)",
+          "(?i)\\bP\\.?P\\.?A\\.?\\b",
+          "(?i)\\bJ\\.?M\\.?R\\.?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered"
+        ],
+        "formula": "kwh_billed * tariff_per_kwh"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "hsn_sac": "2716",
+        "notes": "Electrical energy (2716) is exempt from GST; no ITC on inputs attributable (developer's capex ITC blocked/lapsed). TDS 194Q (0.1%) by large buyers may apply as electricity is goods.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.tariff_escalation",
+      "name": "Tariff escalation (annual %)",
+      "kind": "adjustment",
+      "description": "PPA tariff escalates by fixed % per year (0-3%) or fixed for 25 years.",
+      "aliases": {
+        "en": [
+          "escalation",
+          "tariff escalation",
+          "yearly increase"
+        ],
+        "hi_latn": [
+          "dar vriddhi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "escalation",
+          "year-on-year",
+          "tariff year"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "tariff_year_n = base_tariff * (1+esc)^(n-1)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.deemed_generation",
+      "name": "Deemed generation charges",
+      "kind": "charge",
+      "description": "Payment for energy that could not be generated/evacuated due to offtaker/grid unavailability, valued at tariff.",
+      "aliases": {
+        "en": [
+          "deemed generation",
+          "deemed energy",
+          "grid unavailability compensation",
+          "curtailment compensation"
+        ],
+        "hi_latn": [
+          "deemed generation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "deemed generation",
+          "deemed energy",
+          "curtailment",
+          "grid unavailability"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "lost_kwh_estimated * tariff"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Whether compensation for non-offtake is consideration for electricity (exempt) or for tolerating an act (18%) — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.wheeling_charges",
+      "name": "Wheeling charges (open access)",
+      "kind": "charge",
+      "description": "DISCOM network charge for transporting OA power (₹/kWh or % of energy); state ERC tariff order; often concessional/waived for RE for initial years.",
+      "aliases": {
+        "en": [
+          "wheeling charges",
+          "wheeling",
+          "distribution network charges"
+        ],
+        "hi_latn": [
+          "wheeling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "wheeling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.percent_of_base"
+        ],
+        "formula": "kwh * wheeling_rate | energy * loss_pct"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Transmission/distribution of electricity by a utility is exempt; normally billed by DISCOM to consumer, passed through in developer invoice only if contract says so.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.transmission_charges",
+      "name": "Transmission charges / STU-CTU charges",
+      "kind": "charge",
+      "description": "ISTS/InSTS transmission charges (₹/MW/month or ₹/kWh); ISTS waiver for RE commissioned by specified dates (tapering).",
+      "aliases": {
+        "en": [
+          "transmission charges",
+          "STU charges",
+          "CTU charges",
+          "ISTS charges"
+        ],
+        "hi_latn": [
+          "transmission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transmission",
+          "stu",
+          "ctu",
+          "ists"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.metered"
+        ],
+        "formula": "MW * rate_per_mw_month | kwh * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Exempt (transmission of electricity). ISTS waiver schedule for RE — verify current tapering.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.cross_subsidy_surcharge",
+      "name": "Cross-subsidy surcharge (CSS)",
+      "kind": "charge",
+      "description": "Payable by third-party OA consumers to DISCOM (₹/kWh per ERC order); exempt for captive users meeting 26% equity/51% consumption.",
+      "aliases": {
+        "en": [
+          "CSS",
+          "cross subsidy surcharge"
+        ],
+        "hi_latn": [
+          "cross subsidy"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cross subsidy",
+          "css"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered"
+        ],
+        "formula": "kwh * css_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Statutory surcharge under Electricity Act; outside GST.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.additional_surcharge",
+      "name": "Additional surcharge (AS)",
+      "kind": "charge",
+      "description": "Additional surcharge on OA consumption to compensate DISCOM's stranded fixed costs (₹/kWh per ERC order).",
+      "aliases": {
+        "en": [
+          "additional surcharge",
+          "AS"
+        ],
+        "hi_latn": [
+          "atirikt surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "additional surcharge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered"
+        ],
+        "formula": "kwh * as_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.banking_charges",
+      "name": "Banking charges (energy banking)",
+      "kind": "charge",
+      "description": "DISCOM charge for banking surplus RE energy (often % of banked energy, e.g. 2-8%, or ₹/kWh), with ToD restrictions.",
+      "aliases": {
+        "en": [
+          "banking charges",
+          "energy banking",
+          "banking loss"
+        ],
+        "hi_latn": [
+          "banking"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "banking charges",
+          "banked energy",
+          "banking"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.metered"
+        ],
+        "formula": "banked_kwh * banking_pct | kwh * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Related to electricity distribution; generally not taxed (verify — some treat as service 18%).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.sldc_scheduling_charges",
+      "name": "SLDC / scheduling & system operation charges, DSM deviation",
+      "kind": "charge",
+      "description": "SLDC fees, scheduling charges, forecasting & scheduling (F&S) agency fee, DSM deviation penalties for wind/solar.",
+      "aliases": {
+        "en": [
+          "SLDC charges",
+          "scheduling charges",
+          "DSM",
+          "deviation charges",
+          "F&S charges"
+        ],
+        "hi_latn": [
+          "SLDC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sldc",
+          "scheduling",
+          "dsm",
+          "deviation",
+          "forecasting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.flat"
+        ],
+        "formula": "per ERC order / DSM regulations"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "SLDC/RLDC functions treated as part of transmission (exempt) — verify; QCA/F&S agency fee by private agency 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.electricity_duty_oa",
+      "name": "Electricity duty / tax on consumption",
+      "kind": "tax",
+      "description": "State electricity duty on energy consumed (incl. OA/captive in many states; some exempt RE captive for years).",
+      "aliases": {
+        "en": [
+          "electricity duty",
+          "ED",
+          "electricity tax",
+          "vidyut shulk"
+        ],
+        "hi_latn": [
+          "vidyut shulk",
+          "bijli kar"
+        ],
+        "mr_latn": [
+          "vij shulk"
+        ],
+        "ta_latn": [
+          "min vari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "electricity duty",
+          "e.d.",
+          "electricity tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.percent_of_base"
+        ],
+        "formula": "kwh * paise_per_unit | energy_charge * ed_pct"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "State levy outside GST (tax.state.electricity_duty).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.rec_sale",
+      "name": "Renewable energy certificates (REC) / green attributes",
+      "kind": "base_value",
+      "description": "Sale of RECs on power exchanges (₹ per certificate = 1 MWh) or green attributes under GTAM/green tariff.",
+      "aliases": {
+        "en": [
+          "REC",
+          "renewable energy certificate",
+          "green certificate",
+          "I-REC"
+        ],
+        "hi_latn": [
+          "REC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rec",
+          "renewable energy certificate",
+          "i-rec"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "certificates * price"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "RECs were taxed as goods (scrips) at 12% pre-reform; current rate after GST 2.0 — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.net_metering_export_credit",
+      "name": "Net-metering export credit (on DISCOM bill)",
+      "kind": "adjustment",
+      "description": "On the consumer's electricity bill: export units offset import units; surplus banked/settled at APPC/feed-in tariff annually.",
+      "aliases": {
+        "en": [
+          "export units",
+          "net units",
+          "solar credit",
+          "banked units",
+          "export credit",
+          "feed-in"
+        ],
+        "hi_latn": [
+          "export unit",
+          "solar unit jama"
+        ],
+        "mr_latn": [
+          "niryat unit"
+        ],
+        "ta_latn": [
+          "net feed-in"
+        ],
+        "kn_latn": [
+          "export unit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "export",
+          "import",
+          "net units",
+          "banked units",
+          "solar generation",
+          "feed-in tariff",
+          "appc"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.formula"
+        ],
+        "formula": "net_kwh = import_kwh - export_kwh ; if negative → bank / settle at feed-in tariff"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Electricity — outside GST; fixed charges and ED on DISCOM bill still apply.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.wtg_supply",
+      "name": "Wind turbine generator (WTG) supply & erection",
+      "kind": "base_value",
+      "description": "WTG per MW (2-3.3 MW class) supplied under split contracts: supply (goods), erection & commissioning (service), civil/BOP.",
+      "aliases": {
+        "en": [
+          "WTG",
+          "wind turbine",
+          "wind electric generator",
+          "WEG",
+          "nacelle",
+          "blades",
+          "tower"
+        ],
+        "hi_latn": [
+          "pavan chakki",
+          "wind mill"
+        ],
+        "ta_latn": [
+          "kaatraadi",
+          "kaatru aalai"
+        ],
+        "gu_latn": [
+          "pavan chakki"
+        ],
+        "kn_latn": [
+          "gaali yantra"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "wtg",
+          "wind turbine",
+          "weg",
+          "nacelle",
+          "blade",
+          "tower",
+          "hub height"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "MW * price_per_mw"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "850231",
+        "notes": "Wind operated electricity generators and parts under renewable energy devices: 12% → 5% (verify); 70:30 deeming applies only to solar power generating systems (verify for wind EPC).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.land_lease_row",
+      "name": "Land lease / right-of-way for RE plants",
+      "kind": "charge",
+      "description": "Annual lease rent per acre for solar/wind land; ROW compensation for towers/cables.",
+      "aliases": {
+        "en": [
+          "land lease",
+          "lease rent",
+          "ROW",
+          "right of way",
+          "land rent per acre"
+        ],
+        "hi_latn": [
+          "zameen kiraya",
+          "patta"
+        ],
+        "mr_latn": [
+          "jamin bhade"
+        ],
+        "ta_latn": [
+          "nila vaadagai"
+        ],
+        "kn_latn": [
+          "bhoomi baadige"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "land lease",
+          "lease rent",
+          "row",
+          "right of way",
+          "per acre"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_time"
+        ],
+        "formula": "acres * rent_per_acre_year"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9972",
+        "notes": "Leasing of land for non-agricultural (power plant) use 18%; agricultural-use lease exempt. RCM if lessor unregistered? (commercial property RCM from 10 Oct 2024 — verify applicability to land).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.dcr_premium",
+      "name": "DCR / ALMM premium",
+      "kind": "informational",
+      "description": "Price difference for domestic-cell (DCR) modules mandatory under PM Surya Ghar/KUSUM/govt schemes vs non-DCR modules.",
+      "aliases": {
+        "en": [
+          "DCR premium",
+          "domestic content",
+          "ALMM list"
+        ],
+        "hi_latn": [
+          "DCR"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dcr",
+          "domestic content",
+          "almm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "wp * (dcr_rate - non_dcr_rate)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.distributor",
+          "role.dealer",
+          "role.retailer",
+          "role.importer",
+          "role.contractor",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.solar_renewable_energy.buyback_old_inverter",
+      "name": "Old battery / inverter exchange value",
+      "kind": "adjustment",
+      "description": "Scrap value of old batteries/inverter adjusted in off-grid upgrades.",
+      "aliases": {
+        "en": [
+          "old battery exchange",
+          "buyback",
+          "exchange value",
+          "purani battery"
+        ],
+        "hi_latn": [
+          "purani battery",
+          "exchange"
+        ],
+        "mr_latn": [
+          "juni battery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "old battery",
+          "exchange",
+          "buyback"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_piece"
+        ],
+        "formula": "units * scrap_value"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Exchange = two supplies; GST on full value of new goods, old battery from unregistered person no GST (battery scrap — check metal scrap RCM rules, verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.dealer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.special_discount",
+    "chg.freight_outward",
+    "chg.installation",
+    "chg.commissioning",
+    "chg.amc",
+    "chg.extended_warranty",
+    "chg.advance_adjusted",
+    "chg.reimbursement_pure_agent",
+    "chg.retention_money",
+    "chg.liquidated_damages",
+    "chg.late_payment_interest",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.round_off",
+    "chg.insurance_transit",
+    "chg.testing_inspection",
+    "chg.deposit_refundable",
+    "chg.exchange_buyback",
+    "chg.loading",
+    "chg.unloading"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "System size",
+      "formula": "total_wp = Σ module_qty * wp_rating ; kWp = total_wp/1000",
+      "output": "system_capacity_kwp"
+    },
+    {
+      "step": 2,
+      "name": "Gross consideration",
+      "formula": "turnkey: total_wp * rate_per_wp  |  itemised: Σ components (modules, inverter, structure, BOS, earthing, installation, liaison)",
+      "output": "gross_consideration"
+    },
+    {
+      "step": 3,
+      "name": "Classify contract",
+      "formula": "single SPGS EPC contract → 70:30 deeming; separate goods sales → item HSN rates; batteries/meters at own rates",
+      "output": "tax_basis"
+    },
+    {
+      "step": 4,
+      "name": "Deemed split",
+      "formula": "goods = gross * 0.70 ; services = gross * 0.30",
+      "output": "goods_value, service_value"
+    },
+    {
+      "step": 5,
+      "name": "GST",
+      "formula": "goods * 5% + services * 18% (CGST/SGST halves intra; IGST inter) — effective 8.9%",
+      "output": "gst"
+    },
+    {
+      "step": 6,
+      "name": "Pass-through",
+      "formula": "+ DISCOM fees at actuals as pure agent (outside taxable value)",
+      "output": "reimbursements"
+    },
+    {
+      "step": 7,
+      "name": "Invoice total",
+      "formula": "gross + gst + reimbursements; round off",
+      "output": "invoice_total"
+    },
+    {
+      "step": 8,
+      "name": "Memo subsidy",
+      "formula": "CFA = slab(kW); state top-up; net effective cost = invoice_total - subsidies (not deducted on invoice)",
+      "output": "memo_net_cost"
+    },
+    {
+      "step": 9,
+      "name": "Buyer withholdings",
+      "formula": "TDS 194C / 194Q (2025 Act sec 393); GST TDS 2% if govt buyer; retention per contract",
+      "output": "net_receivable"
+    },
+    {
+      "step": 10,
+      "name": "Energy invoice (PPA)",
+      "formula": "kwh_billed * tariff (+ deemed generation) - rebates + LPS; GST nil (exempt)",
+      "output": "energy_bill_total"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.quotation",
+      "when": "techno-commercial offer with ₹/Wp, BOM and warranties",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.proforma_invoice",
+      "when": "for bank loan / advance (PM Surya Ghar loan via portal)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "registered vendor sale/EPC/O&M",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "energy sale (exempt) and composition dealers",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "village electricians / unregistered dealers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "modules/structures moved > ₹50,000",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "AATO > ₹5 cr",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "material dispatched to site before invoice / under EPC",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.warranty_card",
+      "when": "module (12/25-30 yr), inverter (5-10 yr), battery warranty",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "module flash test report, IEC/BIS certificates, ALMM/DCR certificate",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.utility_bill",
+      "when": "DISCOM bill showing import/export/net units",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "advance received for EPC services portion",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "PR shortfall, price revision, returns",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.work_order",
+      "when": "C&I / utility EPC and O&M contracts",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "buyer TDS",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state supplies",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state module/inverter sales; imports (via customs IGST)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "imported cells/modules (BCD 20%/40% on cells/modules since 2022 — verify current)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "imports",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.anti_dumping",
+      "when": "anti-dumping/safeguard history on Chinese solar glass/cells (verify current)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "govt/PSU buyer contracts > ₹2.5 L",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194C contractor / 194Q goods purchase / 194J technical (2025 Act sec 393)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.state.electricity_duty",
+      "when": "on energy consumed incl. captive/OA in many states",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.solar_renewable_energy.almm",
+      "name": "ALMM (Approved List of Models & Manufacturers) — modules; List-II for cells from June 2026",
+      "applies_when": "govt-supported, net-metered and many open-access projects",
+      "detail": "Module make/model must be on MNRE ALMM; cell ALMM List-II effective date for projects — verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.solar_renewable_energy.dcr",
+      "name": "Domestic Content Requirement certificate",
+      "applies_when": "PM Surya Ghar, PM-KUSUM, CPSU scheme",
+      "detail": "DCR cell + module; certificate per serial number.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.solar_renewable_energy.bis_qco",
+      "name": "BIS compulsory registration (Solar PV, inverters, storage)",
+      "applies_when": "all modules/inverters/batteries sold",
+      "detail": "R-number on product; QCO under MeitY CRS.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.solar_renewable_energy.pmsg_vendor",
+      "name": "Vendor registration on national rooftop portal & 5-year CMC",
+      "applies_when": "PM Surya Ghar vendors",
+      "detail": "Empanelled/registered vendors only; CMC obligation; quality inspection by DISCOM.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.solar_renewable_energy.ceig",
+      "name": "Electrical Inspector (CEIG) approval",
+      "applies_when": "installations above state threshold (e.g. > 10 kW / HT)",
+      "detail": "Safety approval before synchronisation.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.solar_renewable_energy.net_metering_reg",
+      "name": "State ERC net/gross metering regulations",
+      "applies_when": "grid-connected rooftop",
+      "detail": "Capacity limits (% of sanctioned load / transformer), settlement rate for surplus (APPC/feed-in), banking period.",
+      "confidence": "regional_practice"
+    },
+    {
+      "id": "comp.solar_renewable_energy.e_way",
+      "name": "E-way bill for module consignments",
+      "applies_when": "value > ₹50,000",
+      "detail": "Vehicle no., HSN 854143; EPC dispatches under delivery challan when invoice raised later (verify).",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Village electrician / battery-inverter shop: sells 1-2 panels, PCU, tubular batteries; hand-written kacha estimate with per-piece prices, 'fitting' labour, bayana advance; unregistered; no subsidy paperwork.",
+    "scale.micro": "Registered rooftop vendor on the PM Surya Ghar portal: Excel/Vyapar quotes in ₹/kW, single tax invoice with 70:30 split, subsidy memo, DISCOM fee receipts attached; Instagram/WhatsApp leads; bank-loan proformas.",
+    "scale.small": "Rooftop EPC 10-500 kW: Tally/Zoho, milestone invoices, e-way bills, PVsyst reports, PR guarantee; O&M contracts at 18%; dealers of module brands with scheme discounts.",
+    "scale.medium": "C&I EPC & RESCO developers (0.5-20 MW): ERP, project-wise cost sheets, split supply/service contracts, monthly kWh bills of supply, TDS 194Q/194C reconciliation, CEIG approvals.",
+    "scale.large": "Utility-scale EPC and IPPs: SAP; supply/service/civil contract split; LC payments; LDs; SECI/DISCOM energy invoices with JMR; DSM, ISTS, REC accounting.",
+    "scale.enterprise_listed": "Listed module/cell manufacturers and IPPs: e-invoicing at scale, export invoices under LUT, PLI and ALMM compliance, multi-state GSTINs, green-bond reporting; energy sales exempt → ITC reversal tracking."
+  },
+  "role_variations": {
+    "role.manufacturer": "Module/cell/inverter OEM: invoices per Wp/unit at 5% (inverter verify), batteries 18%; dealer price lists, volume discounts, warranty provisions.",
+    "role.distributor": "Brand distributors: per-Wp/per-unit B2B invoices, schemes, credit periods; inter-state IGST.",
+    "role.dealer": "Local dealers/installers: mix of component sales and turnkey systems; often both retail kits and PM Surya Ghar vendor work.",
+    "role.retailer": "Counter sales of panels/batteries/lights; per-piece MRP-based pricing.",
+    "role.contractor": "EPC: turnkey invoices with 70:30 or split contracts; milestone billing; retention; guarantees.",
+    "role.service_provider": "O&M providers (18%) and RESCO/IPPs selling kWh (exempt).",
+    "role.landlord": "Landowners leasing land for plants (per acre per year).",
+    "role.pure_agent": "Vendor paying DISCOM fees on consumer's behalf and recovering at actuals.",
+    "role.importer": "Imports of cells/modules/inverters with BCD, IGST; ALMM limits on use."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "MERC net-metering regulations: net metering for residential; for others net billing/gross metering above thresholds (verify 2024-25 amendments); MSEDCL portal; group & virtual net metering for housing societies; ToD-based settlement.",
+      "terms": [
+        "MSEDCL",
+        "GNM",
+        "VNM"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Gujarat: residential net metering without capacity cap relative to sanctioned load (verify); surplus bought at fixed rate; strong rooftop market via GEDA/DISCOMs (UGVCL, MGVCL, DGVCL, PGVCL); open access with banking charges.",
+      "terms": [
+        "GEDA",
+        "Surya Gujarat"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "BESCOM/HESCOM net & gross metering; KERC generic tariff for rooftop surplus; open-access banking and wheeling per KERC orders; big OA solar market (Pavagada park).",
+      "terms": [
+        "BESCOM",
+        "KERC",
+        "gross metering"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "TNERC network/grid support charges on rooftop for HT consumers (litigated); net feed-in (net billing) for domestic; wind banking rules; TANGEDCO now TNPDCL.",
+      "terms": [
+        "net feed-in",
+        "network charges",
+        "TANGEDCO"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Delhi Solar Policy 2023: generation-based incentive ₹/kWh for residential/RWA (verify rates), virtual and group net metering, BSES/Tata Power-DDL processes.",
+      "terms": [
+        "GBI",
+        "VNM"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "UPNEDA state subsidy ₹15,000/kW up to ₹30,000 for residential on top of PM Surya Ghar (verify); UPERC net metering; DISCOMs MVVNL/PVVNL/DVVNL/PuVVNL/KESCO.",
+      "terms": [
+        "UPNEDA",
+        "PVVNL",
+        "MVVNL"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Rajasthan: RRECL; large utility-scale (Bhadla) and OA; JVVNL/AVVNL/JdVVNL net metering; off-grid kits in western districts sold by local dealers.",
+      "terms": [
+        "RRECL",
+        "JVVNL"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "PEDA; PSPCL net metering; KUSUM-C feeder solarisation.",
+      "terms": [
+        "PEDA",
+        "PSPCL"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "HAREDA state subsidies for solar pumps (high state share under KUSUM); UHBVN/DHBVN net metering; Haryana mandates rooftop for larger plots.",
+      "terms": [
+        "HAREDA",
+        "DHBVN"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "KSEB net metering; ANERT; high residential uptake; settlement at KSERC rate.",
+      "terms": [
+        "KSEB",
+        "ANERT"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "TSREDCO; TGSPDCL/TGNPDCL net metering; utility solar in Mahbubnagar.",
+      "terms": [
+        "TSREDCO",
+        "TGSPDCL"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "NREDCAP; APSPDCL/APEPDCL; large wind & solar parks; PM Surya Ghar push with DISCOM-led model.",
+      "terms": [
+        "NREDCAP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "MPUVN; Rewa solar park (benchmark tariff); MP DISCOM net metering.",
+      "terms": [
+        "MPUVN",
+        "Rewa"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.OD",
+      "detail": "OREDA; state top-up subsidy for residential rooftop (verify amounts).",
+      "terms": [
+        "OREDA"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Special-category CFA (higher PM Surya Ghar rates, verify) for north-eastern states, J&K, Ladakh, HP, UK, islands.",
+      "terms": [
+        "APDCL"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Special-category CFA rates; HIMURJA.",
+      "terms": [
+        "HIMURJA"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Special-category CFA; UREDA.",
+      "terms": [
+        "UREDA"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Special-category CFA; JAKEDA.",
+      "terms": [
+        "JAKEDA"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Goa state top-up subsidy and GEDA (Goa) net metering — verify.",
+      "terms": [
+        "GEDA Goa"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "WBREDA; WBSEDCL net metering with relatively lower uptake; CESC in Kolkata.",
+      "terms": [
+        "WBSEDCL",
+        "CESC"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "BREDA; NBPDCL/SBPDCL; pre-paid smart meters with net metering.",
+      "terms": [
+        "BREDA"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CG",
+      "detail": "CREDA solar pumps (Saur Sujala) model.",
+      "terms": [
+        "CREDA"
+      ],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "plate",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.module_supply"
+    },
+    {
+      "term": "solar plate",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.module_supply"
+    },
+    {
+      "term": "patti",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.module_supply"
+    },
+    {
+      "term": "betri",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.battery_storage"
+    },
+    {
+      "term": "tubular",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.battery_storage"
+    },
+    {
+      "term": "stand",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.mounting_structure"
+    },
+    {
+      "term": "dhancha",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.mounting_structure"
+    },
+    {
+      "term": "fitting",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.installation_commissioning"
+    },
+    {
+      "term": "lagwai",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.installation_commissioning"
+    },
+    {
+      "term": "sabsidi",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.pm_surya_ghar_subsidy"
+    },
+    {
+      "term": "anudan",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.pm_surya_ghar_subsidy"
+    },
+    {
+      "term": "sahay",
+      "lang": "gu_latn",
+      "means": "chg.solar_renewable_energy.pm_surya_ghar_subsidy"
+    },
+    {
+      "term": "maaniyam",
+      "lang": "ta_latn",
+      "means": "chg.solar_renewable_energy.pm_surya_ghar_subsidy"
+    },
+    {
+      "term": "net meter",
+      "lang": "en",
+      "means": "chg.solar_renewable_energy.bidirectional_meter"
+    },
+    {
+      "term": "export unit",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.net_metering_export_credit"
+    },
+    {
+      "term": "pavan chakki",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.wtg_supply"
+    },
+    {
+      "term": "kaatraadi",
+      "lang": "ta_latn",
+      "means": "chg.solar_renewable_energy.wtg_supply"
+    },
+    {
+      "term": "kisan ansh",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.kusum_farmer_share"
+    },
+    {
+      "term": "khedut falo",
+      "lang": "gu_latn",
+      "means": "chg.solar_renewable_energy.kusum_farmer_share"
+    },
+    {
+      "term": "file charge",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.liaisoning_net_metering"
+    },
+    {
+      "term": "panel safai",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.panel_cleaning"
+    },
+    {
+      "term": "solar geyser",
+      "lang": "hi_latn",
+      "means": "chg.solar_renewable_energy.solar_water_heater"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "Wp",
+      "kWp",
+      "per watt",
+      "solar module",
+      "PV module",
+      "DCR",
+      "ALMM",
+      "on-grid inverter",
+      "net metering",
+      "PM Surya Ghar",
+      "70:30",
+      "70% goods",
+      "CFA",
+      "PPA",
+      "₹/kWh",
+      "MNRE"
+    ],
+    "medium": [
+      "mono PERC",
+      "TOPCon",
+      "bifacial",
+      "ACDB",
+      "DCDB",
+      "MC4",
+      "earthing",
+      "LA",
+      "structure",
+      "PCU",
+      "MPPT",
+      "KUSUM",
+      "LPD",
+      "CUF",
+      "PR",
+      "JMR",
+      "wheeling",
+      "banking"
+    ],
+    "weak": [
+      "inverter",
+      "battery",
+      "panel",
+      "kW",
+      "units"
+    ],
+    "hsn_prefixes": [
+      "8541",
+      "854143",
+      "850440",
+      "8507",
+      "8502",
+      "850231",
+      "8419",
+      "8413",
+      "2716",
+      "9987"
+    ],
+    "units": [
+      "unit.kw",
+      "unit.kwh",
+      "unit.piece",
+      "unit.set",
+      "unit.metre",
+      "unit.kilogram",
+      "unit.acre"
+    ],
+    "negative": [
+      "home UPS inverter only with no solar",
+      "car battery",
+      "electrical contractor wiring per point without solar"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.solar_renewable_energy.kwp_sum",
+      "check": "system_capacity_kwp = Σ module_qty * wp_rating / 1000 (±0.01 kWp)",
+      "severity": "error",
+      "tolerance": "0.01 kWp"
+    },
+    {
+      "id": "rule.solar_renewable_energy.wp_amount",
+      "check": "module/turnkey amount = total_wp * rate_per_wp (±₹1)",
+      "severity": "error",
+      "tolerance": "₹1"
+    },
+    {
+      "id": "rule.solar_renewable_energy.split_70_30",
+      "check": "goods_value = 0.70 * gross_consideration and service_value = 0.30 * gross (±₹1) when SPGS EPC",
+      "severity": "error",
+      "tolerance": "₹1"
+    },
+    {
+      "id": "rule.solar_renewable_energy.effective_rate",
+      "check": "total GST / gross ≈ 8.9% for 70:30 at 5%/18% (13.8% for pre-22-Sep-2025 invoices at 12%/18%)",
+      "severity": "warn",
+      "tolerance": "0.05 pp"
+    },
+    {
+      "id": "rule.solar_renewable_energy.subsidy_not_deducted",
+      "check": "subsidy (CFA/state) must not reduce taxable value; appears only as memo",
+      "severity": "error"
+    },
+    {
+      "id": "rule.solar_renewable_energy.cfa_cap",
+      "check": "CFA ≤ 30,000*min(kW,2) + 18,000*min(max(kW-2,0),1) and ≤ 78,000 (general category)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.solar_renewable_energy.dc_ac_ratio",
+      "check": "kWp / inverter kW between 0.9 and 1.4",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.solar_renewable_energy.dcr_for_subsidy",
+      "check": "scheme = pm_surya_ghar or KUSUM ⇒ dcr_flag = true and almm_listed = true",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.solar_renewable_energy.battery_rate",
+      "check": "batteries at 18% (not 5%) even on solar invoices, unless integrated system classification proven",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.solar_renewable_energy.energy_amount",
+      "check": "energy_charge = kwh_billed * tariff_per_kwh (±₹1); GST on energy = 0",
+      "severity": "error",
+      "tolerance": "₹1"
+    },
+    {
+      "id": "rule.solar_renewable_energy.net_units",
+      "check": "net_kwh = import - export; banked units carry forward per state regulation",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.solar_renewable_energy.cuf_plausible",
+      "check": "monthly kWh / (kWp * hours_in_month) between 0.08 and 0.28",
+      "severity": "info"
+    },
+    {
+      "id": "rule.solar_renewable_energy.price_band",
+      "check": "turnkey rooftop ₹40-80/Wp residential, ₹30-45/Wp C&I; outside band flag",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "PM Surya Ghar residential rooftop 3.3 kWp (6 x 550 Wp DCR), Lucknow — empanelled vendor tax invoice with 70:30 split",
+      "scale": "scale.micro",
+      "state": "state.UP",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "scheme": "pm_surya_ghar",
+        "discom_name": "MVVNL (illustrative)",
+        "discom_consumer_no": "XXXXXXXX12",
+        "system_capacity_kwp": 3.3,
+        "ac_capacity_kw": 3.0,
+        "metering_type": "net_metering",
+        "place_of_supply": "state.UP"
+      },
+      "lines": [
+        {
+          "item": "Solar PV module 550 Wp mono PERC DCR, ALMM",
+          "qty": 6,
+          "wp_rating": 550,
+          "total_wp": 3300,
+          "hsn": "854143",
+          "note": "bundled"
+        },
+        {
+          "item": "3 kW on-grid string inverter",
+          "qty": 1,
+          "hsn": "850440",
+          "note": "bundled"
+        },
+        {
+          "item": "GI elevated structure, DC/AC cables, ACDB/DCDB, 3 earthing pits + LA",
+          "qty": 1,
+          "note": "bundled"
+        },
+        {
+          "item": "Installation, testing & commissioning; net-meter liaison; 5-year CMC",
+          "qty": 1,
+          "note": "bundled"
+        },
+        {
+          "item": "Turnkey SPGS price 3,300 Wp x ₹54.50/Wp",
+          "amount": 179850.0
+        }
+      ],
+      "totals": {
+        "gross_consideration": 179850.0,
+        "deemed_goods_70pct": 125895.0,
+        "cgst_2_5pct_on_goods": 3147.38,
+        "sgst_2_5pct_on_goods": 3147.38,
+        "deemed_services_30pct": 53955.0,
+        "cgst_9pct_on_services": 4855.95,
+        "sgst_9pct_on_services": 4855.95,
+        "total_gst": 16006.66,
+        "effective_gst_pct": 8.9,
+        "invoice_total": 195856.66,
+        "round_off": 0.34,
+        "invoice_total_rounded": 195857.0,
+        "memo_central_cfa_expected": 78000,
+        "memo_up_state_subsidy_expected_verify": 30000,
+        "memo_net_cost_to_consumer_after_subsidies": 87857.0
+      },
+      "notes": "Subsidies are memo only — credited to the consumer's bank account after DISCOM inspection & net-meter installation; GST is on the full ₹1,79,850. Net-meter and DISCOM fees paid by consumer directly (or by vendor as pure agent at actuals). Effective GST 8.9% = 0.7x5% + 0.3x18% (verify 70:30 retention post GST 2.0). UP state top-up ₹15,000/kW max ₹30,000 — verify current."
+    },
+    {
+      "title": "Kacha estimate — 1 kW off-grid solar with battery for a dhani, Barmer (local electrician-dealer, unregistered)",
+      "scale": "scale.nano",
+      "state": "state.RJ",
+      "header": {
+        "doc": "doc.estimate_kacha_bill",
+        "printed_as": "hand-written estimate on shop pad, Hindi",
+        "supplier_gstin": null,
+        "customer": "farmer household"
+      },
+      "lines": [
+        {
+          "item": "Solar plate 545 W (non-DCR)",
+          "qty": 2,
+          "rate": 13500.0,
+          "amount": 27000.0
+        },
+        {
+          "item": "1 kVA solar PCU (inverter)",
+          "qty": 1,
+          "rate": 12500.0,
+          "amount": 12500.0
+        },
+        {
+          "item": "150 Ah tubular battery",
+          "qty": 2,
+          "rate": 13000.0,
+          "amount": 26000.0
+        },
+        {
+          "item": "Stand (lohe ka dhancha), taar, DB, earthing",
+          "qty": 1,
+          "rate": 6500.0,
+          "amount": 6500.0
+        },
+        {
+          "item": "Fitting majduri",
+          "qty": 1,
+          "rate": 2500.0,
+          "amount": 2500.0
+        }
+      ],
+      "totals": {
+        "kul": 74500.0,
+        "kam kiya (discount)": 1000.0,
+        "net": 73500.0,
+        "advance (bayana) liya": 20000.0,
+        "baaki on fitting": 53500.0,
+        "gst": 0
+      },
+      "notes": "No GST charged (unregistered, turnover under ₹40 L). If registered: modules 5%, solar PCU 5% (verify), batteries 18%, structure/wires 18%, labour 18% — or 70:30 if sold as an installed system under one contract. Words seen: 'plate', 'patti', 'betri', 'stand', 'fitting', 'bayana', 'baaki'."
+    },
+    {
+      "title": "500 kWp factory rooftop EPC (capex) — milestone 2 invoice (60% on material delivery), Chakan, Pune",
+      "scale": "scale.large",
+      "state": "state.MH",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "e_invoice": "doc.e_invoice_irn",
+        "system_capacity_kwp": 500,
+        "contract_value": 19000000.0,
+        "rate_per_wp": 38.0,
+        "metering_type": "net_metering",
+        "discom_name": "MSEDCL",
+        "place_of_supply": "state.MH",
+        "milestones": "10% advance / 60% material delivery / 20% mechanical completion / 10% commissioning & PR test"
+      },
+      "lines": [
+        {
+          "item": "Milestone 2 — 60% of contract value ₹19,000,000 (500,000 Wp x ₹38/Wp)",
+          "amount": 11400000.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 11400000.0,
+        "deemed_goods_70pct": 7980000.0,
+        "cgst_2_5pct": 199500.0,
+        "sgst_2_5pct": 199500.0,
+        "deemed_services_30pct": 3420000.0,
+        "cgst_9pct": 307800.0,
+        "sgst_9pct": 307800.0,
+        "invoice_total": 12414600.0,
+        "buyer_tds_194C_2pct_on_taxable_memo": 228000.0,
+        "net_receivable": 12186600.0
+      },
+      "notes": "70:30 applied to each milestone pro rata (common practice; verify). E-way bills for each truck of modules/structure reference this contract. TDS: many buyers deduct 194C 2% on full taxable value; some deduct 194Q 0.1% on goods portion — contract-dependent (2025 Act sec 393). Net-metering above 1 MW / CEIG approval rules state-specific."
+    },
+    {
+      "title": "Third-party open-access solar PPA — monthly energy invoice, Karnataka (developer to industrial consumer)",
+      "scale": "scale.enterprise_listed",
+      "state": "state.KA",
+      "header": {
+        "doc": "doc.bill_of_supply",
+        "ppa_reference": "PPA dated 01-04-2025, 25 yrs, fixed tariff ₹4.10/kWh",
+        "billing_period": "01-11-2026 to 30-11-2026",
+        "metering_type": "net_billing",
+        "jmr": "joint meter reading at injection point, ABT meter, after banking & losses"
+      },
+      "lines": [
+        {
+          "item": "Energy delivered at consumer end (post wheeling/banking losses)",
+          "kwh": 1200000,
+          "tariff": 4.1,
+          "amount": 4920000.0
+        },
+        {
+          "item": "Deemed generation — 18,000 kWh grid unavailability (verify GST view)",
+          "kwh": 18000,
+          "tariff": 4.1,
+          "amount": 73800.0
+        }
+      ],
+      "totals": {
+        "total": 4993800.0,
+        "gst": 0,
+        "prompt_payment_rebate_1pct_if_paid_in_7_days_memo": 49938.0,
+        "buyer_tds_194Q_0_1pct_memo": 4993.8,
+        "net_if_rebate_and_tds": 4938868.2
+      },
+      "notes": "Electricity (2716) exempt → bill of supply, no GST. Wheeling, transmission, CSS, additional surcharge, banking charges are billed by DISCOM on the consumer's HT bill, not here. TDS 194Q 0.1% where buyer turnover > ₹10 cr and purchases from the seller exceed ₹50 L in the year (2025 Act sec 393; verify)."
+    },
+    {
+      "title": "O&M quarterly invoice — 1 MWp ground-mount plant, Telangana",
+      "scale": "scale.small",
+      "state": "state.TS",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "sac": "998719 (verify)",
+        "om_period": "Q3 FY 2026-27",
+        "capacity_mw": 1.0
+      },
+      "lines": [
+        {
+          "item": "Comprehensive O&M ₹3,50,000 per MW per year — quarterly",
+          "amount": 87500.0
+        },
+        {
+          "item": "Additional module cleaning cycles 2 x 1,000 kWp x ₹6/kWp",
+          "amount": 12000.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 99500.0,
+        "cgst_9pct": 8955.0,
+        "sgst_9pct": 8955.0,
+        "invoice_total": 117410.0,
+        "buyer_tds_194C_2pct_memo": 1990.0,
+        "net_receivable": 115420.0
+      },
+      "notes": "O&M services 18%. PR shortfall compensation for the quarter (if any) issued as separate credit note."
+    }
+  ],
+  "edge_cases": [
+    "70:30 deeming applies only where the SPGS is supplied along with services under a single contract; split contracts (supply + installation) by the same group may be recharacterised as a composite EPC (AAR history) — check both invoices together.",
+    "Invoices straddling 22 Sep 2025: goods portion at 12% before, 5% after (time-of-supply rules); advance received before at old rate.",
+    "Subsidy shown as a deduction on the invoice ('less subsidy ₹78,000') — taxable value must still be the full price; flag as presentation error.",
+    "Batteries in hybrid systems: vendors sometimes bundle at 5%; batteries have their own 18% rate unless the whole is classified as one solar device (verify).",
+    "DISCOM fees collected by vendor in lump 'net metering charges ₹8,000' with no DISCOM receipt — cannot be pure agent; taxable at 18% as vendor's service.",
+    "RESCO developer selling kWh (exempt) cannot claim ITC on the plant; if it also does taxable EPC, ITC apportionment (rule 42/43) needed.",
+    "Deemed generation / take-or-pay compensation GST treatment disputed (exempt electricity vs 18% service).",
+    "Wind EPC: 70:30 deeming text refers to solar power generating systems; wind contracts usually split supply/service — verify.",
+    "Imported modules not on ALMM cannot be used for net-metered/govt projects; invoices for such projects listing non-ALMM makes are a red flag.",
+    "Group/virtual net metering for housing societies: energy credits split among members — not a GST supply.",
+    "Solar on a builder's under-construction project: forms part of works contract (18%) or of the 1%/5% apartment price, not 8.9%.",
+    "Kacha estimates use 'plate' and 'watt' loosely (e.g. '2 plate 545') — parse plate count x Wp."
+  ],
+  "related_verticals": [
+    "vert.utilities_electricity_water_telecom",
+    "vert.construction_contracting_real_estate",
+    "vert.consumer_electronics_mobile",
+    "vert.industrial_machinery_spares",
+    "vert.import_export_trade",
+    "vert.repair_maintenance_amc",
+    "vert.agri_inputs",
+    "vert.government_supply_b2g",
+    "vert.steel_metals_scrap"
+  ],
+  "sources_to_verify": [
+    "CBIC goods rate notifications effective 22 Sep 2025 — entry for solar power based devices / SPGS and the 70:30 explanation",
+    "MNRE PM Surya Ghar: Muft Bijli Yojana operational guidelines (CFA slabs, special-category rates, vendor/CMC norms)",
+    "MNRE ALMM orders (List-I modules, List-II cells effective date)",
+    "State ERC net-metering / gross-metering / green energy open access regulations (MERC, KERC, TNERC, GERC, UPERC, DERC, etc.)",
+    "CBIC clarification on GST on ancillary services by DISCOMs (application, meter rent, testing)",
+    "CBIC circular on liquidated damages / compensation (sec 7) for deemed generation & PR shortfall",
+    "Customs tariff for cells/modules (BCD) and current anti-dumping/safeguard notifications",
+    "Income-tax Act 2025 section 393 TDS table (194C, 194Q equivalents)",
+    "State subsidy schemes: UPNEDA, OREDA, Goa, Delhi GBI, Assam"
+  ]
+}

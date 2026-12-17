@@ -1,0 +1,4752 @@
+{
+  "id": "vert.timber_forest_produce",
+  "name": "Timber, sawmills and forest produce (logs, sawn timber, bamboo, fuelwood, tendu, MFP)",
+  "sector": "mixed",
+  "summary": "Billing of round logs (hoppus or true volume), sawn timber (cft from L x W x T), peeler/pulpwood by weight, bamboo, fuelwood, charcoal, sandalwood, tendu leaves (per standard bag) and minor forest produce; forest department / corporation depot auctions (bid + forest levies + GST + TCS), sawmill job work, transit-pass regimes and income-tax TCS (2.5% timber/forest produce, 5% tendu). From a village firewood seller with a kacha parchi to state forest corporations and listed plywood/paper companies buying wood.",
+  "subsegments": [
+    {
+      "id": "vert.timber_forest_produce.forest_depot_auction",
+      "name": "Forest department / corporation depot auctions",
+      "notes": "Teak, sal, deodar, bamboo, fuelwood lots in state depots; increasingly e-auction.",
+      "billing_specifics": [
+        "Bid per cum or per lot; EMD + 25% security at hammer; balance in fixed days",
+        "FDT / forest cess where levied, depot charges",
+        "GST on bid + levies; TCS 2.5% (5% tendu)",
+        "Transit pass issued only after full payment; ground rent if not lifted"
+      ]
+    },
+    {
+      "id": "vert.timber_forest_produce.timber_merchant_sawmill",
+      "name": "Timber merchants and sawmills",
+      "notes": "Retail timber marts and sawmills (aara machine) selling sawn sizes.",
+      "billing_specifics": [
+        "Per cft by species/grade; sizes L x W x T",
+        "Sawing (chirai), planing (randa), seasoning, treatment add-ons",
+        "Cutting wastage % for odd sizes",
+        "Job-work sawing of customer logs per cft"
+      ]
+    },
+    {
+      "id": "vert.timber_forest_produce.plywood_peeler_pulpwood",
+      "name": "Agro-forestry peeler logs and pulpwood",
+      "notes": "Eucalyptus, poplar, melia, subabul, casuarina to plywood (Yamunanagar, Gandhidham) and paper mills.",
+      "billing_specifics": [
+        "Weighbridge net weight x rate per quintal/tonne",
+        "Moisture/green cut",
+        "Bought from farmers (no GST) and sold with GST by traders",
+        "Many states exempt these species from TP"
+      ]
+    },
+    {
+      "id": "vert.timber_forest_produce.imported_timber",
+      "name": "Imported logs and sawn timber",
+      "notes": "Kandla/Gandhidham, Tuticorin, Mangaluru, Kolkata hubs.",
+      "billing_specifics": [
+        "Per cbm (JAS) or hoppus cft/hoppus ton",
+        "Customs + fumigation in landed cost",
+        "Inter-state sales with IGST + TCS"
+      ]
+    },
+    {
+      "id": "vert.timber_forest_produce.bamboo",
+      "name": "Bamboo",
+      "notes": "Forest depots, NE states, farm bamboo; paper mills.",
+      "billing_specifics": [
+        "Per piece/100 pieces by length & girth; per notional tonne for industry",
+        "Royalty to forest dept for lease removal",
+        "Farm bamboo exempt from TP after 2017 amendment (state rules vary)"
+      ]
+    },
+    {
+      "id": "vert.timber_forest_produce.fuelwood_charcoal",
+      "name": "Fuelwood and charcoal",
+      "notes": "",
+      "billing_specifics": [
+        "Per quintal / load / bundle",
+        "Mostly cash, unregistered",
+        "Charcoal per kg/bori"
+      ]
+    },
+    {
+      "id": "vert.timber_forest_produce.tendu_leaves",
+      "name": "Tendu / kendu leaves",
+      "notes": "Nationalised trade in MP, CG, OD, MH, JH, AP, TS, GJ, RJ (verify); state federations sell advance lots.",
+      "billing_specifics": [
+        "Per standard bag; collection wage to gatherers + incentive bonus",
+        "RCM GST (recipient pays) and TCS 5%",
+        "Purchaser lifts from godowns by deadline"
+      ]
+    },
+    {
+      "id": "vert.timber_forest_produce.mfp_ntfp",
+      "name": "Minor forest produce (lac, mahua, sal seed, chironji, harra, tamarind, honey, resin)",
+      "notes": "Primary societies, TRIFED/state federations, haat traders.",
+      "billing_specifics": [
+        "Per kg/quintal, MSP for MFP",
+        "Agent commission / mandi fee where levied",
+        "TCS 2.5% only for produce obtained under forest lease"
+      ]
+    },
+    {
+      "id": "vert.timber_forest_produce.sandalwood_red_sanders",
+      "name": "Sandalwood and red sanders",
+      "notes": "Government depot auctions only (red sanders export restricted).",
+      "billing_specifics": [
+        "Class-wise per kg rates",
+        "Strict transit and possession permits"
+      ]
+    },
+    {
+      "id": "vert.timber_forest_produce.logging_contractors",
+      "name": "Felling and logging contractors",
+      "notes": "",
+      "billing_specifics": [
+        "Per tree / per cum / per quintal for felling and extraction",
+        "Support services to forestry - GST verify; TDS 194C/393"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.auctioneer",
+    "role.manufacturer",
+    "role.trader_stockist",
+    "role.wholesaler",
+    "role.dealer",
+    "role.retailer",
+    "role.job_worker",
+    "role.contractor",
+    "role.cooperative_society",
+    "role.farmer_producer",
+    "role.importer",
+    "role.transporter"
+  ],
+  "typical_channels": [
+    "chan.auction",
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.walk_in_counter",
+    "chan.import",
+    "chan.institutional",
+    "chan.b2c_retail"
+  ],
+  "hsn_sac": [
+    {
+      "code": "4401",
+      "description": "Fuel wood; wood in chips; sawdust",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "4402",
+      "description": "Wood charcoal",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "4403",
+      "description": "Wood in the rough (round logs)",
+      "gst_rate_pct": 18,
+      "notes": "Verify post GST 2.0",
+      "confidence": "verify"
+    },
+    {
+      "code": "4404",
+      "description": "Hoopwood, split poles, piles, pickets",
+      "gst_rate_pct": 5,
+      "notes": "Verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4406",
+      "description": "Railway sleepers of wood",
+      "gst_rate_pct": 5,
+      "notes": "Verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4407",
+      "description": "Wood sawn or chipped lengthwise (sawn timber)",
+      "gst_rate_pct": 18,
+      "notes": "Verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4409",
+      "description": "Wood continuously shaped (moulded, tongued, grooved)",
+      "gst_rate_pct": 18,
+      "notes": "Verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "1401",
+      "description": "Bamboos, rattans (vegetable materials for plaiting)",
+      "gst_rate_pct": 5,
+      "notes": "Verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "1404",
+      "description": "Vegetable products n.e.s. - tendu (bidi wrapper) leaves",
+      "gst_rate_pct": 5,
+      "notes": "18% before GST 2.0; RCM applies - verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "1301",
+      "description": "Lac; natural gums, resins (incl. pine resin/lisa)",
+      "gst_rate_pct": 5,
+      "notes": "Verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "1207",
+      "description": "Other oil seeds (sal seed, mahua seed/tora, kusum)",
+      "gst_rate_pct": 5,
+      "notes": "Verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "0409",
+      "description": "Natural honey",
+      "gst_rate_pct": 5,
+      "notes": "Verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "0813",
+      "description": "Dried tamarind / dried fruits",
+      "gst_rate_pct": 5,
+      "notes": "Fresh tamarind exempt - verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "9988",
+      "description": "Job work - sawing/treatment of customer's wood",
+      "gst_rate_pct": 18,
+      "notes": "Residual job-work rate after GST 2.0 - verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "9986",
+      "description": "Support services to agriculture, forestry, logging",
+      "gst_rate_pct": 18,
+      "notes": "Some agri support services exempt; forestry/logging - verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "996511",
+      "description": "Road transport of goods (GTA)",
+      "gst_rate_pct": 5,
+      "notes": "5% no ITC or 18% with ITC",
+      "confidence": "statutory"
+    }
+  ],
+  "billing_models": [
+    "bm.volume_based",
+    "bm.weight_based",
+    "bm.per_piece",
+    "bm.auction",
+    "bm.per_trip",
+    "bm.job_work_conversion",
+    "bm.contract_rate"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.timber_forest_produce.depot",
+      "name": "Forest depot / sale point",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "depot",
+          "kashth agar",
+          "timber depot"
+        ],
+        "hi": [
+          "काष्ठागार"
+        ],
+        "hi_latn": [
+          "kashthagar",
+          "depo"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.auction_date",
+      "name": "Auction date / sale no.",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "auction date",
+          "sale no"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.forest_division",
+      "name": "Forest division / range",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "division",
+          "range",
+          "van mandal"
+        ],
+        "hi_latn": [
+          "van mandal",
+          "van parikshetra"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.tp_no",
+      "name": "Transit pass no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "TP no",
+          "transit pass",
+          "permit no"
+        ],
+        "hi_latn": [
+          "TP"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.tp_validity",
+      "name": "Transit pass validity / route",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "valid till",
+          "route"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.buyer_licence",
+      "name": "Buyer licence / registration (sawmill / timber trade licence)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "licence no",
+          "sawmill licence",
+          "timber depot licence"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.tcs_declaration",
+      "name": "TCS manufacturing declaration",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "27C",
+          "declaration"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.emd_paid",
+      "name": "EMD / security paid",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EMD",
+          "security"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.lifting_deadline",
+      "name": "Lifting / removal deadline",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "removal period",
+          "lifting by"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.ewb_no",
+      "name": "E-way bill",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EWB"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.rcm_flag",
+      "name": "Tax payable on reverse charge",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "reverse charge",
+          "RCM"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.felling_permit_no",
+      "name": "Felling permission no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "felling permit",
+          "katai anumati"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.primary_society",
+      "name": "Primary forest produce society / phad",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "society",
+          "phad",
+          "samiti"
+        ],
+        "hi_latn": [
+          "samiti",
+          "phad"
+        ]
+      }
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.timber_forest_produce.species",
+      "name": "Species",
+      "type": "enum",
+      "enum": [
+        "teak/sagwan",
+        "sal",
+        "sheesham/rosewood",
+        "deodar",
+        "kail",
+        "chir pine",
+        "imported pine (NZ/radiata)",
+        "eucalyptus/safeda",
+        "poplar",
+        "mango",
+        "neem",
+        "babul/kikar",
+        "jamun",
+        "haldu",
+        "salai",
+        "rubberwood",
+        "anjili/aini",
+        "mahogany",
+        "padauk",
+        "gurjan",
+        "silver oak",
+        "bamboo",
+        "sandalwood",
+        "mixed jungle wood"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "species",
+          "wood",
+          "item"
+        ],
+        "hi_latn": [
+          "lakdi ki kism",
+          "jaat"
+        ],
+        "ml_latn": [
+          "inam"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.form",
+      "name": "Form",
+      "type": "enum",
+      "enum": [
+        "round log",
+        "pole/balli",
+        "sawn plank",
+        "scantling/beam",
+        "batten/reeper",
+        "firewood",
+        "peeler log",
+        "bamboo",
+        "charcoal",
+        "tendu leaves",
+        "MFP",
+        "chips/sawdust"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "form",
+          "type"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.lot_no",
+      "name": "Lot number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "lot no",
+          "lot"
+        ],
+        "hi_latn": [
+          "lot"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.log_no",
+      "name": "Log / piece number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "log no",
+          "piece no",
+          "number"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.length",
+      "name": "Length",
+      "type": "quantity",
+      "unit": "unit.foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "length",
+          "L",
+          "lambai"
+        ],
+        "hi_latn": [
+          "lambai"
+        ]
+      },
+      "notes": "Logs: feet or metres; KL may use kol"
+    },
+    {
+      "id": "fld.timber_forest_produce.mid_girth",
+      "name": "Mid-girth",
+      "type": "quantity",
+      "unit": "unit.inch",
+      "required": false,
+      "aliases": {
+        "en": [
+          "girth",
+          "mid girth",
+          "G",
+          "golai",
+          "circumference"
+        ],
+        "hi_latn": [
+          "golai",
+          "ghera"
+        ],
+        "ml_latn": [
+          "vannam"
+        ]
+      },
+      "notes": "Over-bark or under-bark; cm or inch"
+    },
+    {
+      "id": "fld.timber_forest_produce.girth_class",
+      "name": "Girth class",
+      "type": "enum",
+      "enum": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "poles",
+        "below 30 cm"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "girth class",
+          "class"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.hoppus_volume_cft",
+      "name": "Hoppus volume (h.cft)",
+      "type": "quantity",
+      "unit": "unit.hoppus_cft",
+      "required": false,
+      "aliases": {
+        "en": [
+          "h.cft",
+          "hoppus cft",
+          "quarter girth volume"
+        ]
+      },
+      "validation": "(G_in/4)^2 * L_ft / 144"
+    },
+    {
+      "id": "fld.timber_forest_produce.true_volume_cum",
+      "name": "True volume (cum)",
+      "type": "quantity",
+      "unit": "unit.cubic_metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "cum",
+          "cbm",
+          "m3",
+          "true volume",
+          "ghan meter"
+        ],
+        "hi_latn": [
+          "ghan meter"
+        ]
+      },
+      "validation": "G_m^2 * L_m / (4*pi); hoppus = 0.7854 x true"
+    },
+    {
+      "id": "fld.timber_forest_produce.sawn_dimensions",
+      "name": "Sawn size (L x W x T)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "size",
+          "L x W x T",
+          "naap"
+        ],
+        "hi_latn": [
+          "naap",
+          "saiz"
+        ]
+      },
+      "examples": [
+        "12' x 8\" x 1\"",
+        "7' x 5\" x 3\""
+      ]
+    },
+    {
+      "id": "fld.timber_forest_produce.pieces",
+      "name": "Pieces / logs / nos",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pcs",
+          "nos",
+          "logs"
+        ],
+        "hi_latn": [
+          "nag",
+          "naga",
+          "adad"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.cft",
+      "name": "Cubic feet (sawn)",
+      "type": "quantity",
+      "unit": "unit.cubic_foot",
+      "required": true,
+      "aliases": {
+        "en": [
+          "cft",
+          "c.ft",
+          "cu ft",
+          "ghan fut"
+        ],
+        "hi_latn": [
+          "ghan fut",
+          "ghanfoot",
+          "cft"
+        ]
+      },
+      "validation": "sum(L_ft*W_in*T_in/144*pcs)"
+    },
+    {
+      "id": "fld.timber_forest_produce.grade",
+      "name": "Quality grade",
+      "type": "enum",
+      "enum": [
+        "A/first",
+        "B/second",
+        "C/third",
+        "export",
+        "defective",
+        "mixed"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "grade",
+          "quality"
+        ],
+        "hi_latn": [
+          "number 1",
+          "do number"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.defect_pct",
+      "name": "Defect allowance %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "defect",
+          "hollow %",
+          "allowance"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.rate_per_unit",
+      "name": "Rate",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "per cft",
+          "per cum",
+          "per qtl",
+          "per SB"
+        ],
+        "hi_latn": [
+          "bhav",
+          "dar"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.gross_weight_qtl",
+      "name": "Gross weight",
+      "type": "quantity",
+      "unit": "unit.quintal",
+      "required": false,
+      "aliases": {
+        "en": [
+          "gross"
+        ],
+        "hi_latn": [
+          "bhara"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.tare_weight_qtl",
+      "name": "Tare weight",
+      "type": "quantity",
+      "unit": "unit.quintal",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tare"
+        ],
+        "hi_latn": [
+          "khali"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.net_weight_qtl",
+      "name": "Net weight",
+      "type": "quantity",
+      "unit": "unit.quintal",
+      "required": false,
+      "aliases": {
+        "en": [
+          "net",
+          "net wt"
+        ],
+        "hi_latn": [
+          "shuddh vajan"
+        ]
+      },
+      "validation": "gross - tare"
+    },
+    {
+      "id": "fld.timber_forest_produce.moisture_pct",
+      "name": "Moisture %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "moisture",
+          "MC%"
+        ],
+        "hi_latn": [
+          "nami"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.standard_bags",
+      "name": "Standard bags (tendu)",
+      "type": "quantity",
+      "unit": "unit.bag",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SB",
+          "standard bag",
+          "manak bora"
+        ],
+        "hi_latn": [
+          "manak bora"
+        ]
+      },
+      "notes": "1 SB = 1000 bundles (gaddi) of 50 leaves (verify state norm)"
+    },
+    {
+      "id": "fld.timber_forest_produce.bundles",
+      "name": "Bundles / gaddi / gattha",
+      "type": "quantity",
+      "unit": "unit.bundle",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bundles"
+        ],
+        "hi_latn": [
+          "gaddi",
+          "gattha",
+          "bojha"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.hsn",
+      "name": "HSN",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HSN"
+        ]
+      },
+      "examples": [
+        "4403",
+        "4407",
+        "4401",
+        "1404"
+      ]
+    },
+    {
+      "id": "fld.timber_forest_produce.hammer_mark",
+      "name": "Hammer / property mark",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "hammer mark",
+          "property mark"
+        ]
+      }
+    },
+    {
+      "id": "fld.timber_forest_produce.season_year",
+      "name": "Season / crop year",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "season",
+          "crop year"
+        ]
+      },
+      "examples": [
+        "2026"
+      ]
+    },
+    {
+      "id": "fld.timber_forest_produce.amount",
+      "name": "Line amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "rakam"
+        ],
+        "hi_latn": [
+          "rakam",
+          "raashi"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.timber_forest_produce.lot_bid_value",
+      "name": "Auction lot bid / hammer value",
+      "kind": "base_value",
+      "description": "Value of a forest-depot lot knocked down to the highest bidder (per cum / per cft / per lot / per standard bag); basis of FDT, GST and TCS.",
+      "aliases": {
+        "en": [
+          "bid amount",
+          "bid value",
+          "lot value",
+          "hammer price",
+          "knocked down price",
+          "sale value",
+          "auction price"
+        ],
+        "hi": [
+          "बोली राशि",
+          "लॉट मूल्य",
+          "नीलाम राशि"
+        ],
+        "hi_latn": [
+          "boli",
+          "boli rashi",
+          "neelam",
+          "nilami",
+          "lot keemat"
+        ],
+        "mr_latn": [
+          "lilav",
+          "boli"
+        ],
+        "gu_latn": [
+          "haraaj",
+          "boli"
+        ],
+        "ta_latn": [
+          "yelam",
+          "elam"
+        ],
+        "te_latn": [
+          "velam"
+        ],
+        "kn_latn": [
+          "harāju",
+          "haraju"
+        ],
+        "ml_latn": [
+          "lelam"
+        ],
+        "or_latn": [
+          "nilam"
+        ],
+        "bn_latn": [
+          "nilam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bid",
+          "lot no",
+          "hammer",
+          "auction",
+          "knocked down",
+          "nilami",
+          "lelam"
+        ],
+        "regex": [
+          "(?i)lot\\s*no\\.?\\s*\\d+",
+          "(?i)(bid|hammer|auction)\\s*(price|value|amount)",
+          "(?i)ni?lam[i]?|lelam|yelam"
+        ],
+        "co_occurs_with": [
+          "fld.timber_forest_produce.lot_no",
+          "fld.timber_forest_produce.depot"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "lot_volume_cum * bid_rate_per_cum  |  lump-sum lot bid  |  standard_bags * rate_per_SB",
+        "typical_range": {
+          "teak_INR_per_cum": [
+            25000,
+            250000
+          ],
+          "sal_INR_per_cum": [
+            12000,
+            60000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "4403",
+        "notes": "Logs (4403) 18% - verify post GST 2.0; fuelwood 5%; bamboo/tendu per their headings. Forest department sales are taxable supplies of goods (state govt registered).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.auctioneer"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "Lot value",
+        "Bid amount",
+        "Sale price"
+      ]
+    },
+    {
+      "id": "chg.timber_forest_produce.log_value",
+      "name": "Round log value (per hoppus cft / cum / cft)",
+      "kind": "base_value",
+      "description": "Private log sale priced per hoppus cubic foot (quarter-girth), per true cum, or per cft by girth class and species.",
+      "aliases": {
+        "en": [
+          "log value",
+          "round log",
+          "per hoppus cft",
+          "per h.cft",
+          "per cum",
+          "logs"
+        ],
+        "hi": [
+          "लट्ठा",
+          "गोल लकड़ी"
+        ],
+        "hi_latn": [
+          "lattha",
+          "latha",
+          "gol lakdi",
+          "gola",
+          "lakdi"
+        ],
+        "mr_latn": [
+          "ondka",
+          "gol lakud"
+        ],
+        "gu_latn": [
+          "lakda na gola"
+        ],
+        "ta_latn": [
+          "maram",
+          "thadi"
+        ],
+        "ml_latn": [
+          "thadi",
+          "urul thadi"
+        ],
+        "kn_latn": [
+          "mara",
+          "dimme"
+        ],
+        "te_latn": [
+          "dungalu",
+          "kalapa"
+        ],
+        "bn_latn": [
+          "gnuri",
+          "kath"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "log",
+          "hoppus",
+          "h.cft",
+          "girth",
+          "round",
+          "lattha"
+        ],
+        "regex": [
+          "(?i)hop+us",
+          "(?i)\\bh\\.?\\s?cft\\b",
+          "(?i)mid[-\\s]?girth"
+        ],
+        "co_occurs_with": [
+          "fld.timber_forest_produce.mid_girth",
+          "fld.timber_forest_produce.length",
+          "fld.timber_forest_produce.hoppus_volume_cft"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume"
+        ],
+        "formula": "hoppus_cft * rate  |  cum * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "4403",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.trader_stockist",
+          "role.wholesaler",
+          "role.dealer",
+          "role.auctioneer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.sawn_timber_value",
+      "name": "Sawn timber value (per cft / cum)",
+      "kind": "base_value",
+      "description": "Planks, scantlings, beams, battens, door/window frames sawn to size; per cft = L(ft) x W(in) x T(in) / 144, by species and grade.",
+      "aliases": {
+        "en": [
+          "sawn timber",
+          "sized wood",
+          "planks",
+          "scantling",
+          "battens",
+          "rafters",
+          "beams",
+          "per cft"
+        ],
+        "hi": [
+          "चिरी लकड़ी",
+          "तख्ता",
+          "पट्टी"
+        ],
+        "hi_latn": [
+          "chiri lakdi",
+          "takhta",
+          "patti",
+          "patla",
+          "kadi",
+          "balli",
+          "chaukhat"
+        ],
+        "mr_latn": [
+          "phali",
+          "sagwani phali",
+          "vasa"
+        ],
+        "gu_latn": [
+          "paatiya",
+          "vasa"
+        ],
+        "ta_latn": [
+          "palagai",
+          "reepar"
+        ],
+        "ml_latn": [
+          "palaka",
+          "pattika",
+          "kazhukkol"
+        ],
+        "kn_latn": [
+          "halage",
+          "reeper"
+        ],
+        "te_latn": [
+          "chekka",
+          "palaka"
+        ],
+        "bn_latn": [
+          "takta",
+          "chera kath"
+        ],
+        "pa_latn": [
+          "phatte"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sawn",
+          "plank",
+          "scantling",
+          "batten",
+          "cft",
+          "takhta",
+          "patti",
+          "rafter",
+          "reeper"
+        ],
+        "regex": [
+          "(?i)\\d+(\\.\\d+)?\\s*['’]?\\s*[x×]\\s*\\d+(\\.\\d+)?\\s*[\"”]?\\s*[x×]\\s*\\d+(\\.\\d+)?",
+          "(?i)\\bc\\.?f\\.?t\\b"
+        ],
+        "co_occurs_with": [
+          "fld.timber_forest_produce.sawn_dimensions",
+          "fld.timber_forest_produce.cft"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.per_length",
+          "calc.per_piece"
+        ],
+        "formula": "sum(L_ft * W_in * T_in / 144 * pcs) * rate_per_cft",
+        "typical_range": {
+          "teak_INR_per_cft": [
+            2500,
+            9000
+          ],
+          "sal_INR_per_cft": [
+            1200,
+            2500
+          ],
+          "jungle_wood_INR_per_cft": [
+            700,
+            1800
+          ],
+          "pine_INR_per_cft": [
+            600,
+            1400
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "4407",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.trader_stockist",
+          "role.wholesaler",
+          "role.dealer",
+          "role.auctioneer",
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.peeler_log_value",
+      "name": "Peeler / pulpwood log value (per quintal / tonne)",
+      "kind": "base_value",
+      "description": "Agro-forestry eucalyptus, poplar, melia, subabul, casuarina sold by weight to plywood and paper mills; weighbridge net weight x rate per quintal/tonne.",
+      "aliases": {
+        "en": [
+          "peeler logs",
+          "pulpwood",
+          "veneer logs",
+          "per quintal",
+          "safeda",
+          "poplar"
+        ],
+        "hi": [
+          "सफेदा",
+          "पॉपलर"
+        ],
+        "hi_latn": [
+          "safeda",
+          "safeda lakdi",
+          "poplar",
+          "popular",
+          "gola"
+        ],
+        "pa_latn": [
+          "safeda",
+          "popular"
+        ],
+        "te_latn": [
+          "jamaayil",
+          "subabul"
+        ],
+        "ta_latn": [
+          "savukku",
+          "thailam maram"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "peeler",
+          "pulpwood",
+          "veneer log",
+          "safeda",
+          "poplar",
+          "eucalyptus",
+          "per quintal",
+          "per qtl"
+        ],
+        "regex": [
+          "(?i)peeler",
+          "(?i)pulp\\s*wood",
+          "(?i)safe?da"
+        ],
+        "co_occurs_with": [
+          "fld.timber_forest_produce.net_weight_qtl"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "net_qtl * rate_per_qtl",
+        "typical_range": {
+          "INR_per_qtl": [
+            400,
+            1400
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "4403",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.trader_stockist",
+          "role.wholesaler",
+          "role.dealer",
+          "role.auctioneer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.bamboo_value",
+      "name": "Bamboo value (per piece / bundle / notional tonne)",
+      "kind": "base_value",
+      "description": "Commercial bamboo by length/girth class per piece or per 100; industrial bamboo to paper mills per notional/air-dry tonne; bamboo from forest depots by lot.",
+      "aliases": {
+        "en": [
+          "bamboo",
+          "bamboo poles",
+          "industrial bamboo",
+          "commercial bamboo"
+        ],
+        "hi": [
+          "बांस"
+        ],
+        "hi_latn": [
+          "baans",
+          "bans",
+          "bas"
+        ],
+        "bn": [
+          "বাঁশ"
+        ],
+        "bn_latn": [
+          "bansh",
+          "bash"
+        ],
+        "as_latn": [
+          "bah"
+        ],
+        "or_latn": [
+          "baunsa"
+        ],
+        "te_latn": [
+          "veduru"
+        ],
+        "ta_latn": [
+          "moongil"
+        ],
+        "kn_latn": [
+          "bidiru"
+        ],
+        "ml_latn": [
+          "mula"
+        ],
+        "mr_latn": [
+          "baambu",
+          "kalak"
+        ],
+        "gu_latn": [
+          "vaans"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bamboo",
+          "baans",
+          "bans",
+          "veduru",
+          "moongil",
+          "notional tonne"
+        ],
+        "regex": [
+          "(?i)ba[a]?n[s]?\\b",
+          "(?i)bamboo"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_unit",
+          "calc.per_weight"
+        ],
+        "formula": "pieces * rate  |  bundles * rate  |  notional_t * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "1401",
+        "notes": "Bamboo (1401) - verify rate after GST 2.0. Bamboo grown outside forest is no longer 'tree' under the Indian Forest Act (2017 amendment), so many states exempt it from TP.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.trader_stockist",
+          "role.wholesaler",
+          "role.dealer",
+          "role.auctioneer",
+          "role.cooperative_society"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.fuelwood_value",
+      "name": "Fuelwood / firewood value",
+      "kind": "base_value",
+      "description": "Jalau lakdi sold per quintal, per maund, per tractor/bullock-cart load, or per bundle (gattha).",
+      "aliases": {
+        "en": [
+          "firewood",
+          "fuelwood",
+          "fuel wood",
+          "jalau lakdi"
+        ],
+        "hi": [
+          "जलाऊ लकड़ी",
+          "लकड़ी"
+        ],
+        "hi_latn": [
+          "jalau lakdi",
+          "lakdi",
+          "lakri",
+          "chaila",
+          "gattha"
+        ],
+        "mr": [
+          "जळण"
+        ],
+        "mr_latn": [
+          "jalan",
+          "saran"
+        ],
+        "gu_latn": [
+          "balan",
+          "lakdu"
+        ],
+        "ta_latn": [
+          "virakku"
+        ],
+        "ml_latn": [
+          "viraku"
+        ],
+        "kn_latn": [
+          "soude",
+          "kattige"
+        ],
+        "te_latn": [
+          "kattelu"
+        ],
+        "bn_latn": [
+          "jalani kath",
+          "lakri"
+        ],
+        "or_latn": [
+          "jaliba kath"
+        ],
+        "pa_latn": [
+          "baalan",
+          "lakkad"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "firewood",
+          "fuelwood",
+          "jalau",
+          "lakdi",
+          "virakku",
+          "soude",
+          "jalan",
+          "balan"
+        ],
+        "regex": [
+          "(?i)(fire|fuel)\\s*wood",
+          "(?i)jal[a]?u\\s*lak[dr]i"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_trip",
+          "calc.per_unit"
+        ],
+        "formula": "qtl * rate  |  loads * rate",
+        "typical_range": {
+          "INR_per_qtl": [
+            400,
+            900
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "4401",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.trader_stockist"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.tendu_value",
+      "name": "Tendu / kendu leaf value (per standard bag)",
+      "kind": "base_value",
+      "description": "Bidi-wrapper leaves sold by state federations/forest departments in advance-sale lots per standard bag (manak bora); quantity = collected standard bags.",
+      "aliases": {
+        "en": [
+          "tendu leaves",
+          "kendu leaves",
+          "bidi leaves",
+          "standard bag",
+          "SB"
+        ],
+        "hi": [
+          "तेंदूपत्ता",
+          "मानक बोरा"
+        ],
+        "hi_latn": [
+          "tendu patta",
+          "tendupatta",
+          "manak bora",
+          "beedi patta"
+        ],
+        "or": [
+          "କେନ୍ଦୁ ପତ୍ର"
+        ],
+        "or_latn": [
+          "kendu patra",
+          "kendu"
+        ],
+        "mr_latn": [
+          "tendu patta"
+        ],
+        "te_latn": [
+          "beedi aaku",
+          "tuniki aaku"
+        ],
+        "gu_latn": [
+          "timru na paan",
+          "timru"
+        ],
+        "bn_latn": [
+          "kendu pata"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tendu",
+          "kendu",
+          "bidi leaf",
+          "beedi leaf",
+          "standard bag",
+          "manak bora"
+        ],
+        "regex": [
+          "(?i)ten[d]?u",
+          "(?i)kendu",
+          "(?i)standard\\s*bag|\\bSB\\b|manak\\s*bora"
+        ],
+        "co_occurs_with": [
+          "fld.timber_forest_produce.standard_bags"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "standard_bags * rate_per_SB",
+        "typical_range": {
+          "INR_per_SB": [
+            3000,
+            25000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 5,
+        "hsn_sac": "1404",
+        "notes": "Tendu (bidi wrapper) leaves are on the RCM list - recipient pays GST; rate cut to 5% under GST 2.0 (was 18%) - verify both. TCS 5%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.cooperative_society",
+          "role.trader_stockist"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.mfp_value",
+      "name": "Minor forest produce value (lac, mahua, sal seed, chironji, harra, tamarind, honey, resin)",
+      "kind": "base_value",
+      "description": "MFP bought from gatherers at haats/primary societies (MSP for MFP where notified) and sold by state federations/traders by quintal/kg.",
+      "aliases": {
+        "en": [
+          "MFP",
+          "minor forest produce",
+          "NTFP",
+          "lac",
+          "mahua",
+          "sal seed",
+          "chironji",
+          "harra",
+          "imli",
+          "honey",
+          "resin"
+        ],
+        "hi": [
+          "लघु वनोपज",
+          "महुआ",
+          "लाख",
+          "चिरौंजी"
+        ],
+        "hi_latn": [
+          "laghu vanopaj",
+          "vanopaj",
+          "mahua",
+          "mahuwa",
+          "tora",
+          "lakh",
+          "laakh",
+          "chironji",
+          "char",
+          "harra",
+          "harad",
+          "baheda",
+          "imli",
+          "sal beej",
+          "lisa",
+          "biroza"
+        ],
+        "mr_latn": [
+          "moha",
+          "doli"
+        ],
+        "or_latn": [
+          "mahula",
+          "sal manji",
+          "kusum"
+        ],
+        "te_latn": [
+          "ippa puvvu"
+        ],
+        "kn_latn": [
+          "hippe"
+        ],
+        "bn_latn": [
+          "mohua"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mfp",
+          "ntfp",
+          "vanopaj",
+          "mahua",
+          "lac",
+          "sal seed",
+          "chironji",
+          "harra",
+          "tamarind",
+          "resin",
+          "lisa"
+        ],
+        "regex": [
+          "(?i)ma?huw?a",
+          "(?i)\\blac\\b|laa?kh",
+          "(?i)sal\\s*seed",
+          "(?i)vanopaj"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "Rates by heading vary (lac 1301, seeds 1207, dried flowers, honey 0409, tamarind 0813, resin 1301) - verify each; fresh/unprocessed produce from gatherers may be exempt.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.cooperative_society",
+          "role.trader_stockist",
+          "role.farmer_producer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.forest_development_tax",
+      "name": "Forest development tax / forest cess on sale value",
+      "kind": "tax",
+      "description": "State levy as % of sale value of forest produce sold by the forest department/corporation (e.g. Karnataka and some other states levy FDT on forest produce sales - rates verify).",
+      "aliases": {
+        "en": [
+          "FDT",
+          "forest development tax",
+          "forest cess",
+          "van vikas kar",
+          "forest development cess"
+        ],
+        "hi_latn": [
+          "van vikas kar",
+          "FDT"
+        ],
+        "kn_latn": [
+          "arnya abhivruddhi terige"
+        ],
+        "mr_latn": [
+          "van vikas kar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fdt",
+          "forest development tax",
+          "forest cess",
+          "van vikas"
+        ],
+        "regex": [
+          "(?i)\\bfdt\\b",
+          "(?i)forest\\s*development\\s*(tax|cess)"
+        ],
+        "co_occurs_with": [
+          "chg.timber_forest_produce.lot_bid_value"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "lot_bid_value * fdt_pct",
+        "typical_range": {
+          "pct": [
+            0,
+            15
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Levy under non-GST state law charged by supplier: part of GST value (sec 15(2)(a)) - verify state practice and whether still levied.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.auctioneer"
+        ],
+        "states": [
+          "state.KA",
+          "state.MH",
+          "state.KL",
+          "state.TN"
+        ]
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.depot_charges",
+      "name": "Depot / establishment / handling charges",
+      "kind": "charge",
+      "description": "Charges by forest depot/corporation for stacking, dragging, loading, establishment or 'supervision' added per cum or as % of bid.",
+      "aliases": {
+        "en": [
+          "depot charges",
+          "establishment charges",
+          "supervision charges",
+          "handling charges",
+          "dragging charges"
+        ],
+        "hi_latn": [
+          "depot kharcha",
+          "dhulai",
+          "ghasitai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "depot charges",
+          "establishment",
+          "supervision",
+          "dragging",
+          "handling"
+        ],
+        "regex": [
+          "(?i)(depot|establishment|supervision)\\s*charges?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "cum * rate  |  bid * pct"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.auctioneer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.emd_security",
+      "name": "Earnest money / security deposit (auction)",
+      "kind": "deposit",
+      "description": "EMD paid for bidding and security deposit (often 25% of bid) paid on fall of hammer; balance within days; adjusted against sale value or forfeited.",
+      "aliases": {
+        "en": [
+          "EMD",
+          "earnest money",
+          "security deposit",
+          "bid security"
+        ],
+        "hi_latn": [
+          "bayana",
+          "dharohar",
+          "amanat"
+        ],
+        "hi": [
+          "बयाना",
+          "धरोहर",
+          "अमानत"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "emd",
+          "earnest money",
+          "security deposit",
+          "dharohar"
+        ],
+        "regex": [
+          "(?i)\\bemd\\b",
+          "(?i)earnest\\s*money"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "bid * deposit_pct"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Deposit; GST at time of adjustment/supply.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.forfeiture_penalty",
+      "name": "Forfeiture / resale loss for default",
+      "kind": "adjustment",
+      "description": "Buyer who fails to pay balance or lift within time loses deposit; resale shortfall may be recovered.",
+      "aliases": {
+        "en": [
+          "forfeiture",
+          "EMD forfeited",
+          "resale loss",
+          "default penalty"
+        ],
+        "hi_latn": [
+          "jabti",
+          "zabti"
+        ],
+        "hi": [
+          "जब्ती"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "forfeit",
+          "default",
+          "resale loss",
+          "jabti"
+        ],
+        "regex": [
+          "(?i)forfeit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "deposit forfeited  |  original_bid - resale_bid"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Liquidated-damages-type forfeiture generally not consideration (CBIC 2022 circular) - verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.ground_rent_late_lifting",
+      "name": "Ground rent / late lifting charges",
+      "kind": "charge",
+      "description": "Per-day/per-cum rent for lots not removed from the depot within the free period; extension fee.",
+      "aliases": {
+        "en": [
+          "ground rent",
+          "late lifting",
+          "extension fee",
+          "removal delay charges",
+          "demurrage"
+        ],
+        "hi_latn": [
+          "zameen kiraya",
+          "der se uthai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ground rent",
+          "late lifting",
+          "extension",
+          "removal period"
+        ],
+        "regex": [
+          "(?i)ground\\s*rent",
+          "(?i)late\\s*lift"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.percent_of_base"
+        ],
+        "formula": "cum * days_late * rate  |  bid * pct_per_month"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.transit_pass_fee",
+      "name": "Forest transit pass (TP) fee",
+      "kind": "charge",
+      "description": "Fee per TP / per cft / per vehicle for transporting timber or forest produce (state forest transit rules); some states also charge export/out-of-state permit fees.",
+      "aliases": {
+        "en": [
+          "TP fee",
+          "transit pass fee",
+          "permit fee",
+          "pass fee",
+          "export pass",
+          "removal pass"
+        ],
+        "hi": [
+          "अभिवहन पास",
+          "परमिट"
+        ],
+        "hi_latn": [
+          "TP",
+          "permit",
+          "pass",
+          "rawanna",
+          "abhivahan"
+        ],
+        "mr_latn": [
+          "vahatuk parvana"
+        ],
+        "kn_latn": [
+          "parvanagi"
+        ],
+        "ml_latn": [
+          "pass"
+        ],
+        "ta_latn": [
+          "anumathi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transit pass",
+          "tp no",
+          "tp fee",
+          "permit",
+          "rawanna",
+          "export pass"
+        ],
+        "regex": [
+          "(?i)\\bt\\.?p\\.?\\s*(no|fee)",
+          "(?i)transit\\s*pass"
+        ],
+        "co_occurs_with": [
+          "fld.timber_forest_produce.tp_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_volume",
+          "calc.per_trip"
+        ],
+        "formula": "passes * fee  |  cft * fee_per_cft"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Statutory fee recovered by seller - part of value. Paid by buyer directly to forest dept - outside seller's invoice.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.hammer_marking_fee",
+      "name": "Property hammer marking / passing fee",
+      "kind": "charge",
+      "description": "Fee for forest officers to mark/pass private timber (property hammer, sale hammer) before transit; some states charge per log or per cft.",
+      "aliases": {
+        "en": [
+          "hammer marking",
+          "marking fee",
+          "passing fee",
+          "property mark"
+        ],
+        "hi_latn": [
+          "hammer nishan",
+          "chhap"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hammer",
+          "marking fee",
+          "passing fee"
+        ],
+        "regex": [
+          "(?i)hammer\\s*mark"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_volume"
+        ],
+        "formula": "logs * fee"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.felling_permission_fee",
+      "name": "Felling permission / tree cutting fee",
+      "kind": "charge",
+      "description": "Fee/charges for permission to fell trees on private land (and compensatory plantation deposit in some states).",
+      "aliases": {
+        "en": [
+          "felling permission",
+          "tree cutting permission",
+          "compensatory plantation"
+        ],
+        "hi_latn": [
+          "katai anumati",
+          "ped katai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "felling",
+          "tree cutting",
+          "compensatory plantation"
+        ],
+        "regex": [
+          "(?i)felling\\s*permi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "trees * fee"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Paid by tree owner/contractor to authority; not on sale invoice unless recovered.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.felling_logging_charge",
+      "name": "Felling, logging and extraction charges",
+      "kind": "charge",
+      "description": "Labour/contractor charges to fell, debranch, cross-cut and drag logs to roadside (per tree / per cum / per qtl).",
+      "aliases": {
+        "en": [
+          "felling charges",
+          "logging",
+          "cross cutting",
+          "dragging",
+          "katai"
+        ],
+        "hi": [
+          "कटाई"
+        ],
+        "hi_latn": [
+          "katai",
+          "kataai",
+          "chirai",
+          "dhulai"
+        ],
+        "ml_latn": [
+          "vettu kooli"
+        ],
+        "ta_latn": [
+          "vettu kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "felling",
+          "logging",
+          "cross cut",
+          "katai"
+        ],
+        "regex": [
+          "(?i)fell(ing)?\\s*charges?",
+          "(?i)katai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_volume",
+          "calc.per_weight"
+        ],
+        "formula": "trees * rate  |  qtl * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9986",
+        "notes": "Support services to forestry/logging (SAC 9986) - verify rate; labour by individuals below threshold not taxed.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.sawing_charge",
+      "name": "Sawing / chirai (sawmill job work)",
+      "kind": "charge",
+      "description": "Sawmill charge for sawing customer's logs into sizes, per cft of sawn output (or per cut / per hour on band saw).",
+      "aliases": {
+        "en": [
+          "sawing charges",
+          "cutting charges",
+          "chirai",
+          "chiran",
+          "aara charges",
+          "band saw charges"
+        ],
+        "hi": [
+          "चिराई",
+          "चिरान"
+        ],
+        "hi_latn": [
+          "chirai",
+          "chiraai",
+          "chiran",
+          "aara",
+          "aara machine",
+          "katai"
+        ],
+        "mr_latn": [
+          "kapai",
+          "chirai"
+        ],
+        "gu_latn": [
+          "vehrai",
+          "kapai"
+        ],
+        "ml_latn": [
+          "arappu kooli",
+          "mill charge"
+        ],
+        "ta_latn": [
+          "arappu",
+          "aruppu kooli"
+        ],
+        "kn_latn": [
+          "koyyuva kooli"
+        ],
+        "te_latn": [
+          "koyya kooli"
+        ],
+        "bn_latn": [
+          "chera"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sawing",
+          "chirai",
+          "chiran",
+          "aara",
+          "band saw",
+          "cutting charges"
+        ],
+        "regex": [
+          "(?i)saw(ing)?\\s*charges?",
+          "(?i)chira[a]?[in]"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "formula": "sawn_cft * rate_per_cft  |  cuts * rate",
+        "typical_range": {
+          "INR_per_cft": [
+            20,
+            120
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9988",
+        "notes": "Job work on goods of a registered principal: SAC 9988; residual job-work rate after GST 2.0 - verify (18% likely). When sawmill sells its own sawn timber, sawing is inside the price.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.seasoning_charge",
+      "name": "Seasoning / kiln drying charges",
+      "kind": "charge",
+      "description": "Per cft for kiln/air seasoning to target moisture (e.g. 12%).",
+      "aliases": {
+        "en": [
+          "seasoning",
+          "kiln drying",
+          "KD charges",
+          "drying"
+        ],
+        "hi_latn": [
+          "sukhai",
+          "seasoning"
+        ],
+        "ml_latn": [
+          "seasoning"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "seasoning",
+          "kiln",
+          "kd",
+          "dried"
+        ],
+        "regex": [
+          "(?i)season(ing|ed)",
+          "(?i)\\bk\\.?d\\.?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume"
+        ],
+        "formula": "cft * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.treatment_charge",
+      "name": "Chemical treatment (ASCU / CCA / borax / anti-termite)",
+      "kind": "charge",
+      "description": "Pressure/dip treatment per cft for rubberwood, pine, sal sleepers, poles.",
+      "aliases": {
+        "en": [
+          "treatment",
+          "ASCU",
+          "CCA",
+          "pressure treated",
+          "anti termite",
+          "boron treatment"
+        ],
+        "hi_latn": [
+          "dawai",
+          "treatment"
+        ],
+        "ml_latn": [
+          "treatment"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "treated",
+          "ascu",
+          "cca",
+          "anti termite",
+          "boron"
+        ],
+        "regex": [
+          "(?i)\\b(ascu|cca)\\b",
+          "(?i)treat(ed|ment)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume"
+        ],
+        "formula": "cft * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.planing_charge",
+      "name": "Planing / randa / moulding charges",
+      "kind": "charge",
+      "description": "Surfacing (randa), thicknessing, moulding, grooving per cft or per running foot.",
+      "aliases": {
+        "en": [
+          "planing",
+          "randa",
+          "surfacing",
+          "moulding",
+          "thicknessing"
+        ],
+        "hi": [
+          "रंदा"
+        ],
+        "hi_latn": [
+          "randa",
+          "randaa",
+          "ghisai"
+        ],
+        "mr_latn": [
+          "randa"
+        ],
+        "ml_latn": [
+          "chinthi",
+          "planing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "planing",
+          "randa",
+          "moulding",
+          "surfacing"
+        ],
+        "regex": [
+          "(?i)randa",
+          "(?i)plan(ing|er)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.per_length"
+        ],
+        "formula": "cft * rate  |  rft * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.loading_crane",
+      "name": "Log loading / crane / chadhai",
+      "kind": "charge",
+      "description": "Loading logs by crane, chain pulley or manual gang per cum/qtl/vehicle.",
+      "aliases": {
+        "en": [
+          "loading",
+          "crane charges",
+          "chadhai",
+          "hamali",
+          "lifting"
+        ],
+        "hi": [
+          "चढ़ाई"
+        ],
+        "hi_latn": [
+          "chadhai",
+          "lodding",
+          "hamali",
+          "crane bhada"
+        ],
+        "ml_latn": [
+          "kayattu kooli"
+        ],
+        "ta_latn": [
+          "yetru kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "loading",
+          "crane",
+          "chadhai",
+          "hamali"
+        ],
+        "regex": [
+          "(?i)crane",
+          "(?i)chadha[i]?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.per_trip",
+          "calc.per_weight"
+        ],
+        "formula": "cum * rate | vehicles * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Ancillary to the sale when by seller.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.freight_bhada",
+      "name": "Freight / truck bhada",
+      "kind": "charge",
+      "description": "Delivery of logs/sawn timber/peeler logs by truck/tractor; per trip or per qtl.",
+      "aliases": {
+        "en": [
+          "freight",
+          "bhada",
+          "cartage",
+          "transport"
+        ],
+        "hi": [
+          "भाड़ा"
+        ],
+        "hi_latn": [
+          "bhada",
+          "bhaada",
+          "gaadi bhada",
+          "tractor bhada"
+        ],
+        "ml_latn": [
+          "vandi kooli",
+          "lorry vaadaka"
+        ],
+        "ta_latn": [
+          "vandi vaadagai"
+        ],
+        "kn_latn": [
+          "lorry baadige"
+        ],
+        "mr_latn": [
+          "bhade"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "freight",
+          "bhada",
+          "cartage",
+          "transport"
+        ],
+        "regex": [
+          "(?i)\\bbha+da\\b",
+          "(?i)freight"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_trip",
+          "calc.per_weight",
+          "calc.per_distance"
+        ],
+        "formula": "trips * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "FOR sale - follows principal; separate GTA bill - 5%/18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.girth_bark_allowance",
+      "name": "Girth / bark allowance in measurement",
+      "kind": "deduction",
+      "description": "Deduction from over-bark girth for bark thickness (e.g. 1-2 inch or species-wise %) before computing hoppus/true volume.",
+      "aliases": {
+        "en": [
+          "bark allowance",
+          "girth allowance",
+          "under bark",
+          "bark deduction"
+        ],
+        "hi_latn": [
+          "chhal katauti",
+          "chaal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bark allowance",
+          "under bark",
+          "girth allowance"
+        ],
+        "regex": [
+          "(?i)bark\\s*(allowance|deduction)"
+        ],
+        "co_occurs_with": [
+          "fld.timber_forest_produce.mid_girth"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "girth_ub = girth_ob - bark_allowance; volume recomputed"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.defect_allowance",
+      "name": "Defect allowance (hollow, rot, split, crook)",
+      "kind": "deduction",
+      "description": "Volume or rate cut for hollow heart, rot, shakes, splits, knots and crookedness agreed at measurement; logs marked 'defective' lots sold at lower rate.",
+      "aliases": {
+        "en": [
+          "defect allowance",
+          "hollow deduction",
+          "rot deduction",
+          "defective",
+          "kharab"
+        ],
+        "hi_latn": [
+          "kharab",
+          "khokhla",
+          "sadan",
+          "dosh katauti"
+        ],
+        "hi": [
+          "खोखला",
+          "दोष कटौती"
+        ],
+        "ml_latn": [
+          "pottu",
+          "kedu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "defect",
+          "hollow",
+          "rot",
+          "split",
+          "kharab",
+          "khokhla"
+        ],
+        "regex": [
+          "(?i)(defect|hollow|rot)\\s*(allowance|deduction)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_volume"
+        ],
+        "formula": "volume * defect_pct  |  hollow_volume deducted",
+        "typical_range": {
+          "pct": [
+            0,
+            30
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.sapwood_deduction",
+      "name": "Sapwood / heartwood deduction",
+      "kind": "deduction",
+      "description": "Teak/sheesham/sandalwood priced on heartwood; sapwood portion deducted or priced lower.",
+      "aliases": {
+        "en": [
+          "sapwood deduction",
+          "heartwood only",
+          "sap"
+        ],
+        "hi_latn": [
+          "kachchi lakdi",
+          "safedi"
+        ],
+        "ml_latn": [
+          "vella"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sapwood",
+          "heartwood"
+        ],
+        "regex": [
+          "(?i)sap\\s*wood"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "volume * sapwood_pct"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.moisture_weight_deduction",
+      "name": "Moisture / green weight deduction (by-weight sales)",
+      "kind": "deduction",
+      "description": "Peeler/pulpwood and fuelwood bought by weight: deduction for wet/fresh-cut wood or stated % moisture cut.",
+      "aliases": {
+        "en": [
+          "moisture cut",
+          "green weight",
+          "wet deduction"
+        ],
+        "hi_latn": [
+          "geela katauti",
+          "nami katauti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "moisture",
+          "wet",
+          "geela"
+        ],
+        "regex": [
+          "(?i)(moisture|wet)\\s*(cut|deduction)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "net_wt * cut_pct"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.cutting_wastage",
+      "name": "Cutting-to-size wastage (katai ghata)",
+      "kind": "adjustment",
+      "description": "Retail timber marts bill on nominal size and add wastage % (or charge on next standard length) when cutting customer sizes.",
+      "aliases": {
+        "en": [
+          "wastage",
+          "cutting wastage",
+          "katai ghata"
+        ],
+        "hi_latn": [
+          "ghata",
+          "katai ghata",
+          "wastage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "wastage",
+          "ghata"
+        ],
+        "regex": [
+          "(?i)wastage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "cft * wastage_pct * rate",
+        "typical_range": {
+          "pct": [
+            5,
+            15
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.grading_sorting_charge",
+      "name": "Grading / sorting charges",
+      "kind": "charge",
+      "description": "Sorting sawn timber or MFP into grades (first/second/third, export grade).",
+      "aliases": {
+        "en": [
+          "grading",
+          "sorting",
+          "chhatai"
+        ],
+        "hi_latn": [
+          "chhatai",
+          "chhantai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "grading",
+          "sorting",
+          "chhantai"
+        ],
+        "regex": [
+          "(?i)(grading|sorting)\\s*charges?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.per_weight"
+        ],
+        "formula": "qty * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.fumigation_charge",
+      "name": "Fumigation / phytosanitary charges (imported logs)",
+      "kind": "charge",
+      "description": "Methyl bromide fumigation, phytosanitary inspection at port for imported logs; recovered by importer-trader.",
+      "aliases": {
+        "en": [
+          "fumigation",
+          "phytosanitary",
+          "MBR fumigation",
+          "plant quarantine"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fumigation",
+          "phytosanitary",
+          "quarantine"
+        ],
+        "regex": [
+          "(?i)fumigat",
+          "(?i)phyto"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.actuals"
+        ],
+        "formula": "cbm * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.customs_landed_cost",
+      "name": "Customs duty on imported timber (landed cost)",
+      "kind": "tax",
+      "description": "BCD + SWS + IGST on bill of entry for imported logs/sawn timber (Kandla, Tuticorin, Mangaluru, Kolkata); trader's domestic sale recovers in price.",
+      "aliases": {
+        "en": [
+          "custom duty",
+          "BCD",
+          "landed cost",
+          "import duty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "customs duty",
+          "bcd",
+          "bill of entry"
+        ],
+        "regex": [
+          "(?i)custom[s]?\\s*duty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "assessable_value * (BCD% + SWS) ; IGST on (AV + duties)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Import IGST available as ITC; BCD is a cost. Verify current BCD on logs (4403) and sawn wood.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.tendu_collection_wage",
+      "name": "Tendu collection wage per standard bag (to collectors)",
+      "kind": "informational",
+      "description": "Rate paid to collectors per standard bag (e.g. CG/MP raised to ~Rs 4,000-5,500 per SB in recent seasons - verify) plus bonus / incentive wage from net profit of the trade.",
+      "aliases": {
+        "en": [
+          "collection rate",
+          "sangrahan dar",
+          "tendu majduri",
+          "incentive wage",
+          "bonus to collectors"
+        ],
+        "hi": [
+          "संग्रहण दर",
+          "प्रोत्साहन पारिश्रमिक"
+        ],
+        "hi_latn": [
+          "sangrahan dar",
+          "sangrahan parishramik",
+          "protsahan parishramik",
+          "bonus"
+        ],
+        "or_latn": [
+          "kendu majuri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "collection rate",
+          "sangrahan",
+          "incentive wage",
+          "bonus"
+        ],
+        "regex": [
+          "(?i)sangrahan"
+        ],
+        "co_occurs_with": [
+          "fld.timber_forest_produce.standard_bags"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "SB * collection_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Payments to gatherers are wages/purchase from individuals - no GST; shown in federation accounts, not on buyer invoice.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.cooperative_society"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.tendu_processing_bagging",
+      "name": "Tendu leaf treatment, curing, bagging and godown charges",
+      "kind": "charge",
+      "description": "Phad (collection centre) handling, sun-curing, bora packing, godown storage and insurance until lifting; often borne by the purchaser in 'purchaser-carries-collection' models or included in lot price.",
+      "aliases": {
+        "en": [
+          "bora packing",
+          "phad charges",
+          "godown charges",
+          "curing",
+          "bagging"
+        ],
+        "hi_latn": [
+          "phad",
+          "phad munshi",
+          "bora bharai",
+          "godam"
+        ],
+        "or_latn": [
+          "phadi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "phad",
+          "bora",
+          "godown",
+          "curing",
+          "bagging"
+        ],
+        "regex": [
+          "(?i)phad|bora"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "SB * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.mfp_msp_differential",
+      "name": "MSP for MFP / price support differential",
+      "kind": "informational",
+      "description": "Where market price falls below the notified MSP for MFP, the state agency procures at MSP; differential borne by scheme - informational on procurement bills.",
+      "aliases": {
+        "en": [
+          "MSP for MFP",
+          "support price",
+          "samarthan mulya"
+        ],
+        "hi_latn": [
+          "samarthan mulya",
+          "MSP"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "msp",
+          "support price",
+          "samarthan"
+        ],
+        "regex": [
+          "(?i)\\bmsp\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg * (MSP - market_price)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.haat_commission",
+      "name": "Haat / agent commission on MFP purchase",
+      "kind": "charge",
+      "description": "Commission to procurement agents / primary societies per kg or % (e.g. 2-5%).",
+      "aliases": {
+        "en": [
+          "commission",
+          "agent commission",
+          "dalali"
+        ],
+        "hi_latn": [
+          "commission",
+          "dalali",
+          "aadhat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "dalali",
+          "aadhat"
+        ],
+        "regex": [
+          "(?i)commission|dalali"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_weight"
+        ],
+        "formula": "value * pct"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9961",
+        "notes": "Agent services 18%; commission agents for agricultural produce are exempt - MFP status verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.mandi_fee_mfp",
+      "name": "Mandi / market fee on MFP",
+      "kind": "tax",
+      "description": "Some states levy APMC/market fee or forest produce fee on MFP traded (mahua, chironji, tamarind) - verify.",
+      "aliases": {
+        "en": [
+          "mandi fee",
+          "market fee",
+          "mandi shulk"
+        ],
+        "hi_latn": [
+          "mandi shulk",
+          "mandi tax"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mandi fee",
+          "market fee",
+          "mandi shulk"
+        ],
+        "regex": [
+          "(?i)mandi\\s*(fee|shulk|tax)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "value * fee_pct"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.royalty_forest_produce",
+      "name": "Royalty / seigniorage on forest produce",
+      "kind": "charge",
+      "description": "Forest departments charge royalty per unit for bamboo, MFP or timber removed by lessees/paper mills/right-holders under lease or agreement.",
+      "aliases": {
+        "en": [
+          "royalty",
+          "seigniorage",
+          "forest royalty"
+        ],
+        "hi_latn": [
+          "royalty",
+          "swamitva"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "royalty",
+          "seigniorage"
+        ],
+        "regex": [
+          "(?i)roy[a]?lt[iy]"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_weight"
+        ],
+        "formula": "qty * royalty_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Consideration for right to remove produce from state forest; GST treatment (RCM on services by govt vs supply of goods) - verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.concessional_td_rate",
+      "name": "TD / right-holder concessional timber rate",
+      "kind": "discount",
+      "description": "HP/UK and some hill states supply timber to right-holders (TD rights) at concessional rates for house building - difference vs market rate.",
+      "aliases": {
+        "en": [
+          "TD rights",
+          "timber distribution",
+          "concessional rate",
+          "right holder"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "td rights",
+          "timber distribution",
+          "right holder"
+        ],
+        "regex": [
+          "(?i)\\bTD\\s*right"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume"
+        ],
+        "formula": "cft * (market - concessional)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": [
+          "state.HP",
+          "state.UK",
+          "state.JK"
+        ]
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.tcs_timber",
+      "name": "TCS on timber / other forest produce 2.5%",
+      "kind": "tax_withholding",
+      "description": "Seller collects 2.5% TCS on timber obtained under forest lease or by any other mode, and on other forest produce (not timber/tendu) obtained under a forest lease (206C(1) of 1961 Act; sec 394 of 2025 Act from 1 Apr 2026). Not collected if buyer uses for manufacturing/processing and gives declaration.",
+      "aliases": {
+        "en": [
+          "TCS",
+          "TCS @2.5%",
+          "206C",
+          "TCS 394"
+        ],
+        "hi_latn": [
+          "TCS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tcs",
+          "206c",
+          "2.5%"
+        ],
+        "regex": [
+          "(?i)\\btcs\\b",
+          "(?i)206\\s?c"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "invoice_value * 2.5%  (0 with buyer's manufacturing declaration)",
+        "typical_range": {
+          "pct": [
+            2.5,
+            2.5
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "notes": "Outside GST value. Base in practice includes GST (verify). Higher rate if buyer has no PAN.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.trader_stockist",
+          "role.wholesaler",
+          "role.dealer",
+          "role.auctioneer"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "TCS payable",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.tcs_tendu",
+      "name": "TCS on tendu leaves 5%",
+      "kind": "tax_withholding",
+      "description": "Seller collects 5% TCS on tendu leaves (206C(1) / sec 394).",
+      "aliases": {
+        "en": [
+          "TCS 5%",
+          "TCS on tendu"
+        ],
+        "hi_latn": [
+          "TCS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tcs",
+          "tendu",
+          "5%"
+        ],
+        "regex": [
+          "(?i)tcs.*5\\s*%"
+        ],
+        "co_occurs_with": [
+          "chg.timber_forest_produce.tendu_value"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "sale_value * 5%",
+        "typical_range": {
+          "pct": [
+            5,
+            5
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.cooperative_society",
+          "role.auctioneer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.charcoal_value",
+      "name": "Wood charcoal (lakdi ka koyla)",
+      "kind": "base_value",
+      "description": "Charcoal from wood sold per kg/bori to dhabas, ironing, smiths, tandoors.",
+      "aliases": {
+        "en": [
+          "charcoal",
+          "wood charcoal",
+          "lakdi ka koyla"
+        ],
+        "hi": [
+          "लकड़ी का कोयला"
+        ],
+        "hi_latn": [
+          "lakdi ka koyla",
+          "kachcha koyla",
+          "koyla"
+        ],
+        "mr_latn": [
+          "lakdi kolsa"
+        ],
+        "ta_latn": [
+          "kari"
+        ],
+        "kn_latn": [
+          "iddalu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "charcoal",
+          "lakdi ka koyla"
+        ],
+        "regex": [
+          "(?i)char\\s*coal",
+          "(?i)lak[dr]i\\s*ka\\s*ko[yi]la"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg * rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "4402",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.timber_forest_produce.sandalwood_value",
+      "name": "Sandalwood (heartwood billets/chips/powder) sale",
+      "kind": "base_value",
+      "description": "Government sandalwood depots (KA, TN, KL) auction by class (billets, roots, chips, sawdust) per kg/tonne; very high value, tight transit control.",
+      "aliases": {
+        "en": [
+          "sandalwood",
+          "chandan",
+          "srigandha"
+        ],
+        "hi": [
+          "चंदन"
+        ],
+        "hi_latn": [
+          "chandan"
+        ],
+        "kn": [
+          "ಶ್ರೀಗಂಧ"
+        ],
+        "kn_latn": [
+          "srigandha",
+          "gandha"
+        ],
+        "ta_latn": [
+          "santhanam"
+        ],
+        "ml_latn": [
+          "chandanam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sandalwood",
+          "chandan",
+          "srigandha",
+          "santhanam"
+        ],
+        "regex": [
+          "(?i)sandal\\s*wood|chandan"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg * class_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Heading and rate depend on form (wood 4403/4407 vs chips 1211/4401) - verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": [
+          "state.KA",
+          "state.TN",
+          "state.KL"
+        ]
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.freight_outward",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.weighment",
+    "chg.cash_discount",
+    "chg.trade_discount",
+    "chg.rate_difference",
+    "chg.damage_deduction",
+    "chg.shortage_deduction",
+    "chg.quality_deduction",
+    "chg.brokerage_commission",
+    "chg.late_payment_interest",
+    "chg.advance_adjusted",
+    "chg.previous_balance",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.tcs_income_tax",
+    "chg.tds_income_tax",
+    "chg.deposit_refundable",
+    "chg.demurrage"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Measure",
+      "formula": "logs: hoppus_cft = (G_in/4)^2*L_ft/144 or true_cum = G_m^2*L_m/(4*pi), after bark allowance; sawn: cft = L_ft*W_in*T_in/144*pcs; weight: net = gross - tare; tendu: standard bags",
+      "output": "quantity"
+    },
+    {
+      "step": 2,
+      "name": "Allowances",
+      "formula": "quantity * (1 - defect_pct - sapwood_pct - moisture_cut)",
+      "output": "billable_qty"
+    },
+    {
+      "step": 3,
+      "name": "Base value",
+      "formula": "billable_qty * rate  |  lot bid",
+      "output": "base_value"
+    },
+    {
+      "step": 4,
+      "name": "Processing add-ons",
+      "formula": "sawing + planing + seasoning + treatment + wastage",
+      "output": "addons"
+    },
+    {
+      "step": 5,
+      "name": "Forest levies",
+      "formula": "FDT/forest cess % of bid + depot charges + TP/hammer fees (where seller recovers)",
+      "output": "levies"
+    },
+    {
+      "step": 6,
+      "name": "Freight / loading",
+      "formula": "if FOR: loading + bhada",
+      "output": "freight"
+    },
+    {
+      "step": 7,
+      "name": "Taxable value",
+      "formula": "base + addons + levies + freight",
+      "output": "taxable_value"
+    },
+    {
+      "step": 8,
+      "name": "GST",
+      "formula": "taxable_value * rate by HSN (logs/sawn 18%, fuelwood/charcoal/bamboo 5%, tendu 5% RCM - verify); RCM items: no GST on invoice, legend required",
+      "output": "gst"
+    },
+    {
+      "step": 9,
+      "name": "Invoice value",
+      "formula": "taxable_value + gst",
+      "output": "invoice_value"
+    },
+    {
+      "step": 10,
+      "name": "TCS",
+      "formula": "timber / lease forest produce 2.5%; tendu 5%; nil with manufacturing declaration",
+      "output": "tcs"
+    },
+    {
+      "step": 11,
+      "name": "Deposits",
+      "formula": "less EMD/security/advance adjusted",
+      "output": "balance"
+    },
+    {
+      "step": 12,
+      "name": "Round off",
+      "formula": "round to rupee",
+      "output": "grand_total"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "registered seller, taxable goods",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "composition sawmill/timber mart or exempt produce",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.transit_pass",
+      "when": "movement of timber / forest produce (TP from forest dept; exempt species list varies by state)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "consignment > Rs 50,000 (state intra limits vary)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "AATO > Rs 5 cr",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.weighbridge_slip",
+      "when": "by-weight sales (peeler, pulpwood, fuelwood)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.measurement_book",
+      "when": "log measurement list (girth x length per log) attached to lot / invoice",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.sales_order",
+      "when": "depot sale order / release order after full payment",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.job_work_challan",
+      "when": "customer logs sent to sawmill for sawing/treatment",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.purchase_bill_urd",
+      "when": "purchase of trees/logs/MFP from farmers or gatherers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tcs_certificate",
+      "when": "quarterly to buyers",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "village fuelwood/bamboo sellers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "imported logs",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "EMD/advance received by forest corporation",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.gate_pass",
+      "when": "exit from depot",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state / imports",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "tendu (bidi wrapper) leaves - recipient pays (verify); GTA RCM option",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "timber 2.5%, lease forest produce 2.5%, tendu 5% (206C(1) / 394)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194C/393 on felling, logging, transport contracts; 194Q/393 for large buyers where TCS not collected",
+      "notes": ""
+    },
+    {
+      "tax": "tax.forest.transit_fee",
+      "when": "transit pass / hammer / permit fees",
+      "notes": ""
+    },
+    {
+      "tax": "tax.state.mandi_fee",
+      "when": "MFP in states that levy market fee - verify",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "imported logs/sawn timber - verify current rate",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "imports",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.timber_forest_produce.transit_pass",
+      "name": "Forest transit pass",
+      "applies_when": "movement of timber/forest produce not in the state's exempt list",
+      "detail": "Indian Forest Act 1927 sec 41 and state transit rules; TP carries species, volume, origin, destination, vehicle; poplar/eucalyptus and other agro-forestry species exempt in many states (verify list).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.timber_forest_produce.sawmill_licence",
+      "name": "Sawmill / wood-based industry licence",
+      "applies_when": "running a sawmill, veneer or plywood unit",
+      "detail": "State licensing under Supreme Court directions (T.N. Godavarman case) and state rules; licence number often printed on bills.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.timber_forest_produce.timber_depot_registration",
+      "name": "Timber depot / trader registration",
+      "applies_when": "storing/trading timber",
+      "detail": "State forest produce (trade/depot) rules require registration and stock registers; inspections reconcile TP inward vs sales outward.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.timber_forest_produce.tcs",
+      "name": "TCS collection and returns",
+      "applies_when": "sellers of timber/forest produce (other than individuals/HUF below audit limit)",
+      "detail": "2.5% / 5%; quarterly TCS statement; certificates; declarations for manufacturing use.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.timber_forest_produce.tendu_nationalisation",
+      "name": "Tendu / MFP nationalisation and PESA/FRA rights",
+      "applies_when": "tendu and nationalised MFP in notified states",
+      "detail": "Only state agency (or gram sabha under PESA/FRA where empowered) may buy from gatherers; private purchase illegal (verify state regime).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.timber_forest_produce.felling_permission",
+      "name": "Tree felling permission",
+      "applies_when": "felling on private/revenue land",
+      "detail": "State tree preservation acts; permission + compensatory planting; exempt species lists.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.timber_forest_produce.red_sanders_sandal",
+      "name": "Sandalwood / red sanders possession and sale",
+      "applies_when": "any dealing",
+      "detail": "Possession licences and govt-only sale; red sanders export via CITES/DGFT procedures.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.timber_forest_produce.rcm_legend",
+      "name": "RCM legend on invoice",
+      "applies_when": "tendu leaves (verify)",
+      "detail": "Invoice must state that tax is payable on reverse charge; recipient self-assesses.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Village fuelwood/bamboo seller or charcoal maker: per quintal/load/bundle, cash or udhar, kacha parchi; tendu/MFP gatherers paid by phad munshi per standard bag or per kg (no invoice).",
+    "scale.micro": "Small timber mart or aara machine: sawn timber per cft, sawing job work, cash memo or simple GST invoice; peeler-log traders billing by quintal with weighbridge slips; TCS often missed.",
+    "scale.small": "Sawmills and timber merchants with licence, stock register, TP inward; GST invoices with size-wise cft; TCS for non-manufacturing buyers; seasoning/treatment plants.",
+    "scale.medium": "Importer-traders at Gandhidham/Tuticorin, large sawmills, veneer units; e-invoice; hoppus/cbm measurement lists; customs landed cost; inter-state sales with IGST + TCS.",
+    "scale.large": "State forest development corporations, MFP federations, paper/plywood mills buying pulpwood and peeler logs under farm-forestry contracts; ERP; e-auction platforms; RCM and TCS at scale.",
+    "scale.enterprise_listed": "Listed plywood/laminate and paper companies (wood procurement side) and diversified groups with timber imports: SAP procurement, vendor-wise TCS/TDS reconciliation, farmer-payment platforms, FSC chain-of-custody documentation."
+  },
+  "role_variations": {
+    "role.auctioneer": "Forest department / corporation depot or e-auction platform: lot bid, deposits, levies, TP after payment, ground rent.",
+    "role.manufacturer": "Sawmill/plywood/paper unit: buys logs (gives TCS declaration), sells sawn timber/products with GST.",
+    "role.trader_stockist": "Timber merchant/importer: buys lots, resells by cft/hoppus; collects TCS on timber sales.",
+    "role.retailer": "Timber mart / fuelwood depot: per cft or per qtl to households and carpenters.",
+    "role.job_worker": "Sawmill doing chirai on customer logs per cft; treatment plant; job work challan.",
+    "role.contractor": "Felling/logging contractor: per tree/cum/qtl; TDS 194C/393.",
+    "role.cooperative_society": "Primary MFP societies / state federations: buy from gatherers at notified rates, sell lots (tendu RCM + TCS 5%).",
+    "role.farmer_producer": "Farmer selling trees/peeler logs: unregistered, purchase bill by trader; agro-forestry species often TP-free.",
+    "role.importer": "Imports logs, pays customs, fumigation; sells with IGST."
+  },
+  "state_variations": [
+    {
+      "state": "state.MP",
+      "detail": "Forest department depots and MP Rajya Van Vikas Nigam sell teak, sal, bamboo by auction (per cum); MP state MFP federation runs tendu (largest producer) and MFP procurement; collection rate per standard bag revised periodically (verify).",
+      "terms": [
+        "kashthagar",
+        "tendu patta",
+        "manak bora",
+        "phad"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CG",
+      "detail": "CG state MFP federation: tendu, sal seed, lac, mahua, imli, chironji at MSP; collection rate ~Rs 5,500/SB in recent seasons (verify); forest corporation for timber/bamboo.",
+      "terms": [
+        "tendu patta",
+        "tora",
+        "imli",
+        "sangrahan dar"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Kendu leaf trade nationalised (Kendu Leaf Directorate / OFDC - verify); OFDC timber & bamboo; sal seed, mahula via state agencies.",
+      "terms": [
+        "kendu patra",
+        "phadi",
+        "mahula",
+        "sal manji"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Forest Development Corporation of Maharashtra and forest dept depots (Ballarshah, Allapalli teak); tendu sold by forest dept or by gram sabhas in PESA areas; forest development tax on forest produce (verify).",
+      "terms": [
+        "sag",
+        "tendu patta",
+        "lilav"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "GSFDC handles tendu & MFP; Gandhidham/Kandla is India's largest imported-log hub (per cbm / hoppus cft).",
+      "terms": [
+        "timru",
+        "lakdu"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Forest dept timber depots and government sandalwood depots (Mysuru, Shivamogga); forest development tax on sale of forest produce (rate verify); KSFIC for timber/bamboo industry.",
+      "terms": [
+        "srigandha",
+        "saguvani",
+        "FDT"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Forest dept timber depots (Nilambur teak etc.) sell by e-auction (verify platform); Perumbavoor sawmill & plywood cluster (rubberwood, jungle wood); measurement customs include 'kol' (verify).",
+      "terms": [
+        "thadi",
+        "lelam",
+        "kol",
+        "chinthi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "TAFCORN pulpwood; sandalwood depots (Tirupattur, Sathyamangalam); Tuticorin imported logs.",
+      "terms": [
+        "thekku",
+        "santhanam"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "AP Forest Development Corporation (eucalyptus/bamboo pulpwood per tonne to paper mills); beedi leaf via forest dept/GCC (verify).",
+      "terms": [
+        "veduru",
+        "tuniki aaku"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Telangana FDC (eucalyptus, bamboo); beedi leaf collection by forest dept (verify).",
+      "terms": [
+        "kalapa",
+        "beedi aaku"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Uttarakhand Forest Development Corporation sells sal, deodar, chir, lisa (pine resin) by auction; right-holders get concessional timber.",
+      "terms": [
+        "lisa",
+        "TD"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HP",
+      "detail": "HP State Forest Development Corporation - resin (biroza) and timber (deodar, kail); TD rights timber at concessional rates (verify current policy).",
+      "terms": [
+        "biroza",
+        "TD rights"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "J&K Forest Development Corporation is principal felling/marketing agency for deodar, kail, fir (verify).",
+      "terms": [
+        "deodar",
+        "kail"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Sawmill licensing tightly controlled; timber transit challans; bamboo & agar trade; ban on certain species movements (verify).",
+      "terms": [
+        "bah",
+        "kath"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Kendu leaf via JSFDC (verify); lac (Khunti, Ranchi) - major lac producer; sal seed.",
+      "terms": [
+        "kendu patta",
+        "lah"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "UP Forest Corporation markets timber from govt forests; agro-forestry poplar/eucalyptus largely TP-exempt (verify).",
+      "terms": [
+        "safeda",
+        "popular"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Yamunanagar plywood cluster buys poplar/eucalyptus per quintal from farmers/traders via timber mandis; weighbridge-based.",
+      "terms": [
+        "safeda",
+        "popular",
+        "gola"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Farm poplar/eucalyptus to plywood units; species TP-exempt (verify).",
+      "terms": [
+        "popular",
+        "safeda"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "WBFDC; sal leaf plate (khali/patal) trade; kendu.",
+      "terms": [
+        "sal pata",
+        "kendu"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Tendu collection by forest dept (verify); fuelwood (babul, khejri) trade.",
+      "terms": [
+        "tendu",
+        "babul"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AN",
+      "detail": "A&N forest plantation & development corporation; padauk; movement of timber off-island restricted (verify).",
+      "terms": [
+        "padauk"
+      ],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "lakdi",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.fuelwood_value"
+    },
+    {
+      "term": "jalau lakdi",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.fuelwood_value"
+    },
+    {
+      "term": "virakku",
+      "lang": "ta_latn",
+      "means": "chg.timber_forest_produce.fuelwood_value"
+    },
+    {
+      "term": "soude",
+      "lang": "kn_latn",
+      "means": "chg.timber_forest_produce.fuelwood_value"
+    },
+    {
+      "term": "jalan",
+      "lang": "mr_latn",
+      "means": "chg.timber_forest_produce.fuelwood_value"
+    },
+    {
+      "term": "balan",
+      "lang": "gu_latn",
+      "means": "chg.timber_forest_produce.fuelwood_value"
+    },
+    {
+      "term": "kattelu",
+      "lang": "te_latn",
+      "means": "chg.timber_forest_produce.fuelwood_value"
+    },
+    {
+      "term": "lattha",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.log_value"
+    },
+    {
+      "term": "thadi",
+      "lang": "ml_latn",
+      "means": "chg.timber_forest_produce.log_value"
+    },
+    {
+      "term": "gola",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.peeler_log_value"
+    },
+    {
+      "term": "safeda",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.peeler_log_value"
+    },
+    {
+      "term": "takhta",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.sawn_timber_value"
+    },
+    {
+      "term": "patti",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.sawn_timber_value"
+    },
+    {
+      "term": "palaka",
+      "lang": "ml_latn",
+      "means": "chg.timber_forest_produce.sawn_timber_value"
+    },
+    {
+      "term": "reeper",
+      "lang": "kn_latn",
+      "means": "chg.timber_forest_produce.sawn_timber_value"
+    },
+    {
+      "term": "chirai",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.sawing_charge"
+    },
+    {
+      "term": "chiran",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.sawing_charge"
+    },
+    {
+      "term": "aara machine",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.sawing_charge"
+    },
+    {
+      "term": "arappu kooli",
+      "lang": "ml_latn",
+      "means": "chg.timber_forest_produce.sawing_charge"
+    },
+    {
+      "term": "randa",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.planing_charge"
+    },
+    {
+      "term": "chinthi",
+      "lang": "ml_latn",
+      "means": "chg.timber_forest_produce.planing_charge"
+    },
+    {
+      "term": "ghan fut",
+      "lang": "hi_latn",
+      "means": "fld.timber_forest_produce.cft"
+    },
+    {
+      "term": "golai",
+      "lang": "hi_latn",
+      "means": "fld.timber_forest_produce.mid_girth"
+    },
+    {
+      "term": "vannam",
+      "lang": "ml_latn",
+      "means": "fld.timber_forest_produce.mid_girth"
+    },
+    {
+      "term": "nag",
+      "lang": "hi_latn",
+      "means": "fld.timber_forest_produce.pieces"
+    },
+    {
+      "term": "tendu patta",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.tendu_value"
+    },
+    {
+      "term": "kendu patra",
+      "lang": "or_latn",
+      "means": "chg.timber_forest_produce.tendu_value"
+    },
+    {
+      "term": "manak bora",
+      "lang": "hi_latn",
+      "means": "fld.timber_forest_produce.standard_bags"
+    },
+    {
+      "term": "gaddi",
+      "lang": "hi_latn",
+      "means": "fld.timber_forest_produce.bundles"
+    },
+    {
+      "term": "tuniki aaku",
+      "lang": "te_latn",
+      "means": "chg.timber_forest_produce.tendu_value"
+    },
+    {
+      "term": "sangrahan dar",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.tendu_collection_wage"
+    },
+    {
+      "term": "phad",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.tendu_processing_bagging"
+    },
+    {
+      "term": "mahua",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.mfp_value"
+    },
+    {
+      "term": "tora",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.mfp_value"
+    },
+    {
+      "term": "laakh",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.mfp_value"
+    },
+    {
+      "term": "lisa",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.mfp_value"
+    },
+    {
+      "term": "biroza",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.mfp_value"
+    },
+    {
+      "term": "vanopaj",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.mfp_value"
+    },
+    {
+      "term": "baans",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.bamboo_value"
+    },
+    {
+      "term": "veduru",
+      "lang": "te_latn",
+      "means": "chg.timber_forest_produce.bamboo_value"
+    },
+    {
+      "term": "moongil",
+      "lang": "ta_latn",
+      "means": "chg.timber_forest_produce.bamboo_value"
+    },
+    {
+      "term": "bidiru",
+      "lang": "kn_latn",
+      "means": "chg.timber_forest_produce.bamboo_value"
+    },
+    {
+      "term": "mula",
+      "lang": "ml_latn",
+      "means": "chg.timber_forest_produce.bamboo_value"
+    },
+    {
+      "term": "bah",
+      "lang": "as_latn",
+      "means": "chg.timber_forest_produce.bamboo_value"
+    },
+    {
+      "term": "chandan",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.sandalwood_value"
+    },
+    {
+      "term": "srigandha",
+      "lang": "kn_latn",
+      "means": "chg.timber_forest_produce.sandalwood_value"
+    },
+    {
+      "term": "nilami",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.lot_bid_value"
+    },
+    {
+      "term": "lelam",
+      "lang": "ml_latn",
+      "means": "chg.timber_forest_produce.lot_bid_value"
+    },
+    {
+      "term": "lilav",
+      "lang": "mr_latn",
+      "means": "chg.timber_forest_produce.lot_bid_value"
+    },
+    {
+      "term": "khokhla",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.defect_allowance"
+    },
+    {
+      "term": "chhal katauti",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.girth_bark_allowance"
+    },
+    {
+      "term": "ghata",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.cutting_wastage"
+    },
+    {
+      "term": "dharohar",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.emd_security"
+    },
+    {
+      "term": "TP",
+      "lang": "en",
+      "means": "chg.timber_forest_produce.transit_pass_fee"
+    },
+    {
+      "term": "lakdi ka koyla",
+      "lang": "hi_latn",
+      "means": "chg.timber_forest_produce.charcoal_value"
+    },
+    {
+      "term": "sagwan",
+      "lang": "hi_latn",
+      "means": "fld.timber_forest_produce.species"
+    },
+    {
+      "term": "saguvani",
+      "lang": "kn_latn",
+      "means": "fld.timber_forest_produce.species"
+    },
+    {
+      "term": "thekku",
+      "lang": "ml_latn",
+      "means": "fld.timber_forest_produce.species"
+    },
+    {
+      "term": "sag",
+      "lang": "mr_latn",
+      "means": "fld.timber_forest_produce.species"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "hoppus / h.cft",
+      "girth x length log list",
+      "L x W x T with cft",
+      "lot no + depot + bid",
+      "tendu / kendu standard bags",
+      "transit pass (TP) no.",
+      "TCS 2.5% / 5%",
+      "chirai / sawing charges per cft"
+    ],
+    "medium": [
+      "species names (teak/sagwan, sal, sheesham, safeda, poplar, deodar)",
+      "per quintal peeler logs with weighbridge",
+      "FDT / forest cess",
+      "MFP names (mahua, lac, sal seed, chironji)"
+    ],
+    "weak": [
+      "cft",
+      "logs",
+      "bhada",
+      "lakdi"
+    ],
+    "hsn_prefixes": [
+      "4401",
+      "4402",
+      "4403",
+      "4404",
+      "4406",
+      "4407",
+      "4409",
+      "1401",
+      "1404",
+      "1301",
+      "1207"
+    ],
+    "units": [
+      "unit.hoppus_cft",
+      "unit.cubic_foot",
+      "unit.cubic_metre",
+      "unit.quintal",
+      "unit.metric_ton",
+      "unit.piece",
+      "unit.bundle",
+      "unit.bag",
+      "unit.trip",
+      "unit.running_foot"
+    ],
+    "negative": [
+      "plywood sheet 8x4 mm (hardware/plywood vertical)",
+      "furniture",
+      "laminate",
+      "coal (mining) - only 'lakdi ka koyla' belongs here",
+      "per sq ft"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.timber_forest_produce.hoppus",
+      "check": "hoppus_volume_cft = (mid_girth_in/4)^2 * length_ft / 144 (±0.01 per log); metric hoppus cum = (G_m/4)^2 * L_m",
+      "severity": "error",
+      "tolerance": "0.01 h.cft"
+    },
+    {
+      "id": "rule.timber_forest_produce.true_vs_hoppus",
+      "check": "hoppus volume ≈ 0.7854 x true volume (G^2 L/4π) for the same girth; ratio outside 0.75-0.80 suggests mixed measurement basis",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.timber_forest_produce.cum_cft",
+      "check": "1 cum = 35.315 cft; 1 hoppus ton = 50 hoppus cft",
+      "severity": "info"
+    },
+    {
+      "id": "rule.timber_forest_produce.sawn_cft",
+      "check": "cft = sum(L_ft * W_in * T_in / 144 * pieces) (±0.01 cft); metric: L_m*W_m*T_m*35.315",
+      "severity": "error",
+      "tolerance": "0.01 cft"
+    },
+    {
+      "id": "rule.timber_forest_produce.net_weight",
+      "check": "net_weight_qtl = gross_weight_qtl - tare_weight_qtl (±0.05 qtl)",
+      "severity": "error",
+      "tolerance": "0.05 qtl"
+    },
+    {
+      "id": "rule.timber_forest_produce.line_amount",
+      "check": "amount = quantity * rate (±Rs 1)",
+      "severity": "error",
+      "tolerance": "Rs 1"
+    },
+    {
+      "id": "rule.timber_forest_produce.defect_cap",
+      "check": "defect_pct + sapwood_pct <= 30% else warn",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.timber_forest_produce.tcs_rate",
+      "check": "TCS = 2.5% for timber / lease forest produce, 5% for tendu, 0 with declaration (±Rs 1); never on fuelwood bought from farmers by households",
+      "severity": "warn",
+      "tolerance": "Rs 1"
+    },
+    {
+      "id": "rule.timber_forest_produce.tendu_rcm",
+      "check": "tendu leaf invoice: GST not charged, 'reverse charge: yes' legend present (verify current rule)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.timber_forest_produce.gst_rate",
+      "check": "4403/4407 at 18%, 4401/4402 at 5%, 1404 tendu 5% RCM (post GST 2.0, verify)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.timber_forest_produce.tp_present",
+      "check": "timber of non-exempt species moving by road has tp_no; TP volume >= invoiced volume; TP route/validity covers dispatch date",
+      "severity": "error"
+    },
+    {
+      "id": "rule.timber_forest_produce.deposit_adjust",
+      "check": "balance = invoice_value + tcs - emd - advance (±Rs 1)",
+      "severity": "error",
+      "tolerance": "Rs 1"
+    },
+    {
+      "id": "rule.timber_forest_produce.standard_bag",
+      "check": "standard_bags * 1000 bundles * 50 leaves ≈ leaves count where reported (state norms may differ - verify)",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Forest depot auction: teak log lot (government depot, intra-state buyer)",
+      "scale": "scale.government",
+      "state": "state.MP",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "seller": "Forest division timber depot (state govt, GST registered)",
+        "depot": "Timber depot (illustrative)",
+        "lot_no": "Lot 214",
+        "buyer": "Timber merchant (registered, trader - no manufacturing declaration)",
+        "tp": "Transit pass issued after full payment"
+      },
+      "lines": [
+        {
+          "item": "Teak round logs, girth class II, 14 logs",
+          "hsn": "4403",
+          "true_volume_cum": 2.846,
+          "bid_rate_per_cum": 72500.0,
+          "amount": 206335.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 206335.0,
+        "cgst_9": 18570.15,
+        "sgst_9": 18570.15,
+        "invoice_value": 243475.3,
+        "tcs_2_5": 6086.88,
+        "total_receivable": 249562.18,
+        "less_emd_paid": 50000.0,
+        "balance_payable": 199562.18
+      },
+      "notes": "Round-log rate 18% (verify post GST 2.0). TCS 2.5% on invoice value incl. GST (practice - verify). Depot/establishment charges, if levied, would be added before GST. Bid rate illustrative."
+    },
+    {
+      "title": "Sawmill sale of sawn timber to individual house builder (Perumbavoor-type cluster)",
+      "scale": "scale.small",
+      "state": "state.KL",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "seller": "Sawmill & timber merchant (partnership, regular GST)",
+        "buyer": "Individual (unregistered) building a house",
+        "language": "English/Malayalam"
+      },
+      "lines": [
+        {
+          "item": "Anjili (jungle wood) planks 12' x 8\" x 1\"",
+          "hsn": "4407",
+          "pieces": 25,
+          "cft": 16.667,
+          "rate_per_cft": 1450,
+          "amount": 24167.15
+        },
+        {
+          "item": "Teak scantlings 7' x 5\" x 3\" (door frame)",
+          "hsn": "4407",
+          "pieces": 10,
+          "cft": 7.292,
+          "rate_per_cft": 4800,
+          "amount": 35001.6
+        },
+        {
+          "item": "Planing (chinthi) on teak",
+          "cft": 7.292,
+          "rate_per_cft": 40,
+          "amount": 291.68
+        }
+      ],
+      "totals": {
+        "taxable_value": 59460.43,
+        "cgst_9": 5351.44,
+        "sgst_9": 5351.44,
+        "invoice_value": 70163.31,
+        "tcs_2_5": 1754.08,
+        "round_off": -0.39,
+        "grand_total": 71917
+      },
+      "notes": "cft = L(ft) x W(in) x T(in) / 144 per piece. TCS applies on timber sale to a non-manufacturing buyer (seller is a firm). Many small mills omit TCS - flag. Rates illustrative."
+    },
+    {
+      "title": "Kacha parchi: firewood to a roadside dhaba (village seller)",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "header": {
+        "doc": "doc.estimate_kacha_bill",
+        "seller": "Village fuelwood seller, unregistered",
+        "buyer": "Dhaba owner",
+        "language": "Hindi"
+      },
+      "lines": [
+        {
+          "item": "जलाऊ लकड़ी (babul/aam mixed)",
+          "qty_qtl": 5,
+          "rate_per_qtl": 650,
+          "amount": 3250
+        },
+        {
+          "item": "ट्रैक्टर भाड़ा",
+          "amount": 300
+        }
+      ],
+      "totals": {
+        "total": 3550,
+        "udhar": 3550
+      },
+      "notes": "No GST/TCS. Mango/babul from farm boundaries usually needs no TP in many states for fuelwood, but rules vary - verify."
+    },
+    {
+      "title": "State MFP federation advance sale of tendu leaf lot to inter-state purchaser (RCM)",
+      "scale": "scale.large",
+      "state": "state.CG",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "seller": "State minor forest produce federation (registered)",
+        "buyer": "Tendu leaf purchaser/trader in another state (registered)",
+        "place_of_supply": "state.MH",
+        "reverse_charge": true,
+        "season_year": "2026",
+        "lot": "Unit/lot (illustrative)"
+      },
+      "lines": [
+        {
+          "item": "Tendu leaves (bidi wrapper), cured & bagged, 2026 crop",
+          "hsn": "1404",
+          "standard_bags": 3000,
+          "rate_per_SB": 9500.0,
+          "amount": 28500000.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 28500000.0,
+        "gst_on_invoice": 0.0,
+        "gst_payable_by_recipient_rcm_igst_5": 1425000.0,
+        "tcs_5": 1425000.0,
+        "total_receivable": 29925000.0,
+        "less_advance_25pct": 7125000.0,
+        "balance": 22800000.0
+      },
+      "notes": "Invoice states 'tax payable on reverse charge: yes'. GST rate 5% after GST 2.0 and RCM status - verify. TCS 5% on tendu leaves collected by seller (base excludes RCM GST since GST is not charged on invoice)."
+    },
+    {
+      "title": "Eucalyptus (safeda) peeler logs by weight to plywood factory (Yamunanagar)",
+      "scale": "scale.micro",
+      "state": "state.HR",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "seller": "Timber trader (proprietor, regular GST)",
+        "buyer": "Plywood/veneer manufacturer",
+        "tcs_declaration": true,
+        "weighbridge_slip": "WB-55821",
+        "vehicle": "HR58xx4521"
+      },
+      "lines": [
+        {
+          "item": "Safeda peeler logs 3-4 ft, girth 18-30 in",
+          "hsn": "4403",
+          "gross_weight_qtl": 186.4,
+          "tare_weight_qtl": 62.1,
+          "net_weight_qtl": 124.3,
+          "rate_per_qtl": 680.0,
+          "amount": 84524.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 84524.0,
+        "cgst_9": 7607.16,
+        "sgst_9": 7607.16,
+        "round_off": -0.32,
+        "grand_total": 99738,
+        "tcs": 0.0
+      },
+      "notes": "Buyer uses logs for manufacture and has given the TCS declaration - no TCS. Trader bought from farmers (unregistered) - no RCM on wood. GST rate verify. Rate illustrative."
+    },
+    {
+      "title": "Imported teak logs sold per hoppus cft by Gandhidham trader to Rajasthan timber mart",
+      "scale": "scale.medium",
+      "state": "state.GJ",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "seller": "Timber importer-trader, Gandhidham (e-invoice)",
+        "buyer": "Timber mart, Jodhpur (registered, trader)",
+        "place_of_supply": "state.RJ",
+        "irn": "yes",
+        "ewb": "yes"
+      },
+      "lines": [
+        {
+          "log_no": 1,
+          "mid_girth_in": 60,
+          "length_ft": 18,
+          "hoppus_cft": 28.125
+        },
+        {
+          "log_no": 2,
+          "mid_girth_in": 56,
+          "length_ft": 16,
+          "hoppus_cft": 21.778
+        },
+        {
+          "log_no": 3,
+          "mid_girth_in": 64,
+          "length_ft": 20,
+          "hoppus_cft": 35.556
+        },
+        {
+          "log_no": 4,
+          "mid_girth_in": 52,
+          "length_ft": 14,
+          "hoppus_cft": 16.431
+        },
+        {
+          "log_no": 5,
+          "mid_girth_in": 58,
+          "length_ft": 17,
+          "hoppus_cft": 24.821
+        },
+        {
+          "log_no": 6,
+          "mid_girth_in": 62,
+          "length_ft": 19,
+          "hoppus_cft": 31.7
+        },
+        {
+          "item": "Teak logs (West African plantation), 6 logs",
+          "hsn": "4403",
+          "hoppus_cft_total": 158.411,
+          "rate_per_hcft": 2100.0,
+          "amount": 332663.1
+        },
+        {
+          "item": "Fumigation & phytosanitary recovery",
+          "amount": 1800.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 334463.1,
+        "igst_18": 60203.36,
+        "invoice_value": 394666.46,
+        "tcs_2_5": 9866.66,
+        "round_off": -0.12,
+        "grand_total": 404533
+      },
+      "notes": "Hoppus cft = (mid-girth in inches / 4)^2 x length ft / 144. 50 hoppus cft = 1 hoppus ton. GST rate on logs verify. Rate illustrative."
+    }
+  ],
+  "edge_cases": [
+    "Mixed measurement in one lot: some logs on true cum, others on hoppus - normalise before rate check.",
+    "Girth taken over bark vs under bark: same log differs 5-15% in volume; bark allowance must be stated.",
+    "Sawmill job work vs sale: if mill uses own logs it is a sale of sawn timber (4407); if customer's logs, job work (9988) with job work challan - and the offcuts/sawdust retained by the mill may be consideration in kind.",
+    "TCS on timber from farm-grown trees sold by a firm trader: 'timber obtained by any mode other than forest lease' - TCS applies unless buyer gives manufacturing declaration.",
+    "Tendu leaves: RCM on recipient even when seller is a government federation; a seller invoice charging GST is an error (verify current rule).",
+    "Auction lot defaulted and resold: original bidder's deposit forfeited and shortfall claimed - not a supply by the bidder; no invoice to defaulter.",
+    "Bamboo grown on private land outside forest is not a 'tree' under the Indian Forest Act since 2017, but some states still demand TP - check state rules.",
+    "Fuelwood from agro-forestry sold by a farmer directly to consumers: no GST registration (agriculturist) - but trader resale needs GST at 5%.",
+    "Imported logs re-measured at buyer end by hoppus vs seller's JAS cbm: about 21% gap is a basis difference, not shortage.",
+    "Pre-GST 2.0 invoices (before 22 Sep 2025) at 12%/18% for some wood items and 18% for tendu: credit notes must use the original rate.",
+    "Sandalwood/red sanders without possession permit - treat as high-risk; do not auto-validate."
+  ],
+  "related_verticals": [
+    "vert.hardware_paints_sanitary_tiles_plywood",
+    "vert.furniture_home_furnishing",
+    "vert.tobacco_pan_masala",
+    "vert.agri_mandi_apmc",
+    "vert.manufacturing_job_work",
+    "vert.road_transport_gta",
+    "vert.import_export_trade",
+    "vert.construction_contracting_real_estate",
+    "vert.mining_coal_minerals"
+  ],
+  "sources_to_verify": [
+    "CBIC GST rate notifications (Sep 2025, GST 2.0) for chapter 44, 14, 13, 12 entries - logs, sawn wood, fuelwood, bamboo, tendu",
+    "RCM notification entry for bidi wrapper (tendu) leaves",
+    "Income-tax Act 2025 section 394 TCS table (timber 2.5%, forest produce 2.5%, tendu 5%) and manufacturing declaration form",
+    "Indian Forest Act 1927 sec 41 and state forest transit rules; Indian Forest (Amendment) Act 2017 on bamboo",
+    "State forest development tax / forest cess laws (Karnataka, Maharashtra) - current rates",
+    "State MFP federation tendu collection rates and sale terms (MP, CG, OD, MH, JH)",
+    "MSP for MFP scheme (TRIFED) current list",
+    "Customs tariff chapter 44 BCD rates"
+  ]
+}

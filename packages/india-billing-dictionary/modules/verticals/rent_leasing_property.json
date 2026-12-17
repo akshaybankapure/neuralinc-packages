@@ -1,0 +1,3955 @@
+{
+  "id": "vert.rent_leasing_property",
+  "name": "Rent, leasing and property (commercial, residential, PG, co-working, warehousing, RWA, parking, market shops)",
+  "sector": "services",
+  "summary": "Rental billing from an individual's handwritten rent receipt to REIT lease invoicing. Key switches: property use (residential for residence = exempt; commercial = 18%), registration status of landlord and tenant (forward charge vs RCM — residential to registered tenant since Jul 2022, commercial from unregistered landlord since 10 Oct 2024), utilities at actuals vs composite (Circular 206/18/2023), RWA ₹7,500 per member limit, PG ≤ ₹20,000/month for 90+ days exemption, escalation/proration/rent-free arithmetic, deposits, lock-in compensation, TDS 194I 10%/2% and 194IB 2% (2025 Act sec 393), and state stamp duty/registration on leases.",
+  "subsegments": [
+    {
+      "id": "vert.rent_leasing_property.commercial_rent",
+      "name": "Commercial property rent (office, shop, showroom, factory shed)",
+      "notes": "18% GST (SAC 997212). Registered landlord charges forward. Unregistered landlord → registered tenant: RCM by tenant from 10 Oct 2024 (composition tenants excluded later — verify notification).",
+      "billing_specifics": [
+        "Monthly rent invoice in advance (1st–7th)",
+        "Rent per sq ft on carpet/super built-up/chargeable area",
+        "Escalation 5% p.a. or 15% every 3 years",
+        "Rent-free fit-out period 1–6 months",
+        "Lock-in 3 years with compensation for early exit",
+        "CAM per sq ft separate or included",
+        "Electricity by sub-meter at actuals; DG backup per unit",
+        "Interest-free security deposit 3–12 months (higher in Bengaluru/Mumbai)",
+        "TDS 194I 10%; GST excluded from TDS base"
+      ]
+    },
+    {
+      "id": "vert.rent_leasing_property.residential_rent",
+      "name": "Residential rent (house, flat, room)",
+      "notes": "Exempt when dwelling used as residence; RCM if tenant is registered person (unless proprietor renting in personal capacity for own residence — conditions). Residential dwelling used as office/commercial → 18%.",
+      "billing_specifics": [
+        "Rent receipt (HRA) with landlord PAN if annual rent > ₹1 L",
+        "Revenue stamp on cash receipts above state limit (₹5,000 typical)",
+        "11-month leave & licence to avoid compulsory registration (but MH requires registration of all L&L)",
+        "Maintenance included or separately paid to society",
+        "TDS 194IB 2% by individual tenants above ₹50,000/month"
+      ]
+    },
+    {
+      "id": "vert.rent_leasing_property.pg_hostel",
+      "name": "PG / co-living / hostels / service apartments",
+      "notes": "Accommodation ≤ ₹20,000 per person per month for continuous ≥ 90 days exempt (from 15 Jul 2024, verify notification). Short stays = hotel accommodation (≤ ₹7,500/day 5% no ITC under GST 2.0).",
+      "billing_specifics": [
+        "Per bed / per room per month: single/double/triple sharing",
+        "Food included or extra (veg/non-veg plans)",
+        "Electricity per unit above fair usage",
+        "Security deposit 1–2 months",
+        "Lock-in/notice period 30 days; deduction on early exit",
+        "Laundry, housekeeping add-ons"
+      ]
+    },
+    {
+      "id": "vert.rent_leasing_property.coworking",
+      "name": "Co-working / managed offices",
+      "notes": "Per seat (hot desk/dedicated desk/private cabin) per month 18%; managed office per sq ft or per seat with fit-out amortised.",
+      "billing_specifics": [
+        "Seats × seat price; meeting-room credits; overage hours",
+        "Day pass",
+        "Virtual office (GST registration address) per year",
+        "Printing, parking, extra internet",
+        "Proration for mid-month joining"
+      ]
+    },
+    {
+      "id": "vert.rent_leasing_property.warehousing_lease",
+      "name": "Warehouse / industrial shed / land leases",
+      "notes": "Lease of warehouse building 18%; storage services of agri produce exempt (different vertical: warehousing_cold_storage_3pl). Long-term industrial plot leases (≥ 30 yrs) by state industrial development corporations — upfront premium exemption with conditions.",
+      "billing_specifics": [
+        "Per sq ft per month on built-up area; open yard per sq ft",
+        "Escalation 4–5% p.a. compounding",
+        "Lock-in 3–5 years",
+        "Lease premium / one-time lease rent for long leases",
+        "Annual lease rent ₹/sqm for MIDC/GIDC/SIPCOT plots"
+      ]
+    },
+    {
+      "id": "vert.rent_leasing_property.plant_machinery_lease",
+      "name": "Lease of plant, machinery, equipment, vehicles",
+      "notes": "Transfer of right to use goods: GST at rate of like goods (verify post GST 2.0); operating lease rentals; TDS 194I 2%.",
+      "billing_specifics": [
+        "Monthly lease rental; residual value",
+        "Insurance & maintenance inclusive or extra",
+        "Overlap with equipment rental vertical"
+      ]
+    },
+    {
+      "id": "vert.rent_leasing_property.rwa_maintenance",
+      "name": "RWA / housing society maintenance",
+      "notes": "Exempt up to ₹7,500 per member per month (entry 77); above → whole amount taxable 18% (Circular 109/28/2019). RWA with turnover ≤ ₹20 L need not register.",
+      "billing_specifics": [
+        "Maintenance / service charges per sq ft or per flat",
+        "Sinking fund, repair fund, building fund",
+        "Non-occupancy charges (MH ≤ 10% of service charges — verify)",
+        "Parking charges per vehicle",
+        "Water charges, common area electricity",
+        "Interest on arrears (21% p.a. cap in some byelaws — verify)",
+        "Transfer fee/premium on sale of flat (MH cap — verify)"
+      ]
+    },
+    {
+      "id": "vert.rent_leasing_property.parking",
+      "name": "Parking fees",
+      "notes": "Parking lot services 18%; municipal parking by local authority — govt service rules.",
+      "billing_specifics": [
+        "Per hour/day/month pass",
+        "Monthly reserved slot rent in office complexes",
+        "Valet charges"
+      ]
+    },
+    {
+      "id": "vert.rent_leasing_property.market_shops_pagdi",
+      "name": "Market shops, mandi shops, municipal shops, pagdi tenancies",
+      "notes": "Mumbai pagdi: tenant pays premium (pagdi), low controlled rent under MH Rent Control Act 1999; on transfer landlord takes share of premium (often 1/3 — practice). APMC shop/plot allotment fees; municipal shops — renting by local authority to registered person → RCM (entry 5A, Notfn 13/2017-CT(R)).",
+      "billing_specifics": [
+        "Monthly controlled/standard rent receipts",
+        "Pagdi/salami/goodwill as lump sum on entry or transfer",
+        "Municipal shop licence fee + rent",
+        "APMC plot annual rent"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.landlord",
+    "role.rental_provider",
+    "role.broker",
+    "role.cooperative_society",
+    "role.service_provider"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2c_retail",
+    "chan.institutional",
+    "chan.b2g_tender"
+  ],
+  "typical_customer_types": [
+    "cust.b2b_registered",
+    "cust.b2b_unregistered",
+    "cust.b2c_consumer",
+    "cust.composition_dealer",
+    "cust.govt",
+    "cust.sez"
+  ],
+  "hsn_sac": [
+    {
+      "code": "997211",
+      "description": "Rental or leasing services involving own or leased residential property",
+      "gst_rate_pct": 0,
+      "notes": "Exempt for residential use; RCM 18% where tenant registered (exclusions)",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997212",
+      "description": "Rental or leasing services involving own or leased non-residential property",
+      "gst_rate_pct": 18,
+      "notes": "RCM if landlord unregistered & tenant registered (from 10 Oct 2024)",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997213",
+      "description": "Trade services of buildings",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "997221",
+      "description": "Property management services on a fee/contract basis",
+      "gst_rate_pct": 18,
+      "notes": "CAM agencies, facility managers",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997222",
+      "description": "Building sales on a fee/contract basis (brokerage)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "997224",
+      "description": "Real estate appraisal services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "996311",
+      "description": "Room or unit accommodation services (hotels, inns, guest houses)",
+      "gst_rate_pct": 5,
+      "notes": "≤ ₹7,500 per unit per day: 5% without ITC (GST 2.0); > ₹7,500: 18%",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996322",
+      "description": "Room or unit accommodation services by hostels/PG (verify code)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt if ≤ ₹20,000/person/month for ≥ 90 days (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "996743",
+      "description": "Parking lot services (verify 6-digit)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "997311",
+      "description": "Leasing or rental services concerning transport equipment without operator (verify)",
+      "gst_rate_pct": 18,
+      "notes": "Rate = like goods for transfer of right to use (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "997319",
+      "description": "Leasing or rental of other machinery and equipment without operator (verify)",
+      "gst_rate_pct": 18,
+      "notes": "Rate follows like goods",
+      "confidence": "verify"
+    },
+    {
+      "code": "999598",
+      "description": "Services of RWAs to members (other membership organisations — verify)",
+      "gst_rate_pct": 18,
+      "notes": "Exempt ≤ ₹7,500/member/month",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.lease_rental",
+    "bm.area_based",
+    "bm.subscription",
+    "bm.metered_usage",
+    "bm.per_head",
+    "bm.contract_rate",
+    "bm.percentage_of_value"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.rent_leasing_property.landlord_pan",
+      "name": "Landlord PAN",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "PAN of landlord",
+          "Owner PAN"
+        ]
+      },
+      "validation": "Mandatory on rent receipt if annual rent > ₹1 L (HRA claims)",
+      "examples": [
+        "AAAPL1234C"
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.landlord_gst_status",
+      "name": "Landlord GST status",
+      "type": "enum",
+      "enum": [
+        "registered",
+        "unregistered",
+        "composition",
+        "govt_local_authority"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "Unregistered landlord"
+        ]
+      },
+      "validation": "Drives forward charge vs RCM"
+    },
+    {
+      "id": "fld.rent_leasing_property.tenant_gst_status",
+      "name": "Tenant GST status",
+      "type": "enum",
+      "enum": [
+        "registered",
+        "unregistered",
+        "composition",
+        "registered_proprietor_personal_use"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "Tenant GSTIN"
+        ]
+      }
+    },
+    {
+      "id": "fld.rent_leasing_property.property_address",
+      "name": "Property address / unit no.",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Premises",
+          "Unit No.",
+          "Shop No.",
+          "Flat No.",
+          "Gala No.",
+          "Survey No."
+        ]
+      }
+    },
+    {
+      "id": "fld.rent_leasing_property.property_use",
+      "name": "Property use",
+      "type": "enum",
+      "enum": [
+        "residential_dwelling_for_residence",
+        "residential_used_commercially",
+        "commercial_office",
+        "retail_shop",
+        "industrial_shed",
+        "warehouse",
+        "land_agricultural",
+        "land_non_agricultural",
+        "pg_hostel",
+        "coworking"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "Use",
+          "Purpose"
+        ]
+      },
+      "validation": "residence vs commercial decides exemption"
+    },
+    {
+      "id": "fld.rent_leasing_property.agreement_ref",
+      "name": "Lease / leave & licence agreement ref",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Agreement dated",
+          "L&L Agmt",
+          "Lease deed",
+          "Registration No.",
+          "Document No."
+        ]
+      },
+      "examples": [
+        "L&L regd. Doc No. HVL-4/12345/2026"
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.lease_start",
+      "name": "Lease commencement date",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Commencement",
+          "Lease start",
+          "Licence period from"
+        ]
+      }
+    },
+    {
+      "id": "fld.rent_leasing_property.lease_end",
+      "name": "Lease expiry",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Expiry",
+          "Licence period to"
+        ]
+      }
+    },
+    {
+      "id": "fld.rent_leasing_property.rent_commencement_date",
+      "name": "Rent commencement date (after rent-free)",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RCD",
+          "Rent start date"
+        ]
+      },
+      "validation": "lease_start + rent-free months"
+    },
+    {
+      "id": "fld.rent_leasing_property.lock_in_months",
+      "name": "Lock-in period",
+      "type": "quantity",
+      "unit": "unit.month",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Lock-in"
+        ]
+      },
+      "examples": [
+        36
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.escalation_clause",
+      "name": "Escalation clause",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Escalation",
+          "Increment",
+          "Enhancement"
+        ]
+      },
+      "validation": "e.g., 5% p.a. compounded; 15% every 3 years",
+      "examples": [
+        "15% every 3 years"
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.security_deposit_held",
+      "name": "Security deposit held",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Deposit",
+          "IFRSD",
+          "Advance",
+          "Pagdi"
+        ]
+      },
+      "validation": "Interest-free refundable deposit",
+      "examples": [
+        1200000
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.area_basis",
+      "name": "Area basis",
+      "type": "enum",
+      "enum": [
+        "carpet",
+        "built_up",
+        "super_built_up",
+        "chargeable",
+        "plot"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Carpet",
+          "Built-up",
+          "Super built-up",
+          "Chargeable area"
+        ]
+      },
+      "validation": "Loading factor = SBA/carpet (1.2–1.5 typical)"
+    },
+    {
+      "id": "fld.rent_leasing_property.rent_period",
+      "name": "Rent month / period",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Rent for the month of",
+          "Period"
+        ]
+      },
+      "examples": [
+        "Dec-2026"
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.place_of_supply",
+      "name": "Place of supply",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "POS"
+        ]
+      },
+      "validation": "Location of immovable property (sec 12(3) IGST) — landlord registered in a different state must register where property is",
+      "examples": [
+        "27-Maharashtra"
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.stamp_duty_paid",
+      "name": "Stamp duty & registration on lease",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Stamp duty",
+          "Registration fee"
+        ]
+      },
+      "validation": "State-wise; see 06_states"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.rent_leasing_property.charge_head",
+      "name": "Charge head",
+      "type": "enum",
+      "enum": [
+        "rent",
+        "licence_fee",
+        "cam",
+        "maintenance",
+        "electricity",
+        "water",
+        "dg_power",
+        "hvac_extra_hours",
+        "parking",
+        "signage",
+        "seat",
+        "meeting_room",
+        "food",
+        "interest_on_delay",
+        "deposit",
+        "deposit_adjustment",
+        "property_tax",
+        "sinking_fund",
+        "repair_fund",
+        "non_occupancy",
+        "transfer_fee"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "Particulars",
+          "Head"
+        ]
+      }
+    },
+    {
+      "id": "fld.rent_leasing_property.area_sqft",
+      "name": "Area (sq ft)",
+      "type": "quantity",
+      "unit": "unit.sq_foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Area",
+          "Sq ft",
+          "Sft",
+          "SBA",
+          "Carpet"
+        ]
+      },
+      "examples": [
+        6000
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.rate_per_sqft",
+      "name": "Rate per sq ft per month",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Rate psf",
+          "₹/sft",
+          "Per sq ft"
+        ]
+      },
+      "examples": [
+        70
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.monthly_rent",
+      "name": "Monthly rent",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Rent",
+          "Licence fee",
+          "Kiraya",
+          "Bhada"
+        ]
+      },
+      "examples": [
+        420000
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.escalation_pct",
+      "name": "Escalation %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Escalation %",
+          "Hike"
+        ]
+      },
+      "examples": [
+        15
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.escalation_year",
+      "name": "Lease year / escalation step",
+      "type": "quantity",
+      "unit": "unit.year",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Year",
+          "Block"
+        ]
+      },
+      "examples": [
+        4
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.proration_days",
+      "name": "Days occupied (proration)",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Days",
+          "Pro-rata days"
+        ]
+      },
+      "examples": [
+        17
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.days_in_month",
+      "name": "Days in month",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": []
+      },
+      "examples": [
+        31
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.meter_no",
+      "name": "Sub-meter number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Meter No.",
+          "Sub-meter",
+          "Consumer No."
+        ]
+      }
+    },
+    {
+      "id": "fld.rent_leasing_property.opening_reading",
+      "name": "Opening meter reading",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Previous reading",
+          "Opening"
+        ]
+      },
+      "examples": [
+        45210
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.closing_reading",
+      "name": "Closing meter reading",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Present reading",
+          "Closing"
+        ]
+      },
+      "validation": "≥ opening",
+      "examples": [
+        47890
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.units_consumed",
+      "name": "Units consumed (kWh)",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Units",
+          "kWh",
+          "Consumption"
+        ]
+      },
+      "validation": "= (closing − opening) × multiplying factor",
+      "examples": [
+        2680
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.unit_rate",
+      "name": "Rate per unit",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Rate/unit",
+          "Per unit",
+          "Tariff"
+        ]
+      },
+      "validation": "At actual DISCOM rate for pure-agent treatment",
+      "examples": [
+        9.45
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.dg_units",
+      "name": "DG units",
+      "type": "quantity",
+      "unit": "unit.kwh",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DG units",
+          "Backup units"
+        ]
+      },
+      "examples": [
+        140
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.seats",
+      "name": "Seats",
+      "type": "quantity",
+      "unit": "unit.person",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Seats",
+          "Desks",
+          "Workstations"
+        ]
+      },
+      "examples": [
+        12
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.beds",
+      "name": "Beds / occupancy",
+      "type": "quantity",
+      "unit": "unit.person",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Bed",
+          "Sharing",
+          "Occupancy"
+        ]
+      },
+      "examples": [
+        1
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.sharing_type",
+      "name": "Sharing type",
+      "type": "enum",
+      "enum": [
+        "single",
+        "double",
+        "triple",
+        "dormitory"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "Single",
+          "Double",
+          "Triple"
+        ]
+      }
+    },
+    {
+      "id": "fld.rent_leasing_property.vehicles",
+      "name": "Parking slots / vehicles",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Slots",
+          "Car park",
+          "Two-wheeler"
+        ]
+      },
+      "examples": [
+        10
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.line_amount",
+      "name": "Amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "Amount"
+        ]
+      }
+    },
+    {
+      "id": "fld.rent_leasing_property.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "required": true,
+      "aliases": {
+        "en": [
+          "GST %"
+        ]
+      },
+      "validation": "18 commercial; 0 residential/exempt; pure-agent outside value",
+      "examples": [
+        18
+      ]
+    },
+    {
+      "id": "fld.rent_leasing_property.tds_rate",
+      "name": "TDS rate",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "TDS %"
+        ]
+      },
+      "validation": "10 building, 2 P&M, 2 (194IB)",
+      "examples": [
+        10
+      ]
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.rent_leasing_property.commercial_rent",
+      "name": "Commercial rent / licence fee",
+      "kind": "base_value",
+      "description": "Monthly rent for non-residential premises.",
+      "aliases": {
+        "en": [
+          "rent",
+          "licence fee",
+          "lease rent",
+          "rental",
+          "monthly rent"
+        ],
+        "hi": [
+          "किराया",
+          "भाड़ा"
+        ],
+        "hi_latn": [
+          "kiraya",
+          "kiraaya",
+          "bhada",
+          "bhaada"
+        ],
+        "mr": [
+          "भाडे"
+        ],
+        "mr_latn": [
+          "bhade",
+          "bhaade"
+        ],
+        "gu_latn": [
+          "bhadu"
+        ],
+        "ta_latn": [
+          "vaadagai",
+          "vadagai"
+        ],
+        "te_latn": [
+          "adde",
+          "addhe"
+        ],
+        "kn_latn": [
+          "baadige",
+          "badige"
+        ],
+        "ml_latn": [
+          "vaadaka"
+        ],
+        "bn_latn": [
+          "bhara"
+        ],
+        "pa_latn": [
+          "kiraya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rent",
+          "licence fee",
+          "lease rental",
+          "kiraya",
+          "bhada"
+        ],
+        "regex": [
+          "(?i)\\brent(al)?\\b",
+          "(?i)licen[cs]e\\s*fee"
+        ],
+        "co_occurs_with": [
+          "fld.rent_leasing_property.area_sqft",
+          "fld.rent_leasing_property.rate_per_sqft"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "area_sqft × rate_psf  |  agreed monthly rent",
+        "rounding": "paise",
+        "basis": "fld.rent_leasing_property.area_sqft",
+        "typical_range": {
+          "INR_per_sqft_month": [
+            20,
+            400
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "itc": "available",
+        "notes": "Unregistered landlord → registered tenant: RCM (tenant pays 18%). Composition tenants excluded from this RCM (from Jan 2025 — verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.residential_rent",
+      "name": "Residential rent",
+      "kind": "base_value",
+      "description": "Rent of residential dwelling used as residence.",
+      "aliases": {
+        "en": [
+          "house rent",
+          "flat rent",
+          "room rent",
+          "rent"
+        ],
+        "hi_latn": [
+          "ghar ka kiraya",
+          "makaan kiraya"
+        ],
+        "mr_latn": [
+          "ghar bhade"
+        ],
+        "ta_latn": [
+          "veettu vaadagai"
+        ],
+        "te_latn": [
+          "inti adde"
+        ],
+        "kn_latn": [
+          "mane baadige"
+        ],
+        "bn_latn": [
+          "bari bhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "house rent",
+          "flat rent",
+          "rent receipt",
+          "HRA"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "monthly_rent",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "hsn_sac": "997211",
+        "itc": "not_applicable",
+        "notes": "Exempt; if tenant is registered (business) → RCM 18% unless registered proprietor rents for own residence in personal capacity. Residential unit used as office → taxable 18% forward/RCM.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.rent_proration",
+      "name": "Pro-rata rent (part month)",
+      "kind": "base_value",
+      "description": "Rent for part of month on start/exit.",
+      "aliases": {
+        "en": [
+          "pro-rata rent",
+          "proportionate rent",
+          "part month"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pro-rata",
+          "proportionate",
+          "days"
+        ],
+        "co_occurs_with": [
+          "fld.rent_leasing_property.proration_days",
+          "fld.rent_leasing_property.days_in_month"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "monthly_rent × days_occupied / days_in_month",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.escalated_rent",
+      "name": "Escalated rent",
+      "kind": "base_value",
+      "description": "Rent after escalation step.",
+      "aliases": {
+        "en": [
+          "escalation",
+          "enhanced rent",
+          "revised rent",
+          "increment"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "escalation",
+          "revised rent",
+          "enhanced"
+        ],
+        "co_occurs_with": [
+          "fld.rent_leasing_property.escalation_pct",
+          "fld.rent_leasing_property.escalation_year"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "base × (1 + r)^(lease_year − 1) for annual; base × (1 + 0.15)^floor((lease_year − 1)/3) for 15%/3 yrs",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.rent_free_period",
+      "name": "Rent-free / fit-out period",
+      "kind": "informational",
+      "description": "No rent for initial months (fit-out).",
+      "aliases": {
+        "en": [
+          "rent free",
+          "fit-out period",
+          "rent holiday",
+          "moratorium"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rent free",
+          "fit-out",
+          "rent holiday"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "0 for rent-free months",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "No consideration billed; some argue value is embedded in later rent — no separate GST in practice (verify). Ind AS 116 straight-lining is accounting only.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.cam_charges",
+      "name": "Common area maintenance (CAM)",
+      "kind": "charge",
+      "description": "Per sq ft maintenance for common areas — by landlord or maintenance agency.",
+      "aliases": {
+        "en": [
+          "CAM",
+          "common area maintenance",
+          "maintenance charges",
+          "service charges",
+          "facility charges"
+        ],
+        "hi_latn": [
+          "maintenance",
+          "rakh-rakhav"
+        ],
+        "mr_latn": [
+          "dekhbhal kharch"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CAM",
+          "maintenance",
+          "common area",
+          "service charges"
+        ],
+        "co_occurs_with": [
+          "fld.rent_leasing_property.area_sqft"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.actuals"
+        ],
+        "formula": "area × cam_rate  |  actual cost share + markup",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_sqft_month": [
+            5,
+            120
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212|997221",
+        "itc": "available",
+        "notes": "Billed by landlord with rent → composite (18%). By separate agency → 997221 18%. TDS: 194I if landlord bills as part of rent; 194C if separate contract (practice varies).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.electricity_recharge",
+      "name": "Electricity recharge (sub-meter)",
+      "kind": "reimbursement",
+      "description": "Tenant's consumption at DISCOM rate via sub-meter.",
+      "aliases": {
+        "en": [
+          "electricity charges",
+          "EB charges",
+          "power charges",
+          "electricity recovery",
+          "light bill"
+        ],
+        "hi_latn": [
+          "bijli ka bill",
+          "light bill",
+          "bijli"
+        ],
+        "mr_latn": [
+          "veej bill",
+          "lightbill"
+        ],
+        "ta_latn": [
+          "current bill",
+          "EB bill"
+        ],
+        "kn_latn": [
+          "current bill"
+        ],
+        "te_latn": [
+          "current bill"
+        ],
+        "bn_latn": [
+          "electric bill"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "electricity",
+          "EB",
+          "units",
+          "kWh",
+          "sub-meter",
+          "light bill"
+        ],
+        "co_occurs_with": [
+          "fld.rent_leasing_property.meter_no",
+          "fld.rent_leasing_property.units_consumed",
+          "fld.rent_leasing_property.unit_rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.actuals"
+        ],
+        "formula": "(closing − opening) × MF × discom_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "itc": "not_applicable",
+        "notes": "Circular 206/18/2023-GST: electricity supplied with renting/maintenance = composite (taxed at rent rate); if charged at actuals as pure agent (same rate as DISCOM, separately shown) → excluded from value. Electricity itself is exempt.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.electricity_markup",
+      "name": "Electricity with markup / fixed per unit above DISCOM",
+      "kind": "charge",
+      "description": "Landlord charges ₹/unit higher than DISCOM — composite with rent → 18%.",
+      "aliases": {
+        "en": [
+          "per unit rate",
+          "electricity @ ₹12/unit",
+          "power with markup"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per unit",
+          "electricity"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered"
+        ],
+        "formula": "units × landlord_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Not pure agent once markup added.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.dg_backup_charges",
+      "name": "DG backup / power backup charges",
+      "kind": "charge",
+      "description": "Per unit DG power or fixed per kVA.",
+      "aliases": {
+        "en": [
+          "DG charges",
+          "power backup",
+          "diesel generator",
+          "DG units"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DG",
+          "power backup",
+          "generator"
+        ],
+        "co_occurs_with": [
+          "fld.rent_leasing_property.dg_units"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.per_unit"
+        ],
+        "formula": "dg_units × dg_rate | kva × fixed",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Landlord's own supply — taxable 18% (not electricity from DISCOM).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.water_charges",
+      "name": "Water charges",
+      "kind": "reimbursement",
+      "description": "Water recovered at actuals (municipal bill share or tanker cost).",
+      "aliases": {
+        "en": [
+          "water charges",
+          "water bill",
+          "tanker charges"
+        ],
+        "hi_latn": [
+          "paani ka bill",
+          "tanker"
+        ],
+        "mr_latn": [
+          "pani patti"
+        ],
+        "ta_latn": [
+          "thanneer vari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "water",
+          "tanker",
+          "pani"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.metered",
+          "calc.actuals"
+        ],
+        "formula": "consumption × rate | share",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "itc": "not_applicable",
+        "notes": "Same logic as electricity (pure agent at actuals vs composite).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.hvac_extra_hours",
+      "name": "HVAC / AC extra hours charges",
+      "kind": "charge",
+      "description": "Air-conditioning beyond standard hours per hour.",
+      "aliases": {
+        "en": [
+          "HVAC charges",
+          "AC extra hours",
+          "after-hours AC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "HVAC",
+          "AC hours",
+          "after hours"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "hours × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.security_deposit",
+      "name": "Interest-free refundable security deposit",
+      "kind": "deposit",
+      "description": "Deposit received at start; refundable at exit.",
+      "aliases": {
+        "en": [
+          "security deposit",
+          "IFRSD",
+          "deposit",
+          "advance",
+          "refundable deposit"
+        ],
+        "hi_latn": [
+          "jamanat",
+          "advance",
+          "deposit"
+        ],
+        "mr_latn": [
+          "anamat",
+          "deposit"
+        ],
+        "ta_latn": [
+          "advance",
+          "munpanam"
+        ],
+        "kn_latn": [
+          "advance",
+          "munganga"
+        ],
+        "te_latn": [
+          "advance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "security deposit",
+          "IFRSD",
+          "refundable",
+          "advance"
+        ],
+        "co_occurs_with": [
+          "fld.rent_leasing_property.security_deposit_held"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "months × monthly_rent",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not consideration while refundable; becomes taxable when adjusted against rent/dues (on adjustment date). No GST on notional interest in practice (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.deposit_adjustment",
+      "name": "Deposit adjusted against rent/damages",
+      "kind": "adjustment",
+      "description": "Deposit applied to last months' rent or damages at exit.",
+      "aliases": {
+        "en": [
+          "adjusted from deposit",
+          "deposit adjustment",
+          "deducted from deposit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "adjusted",
+          "from deposit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "−amount_adjusted",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Invoice for rent/damages still needed; GST on the adjusted amount.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.damages_restoration",
+      "name": "Restoration / damages at exit",
+      "kind": "charge",
+      "description": "Repainting, restoration to bare shell, damages.",
+      "aliases": {
+        "en": [
+          "restoration charges",
+          "repainting",
+          "damages",
+          "reinstatement"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "restoration",
+          "repainting",
+          "damages",
+          "reinstatement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.flat"
+        ],
+        "formula": "actual cost",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "itc": "available",
+        "notes": "Compensation for damage — taxable (Circular 178 discusses; verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.lockin_early_exit",
+      "name": "Lock-in breach / early termination compensation",
+      "kind": "charge",
+      "description": "Rent for unexpired lock-in or agreed exit fee.",
+      "aliases": {
+        "en": [
+          "lock-in compensation",
+          "early termination",
+          "exit fee",
+          "notice pay"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lock-in",
+          "early termination",
+          "notice period"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "remaining_lockin_months × monthly_rent (or agreed)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "itc": "available",
+        "notes": "Circular 178/10/2022: early-termination charges in lease agreements are consideration for the renting service — taxable (verify reading).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.notice_period_rent",
+      "name": "Notice period rent in lieu",
+      "kind": "charge",
+      "description": "Rent in lieu of notice.",
+      "aliases": {
+        "en": [
+          "notice period",
+          "in lieu of notice"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "notice"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "notice_months × rent",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.brokerage_lease",
+      "name": "Brokerage on lease",
+      "kind": "charge",
+      "description": "Broker fee — typically 1 month's rent (residential, each side) / 1–2 months commercial.",
+      "aliases": {
+        "en": [
+          "brokerage",
+          "commission",
+          "dalali"
+        ],
+        "hi_latn": [
+          "dalali",
+          "commission"
+        ],
+        "mr_latn": [
+          "dalali"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "brokerage",
+          "commission",
+          "dalali"
+        ],
+        "co_occurs_with": [
+          "chg.brokerage_commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "months × rent",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997222",
+        "itc": "available",
+        "notes": "TDS 194H 2% (1961) / 393 Table (2025) above ₹20,000.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.broker"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.stamp_duty_lease",
+      "name": "Stamp duty & registration on lease",
+      "kind": "reimbursement",
+      "description": "State stamp duty on lease/L&L deed; often shared 50:50 or borne by tenant.",
+      "aliases": {
+        "en": [
+          "stamp duty",
+          "registration charges",
+          "e-stamp",
+          "franking"
+        ],
+        "hi_latn": [
+          "stamp duty",
+          "registry"
+        ],
+        "mr_latn": [
+          "mudrank shulk",
+          "nondani"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stamp duty",
+          "registration",
+          "e-stamp",
+          "franking"
+        ],
+        "co_occurs_with": [
+          "chg.stamp_duty",
+          "chg.registration_fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "state formula (e.g., MH L&L: 0.25% × (total rent + 10% p.a. notional interest on deposit) — verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "State levy; outside GST. If landlord pays & recovers, can be pure agent.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.property_tax_recovery",
+      "name": "Property tax recovered from tenant",
+      "kind": "charge",
+      "description": "Municipal property tax passed on to tenant.",
+      "aliases": {
+        "en": [
+          "property tax",
+          "house tax",
+          "municipal tax"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "property tax",
+          "house tax",
+          "municipal tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "share of property tax",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Landlord's own liability → part of rent consideration (taxable), not pure agent (verify; some argue otherwise).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.parking_charges",
+      "name": "Parking charges",
+      "kind": "charge",
+      "description": "Per slot per month or per hour.",
+      "aliases": {
+        "en": [
+          "parking",
+          "car park",
+          "stilt parking",
+          "two-wheeler parking"
+        ],
+        "hi_latn": [
+          "parking"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "parking",
+          "car park",
+          "slot"
+        ],
+        "co_occurs_with": [
+          "fld.rent_leasing_property.vehicles"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "formula": "slots × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996743|997212",
+        "itc": "available",
+        "notes": "Residential society parking to members within ₹7,500 limit.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.signage_charges",
+      "name": "Signage / branding / terrace / antenna rent",
+      "kind": "charge",
+      "description": "Signage space, rooftop telecom tower, hoardings on building.",
+      "aliases": {
+        "en": [
+          "signage",
+          "branding rights",
+          "terrace rent",
+          "tower rent",
+          "hoarding"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "signage",
+          "tower",
+          "terrace",
+          "hoarding"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.flat"
+        ],
+        "formula": "sqft × rate | flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "itc": "available",
+        "notes": "Telecom tower rent from residential society → taxable (not exempt residential).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.interest_late_rent",
+      "name": "Interest on delayed rent / arrears",
+      "kind": "charge",
+      "description": "Late payment interest (e.g., 18% p.a.; society byelaws cap — verify).",
+      "aliases": {
+        "en": [
+          "interest on arrears",
+          "late payment interest",
+          "penal interest",
+          "delayed payment charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "interest",
+          "arrears",
+          "late"
+        ],
+        "co_occurs_with": [
+          "chg.late_payment_interest"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "outstanding × rate × days/365",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Sec 15(2)(d) — follows rent's taxability (exempt for residential).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.coworking_seat",
+      "name": "Co-working seat fee",
+      "kind": "base_value",
+      "description": "Per seat per month (hot desk/dedicated/cabin).",
+      "aliases": {
+        "en": [
+          "seat",
+          "hot desk",
+          "dedicated desk",
+          "private cabin",
+          "workstation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "seat",
+          "desk",
+          "cabin",
+          "workstation"
+        ],
+        "co_occurs_with": [
+          "fld.rent_leasing_property.seats"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "seats × seat_price",
+        "rounding": "paise",
+        "typical_range": {
+          "INR_per_seat_month": [
+            4000,
+            30000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.meeting_room_credits",
+      "name": "Meeting room credits / overage",
+      "kind": "charge",
+      "description": "Hours beyond included credits.",
+      "aliases": {
+        "en": [
+          "meeting room",
+          "conference room",
+          "credits",
+          "overage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "meeting room",
+          "credits",
+          "conference room"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "extra_hours × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.virtual_office",
+      "name": "Virtual office / business address",
+      "kind": "base_value",
+      "description": "Address for GST/ROC registration + mail handling per year.",
+      "aliases": {
+        "en": [
+          "virtual office",
+          "registered address",
+          "business address",
+          "mail handling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "virtual office",
+          "address"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "annual fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "itc": "available",
+        "notes": "Many states question virtual-office GST registrations — verification issues.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.pg_bed_rent",
+      "name": "PG / hostel bed rent",
+      "kind": "base_value",
+      "description": "Per bed per month by sharing type.",
+      "aliases": {
+        "en": [
+          "PG rent",
+          "bed rent",
+          "hostel fee",
+          "room rent",
+          "co-living rent"
+        ],
+        "hi_latn": [
+          "PG ka kiraya",
+          "room rent"
+        ],
+        "kn_latn": [
+          "PG baadige"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PG",
+          "bed",
+          "sharing",
+          "hostel",
+          "co-living"
+        ],
+        "co_occurs_with": [
+          "fld.rent_leasing_property.beds",
+          "fld.rent_leasing_property.sharing_type"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "formula": "beds × rate × months",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "rate_pct": 0,
+        "hsn_sac": "996322",
+        "itc": "not_applicable",
+        "notes": "Exempt if ≤ ₹20,000 per person per month and stay ≥ 90 days continuous (from 15 Jul 2024 — verify); otherwise hotel-accommodation rate (5% no ITC ≤ ₹7,500/day).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.pg_food",
+      "name": "PG food / meal plan",
+      "kind": "charge",
+      "description": "Meals provided with PG.",
+      "aliases": {
+        "en": [
+          "food charges",
+          "mess",
+          "meal plan",
+          "tiffin"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "food",
+          "mess",
+          "meals",
+          "tiffin"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "plan × months",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If bundled with exempt accommodation as composite (principal = accommodation) → exempt (verify); separately priced mess → restaurant/outdoor catering rules.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.rwa_maintenance",
+      "name": "RWA maintenance / service charges",
+      "kind": "base_value",
+      "description": "Member's monthly contribution to society.",
+      "aliases": {
+        "en": [
+          "maintenance",
+          "society maintenance",
+          "service charges",
+          "monthly contribution"
+        ],
+        "hi_latn": [
+          "society ka maintenance"
+        ],
+        "mr_latn": [
+          "society maintenance",
+          "dekhbhal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "society maintenance",
+          "maintenance bill",
+          "RWA",
+          "service charges"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.flat"
+        ],
+        "formula": "flat_area × rate | flat amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999598",
+        "itc": "available",
+        "notes": "Exempt if ≤ ₹7,500 per member per month; above → entire amount taxable (Circular 109/28/2019). Each flat = separate member/residential unit for the limit.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.cooperative_society",
+          "role.service_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.sinking_fund",
+      "name": "Sinking fund / repair fund / building fund",
+      "kind": "charge",
+      "description": "Society funds for major repairs.",
+      "aliases": {
+        "en": [
+          "sinking fund",
+          "repair fund",
+          "major repair fund",
+          "building fund"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sinking fund",
+          "repair fund"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "construction_cost × pct/yr (MH: 0.25% p.a. of construction cost — verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Counts towards ₹7,500 limit (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.cooperative_society"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.non_occupancy_charges",
+      "name": "Non-occupancy charges (society, let-out flats)",
+      "kind": "charge",
+      "description": "Extra on members who let out flats; MH cap 10% of service charges (verify).",
+      "aliases": {
+        "en": [
+          "non-occupancy charges",
+          "NOC charges",
+          "N.O.C."
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "non-occupancy",
+          "NOC charges"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "service_charges × 10%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.cooperative_society"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.transfer_fee_society",
+      "name": "Transfer fee / premium (society)",
+      "kind": "charge",
+      "description": "Charged on sale of flat; MH cap ₹25,000 (verify).",
+      "aliases": {
+        "en": [
+          "transfer fee",
+          "transfer premium"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transfer fee",
+          "transfer premium"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat (state cap)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.cooperative_society"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.pagdi_premium",
+      "name": "Pagdi / salami / goodwill premium",
+      "kind": "base_value",
+      "description": "Lump-sum premium for tenancy rights (Mumbai pagdi; North India salami; Kolkata 'goodwill').",
+      "aliases": {
+        "en": [
+          "pagdi",
+          "pugree",
+          "salami",
+          "goodwill",
+          "premium"
+        ],
+        "hi_latn": [
+          "pagdi",
+          "pagri",
+          "salami",
+          "pugree"
+        ],
+        "mr_latn": [
+          "pagdi"
+        ],
+        "bn_latn": [
+          "selami",
+          "goodwill"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pagdi",
+          "pugree",
+          "salami",
+          "goodwill"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "agreed lump sum",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "itc": "available",
+        "notes": "Commercial tenancy premium — consideration for renting (taxable); residential pagdi — exempt use (verify). Transfer premium share to landlord on tenant change.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.standard_rent_controlled",
+      "name": "Standard / controlled rent (rent-control tenancies)",
+      "kind": "base_value",
+      "description": "Low statutory rent under state rent-control Acts (MH 1999, Delhi 1958 — up to ₹3,500/month in Delhi, etc.).",
+      "aliases": {
+        "en": [
+          "standard rent",
+          "controlled rent",
+          "old tenancy rent"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "standard rent",
+          "rent control"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "fixed per Act + permitted increases (MH 4% p.a.)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Usually below GST threshold — unregistered landlords; RCM applies if commercial tenant is registered.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.municipal_shop_rent",
+      "name": "Municipal / APMC shop rent and licence fee",
+      "kind": "base_value",
+      "description": "Rent paid to local authority/APMC.",
+      "aliases": {
+        "en": [
+          "municipal shop rent",
+          "APMC rent",
+          "market fee for shop",
+          "licence fee (shop)"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "municipal",
+          "nagar nigam",
+          "APMC",
+          "market committee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_area"
+        ],
+        "formula": "allotment rent",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "itc": "available",
+        "notes": "Renting by govt/local authority to registered person → RCM (entry 5A Notfn 13/2017-CT(R)). APMC as 'local authority/governmental authority' — verify status.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.bhogya_otti_lease",
+      "name": "Deposit-only lease (bhogya / otti / lease amount)",
+      "kind": "deposit",
+      "description": "South Indian practice: large lump-sum 'lease amount' paid, no monthly rent; fully refunded at end.",
+      "aliases": {
+        "en": [
+          "lease amount",
+          "bhogya",
+          "otti",
+          "lease"
+        ],
+        "kn_latn": [
+          "bhogya",
+          "bhogyada",
+          "lease"
+        ],
+        "ta_latn": [
+          "otti",
+          "othi",
+          "lease"
+        ],
+        "te_latn": [
+          "lease"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bhogya",
+          "otti",
+          "lease amount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "lump-sum deposit",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Consideration is the notional interest/use of money; GST/IT treatment unsettled (residential → exempt anyway). Commercial bhogya — verify.",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.land_lease_rent",
+      "name": "Land lease rent / ground rent",
+      "kind": "base_value",
+      "description": "Lease of non-agricultural/industrial land; annual lease rent; agricultural land lease exempt.",
+      "aliases": {
+        "en": [
+          "ground rent",
+          "lease rent",
+          "annual lease rent",
+          "land rent"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ground rent",
+          "land lease",
+          "lease rent"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.flat"
+        ],
+        "formula": "area × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "itc": "available",
+        "notes": "Agricultural land lease for agriculture — exempt; long-term (≥ 30 yrs) industrial plot upfront premium by state IDCs — exempt (conditions).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.lease_premium_upfront",
+      "name": "Upfront lease premium (long lease)",
+      "kind": "base_value",
+      "description": "One-time premium for 30–99 year lease.",
+      "aliases": {
+        "en": [
+          "lease premium",
+          "one-time lease rent",
+          "upfront premium",
+          "OTLR"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lease premium",
+          "upfront",
+          "one time lease"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "agreed premium",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "itc": "available",
+        "notes": "Exempt for industrial/financial business plots by State IDC (entry 41) — conditions; else 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.pm_lease_rental",
+      "name": "Plant & machinery / equipment lease rental",
+      "kind": "base_value",
+      "description": "Operating lease rentals.",
+      "aliases": {
+        "en": [
+          "lease rental",
+          "equipment lease",
+          "machine rent",
+          "hire charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lease rental",
+          "machine",
+          "equipment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "monthly rental",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997319",
+        "itc": "available",
+        "notes": "Rate = rate of like goods (verify GST 2.0); TDS 194I 2%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.rcm_rent",
+      "name": "GST under RCM on rent (tenant pays)",
+      "kind": "tax",
+      "description": "Unregistered landlord → registered tenant (commercial, from 10 Oct 2024) or residential dwelling to registered tenant.",
+      "aliases": {
+        "en": [
+          "RCM on rent",
+          "reverse charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RCM",
+          "reverse charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "rent × 18% (tenant)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "itc": "available to tenant (subject to sec 17(5))",
+        "notes": "Tenant self-invoices (rule 47A within 30 days) and pays in cash.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.tds_194i",
+      "name": "TDS u/s 194I (rent)",
+      "kind": "tax_withholding",
+      "description": "10% building / 2% P&M.",
+      "aliases": {
+        "en": [
+          "TDS 194I",
+          "TDS on rent",
+          "TDS @10%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194I",
+          "TDS on rent"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "rent_excl_gst × 10% (building) / 2% (P&M)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "TDS 194I (1961) / sec 393(1) Table — rent (2025 Act, verify sl. no.): 10% land/building/furniture/fittings, 2% plant/machinery/equipment; threshold ₹50,000 per month or part of month (from 1 Apr 2025); on rent excluding GST (CBDT Circular 23/2017). Non-resident landlord: 195 (1961) / 393(2) (2025) at higher rates.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.tds_194ib",
+      "name": "TDS u/s 194IB (individual tenants)",
+      "kind": "tax_withholding",
+      "description": "2% by individuals/HUF (non-audit) paying > ₹50,000/month.",
+      "aliases": {
+        "en": [
+          "194IB",
+          "TDS on rent individual",
+          "Form 26QC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194IB",
+          "26QC"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "annual_rent × 2% (deduct in last month; capped to last month's rent)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "TDS 194IB (1961): individual/HUF tenants not liable to tax audit paying rent > ₹50,000 per month — 2% (from 1 Oct 2024), once a year/at end of tenancy, capped at last month's rent; no TAN needed (challan-cum-statement). 2025 Act: sec 393 Table entry (verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.rent_leasing_property.revenue_stamp_receipt",
+      "name": "Revenue stamp on rent receipt",
+      "kind": "informational",
+      "description": "₹1 revenue stamp on cash receipts above state threshold (₹5,000 typical).",
+      "aliases": {
+        "en": [
+          "revenue stamp",
+          "receipt stamp"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "revenue stamp"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "₹1 per receipt",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "State stamp law — threshold varies (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.landlord",
+          "role.rental_provider"
+        ],
+        "scales": "all",
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.stamp_duty",
+    "chg.registration_fee",
+    "chg.brokerage_commission",
+    "chg.deposit_refundable",
+    "chg.late_payment_interest",
+    "chg.reimbursement_pure_agent",
+    "chg.advance_adjusted",
+    "chg.previous_balance",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.damage_deduction",
+    "chg.security_deposit_deduction",
+    "chg.service_charge"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Base rent for period",
+      "formula": "area × rate_psf (or agreed rent); apply escalation: base × (1+r)^(yr−1) or base × 1.15^floor((yr−1)/3); 0 in rent-free months",
+      "output": "rent"
+    },
+    {
+      "step": 2,
+      "name": "Proration",
+      "formula": "rent × days_occupied / days_in_month for part months",
+      "output": "rent_period"
+    },
+    {
+      "step": 3,
+      "name": "Taxable add-ons",
+      "formula": "CAM (area × cam_rate) + DG + HVAC + parking + signage + interest on delay + electricity with markup",
+      "output": "addons_taxable"
+    },
+    {
+      "step": 4,
+      "name": "Taxable value",
+      "formula": "rent_period + addons_taxable (exempt items: residential rent, RWA ≤ ₹7,500, PG within limit)",
+      "output": "taxable_value"
+    },
+    {
+      "step": 5,
+      "name": "GST",
+      "formula": "Registered landlord: 18% (CGST+SGST — PoS = property location, so intra-state for landlord registered there); unregistered landlord → registered tenant: 0 on bill, tenant pays 18% RCM",
+      "output": "gst"
+    },
+    {
+      "step": 6,
+      "name": "Pure-agent utilities",
+      "formula": "Σ (units × DISCOM rate) + water at actuals — outside value if conditions met",
+      "output": "utilities"
+    },
+    {
+      "step": 7,
+      "name": "Invoice total",
+      "formula": "taxable_value + gst + utilities ± round_off",
+      "output": "invoice_total"
+    },
+    {
+      "step": 8,
+      "name": "TDS",
+      "formula": "194I: 10% × rent (+CAM if billed with rent) excl GST when rent > ₹50,000/month; 194IB 2% for individual tenants; utilities usually excluded",
+      "output": "tds"
+    },
+    {
+      "step": 9,
+      "name": "Net payable",
+      "formula": "invoice_total − tds − deposit adjustments",
+      "output": "net_payable"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.rent_invoice",
+      "when": "Monthly rent by registered landlord",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Commercial rent, CAM, parking, co-working (registered supplier)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "Exempt residential rent / RWA within limit by registered supplier",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_receipt",
+      "when": "Residential rent receipts for HRA (landlord PAN if > ₹1 L/yr)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "Advance rent; deposit receipt",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "Registered tenant paying unregistered landlord (commercial) or residential RCM",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.utility_bill",
+      "when": "Electricity/water recharge statement with meter readings",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "Escalation arrears, damages",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "Rent waiver/abatement after invoice",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "Deposit and outstanding statement at exit",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "194I Form 16A; 194IB Form 16C (1961; 2025 Act renumbers — verify)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.refund_voucher",
+      "when": "Deposit refund at exit (not GST doc strictly)",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "Commercial rent (landlord registered in property state)",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "Commercial rent",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "Property in UT without legislature",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "Rare — supplier registered outside property state (should register in property state)",
+      "notes": "PoS = property location (sec 12(3))"
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "Unregistered landlord → registered tenant (non-residential, from 10 Oct 2024); residential dwelling → registered tenant (from 18 Jul 2022); govt/local authority renting → registered person",
+      "notes": "Tenant pays 18%"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Rent > ₹50,000 per month (business/audit payers)",
+      "notes": "TDS 194I (1961) / sec 393(1) Table — rent (2025 Act, verify sl. no.): 10% land/building/furniture/fittings, 2% plant/machinery/equipment; threshold ₹50,000 per month or part of month (from 1 Apr 2025); on rent excluding GST (CBDT Circular 23/2017). Non-resident landlord: 195 (1961) / 393(2) (2025) at higher rates.",
+      "it_1961": "194I",
+      "it_2025": "393(1) Table — rent (verify sl. no.)"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Individual/HUF tenants (non-audit) rent > ₹50,000/month",
+      "notes": "TDS 194IB (1961): individual/HUF tenants not liable to tax audit paying rent > ₹50,000 per month — 2% (from 1 Oct 2024), once a year/at end of tenancy, capped at last month's rent; no TAN needed (challan-cum-statement). 2025 Act: sec 393 Table entry (verify).",
+      "it_1961": "194IB",
+      "it_2025": "393 Table — rent by certain individuals/HUF (verify)"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Non-resident landlord",
+      "notes": "No threshold; rate ~30% + surcharge/cess (or DTAA)",
+      "it_1961": "195",
+      "it_2025": "393(2) (verify)"
+    },
+    {
+      "tax": "tax.state.stamp_duty",
+      "when": "Lease/L&L/rent agreements",
+      "notes": "State-wise — see 06_states"
+    },
+    {
+      "tax": "tax.state.registration_fee",
+      "when": "Registration of lease (> 11 months / all L&L in MH)",
+      "notes": "State-wise"
+    },
+    {
+      "tax": "tax.local.property_tax",
+      "when": "Landlord's municipal tax (sometimes recovered)",
+      "notes": "Outside GST as a levy; recovery from tenant is part of rent consideration"
+    },
+    {
+      "tax": "tax.state.electricity_duty",
+      "when": "Embedded in DISCOM bill recovered at actuals",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.rent_leasing_property.lease_registration",
+      "name": "Registration of lease deeds",
+      "applies_when": "Leases from year to year or > 1 year (Registration Act sec 17); MH: all leave & licence agreements (MH Rent Control Act sec 55)",
+      "detail": "11-month agreements used to avoid compulsory registration elsewhere; stamp duty still payable.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.rent_leasing_property.rcm_commercial_rent",
+      "name": "RCM on commercial rent from unregistered landlord",
+      "applies_when": "From 10 Oct 2024; tenant registered (composition tenants excluded later — verify)",
+      "detail": "Self-invoice, pay in cash, ITC subject to sec 17(5).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.rent_leasing_property.rcm_residential",
+      "name": "RCM on residential dwelling to registered person",
+      "applies_when": "From 18 Jul 2022",
+      "detail": "Exception: registered proprietor renting in personal capacity for own residence (from 1 Jan 2023 — verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.rent_leasing_property.rwa_limit",
+      "name": "RWA exemption limit",
+      "applies_when": "Housing societies / RWAs",
+      "detail": "₹7,500/member/month; above → entire amount taxable; registration needed only if RWA aggregate turnover > ₹20 L.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.rent_leasing_property.pg_exemption",
+      "name": "Accommodation exemption ≤ ₹20,000/month ≥ 90 days",
+      "applies_when": "PG, hostels, co-living",
+      "detail": "From 15 Jul 2024 (53rd Council) — verify notification text and food bundling.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.rent_leasing_property.electricity_circular",
+      "name": "Circular 206/18/2023 on electricity recovery",
+      "applies_when": "Malls, REITs, landlords recovering power",
+      "detail": "Pure agent only at actual DISCOM rate shown separately; else composite with rent.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.rent_leasing_property.rent_control",
+      "name": "State rent control Acts / Model Tenancy Act",
+      "applies_when": "Old tenancies; states adopting Model Tenancy Act 2021 (UP, TN, AP, Assam etc. — verify)",
+      "detail": "Security deposit caps (MTA: 2 months residential, 6 months non-residential), rent authority registration of tenancy.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.rent_leasing_property.tds_rent",
+      "name": "TDS on rent",
+      "applies_when": "194I/194IB thresholds",
+      "detail": "Monthly deposit by 7th; 194IB annual via challan-cum-statement.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Individual landlord: handwritten/printed rent receipt booklet ('Received with thanks ₹28,000 towards rent for Dec'), revenue stamp on cash, no GST; small shop rent from unregistered landlord — tenant (if GST-registered) must self-invoice under RCM since Oct 2024. PG owners: notebook ledger, UPI.",
+    "scale.micro": "Landlord with 2–5 commercial units, GST-registered once rent > ₹20 L: Tally/Vyapar/Excel invoices; electricity via sub-meter photo; escalation tracked manually.",
+    "scale.small": "Building owner / co-working operator: property management software (e.g., Zoho/ custom), auto-invoicing rent + CAM + utilities, deposit ledger.",
+    "scale.medium": "Developer-landlord / warehousing park: ERP with lease master (area, escalations, lock-in), CAM reconciliation annually, e-invoicing.",
+    "scale.large": "Mall/office park operators, co-working chains: SAP RE-FX/Yardi, revenue share rent for malls (min guarantee vs % of sales), utility metering systems, multi-state GSTINs (PoS = property).",
+    "scale.enterprise_listed": "REITs/listed developers: Yardi/SAP RE-FX, thousands of lease invoices monthly, e-invoices, Ind AS 116 straight-lining, escalations automated, Circular 206 compliant electricity billing, deposit liability tracking."
+  },
+  "role_variations": {
+    "role.landlord": "Bills rent; forward charge if registered; unregistered landlords issue receipts (tenant RCM).",
+    "role.rental_provider": "Equipment/P&M lessor — 2% TDS, rate of like goods.",
+    "role.broker": "Brokerage invoices 18%; TDS 194H.",
+    "role.cooperative_society": "RWA/housing society maintenance bills with ₹7,500 rule.",
+    "role.service_provider": "CAM/FM agency billing maintenance separately."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "All leave & licence agreements compulsorily registered (online e-registration). Stamp duty L&L ≤ 60 months: 0.25% of (total rent + notional interest @10% p.a. on refundable deposit), rounded up to ₹100; registration fee ₹1,000 urban / ₹500 rural (verify). Pagdi tenancies under MH Rent Control Act 1999; co-op housing societies — non-occupancy charge cap 10% of service charges, transfer premium cap ₹25,000 (verify).",
+      "terms": [
+        "leave and licence",
+        "pagdi",
+        "bhade",
+        "society maintenance"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Lease stamp duty: < 5 yrs ~2% of average annual rent; 5–10 yrs ~3%; 10–20 yrs ~6%; > 20 yrs like conveyance (verify; rates differ for women purchasers etc.). Delhi Rent Control Act 1958 covers rent ≤ ₹3,500/month.",
+      "terms": [
+        "kiraya",
+        "salami"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Lease stamp duty: ≤ 1 yr: 0.5% of total rent + premium + deposit? / 1–10 yrs: 1% of average annual rent + deposit (verify exact formula); bhogya (deposit-only lease) common; deposits of 6–10 months in Bengaluru.",
+      "terms": [
+        "bhogya",
+        "advance",
+        "baadige"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Lease stamp duty ~1% of total rent for up to 30 yrs (verify); 'otti' deposit lease; TN Regulation of Rights & Responsibilities of Landlords and Tenants Act 2017 — tenancy registration with Rent Authority.",
+      "terms": [
+        "otti",
+        "advance",
+        "vaadagai"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Lease stamp duty 0.4%–1% of total rent + deposit by tenure (verify).",
+      "terms": [
+        "adde",
+        "advance"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Lease stamp duty by tenure % of average annual rent (verify); Model Tenancy Act adoption (verify).",
+      "terms": [
+        "adde"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata 'goodwill'/selami for shops; WB Premises Tenancy Act 1997; stamp duty on lease by tenure (verify).",
+      "terms": [
+        "selami",
+        "bhara",
+        "goodwill"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "UP Regulation of Urban Premises Tenancy Act 2021 (Model Tenancy Act based) — Rent Authority registration; stamp duty on leases ~4% of average annual rent for short leases (verify; 2024 revision of lease stamp duty for ≤ 10 yrs — verify).",
+      "terms": [
+        "kiraya"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Stamp duty on lease ~1% of market-value equivalent by tenure (verify); 'bhadu' term.",
+      "terms": [
+        "bhadu"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Lease stamp duty by tenure (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Gurugram office leases: escalation 15%/3 yrs norm; stamp duty by tenure % of average annual rent (verify).",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Stamp duty on lease by tenure (verify); 'pattam' (lease) term.",
+      "terms": [
+        "vaadaka",
+        "pattam"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Stamp duty on lease by tenure (verify).",
+      "terms": [
+        "kiraya"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Stamp duty on lease (verify); holiday-home rentals = accommodation services (hotel rates).",
+      "terms": [],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "kiraya",
+      "lang": "hi_latn",
+      "means": "chg.rent_leasing_property.commercial_rent"
+    },
+    {
+      "term": "bhada",
+      "lang": "hi_latn",
+      "means": "chg.rent_leasing_property.commercial_rent"
+    },
+    {
+      "term": "bhade",
+      "lang": "mr_latn",
+      "means": "chg.rent_leasing_property.commercial_rent"
+    },
+    {
+      "term": "bhadu",
+      "lang": "gu_latn",
+      "means": "chg.rent_leasing_property.commercial_rent"
+    },
+    {
+      "term": "vaadagai",
+      "lang": "ta_latn",
+      "means": "chg.rent_leasing_property.commercial_rent"
+    },
+    {
+      "term": "adde",
+      "lang": "te_latn",
+      "means": "chg.rent_leasing_property.commercial_rent"
+    },
+    {
+      "term": "baadige",
+      "lang": "kn_latn",
+      "means": "chg.rent_leasing_property.commercial_rent"
+    },
+    {
+      "term": "bhara",
+      "lang": "bn_latn",
+      "means": "chg.rent_leasing_property.commercial_rent"
+    },
+    {
+      "term": "pagdi",
+      "lang": "mr_latn",
+      "means": "chg.rent_leasing_property.pagdi_premium"
+    },
+    {
+      "term": "salami",
+      "lang": "hi_latn",
+      "means": "chg.rent_leasing_property.pagdi_premium"
+    },
+    {
+      "term": "selami",
+      "lang": "bn_latn",
+      "means": "chg.rent_leasing_property.pagdi_premium"
+    },
+    {
+      "term": "bhogya",
+      "lang": "kn_latn",
+      "means": "chg.rent_leasing_property.bhogya_otti_lease"
+    },
+    {
+      "term": "otti",
+      "lang": "ta_latn",
+      "means": "chg.rent_leasing_property.bhogya_otti_lease"
+    },
+    {
+      "term": "jamanat",
+      "lang": "hi_latn",
+      "means": "chg.rent_leasing_property.security_deposit"
+    },
+    {
+      "term": "anamat",
+      "lang": "mr_latn",
+      "means": "chg.rent_leasing_property.security_deposit"
+    },
+    {
+      "term": "light bill",
+      "lang": "hi_latn",
+      "means": "chg.rent_leasing_property.electricity_recharge"
+    },
+    {
+      "term": "EB bill",
+      "lang": "ta_latn",
+      "means": "chg.rent_leasing_property.electricity_recharge"
+    },
+    {
+      "term": "dalali",
+      "lang": "hi_latn",
+      "means": "chg.rent_leasing_property.brokerage_lease"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "rent for the month of",
+      "licence fee",
+      "leave and licence",
+      "CAM",
+      "security deposit",
+      "escalation",
+      "lock-in",
+      "sub-meter reading",
+      "SAC 997212",
+      "rent receipt",
+      "194I",
+      "per seat (co-working)",
+      "society maintenance"
+    ],
+    "medium": [
+      "sq ft",
+      "carpet area",
+      "super built-up",
+      "parking",
+      "DG charges",
+      "maintenance",
+      "PG",
+      "bed"
+    ],
+    "weak": [
+      "monthly",
+      "premises",
+      "unit no"
+    ],
+    "hsn_prefixes": [
+      "9972",
+      "997211",
+      "997212",
+      "997221",
+      "997222",
+      "9963",
+      "99674",
+      "9973"
+    ],
+    "units": [
+      "unit.sq_foot",
+      "unit.sq_metre",
+      "unit.month",
+      "unit.kwh",
+      "unit.person"
+    ],
+    "negative": [
+      "kg",
+      "batch",
+      "guards",
+      "per hour consulting",
+      "HSN goods"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.rent_leasing_property.area_rate",
+      "check": "rent = area_sqft × rate_psf (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.rent_leasing_property.escalation_compounding",
+      "check": "rent_year_n = base × (1+r)^(n−1) (annual) or base × (1+15%)^floor((n−1)/3) (block); flag simple-vs-compound mismatch with agreement",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.rent_leasing_property.proration",
+      "check": "part-month rent = monthly × days / days_in_month (or /30 per agreement)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.rent_leasing_property.meter_math",
+      "check": "units = (closing − opening) × MF; electricity amount = units × rate; closing ≥ opening",
+      "severity": "error"
+    },
+    {
+      "id": "rule.rent_leasing_property.electricity_pure_agent",
+      "check": "Electricity line without GST requires rate = DISCOM rate and separate line; markup → must be taxable",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.rent_leasing_property.residential_exempt",
+      "check": "Residential dwelling for residence + unregistered tenant → no GST; registered tenant → RCM legend; residential used as office → 18%",
+      "severity": "error"
+    },
+    {
+      "id": "rule.rent_leasing_property.rcm_unregistered_landlord",
+      "check": "Landlord unregistered + tenant registered + commercial + date ≥ 2024-10-10 → tenant RCM liability",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.rent_leasing_property.rwa_7500",
+      "check": "If RWA monthly charge per member > 7,500 → GST on entire amount (not excess); ≤ 7,500 → exempt",
+      "severity": "error"
+    },
+    {
+      "id": "rule.rent_leasing_property.tds_threshold",
+      "check": "194I applies if rent > ₹50,000 for the month; TDS = rent (excl GST) × 10%/2%",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.rent_leasing_property.deposit_not_taxed",
+      "check": "Refundable deposit lines must not carry GST unless adjusted against rent",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.rent_leasing_property.pos_property",
+      "check": "PoS must be the property's state; IGST on rent where landlord's GSTIN state ≠ property state → flag registration issue",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.rent_leasing_property.pg_limit",
+      "check": "PG exempt only if ≤ ₹20,000/person/month and stay ≥ 90 days",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Pune flat rent receipt — individual landlord to salaried tenant (nano, exempt)",
+      "scale": "scale.nano",
+      "state": "state.MH",
+      "header": {
+        "landlord": "Smt. Sunanda Joshi",
+        "landlord_pan": "AKLPJ5566M",
+        "tenant": "Rahul Menon (salaried)",
+        "receipt_no": "R-0012",
+        "date": "2026-12-01",
+        "property": "Flat 702, Baner, Pune",
+        "agreement": "Leave & licence 11 months, registered; deposit ₹1,00,000"
+      },
+      "lines": [
+        {
+          "desc": "Rent for December 2026 (incl. society maintenance)",
+          "sac": null,
+          "qty": 1,
+          "unit": "unit.month",
+          "rate": 28000,
+          "gst": 0,
+          "amount": 28000.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 28000.0,
+        "total_tax": 0.0,
+        "gross_total": 28000.0,
+        "invoice_total": 28000.0
+      },
+      "notes": "Exempt residential. Landlord PAN printed (annual rent ₹3.36 L > ₹1 L for HRA). Stamp duty on the L&L (MH formula, verify): 0.25% × (28,000 × 11 + 1,00,000 × 10% × 11/12 = 3,17,166.67) = ₹792.92 → ₹800 rounded up to ₹100; registration fee ₹1,000. No TDS (rent ≤ ₹50,000/month).",
+      "tax_mode": "none"
+    },
+    {
+      "title": "Jaipur shop rent — unregistered landlord to GST-registered retailer (RCM)",
+      "scale": "scale.micro",
+      "state": "state.RJ",
+      "header": {
+        "landlord": "Mohanlal Agarwal (unregistered, individual)",
+        "tenant": "Shree Balaji Electronics (08ABDFS1234K1Z9)",
+        "receipt_no": "Shop-3/Nov-26",
+        "date": "2026-11-05",
+        "property": "Shop 3, MI Road, Jaipur",
+        "tenant_action": "Self-invoice SI/26/011 under RCM; GST paid in cash in GSTR-3B 3.1(d)"
+      },
+      "lines": [
+        {
+          "desc": "Shop rent November 2026",
+          "sac": "997212",
+          "qty": 1,
+          "unit": "unit.month",
+          "rate": 45000,
+          "gst": 18,
+          "amount": 45000.0
+        },
+        {
+          "desc": "Electricity — 412 units @ ₹8.95 (JVVNL rate, at actuals)",
+          "sac": null,
+          "qty": 412,
+          "unit": "unit.kwh",
+          "rate": 8.95,
+          "gst": null,
+          "amount": 3687.4
+        }
+      ],
+      "totals": {
+        "taxable_value": 45000.0,
+        "rcm_tax_payable_by_recipient": 8100.0,
+        "rcm_breakup_memo": [
+          {
+            "rate_pct": 18,
+            "taxable": 45000.0,
+            "cgst": 4050.0,
+            "sgst": 4050.0
+          }
+        ],
+        "total_tax": 0.0,
+        "outside_taxable_value": 3687.4,
+        "gross_total": 48687.4,
+        "round_off": -0.4,
+        "invoice_total": 48687.0
+      },
+      "notes": "Tenant pays CGST ₹4,050 + SGST ₹4,050 under RCM (commercial rent from unregistered landlord, from 10 Oct 2024). No TDS: rent ≤ ₹50,000/month. Electricity at DISCOM rate as pure agent (Circular 206/18/2023).",
+      "tax_mode": "rcm_intra"
+    },
+    {
+      "title": "Gurugram office lease — year 4 after 15% escalation, CAM, electricity sub-meter, parking",
+      "scale": "scale.medium",
+      "state": "state.HR",
+      "header": {
+        "landlord": "Cyber Greens Realty Pvt Ltd (06AACCC1234D1ZQ)",
+        "tenant": "Finvista Analytics Pvt Ltd (06AAFCF5678G1Z2)",
+        "invoice_no": "CGR/LR/26/0911",
+        "date": "2026-12-01",
+        "lease": "9 yrs from 1 Dec 2023, 15% escalation every 3 yrs, lock-in 3 yrs, deposit 6 months",
+        "place_of_supply": "06-Haryana",
+        "area_sqft": 6000,
+        "escalation_calc": {
+          "base_psf": 70.0,
+          "lease_year": 4,
+          "escalated_psf": 80.5
+        }
+      },
+      "lines": [
+        {
+          "desc": "Rent Dec 2026 — 6000 sq ft × ₹80.5",
+          "sac": "997212",
+          "qty": 6000,
+          "unit": "unit.sq_foot",
+          "rate": 80.5,
+          "gst": 18,
+          "amount": 483000.0
+        },
+        {
+          "desc": "CAM — 6000 sq ft × ₹18.0",
+          "sac": "997212",
+          "qty": 6000,
+          "unit": "unit.sq_foot",
+          "rate": 18.0,
+          "gst": 18,
+          "amount": 108000.0
+        },
+        {
+          "desc": "Reserved car parking — 10 slots × ₹3,500",
+          "sac": "997212",
+          "qty": 10,
+          "unit": "unit.piece",
+          "rate": 3500,
+          "gst": 18,
+          "amount": 35000.0
+        },
+        {
+          "desc": "DG backup — 140 units × ₹24",
+          "sac": "997212",
+          "qty": 140,
+          "unit": "unit.kwh",
+          "rate": 24,
+          "gst": 18,
+          "amount": 3360.0
+        },
+        {
+          "desc": "Electricity — sub-meter 45,210 → 47,890 = 2680 units × ₹9.45 (DHBVN rate, at actuals)",
+          "sac": null,
+          "qty": 2680,
+          "unit": "unit.kwh",
+          "rate": 9.45,
+          "gst": null,
+          "amount": 25326.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 629360.0,
+        "gst_breakup": [
+          {
+            "rate_pct": 18,
+            "taxable": 629360.0,
+            "cgst": 56642.4,
+            "sgst": 56642.4
+          }
+        ],
+        "total_tax": 113284.8,
+        "outside_taxable_value": 25326.0,
+        "gross_total": 767970.8,
+        "round_off": 0.2,
+        "invoice_total": 767971.0,
+        "tds_memo": {
+          "section": "194I / 393 Table (rent — building)",
+          "rate_pct": 10,
+          "on": 629360.0,
+          "amount": 62936.0
+        },
+        "net_receivable": 705035.0
+      },
+      "notes": "Escalated rate 70 × 1.15 = 80.50. TDS 10% applied on rent+CAM+parking+DG (billed by landlord as part of lease) excl GST; electricity at actuals excluded. Some tenants deduct 194C on CAM — follow lease terms.",
+      "tax_mode": "intra"
+    },
+    {
+      "title": "Bengaluru co-working — 12 dedicated desks + mid-month additions",
+      "scale": "scale.small",
+      "state": "state.KA",
+      "header": {
+        "supplier": "HiveDesk Workspaces Pvt Ltd (29AAGCH3344P1ZS)",
+        "invoice_no": "HD/BLR/2627/1402",
+        "date": "2026-12-01",
+        "client": "Pixelcraft Studios LLP (29AAQFP7788L1Z3)",
+        "place_of_supply": "29-Karnataka"
+      },
+      "lines": [
+        {
+          "desc": "Dedicated desks — 12 × ₹11,500 (Dec 2026)",
+          "sac": "997212",
+          "qty": 12,
+          "unit": "unit.person",
+          "rate": 11500,
+          "gst": 18,
+          "amount": 138000.0
+        },
+        {
+          "desc": "2 desks added 15 Nov — 16/30 days × ₹11,500",
+          "sac": "997212",
+          "qty": 2,
+          "unit": "unit.person",
+          "rate": 6133.33,
+          "gst": 18,
+          "amount": 12266.66
+        },
+        {
+          "desc": "Meeting room overage — 6 h × ₹800",
+          "sac": "997212",
+          "qty": 6,
+          "unit": "unit.hour",
+          "rate": 800,
+          "gst": 18,
+          "amount": 4800.0
+        },
+        {
+          "desc": "Car parking pass — 2 × ₹2,500",
+          "sac": "997212",
+          "qty": 2,
+          "unit": "unit.piece",
+          "rate": 2500,
+          "gst": 18,
+          "amount": 5000.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 160066.66,
+        "gst_breakup": [
+          {
+            "rate_pct": 18,
+            "taxable": 160066.66,
+            "cgst": 14406.0,
+            "sgst": 14406.0
+          }
+        ],
+        "total_tax": 28812.0,
+        "gross_total": 188878.66,
+        "round_off": 0.34,
+        "invoice_total": 188879.0,
+        "tds_memo": {
+          "section": "194I / 393 Table (rent) — co-working treated as rent (verify; some apply 194C)",
+          "rate_pct": 10,
+          "on": 160066.66,
+          "amount": 16007.0
+        },
+        "net_receivable": 172872.0
+      },
+      "notes": "Proration 11,500 × 16/30 = 6,133.33 for November additions billed in December cycle.",
+      "tax_mode": "intra"
+    },
+    {
+      "title": "Hyderabad gated community RWA — maintenance above ₹7,500 (entire amount taxable)",
+      "scale": "scale.small",
+      "state": "state.TS",
+      "header": {
+        "supplier": "Lakeview Heights Owners Welfare Association (36AAAAL1122Q1Z5) — turnover > ₹20 L",
+        "bill_no": "LVH/DEC26/B-1104",
+        "date": "2026-12-01",
+        "member": "Flat B-1104 (2,300 sq ft)"
+      },
+      "lines": [
+        {
+          "desc": "Maintenance — 2,300 sq ft × ₹3.50",
+          "sac": "999598",
+          "qty": 2300,
+          "unit": "unit.sq_foot",
+          "rate": 3.5,
+          "gst": 18,
+          "amount": 8050.0
+        },
+        {
+          "desc": "Sinking fund contribution",
+          "sac": "999598",
+          "qty": 1,
+          "unit": "unit.month",
+          "rate": 800,
+          "gst": 18,
+          "amount": 800.0
+        },
+        {
+          "desc": "Club house charges",
+          "sac": "999598",
+          "qty": 1,
+          "unit": "unit.month",
+          "rate": 500,
+          "gst": 18,
+          "amount": 500.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 9350.0,
+        "gst_breakup": [
+          {
+            "rate_pct": 18,
+            "taxable": 9350.0,
+            "cgst": 841.5,
+            "sgst": 841.5
+          }
+        ],
+        "total_tax": 1683.0,
+        "gross_total": 11033.0,
+        "round_off": 0.0,
+        "invoice_total": 11033.0
+      },
+      "notes": "Per-member monthly = 8,050 + 800 + 500 = 9,350 > ₹7,500 → GST 18% on full ₹9,350 (Circular 109/28/2019), not on excess. Had it been ₹7,500 or less → exempt.",
+      "tax_mode": "intra"
+    },
+    {
+      "title": "Bhiwandi warehouse lease — registered landlord, annual 5% escalation",
+      "scale": "scale.medium",
+      "state": "state.MH",
+      "header": {
+        "landlord": "Shreeji Logistics Parks LLP (27AAKFS9900N1ZE)",
+        "tenant": "QuickKart Retail Pvt Ltd (27AABCQ1122R1Z7)",
+        "invoice_no": "SLP/26/W2/12",
+        "date": "2026-12-01",
+        "lease": "5 yrs from 1 Apr 2024, 5% p.a. compounding; lease year 3 from 1 Apr 2026",
+        "place_of_supply": "27-Maharashtra"
+      },
+      "lines": [
+        {
+          "desc": "Warehouse rent — 50,000 sq ft × ₹22.05 (₹20 × 1.05²)",
+          "sac": "997212",
+          "qty": 50000,
+          "unit": "unit.sq_foot",
+          "rate": 22.05,
+          "gst": 18,
+          "amount": 1102500.0
+        },
+        {
+          "desc": "Open yard — 10,000 sq ft × ₹6",
+          "sac": "997212",
+          "qty": 10000,
+          "unit": "unit.sq_foot",
+          "rate": 6,
+          "gst": 18,
+          "amount": 60000.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 1162500.0,
+        "gst_breakup": [
+          {
+            "rate_pct": 18,
+            "taxable": 1162500.0,
+            "cgst": 104625.0,
+            "sgst": 104625.0
+          }
+        ],
+        "total_tax": 209250.0,
+        "gross_total": 1371750.0,
+        "round_off": 0.0,
+        "invoice_total": 1371750.0,
+        "tds_memo": {
+          "section": "194I / 393 Table (rent — building)",
+          "rate_pct": 10,
+          "on": 1162500.0,
+          "amount": 116250.0
+        },
+        "net_receivable": 1255500.0
+      },
+      "notes": "20 × 1.05² = 22.05 (compounded). Simple escalation would give ₹22.00 — validation flags mismatch.",
+      "tax_mode": "intra"
+    }
+  ],
+  "edge_cases": [
+    "Residential flat let to a company for employee housing → tenant registered → RCM 18% on company (residential exemption lost).",
+    "Registered proprietor renting a flat for own family's residence in personal capacity → exempt (no RCM) — conditions (verify).",
+    "Residential dwelling used as office/clinic/guest house → commercial 18%; detection by property_use not by 'flat' wording.",
+    "Rent-free fit-out months: no invoices; Ind AS 116 straight-lining creates book rent but not GST.",
+    "Deposit adjusted against last 3 months' rent — invoices for those months with GST must still be issued.",
+    "Escalation compounding vs simple: 5% p.a. on base vs on previous year — many disputes; validate against agreement wording.",
+    "Electricity recovered at a flat ₹/unit above DISCOM tariff loses pure-agent status → 18% on whole electricity line.",
+    "Mall revenue-share rent: higher of minimum guarantee or % of tenant's sales — monthly provisional + annual true-up debit/credit note.",
+    "Landlord registered in Delhi owning property in Noida must register in UP (PoS = property location); IGST billing is wrong.",
+    "Unregistered landlord with rent ₹19 L + other income: aggregate turnover test; RCM shifts burden to registered tenant anyway from Oct 2024.",
+    "Composition-scheme tenant: excluded from commercial-rent RCM (verify notification from Jan 2025) — landlord unregistered → no GST at all.",
+    "RWA charges include property tax/electricity collected for members — whether counted in ₹7,500 limit (verify Circular 109 FAQ).",
+    "PG beyond 90 days but ₹22,000/month → taxable as accommodation (hotel rate slab) — not partially exempt.",
+    "Pagdi transfer: outgoing tenant receives premium from incoming tenant; landlord's share/NOC fee is landlord's taxable supply (commercial).",
+    "TDS 194I threshold ₹50,000 per month — monthly test (from 1 Apr 2025), not annual ₹2.4 L as earlier.",
+    "Lease of vacant land for parking/hoardings → taxable 18% (not agricultural exemption)."
+  ],
+  "related_verticals": [
+    "vert.warehousing_cold_storage_3pl",
+    "vert.equipment_rental_hire",
+    "vert.hotels_hospitality",
+    "vert.construction_contracting_real_estate",
+    "vert.utilities_electricity_water_telecom",
+    "vert.manpower_security_facility",
+    "vert.education_training"
+  ],
+  "sources_to_verify": [
+    "Notfn 12/2017-CT(R) entry 12 (residential dwelling), entry 41 (long-term industrial leases), entry 77 (RWA ₹7,500), accommodation ≤ ₹20,000 entry (2024)",
+    "Notfn 13/2017-CT(R) entries 5A (govt renting), 5AA (residential to registered, 2022), 5AB (commercial from unregistered, 10 Oct 2024) and Jan 2025 composition exclusion",
+    "Circular 109/28/2019-GST (RWA), Circular 206/18/2023-GST (electricity), Circular 178/10/2022-GST (termination/LD)",
+    "IGST Act sec 12(3) place of supply for immovable property",
+    "Income-tax: 194I, 194IB (rates from 1 Oct 2024, thresholds from 1 Apr 2025) and Income-tax Act 2025 sec 393 Table entries",
+    "State Stamp Acts (lease articles) — MH Art. 36A L&L; Delhi, KA, TN, TS, UP, WB, GJ schedules",
+    "Maharashtra Rent Control Act 1999; MH co-op societies model byelaws & govt orders (non-occupancy, transfer premium)",
+    "Model Tenancy Act 2021 and state adoptions"
+  ]
+}

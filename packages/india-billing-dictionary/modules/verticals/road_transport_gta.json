@@ -1,0 +1,6439 @@
+{
+  "id": "vert.road_transport_gta",
+  "name": "Road transport – goods transport agencies (GTA), fleet owners, truck brokers, PTL/FTL carriers",
+  "sector": "services",
+  "summary": "Billing for carriage of goods by road in India: from a single owner-driver's handwritten bilty and a Transport-Nagar booking office to fleet owners, truck brokers and national PTL/FTL carriers with TMS-generated LRs and freight bills. Key decisions: is the supplier a GTA (issues consignment note) or not (exempt); FTL vs PTL pricing (trip / per MT / per km / per kg / per package with minimums and CFT-based chargeable weight); LR payment basis (paid / to-pay / TBB); GST option (5% RCM, 5% forward, 18% forward with ITC); accessorial charges (docket, FOV, DC/DD, ODA, detention, hamali, toll); and settlement mechanics with market vehicles (lorry hire, advance, balance on POD, munshiana, TDS 194C(6) exemption, shortage/damage deductions).",
+  "subsegments": [
+    {
+      "id": "vert.road_transport_gta.owner_driver",
+      "name": "Single-truck owner / owner-driver",
+      "notes": "1–2 trucks, often unregistered; hires vehicle to traders or GTAs.",
+      "billing_specifics": [
+        "No consignment note → not a GTA → exempt from GST",
+        "Kacha parchi or handwritten bilty book from local stationer",
+        "Trip rate negotiated per load; advance in cash/diesel at loading, balance on delivery",
+        "Gives PAN + 194C(6) declaration so no TDS",
+        "Driver's diary holds toll, mamool, food – not on the bill"
+      ]
+    },
+    {
+      "id": "vert.road_transport_gta.fleet_owner_ftl",
+      "name": "Fleet owner – FTL contract carrier",
+      "notes": "10–500 trucks; contracts with manufacturers (cement, steel, FMCG, auto).",
+      "billing_specifics": [
+        "Monthly freight bill listing LR-wise trips with tonnage",
+        "Rate per MT per route or per trip by vehicle type; diesel escalation clause",
+        "GST 5% RCM is default for corporate customers; some opt 18% forward to claim ITC on trucks/tyres",
+        "Detention after 24/48 h free time; shortage tolerance per contract",
+        "Exempt from e-invoice as GTA (verify) even if AATO > ₹5 cr"
+      ]
+    },
+    {
+      "id": "vert.road_transport_gta.ptl_network",
+      "name": "PTL / LTL network carrier (surface express)",
+      "notes": "Hub-and-spoke B2B part-load (VRL, TCI Freight, Safexpress, Gati, Delhivery B2B, Rivigo-type).",
+      "billing_specifics": [
+        "Per-kg rate by origin–destination zone with minimum chargeable weight per LR (20–50 kg)",
+        "Chargeable weight = max(actual, CFT × kg/CFT)",
+        "Docket, FOV/ROV, fuel surcharge %, ODA, DC/DD, appointment, COD/DOD",
+        "TMS-generated docket with barcode; consolidated monthly invoice for TBB customers",
+        "Often opt 18% forward charge for ITC"
+      ]
+    },
+    {
+      "id": "vert.road_transport_gta.transport_nagar_booking",
+      "name": "Transport-Nagar booking agency / parcel booking office",
+      "notes": "Booking office in a transport hub consolidating smalls for a route, using attached/market trucks.",
+      "billing_specifics": [
+        "Bilty book with paid/to-pay/TBB columns; per nag or per quintal rate",
+        "Hamali, bilty charge, statistical charge, godown demurrage after 3–7 days",
+        "Lorry hire challan to market truck with munshiana and advance",
+        "Mix of registered GTA (5% RCM) and unregistered small booking offices"
+      ]
+    },
+    {
+      "id": "vert.road_transport_gta.truck_broker",
+      "name": "Truck broker / fleet agent / load aggregator",
+      "notes": "Arranges market trucks for shippers or GTAs; earns commission or spread; digital freight marketplaces at enterprise end.",
+      "billing_specifics": [
+        "Commission (dalali) per truck or % of freight; 18% GST as brokerage if no LR issued",
+        "If broker issues own LR → becomes GTA (5%/18% options)",
+        "Pays owner advance + balance on POD; deducts munshiana, late POD penalty",
+        "TDS 194H on commission received from shipper (verify 2025-Act sl. no.)"
+      ]
+    },
+    {
+      "id": "vert.road_transport_gta.odc_project",
+      "name": "ODC / project cargo / heavy haul",
+      "notes": "Hydraulic axles, low-bed trailers; permits and escorts.",
+      "billing_specifics": [
+        "Lump-sum or per km per axle; route survey, permits, escort, crane at actuals or bundled",
+        "E-way bill validity 20 km/day for ODC",
+        "Detention per day per trailer high (₹10k+)"
+      ]
+    },
+    {
+      "id": "vert.road_transport_gta.container_trailer",
+      "name": "Container trailer / port haulage",
+      "notes": "Port–CFS–ICD–factory container movements.",
+      "billing_specifics": [
+        "Per container by size (20/40) and weight slab; empty return to yard included or separate",
+        "Detention at factory per day; toll and port entry fees",
+        "GTA 5% RCM typical"
+      ]
+    },
+    {
+      "id": "vert.road_transport_gta.dedicated_fleet",
+      "name": "Dedicated / attached fleet on monthly hire",
+      "notes": "Vehicles attached to a customer for a month with minimum km.",
+      "billing_specifics": [
+        "Fixed monthly + per km beyond minimum + driver bhatta",
+        "Classification GTA vs renting of goods carriage with operator (SAC 996601, 18%) depends on consignment note & control – verify"
+      ]
+    },
+    {
+      "id": "vert.road_transport_gta.tanker_bulk",
+      "name": "Tanker / bulker / tipper",
+      "notes": "Liquids, LPG, cement bulkers, mining tippers.",
+      "billing_specifics": [
+        "Per MT or per KL per km; transit loss tolerance (e.g. 0.1–0.5%)",
+        "Hazardous surcharge; tipper per trip in mines (royalty/transit pass with goods, not freight)"
+      ]
+    },
+    {
+      "id": "vert.road_transport_gta.reefer",
+      "name": "Reefer / cold-chain trucking",
+      "notes": "Pharma, dairy, frozen food.",
+      "billing_specifics": [
+        "Trip rate + genset charge; temperature logs; transport of milk exempt by GTA"
+      ]
+    },
+    {
+      "id": "vert.road_transport_gta.intra_city_lcv",
+      "name": "Intra-city LCV / mini-truck (tempo, Tata Ace, 407)",
+      "notes": "Hourly/trip pricing; app aggregators.",
+      "billing_specifics": [
+        "Base fare + per km + waiting per minute/hour + loading help",
+        "Aggregator platform fee 18%; driver-partner usually not a GTA"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.transporter",
+    "role.broker",
+    "role.commission_agent",
+    "role.aggregator",
+    "role.service_provider",
+    "role.contractor",
+    "role.sub_contractor",
+    "role.freight_forwarder"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.b2g_tender",
+    "chan.gem_portal",
+    "chan.institutional"
+  ],
+  "hsn_sac": [
+    {
+      "code": "9965",
+      "description": "Goods transport services",
+      "gst_rate_pct": 5,
+      "notes": "GTA: 5% (RCM or forward, no ITC) or 18% forward with ITC.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996511",
+      "description": "Road transport services of goods (trucks, trailers, refrigerated vehicles, man/animal drawn)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt when not by a GTA/courier (owner-driver without consignment note); else GTA rates.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996791",
+      "description": "Goods transport agency services for road transport",
+      "gst_rate_pct": 5,
+      "notes": "Most common SAC on GTA bills; 18% if opted with ITC.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996792",
+      "description": "Goods transport brokerage services",
+      "gst_rate_pct": 18,
+      "notes": "Broker not issuing consignment note.",
+      "confidence": "verify"
+    },
+    {
+      "code": "996601",
+      "description": "Rental services of road vehicles (incl. trucks) with or without operator",
+      "gst_rate_pct": 18,
+      "notes": "Renting goods carriage with operator to non-GTA; exempt when hired to a GTA. Verify any 5% option post GST 2.0.",
+      "confidence": "verify"
+    },
+    {
+      "code": "996719",
+      "description": "Other cargo and baggage handling (loading/unloading)",
+      "gst_rate_pct": 18,
+      "notes": "Standalone loading/unloading; agri produce handling exempt.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996729",
+      "description": "Other storage and warehousing",
+      "gst_rate_pct": 18,
+      "notes": "Standalone godown storage by transporter.",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996813",
+      "description": "Local delivery services",
+      "gst_rate_pct": 18,
+      "notes": "Intra-city delivery apps that are not GTA.",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.per_trip",
+    "bm.per_km",
+    "bm.weight_based",
+    "bm.chargeable_weight",
+    "bm.per_piece",
+    "bm.volume_based",
+    "bm.contract_rate",
+    "bm.commission",
+    "bm.time_based",
+    "bm.running_account",
+    "bm.percentage_of_value"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.road_transport_gta.lr_no",
+      "name": "LR / GR / bilty / consignment note number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "LR No",
+          "L.R. No.",
+          "GR No",
+          "G.R. No",
+          "CN No",
+          "C/N No",
+          "consignment note no",
+          "docket no",
+          "bilty no",
+          "builty no"
+        ],
+        "hi": [
+          "बिल्टी नं",
+          "जी.आर. नं"
+        ],
+        "hi_latn": [
+          "bilty no",
+          "builty",
+          "biltee",
+          "belty"
+        ],
+        "mr_latn": [
+          "bilti kramank"
+        ],
+        "gu_latn": [
+          "bilty nambar"
+        ],
+        "ta_latn": [
+          "LR en"
+        ]
+      },
+      "validation": "Unique per booking branch per FY; often branch-prefixed (e.g. DEL/24567, 0123-456789). 4-15 alphanumerics.",
+      "examples": [
+        "DEL/24567",
+        "AMD-2026-001245",
+        "4521"
+      ]
+    },
+    {
+      "id": "fld.road_transport_gta.lr_date",
+      "name": "LR / booking date",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "LR date",
+          "GR date",
+          "booking date",
+          "date of booking"
+        ],
+        "hi_latn": [
+          "bilty tarikh"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.lr_payment_type",
+      "name": "Freight payment basis on LR",
+      "type": "enum",
+      "enum": [
+        "paid",
+        "to_pay",
+        "tbb",
+        "foc"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "paid",
+          "to pay",
+          "topay",
+          "TBB",
+          "to be billed",
+          "billing",
+          "account",
+          "FOC",
+          "freight paid",
+          "freight to pay"
+        ],
+        "hi_latn": [
+          "paid bilty",
+          "to-pay bilty",
+          "khata bilty",
+          "udhar bilty"
+        ],
+        "gu_latn": [
+          "chukvel",
+          "chukavanu baki"
+        ]
+      },
+      "validation": "paid = consignor paid at booking; to_pay = consignee pays at delivery; tbb = billed later on freight bill to the contracted party.",
+      "examples": [
+        "To Pay",
+        "TBB"
+      ]
+    },
+    {
+      "id": "fld.road_transport_gta.vehicle_no",
+      "name": "Vehicle registration number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "vehicle no",
+          "truck no",
+          "lorry no",
+          "gaadi no",
+          "veh no"
+        ],
+        "hi": [
+          "गाड़ी नं",
+          "ट्रक नं"
+        ],
+        "hi_latn": [
+          "gaadi number",
+          "gadi no",
+          "truck number"
+        ],
+        "ta_latn": [
+          "vandi en",
+          "lorry en"
+        ]
+      },
+      "validation": "Regex (?i)^[A-Z]{2}[ -]?\\d{1,2}[ -]?[A-Z]{0,3}[ -]?\\d{4}$ or BH series ^\\d{2}BH\\d{4}[A-Z]{1,2}$; first 2 letters = state RTO code.",
+      "examples": [
+        "RJ19GC4521",
+        "MH 04 KU 7788",
+        "22BH1234AA"
+      ]
+    },
+    {
+      "id": "fld.road_transport_gta.vehicle_type",
+      "name": "Vehicle type / body / capacity",
+      "type": "enum",
+      "enum": [
+        "2W_bike",
+        "3W_tempo",
+        "tata_ace_0.75t",
+        "pickup_1.5t",
+        "407_2.5t",
+        "lcv_14ft_4t",
+        "17ft_5t",
+        "19ft_7t",
+        "20ft_9t",
+        "22ft_10t",
+        "24ft_12t",
+        "32ft_sxl_7t",
+        "32ft_mxl_14_16t",
+        "10_wheeler_16t",
+        "12_wheeler_21t",
+        "14_wheeler_25t",
+        "16_wheeler_30t",
+        "trailer_40ft_flatbed",
+        "trailer_lowbed_odc",
+        "container_20ft",
+        "container_40ft",
+        "tanker",
+        "reefer",
+        "bulker",
+        "tipper"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "vehicle type",
+          "truck type",
+          "body type",
+          "open body",
+          "closed body",
+          "container body",
+          "taurus",
+          "SXL",
+          "MXL",
+          "trailer",
+          "half body",
+          "full body"
+        ],
+        "hi_latn": [
+          "chhota hathi",
+          "dala body",
+          "khula gaadi",
+          "band body",
+          "10 chakka",
+          "12 chakka",
+          "14 chakka",
+          "trala",
+          "tralla"
+        ]
+      },
+      "examples": [
+        "32 ft MXL",
+        "10 chakka",
+        "407"
+      ]
+    },
+    {
+      "id": "fld.road_transport_gta.from_station",
+      "name": "Booking / origin station",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "from",
+          "origin",
+          "booking station",
+          "despatch from"
+        ],
+        "hi_latn": [
+          "se",
+          "kahan se"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.to_station",
+      "name": "Destination / delivery station",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "to",
+          "destination",
+          "delivery at",
+          "station"
+        ],
+        "hi_latn": [
+          "tak",
+          "kahan tak"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.consignor",
+      "name": "Consignor name, address, GSTIN",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "consignor",
+          "sender",
+          "shipper",
+          "from party"
+        ],
+        "hi_latn": [
+          "bhejne wala",
+          "maal bhejne wala"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.consignee",
+      "name": "Consignee name, address, GSTIN",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "consignee",
+          "receiver",
+          "to party"
+        ],
+        "hi_latn": [
+          "paane wala",
+          "maal lene wala"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.billing_party",
+      "name": "Billing party (TBB party / freight payer)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "billing party",
+          "bill to",
+          "party",
+          "freight payable by"
+        ]
+      },
+      "validation": "For TBB, the party on the freight bill; for to-pay, the consignee."
+    },
+    {
+      "id": "fld.road_transport_gta.gst_payable_by",
+      "name": "Person liable to pay GST on freight",
+      "type": "enum",
+      "enum": [
+        "consignor",
+        "consignee",
+        "transporter_forward_charge",
+        "exempt"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "GST payable by",
+          "service tax payable by",
+          "tax payable by",
+          "RCM payable by",
+          "GST paid by"
+        ]
+      },
+      "validation": "Rule 46 / GTA practice: LR or freight bill must state who pays. If consignor/consignee is notified category and GTA has not opted forward charge → RCM by the payer of freight.",
+      "examples": [
+        "Consignee",
+        "Transporter"
+      ]
+    },
+    {
+      "id": "fld.road_transport_gta.gta_option",
+      "name": "GTA tax option",
+      "type": "enum",
+      "enum": [
+        "rcm_5",
+        "fcm_5",
+        "fcm_18",
+        "not_gta_exempt"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GTA option",
+          "GST @5% RCM",
+          "GST @18% forward",
+          "opted forward charge"
+        ]
+      },
+      "validation": "fcm_5/fcm_18 require Annexure V declaration for the FY; otherwise RCM 5% applies to notified recipients."
+    },
+    {
+      "id": "fld.road_transport_gta.risk_type",
+      "name": "Risk",
+      "type": "enum",
+      "enum": [
+        "owners_risk",
+        "carriers_risk"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "owner's risk",
+          "OR",
+          "carrier's risk",
+          "CR",
+          "at owner's risk",
+          "risk"
+        ],
+        "hi_latn": [
+          "maalik ka risk",
+          "transport ka risk"
+        ]
+      },
+      "validation": "Carrier's risk normally carries a risk surcharge / FOV at a higher %."
+    },
+    {
+      "id": "fld.road_transport_gta.ewaybill_no",
+      "name": "E-way bill number(s)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EWB No",
+          "e-way bill no",
+          "EWB",
+          "eway bill"
+        ]
+      },
+      "validation": "12 digits; Part B must carry the vehicle number; validity 1 day per 200 km (20 km for ODC).",
+      "examples": [
+        "381234567890"
+      ]
+    },
+    {
+      "id": "fld.road_transport_gta.transporter_id",
+      "name": "Transporter ID / GSTIN (TRANSIN)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "transporter id",
+          "GTA GSTIN",
+          "TRANSIN",
+          "transporter GSTIN"
+        ]
+      },
+      "validation": "GSTIN regex \\d{2}[A-Z]{5}\\d{4}[A-Z][1-9A-Z]Z[0-9A-Z] or 15-char TRANSIN for unregistered transporters."
+    },
+    {
+      "id": "fld.road_transport_gta.freight_bill_no",
+      "name": "Freight bill / transport invoice number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "freight bill no",
+          "bill no",
+          "invoice no",
+          "FB No"
+        ]
+      },
+      "validation": "≤16 chars, unique per FY (rule 46)."
+    },
+    {
+      "id": "fld.road_transport_gta.load_type",
+      "name": "Load type",
+      "type": "enum",
+      "enum": [
+        "FTL",
+        "PTL",
+        "LTL",
+        "parcel",
+        "ODC",
+        "container"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "FTL",
+          "full truck load",
+          "PTL",
+          "part load",
+          "LTL",
+          "less than truck load",
+          "smalls",
+          "parcel"
+        ],
+        "hi_latn": [
+          "full gaadi",
+          "poori gaadi",
+          "part maal",
+          "chhota maal",
+          "parchoon"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.distance_km",
+      "name": "Distance (km)",
+      "type": "quantity",
+      "unit": "unit.kilometre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "distance",
+          "km",
+          "kms",
+          "approx km"
+        ]
+      },
+      "validation": "Used for per-km rate, e-way bill validity and diesel escalation."
+    },
+    {
+      "id": "fld.road_transport_gta.driver_details",
+      "name": "Driver name, licence no, mobile",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "driver",
+          "driver name",
+          "DL no",
+          "chalak"
+        ],
+        "hi_latn": [
+          "driver ka naam",
+          "chalak"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.lorry_owner_pan",
+      "name": "Lorry owner PAN and 194C(6) declaration",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "owner PAN",
+          "PAN of truck owner",
+          "194C(6) declaration",
+          "10 trucks declaration"
+        ]
+      },
+      "validation": "PAN regex [A-Z]{5}\\d{4}[A-Z]; declaration that owner held ≤10 goods carriages during the year → nil TDS."
+    },
+    {
+      "id": "fld.road_transport_gta.broker_details",
+      "name": "Broker / booking agent",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "broker",
+          "booking agent",
+          "fleet agent",
+          "commission agent"
+        ],
+        "hi_latn": [
+          "dalal",
+          "aadhatiya",
+          "munshi"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.pod_status",
+      "name": "POD received / date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "POD",
+          "proof of delivery",
+          "acknowledgement",
+          "consignee copy received"
+        ],
+        "hi_latn": [
+          "pahunch",
+          "pavti",
+          "receiving"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.contract_ref",
+      "name": "Rate contract / tender reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rate contract",
+          "LOI",
+          "tender no",
+          "work order",
+          "agreement ref"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.diesel_base_price",
+      "name": "Base diesel price for escalation",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "base diesel",
+          "HSD base price",
+          "diesel price at contract"
+        ]
+      },
+      "validation": "₹/litre at a named city/date (e.g. IOCL retail price, city)"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.road_transport_gta.sr_no",
+      "name": "Serial no",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "S.No",
+          "Sr",
+          "#"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.lr_ref",
+      "name": "LR / GR reference (on freight bill)",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "LR No",
+          "GR No",
+          "CN",
+          "docket"
+        ],
+        "hi_latn": [
+          "bilty no"
+        ]
+      },
+      "validation": "Every freight-bill line should map to an LR."
+    },
+    {
+      "id": "fld.road_transport_gta.lr_line_date",
+      "name": "LR date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "date",
+          "LR date"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.vehicle_line",
+      "name": "Vehicle number (line)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "vehicle",
+          "truck no"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.route",
+      "name": "From–to route",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "route",
+          "from-to",
+          "station"
+        ]
+      },
+      "examples": [
+        "SURAT-BHIWANDI"
+      ]
+    },
+    {
+      "id": "fld.road_transport_gta.packages",
+      "name": "Number of packages",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": true,
+      "aliases": {
+        "en": [
+          "pkgs",
+          "packages",
+          "no of articles",
+          "articles",
+          "qty",
+          "nos"
+        ],
+        "hi": [
+          "नग"
+        ],
+        "hi_latn": [
+          "nag",
+          "nug",
+          "dabbe",
+          "bori",
+          "gatthe"
+        ],
+        "mr_latn": [
+          "nag"
+        ],
+        "gu_latn": [
+          "nang"
+        ],
+        "ta_latn": [
+          "moottai",
+          "pettigal"
+        ]
+      },
+      "examples": [
+        "24 bags",
+        "12 cartons"
+      ]
+    },
+    {
+      "id": "fld.road_transport_gta.package_type",
+      "name": "Packing type",
+      "type": "enum",
+      "enum": [
+        "bag",
+        "box",
+        "carton",
+        "bundle",
+        "bale",
+        "drum",
+        "loose",
+        "pallet",
+        "coil",
+        "crate",
+        "roll"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "packing",
+          "method of packing"
+        ],
+        "hi_latn": [
+          "bori",
+          "katta",
+          "gaanth",
+          "peti",
+          "dabba",
+          "gattha"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.said_to_contain",
+      "name": "Description (said to contain)",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "said to contain",
+          "STC",
+          "description",
+          "contents",
+          "goods"
+        ],
+        "hi_latn": [
+          "maal ka vivran",
+          "kya maal"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.goods_hsn",
+      "name": "HSN of goods carried",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HSN",
+          "goods HSN"
+        ]
+      },
+      "validation": "Used to test RCM/exempt goods lists (agri produce, milk, salt, food grains, etc.)."
+    },
+    {
+      "id": "fld.road_transport_gta.actual_weight",
+      "name": "Actual weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": true,
+      "aliases": {
+        "en": [
+          "actual wt",
+          "act wt",
+          "gross wt",
+          "A/W",
+          "dead weight"
+        ],
+        "hi_latn": [
+          "asli wajan",
+          "wajan",
+          "vajan",
+          "kanta wt"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.charged_weight",
+      "name": "Charged / chargeable weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": true,
+      "aliases": {
+        "en": [
+          "charged wt",
+          "chg wt",
+          "C/W",
+          "chargeable weight"
+        ],
+        "hi_latn": [
+          "charge wajan"
+        ]
+      },
+      "validation": "≥ actual weight; ≥ CFT weight; ≥ minimum chargeable weight per LR; rounded up to 5/10 kg."
+    },
+    {
+      "id": "fld.road_transport_gta.dimensions",
+      "name": "Package dimensions L×B×H",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "dimensions",
+          "L x B x H",
+          "size",
+          "measurement"
+        ]
+      },
+      "examples": [
+        "60x40x40 cm",
+        "24x16x16 in"
+      ]
+    },
+    {
+      "id": "fld.road_transport_gta.cft",
+      "name": "Volume in CFT",
+      "type": "quantity",
+      "unit": "unit.cubic_foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CFT",
+          "cubic feet",
+          "cu ft"
+        ]
+      },
+      "validation": "cm: L×B×H/28316.8; inch: L×B×H/1728"
+    },
+    {
+      "id": "fld.road_transport_gta.cft_factor",
+      "name": "Weight per CFT conversion",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CFT factor",
+          "kg per cft",
+          "volumetric factor"
+        ]
+      },
+      "validation": "Typically 6-10 kg per CFT in Indian PTL (8 common)"
+    },
+    {
+      "id": "fld.road_transport_gta.rate",
+      "name": "Freight rate",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "freight rate",
+          "rate per MT",
+          "rate/kg",
+          "rate/trip"
+        ],
+        "hi_latn": [
+          "bhaav",
+          "bhav",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.rate_basis",
+      "name": "Rate basis",
+      "type": "enum",
+      "enum": [
+        "per_trip",
+        "per_mt",
+        "per_quintal",
+        "per_kg",
+        "per_km",
+        "per_package",
+        "per_cft",
+        "per_container"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "per MT",
+          "PMT",
+          "per ton",
+          "per trip",
+          "per km",
+          "per kg",
+          "per nag",
+          "per bag",
+          "per qtl",
+          "fixed"
+        ],
+        "hi_latn": [
+          "fi ton",
+          "fi trip",
+          "fi bori",
+          "per chakkar"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.freight_amount",
+      "name": "Freight amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "freight",
+          "basic freight",
+          "amount"
+        ],
+        "hi_latn": [
+          "bhada",
+          "bhaada",
+          "kiraya"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.invoice_ref",
+      "name": "Goods invoice no / value",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "inv no",
+          "invoice no",
+          "bill no & value",
+          "challan no"
+        ]
+      },
+      "validation": "Basis for FOV/risk % and e-way bill"
+    },
+    {
+      "id": "fld.road_transport_gta.declared_value",
+      "name": "Declared goods value",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "invoice value",
+          "declared value",
+          "value of goods",
+          "goods value"
+        ],
+        "hi_latn": [
+          "maal ki keemat"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.loading_date",
+      "name": "Loading / reporting date-time",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "reporting",
+          "placement",
+          "loading date",
+          "in time"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.unloading_date",
+      "name": "Unloading / delivery date-time",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "unloading",
+          "delivery date",
+          "out time",
+          "released"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.detention_days",
+      "name": "Detention / halting days",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "detention days",
+          "halting days",
+          "halt"
+        ],
+        "hi_latn": [
+          "rukai din",
+          "halting",
+          "khada din"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.detention_rate",
+      "name": "Detention rate per day",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "detention rate",
+          "halting per day"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.other_charges_line",
+      "name": "Other charges (line)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "other chg",
+          "misc",
+          "extra"
+        ],
+        "hi_latn": [
+          "upar kharcha",
+          "futtkar"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.line_total",
+      "name": "Line total",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "total",
+          "amount"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.private_mark",
+      "name": "Private marks on packages",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "private mark",
+          "marka",
+          "PM"
+        ],
+        "hi_latn": [
+          "marka",
+          "nishaan"
+        ]
+      }
+    },
+    {
+      "id": "fld.road_transport_gta.shortage_qty",
+      "name": "Shortage / damage quantity at delivery",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "short",
+          "shortage",
+          "damage",
+          "breakage"
+        ],
+        "hi_latn": [
+          "kam",
+          "ghati",
+          "tuta-phuta"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.road_transport_gta.freight_ftl_trip",
+      "name": "Freight – full truck load per trip (lump sum)",
+      "kind": "base_value",
+      "description": "Agreed hire for the whole vehicle for a route, irrespective of weight up to permitted payload.",
+      "aliases": {
+        "en": [
+          "freight",
+          "trip freight",
+          "lump sum freight",
+          "full load freight",
+          "fixed freight",
+          "truck hire"
+        ],
+        "hi": [
+          "भाड़ा",
+          "किराया",
+          "गाड़ी भाड़ा"
+        ],
+        "hi_latn": [
+          "bhada",
+          "bhaada",
+          "bhara",
+          "kiraya",
+          "kiraaya",
+          "gaadi bhada",
+          "gadi bhada",
+          "trip bhada"
+        ],
+        "mr_latn": [
+          "bhade",
+          "gadi bhade"
+        ],
+        "gu_latn": [
+          "bhadu",
+          "gaadi bhadu"
+        ],
+        "pa_latn": [
+          "bhaada"
+        ],
+        "bn_latn": [
+          "bhara",
+          "lorry bhara"
+        ],
+        "ta_latn": [
+          "vaadagai",
+          "lorry vaadagai"
+        ],
+        "te_latn": [
+          "kiraya",
+          "baadugu"
+        ],
+        "kn_latn": [
+          "baadige",
+          "lorry baadige"
+        ],
+        "ml_latn": [
+          "vaadaka"
+        ],
+        "or_latn": [
+          "bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "freight",
+          "per trip",
+          "full load",
+          "FTL",
+          "bhada",
+          "trip"
+        ],
+        "regex": [
+          "(?i)\\b(trip|lump\\s*sum|full\\s*load)\\s*freight\\b",
+          "(?i)\\bbha+da\\b"
+        ],
+        "co_occurs_with": [
+          "fld.road_transport_gta.vehicle_no",
+          "fld.road_transport_gta.lr_no"
+        ],
+        "negative_keywords": [
+          "air freight",
+          "ocean freight"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_trip",
+          "calc.flat"
+        ],
+        "basis": "fld.road_transport_gta.route",
+        "formula": "trips * rate_per_trip",
+        "typical_range": {
+          "INR_per_trip_32ft_1000km": [
+            45000,
+            75000
+          ],
+          "INR_per_km_FTL": [
+            35,
+            75
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996791",
+        "itc": "none_if_5pct",
+        "notes": "GTA service: 5% without ITC under RCM (recipient pays) or forward charge 5% (no ITC on goods/capital goods; ITC of GTA input services allowed) or 18% forward charge with full ITC if GTA opted via Annexure V. Exempt if not a GTA (no consignment note) or if recipient is an unregistered person other than notified categories.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Freight Income / Freight Inward (buyer)",
+        "side": "cr"
+      },
+      "printed_as": [
+        "Freight",
+        "Lorry freight",
+        "Bhada"
+      ],
+      "edge_cases": [
+        "Owner-driver hiring out his truck without issuing a consignment note is not a GTA → exempt (notified exemption for road transport other than GTA/courier).",
+        "Freight included in goods invoice by the seller is part of composite supply and takes the goods rate."
+      ]
+    },
+    {
+      "id": "chg.road_transport_gta.freight_weight_based",
+      "name": "Freight – per MT / quintal / kg",
+      "kind": "base_value",
+      "description": "Rate × charged weight; used for FTL bulk (cement, steel, coal, grain) and PTL.",
+      "aliases": {
+        "en": [
+          "freight per MT",
+          "PMT freight",
+          "freight per ton",
+          "per quintal",
+          "per kg freight",
+          "weight freight"
+        ],
+        "hi_latn": [
+          "fi ton bhada",
+          "ton ka bhav",
+          "quintal bhada",
+          "kilo bhada"
+        ],
+        "gu_latn": [
+          "ton bhadu"
+        ],
+        "mr_latn": [
+          "tonne bhade"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per MT",
+          "PMT",
+          "per ton",
+          "per tonne",
+          "per qtl",
+          "per kg",
+          "charged wt"
+        ],
+        "regex": [
+          "(?i)\\b(p\\.?m\\.?t|per\\s*(mt|ton(ne)?|qtl|quintal|kg))\\b"
+        ],
+        "co_occurs_with": [
+          "fld.road_transport_gta.charged_weight",
+          "fld.road_transport_gta.actual_weight"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.chargeable_weight",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.road_transport_gta.charged_weight",
+        "formula": "charged_weight_mt * rate_per_mt  |  charged_weight_kg * rate_per_kg",
+        "typical_range": {
+          "INR_per_MT_per_100km_bulk": [
+            180,
+            450
+          ],
+          "INR_per_kg_PTL_long_haul": [
+            6,
+            25
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996791",
+        "notes": "GTA service: 5% without ITC under RCM (recipient pays) or forward charge 5% (no ITC on goods/capital goods; ITC of GTA input services allowed) or 18% forward charge with full ITC if GTA opted via Annexure V. Exempt if not a GTA (no consignment note) or if recipient is an unregistered person other than notified categories.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Bulk FTL billed on loaded weight (weighbridge at loading) vs unloaded weight – contract decides; shortage settled separately.",
+        "Per MT freight with a minimum guarantee (e.g. 'min 9 MT' on a 9 MT truck)."
+      ]
+    },
+    {
+      "id": "chg.road_transport_gta.freight_per_km",
+      "name": "Freight – per km",
+      "kind": "base_value",
+      "description": "Vehicle hired at a rate per km run (often with minimum km per day), used for dedicated/attached fleets and ODC.",
+      "aliases": {
+        "en": [
+          "per km",
+          "per kilometre",
+          "km basis",
+          "running charges"
+        ],
+        "hi_latn": [
+          "kilometre bhada",
+          "km ka rate",
+          "per kilo meter"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per km",
+          "per kilometer",
+          "km rate",
+          "rate/km"
+        ],
+        "regex": [
+          "(?i)per\\s*k\\.?m\\b",
+          "(?i)rs\\.?\\s*\\d+\\s*/\\s*km"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_distance",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.road_transport_gta.route",
+        "formula": "max(actual_km, min_km_per_day * days) * rate_per_km",
+        "typical_range": {
+          "INR_per_km_LCV": [
+            18,
+            35
+          ],
+          "INR_per_km_32ft": [
+            45,
+            80
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996791",
+        "notes": "GTA service: 5% without ITC under RCM (recipient pays) or forward charge 5% (no ITC on goods/capital goods; ITC of GTA input services allowed) or 18% forward charge with full ITC if GTA opted via Annexure V. Exempt if not a GTA (no consignment note) or if recipient is an unregistered person other than notified categories. Vehicle hired out with driver for a period without consignment note can instead be 'renting of motor vehicle' (SAC 996601) – classification depends on control of the vehicle.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.freight_per_package",
+      "name": "Freight – per package / article (PTL)",
+      "kind": "base_value",
+      "description": "Per bag/box/nag rate common in parcel and Transport-Nagar booking offices.",
+      "aliases": {
+        "en": [
+          "per package",
+          "per article",
+          "per box",
+          "per bag",
+          "per nag"
+        ],
+        "hi_latn": [
+          "fi nag",
+          "nag bhada",
+          "bori bhada",
+          "per dabba"
+        ],
+        "gu_latn": [
+          "nang bhadu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per nag",
+          "per bag",
+          "per box",
+          "per pkg",
+          "per article"
+        ],
+        "regex": [
+          "(?i)per\\s*(nag|pkg|package|bag|box|article)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.road_transport_gta.packages",
+        "formula": "packages * rate_per_package",
+        "typical_range": {
+          "INR_per_bag_50kg_500km": [
+            20,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996791",
+        "notes": "GTA service: 5% without ITC under RCM (recipient pays) or forward charge 5% (no ITC on goods/capital goods; ITC of GTA input services allowed) or 18% forward charge with full ITC if GTA opted via Annexure V. Exempt if not a GTA (no consignment note) or if recipient is an unregistered person other than notified categories.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.freight_per_cft",
+      "name": "Freight – per CFT / volumetric",
+      "kind": "base_value",
+      "description": "Light bulky cargo charged per cubic foot or via CFT→kg conversion.",
+      "aliases": {
+        "en": [
+          "per CFT",
+          "volumetric freight",
+          "cubic feet rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CFT",
+          "cubic feet",
+          "volumetric"
+        ],
+        "regex": [
+          "(?i)\\bc\\.?f\\.?t\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.chargeable_weight"
+        ],
+        "basis": "fld.road_transport_gta.cft",
+        "formula": "cft * rate_per_cft  |  cft * cft_factor * rate_per_kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996791",
+        "notes": "GTA service: 5% without ITC under RCM (recipient pays) or forward charge 5% (no ITC on goods/capital goods; ITC of GTA input services allowed) or 18% forward charge with full ITC if GTA opted via Annexure V. Exempt if not a GTA (no consignment note) or if recipient is an unregistered person other than notified categories.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.minimum_freight",
+      "name": "Minimum freight / minimum chargeable weight top-up",
+      "kind": "charge",
+      "description": "Top-up so freight is not below the per-LR minimum (e.g. min 20/30/50 kg or min ₹300–500 per LR; FTL min payload).",
+      "aliases": {
+        "en": [
+          "minimum freight",
+          "min chg",
+          "minimum charges",
+          "min charged weight",
+          "MCW"
+        ],
+        "hi_latn": [
+          "kam se kam bhada",
+          "minimum bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "minimum",
+          "min freight",
+          "min chg",
+          "min wt"
+        ],
+        "regex": [
+          "(?i)min(imum)?\\.?\\s*(freight|chg|charges?|wt|weight)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.minimum_charge"
+        ],
+        "formula": "max(0, max(min_freight_inr, min_charged_wt * rate) - computed_freight)",
+        "typical_range": {
+          "INR_min_per_LR_PTL": [
+            200,
+            750
+          ],
+          "kg_min_per_LR": [
+            20,
+            50
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "notes": "Part of freight value.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.docket_charge",
+      "name": "Docket / LR / bilty charge",
+      "kind": "charge",
+      "description": "Per-LR documentation fee charged by PTL operators and booking offices.",
+      "aliases": {
+        "en": [
+          "docket charge",
+          "LR charge",
+          "GR charge",
+          "bilty charge",
+          "CN charge",
+          "documentation charge",
+          "builty charges"
+        ],
+        "hi": [
+          "बिल्टी चार्ज"
+        ],
+        "hi_latn": [
+          "bilty charge",
+          "builty charge",
+          "bilti kharcha",
+          "LR kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "docket",
+          "LR chg",
+          "GR chg",
+          "bilty",
+          "builty",
+          "CN charge"
+        ],
+        "regex": [
+          "(?i)(docket|l\\.?r\\.?|g\\.?r\\.?|c\\.?n\\.?|bilt(y|i)|builty)\\s*(chg|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per LR",
+        "typical_range": {
+          "INR_per_LR": [
+            20,
+            150
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Ancillary to GTA service → same rate as freight.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.statistical_charge",
+      "name": "Statistical charge",
+      "kind": "charge",
+      "description": "Small per-LR fee for documentation/statistics at booking offices (Transport Nagar practice).",
+      "aliases": {
+        "en": [
+          "statistical charges",
+          "stat chg",
+          "st. ch.",
+          "statistics charge"
+        ],
+        "hi_latn": [
+          "statical charge",
+          "statistic charge",
+          "stastical"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "statistical",
+          "stat chg",
+          "st ch"
+        ],
+        "regex": [
+          "(?i)stat(istical|ical)?\\.?\\s*ch"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per LR",
+        "typical_range": {
+          "INR_per_LR": [
+            5,
+            100
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.fov_owners_risk",
+      "name": "FOV / risk charge (owner's risk)",
+      "kind": "charge",
+      "description": "Freight-on-value % of declared goods value collected by PTL carriers even at owner's risk to cover limited carrier liability.",
+      "aliases": {
+        "en": [
+          "FOV",
+          "freight on value",
+          "ROV",
+          "risk on value",
+          "value surcharge",
+          "OR charge",
+          "owner's risk charge"
+        ],
+        "hi_latn": [
+          "risk charge",
+          "jokhim charge",
+          "bima charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "FOV",
+          "ROV",
+          "risk",
+          "value charge",
+          "owner risk"
+        ],
+        "regex": [
+          "(?i)\\b(f|r)\\.?o\\.?v\\b",
+          "(?i)risk\\s*(chg|charges?|surcharge)"
+        ],
+        "co_occurs_with": [
+          "fld.road_transport_gta.declared_value"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.road_transport_gta.declared_value",
+        "formula": "max(min_fov, declared_value * fov_pct/100)",
+        "typical_range": {
+          "pct_of_value": [
+            0.05,
+            0.3
+          ],
+          "INR_min": [
+            50,
+            250
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Not insurance (no insurer); part of the GTA consideration → same rate as freight.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Carrier liability under Carriage by Road Act 2007 is limited unless value declared and risk surcharge paid (verify limits in Carriage by Road Rules 2011)."
+      ]
+    },
+    {
+      "id": "chg.road_transport_gta.carriers_risk_surcharge",
+      "name": "Carrier's risk surcharge",
+      "kind": "charge",
+      "description": "Higher % charged when carrier accepts full liability for loss/damage.",
+      "aliases": {
+        "en": [
+          "carrier's risk",
+          "CR charge",
+          "carrier risk surcharge",
+          "risk surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "carrier's risk",
+          "carrier risk",
+          "CR"
+        ],
+        "regex": [
+          "(?i)carrier'?s?\\s*risk"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.road_transport_gta.declared_value",
+        "formula": "max(min_cr, declared_value * cr_pct/100)",
+        "typical_range": {
+          "pct_of_value": [
+            0.25,
+            2.0
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Ancillary to GTA service.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.door_collection",
+      "name": "Door collection / pickup charge",
+      "kind": "charge",
+      "description": "Collection from consignor's door to booking godown.",
+      "aliases": {
+        "en": [
+          "door collection",
+          "DC",
+          "pickup charge",
+          "collection charges",
+          "local collection",
+          "cartage inward"
+        ],
+        "hi_latn": [
+          "uthai",
+          "uthaai",
+          "pickup kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "door collection",
+          "DC chg",
+          "pickup",
+          "collection"
+        ],
+        "regex": [
+          "(?i)door\\s*coll(ection)?",
+          "(?i)\\bd\\.?c\\.?\\s*(chg|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.minimum_charge",
+          "calc.flat"
+        ],
+        "formula": "max(min_dc, charged_weight * dc_rate_per_kg)",
+        "typical_range": {
+          "INR_per_kg": [
+            0.5,
+            3
+          ],
+          "INR_min": [
+            150,
+            500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.door_delivery",
+      "name": "Door delivery charge",
+      "kind": "charge",
+      "description": "Delivery from destination godown to consignee door (vs godown delivery 'GD').",
+      "aliases": {
+        "en": [
+          "door delivery",
+          "DD",
+          "DDC",
+          "home delivery",
+          "local delivery",
+          "cartage outward"
+        ],
+        "hi_latn": [
+          "ghar tak delivery",
+          "dukaan tak",
+          "delivery kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "door delivery",
+          "DD chg",
+          "door dly"
+        ],
+        "regex": [
+          "(?i)door\\s*del(ivery|y)?",
+          "(?i)\\bd\\.?d\\.?\\s*(chg|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.minimum_charge",
+          "calc.flat"
+        ],
+        "formula": "max(min_dd, charged_weight * dd_rate_per_kg)",
+        "typical_range": {
+          "INR_per_kg": [
+            0.5,
+            3
+          ],
+          "INR_min": [
+            150,
+            500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.oda_charge",
+      "name": "ODA / out-of-delivery-area charge",
+      "kind": "charge",
+      "description": "Delivery to pin codes beyond the carrier's serviceable network (B2B PTL: Safexpress, Delhivery, Gati, TCI, VRL).",
+      "aliases": {
+        "en": [
+          "ODA",
+          "out of delivery area",
+          "ODA charge",
+          "remote area surcharge",
+          "non-serviceable surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ODA",
+          "out of delivery",
+          "remote area"
+        ],
+        "regex": [
+          "(?i)\\bo\\.?d\\.?a\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.minimum_charge",
+          "calc.flat"
+        ],
+        "formula": "max(min_oda, charged_weight * oda_rate_per_kg)",
+        "typical_range": {
+          "INR_per_kg": [
+            2,
+            6
+          ],
+          "INR_min": [
+            500,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.halting_detention",
+      "name": "Detention / halting charge (truck)",
+      "kind": "charge",
+      "description": "Per-day charge when the vehicle is held beyond free time at loading or unloading.",
+      "aliases": {
+        "en": [
+          "detention",
+          "halting",
+          "halting charges",
+          "detention charges",
+          "waiting days",
+          "vehicle detention",
+          "idle charges"
+        ],
+        "hi_latn": [
+          "rukai",
+          "rukaai",
+          "khadi gaadi",
+          "halting kharcha",
+          "rok"
+        ],
+        "mr_latn": [
+          "thambavani"
+        ],
+        "ta_latn": [
+          "kaathiruppu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "detention",
+          "halting",
+          "halt",
+          "idle"
+        ],
+        "regex": [
+          "(?i)(detention|halting|halt)\\s*(chg|charges?)?"
+        ],
+        "co_occurs_with": [
+          "fld.road_transport_gta.detention_days",
+          "fld.road_transport_gta.detention_rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "basis": "fld.road_transport_gta.detention_days",
+        "formula": "max(0, days_held - free_days) * rate_per_day",
+        "typical_range": {
+          "INR_per_day_LCV": [
+            800,
+            1500
+          ],
+          "INR_per_day_32ft_or_10W": [
+            1500,
+            3500
+          ],
+          "free_hours": [
+            24,
+            48
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Detention by the GTA is part of the GTA service (same rate/RCM as freight) – verify; container detention by shipping line differs.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.waiting_charge_hourly",
+      "name": "Waiting charge (hourly)",
+      "kind": "charge",
+      "description": "Hourly waiting for LCV / city distribution beyond free time (often 2 hours).",
+      "aliases": {
+        "en": [
+          "waiting charges",
+          "waiting time",
+          "per hour waiting"
+        ],
+        "hi_latn": [
+          "intezaar charge",
+          "waiting"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "waiting",
+          "per hour",
+          "wait time"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "max(0, hours - free_hours) * rate_per_hour",
+        "typical_range": {
+          "INR_per_hour": [
+            100,
+            400
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.toll_fastag",
+      "name": "Toll (FASTag) – included or reimbursed",
+      "kind": "reimbursement",
+      "description": "Highway toll; either built into freight or billed at actuals with FASTag statement.",
+      "aliases": {
+        "en": [
+          "toll",
+          "toll tax",
+          "toll charges",
+          "FASTag",
+          "toll plaza"
+        ],
+        "hi_latn": [
+          "toll tax",
+          "tol",
+          "naka tol"
+        ],
+        "ta_latn": [
+          "sungam"
+        ],
+        "te_latn": [
+          "toll gate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "toll",
+          "fastag",
+          "toll tax",
+          "toll plaza"
+        ],
+        "regex": [
+          "(?i)\\btoll\\b",
+          "(?i)fas\\s*tag"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.flat"
+        ],
+        "formula": "sum(fastag debits for trip)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Toll recovered by the GTA from its customer is part of the value of GTA service unless the strict pure-agent conditions of rule 33 are met (toll is the transporter's own cost of running the vehicle) → generally taxable at the freight rate. Toll paid to NHAI itself is exempt (access to road).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.green_tax_ecc",
+      "name": "Green tax / Environment Compensation Charge",
+      "kind": "reimbursement",
+      "description": "City-entry environment levy for commercial vehicles (e.g. Delhi ECC collected with MCD toll at entry points).",
+      "aliases": {
+        "en": [
+          "green tax",
+          "ECC",
+          "environment compensation charge",
+          "green cess",
+          "MCD toll",
+          "entry tax Delhi"
+        ],
+        "hi_latn": [
+          "green tax",
+          "hara kar",
+          "MCD parchi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "green tax",
+          "ECC",
+          "environment compensation"
+        ],
+        "regex": [
+          "(?i)\\be\\.?c\\.?c\\b",
+          "(?i)green\\s*(tax|cess)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.flat"
+        ],
+        "formula": "per entry rate by vehicle class",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Statutory levy paid by vehicle operator; recovered from customer it normally becomes part of freight value unless billed strictly as pure agent.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.DL"
+        ]
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.checkpost_entry_legacy",
+      "name": "Entry tax / checkpost / octroi (legacy)",
+      "kind": "informational",
+      "description": "Pre-GST state entry tax, octroi (Maharashtra till 2017) and commercial-tax checkposts; abolished/subsumed – appear only on old documents or mis-labels.",
+      "aliases": {
+        "en": [
+          "entry tax",
+          "octroi",
+          "checkpost",
+          "naka",
+          "chungi",
+          "border tax",
+          "LBT"
+        ],
+        "hi": [
+          "चुंगी",
+          "नाका"
+        ],
+        "hi_latn": [
+          "chungi",
+          "chungee",
+          "naka",
+          "naaka",
+          "chauki",
+          "barrier"
+        ],
+        "mr_latn": [
+          "jakat"
+        ],
+        "gu_latn": [
+          "jakat",
+          "chungi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "octroi",
+          "entry tax",
+          "chungi",
+          "naka",
+          "checkpost",
+          "LBT"
+        ],
+        "regex": [
+          "(?i)\\b(octroi|chungi|jakat|entry\\s*tax|l\\.?b\\.?t)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "historical only – flag",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Entry tax, octroi and LBT were subsumed in GST on 1 Jul 2017. RTO/transport checkposts were separately being dismantled state by state (verify current status). A current invoice line called 'chungi/naka' usually means toll or an informal payment – classify accordingly.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.rto_fine_not_billable",
+      "name": "RTO / traffic challan / overloading fine (not billable)",
+      "kind": "informational",
+      "description": "Penalties for MV Act offences (overloading, permit, PUC, documents). Not a charge to the customer; a fine cannot be passed on as a service charge.",
+      "aliases": {
+        "en": [
+          "RTO fine",
+          "challan",
+          "e-challan",
+          "penalty",
+          "overloading fine",
+          "traffic fine"
+        ],
+        "hi_latn": [
+          "chalan",
+          "RTO kharcha",
+          "jurmana",
+          "danda"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "challan",
+          "RTO fine",
+          "e-challan",
+          "overload fine",
+          "penalty"
+        ],
+        "regex": [
+          "(?i)(rto|traffic|e-?)\\s*challan",
+          "(?i)overload(ing)?\\s*(fine|penalty)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "do not bill; flag if present on a freight bill",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Fines are not consideration for any supply; not deductible as business expense (Explanation 1 to sec 37 of the 1961 Act / equivalent in the 2025 Act).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "If a consignor's under-declared weight caused an overloading fine the transporter may raise a damage claim/debit note – that is compensation, not a fine pass-through."
+      ]
+    },
+    {
+      "id": "chg.road_transport_gta.mamool_informal",
+      "name": "Mamool / informal payments (not billable)",
+      "kind": "informational",
+      "description": "Informal cash paid at checkposts, city entry, or to local muscle ('entry', 'mamool', 'hafta', 'union kharcha'). Recognise in driver trip sheets; never normalise into a billable charge.",
+      "aliases": {
+        "en": [
+          "mamool",
+          "entry money",
+          "hafta",
+          "chai-pani",
+          "kharcha-pani",
+          "no-entry charge"
+        ],
+        "hi_latn": [
+          "mamool",
+          "mamul",
+          "maamul",
+          "entry",
+          "entri",
+          "chai paani",
+          "kharcha paani",
+          "hafta",
+          "setting"
+        ],
+        "ta_latn": [
+          "mamool"
+        ],
+        "te_latn": [
+          "mamool"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mamool",
+          "mamul",
+          "entry",
+          "hafta",
+          "chai pani",
+          "setting"
+        ],
+        "regex": [
+          "(?i)\\bma+mo+l\\b",
+          "(?i)\\bhafta\\b",
+          "(?i)no[- ]?entry\\s*(chg|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "exclude from invoice; flag for review",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not a lawful charge; not deductible; must not appear on a tax invoice. Detect only so trip-expense sheets and kacha slips are not mis-read as freight lines.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.odc_permit",
+      "name": "ODC permit / over-dimension permit fee",
+      "kind": "reimbursement",
+      "description": "Permits from MoRTH/state PWD/police for over-dimensional or overweight cargo; route survey.",
+      "aliases": {
+        "en": [
+          "ODC permit",
+          "over dimension permit",
+          "special permit",
+          "route permit",
+          "route survey"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ODC",
+          "over dimensional",
+          "permit",
+          "route survey"
+        ],
+        "regex": [
+          "(?i)\\bo\\.?d\\.?c\\b",
+          "(?i)over\\s*dimension"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.flat"
+        ],
+        "formula": "actual permit fees + service fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Permit cost is part of the GTA's own input cost → normally included in taxable value; pure-agent treatment only if rule 33 conditions met.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.escort_pilot",
+      "name": "Escort / pilot vehicle charge",
+      "kind": "charge",
+      "description": "Pilot vehicle or police escort required for ODC/hazardous loads, billed per day or per km.",
+      "aliases": {
+        "en": [
+          "escort",
+          "pilot vehicle",
+          "police escort",
+          "escort charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "escort",
+          "pilot vehicle",
+          "pilot"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_distance"
+        ],
+        "formula": "days * rate_per_day  |  km * rate_per_km",
+        "typical_range": {
+          "INR_per_day": [
+            3000,
+            12000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.crane_hydra",
+      "name": "Crane / hydra / forklift charges",
+      "kind": "charge",
+      "description": "Mechanical loading/unloading for heavy lifts.",
+      "aliases": {
+        "en": [
+          "crane charges",
+          "hydra",
+          "forklift",
+          "lifting charges"
+        ],
+        "hi_latn": [
+          "crane kharcha",
+          "hydra"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "crane",
+          "hydra",
+          "forklift"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "hours * rate_per_hour",
+        "typical_range": {
+          "INR_per_hour_hydra_14t": [
+            1200,
+            3000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If billed by the GTA as part of transport → freight rate; if separate hiring of crane with operator → 18% (SAC 9966/9973) – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.sunday_holiday_delivery",
+      "name": "Sunday / holiday / night delivery surcharge",
+      "kind": "charge",
+      "description": "Surcharge for delivery or pickup on Sundays, national holidays or at night.",
+      "aliases": {
+        "en": [
+          "Sunday delivery",
+          "holiday delivery",
+          "night delivery",
+          "special delivery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "Sunday",
+          "holiday",
+          "night delivery"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_freight"
+        ],
+        "formula": "flat per LR or freight * pct/100",
+        "typical_range": {
+          "INR_per_LR": [
+            200,
+            1000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.appointment_delivery",
+      "name": "Appointment / modern-trade delivery charge",
+      "kind": "charge",
+      "description": "Extra for time-slot deliveries to malls, DCs of retailers/marketplaces (appointment, GRN wait).",
+      "aliases": {
+        "en": [
+          "appointment delivery",
+          "MT delivery",
+          "mall delivery",
+          "CSD delivery",
+          "time slot delivery"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "appointment",
+          "mall delivery",
+          "slot"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight"
+        ],
+        "formula": "flat per LR or per kg",
+        "typical_range": {
+          "INR_per_LR": [
+            300,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.cod_dod_charge",
+      "name": "COD / DOD / FOD collection charge",
+      "kind": "charge",
+      "description": "Collecting the goods value (cash/DD/cheque on delivery) or freight on delivery for the consignor.",
+      "aliases": {
+        "en": [
+          "COD",
+          "DOD",
+          "demand draft on delivery",
+          "cash on delivery",
+          "FOD",
+          "freight on delivery",
+          "VPP"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "COD",
+          "DOD",
+          "DACC",
+          "on delivery"
+        ],
+        "regex": [
+          "(?i)\\b(c|d|f)\\.?o\\.?d\\b",
+          "(?i)\\bdacc\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min_cod, collected_amount * pct/100)",
+        "typical_range": {
+          "pct": [
+            0.5,
+            2
+          ],
+          "INR_min": [
+            100,
+            300
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Ancillary to transport → freight rate; if billed separately as collection service 18% – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.dacc_charge",
+      "name": "DACC – delivery against consignee copy",
+      "kind": "charge",
+      "description": "Charge for releasing goods against the consignee copy of the LR without the original/ID formalities (South India PTL practice).",
+      "aliases": {
+        "en": [
+          "DACC",
+          "delivery against consignee copy",
+          "DAC charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DACC",
+          "consignee copy"
+        ],
+        "regex": [
+          "(?i)\\bd\\.?a\\.?c\\.?c\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per LR",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.KA",
+          "state.TN",
+          "state.AP",
+          "state.TS",
+          "state.KL",
+          "state.MH",
+          "state.GJ"
+        ]
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.godown_demurrage",
+      "name": "Godown demurrage / wharfage at transporter's godown",
+      "kind": "charge",
+      "description": "Storage charge when consignee does not take delivery within free days at destination godown.",
+      "aliases": {
+        "en": [
+          "godown demurrage",
+          "demurrage",
+          "godown charges",
+          "wharfage",
+          "storage",
+          "late pickup charges"
+        ],
+        "hi_latn": [
+          "godown bhada",
+          "demurage",
+          "damrej",
+          "padav kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "demurrage",
+          "godown",
+          "wharfage",
+          "storage"
+        ],
+        "regex": [
+          "(?i)(godown\\s*)?demurr?age",
+          "(?i)wharfage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_weight",
+          "calc.per_piece"
+        ],
+        "formula": "max(0, days - free_days) * (rate_per_pkg_per_day * packages | rate_per_kg_per_day * kg)",
+        "typical_range": {
+          "free_days": [
+            3,
+            7
+          ],
+          "INR_per_pkg_per_day": [
+            2,
+            10
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Ancillary to transport in a single LR → freight rate (verify); standalone storage → 18% warehousing.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.diesel_escalation",
+      "name": "Diesel price escalation / de-escalation",
+      "kind": "adjustment",
+      "description": "Contract clause revising freight when HSD price moves from the base price (per ₹1/litre or % band).",
+      "aliases": {
+        "en": [
+          "diesel escalation",
+          "fuel escalation",
+          "HSD escalation",
+          "diesel price variation",
+          "PVC diesel",
+          "fuel adjustment",
+          "de-escalation"
+        ],
+        "hi_latn": [
+          "diesel badhotri",
+          "diesel ka antar",
+          "diesel rate difference"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "diesel escalation",
+          "fuel escalation",
+          "HSD",
+          "price variation"
+        ],
+        "regex": [
+          "(?i)(diesel|hsd|fuel)\\s*(price\\s*)?(escalation|variation|adjustment)"
+        ],
+        "co_occurs_with": [
+          "fld.road_transport_gta.diesel_base_price"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula",
+          "calc.percent_of_freight"
+        ],
+        "formula": "A) base_freight * esc_pct_per_rupee/100 * (D_now - D_base)  B) base_freight * fuel_share * (D_now - D_base)/D_base  C) km * (D_now - D_base)/mileage_kmpl ; apply only if |D_now - D_base| > threshold; negative = de-escalation",
+        "typical_range": {
+          "fuel_share_of_freight": [
+            0.35,
+            0.6
+          ],
+          "pct_per_INR1_per_litre": [
+            0.4,
+            1.0
+          ],
+          "threshold_INR_per_litre": [
+            0.5,
+            2
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of freight value; de-escalation via credit note or reduction on bill.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Freight Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.lorry_hire",
+      "name": "Lorry hire (paid to truck owner)",
+      "kind": "base_value",
+      "description": "Amount agreed by GTA/broker with the vehicle owner (market vehicle) for a trip – the cost side of the freight.",
+      "aliases": {
+        "en": [
+          "lorry hire",
+          "truck hire",
+          "hire charges",
+          "market vehicle hire",
+          "vehicle hire"
+        ],
+        "hi_latn": [
+          "gaadi bhada",
+          "lorry bhada",
+          "malik ka bhada",
+          "kiraya"
+        ],
+        "pa_latn": [
+          "gaddi bhaada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lorry hire",
+          "truck hire",
+          "hire",
+          "LHC"
+        ],
+        "regex": [
+          "(?i)lorry\\s*hire",
+          "(?i)\\bl\\.?h\\.?c\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_trip",
+          "calc.per_weight"
+        ],
+        "formula": "agreed_hire (trip) | hire_rate_per_mt * mt",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "Hiring of a means of transportation of goods to a GTA is exempt (notified exemption); truck owner without consignment note → exempt. Lorry hire challan (LHC) is the document.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Lorry Hire (Direct Expense)",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.advance_to_driver",
+      "name": "Advance to driver / owner (cash)",
+      "kind": "advance",
+      "description": "Trip advance paid at loading (cash, bank, UPI) adjusted against lorry hire or freight.",
+      "aliases": {
+        "en": [
+          "advance",
+          "trip advance",
+          "driver advance",
+          "cash advance",
+          "adv"
+        ],
+        "hi": [
+          "एडवांस",
+          "अग्रिम"
+        ],
+        "hi_latn": [
+          "advance",
+          "adwance",
+          "agrim",
+          "peshgi",
+          "pesgi"
+        ],
+        "ta_latn": [
+          "munpanam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "adv",
+          "trip advance"
+        ],
+        "regex": [
+          "(?i)\\badv(ance)?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "typically 70-90% of hire",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Settlement, not a supply. Cash payment > ₹10,000 per person per day disallowed u/s 40A(3) (1961) – transporter limit ₹35,000 (verify 2025-Act equivalent).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Advance to Lorry Owner",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.diesel_advance",
+      "name": "Diesel / fuel-card / FASTag advance",
+      "kind": "advance",
+      "description": "Advance given as diesel at a tied pump, fuel card or FASTag top-up and deducted from hire.",
+      "aliases": {
+        "en": [
+          "diesel advance",
+          "HSD advance",
+          "fuel card",
+          "pump slip",
+          "fastag recharge"
+        ],
+        "hi_latn": [
+          "diesel advance",
+          "tel",
+          "pump parchi",
+          "diesel parchi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "diesel",
+          "HSD adv",
+          "pump",
+          "fuel card"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "litres * pump_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Advance to Lorry Owner",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.balance_on_pod",
+      "name": "Balance freight / hire on POD",
+      "kind": "payment",
+      "description": "Remaining hire/freight released after receipt of signed POD (and after deductions).",
+      "aliases": {
+        "en": [
+          "balance",
+          "balance freight",
+          "balance hire",
+          "balance on POD",
+          "final payment"
+        ],
+        "hi_latn": [
+          "baki",
+          "baaki bhada",
+          "bakaya",
+          "balance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "balance",
+          "bal",
+          "POD"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "hire - advances - munshiana - TDS - shortage/damage - late POD penalty",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.pod_late_penalty",
+      "name": "Late POD submission penalty",
+      "kind": "deduction",
+      "description": "Deduction from lorry owner/transporter for POD received after agreed days.",
+      "aliases": {
+        "en": [
+          "late POD",
+          "POD penalty",
+          "POD late fine"
+        ],
+        "hi_latn": [
+          "POD late kata",
+          "pod der"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late POD",
+          "POD penalty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "days_late * rate_per_day",
+        "typical_range": {
+          "INR_per_day": [
+            100,
+            500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Reduction of consideration; if treated as separate penalty for tolerating an act GST view varies (CBIC circular on liquidated damages 2024 – verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.shortage_claim",
+      "name": "Shortage claim deduction",
+      "kind": "deduction",
+      "description": "Deduction for goods short at destination beyond allowed transit loss tolerance.",
+      "aliases": {
+        "en": [
+          "shortage",
+          "short",
+          "shortage claim",
+          "transit loss",
+          "short receipt"
+        ],
+        "hi_latn": [
+          "kami",
+          "ghati",
+          "kam maal",
+          "short maal",
+          "katauti"
+        ],
+        "mr_latn": [
+          "ghat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "shortage",
+          "short",
+          "transit loss"
+        ],
+        "co_occurs_with": [
+          "fld.road_transport_gta.shortage_qty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "max(0, short_qty - tolerance_qty) * goods_rate",
+        "typical_range": {
+          "transit_loss_tolerance_pct": [
+            0.1,
+            0.5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Compensation for loss is generally not consideration for a supply; usually done by debit note without GST (verify for contractual LD).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Freight Payable / Claims Recoverable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.damage_claim",
+      "name": "Damage / breakage claim deduction",
+      "kind": "deduction",
+      "description": "Deduction for goods damaged in transit (wet, broken, leaked).",
+      "aliases": {
+        "en": [
+          "damage",
+          "breakage",
+          "damage claim",
+          "leakage",
+          "wet damage"
+        ],
+        "hi_latn": [
+          "tuta",
+          "tut-foot",
+          "nuksan",
+          "bhiga maal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "damage",
+          "breakage",
+          "leakage",
+          "wet"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "surveyed loss (or invoice value of damaged units) - salvage",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Compensation; insurer survey where carrier's risk/insurance. Carrier liability limited under Carriage by Road Act 2007 unless value declared.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.late_delivery_penalty",
+      "name": "Late delivery / transit-time penalty",
+      "kind": "deduction",
+      "description": "Penalty under rate contract for delivery beyond committed transit time.",
+      "aliases": {
+        "en": [
+          "late delivery penalty",
+          "LD",
+          "delay penalty",
+          "TAT penalty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late delivery",
+          "delay",
+          "TAT",
+          "penalty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.percent_of_freight"
+        ],
+        "formula": "days_late * pct * freight",
+        "typical_range": {
+          "pct_of_freight_per_day": [
+            1,
+            5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Treated as reduction in consideration by most shippers via debit note; see CBIC LD circular (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter",
+          "role.broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.munshiana",
+      "name": "Munshiana (booking clerk charge deducted from hire)",
+      "kind": "deduction",
+      "description": "Fixed deduction from truck owner's hire by the booking agent/GTA for clerical/booking work (North India).",
+      "aliases": {
+        "en": [
+          "munshiana",
+          "munshi charges",
+          "booking charges",
+          "office charges"
+        ],
+        "hi": [
+          "मुंशियाना"
+        ],
+        "hi_latn": [
+          "munshiana",
+          "munshiyana",
+          "munsiana",
+          "munshyana",
+          "munshi kharcha"
+        ],
+        "pa_latn": [
+          "munshiana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "munshiana",
+          "munshi",
+          "munshyana"
+        ],
+        "regex": [
+          "(?i)munsh(i|y)?(y)?ana"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per trip",
+        "typical_range": {
+          "INR_per_trip": [
+            100,
+            1000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Economically commission retained by broker; strictly a supply by broker to owner at 18% (goods transport brokerage SAC 996792) but rarely invoiced – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.broker",
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.DL",
+          "state.HR",
+          "state.PB",
+          "state.UP",
+          "state.RJ",
+          "state.MP",
+          "state.UK",
+          "state.HP"
+        ]
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.broker_commission",
+      "name": "Truck broker commission (dalali)",
+      "kind": "charge",
+      "description": "Commission earned by truck broker / fleet agent per truck arranged (flat per truck or % of freight), from shipper or owner.",
+      "aliases": {
+        "en": [
+          "brokerage",
+          "commission",
+          "broker commission",
+          "agency commission",
+          "booking commission"
+        ],
+        "hi": [
+          "दलाली",
+          "कमीशन"
+        ],
+        "hi_latn": [
+          "dalali",
+          "dallali",
+          "commission",
+          "kamishan",
+          "aadhat"
+        ],
+        "gu_latn": [
+          "dalali"
+        ],
+        "mr_latn": [
+          "dalali"
+        ],
+        "ta_latn": [
+          "commission",
+          "taragu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "brokerage",
+          "dalali",
+          "per truck"
+        ],
+        "regex": [
+          "(?i)\\bdal+ali\\b",
+          "(?i)broker(age)?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_freight"
+        ],
+        "formula": "flat_per_truck | freight * pct/100",
+        "typical_range": {
+          "INR_per_truck": [
+            500,
+            3000
+          ],
+          "pct_of_freight": [
+            2,
+            6
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996792",
+        "notes": "Pure brokerage (not issuing LR) = goods transport brokerage 18%; broker issuing own LR becomes GTA. TDS 194H 2% (it_2025: 393 table – commission, verify sl. no.).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.broker",
+          "role.commission_agent"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Commission Income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.tarpaulin_rope",
+      "name": "Tarpaulin / rope / lashing charges",
+      "kind": "charge",
+      "description": "Covering and lashing material for open-body trucks.",
+      "aliases": {
+        "en": [
+          "tarpaulin",
+          "tirpal",
+          "rope",
+          "lashing",
+          "chocking"
+        ],
+        "hi_latn": [
+          "tirpal",
+          "tarpal",
+          "rassi",
+          "rassa",
+          "dori"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tarpaulin",
+          "tirpal",
+          "rope",
+          "lashing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per trip",
+        "typical_range": {
+          "INR_per_trip": [
+            200,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.multi_point",
+      "name": "Multi-point pickup / drop charge",
+      "kind": "charge",
+      "description": "Extra per additional loading or unloading point on an FTL trip.",
+      "aliases": {
+        "en": [
+          "extra point",
+          "multi drop",
+          "additional drop",
+          "multi-point delivery"
+        ],
+        "hi_latn": [
+          "extra point",
+          "doosra point"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "extra point",
+          "multi drop",
+          "2nd point",
+          "additional point"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "extra_points * rate_per_point",
+        "typical_range": {
+          "INR_per_point": [
+            500,
+            3000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.empty_return",
+      "name": "Empty return / one-way empty running charge",
+      "kind": "charge",
+      "description": "Return leg charge when no back-load (ODC, dedicated, hilly/NE routes).",
+      "aliases": {
+        "en": [
+          "empty return",
+          "return empty",
+          "back haul",
+          "empty running"
+        ],
+        "hi_latn": [
+          "khali wapsi",
+          "khali gaadi wapas"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "empty return",
+          "khali wapsi",
+          "return trip"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_distance",
+          "calc.percent_of_freight"
+        ],
+        "formula": "return_km * rate | freight * pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.ewaybill_service",
+      "name": "E-way bill generation / service charge",
+      "kind": "charge",
+      "description": "Fee when the transporter generates or updates e-way bill / Part B for the consignor.",
+      "aliases": {
+        "en": [
+          "e-way bill charges",
+          "EWB charge",
+          "eway bill generation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "e-way bill charge",
+          "EWB chg"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per EWB",
+        "typical_range": {
+          "INR_per_EWB": [
+            20,
+            100
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.heavy_piece_surcharge",
+      "name": "Heavy / odd-size piece handling surcharge",
+      "kind": "charge",
+      "description": "Per-piece surcharge for packages above weight/size limits that need manual or mechanical handling.",
+      "aliases": {
+        "en": [
+          "heavy piece surcharge",
+          "overweight package",
+          "odd size",
+          "non-conveyable",
+          "bulky surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "heavy piece",
+          "odd size",
+          "non-conveyable",
+          "bulky"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_weight"
+        ],
+        "formula": "pieces_over_limit * rate",
+        "typical_range": {
+          "kg_threshold": [
+            50,
+            100
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.redelivery_charge",
+      "name": "Re-delivery / re-attempt charge",
+      "kind": "charge",
+      "description": "Second delivery attempt after consignee refusal/closure.",
+      "aliases": {
+        "en": [
+          "redelivery",
+          "re-delivery",
+          "reattempt",
+          "second attempt"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "redelivery",
+          "reattempt",
+          "re-attempt"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight"
+        ],
+        "formula": "flat or per kg with min",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.diversion_rebooking",
+      "name": "Diversion / re-booking / address change charge",
+      "kind": "charge",
+      "description": "Change of destination or consignee after booking; may include fresh freight for extra distance.",
+      "aliases": {
+        "en": [
+          "diversion",
+          "re-booking",
+          "address change",
+          "change of destination"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "diversion",
+          "rebooking",
+          "address change"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_distance"
+        ],
+        "formula": "admin fee + extra_km * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.to_pay_collection_charge",
+      "name": "To-pay service charge",
+      "kind": "charge",
+      "description": "Extra charged on to-pay LRs for collecting freight at destination.",
+      "aliases": {
+        "en": [
+          "to pay charges",
+          "topay charge",
+          "freight collect fee"
+        ],
+        "hi_latn": [
+          "to-pay kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "to pay",
+          "topay"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_freight"
+        ],
+        "formula": "flat per LR or freight * pct/100",
+        "typical_range": {
+          "INR_per_LR": [
+            20,
+            100
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.hazardous_surcharge",
+      "name": "Hazardous / DG surcharge",
+      "kind": "charge",
+      "description": "Surcharge for dangerous goods (flammables, gases, chemicals) needing TREM card, trained driver, placards (CMVR hazardous goods rules).",
+      "aliases": {
+        "en": [
+          "hazardous surcharge",
+          "DG surcharge",
+          "dangerous goods",
+          "HAZ",
+          "inflammable"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hazardous",
+          "DG",
+          "inflammable",
+          "HAZ"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_freight",
+          "calc.per_weight"
+        ],
+        "formula": "freight * pct/100",
+        "typical_range": {
+          "pct_of_freight": [
+            10,
+            50
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.reefer_surcharge",
+      "name": "Reefer / temperature-controlled surcharge",
+      "kind": "charge",
+      "description": "Premium for refrigerated trucks (genset fuel, temperature logging).",
+      "aliases": {
+        "en": [
+          "reefer",
+          "temperature controlled",
+          "cold chain surcharge",
+          "genset"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reefer",
+          "cold chain",
+          "temp controlled",
+          "genset"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_trip",
+          "calc.per_time"
+        ],
+        "formula": "trip premium or genset hours * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.container_trailer_movement",
+      "name": "Container trailer movement (port/CFS/ICD)",
+      "kind": "base_value",
+      "description": "Per-container trip charges for moving import/export containers between port, CFS, ICD and factory; includes empty return.",
+      "aliases": {
+        "en": [
+          "container movement",
+          "trailer charges",
+          "port to factory",
+          "CFS to factory",
+          "empty return",
+          "transportation 20ft/40ft"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "trailer",
+          "container movement",
+          "20'",
+          "40'",
+          "empty return"
+        ],
+        "regex": [
+          "(?i)\\b(20|40)\\s*(ft|'|gp|hc)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_trip"
+        ],
+        "formula": "containers * rate_per_container (by size, distance slab, weight slab)",
+        "typical_range": {
+          "INR_per_20ft_JNPT_to_Bhiwandi": [
+            12000,
+            22000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996791",
+        "notes": "GTA service: 5% without ITC under RCM (recipient pays) or forward charge 5% (no ITC on goods/capital goods; ITC of GTA input services allowed) or 18% forward charge with full ITC if GTA opted via Annexure V. Exempt if not a GTA (no consignment note) or if recipient is an unregistered person other than notified categories. Transport of export goods from factory to port is domestic GTA service (no export zero-rating).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.weight_difference_debit",
+      "name": "Weight difference / under-declaration debit",
+      "kind": "adjustment",
+      "description": "Extra freight when re-weighment at hub shows higher weight than declared.",
+      "aliases": {
+        "en": [
+          "weight difference",
+          "excess weight",
+          "re-weighment difference",
+          "under declaration"
+        ],
+        "hi_latn": [
+          "wajan farak",
+          "vajan fark"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "weight difference",
+          "excess weight",
+          "re-weigh"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "(reweighed_kg - declared_kg) * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.driver_bhatta",
+      "name": "Driver bhatta / khuraki (in dedicated hire)",
+      "kind": "charge",
+      "description": "Driver daily allowance/food billed separately in dedicated vehicle or per-km contracts.",
+      "aliases": {
+        "en": [
+          "driver allowance",
+          "driver bata",
+          "DA",
+          "batta",
+          "night halt"
+        ],
+        "hi_latn": [
+          "bhatta",
+          "bhatta kharcha",
+          "khuraki",
+          "khoraki"
+        ],
+        "ta_latn": [
+          "bata",
+          "batta"
+        ],
+        "te_latn": [
+          "bata"
+        ],
+        "kn_latn": [
+          "bata"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bhatta",
+          "bata",
+          "batta",
+          "driver allowance",
+          "khuraki"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "days * rate_per_day",
+        "typical_range": {
+          "INR_per_day": [
+            300,
+            800
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.union_labour_charge",
+      "name": "Union labour / mathadi levy",
+      "kind": "charge",
+      "description": "Loading/unloading by registered headload/mathadi/union workers with board levy (Maharashtra Mathadi Board, Kerala headload workers).",
+      "aliases": {
+        "en": [
+          "mathadi",
+          "mathadi levy",
+          "union charges",
+          "headload charges",
+          "board levy",
+          "loading union"
+        ],
+        "mr": [
+          "माथाडी"
+        ],
+        "mr_latn": [
+          "mathadi",
+          "mathaadi",
+          "hamal"
+        ],
+        "ml_latn": [
+          "chumattu kooli",
+          "headload kooli"
+        ],
+        "hi_latn": [
+          "union kharcha",
+          "palledari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mathadi",
+          "headload",
+          "union",
+          "levy"
+        ],
+        "regex": [
+          "(?i)\\bmath(a|aa)di\\b",
+          "(?i)head\\s*load"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_piece",
+          "calc.percent_of_base"
+        ],
+        "formula": "wages_per_tonne_or_bag * qty * (1 + board_levy_pct/100)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If paid to the Board/workers and recovered at actuals, pure-agent possible; if built into transport charge → freight rate. Loading/unloading of agricultural produce is exempt.",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.MH",
+          "state.KL"
+        ]
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.nokkukooli_not_billable",
+      "name": "Nokkukooli ('gawking wages') – not billable",
+      "kind": "informational",
+      "description": "Kerala practice of union workers demanding wages for loading they did not do; prohibited by state order and courts. Flag; never normalise.",
+      "aliases": {
+        "en": [
+          "nokkukooli",
+          "gawking wages",
+          "idle union wages"
+        ],
+        "ml": [
+          "നോക്കുകൂലി"
+        ],
+        "ml_latn": [
+          "nokkukooli",
+          "nokku kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "nokkukooli",
+          "nokku kooli"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "exclude",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Banned in Kerala (state order 2018; High Court directions – verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.KL"
+        ]
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.gst_gta_rcm_note",
+      "name": "GST on GTA payable by recipient (RCM legend)",
+      "kind": "tax",
+      "description": "LR/freight bill shows no GST but states that tax is payable by consignor/consignee under reverse charge at 5%.",
+      "aliases": {
+        "en": [
+          "GST payable under reverse charge",
+          "RCM",
+          "tax payable by recipient",
+          "GST @5% payable by consignee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reverse charge",
+          "RCM",
+          "payable by consignee",
+          "payable by consignor"
+        ],
+        "regex": [
+          "(?i)reverse\\s*charge",
+          "(?i)\\bR\\.?C\\.?M\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable_freight * 5/100 (paid by recipient in cash, ITC available to recipient)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "rcm",
+        "rate_pct": 5,
+        "hsn_sac": "996791",
+        "notes": "Recipient (factory, society, co-op, registered person, body corporate, partnership/LLP, registered casual person) pays IGST or CGST+SGST in cash and may take ITC. Invoice total excludes this tax.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.gst_gta_forward",
+      "name": "GST charged by GTA (forward charge 5% / 18%)",
+      "kind": "tax",
+      "description": "GTA that opted forward charge charges GST on the bill: 5% (no ITC) or 18% (with ITC).",
+      "aliases": {
+        "en": [
+          "CGST",
+          "SGST",
+          "IGST",
+          "GST @5%",
+          "GST @18%",
+          "forward charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CGST",
+          "SGST",
+          "IGST",
+          "GST"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable_value * (5 | 18)/100 split CGST+SGST intra-state else IGST",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996791",
+        "notes": "Requires Annexure V declaration for the FY (verify current filing window). The 12% with-ITC option was replaced by 18% from 22 Sep 2025.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.tds_194c",
+      "name": "TDS on freight (194C / 2025 Act s.393)",
+      "kind": "tax_withholding",
+      "description": "Payer deducts 1% (individual/HUF transporter) or 2% (others) on freight excl. GST; nil for transporters owning ≤10 goods carriages who furnish PAN declaration.",
+      "aliases": {
+        "en": [
+          "TDS",
+          "TDS 194C",
+          "TDS on freight",
+          "TDS @1%",
+          "TDS @2%"
+        ],
+        "hi_latn": [
+          "TDS kata",
+          "tds katauti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TDS",
+          "194C",
+          "393"
+        ],
+        "regex": [
+          "(?i)t\\.?d\\.?s",
+          "(?i)194\\s*c"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "freight_excl_gst * (1 | 2)/100 unless 194C(6) declaration or below ₹30,000 single / ₹1,00,000 aggregate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194C (194C(6) exemption for ≤10 goods carriages with PAN declaration); it_2025: section 393(1) Table – contractor payments, exemption carried as a condition/note (verify sl. no. and wording). TDS on value excluding GST when GST shown separately (CBDT Circular 23/2017).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "TDS Receivable (transporter) / TDS Payable (payer)",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.road_transport_gta.gst_tds_sec51",
+      "name": "GST TDS 2% by Govt/PSU recipient",
+      "kind": "tax_withholding",
+      "description": "Govt departments/PSUs deduct 2% GST-TDS on taxable contract value > ₹2.5 lakh (not where GTA tax is under RCM).",
+      "aliases": {
+        "en": [
+          "GST TDS",
+          "TDS under GST",
+          "section 51"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "GST TDS",
+          "sec 51"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable_value * 2/100 (1% CGST + 1% SGST or 2% IGST)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not applicable when the supply is under RCM; GTA services to govt bodies registered only for TDS are exempt (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.transporter"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.handling",
+    "chg.fuel_surcharge",
+    "chg.toll",
+    "chg.insurance_transit",
+    "chg.weighment",
+    "chg.detention",
+    "chg.demurrage",
+    "chg.cod_fee",
+    "chg.documentation_fee",
+    "chg.surcharge",
+    "chg.damage_deduction",
+    "chg.shortage_deduction",
+    "chg.liquidated_damages",
+    "chg.advance_adjusted",
+    "chg.previous_balance",
+    "chg.credit_note_adjusted",
+    "chg.reimbursement_pure_agent",
+    "chg.brokerage_commission",
+    "chg.late_payment_interest",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.gst_tds"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Classify supplier",
+      "formula": "consignment_note_issued ? GTA : (vehicle hired with driver to GTA ? exempt_hire : not_GTA_exempt)",
+      "output": "is_gta"
+    },
+    {
+      "step": 2,
+      "name": "Volume (PTL)",
+      "formula": "cft = Σ(L_cm×B_cm×H_cm)/28316.8  (inches: /1728)",
+      "output": "cft"
+    },
+    {
+      "step": 3,
+      "name": "Chargeable weight (PTL)",
+      "formula": "round_up(max(actual_kg, cft × cft_factor, min_charged_kg_per_LR), 5 or 10 kg)",
+      "output": "charged_weight",
+      "notes": "cft_factor typically 6–10 kg/CFT; FTL uses vehicle min guarantee"
+    },
+    {
+      "step": 4,
+      "name": "Base freight",
+      "formula": "FTL: trips × trip_rate | per MT: charged_mt × rate | per km: max(km, min_km) × rate | PTL: charged_kg × zone_rate | per package: pkgs × rate",
+      "output": "base_freight"
+    },
+    {
+      "step": 5,
+      "name": "Minimum freight",
+      "formula": "freight = max(base_freight, min_freight_per_LR)",
+      "output": "freight"
+    },
+    {
+      "step": 6,
+      "name": "Diesel escalation",
+      "formula": "freight × esc_pct_per_₹1/100 × (D_now − D_base) when |ΔD| > threshold (or fuel_share × ΔD/D_base)",
+      "output": "escalation"
+    },
+    {
+      "step": 7,
+      "name": "Fuel surcharge (PTL)",
+      "formula": "freight × fsc_pct/100",
+      "output": "fsc"
+    },
+    {
+      "step": 8,
+      "name": "Value-based charges",
+      "formula": "FOV = max(min_fov, declared_value × fov_pct/100); carrier's risk similarly",
+      "output": "fov"
+    },
+    {
+      "step": 9,
+      "name": "Per-LR fixed charges",
+      "formula": "docket + statistical + e-way bill service + to-pay charge",
+      "output": "fixed_chg"
+    },
+    {
+      "step": 10,
+      "name": "Accessorials",
+      "formula": "DC + DD + ODA + hamali/mathadi + appointment + Sunday + COD/DOD + heavy-piece + multi-point + tarpaulin",
+      "output": "accessorials"
+    },
+    {
+      "step": 11,
+      "name": "Time-based",
+      "formula": "detention = max(0, days − free_days) × rate/day; waiting = max(0, hrs − free_hrs) × rate/hr; godown demurrage = max(0, days − free) × rate",
+      "output": "time_charges"
+    },
+    {
+      "step": 12,
+      "name": "Reimbursements",
+      "formula": "toll/green tax/permits: inside taxable value unless rule-33 pure-agent conditions met",
+      "output": "reimb"
+    },
+    {
+      "step": 13,
+      "name": "Taxable value",
+      "formula": "freight + escalation + fsc + fov + fixed_chg + accessorials + time_charges + taxable reimb",
+      "output": "taxable_value"
+    },
+    {
+      "step": 14,
+      "name": "GST",
+      "formula": "exempt → 0 | RCM → 0 on bill, recipient pays 5% | FCM5 → 5% | FCM18 → 18%; CGST+SGST if origin state = recipient POS state (POS = recipient location if registered, else place where goods handed over), else IGST",
+      "output": "gst"
+    },
+    {
+      "step": 15,
+      "name": "Invoice total",
+      "formula": "taxable_value + gst (forward) + pure-agent reimbursements ± round_off",
+      "output": "invoice_total"
+    },
+    {
+      "step": 16,
+      "name": "Payer withholding",
+      "formula": "TDS = taxable_value × 1%/2% (nil with 194C(6) declaration); GST-TDS 2% for govt payers on forward-charge bills > ₹2.5 L",
+      "output": "tds"
+    },
+    {
+      "step": 17,
+      "name": "Claims",
+      "formula": "shortage = max(0, short − tolerance) × goods_rate; damage; late delivery; late POD",
+      "output": "deductions"
+    },
+    {
+      "step": 18,
+      "name": "Net payable",
+      "formula": "invoice_total − tds − deductions − advances",
+      "output": "net_payable"
+    },
+    {
+      "step": 19,
+      "name": "Lorry-hire settlement (cost side)",
+      "formula": "balance_to_owner = lorry_hire − cash_adv − diesel_adv − munshiana − TDS_if_any − late_POD − shortage",
+      "output": "owner_balance"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Consignor's goods invoice that travels with the goods; also GTA's freight invoice under forward charge",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "Goods value > ₹50,000 inter-state (intra-state limit per state); Part A by consignor/consignee/transporter, Part B vehicle no. by transporter",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.consignment_note",
+      "when": "Issued by GTA for every consignment – its issue is what makes the supplier a GTA",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "Same document called LR/GR/bilty; 3–4 copies (consignor, consignee, driver/lorry, office)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.loading_slip",
+      "when": "Vehicle placement/loading memo with seal no., weight, time-in/out",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.weighbridge_slip",
+      "when": "Bulk FTL billed on weight; tare/gross at dharam kanta",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.pod",
+      "when": "Signed & stamped consignee copy / e-POD – triggers balance payment and TBB billing",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.freight_bill",
+      "when": "Periodic bill for TBB customers listing LRs; carries RCM/forward legend and SAC",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.payment_voucher",
+      "when": "Lorry hire challan / hire slip to market vehicle owner (advance + balance)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "Recipient paying RCM to an unregistered GTA issues self-invoice (rule 46 / sec 31(3)(f))",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "Shipper raises for shortage/damage/late delivery claims",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "GTA issues for de-escalation or rate revision",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_receipt",
+      "when": "To-pay freight collected at destination godown",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "Goods moved without sale (stock transfer, job work, approval) travel with challan + e-way bill",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.insurance_policy",
+      "when": "Marine-inland transit policy (shipper's open policy or carrier's)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.insurance_claim_invoice",
+      "when": "Claim against insurer for transit loss",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "Form 16A equivalent to transporter for TDS deducted",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "Monthly ledger reconciliation with TBB customers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.gate_pass",
+      "when": "Factory exit/entry for vehicles",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "Not required for GTA services (GTA excluded from e-invoicing – verify); required for goods invoices of AATO > ₹5 cr consignors",
+      "mandatory": false
+    }
+  ],
+  "document_flows": [
+    {
+      "name": "FTL contract load (registered shipper)",
+      "flow": [
+        "doc.purchase_order",
+        "doc.tax_invoice",
+        "doc.e_way_bill",
+        "doc.consignment_note",
+        "doc.loading_slip",
+        "doc.weighbridge_slip",
+        "doc.pod",
+        "doc.freight_bill",
+        "doc.debit_note",
+        "doc.tds_certificate"
+      ]
+    },
+    {
+      "name": "Market vehicle via broker",
+      "flow": [
+        "doc.consignment_note",
+        "doc.payment_voucher",
+        "doc.pod",
+        "doc.payment_voucher"
+      ],
+      "notes": "Lorry hire challan with advance; balance voucher after POD with deductions."
+    },
+    {
+      "name": "PTL to-pay parcel",
+      "flow": [
+        "doc.tax_invoice",
+        "doc.e_way_bill",
+        "doc.lorry_receipt",
+        "doc.cash_receipt",
+        "doc.pod"
+      ]
+    },
+    {
+      "name": "Stock transfer by own fleet",
+      "flow": [
+        "doc.delivery_challan",
+        "doc.e_way_bill",
+        "doc.pod"
+      ],
+      "notes": "No freight bill – own vehicle; e-way bill transporter id = own GSTIN."
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.rcm",
+      "when": "GTA (not opted forward) supplies to factory, society, co-op, registered person, body corporate, partnership firm, registered casual person",
+      "notes": "5%; recipient pays in cash; ITC available to recipient."
+    },
+    {
+      "tax": "tax.gst.cgst",
+      "when": "Forward-charge GTA, intra-state (POS = recipient location if registered)",
+      "notes": "2.5% or 9%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "Forward-charge GTA, intra-state",
+      "notes": "2.5% or 9%"
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "Intra-UT supply",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "Inter-state forward-charge GTA or RCM by recipient in another state",
+      "notes": "5% or 18%"
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "Govt/PSU recipients, forward-charge bills > ₹2.5 L",
+      "notes": "2%"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Payments to transporters/brokers",
+      "notes": "it_1961: 194C (1%/2%; 194C(6) nil for ≤10 goods carriages with PAN declaration), 194H (2% commission); it_2025: section 393(1) Table entries (verify sl. nos.)"
+    },
+    {
+      "tax": "tax.state.green_tax",
+      "when": "City-entry environment charges (Delhi ECC) / state green tax on old vehicles",
+      "notes": "Paid by vehicle operator; recovered within freight"
+    },
+    {
+      "tax": "tax.state.road_tax",
+      "when": "Vehicle owner's motor vehicle tax / permit fees",
+      "notes": "Owner's cost, never a separate invoice line except dedicated hire"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.road_transport_gta.gta_option_declaration",
+      "name": "GTA forward-charge option (Annexure V) / revert (Annexure VI)",
+      "applies_when": "GTA wanting to charge GST itself at 5% or 18%",
+      "detail": "Declaration filed for the financial year (by 31 March of the preceding FY; new GTAs within 45 days of starting/registration – verify window); option continues unless reverted via Annexure VI.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.road_transport_gta.rcm_payment",
+      "name": "RCM payment by notified recipients",
+      "applies_when": "Registered recipient/factory/body corporate/partnership/society/co-op receives GTA service under RCM",
+      "detail": "Pay 5% in cash in GSTR-3B table 3.1(d); ITC in 4A(3); self-invoice if GTA unregistered; payment voucher on payment.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.road_transport_gta.consignment_note_contents",
+      "name": "Consignment note particulars",
+      "applies_when": "Every GTA consignment",
+      "detail": "Serial no., names of consignor & consignee, registration no. of vehicle, details of goods, place of origin & destination, GSTIN of person liable to pay tax (consignor/consignee/GTA).",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.road_transport_gta.eway_bill",
+      "name": "E-way bill Part A/B",
+      "applies_when": "Movement of goods > ₹50,000 (state intra-state limits vary)",
+      "detail": "Transporter updates Part B (vehicle) before movement; Part B not needed for movement up to 50 km within state from consignor's place to transporter's place (verify); validity 200 km/day normal, 20 km/day ODC; extension within 8 hours of expiry; consolidated EWB for multiple consignments in one vehicle.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.road_transport_gta.common_carrier_registration",
+      "name": "Common carrier registration (Carriage by Road Act 2007)",
+      "applies_when": "Persons engaged in common-carrier business",
+      "detail": "Registration with state transport authority; issue goods forwarding note/consignment note; liability rules (verify limits).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.road_transport_gta.tds_194c_declaration",
+      "name": "TDS 194C and ≤10 goods carriage declaration",
+      "applies_when": "Payer pays transporter/owner beyond threshold",
+      "detail": "Deduct 1%/2% (it_1961 194C; it_2025 s.393 Table – verify sl. no.); nil if owner furnishes PAN and declaration of owning ≤10 goods carriages; report PAN in TDS return.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.road_transport_gta.permits",
+      "name": "National permit / goods carriage permit / fitness / PUC",
+      "applies_when": "Vehicles plying commercially",
+      "detail": "Owner obligations under MV Act 1988; not invoice lines but checked for attached vehicles.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.road_transport_gta.odc_permit",
+      "name": "ODC / overweight permit",
+      "applies_when": "Cargo exceeding legal dimensions/axle loads",
+      "detail": "MoRTH/state permits; escort; e-way bill 20 km/day validity.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.road_transport_gta.hazardous_goods",
+      "name": "Hazardous goods transport (CMVR)",
+      "applies_when": "Transport of dangerous goods",
+      "detail": "TREM card, trained driver, placards, emergency info panel under Central Motor Vehicles Rules hazardous goods provisions.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.road_transport_gta.e_invoice_exclusion",
+      "name": "E-invoice exclusion for GTA",
+      "applies_when": "GTA with AATO > ₹5 cr",
+      "detail": "GTA supplies of road transport services are excluded from e-invoicing (verify the exclusion still applies); goods invoices of consignor still need IRN.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.road_transport_gta.msme_45_days",
+      "name": "MSME payment within 45 days",
+      "applies_when": "Transporter registered as micro/small enterprise (Udyam)",
+      "detail": "Payer must pay within 45 days; else interest 3× bank rate and 43B(h) disallowance (1961 Act; verify 2025-Act equivalent).",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Owner-driver or 1–3 truck owner, unregistered: no GST (not a GTA if no consignment note, or turnover below threshold), handwritten bilty from a stationer's book or a WhatsApp photo of a kacha parchi showing 'bhada', 'advance', 'baki'. Trip rate only; hamali paid in cash by consignor; toll and mamool in driver's diary. Paid via UPI/cash; PAN + 194C(6) declaration given to corporate payers. Freight often settled by broker who deducts munshiana.",
+    "scale.micro": "Transport-Nagar booking agency or 5–20 truck fleet, GST registered as GTA, default 5% RCM. Pre-printed LR book in triplicate with paid/to-pay/TBB boxes; Tally or Busy for freight bills; per nag/per quintal rates with hamali, bilty, statistical charges; lorry hire challans to market trucks. E-way bill Part B updated on portal/app.",
+    "scale.small": "Regional fleet owner / contract carrier (20–100 trucks): monthly LR-wise freight bills, rate contract per MT/route with diesel escalation, detention after free time, shortage tolerance. May opt 18% forward charge to recover ITC on trucks/tyres. GPS/FASTag statements; TMS-lite software.",
+    "scale.medium": "Multi-state PTL/FTL operator (100–500 trucks plus market vehicles): TMS-generated barcoded dockets, zone-wise per-kg rates with CFT conversion, docket/FOV/FSC/ODA/DC/DD; consolidated monthly invoice per customer; e-POD; GST forward 18% common; TDS reconciliation via 26AS/AIS.",
+    "scale.large": "National carrier/3PL: ERP+TMS, API e-way bill and e-POD, customer portals, multi-GSTIN registrations, contract rate engines with fuel indices, SLA-based penalties, auto debit notes; GTA services excluded from e-invoicing (verify) though many still generate IRN-like structured invoices.",
+    "scale.enterprise_listed": "Listed logistics companies (e.g. TCI, VRL, Gati, Delhivery, Mahindra Logistics-type) and digital freight marketplaces: segment-level billing (express, FTL, contract logistics), Ind-AS revenue recognition per POD, centralised billing, RCM vs FCM decided per customer & GSTIN, audit trails, related-party disclosures; shipper side uses freight audit & pay platforms."
+  },
+  "role_variations": {
+    "role.transporter": "GTA issues consignment note and freight bill; chooses RCM/FCM option yearly; pays lorry hire to market vehicles (exempt).",
+    "role.broker": "Arranges trucks, earns commission/spread; 18% on brokerage if no LR; deducts munshiana and late-POD penalty from owner; pays balance on POD.",
+    "role.commission_agent": "Booking agent at a Transport Nagar for a carrier, earns % commission on bookings (18%, TDS 194H).",
+    "role.manufacturer": "As consignor: generates e-way bill, pays freight (paid/TBB) and RCM; deducts TDS 194C; raises shortage debit notes.",
+    "role.wholesaler": "As consignee on to-pay LRs: pays freight at godown; must pay RCM if registered and GTA not on forward charge.",
+    "role.aggregator": "Freight marketplace/app: platform fee 18%; may act as GTA by issuing LRs; collects from shipper, pays carriers.",
+    "role.freight_forwarder": "Buys road legs from GTAs as part of multimodal/export moves; GTA service received by forwarder is input.",
+    "role.sub_contractor": "GTA subcontracting to another GTA: GTA-to-GTA service – forward-charge GTA can take ITC of such input service even at 5%.",
+    "role.contractor": "Dedicated fleet/logistics contractor under a works or service contract with monthly bills."
+  },
+  "state_variations": [
+    {
+      "state": "state.DL",
+      "detail": "Sanjay Gandhi Transport Nagar (SGTN), Azadpur, Okhla – largest North India booking hubs. ECC/green tax + MCD toll at Delhi entry points for commercial vehicles; no-entry hours for trucks. Munshiana and per-nag bilty common.",
+      "terms": [
+        "munshiana",
+        "ECC",
+        "MCD toll",
+        "SGTN"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Mathadi workers (Maharashtra Mathadi, Hamal and Other Manual Workers Act 1969) handle loading/unloading in notified markets/areas with board levy; Bhiwandi, Kalamboli, Wadala truck terminal, Nagpur transport hub; octroi/LBT legacy until 2017 (invoices may still show 'jakat').",
+      "terms": [
+        "mathadi",
+        "hamali",
+        "jakat",
+        "bhade"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Surat/Ahmedabad (Narol, Aslali) textile parcel transporters bill per bundle/gaanth; Kandla/Mundra container trailers; RTO checkposts closed (verify).",
+      "terms": [
+        "bhadu",
+        "gaanth",
+        "majuri"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Kishangarh marble/granite and Jaipur Transport Nagar; 'palledari' for loading labour; per-ton rates for stone; owner-driver heavy.",
+      "terms": [
+        "palledari",
+        "bhada"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Ludhiana/Jalandhar transport nagars; truck unions (cartel 'union' booking) were dissolved by state order in 2017 but legacy 'union charges' appear in quotes – verify; Mandi Gobindgarh steel per MT freight.",
+      "terms": [
+        "truck union",
+        "bhaada"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Truck operators' unions historically controlled cement plant freight (Darlaghat, Barmana) with union-fixed per-tonne-km rates – disputes and govt-fixed rates (verify current position).",
+      "terms": [
+        "truck union",
+        "per tonne km"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Hilly-route surcharge and empty return; Rudrapur/Haridwar SIDCUL industrial loads.",
+      "terms": [
+        "pahadi rate"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Kanpur, Lucknow, Agra transport nagars; per-quintal parcel rates; mandi produce movements (GTA transport of agri produce exempt).",
+      "terms": [
+        "bhada",
+        "palledari"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Headload Workers Act and welfare board – registered headload workers' wages; nokkukooli banned (verify); border with KA/TN via Walayar.",
+      "terms": [
+        "chumattu kooli",
+        "nokkukooli"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Namakkal and Sankagiri lorry hubs (body building, owner-drivers, LPG tanker fleets); 'lorry vaadagai'; Chennai Madhavaram truck terminal; Tamil Nadu Lorry Owners' Federation rate guidelines.",
+      "terms": [
+        "vaadagai",
+        "coolie",
+        "bata"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru Yeshwanthpur/Peenya transport hubs; DACC practice by southern PTL carriers; 'baadige', 'hamali'.",
+      "terms": [
+        "baadige",
+        "hamali",
+        "DACC"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Vijayawada Autonagar – large truck repair and booking hub; 'kiraya'.",
+      "terms": [
+        "kiraya",
+        "coolie"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad Autonagar; intra-state e-way bill threshold per state notification (see 06_states).",
+      "terms": [
+        "kiraya"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata Strand Road/Posta booking offices; Dankuni, Siliguri gateway to NE; 'bhara', 'kuli'.",
+      "terms": [
+        "bhara",
+        "kuli"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Guwahati (Amingaon/Jalukbari) gateway; NE freight premium and empty return; Inner Line Permit needed for drivers entering AR, NL, MZ, MN.",
+      "terms": [
+        "ILP",
+        "NE surcharge"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AR",
+      "detail": "Inner Line Permit for non-local drivers/crews; hill road restrictions; high per-km rates.",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.NL",
+      "detail": "Inner Line Permit; freight premium; local 'taxes' by non-state groups are informal and not billable.",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "Inner Line Permit; long single-route haul from Silchar.",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MN",
+      "detail": "ILP extended to Manipur (2019); highway blockades → detention claims common.",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Single NH link via Assam; freight premium.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.ML",
+      "detail": "Coal/limestone trucking; per-trip rates; checkgate fees (verify).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Mountain routes via Siliguri; NH10 closures cause detention.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Lakhanpur entry (toll on goods historically – verify current status); winter Jawahar tunnel/Zojila closures; special-category state.",
+      "terms": [
+        "Lakhanpur toll"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.LA",
+      "detail": "Seasonal road access via Zojila/Manali; very high freight; NE/J&K-type special zone in carrier tariffs.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Indore Transport Nagar & Lohamandi; MP transport checkposts (being replaced – verify); 'palledari'.",
+      "terms": [
+        "palledari"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Raipur/Bhilai steel & coal per-MT trucking; union-linked loading at plants.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Coal belt (Dhanbad) tipper/truck per-MT; mining transit pass accompanies goods.",
+      "terms": [
+        "transit pass"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Mining trucking (iron ore, Keonjhar/Joda) per MT with weighbridge; strict overloading enforcement.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Patna/Muzaffarpur booking; lower e-way intra-state threshold history (verify in 06_states).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Gurugram/Manesar auto cluster milk-runs, Kundli; munshiana practice similar to Delhi.",
+      "terms": [
+        "munshiana"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CH",
+      "detail": "Transport Area, Chandigarh – booking offices for Punjab/HP routes.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Mining-ban legacy for ore trucks; tourism-season restrictions.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AN",
+      "detail": "Goods move by ship from Chennai/Kolkata/Vizag; road leg only on islands.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.LD",
+      "detail": "No road freight market; sea/air only.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PY",
+      "detail": "Low-tax Union Territory; trucks registered in Puducherry common in TN routes (road tax arbitrage – verify).",
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DH",
+      "detail": "Silvassa/Daman industrial cluster to Mumbai/Gujarat routes.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OT",
+      "detail": "Not applicable.",
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "bhada / bhaada / bhara",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.freight_ftl_trip"
+    },
+    {
+      "term": "kiraya",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.freight_ftl_trip"
+    },
+    {
+      "term": "gaadi bhada",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.lorry_hire"
+    },
+    {
+      "term": "bilty / builty / biltee",
+      "lang": "hi_latn",
+      "means": "doc.lorry_receipt"
+    },
+    {
+      "term": "GR (goods receipt)",
+      "lang": "en",
+      "means": "doc.lorry_receipt",
+      "note": "North India name for LR"
+    },
+    {
+      "term": "challan (lorry hire challan)",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.lorry_hire"
+    },
+    {
+      "term": "hamali",
+      "lang": "hi_latn",
+      "means": "chg.hamali_labour"
+    },
+    {
+      "term": "palledari",
+      "lang": "hi_latn",
+      "means": "chg.hamali_labour",
+      "note": "Rajasthan/MP/UP"
+    },
+    {
+      "term": "mathadi",
+      "lang": "mr_latn",
+      "means": "chg.road_transport_gta.union_labour_charge"
+    },
+    {
+      "term": "chungi",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.checkpost_entry_legacy",
+      "note": "Octroi/toll legacy; today may mean toll or informal"
+    },
+    {
+      "term": "naka",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.checkpost_entry_legacy"
+    },
+    {
+      "term": "jakat",
+      "lang": "mr_latn",
+      "means": "chg.road_transport_gta.checkpost_entry_legacy",
+      "note": "Octroi in Maharashtra/Gujarat (legacy)"
+    },
+    {
+      "term": "mamool / mamul",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.mamool_informal",
+      "note": "Informal; never billable"
+    },
+    {
+      "term": "munshiana",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.munshiana"
+    },
+    {
+      "term": "dalali",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.broker_commission"
+    },
+    {
+      "term": "rukai / halting",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.halting_detention"
+    },
+    {
+      "term": "bhatta / khuraki",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.driver_bhatta"
+    },
+    {
+      "term": "tirpal",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.tarpaulin_rope"
+    },
+    {
+      "term": "nag",
+      "lang": "hi_latn",
+      "means": "fld.road_transport_gta.packages"
+    },
+    {
+      "term": "bori / katta",
+      "lang": "hi_latn",
+      "means": "fld.road_transport_gta.package_type"
+    },
+    {
+      "term": "gaanth",
+      "lang": "gu_latn",
+      "means": "fld.road_transport_gta.package_type",
+      "note": "bale/bundle"
+    },
+    {
+      "term": "dharam kanta",
+      "lang": "hi_latn",
+      "means": "doc.weighbridge_slip"
+    },
+    {
+      "term": "kanta parchi",
+      "lang": "hi_latn",
+      "means": "doc.weighbridge_slip"
+    },
+    {
+      "term": "pahunch / pavti",
+      "lang": "hi_latn",
+      "means": "doc.pod",
+      "note": "receipt/acknowledgement"
+    },
+    {
+      "term": "baki / bakaya",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.balance_on_pod"
+    },
+    {
+      "term": "peshgi",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.advance_to_driver"
+    },
+    {
+      "term": "vaadagai",
+      "lang": "ta_latn",
+      "means": "chg.road_transport_gta.freight_ftl_trip"
+    },
+    {
+      "term": "baadige",
+      "lang": "kn_latn",
+      "means": "chg.road_transport_gta.freight_ftl_trip"
+    },
+    {
+      "term": "bhade",
+      "lang": "mr_latn",
+      "means": "chg.road_transport_gta.freight_ftl_trip"
+    },
+    {
+      "term": "bhadu",
+      "lang": "gu_latn",
+      "means": "chg.road_transport_gta.freight_ftl_trip"
+    },
+    {
+      "term": "bata / batta",
+      "lang": "ta_latn",
+      "means": "chg.road_transport_gta.driver_bhatta"
+    },
+    {
+      "term": "chumattu kooli",
+      "lang": "ml_latn",
+      "means": "chg.road_transport_gta.union_labour_charge"
+    },
+    {
+      "term": "nokkukooli",
+      "lang": "ml_latn",
+      "means": "chg.road_transport_gta.nokkukooli_not_billable"
+    },
+    {
+      "term": "khali wapsi",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.empty_return"
+    },
+    {
+      "term": "to-pay / topay",
+      "lang": "en",
+      "means": "fld.road_transport_gta.lr_payment_type"
+    },
+    {
+      "term": "TBB",
+      "lang": "en",
+      "means": "fld.road_transport_gta.lr_payment_type",
+      "note": "to be billed"
+    },
+    {
+      "term": "chhota hathi",
+      "lang": "hi_latn",
+      "means": "fld.road_transport_gta.vehicle_type",
+      "note": "Tata Ace mini-truck"
+    },
+    {
+      "term": "10 chakka / 12 chakka",
+      "lang": "hi_latn",
+      "means": "fld.road_transport_gta.vehicle_type",
+      "note": "10/12-wheeler"
+    },
+    {
+      "term": "trala",
+      "lang": "hi_latn",
+      "means": "fld.road_transport_gta.vehicle_type",
+      "note": "trailer"
+    },
+    {
+      "term": "wajan / vajan",
+      "lang": "hi_latn",
+      "means": "fld.road_transport_gta.actual_weight"
+    },
+    {
+      "term": "kata / katauti",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.shortage_claim",
+      "note": "deduction"
+    },
+    {
+      "term": "diesel parchi",
+      "lang": "hi_latn",
+      "means": "chg.road_transport_gta.diesel_advance"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "LR No / GR No / bilty no",
+      "consignor + consignee + vehicle no on one document",
+      "GST payable by consignor/consignee",
+      "said to contain",
+      "owner's risk / carrier's risk",
+      "freight to pay / TBB",
+      "lorry hire challan",
+      "munshiana",
+      "SAC 996791",
+      "e-way bill Part B vehicle number"
+    ],
+    "medium": [
+      "per MT",
+      "PMT",
+      "detention",
+      "halting",
+      "hamali",
+      "docket charges",
+      "FOV",
+      "door delivery",
+      "charged weight",
+      "transport nagar",
+      "bhada",
+      "advance / balance"
+    ],
+    "weak": [
+      "freight",
+      "transport",
+      "truck",
+      "km",
+      "toll"
+    ],
+    "hsn_prefixes": [
+      "9965",
+      "996511",
+      "996791",
+      "996792",
+      "996601",
+      "996719"
+    ],
+    "units": [
+      "unit.metric_ton",
+      "unit.quintal",
+      "unit.kilogram",
+      "unit.trip",
+      "unit.truckload",
+      "unit.kilometre",
+      "unit.cubic_foot",
+      "unit.day",
+      "unit.container_20",
+      "unit.container_40"
+    ],
+    "regex": {
+      "vehicle_no": "(?i)\\b[A-Z]{2}[ -]?\\d{1,2}[ -]?[A-Z]{0,3}[ -]?\\d{4}\\b",
+      "vehicle_no_bh": "\\b\\d{2}\\s?BH\\s?\\d{4}\\s?[A-Z]{1,2}\\b",
+      "lr_no": "(?i)\\b(?:L\\.?R|G\\.?R|C\\.?N|bilty|builty|docket)\\s*(?:no\\.?|#|number)?\\s*[:\\-]?\\s*([A-Z0-9][A-Z0-9/\\-]{2,15})",
+      "ewaybill_no": "(?i)(?:e-?way\\s*bill|EWB)\\s*(?:no\\.?)?\\s*[:\\-]?\\s*(\\d{12})",
+      "gstin": "\\b\\d{2}[A-Z]{5}\\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\\b",
+      "pan": "\\b[A-Z]{3}[PCHFATBLJG][A-Z]\\d{4}[A-Z]\\b",
+      "rate_pmt": "(?i)(?:rs\\.?|₹)?\\s*\\d+(?:\\.\\d+)?\\s*(?:/|per)\\s*(?:mt|ton|tonne|qtl|kg|trip|km)"
+    },
+    "negative": [
+      "passenger",
+      "per seat",
+      "ticket",
+      "PNR",
+      "fare per person",
+      "airway bill",
+      "bill of lading",
+      "container freight station"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.road_transport_gta.chargeable_ge_actual",
+      "check": "charged_weight ≥ actual_weight and ≥ min_charged_weight_per_LR",
+      "severity": "error"
+    },
+    {
+      "id": "rule.road_transport_gta.cft_weight",
+      "check": "If dimensions given: cft = Σ L×B×H/28316.8 (cm) ; charged_weight ≥ cft × cft_factor (±1 kg)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.road_transport_gta.freight_arith",
+      "check": "freight_amount = rate × quantity(basis) (± ₹1) and ≥ minimum_freight",
+      "severity": "error"
+    },
+    {
+      "id": "rule.road_transport_gta.detention_arith",
+      "check": "detention = max(0, days − free_days) × rate_per_day",
+      "severity": "error"
+    },
+    {
+      "id": "rule.road_transport_gta.fov_arith",
+      "check": "FOV = max(min_fov, declared_value × fov_pct/100)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.road_transport_gta.fsc_on_freight",
+      "check": "fuel surcharge = base_freight × fsc_pct/100 (not on docket/FOV/GST)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.road_transport_gta.diesel_esc",
+      "check": "escalation = base_freight × pct_per_₹1 × ΔD (or fuel_share × ΔD/D_base); sign matches ΔD",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.road_transport_gta.rcm_no_tax_on_bill",
+      "check": "If gst_payable_by ∈ {consignor, consignee} then GST amount on freight bill = 0 and RCM legend present",
+      "severity": "error"
+    },
+    {
+      "id": "rule.road_transport_gta.fcm_rate",
+      "check": "If gta_option = fcm_5 → tax 5%; fcm_18 → 18%; no 12% after 22 Sep 2025",
+      "severity": "error"
+    },
+    {
+      "id": "rule.road_transport_gta.igst_vs_cgst",
+      "check": "Registered recipient: POS = recipient state; IGST if supplier state ≠ POS else CGST+SGST",
+      "severity": "error"
+    },
+    {
+      "id": "rule.road_transport_gta.ewb_required",
+      "check": "If declared_value > ₹50,000 (inter-state) → ewaybill_no present (12 digits)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.road_transport_gta.ewb_validity",
+      "check": "EWB validity days ≥ ceil(distance_km/200) (ODC: /20)",
+      "severity": "info"
+    },
+    {
+      "id": "rule.road_transport_gta.vehicle_regex",
+      "check": "vehicle_no matches Indian registration or BH-series pattern",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.road_transport_gta.tds_base",
+      "check": "TDS computed on taxable value excluding GST; 0 if 194C(6) declaration on file",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.road_transport_gta.owner_balance",
+      "check": "balance_to_owner = lorry_hire − advances − munshiana − TDS − deductions (± ₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.road_transport_gta.no_fines_on_invoice",
+      "check": "Lines matching RTO fine / challan / mamool / entry money must not be in taxable value",
+      "severity": "error"
+    },
+    {
+      "id": "rule.road_transport_gta.lr_maps_invoice",
+      "check": "Every freight-bill line has an LR no.; no LR billed twice across freight bills",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.road_transport_gta.shortage_tolerance",
+      "check": "shortage deduction only on qty beyond tolerance; amount = excess_short × goods_rate",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Owner-driver kacha bilty – marble slabs Kishangarh → Ahmedabad (exempt, not a GTA)",
+      "scale": "scale.nano",
+      "state": "state.RJ",
+      "header": {
+        "document": "handwritten parchi (no consignment note)",
+        "vehicle_no": "RJ01GB4521",
+        "vehicle_type": "10_wheeler_16t",
+        "from_station": "Kishangarh",
+        "to_station": "Ahmedabad (Narol)",
+        "hirer": "marble trader (registered, GJ)",
+        "owner_pan_declaration_194C6": "yes – owns 1 truck",
+        "gst": "none – owner-driver without consignment note (exempt)"
+      },
+      "lines": [
+        {
+          "charge": "chg.road_transport_gta.freight_ftl_trip",
+          "desc": "Trip bhada Kishangarh–Ahmedabad, 16 MT slabs",
+          "amount": 28000
+        },
+        {
+          "charge": "chg.road_transport_gta.halting_detention",
+          "desc": "1 din rukai at unloading (free 24 h exceeded)",
+          "qty": 1,
+          "rate": 1500,
+          "amount": 1500
+        },
+        {
+          "charge": "chg.road_transport_gta.advance_to_driver",
+          "desc": "Cash advance at loading",
+          "amount": -10000
+        },
+        {
+          "charge": "chg.road_transport_gta.diesel_advance",
+          "desc": "Diesel parchi at pump (paid by trader)",
+          "amount": -8000
+        }
+      ],
+      "totals": {
+        "gross_hire": 29500,
+        "advances": 18000,
+        "tds": 0,
+        "balance_paid_on_delivery_upi": 11500
+      },
+      "notes": "Hamali ₹1,200 paid by trader directly to loaders (not on parchi). Driver diary showed toll ₹3,400 and 'entry 500' – toll included in trip bhada, 'entry' is informal (not billable). If the owner had issued a printed bilty he would be a GTA but still below ₹20 L threshold."
+    },
+    {
+      "title": "Fleet owner FTL bill – Surat → Bhiwandi textiles, GST 5% under RCM",
+      "scale": "scale.micro",
+      "state": "state.GJ",
+      "header": {
+        "freight_bill_no": "SRT/26-27/0412",
+        "date": "2026-11-18",
+        "lr_no": "SRT-8812",
+        "lr_payment_type": "tbb",
+        "vehicle_no": "GJ05BX7788",
+        "vehicle_type": "32ft_mxl_14_16t",
+        "consignor": "Surat weaving mill (GSTIN 24…)",
+        "consignee/billing_party": "Bhiwandi processor Pvt Ltd (GSTIN 27…)",
+        "gst_payable_by": "consignee",
+        "gta_option": "rcm_5",
+        "sac": "996791",
+        "ewaybill_no": "241234567890",
+        "distance_km": 290
+      },
+      "lines": [
+        {
+          "charge": "chg.road_transport_gta.freight_ftl_trip",
+          "desc": "Freight 32 ft MXL Surat–Bhiwandi (toll included)",
+          "qty": 1,
+          "rate": 38000,
+          "amount": 38000
+        },
+        {
+          "charge": "chg.road_transport_gta.halting_detention",
+          "desc": "Detention at Bhiwandi 2 days beyond 24 h free",
+          "qty": 2,
+          "rate": 2000,
+          "amount": 4000
+        }
+      ],
+      "totals": {
+        "taxable_value": 42000,
+        "gst_on_bill": 0,
+        "invoice_total": 42000,
+        "rcm_igst_payable_by_recipient_5pct": 2100,
+        "tds_194c_2pct_by_recipient": 840,
+        "net_paid_to_gta": 41160
+      },
+      "notes": "Legend: 'GST payable by recipient under reverse charge @5%'. Inter-state (GJ→MH) so recipient pays IGST ₹2,100 under RCM and claims ITC. Fleet > 10 trucks so 194C(6) not available; recipient is a company paying a firm → 2%."
+    },
+    {
+      "title": "PTL docket – Gurugram → Bengaluru, 12 cartons, GTA forward charge 18%",
+      "scale": "scale.large",
+      "state": "state.HR",
+      "header": {
+        "docket_no": "GGN5521890",
+        "date": "2026-12-02",
+        "lr_payment_type": "tbb",
+        "load_type": "PTL",
+        "consignor": "Gurugram electronics distributor (GSTIN 06…)",
+        "consignee": "Bengaluru dealer (GSTIN 29…)",
+        "billing_party": "Bengaluru dealer – consignee on TBB account",
+        "gta_option": "fcm_18",
+        "risk_type": "owners_risk",
+        "declared_value": 450000,
+        "ewaybill_no": "061234567890",
+        "destination_pin_status": "ODA"
+      },
+      "lines": [
+        {
+          "field": "fld.road_transport_gta.cft",
+          "desc": "12 × (60×40×40 cm) = 12 × 3.390 CFT",
+          "value": 40.68
+        },
+        {
+          "field": "fld.road_transport_gta.charged_weight",
+          "desc": "max(actual 380, 40.68 CFT × 8 kg = 325.4, min 30)",
+          "value": 380
+        },
+        {
+          "charge": "chg.road_transport_gta.freight_weight_based",
+          "desc": "380 kg × ₹14/kg",
+          "amount": 5320
+        },
+        {
+          "charge": "chg.road_transport_gta.docket_charge",
+          "amount": 100
+        },
+        {
+          "charge": "chg.road_transport_gta.fov_owners_risk",
+          "desc": "0.1% × ₹4,50,000 (min ₹100)",
+          "amount": 450
+        },
+        {
+          "charge": "chg.fuel_surcharge",
+          "desc": "15% of basic freight",
+          "amount": 798
+        },
+        {
+          "charge": "chg.road_transport_gta.oda_charge",
+          "desc": "380 kg × ₹3 (min ₹750)",
+          "amount": 1140
+        },
+        {
+          "charge": "chg.road_transport_gta.door_delivery",
+          "desc": "380 kg × ₹1.5 (min ₹300)",
+          "amount": 570
+        },
+        {
+          "charge": "chg.road_transport_gta.appointment_delivery",
+          "amount": 500
+        }
+      ],
+      "totals": {
+        "taxable_value": 8878,
+        "igst_18pct": 1598.04,
+        "round_off": -0.04,
+        "invoice_total": 10476
+      },
+      "notes": "GTA opted 18% with ITC (Annexure V on file). POS = location of the registered recipient (KA) ≠ supplier state (HR) → IGST. Payer deducts TDS 2% (₹177.56) only once aggregate payments in the year cross ₹1 L."
+    },
+    {
+      "title": "Lorry hire challan – Delhi (SGTN) broker to market truck, Delhi → Kolkata steel coils",
+      "scale": "scale.small",
+      "state": "state.DL",
+      "header": {
+        "lhc_no": "LHC/2026/7741",
+        "date": "2026-11-05",
+        "vehicle_no": "HR55AC1122",
+        "vehicle_type": "trailer_40ft_flatbed",
+        "owner": "single-truck owner (PAN ABCPK1234L, 194C(6) declaration – 1 vehicle)",
+        "party_freight_billed_by_gta": 102000,
+        "gst_on_lorry_hire": "exempt – hiring of goods carriage to a GTA"
+      },
+      "lines": [
+        {
+          "charge": "chg.road_transport_gta.lorry_hire",
+          "desc": "Hire Delhi–Kolkata, 25 MT",
+          "amount": 95000
+        },
+        {
+          "charge": "chg.road_transport_gta.advance_to_driver",
+          "desc": "Cash advance at loading",
+          "amount": -20000
+        },
+        {
+          "charge": "chg.road_transport_gta.diesel_advance",
+          "desc": "Fuel card",
+          "amount": -56000
+        },
+        {
+          "charge": "chg.road_transport_gta.munshiana",
+          "desc": "Munshiana",
+          "amount": -500
+        },
+        {
+          "charge": "chg.road_transport_gta.pod_late_penalty",
+          "desc": "POD received 3 days late × ₹200",
+          "amount": -600
+        }
+      ],
+      "totals": {
+        "hire": 95000,
+        "advances": 76000,
+        "deductions": 1100,
+        "tds": 0,
+        "balance_paid_neft": 17900,
+        "gta_margin_on_trip": 7000
+      },
+      "notes": "The GTA separately bills the Delhi consignor ₹1,02,000 under RCM; supplier and registered recipient both in Delhi → consignor self-assesses CGST 2.5% + SGST 2.5% = ₹5,100 and takes ITC."
+    },
+    {
+      "title": "Monthly contract freight bill with diesel escalation & shortage – Chennai cement, GTA forward 5%",
+      "scale": "scale.medium",
+      "state": "state.TN",
+      "header": {
+        "freight_bill_no": "MAA/FB/26-27/0098",
+        "period": "Nov 2026",
+        "contract_ref": "RC-2026-14",
+        "billing_party": "cement company depot (GSTIN 33…)",
+        "gta_option": "fcm_5",
+        "diesel_base_price": 90.0,
+        "diesel_current_price": 92.5,
+        "escalation_clause": "0.6% of freight per ₹1/litre change"
+      },
+      "lines": [
+        {
+          "charge": "chg.road_transport_gta.freight_weight_based",
+          "desc": "10 trips × 30 MT × ₹1,150/MT (LR-wise annexure)",
+          "qty_mt": 300,
+          "rate": 1150,
+          "amount": 345000
+        },
+        {
+          "charge": "chg.road_transport_gta.diesel_escalation",
+          "desc": "₹2.50 × 0.6% = 1.5% of ₹3,45,000",
+          "amount": 5175
+        }
+      ],
+      "totals": {
+        "taxable_value": 350175,
+        "cgst_2_5": 8754.38,
+        "sgst_2_5": 8754.38,
+        "round_off": 0.24,
+        "invoice_total": 367684,
+        "tds_194c_2pct": 7004,
+        "shortage_debit_note": 1800,
+        "net_payable": 358880
+      },
+      "notes": "Shortage: 0.9 MT short vs tolerance 0.2% of 300 MT = 0.6 MT → 0.3 MT × ₹6,000/MT = ₹1,800 via debit note (no GST). TDS on value excluding GST (₹3,50,175 × 2% = ₹7,003.50 → ₹7,004)."
+    }
+  ],
+  "edge_cases": [
+    "Owner-driver who issues no consignment note is outside GTA – exempt; but if he prints 'bilty' or LR he becomes a GTA (registration threshold ₹20 L still applies).",
+    "GTA under RCM supplying to an unregistered individual/HUF (e.g. household goods) – exempt; to an unregistered proprietor shop that is not a factory/body corporate/partnership – exempt (verify current entry).",
+    "Same LR has consignor (registered) and consignee (unregistered): the person who pays freight is the RCM payer; for to-pay LRs to unregistered consignee, check whether consignor is liable (as 'person paying freight' rules) – verify.",
+    "Transport of exempt goods (agri produce, milk, salt, food grains incl. flour/pulses/rice, organic manure, newspapers, relief material, defence equipment) by GTA is exempt; also consignments where freight in one carriage ≤ ₹1,500 or for a single consignee ≤ ₹750 (verify).",
+    "GTA opted 18% forward charge but bills a customer who expects RCM – customer must not self-assess RCM again; check bill legend.",
+    "Freight shown inside a supplier's goods invoice ('freight extra @ ₹2/kg') is composite with goods and taxed at goods rate, not 5%.",
+    "Diesel escalation computed on base freight only, not on detention/hamali; de-escalation months produce credit notes.",
+    "Toll recovered separately at actuals on a 5% RCM freight bill: usually still part of GTA value (recipient pays RCM on it too) unless pure-agent conditions met.",
+    "Market-vehicle owner's PAN declaration under 194C(6) must be held by the payer; without it TDS 1%/2% applies; under the 2025 Act check the equivalent condition wording.",
+    "Cash payments to truck owners above the 40A(3) limit (₹35,000 per day for plying/hiring goods carriages under the 1961 Act) are disallowed – verify 2025-Act equivalent.",
+    "Shortage within tolerance (e.g. 0.25% cement, 0.5% grains) is not deductible; beyond tolerance at invoice rate – disputes over 'loaded weight vs received weight'.",
+    "E-way bill expired in transit due to breakdown: transporter must extend within 8 hours of expiry; detention due to tax detention (sec 129) is a dispute – usually not billable to consignee unless contract says.",
+    "Driver's trip sheet lines like 'entry', 'mamool', 'RTO 500' must be excluded from freight value and from expense claims shown on invoices.",
+    "PTL docket shows 'Chg Wt 380' while actual 220 kg because of CFT conversion – valid; flag if chargeable < actual.",
+    "Interstate GTA with registrations in multiple states issues freight bill from booking state; POS for registered recipient = recipient's location (sec 12(8)) – IGST vs CGST/SGST mismatches common."
+  ],
+  "related_verticals": [
+    "vert.courier_express_parcel",
+    "vert.rail_freight_multimodal",
+    "vert.warehousing_cold_storage_3pl",
+    "vert.packers_movers",
+    "vert.ocean_shipping_freight_forwarding",
+    "vert.air_freight_cargo",
+    "vert.import_export_trade",
+    "vert.cement_building_materials",
+    "vert.steel_metals_scrap",
+    "vert.agri_mandi_apmc",
+    "vert.fmcg_distribution",
+    "vert.petroleum_fuel_gas",
+    "vert.equipment_rental_hire",
+    "vert.mining_coal_minerals"
+  ],
+  "sources_to_verify": [
+    "CBIC Notification 11/2017-CTR (rates) as amended incl. GST 2.0 rate notifications of Sep 2025 – GTA 5%/18% options",
+    "CBIC Notification 12/2017-CTR – exemptions for road transport other than GTA/courier, GTA exemptions (agri produce, milk, salt, food grain, ₹1,500/₹750 thresholds, unregistered recipients), hiring of vehicle to GTA",
+    "CBIC Notification 13/2017-CTR – RCM on GTA and list of notified recipients",
+    "Annexure V / Annexure VI GTA option declarations – current filing window on GST portal",
+    "Rule 138 CGST Rules – e-way bill, Part B, validity, ODC 20 km/day; state intra-state thresholds",
+    "E-invoice exclusion list for GTA (CBIC notification on e-invoicing exemptions)",
+    "Income-tax Act 2025 section 393 table – contractor payments and the ≤10 goods carriages exemption; section 40A(3)-equivalent cash limit",
+    "CBDT Circular 23/2017 – TDS on amount excluding GST",
+    "Carriage by Road Act 2007 and Carriage by Road Rules 2011 – common carrier registration, consignment note, liability limits",
+    "Maharashtra Mathadi, Hamal and Other Manual Workers Act 1969 – board levy rates",
+    "Delhi ECC rates for commercial vehicles (Supreme Court orders / EPCA / CAQM)",
+    "CBIC circular on liquidated damages / compensation (2024) for shortage and late-delivery deductions"
+  ]
+}

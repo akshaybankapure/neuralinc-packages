@@ -1,0 +1,5216 @@
+{
+  "id": "vert.agri_inputs",
+  "name": "Agri inputs: fertilisers, seeds, pesticides, farm machinery, irrigation, feed",
+  "sector": "trading",
+  "summary": "Billing of farm inputs from village krishi seva kendras to listed fertiliser, agrochemical, seed and tractor companies: MRP-capped subsidised fertilisers sold via Aadhaar PoS, nil-rated seeds, 18% chemical pesticides, 5% tractors/implements/drip, exempt cattle feed, licences on every bill, seasonal udhaar with interest settled at harvest (often by barter of produce), and govt-subsidised machinery/MI invoices.",
+  "subsegments": [
+    {
+      "id": "vert.agri_inputs.fertiliser_retail",
+      "name": "Fertiliser retail (urea, DAP, MOP, NPK, SSP)",
+      "notes": "Subsidised, MRP-controlled, PoS-based.",
+      "billing_specifics": [
+        "MRP-inclusive pricing; back-calc 5% GST",
+        "PoS/iFMS txn no. + masked Aadhaar",
+        "45 kg urea / 50 kg P&K bags",
+        "Per-bag subsidy shown on PoS slip, not charged",
+        "FCO cash/credit memo with licence no."
+      ]
+    },
+    {
+      "id": "vert.agri_inputs.fertiliser_wholesale",
+      "name": "Fertiliser wholesale / company → dealer",
+      "notes": "Rake-based supply.",
+      "billing_specifics": [
+        "Company price below MRP; dealer margin",
+        "Freight subsidy; rake handling per bag",
+        "Scheme credit notes",
+        "E-invoice, e-way bill"
+      ]
+    },
+    {
+      "id": "vert.agri_inputs.seeds",
+      "name": "Seeds (hybrid, certified, TL, vegetable)",
+      "notes": "Nil-rated.",
+      "billing_specifics": [
+        "Per packet MRP (Bt cotton 475 g capped)",
+        "Lot no., germination %, purity %, validity",
+        "Bill of supply when only seeds",
+        "Advance booking for hybrids"
+      ]
+    },
+    {
+      "id": "vert.agri_inputs.agrochemicals",
+      "name": "Pesticides / agrochemicals",
+      "notes": "18% chemical; bio 5%.",
+      "billing_specifics": [
+        "Per ml/L/g packs, MRP",
+        "CIR no., batch, expiry",
+        "Insecticide licence no.",
+        "Spray-schedule combo packs"
+      ]
+    },
+    {
+      "id": "vert.agri_inputs.bio_micronutrients",
+      "name": "Bio-fertilisers, bio-pesticides, micronutrients, organic manure",
+      "notes": "Mostly 5%.",
+      "billing_specifics": [
+        "FCO coverage determines rate",
+        "Loose vermicompost by tonne/trolley"
+      ]
+    },
+    {
+      "id": "vert.agri_inputs.tractors_machinery",
+      "name": "Tractors, implements, harvesters, pumps",
+      "notes": "5% (accessories may be 18%).",
+      "billing_specifics": [
+        "Form 21, chassis/engine nos.",
+        "RTO + insurance as reimbursements",
+        "Exchange + finance",
+        "Subsidy on implements (SMAM) via DBT"
+      ]
+    },
+    {
+      "id": "vert.agri_inputs.micro_irrigation",
+      "name": "Drip & sprinkler irrigation",
+      "notes": "PMKSY subsidy.",
+      "billing_specifics": [
+        "BoQ per ha by spacing",
+        "Subsidy on lower of cost norm/actual",
+        "Farmer share + govt share",
+        "BIS marks, scheme application id"
+      ]
+    },
+    {
+      "id": "vert.agri_inputs.animal_feed_vet",
+      "name": "Cattle/poultry/aqua feed & veterinary medicines",
+      "notes": "Feed exempt; vet medicine 5%.",
+      "billing_specifics": [
+        "Per bag (50/70 kg)",
+        "Dairy coop feed deducted from milk bill",
+        "Mineral mixture classification"
+      ]
+    },
+    {
+      "id": "vert.agri_inputs.krishi_seva_kendra",
+      "name": "Village krishi seva kendra (one-stop agro shop)",
+      "notes": "Udhaar till harvest.",
+      "billing_specifics": [
+        "Kacha parchi + bahi",
+        "Byaj 1.5–3% p.m.",
+        "Produce barter settlement",
+        "Composition or unregistered"
+      ]
+    },
+    {
+      "id": "vert.agri_inputs.custom_hiring_services",
+      "name": "Custom hiring, soil testing, drone spraying",
+      "notes": "Mostly exempt (SAC 9986).",
+      "billing_specifics": [
+        "Per hour / per acre",
+        "Bill of supply"
+      ]
+    },
+    {
+      "id": "vert.agri_inputs.fpo_pacs",
+      "name": "FPO / PACS input supply",
+      "notes": "Member-based.",
+      "billing_specifics": [
+        "KCC in-kind debit",
+        "Share deduction",
+        "Patronage rebate"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.manufacturer",
+    "role.importer",
+    "role.distributor",
+    "role.wholesaler",
+    "role.dealer",
+    "role.sub_dealer",
+    "role.retailer",
+    "role.cooperative_society",
+    "role.farmer_producer",
+    "role.rental_provider",
+    "role.contractor",
+    "role.govt_supplier"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.dealer_network",
+    "chan.b2b_credit",
+    "chan.general_trade",
+    "chan.b2g_tender",
+    "chan.van_sales",
+    "chan.marketplace",
+    "chan.institutional"
+  ],
+  "hsn_sac": [
+    {
+      "code": "3102",
+      "description": "Mineral/chemical fertilisers, nitrogenous (urea, ammonium sulphate, nano urea)",
+      "gst_rate_pct": 5,
+      "notes": "Urea MRP statutory; neem-coated mandatory",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3103",
+      "description": "Phosphatic fertilisers (SSP)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3104",
+      "description": "Potassic fertilisers (MOP, SOP)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3105",
+      "description": "Complex/mixed fertilisers (DAP, NPK, NP, water soluble)",
+      "gst_rate_pct": 5,
+      "notes": "Fertiliser grade water-soluble fertilisers 5% — verify specialty",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3101",
+      "description": "Animal/vegetable fertilisers, organic manure, bio-fertilisers",
+      "gst_rate_pct": 5,
+      "notes": "Unbranded organic manure not in unit container: exempt — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "1209",
+      "description": "Seeds, fruit and spores for sowing",
+      "gst_rate_pct": 0,
+      "notes": "Also cereal/oilseed seed of chapters 10/12 for sowing",
+      "confidence": "statutory"
+    },
+    {
+      "code": "3808",
+      "description": "Insecticides, fungicides, herbicides, PGRs (chemical)",
+      "gst_rate_pct": 18,
+      "notes": "Specified bio-pesticides 5% — verify list",
+      "confidence": "verify"
+    },
+    {
+      "code": "2833",
+      "description": "Zinc sulphate and other micronutrient salts (FCO grade)",
+      "gst_rate_pct": 5,
+      "notes": "Only when covered under FCO; otherwise 18%",
+      "confidence": "verify"
+    },
+    {
+      "code": "8701",
+      "description": "Agricultural tractors (excl. road tractors for semi-trailers > 1800 cc)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8432",
+      "description": "Soil preparation/cultivation machinery (rotavator, plough, seed drill)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8433",
+      "description": "Harvesting/threshing machinery, combine harvesters",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8424",
+      "description": "Sprinklers, drip irrigation systems incl. laterals; agricultural sprayers",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8413",
+      "description": "Agricultural water pumps (centrifugal, submersible, hand pumps)",
+      "gst_rate_pct": 5,
+      "notes": "Power-driven water pumps cut to 5% in GST 2.0 — verify scope",
+      "confidence": "verify"
+    },
+    {
+      "code": "8201",
+      "description": "Manually operated / animal-driven agricultural hand tools (spade, sickle)",
+      "gst_rate_pct": 0,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8716 20",
+      "description": "Self-loading/unloading trailers for agricultural purposes",
+      "gst_rate_pct": 5,
+      "notes": "Other trailers 18%",
+      "confidence": "verify"
+    },
+    {
+      "code": "3917",
+      "description": "PVC/HDPE pipes and fittings",
+      "gst_rate_pct": 18,
+      "notes": "When outside MI system",
+      "confidence": "verify"
+    },
+    {
+      "code": "2309",
+      "description": "Cattle, poultry, aquatic feed; supplements",
+      "gst_rate_pct": 0,
+      "notes": "Pet food & non-feed premix taxable — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "2306",
+      "description": "De-oiled cakes (other than rice bran) for feed",
+      "gst_rate_pct": 0,
+      "notes": "Rice bran DOC 5% — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "3004",
+      "description": "Veterinary medicaments",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "9986",
+      "description": "Support services to agriculture (machinery hire, soil testing, spraying)",
+      "gst_rate_pct": 0,
+      "notes": "Exempt for agricultural operations",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9971",
+      "description": "Finance processing fees",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    }
+  ],
+  "billing_models": [
+    "bm.mrp_based",
+    "bm.per_piece",
+    "bm.weight_based",
+    "bm.volume_based",
+    "bm.running_account",
+    "bm.barter_exchange",
+    "bm.emi_instalment",
+    "bm.area_based",
+    "bm.time_based",
+    "bm.package"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.agri_inputs.fertiliser_licence_no",
+      "name": "Fertiliser dealer registration / authorisation no.",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "fert lic no",
+          "FCO reg no",
+          "authorisation letter no",
+          "Form A1 reg"
+        ],
+        "hi_latn": [
+          "khad license",
+          "urvarak panjiyan"
+        ],
+        "mr_latn": [
+          "khat parwana"
+        ]
+      },
+      "validation": "Mandatory on every fertiliser cash/credit memo under Fertiliser (Control) Order 1985 (verify form name)",
+      "examples": [
+        "DAO/FERT/2023/LDH/0412"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.insecticide_licence_no",
+      "name": "Insecticide selling licence no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "insecticide lic",
+          "pesticide licence",
+          "IL no"
+        ]
+      },
+      "validation": "Required when pesticide lines present (Insecticides Act 1968 / Rules 1971)",
+      "examples": [
+        "INS/AMR/2022/118"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.seed_licence_no",
+      "name": "Seed dealer licence no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "seed lic no",
+          "beej licence"
+        ]
+      },
+      "validation": "Required when seed lines present (Seed (Control) Order 1983)",
+      "examples": [
+        "SD/NGP/2021/0567"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.pos_receipt_no",
+      "name": "Fertiliser PoS / iFMS transaction no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PoS txn id",
+          "iFMS ref",
+          "DBT receipt",
+          "sale txn no"
+        ],
+        "hi_latn": [
+          "machine parchi"
+        ]
+      },
+      "validation": "Subsidised fertiliser retail sale must be through Aadhaar-authenticated PoS device; one txn per farmer per sale",
+      "examples": [
+        "2612160457783"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.farmer_name",
+      "name": "Farmer / buyer name",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "kisan name",
+          "buyer"
+        ],
+        "hi": [
+          "किसान का नाम"
+        ],
+        "hi_latn": [
+          "kisan ka naam"
+        ],
+        "mr_latn": [
+          "shetkari nav"
+        ],
+        "ta_latn": [
+          "vivasayi peyar"
+        ],
+        "te_latn": [
+          "raithu peru"
+        ],
+        "kn_latn": [
+          "raitha hesaru"
+        ],
+        "pa_latn": [
+          "kisan da naam"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.farmer_aadhaar_masked",
+      "name": "Farmer Aadhaar (masked) / KCC / soil health card ref",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "aadhaar",
+          "UID",
+          "XXXX-XXXX-1234"
+        ]
+      },
+      "validation": "Only last 4 digits printed; full number never stored on invoice",
+      "examples": [
+        "XXXX-XXXX-4417"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.village",
+      "name": "Village / taluka",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "village",
+          "gaon",
+          "tehsil"
+        ],
+        "hi_latn": [
+          "gram",
+          "gaon"
+        ],
+        "mr_latn": [
+          "gav"
+        ],
+        "te_latn": [
+          "gramam"
+        ],
+        "ta_latn": [
+          "kiramam"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.farmer_mobile",
+      "name": "Farmer mobile no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mob",
+          "phone"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.crop_season",
+      "name": "Crop season",
+      "type": "enum",
+      "enum": [
+        "kharif",
+        "rabi",
+        "zaid/summer",
+        "perennial"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "season",
+          "kharif",
+          "rabi",
+          "zaid"
+        ],
+        "hi_latn": [
+          "fasal",
+          "mausam"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.crop",
+      "name": "Crop for which inputs bought",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "crop",
+          "fasal",
+          "pik"
+        ]
+      },
+      "examples": [
+        "cotton",
+        "paddy",
+        "wheat",
+        "soybean"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.land_area",
+      "name": "Land holding / area to be covered",
+      "type": "quantity",
+      "unit": "unit.acre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "acre",
+          "bigha",
+          "ha",
+          "area"
+        ]
+      },
+      "validation": "Used to sanity-check fertiliser quantity per acre (e.g. urea > 10 bags/acre is a diversion red flag)"
+    },
+    {
+      "id": "fld.agri_inputs.credit_due_date",
+      "name": "Udhaar due date (harvest settlement)",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "due date",
+          "payable after harvest"
+        ],
+        "hi_latn": [
+          "fasal par",
+          "udhaar tak",
+          "diwali tak",
+          "holi tak"
+        ],
+        "mr_latn": [
+          "hangamashevati"
+        ],
+        "gu_latn": [
+          "paak aave tyare"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.interest_rate_pm",
+      "name": "Interest rate on udhaar (per month)",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "interest",
+          "int @ p.m."
+        ],
+        "hi_latn": [
+          "byaj",
+          "sood",
+          "rupaya saikda"
+        ],
+        "pa_latn": [
+          "viaj"
+        ],
+        "mr_latn": [
+          "vyaj"
+        ],
+        "gu_latn": [
+          "vyaj"
+        ],
+        "te_latn": [
+          "vaddi"
+        ],
+        "ta_latn": [
+          "vatti"
+        ],
+        "kn_latn": [
+          "baddi"
+        ]
+      },
+      "validation": "Typically 1–3% p.m. (12–36% p.a.); rural 'rupaya saikda' = ₹1 per ₹100 per month = 1% p.m.",
+      "examples": [
+        "2"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.pacs_member_no",
+      "name": "PACS / cooperative member no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "member no",
+          "sabhasad kramank",
+          "share no"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.kcc_no",
+      "name": "Kisan Credit Card ref",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "KCC",
+          "kisan card"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.scheme_application_id",
+      "name": "Subsidy scheme application / work order id",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PMKSY id",
+          "MahaDBT appl no",
+          "GGRC reg no",
+          "work order"
+        ]
+      },
+      "validation": "Micro-irrigation and machinery subsidy invoices carry scheme id"
+    },
+    {
+      "id": "fld.agri_inputs.farmer_category",
+      "name": "Farmer category for subsidy",
+      "type": "enum",
+      "enum": [
+        "small_marginal",
+        "other",
+        "sc_st",
+        "women"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "SMF",
+          "small/marginal",
+          "SC/ST",
+          "general",
+          "women"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.vehicle_chassis_no",
+      "name": "Tractor chassis no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "chassis",
+          "frame no",
+          "VIN"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.vehicle_engine_no",
+      "name": "Tractor engine no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "engine no",
+          "eng no"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.financier",
+      "name": "Hypothecation / financier",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HP with",
+          "hypothecated to",
+          "financed by"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.principal_certificate_ref",
+      "name": "Source / principal certificate ref (O-form for fertilisers)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "O form",
+          "principal certificate",
+          "source of supply"
+        ]
+      },
+      "validation": "Dealer must hold valid source certificate for each company whose product is sold (verify form designation per state)"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.agri_inputs.product_name",
+      "name": "Product name",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "item",
+          "product",
+          "particulars"
+        ],
+        "hi_latn": [
+          "maal",
+          "vivran"
+        ]
+      },
+      "examples": [
+        "DAP 18-46-0",
+        "Urea (neem coated)",
+        "Chlorantraniliprole 18.5% SC"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.company_brand",
+      "name": "Manufacturer / brand",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "company",
+          "make",
+          "brand"
+        ]
+      },
+      "examples": [
+        "IFFCO",
+        "Chambal",
+        "Coromandel",
+        "UPL",
+        "Mahyco"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.category",
+      "name": "Input category",
+      "type": "enum",
+      "enum": [
+        "fertiliser",
+        "seed",
+        "pesticide_chemical",
+        "bio_pesticide",
+        "bio_fertiliser",
+        "micronutrient",
+        "organic_manure",
+        "tractor",
+        "farm_machinery",
+        "implement",
+        "micro_irrigation",
+        "pipes_fittings",
+        "cattle_feed",
+        "feed_supplement",
+        "vet_medicine",
+        "hand_tool",
+        "service"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "fertiliser",
+          "seed",
+          "pesticide",
+          "bio",
+          "micronutrient",
+          "machinery",
+          "irrigation",
+          "feed",
+          "vet"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.fertiliser_grade",
+      "name": "Fertiliser grade (N-P-K-S)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "grade",
+          "NPK",
+          "10:26:26",
+          "20:20:0:13"
+        ]
+      },
+      "validation": "Regex (?:\\d{1,2}[-:]){2,3}\\d{1,2}",
+      "examples": [
+        "18-46-0",
+        "10:26:26",
+        "20:20:0:13",
+        "0-0-60"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.nutrient_content",
+      "name": "Nutrient % (N/P2O5/K2O/S/Zn)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "N%",
+          "P2O5",
+          "K2O",
+          "Zn 21%"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.bag_size",
+      "name": "Bag / pack size",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bag size",
+          "pack",
+          "45 kg",
+          "50 kg"
+        ],
+        "hi_latn": [
+          "bori",
+          "katta",
+          "theli"
+        ],
+        "mr_latn": [
+          "goni",
+          "pishvi"
+        ],
+        "te_latn": [
+          "basta"
+        ],
+        "ta_latn": [
+          "mootai"
+        ],
+        "kn_latn": [
+          "chila"
+        ],
+        "bn_latn": [
+          "bosta"
+        ]
+      },
+      "validation": "Urea 45 kg; DAP/MOP/NPK/SSP 50 kg (also 25 kg / 10 kg / 1 kg); nano urea/nano DAP 500 ml bottle",
+      "examples": [
+        "45",
+        "50",
+        "0.5"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.no_of_bags",
+      "name": "No. of bags / packs",
+      "type": "quantity",
+      "unit": "unit.bag",
+      "required": true,
+      "aliases": {
+        "en": [
+          "bags",
+          "nos",
+          "qty",
+          "bori"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.quantity_total",
+      "name": "Total quantity (kg / L / ml)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "qty",
+          "kg",
+          "ltr",
+          "ml"
+        ]
+      },
+      "validation": "= no_of_bags × bag_size"
+    },
+    {
+      "id": "fld.agri_inputs.uqc",
+      "name": "Unit (UQC)",
+      "type": "enum",
+      "enum": [
+        "BAG",
+        "KGS",
+        "LTR",
+        "MLT",
+        "NOS",
+        "PAC",
+        "BTL",
+        "SET"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "BAG",
+          "KGS",
+          "LTR",
+          "MLT",
+          "NOS",
+          "PAC",
+          "BTL"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.mrp_per_unit",
+      "name": "MRP per bag / pack",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "MRP",
+          "max retail price"
+        ],
+        "hi_latn": [
+          "chhapi kimat",
+          "printed rate"
+        ]
+      },
+      "validation": "Fertiliser: sale price must not exceed MRP printed on bag; urea MRP statutory (verify current)"
+    },
+    {
+      "id": "fld.agri_inputs.rate",
+      "name": "Selling rate per unit",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "bhav",
+          "dar"
+        ]
+      },
+      "validation": "rate ≤ mrp_per_unit for MRP goods"
+    },
+    {
+      "id": "fld.agri_inputs.subsidy_per_unit",
+      "name": "Govt subsidy per bag (informational, PoS slip)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "subsidy",
+          "GoI subsidy",
+          "anudan",
+          "sahayata"
+        ]
+      },
+      "validation": "Never added to taxable value or to amount payable"
+    },
+    {
+      "id": "fld.agri_inputs.batch_no",
+      "name": "Batch / lot no.",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "batch",
+          "lot",
+          "B.No"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.mfg_date",
+      "name": "Manufacturing date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "mfd",
+          "DOM",
+          "mfg"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.expiry_date",
+      "name": "Expiry / validity date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "exp",
+          "use before",
+          "valid upto"
+        ]
+      },
+      "validation": "Pesticide & seed lines: expiry_date ≥ invoice date (sale of expired stock prohibited)"
+    },
+    {
+      "id": "fld.agri_inputs.seed_variety",
+      "name": "Seed variety / hybrid name",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "variety",
+          "hybrid",
+          "kism",
+          "jaat",
+          "vaan"
+        ]
+      },
+      "examples": [
+        "HD-3086",
+        "Pusa Basmati 1509",
+        "Rasi 659 BG-II",
+        "JS 20-34"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.seed_class",
+      "name": "Seed class",
+      "type": "enum",
+      "enum": [
+        "breeder",
+        "foundation",
+        "certified",
+        "truthfully_labelled"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "certified",
+          "TL",
+          "foundation",
+          "breeder"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.germination_pct",
+      "name": "Germination %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "germination",
+          "ankuran"
+        ]
+      },
+      "validation": "≥ IMSCS minimum for crop (e.g. cotton 65%, wheat 85% — verify)"
+    },
+    {
+      "id": "fld.agri_inputs.physical_purity_pct",
+      "name": "Physical purity %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "purity",
+          "shuddhta"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.packet_weight_g",
+      "name": "Seed packet weight",
+      "type": "quantity",
+      "unit": "unit.gram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "450 g",
+          "475 g",
+          "1 kg",
+          "4 kg"
+        ]
+      },
+      "examples": [
+        "475",
+        "4000",
+        "40000"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.cib_registration_no",
+      "name": "CIB&RC registration no. (pesticide)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CIR no",
+          "reg no",
+          "CIB reg"
+        ]
+      },
+      "examples": [
+        "CIR-123456/2019-Chlorantraniliprole(SC)(4012)-1"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.active_ingredient",
+      "name": "Active ingredient & %",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "a.i.",
+          "technical",
+          "18.5% SC",
+          "71% WP"
+        ]
+      },
+      "examples": [
+        "Imidacloprid 17.8% SL",
+        "Mancozeb 75% WP"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.formulation_type",
+      "name": "Formulation",
+      "type": "enum",
+      "enum": [
+        "EC",
+        "WP",
+        "SC",
+        "SL",
+        "WG",
+        "WDG",
+        "GR",
+        "DS",
+        "CS",
+        "OD",
+        "FS",
+        "liquid",
+        "powder"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "EC",
+          "WP",
+          "SC",
+          "SL",
+          "WG",
+          "GR",
+          "DS",
+          "CS"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.toxicity_label",
+      "name": "Toxicity triangle colour",
+      "type": "enum",
+      "enum": [
+        "red_extremely_toxic",
+        "yellow_highly_toxic",
+        "blue_moderately_toxic",
+        "green_slightly_toxic"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "red",
+          "yellow",
+          "blue",
+          "green",
+          "lal tikon"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.pack_size_ml",
+      "name": "Pesticide pack size",
+      "type": "quantity",
+      "unit": "unit.millilitre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "100 ml",
+          "250 ml",
+          "500 ml",
+          "1 L"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.hsn",
+      "name": "HSN",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "HSN code"
+        ]
+      },
+      "validation": "4 digits if AATO ≤ ₹5 cr else 6",
+      "examples": [
+        "3105",
+        "3102",
+        "1209",
+        "3808",
+        "8701",
+        "8424",
+        "2309"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.gst_rate",
+      "name": "GST rate %",
+      "type": "percent",
+      "enum": [
+        "0",
+        "5",
+        "18"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %",
+          "tax rate"
+        ]
+      },
+      "validation": "Fertiliser 5, seeds 0, chemical pesticide 18, bio-pesticide 5 (verify list), tractor 5, cattle feed 0"
+    },
+    {
+      "id": "fld.agri_inputs.taxable_value",
+      "name": "Taxable value",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "taxable amt",
+          "assessable value",
+          "net amt"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.tractor_model_hp",
+      "name": "Tractor model / HP",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "model",
+          "HP",
+          "PTO HP"
+        ]
+      },
+      "examples": [
+        "Mahindra 575 DI XP Plus 47 HP",
+        "Swaraj 744 FE"
+      ]
+    },
+    {
+      "id": "fld.agri_inputs.engine_chassis",
+      "name": "Engine & chassis nos. (line level for machines)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "engine no",
+          "chassis no",
+          "serial no"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.dripper_spec",
+      "name": "Dripper / lateral spec",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "16 mm lateral",
+          "4 lph",
+          "inline",
+          "online dripper",
+          "spacing 1.2 x 0.6 m"
+        ]
+      }
+    },
+    {
+      "id": "fld.agri_inputs.area_covered_ha",
+      "name": "Area covered by MI system",
+      "type": "quantity",
+      "unit": "unit.hectare",
+      "required": false,
+      "aliases": {
+        "en": [
+          "area ha",
+          "hectare",
+          "acre"
+        ]
+      },
+      "validation": "Subsidy cost norm applied per ha by spacing"
+    },
+    {
+      "id": "fld.agri_inputs.bis_isi_mark",
+      "name": "BIS / ISI mark on MI components",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IS 13487",
+          "IS 12786",
+          "ISI"
+        ]
+      },
+      "validation": "MI subsidy requires BIS-marked laterals/drippers (verify standards)"
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.agri_inputs.product_value",
+      "name": "Input product value",
+      "kind": "base_value",
+      "description": "Value of fertiliser/seed/pesticide/machine at selling rate (≤ MRP).",
+      "aliases": {
+        "en": [
+          "amount",
+          "value",
+          "rate x qty"
+        ],
+        "hi": [
+          "रकम"
+        ],
+        "hi_latn": [
+          "rakam",
+          "kimat",
+          "maal ki keemat"
+        ],
+        "mr_latn": [
+          "rakkam",
+          "kimmat"
+        ],
+        "gu_latn": [
+          "rakam",
+          "kimat"
+        ],
+        "pa_latn": [
+          "raqam",
+          "mull"
+        ],
+        "ta_latn": [
+          "thogai",
+          "vilai"
+        ],
+        "te_latn": [
+          "motham",
+          "dhara"
+        ],
+        "kn_latn": [
+          "motta",
+          "bele"
+        ],
+        "bn_latn": [
+          "dam",
+          "mulyo"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "amount",
+          "rate",
+          "qty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece",
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "no_of_bags * rate  |  qty_ml/1000 * rate_per_L",
+        "basis": "fld.agri_inputs.no_of_bags",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.dealer",
+          "role.retailer",
+          "role.sub_dealer",
+          "role.cooperative_society",
+          "role.distributor",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.mrp_back_calculation",
+      "name": "MRP-inclusive back calculation",
+      "kind": "adjustment",
+      "description": "Fertiliser/pesticide sold at MRP inclusive of GST; taxable value = MRP/(1+rate). Dealer bills often show only MRP × bags.",
+      "aliases": {
+        "en": [
+          "incl. GST",
+          "MRP inclusive",
+          "tax included"
+        ],
+        "hi_latn": [
+          "GST sahit",
+          "sab milake"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "inclusive of gst",
+          "incl. tax",
+          "mrp inclusive"
+        ],
+        "regex": [
+          "(?i)incl(usive)?\\.?\\s*(of\\s*)?(gst|tax)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "taxable = mrp_total / (1 + gst_rate/100); gst = mrp_total - taxable",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Value u/s 15 is the price actually paid; subsidy paid by GoI to manufacturer is excluded from value (sec 15(2)(e) excludes Central/State Govt subsidies).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "only total printed",
+        "split in footer"
+      ]
+    },
+    {
+      "id": "chg.agri_inputs.govt_subsidy_info",
+      "name": "Govt fertiliser subsidy (NBS / urea) shown on PoS slip",
+      "kind": "informational",
+      "description": "Per-bag subsidy borne by Government of India shown on iFMS/PoS receipt so farmer knows real cost. Not collected, not taxable.",
+      "aliases": {
+        "en": [
+          "subsidy",
+          "GoI subsidy",
+          "subsidy borne by govt",
+          "NBS subsidy"
+        ],
+        "hi": [
+          "सब्सिडी",
+          "अनुदान"
+        ],
+        "hi_latn": [
+          "subsidy",
+          "anudan",
+          "sarkari chhoot"
+        ],
+        "mr_latn": [
+          "anudan"
+        ],
+        "gu_latn": [
+          "sahay"
+        ],
+        "te_latn": [
+          "rayiti"
+        ],
+        "ta_latn": [
+          "maniyam"
+        ],
+        "kn_latn": [
+          "sahayadhana"
+        ],
+        "bn_latn": [
+          "bhortuki"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "subsidy",
+          "borne by government",
+          "nbs"
+        ],
+        "co_occurs_with": [
+          "fld.agri_inputs.pos_receipt_no"
+        ],
+        "negative_keywords": [
+          "subsidy claim from farmer"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "no_of_bags * subsidy_per_bag (from iFMS master)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Excluded from value u/s 15(2)(e). Amounts change each season under NBS — never hard-code.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "PoS slip footer"
+      ]
+    },
+    {
+      "id": "chg.agri_inputs.dealer_margin",
+      "name": "Dealer / retailer margin",
+      "kind": "informational",
+      "description": "Margin between company invoice price and MRP; urea margin fixed by GoI per tonne (wholesaler + retailer), P&K margin set by company.",
+      "aliases": {
+        "en": [
+          "dealer margin",
+          "retailer margin",
+          "commission margin"
+        ],
+        "hi_latn": [
+          "dealer margin",
+          "bachat",
+          "kamishan"
+        ],
+        "pa_latn": [
+          "margin"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dealer margin",
+          "retailer margin"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_unit",
+          "calc.percent_of_base"
+        ],
+        "formula": "mrp_taxable - company_price_taxable (per bag)",
+        "typical_range": {
+          "INR_per_MT_urea": [
+            300,
+            400
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not separately invoiced; urea dealer margin per tonne fixed by Department of Fertilizers (verify current figure).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.dealer",
+          "role.wholesaler",
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.neem_coating_info",
+      "name": "Neem coating component of urea MRP",
+      "kind": "informational",
+      "description": "Urea MRP includes neem-coating charge; some bills split base urea MRP and neem-coating amount.",
+      "aliases": {
+        "en": [
+          "neem coating",
+          "NCU",
+          "neem coated urea"
+        ],
+        "hi_latn": [
+          "neem lepit urea"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "neem coat",
+          "ncu"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "no_of_bags * neem_coating_per_bag",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of urea price; 5% GST along with urea.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "merged into MRP"
+      ]
+    },
+    {
+      "id": "chg.agri_inputs.rake_point_freight",
+      "name": "Freight from rake point / railhead to dealer godown",
+      "kind": "charge",
+      "description": "Secondary freight from railway rake point to wholesaler/retailer godown; for subsidised fertiliser usually borne by company (freight subsidy) but small dealers often pay and recover.",
+      "aliases": {
+        "en": [
+          "freight",
+          "rake freight",
+          "secondary freight",
+          "transport"
+        ],
+        "hi_latn": [
+          "bhada",
+          "bhaada",
+          "gaadi bhada",
+          "rack se bhada"
+        ],
+        "pa_latn": [
+          "bhada",
+          "kiraya"
+        ],
+        "mr_latn": [
+          "bhade",
+          "gaadi bhade"
+        ],
+        "gu_latn": [
+          "bhadu"
+        ],
+        "te_latn": [
+          "kiraayi",
+          "lorry kiraya"
+        ],
+        "ta_latn": [
+          "vaadagai",
+          "lorry vaadagai"
+        ],
+        "kn_latn": [
+          "baadige"
+        ],
+        "bn_latn": [
+          "bhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "freight",
+          "rake",
+          "bhada",
+          "transport"
+        ],
+        "co_occurs_with": [
+          "fld.agri_inputs.no_of_bags"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "MT * rate_per_MT  |  bags * per_bag",
+        "typical_range": {
+          "INR_per_bag": [
+            5,
+            25
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If charged by the seller on the invoice it is part of value (5% with fertiliser). Separate GTA bill → GTA rules.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.wholesaler",
+          "role.dealer",
+          "role.distributor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.rake_handling",
+      "name": "Rake unloading / handling at railhead",
+      "kind": "charge",
+      "description": "Labour to unload wagons and stack bags at rake point; billed per bag.",
+      "aliases": {
+        "en": [
+          "rake handling",
+          "unloading",
+          "handling"
+        ],
+        "hi_latn": [
+          "palledari",
+          "hamali",
+          "utrai",
+          "lebar"
+        ],
+        "pa_latn": [
+          "palledari",
+          "mazdoori"
+        ],
+        "mr_latn": [
+          "hamali",
+          "utrai"
+        ],
+        "gu_latn": [
+          "majuri",
+          "hamali"
+        ],
+        "te_latn": [
+          "hamali",
+          "coolie"
+        ],
+        "ta_latn": [
+          "kooli",
+          "eraakku kooli"
+        ],
+        "kn_latn": [
+          "hamali",
+          "kooli"
+        ],
+        "bn_latn": [
+          "mutia",
+          "kuli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "handling",
+          "palledari",
+          "hamali",
+          "unloading"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "bags * rate_per_bag",
+        "typical_range": {
+          "INR_per_bag": [
+            2,
+            8
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.wholesaler",
+          "role.dealer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.loading_at_shop",
+      "name": "Loading into farmer's tractor/cart",
+      "kind": "charge",
+      "description": "Per-bag loading at dealer shop; often free, sometimes ₹2–5 per bag.",
+      "aliases": {
+        "en": [
+          "loading"
+        ],
+        "hi_latn": [
+          "ladai",
+          "chadhai",
+          "bori chadhai"
+        ],
+        "pa_latn": [
+          "ladai"
+        ],
+        "mr_latn": [
+          "chadhai"
+        ],
+        "gu_latn": [
+          "chadamani"
+        ],
+        "te_latn": [
+          "ekkimpu"
+        ],
+        "ta_latn": [
+          "ettrukooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "loading",
+          "ladai",
+          "chadhai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "bags * rate",
+        "typical_range": {
+          "INR_per_bag": [
+            0,
+            5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.doorstep_delivery",
+      "name": "Delivery to farm / village",
+      "kind": "charge",
+      "description": "Delivery of bags/feed to village by dealer tempo.",
+      "aliases": {
+        "en": [
+          "delivery",
+          "door delivery"
+        ],
+        "hi_latn": [
+          "gaon tak pahuchai",
+          "tempo bhada"
+        ],
+        "mr_latn": [
+          "pohoch"
+        ],
+        "te_latn": [
+          "delivery charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "delivery",
+          "tempo",
+          "pahuchai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_distance",
+          "calc.per_trip"
+        ],
+        "formula": "flat per trip | km * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite with goods supplied (principal = goods rate).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.early_lifting_discount",
+      "name": "Early lifting / advance booking discount (P&K, seeds)",
+      "kind": "discount",
+      "description": "Company scheme for lifting DAP/NPK or booking hybrid seed before season; given on invoice or as later credit note.",
+      "aliases": {
+        "en": [
+          "early lifting",
+          "advance booking discount",
+          "pre-season discount",
+          "EL scheme"
+        ],
+        "hi_latn": [
+          "agrim booking chhoot",
+          "pehle uthao"
+        ],
+        "mr_latn": [
+          "agrim nondani sut"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "early lifting",
+          "advance booking",
+          "pre-season"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.percent_of_base"
+        ],
+        "formula": "bags * disc_per_bag  |  value * pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Reduces value only if known at time of supply and on invoice, or via credit note with ITC reversal by recipient (sec 15(3)).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.distributor",
+          "role.dealer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.udhaar_interest",
+      "name": "Interest on input credit till harvest",
+      "kind": "charge",
+      "description": "Interest charged by krishi seva kendra / dealer on inputs sold on credit, settled after harvest. Often added in khata, not on GST invoice.",
+      "aliases": {
+        "en": [
+          "interest",
+          "int.",
+          "credit charges"
+        ],
+        "hi": [
+          "ब्याज"
+        ],
+        "hi_latn": [
+          "byaj",
+          "biyaj",
+          "sood",
+          "sud",
+          "vyaj"
+        ],
+        "pa_latn": [
+          "viaj",
+          "sood"
+        ],
+        "mr_latn": [
+          "vyaj"
+        ],
+        "gu_latn": [
+          "vyaj"
+        ],
+        "te_latn": [
+          "vaddi"
+        ],
+        "ta_latn": [
+          "vatti"
+        ],
+        "kn_latn": [
+          "baddi"
+        ],
+        "bn_latn": [
+          "sud"
+        ],
+        "mwr_latn": [
+          "byaj"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "interest",
+          "byaj",
+          "sood",
+          "vyaj"
+        ],
+        "co_occurs_with": [
+          "fld.agri_inputs.credit_due_date",
+          "fld.agri_inputs.interest_rate_pm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula",
+          "calc.percent_of_base"
+        ],
+        "formula": "principal * rate_pm/100 * months  (simple) | compound monthly in some khatas",
+        "typical_range": {
+          "pct_per_month": [
+            1,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Interest/late fee for delayed payment is part of value u/s 15(2)(d) and takes the rate of the goods (apportion across 0/5/18% lines). If structured as a separate loan, interest may be exempt — verify position. Many nano dealers never put it on a GST document.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Interest received / Sales",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Interest charged on mixed bill (seed 0% + fertiliser 5% + pesticide 18%) — proportionate split needed",
+        "Moneylending licence issues if interest charged on cash loans, not inputs"
+      ]
+    },
+    {
+      "id": "chg.agri_inputs.produce_barter_credit",
+      "name": "Produce received against input dues (barter)",
+      "kind": "payment",
+      "description": "Farmer gives cotton/soybean/paddy to dealer at harvest; value credited to his udhaar account.",
+      "aliases": {
+        "en": [
+          "produce adjusted",
+          "by crop",
+          "maal jama"
+        ],
+        "hi_latn": [
+          "fasal jama",
+          "maal jama",
+          "anaj de diya",
+          "jins jama"
+        ],
+        "mr_latn": [
+          "maal jama",
+          "kapus jama"
+        ],
+        "gu_latn": [
+          "maal jama"
+        ],
+        "te_latn": [
+          "pantatho jama"
+        ],
+        "pa_latn": [
+          "fasal jama"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "jama",
+          "by crop",
+          "produce adjusted"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qtl * agreed_rate_per_qtl",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Dealer's purchase of produce is a separate supply (unprocessed produce exempt; may attract mandi fee if notified area — check APMC). Not a discount on the input invoice.",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Dealer buys outside mandi yard — may need trader licence / market fee in APMC states"
+      ]
+    },
+    {
+      "id": "chg.agri_inputs.harvest_settlement_balance",
+      "name": "Previous season balance (khata carry-forward)",
+      "kind": "adjustment",
+      "description": "Unpaid balance from previous season brought forward.",
+      "aliases": {
+        "en": [
+          "previous balance",
+          "b/f",
+          "old due"
+        ],
+        "hi_latn": [
+          "purana baki",
+          "pichhla baki",
+          "baki jama"
+        ],
+        "mr_latn": [
+          "magil baki"
+        ],
+        "gu_latn": [
+          "junu baki"
+        ],
+        "te_latn": [
+          "paata baaki"
+        ],
+        "ta_latn": [
+          "palaya baakki"
+        ],
+        "pa_latn": [
+          "purana baqaya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "previous balance",
+          "baki",
+          "b/f"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "carried from ledger",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.advance_booking_amount",
+      "name": "Advance booking deposit (seed/tractor/drip)",
+      "kind": "advance",
+      "description": "Token advance for hybrid seed booking, tractor booking or MI system; adjusted on final bill.",
+      "aliases": {
+        "en": [
+          "booking amount",
+          "token",
+          "advance"
+        ],
+        "hi_latn": [
+          "agrim",
+          "bayana",
+          "advance"
+        ],
+        "mr_latn": [
+          "isaar",
+          "agrim"
+        ],
+        "gu_latn": [
+          "bana"
+        ],
+        "te_latn": [
+          "advance",
+          "bayana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "booking",
+          "bayana",
+          "token"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "amount received",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Advance for goods: no GST at receipt (goods advance exempted from time-of-supply trigger); adjust on invoice.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.pacs_share_deduction",
+      "name": "PACS share capital / thrift deduction",
+      "kind": "deduction",
+      "description": "Cooperative society deducts share capital or thrift deposit when supplying inputs on loan.",
+      "aliases": {
+        "en": [
+          "share amount",
+          "share capital",
+          "thrift"
+        ],
+        "hi_latn": [
+          "sheyar rashi",
+          "ansh poonji"
+        ],
+        "mr_latn": [
+          "bhag bhandwal"
+        ],
+        "te_latn": [
+          "vaata dhanam"
+        ],
+        "kn_latn": [
+          "shera hana"
+        ],
+        "ta_latn": [
+          "pangu thogai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "share",
+          "thrift",
+          "ansh"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "loan_amount * share_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.cooperative_society"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.kcc_inkind_payment",
+      "name": "Paid via KCC in-kind / cooperative loan",
+      "kind": "payment",
+      "description": "Input value debited to farmer's KCC/PACS loan account instead of cash.",
+      "aliases": {
+        "en": [
+          "KCC",
+          "loan a/c",
+          "in-kind loan"
+        ],
+        "hi_latn": [
+          "kisan card se",
+          "karz khata",
+          "vastu rin"
+        ],
+        "mr_latn": [
+          "pik karj"
+        ],
+        "te_latn": [
+          "pantarunam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kcc",
+          "in kind",
+          "loan account"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "invoice total debited to loan",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.cooperative_society"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.seed_treatment_charge",
+      "name": "Seed treatment charge",
+      "kind": "charge",
+      "description": "Dealer treats farmer's own or purchased seed with fungicide/insecticide per kg.",
+      "aliases": {
+        "en": [
+          "seed treatment",
+          "beej upchar"
+        ],
+        "hi_latn": [
+          "beej upchar",
+          "dawa lagai"
+        ],
+        "mr_latn": [
+          "beejprakriya"
+        ],
+        "te_latn": [
+          "vittana shuddhi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "seed treatment",
+          "upchar"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg_seed * rate_per_kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "notes": "If on farmer's own seed: support service to agriculture (likely exempt — verify). If chemical sold and applied on sold seed: composite, follows principal.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.soil_testing_fee",
+      "name": "Soil / water testing fee",
+      "kind": "charge",
+      "description": "Soil sample testing at private or KVK lab.",
+      "aliases": {
+        "en": [
+          "soil testing",
+          "soil analysis"
+        ],
+        "hi_latn": [
+          "mitti jaanch",
+          "mrida parikshan"
+        ],
+        "mr_latn": [
+          "mati parikshan"
+        ],
+        "te_latn": [
+          "matti pariksha"
+        ],
+        "ta_latn": [
+          "mann parisothanai"
+        ],
+        "kn_latn": [
+          "mannu pariikshe"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "soil test",
+          "mitti jaanch"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "samples * fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "9986",
+        "notes": "Support services to agriculture (testing related to cultivation) — exempt.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.sprayer_hire",
+      "name": "Sprayer / implement hire to farmer",
+      "kind": "charge",
+      "description": "Knapsack/power sprayer or implement rented by day/acre (custom hiring centre).",
+      "aliases": {
+        "en": [
+          "sprayer rent",
+          "hire",
+          "custom hiring"
+        ],
+        "hi_latn": [
+          "pump kiraya",
+          "kiraya",
+          "bhada"
+        ],
+        "mr_latn": [
+          "bhade"
+        ],
+        "te_latn": [
+          "adde"
+        ],
+        "ta_latn": [
+          "vaadagai"
+        ],
+        "kn_latn": [
+          "baadige"
+        ],
+        "pa_latn": [
+          "kiraya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hire",
+          "rent",
+          "kiraya",
+          "per acre"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_area"
+        ],
+        "formula": "days * rate | acres * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "9986",
+        "notes": "Renting/leasing of agro machinery with or without operator for agricultural operations — exempt.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.rental_provider",
+          "role.cooperative_society"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.drone_spraying",
+      "name": "Drone spraying service per acre",
+      "kind": "charge",
+      "description": "Agri drone spraying (Kisan drone / Drone Didi) per acre, chemical by farmer or by operator.",
+      "aliases": {
+        "en": [
+          "drone spray",
+          "per acre spray"
+        ],
+        "hi_latn": [
+          "drone chhidkav"
+        ],
+        "mr_latn": [
+          "drone favarni"
+        ],
+        "te_latn": [
+          "drone pichikari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "drone",
+          "spray per acre"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area"
+        ],
+        "formula": "acres * rate_per_acre (+ chemical at its own rate if supplied)",
+        "typical_range": {
+          "INR_per_acre": [
+            300,
+            700
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "9986",
+        "notes": "Agricultural operation directly related to production — likely exempt; chemical supplied is a separate 18% supply unless composite. Verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.tractor_ex_showroom",
+      "name": "Tractor ex-showroom value",
+      "kind": "base_value",
+      "description": "Tractor price excluding registration, insurance, accessories.",
+      "aliases": {
+        "en": [
+          "ex-showroom",
+          "basic price",
+          "tractor price"
+        ],
+        "hi_latn": [
+          "tractor ki keemat",
+          "showroom rate"
+        ],
+        "pa_latn": [
+          "tractor da mull"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ex-showroom",
+          "tractor",
+          "hp"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "1 * price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "8701",
+        "itc": "available",
+        "notes": "Agricultural tractors (8701 other than road tractors for semi-trailers > 1800 cc) 5% under GST 2.0.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.dealer",
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.tractor_rto_charges",
+      "name": "RTO registration charges (recovered)",
+      "kind": "reimbursement",
+      "description": "Registration fee, road tax (where levied on agricultural tractors), number plate (HSRP) collected and paid to RTO.",
+      "aliases": {
+        "en": [
+          "RTO",
+          "registration",
+          "road tax",
+          "HSRP"
+        ],
+        "hi_latn": [
+          "RTO kharcha",
+          "registration",
+          "number plate"
+        ],
+        "pa_latn": [
+          "RTO"
+        ],
+        "mr_latn": [
+          "RTO nondani"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rto",
+          "registration",
+          "road tax",
+          "hsrp"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual RTO receipt",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Excluded from value only if pure-agent conditions (rule 33) met; handling margin on it is taxable 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Many states exempt/lower road tax for agricultural (non-transport) tractors; commercial use (haulage) needs transport registration"
+      ]
+    },
+    {
+      "id": "chg.agri_inputs.tractor_insurance",
+      "name": "Tractor insurance premium (recovered)",
+      "kind": "reimbursement",
+      "description": "Insurance premium collected on behalf of insurer.",
+      "aliases": {
+        "en": [
+          "insurance",
+          "policy"
+        ],
+        "hi_latn": [
+          "bima"
+        ],
+        "mr_latn": [
+          "vima"
+        ],
+        "te_latn": [
+          "bheema"
+        ],
+        "pa_latn": [
+          "beema"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "insurance",
+          "bima",
+          "policy"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "premium as per policy",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Insurer charges 18% GST in its policy; dealer passes through as pure agent.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.implement_value",
+      "name": "Implement / attachment value (rotavator, cultivator, trolley)",
+      "kind": "base_value",
+      "description": "Agri implements sold with or separate from tractor.",
+      "aliases": {
+        "en": [
+          "rotavator",
+          "cultivator",
+          "plough",
+          "harrow",
+          "seed drill",
+          "trolley",
+          "thresher"
+        ],
+        "hi_latn": [
+          "rotavator",
+          "kalti",
+          "hal",
+          "trali",
+          "thresher"
+        ],
+        "pa_latn": [
+          "tavian",
+          "kalti",
+          "trali"
+        ],
+        "mr_latn": [
+          "nangar",
+          "kulav",
+          "trolley"
+        ],
+        "te_latn": [
+          "nagali",
+          "guntaka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rotavator",
+          "cultivator",
+          "plough",
+          "trolley",
+          "seed drill",
+          "harrow",
+          "thresher"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "nos * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "8432/8433/8436/8716",
+        "notes": "8432/8433/8436 machinery 5%. Agricultural self-loading/unloading trailers (8716 20) 5%; other trailers 18% — verify classification. Hand tools (8201) exempt.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.accessories_value",
+      "name": "Tractor accessories (canopy, hitch, drawbar, bumper)",
+      "kind": "charge",
+      "description": "Accessories fitted at sale.",
+      "aliases": {
+        "en": [
+          "accessories",
+          "canopy",
+          "hood",
+          "hitch",
+          "drawbar",
+          "bumper",
+          "tool kit"
+        ],
+        "hi_latn": [
+          "saaman",
+          "chhatri",
+          "hood"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "accessories",
+          "canopy",
+          "hitch",
+          "drawbar",
+          "bumper"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "nos * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Specified tractor parts were cut to 5% in GST 2.0; generic accessories 18%. When fitted and sold as one tractor, may be composite at 5% — verify classification per item.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.handling_logistics_charge",
+      "name": "Dealer handling / logistics / PDI charge",
+      "kind": "charge",
+      "description": "Handling, pre-delivery inspection, logistics charged by dealers.",
+      "aliases": {
+        "en": [
+          "handling",
+          "logistics",
+          "PDI"
+        ],
+        "hi_latn": [
+          "handling kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "handling",
+          "logistics",
+          "pdi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of value of tractor if charged by supplier at time of sale (5%); many authorities treat as 18% when separately invoiced — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.finance_processing_fee",
+      "name": "Finance / hypothecation processing fee",
+      "kind": "charge",
+      "description": "Loan processing, documentation, hypothecation entry fee.",
+      "aliases": {
+        "en": [
+          "processing fee",
+          "file charge",
+          "HP endorsement"
+        ],
+        "hi_latn": [
+          "file kharcha",
+          "loan file"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "processing fee",
+          "file charge",
+          "hypothecation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "flat or pct of loan",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9971",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.mi_system_value",
+      "name": "Micro-irrigation (drip/sprinkler) system value",
+      "kind": "base_value",
+      "description": "Complete drip/sprinkler system per BoQ: laterals, drippers, filters, venturi, mains, sub-mains, fittings.",
+      "aliases": {
+        "en": [
+          "drip system",
+          "sprinkler set",
+          "MI system",
+          "BoQ"
+        ],
+        "hi_latn": [
+          "tapak sinchai",
+          "fuvara",
+          "drip set"
+        ],
+        "mr_latn": [
+          "thibak sinchan",
+          "tushar sinchan"
+        ],
+        "gu_latn": [
+          "tapak piyat",
+          "fuvara piyat"
+        ],
+        "te_latn": [
+          "bindu sedyam",
+          "thumpara sedyam"
+        ],
+        "ta_latn": [
+          "sottu neer pasanam",
+          "thelippu neer"
+        ],
+        "kn_latn": [
+          "hani neeravari",
+          "tumtura neeravari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "drip",
+          "sprinkler",
+          "lateral",
+          "dripper",
+          "micro irrigation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_piece"
+        ],
+        "formula": "Σ BoQ items  |  ha * system_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "8424",
+        "itc": "available",
+        "notes": "Sprinklers/drip irrigation systems incl. laterals (8424 82) 5%. PVC pipes billed separately may be 18% (3917) — composite-supply argument depends on contract. Verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.dealer",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.mi_pipes_fittings",
+      "name": "PVC/HDPE pipes & fittings billed separately",
+      "kind": "charge",
+      "description": "Main/sub-main PVC pipes, HDPE, fittings outside the MI kit.",
+      "aliases": {
+        "en": [
+          "PVC pipe",
+          "HDPE pipe",
+          "fittings",
+          "main line"
+        ],
+        "hi_latn": [
+          "pipe",
+          "fitting"
+        ],
+        "mr_latn": [
+          "pipe"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pvc",
+          "hdpe",
+          "pipe",
+          "fitting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_length",
+          "calc.per_piece"
+        ],
+        "formula": "metres * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "3917",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.mi_installation",
+      "name": "MI installation & commissioning",
+      "kind": "charge",
+      "description": "Laying, fitting, trial run of drip system.",
+      "aliases": {
+        "en": [
+          "installation",
+          "commissioning",
+          "fitting charges"
+        ],
+        "hi_latn": [
+          "fitting kharcha"
+        ],
+        "mr_latn": [
+          "basavani"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "installation",
+          "commissioning",
+          "fitting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.flat"
+        ],
+        "formula": "ha * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite supply with MI system → 5%; separate installation contract may be works contract/18% — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.mi_govt_subsidy",
+      "name": "Govt subsidy on MI (PMKSY / state top-up)",
+      "kind": "payment",
+      "description": "Subsidy (e.g. 55% for small/marginal, 45% others under PMKSY-PDMC, plus state top-ups) on lower of actual cost or cost norm; paid by agency to farmer/supplier.",
+      "aliases": {
+        "en": [
+          "subsidy",
+          "PMKSY subsidy",
+          "govt share",
+          "PDMC"
+        ],
+        "hi_latn": [
+          "anudan",
+          "sarkari hissa"
+        ],
+        "mr_latn": [
+          "anudan"
+        ],
+        "gu_latn": [
+          "sahay",
+          "GGRC sahay"
+        ],
+        "te_latn": [
+          "subsidy",
+          "rayiti"
+        ],
+        "ta_latn": [
+          "maniyam"
+        ],
+        "kn_latn": [
+          "sahayadhana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "subsidy",
+          "govt share",
+          "pmksy"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.formula"
+        ],
+        "formula": "min(invoice_value, cost_norm(area, spacing)) * subsidy_pct",
+        "typical_range": {
+          "pct": [
+            45,
+            90
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "GST charged on full system value; the subsidy is a payment towards consideration by Govt. Sec 15(2)(e) excludes govt subsidies from value — authorities differ on whether taxable value is full price or farmer share. Verify; most suppliers charge GST on full price.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Subsidy rejected after installation — supplier recovers from farmer",
+        "Cost norm lower than invoice — farmer pays difference"
+      ]
+    },
+    {
+      "id": "chg.agri_inputs.farmer_contribution",
+      "name": "Farmer / beneficiary contribution",
+      "kind": "payment",
+      "description": "Farmer's share of MI or machinery cost paid upfront.",
+      "aliases": {
+        "en": [
+          "farmer share",
+          "beneficiary share",
+          "own contribution"
+        ],
+        "hi_latn": [
+          "kisan hissa",
+          "laabharthi ansh"
+        ],
+        "mr_latn": [
+          "shetkari hissa"
+        ],
+        "gu_latn": [
+          "kheDut fala"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "farmer share",
+          "beneficiary"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "invoice_total - govt_subsidy",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.mi_after_sales_obligation",
+      "name": "Free after-sales service obligation (MI)",
+      "kind": "informational",
+      "description": "Scheme requires supplier to give free service/agronomy support for a period (e.g. 3–5 years — verify per state).",
+      "aliases": {
+        "en": [
+          "after sales service",
+          "AMC free"
+        ],
+        "hi_latn": [
+          "muft seva"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "after sales",
+          "free service"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "0 (included)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.cattle_feed_value",
+      "name": "Cattle / poultry / aqua feed value",
+      "kind": "base_value",
+      "description": "Compound feed, concentrate, de-oiled cake, wheat bran, husk sold per bag.",
+      "aliases": {
+        "en": [
+          "cattle feed",
+          "pashu aahar",
+          "poultry feed",
+          "fish feed",
+          "khal",
+          "chokar"
+        ],
+        "hi_latn": [
+          "pashu aahar",
+          "dana",
+          "khal",
+          "chokar",
+          "chuni"
+        ],
+        "pa_latn": [
+          "feed",
+          "khal",
+          "choker"
+        ],
+        "mr_latn": [
+          "pashukhadya",
+          "pend",
+          "bhusa"
+        ],
+        "gu_latn": [
+          "pashu aahar",
+          "khol",
+          "dan"
+        ],
+        "te_latn": [
+          "pashu daana",
+          "chekka"
+        ],
+        "ta_latn": [
+          "kalnadai theevanam",
+          "punnakku",
+          "thavidu"
+        ],
+        "kn_latn": [
+          "pashu ahara",
+          "hindi"
+        ],
+        "bn_latn": [
+          "gobadi pashu khadyo",
+          "khol",
+          "bhushi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cattle feed",
+          "pashu aahar",
+          "khal",
+          "feed bag"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_weight"
+        ],
+        "formula": "bags * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "2309/2306/2302",
+        "notes": "Cattle, poultry and aquatic feed incl. supplements, concentrates & additives, wheat bran and de-oiled cake (other than rice bran) exempt. Rice bran / de-oiled rice bran 5%; pet food and some feed premixes taxable — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.feed_supplement_value",
+      "name": "Mineral mixture / feed premix / supplements",
+      "kind": "base_value",
+      "description": "Mineral mixture, bypass fat, calcium supplements for cattle.",
+      "aliases": {
+        "en": [
+          "mineral mixture",
+          "premix",
+          "bypass fat",
+          "calcium"
+        ],
+        "hi_latn": [
+          "khanij mishran",
+          "calcium"
+        ],
+        "mr_latn": [
+          "khanij mishran"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mineral mixture",
+          "premix",
+          "supplement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "packs * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "2309 90",
+        "notes": "Exempt if 'supplement for cattle feed'; premix/additives (non-feed) held 18% in some advance rulings — verify per product.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.vet_medicine_value",
+      "name": "Veterinary medicine value",
+      "kind": "base_value",
+      "description": "Veterinary drugs, dewormers, vaccines sold by agro dealers/vet stores.",
+      "aliases": {
+        "en": [
+          "vet medicine",
+          "dewormer",
+          "tonic",
+          "vaccine"
+        ],
+        "hi_latn": [
+          "pashu dawa",
+          "keede ki dawa"
+        ],
+        "mr_latn": [
+          "janavar aushadh"
+        ],
+        "te_latn": [
+          "pashu mandulu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "veterinary",
+          "vet",
+          "dewormer",
+          "bolus"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "packs * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "3004",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.forced_tagging_flag",
+      "name": "Tagged / tied product with subsidised fertiliser",
+      "kind": "informational",
+      "description": "Dealer forces purchase of nano urea, zinc, bio-stimulant or pesticide along with urea/DAP ('tagging', 'linking'). Illegal under FCO directions; a strong anomaly signal.",
+      "aliases": {
+        "en": [
+          "tagging",
+          "linking",
+          "compulsory with urea",
+          "combo"
+        ],
+        "hi_latn": [
+          "saath me lena padega",
+          "tagging",
+          "jodkar"
+        ],
+        "mr_latn": [
+          "linking"
+        ],
+        "pa_latn": [
+          "naal lena"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tagging",
+          "linking",
+          "combo with urea"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "flag when urea/DAP invoice always carries unrelated product",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Each tagged product taxed at its own rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.bio_input_value",
+      "name": "Bio-fertiliser / bio-pesticide / organic manure value",
+      "kind": "base_value",
+      "description": "Rhizobium, PSB, Azotobacter, Trichoderma, neem oil formulations, vermicompost, FOM/PROM.",
+      "aliases": {
+        "en": [
+          "bio fertiliser",
+          "biofertilizer",
+          "bio pesticide",
+          "neem oil",
+          "trichoderma",
+          "vermicompost",
+          "FOM",
+          "PROM"
+        ],
+        "hi_latn": [
+          "jaivik khad",
+          "kenchua khad",
+          "gobar khad",
+          "neem tel"
+        ],
+        "mr_latn": [
+          "sendriya khat",
+          "gandul khat"
+        ],
+        "te_latn": [
+          "sendriya eruvu"
+        ],
+        "ta_latn": [
+          "iyarkai uram"
+        ],
+        "kn_latn": [
+          "saavayava gobbara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bio",
+          "organic",
+          "neem",
+          "trichoderma",
+          "vermicompost"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "packs * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "3101/3808",
+        "notes": "Bio-pesticides (specified list) and bio-fertilisers 5%. Unbranded organic manure not in unit container exempt; branded/packed 5% — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.micronutrient_value",
+      "name": "Micronutrient fertiliser value (Zn, B, Fe, mixtures)",
+      "kind": "base_value",
+      "description": "Zinc sulphate, boron, chelated micronutrients covered by FCO.",
+      "aliases": {
+        "en": [
+          "zinc",
+          "zinc sulphate",
+          "boron",
+          "micronutrient",
+          "chelated"
+        ],
+        "hi_latn": [
+          "zinc",
+          "jinc",
+          "sukshm poshak"
+        ],
+        "mr_latn": [
+          "sukshma anna dravye"
+        ],
+        "te_latn": [
+          "sukshma poshakalu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "zinc",
+          "boron",
+          "micronutrient",
+          "chelated"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "bags * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "2833/3105/3824",
+        "notes": "Micronutrients covered under FCO 5% after GST 2.0 (were 12%) — verify classification; non-FCO 'plant growth promoters'/bio-stimulants may be 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.pesticide_value",
+      "name": "Chemical pesticide value",
+      "kind": "base_value",
+      "description": "Insecticides, fungicides, herbicides, PGRs per pack.",
+      "aliases": {
+        "en": [
+          "insecticide",
+          "pesticide",
+          "fungicide",
+          "weedicide",
+          "herbicide"
+        ],
+        "hi_latn": [
+          "dawai",
+          "dawa",
+          "keetnashak",
+          "kharpatwar nashak",
+          "spray"
+        ],
+        "pa_latn": [
+          "dawai",
+          "spray"
+        ],
+        "mr_latn": [
+          "aushadh",
+          "kitaknashak",
+          "tannashak",
+          "favarni aushadh"
+        ],
+        "gu_latn": [
+          "dava",
+          "jantunashak"
+        ],
+        "te_latn": [
+          "mandu",
+          "purugu mandu",
+          "kalupu mandu"
+        ],
+        "ta_latn": [
+          "poochi marundhu",
+          "kalai kolli"
+        ],
+        "kn_latn": [
+          "keeta nashaka",
+          "ausadhi"
+        ],
+        "bn_latn": [
+          "kitnashok",
+          "oshudh"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "insecticide",
+          "pesticide",
+          "fungicide",
+          "herbicide",
+          "ml",
+          "ltr"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_volume",
+          "calc.per_unit",
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "packs * rate | litres * rate_per_L",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "3808",
+        "notes": "Chemical pesticides 18% (not cut in GST 2.0 — verify); bio-pesticides 5%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.seed_value",
+      "name": "Seed value",
+      "kind": "base_value",
+      "description": "Seeds for sowing per packet/bag (hybrid, certified, TL).",
+      "aliases": {
+        "en": [
+          "seed",
+          "hybrid seed",
+          "packet"
+        ],
+        "hi_latn": [
+          "beej",
+          "bij",
+          "beej packet"
+        ],
+        "pa_latn": [
+          "beej"
+        ],
+        "mr_latn": [
+          "biyane",
+          "bij"
+        ],
+        "gu_latn": [
+          "biyaran"
+        ],
+        "te_latn": [
+          "vittanalu",
+          "vittanam"
+        ],
+        "ta_latn": [
+          "vidhai"
+        ],
+        "kn_latn": [
+          "beeja"
+        ],
+        "bn_latn": [
+          "beej",
+          "bij"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "seed",
+          "beej",
+          "packet",
+          "hybrid"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_weight"
+        ],
+        "formula": "packets * MRP",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "hsn_sac": "1209/1001/1006/1201",
+        "notes": "Seeds for sowing are nil-rated whether branded or not (verify vegetable/flower seed packets). Bt cotton seed MRP capped under Cotton Seeds Price (Control) Order 2015 (notified yearly).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Seed of oilseeds sold for crushing (not sowing) is 5% — HSN same, purpose differs"
+      ]
+    },
+    {
+      "id": "chg.agri_inputs.bag_return_credit",
+      "name": "Empty bag buy-back",
+      "kind": "adjustment",
+      "description": "Some dealers buy back empty HDPE fertiliser bags from farmers (₹2–5).",
+      "aliases": {
+        "en": [
+          "empty bag"
+        ],
+        "hi_latn": [
+          "khaali bori",
+          "bori wapsi"
+        ],
+        "mr_latn": [
+          "rikami goni"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "empty bag",
+          "khali bori"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "bags * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.agri_inputs.patronage_rebate",
+      "name": "FPO / cooperative patronage rebate",
+      "kind": "discount",
+      "description": "Year-end rebate by FPO/PACS to members on input purchases.",
+      "aliases": {
+        "en": [
+          "patronage rebate",
+          "member rebate",
+          "bonus"
+        ],
+        "hi_latn": [
+          "sadasya chhoot",
+          "labhansh"
+        ],
+        "mr_latn": [
+          "sabhasad sut"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rebate",
+          "member discount",
+          "patronage"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "annual purchases * rebate_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If not on original invoice, issue credit note (sec 34) to reduce tax; otherwise post-supply rebate does not reduce value.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.cooperative_society",
+          "role.farmer_producer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.mrp",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.scheme_discount",
+    "chg.quantity_discount",
+    "chg.turnover_discount",
+    "chg.rate_difference",
+    "chg.free_goods",
+    "chg.sample_free",
+    "chg.freight_outward",
+    "chg.freight_inward",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.delivery_charge",
+    "chg.installation",
+    "chg.commissioning",
+    "chg.extended_warranty",
+    "chg.exchange_buyback",
+    "chg.reimbursement_pure_agent",
+    "chg.emi_processing_fee",
+    "chg.late_payment_interest",
+    "chg.previous_balance",
+    "chg.advance_adjusted",
+    "chg.credit_note_adjusted",
+    "chg.round_off",
+    "chg.tax_inclusive_adjustment",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.tcs_income_tax",
+    "chg.gst_tds"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Line value",
+      "formula": "line_value = no_of_bags * rate  (rate ≤ MRP)",
+      "output": "line_value"
+    },
+    {
+      "step": 2,
+      "name": "Back-calculate taxable value for MRP-inclusive lines",
+      "formula": "taxable = line_value / (1 + gst_rate/100)",
+      "output": "taxable_value"
+    },
+    {
+      "step": 3,
+      "name": "Line discounts (scheme/early lifting) known at supply",
+      "formula": "taxable_net = taxable - discount_taxable_part",
+      "output": "taxable_net"
+    },
+    {
+      "step": 4,
+      "name": "Add charges forming part of value (freight, loading, delivery) at principal rate",
+      "formula": "taxable_net += charges_in_value",
+      "output": "taxable_net"
+    },
+    {
+      "step": 5,
+      "name": "GST by rate bucket",
+      "formula": "gst_r = Σ taxable_net(rate r) * r/100; split CGST/SGST equally intra-state, IGST inter-state",
+      "output": "gst"
+    },
+    {
+      "step": 6,
+      "name": "Exempt lines",
+      "formula": "exempt_total = Σ seed + feed + hand tools (no tax)",
+      "output": "exempt_total"
+    },
+    {
+      "step": 7,
+      "name": "Pure-agent reimbursements (RTO, insurance)",
+      "formula": "add at actuals, outside taxable value",
+      "output": "reimbursements"
+    },
+    {
+      "step": 8,
+      "name": "Invoice total",
+      "formula": "total = Σ taxable_net + gst + exempt_total + reimbursements; round to rupee",
+      "output": "invoice_total"
+    },
+    {
+      "step": 9,
+      "name": "Less payments",
+      "formula": "payable = invoice_total - advance - govt_subsidy - exchange_value - loan_disbursed",
+      "output": "balance_payable"
+    },
+    {
+      "step": 10,
+      "name": "Udhaar settlement at harvest (khata)",
+      "formula": "due = principal * (1 + rate_pm/100 * months) - produce_credit - cash_received",
+      "output": "balance_after_harvest"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.pos_receipt",
+      "when": "every subsidised fertiliser retail sale (Aadhaar-authenticated iFMS PoS)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "registered dealer selling taxable inputs (fertiliser, pesticide, machinery)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "only exempt goods (seeds, cattle feed) or composition dealer",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.invoice_cum_bill_of_supply",
+      "when": "mixed bill: seeds (0%) + fertiliser (5%) + pesticide (18%) to unregistered farmer",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "FCO cash/credit memorandum to farmer (prescribed format — verify form)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "nano village shops on udhaar",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "season-long udhaar account settled at harvest",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "stock transfer, sample/demo kits, MI material to site",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "taxable consignment > ₹50,000 (state limits vary); not needed for nil-rated seeds/feed (verify rule 138(14))",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "manufacturer/distributor AATO > ₹5 cr on B2B",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.form_21_vehicle",
+      "when": "tractor sale certificate for RTO",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.insurance_policy",
+      "when": "tractor/MI insurance",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.warranty_card",
+      "when": "tractors, pumps, MI components",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.quotation",
+      "when": "MI system BoQ quotation submitted for subsidy pre-sanction",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "company scheme/rate difference credit to dealer; patronage rebate",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "advance booking money",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "rake-to-dealer movement by GTA",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "season-end udhaar statement",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state taxable inputs",
+      "notes": "5% goods split 2.5+2.5; 18% pesticides 9+9"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "company → dealer inter-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "supply to govt departments/agencies (e.g. MI for govt farms, seed corporation) over ₹2.5 L",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194Q buyer TDS 0.1% above ₹50 L (buyer turnover > ₹10 cr); 194H on commissions to agents",
+      "notes": "it_1961: 194Q/194H; it_2025: 393(1) Table (verify sl. nos.)"
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "tractor > ₹10 L sale value (motor vehicle TCS 1%)",
+      "notes": "it_1961: 206C(1F); it_2025: 394 (verify)"
+    },
+    {
+      "tax": "tax.state.road_tax",
+      "when": "tractor registration (many states exempt or concessional for agriculture)",
+      "notes": "state-specific"
+    },
+    {
+      "tax": "tax.state.mandi_fee",
+      "when": "only when dealer buys farmer produce in barter inside notified market area",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.agri_inputs.fco_registration",
+      "name": "Fertiliser dealer registration under FCO 1985",
+      "applies_when": "any wholesale/retail fertiliser sale",
+      "detail": "Registration certificate from state agriculture dept; display stock & price board; maintain stock register; issue cash/credit memo; sale not above MRP; source (principal) certificate for each manufacturer.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.agri_inputs.ifms_pos",
+      "name": "Aadhaar-authenticated PoS sale (DBT in fertilisers)",
+      "applies_when": "retail sale of subsidised fertilisers",
+      "detail": "Retailer sells only through PoS linked to iFMS; physical stock must match PoS stock; subsidy released to company on PoS sale.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.agri_inputs.insecticide_licence",
+      "name": "Insecticide selling licence",
+      "applies_when": "pesticide sale",
+      "detail": "Licence under Insecticides Act 1968/Rules 1971; qualification requirement for new licensees (agri graduate/diploma — verify); sale only of CIB&RC-registered products; banned molecules list.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.agri_inputs.seed_licence",
+      "name": "Seed dealer licence",
+      "applies_when": "seed sale",
+      "detail": "Seed (Control) Order 1983 licence; sale of labelled seed with lot, germination, purity, validity; Bt cotton MRP cap; illegal HTBt detection.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.agri_inputs.urea_mrp",
+      "name": "Statutory urea MRP",
+      "applies_when": "urea retail",
+      "detail": "Urea MRP fixed by GoI (₹242 per 45 kg bag excl. neem coating & taxes; ~₹266.50 incl. — verify current). Sale above MRP is an offence under Essential Commodities Act.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.agri_inputs.pesticide_label",
+      "name": "Pesticide label & leaflet",
+      "applies_when": "pesticide sale",
+      "detail": "Toxicity triangle, antidote, CIR no., batch, mfg & expiry dates; invoice should carry batch & expiry.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.agri_inputs.mi_bis",
+      "name": "BIS-marked MI components for subsidy",
+      "applies_when": "subsidised drip/sprinkler",
+      "detail": "Supplier empanelled with state MI agency; geo-tagged installation photos; joint verification before subsidy release.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.agri_inputs.tractor_registration",
+      "name": "Tractor RTO registration & Form 21/22",
+      "applies_when": "tractor sale",
+      "detail": "Sale certificate (Form 21), roadworthiness (Form 22), HSRP; agricultural vs transport registration; TREM emission norms.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.agri_inputs.legal_metrology",
+      "name": "Legal Metrology packaged-commodity declarations",
+      "applies_when": "pre-packed seeds/pesticides/feed",
+      "detail": "MRP, net quantity, mfg date, customer care on packs.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Village krishi seva kendra / kirana-cum-khad shop: unregistered or composition; sells seeds, pesticides in loose small packs, a few urea bags through a borrowed or own PoS; writes a kacha parchi and keeps udhaar in a bahi with 1.5–3% monthly byaj; settles at harvest in cash or by taking the farmer's cotton/soybean. Rarely issues GST invoice; MRP is the rate.",
+    "scale.micro": "Taluka agro dealer with fertiliser, seed and insecticide licences: billing software (Tally/Marg/agri-specific apps), invoice-cum-bill of supply for mixed rates, PoS slip stapled to bill, credit to 300–1000 farmers, company schemes via credit notes.",
+    "scale.small": "Wholesaler/distributor serving 50–200 retailers: B2B tax invoices, rake handling & secondary freight, e-way bills, company credit notes for schemes/rate difference; MI/tractor sub-dealers.",
+    "scale.medium": "Tractor/MI dealerships and regional seed companies: DMS software, Form 21, finance tie-ups, subsidy portal invoices, e-invoicing above ₹5 cr.",
+    "scale.large": "State cooperative federations (Markfed, IFFCO/KRIBHCO marketing) and large distributors: ERP, multi-state GSTINs, iFMS integration, govt TDS on supplies to agencies.",
+    "scale.enterprise_listed": "Listed fertiliser, agrochemical, seed, tractor and MI companies: SAP ERP, e-invoice + e-way bill APIs, subsidy claims under NBS/urea policy with Department of Fertilizers, dealer scheme accruals, export of agrochemicals."
+  },
+  "role_variations": {
+    "role.manufacturer": "Invoices distributors/dealers at company price; GST on value excluding GoI subsidy; claims subsidy on PoS sale data.",
+    "role.distributor": "Buys from company, sells to retailers; earns margin + schemes; bears rake handling.",
+    "role.dealer": "Retail agro dealer; MRP selling, PoS sale, licences displayed; credit to farmers.",
+    "role.retailer": "Same as dealer at village level; may be sub-dealer of a taluka wholesaler.",
+    "role.cooperative_society": "PACS/LAMPS sell fertiliser & seed on KCC in-kind loans; deduct share capital; patronage rebate; often exempt from income tax under 80P.",
+    "role.farmer_producer": "FPO buys inputs in bulk (input licence held by FPO) and sells to members at low margin; GST registered company/cooperative.",
+    "role.rental_provider": "Custom hiring centre renting tractors, harvesters, sprayers per hour/acre — exempt service.",
+    "role.contractor": "MI installer executing drip on contract under subsidy scheme.",
+    "role.importer": "Imports DAP/MOP/urea (canalised for urea via designated agencies) and agrochemical technicals; customs BCD + IGST."
+  },
+  "state_variations": [
+    {
+      "state": "state.PB",
+      "detail": "Urea-heavy wheat–paddy belt; PACS & Markfed handle large share of DAP; tagging complaints common; Punjab bans certain pesticides on basmati (verify list).",
+      "terms": [
+        "khad",
+        "dawai",
+        "Markfed"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "HAFED & PACS fertiliser supply; DAP queues in rabi; Meri Fasal Mera Byora registration linked to subsidies.",
+      "terms": [
+        "khad",
+        "HAFED"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "PCF/cooperative societies (sahkari samiti) sell large share of fertiliser on KCC; private dealers in bazars; nano urea promotion.",
+      "terms": [
+        "samiti",
+        "khad godam"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "MARKFED double-lock centres and PACS; token system in DAP shortage; private dealers in mandis.",
+      "terms": [
+        "double lock kendra",
+        "token"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Krishi seva kendras (KSK) in every village; Vidarbha cotton–soybean udhaar; Bt cotton seed MRP enforced; MI subsidy through MahaDBT portal; Maharashtra dealers' associations (MAFDA) influence practice.",
+      "terms": [
+        "krushi seva kendra",
+        "khat",
+        "biyane",
+        "favarni"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "GSFC/GNFC (state PSU) fertilisers through Gujarat cooperative network; MI subsidy routed through Gujarat Green Revolution Company (GGRC) with supplier empanelment.",
+      "terms": [
+        "khatar",
+        "GGRC",
+        "tapak piyat"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "RAJFED & GSS (gram seva sahkari samiti) sale; high sprinkler adoption; state top-up subsidy on MI and farm ponds.",
+      "terms": [
+        "GSS",
+        "fuvara"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Raitha Samparka Kendras sell subsidised seeds; private agro dealers; arecanut/coffee planters buy specialty inputs.",
+      "terms": [
+        "RSK",
+        "gobbara",
+        "beeja"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Village Rythu Bharosa / Rythu Seva Kendras book seeds & fertilisers for farmers; chilli & cotton pesticide-heavy; agro-dealer credit high.",
+      "terms": [
+        "RBK",
+        "eruvulu",
+        "purugu mandu"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "PACS & DCMS distribute fertiliser; illegal HTBt cotton seed seizures; dealers give credit to tenant farmers.",
+      "terms": [
+        "eruvulu",
+        "vittanalu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "TANFED & primary agricultural cooperative credit societies; Uzhavar-oriented private agro centres; TN restricts some pesticides.",
+      "terms": [
+        "uram",
+        "poochi marundhu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Krishi Bhavans & Kerafed; agro service centres; Kerala bans certain red-label pesticides (verify); rubber & spice plantation inputs.",
+      "terms": [
+        "valam",
+        "keedanashini"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Private dealers dominate; potato/rice inputs; credit from mahajans/dealers.",
+      "terms": [
+        "sar",
+        "kitnashok",
+        "beej"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "No APMC; dealers sell to small holders; Bihar Rajya Beej Nigam (BRBN) subsidised seed via DBT; fertiliser black-marketing complaints in shortage.",
+      "terms": [
+        "khad",
+        "beej"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "PACS/LAMPS supply fertiliser; Odisha State Seeds Corporation; Markfed.",
+      "terms": [
+        "sara",
+        "bihana"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Sikkim declared fully organic: chemical fertilisers and pesticides prohibited; only certified organic inputs sold (verify current enforcement).",
+      "terms": [
+        "organic"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Horticulture (apple) inputs via HPMC/cooperative depots; anti-hail nets & sprayers subsidised.",
+      "terms": [
+        "dawai",
+        "spray schedule"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Apple orchard pesticide schedules; govt depots and private dealers; high-density plantation subsidy.",
+      "terms": [
+        "spray"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Tea garden inputs bought in bulk; small growers via dealers; rice inputs through cooperative.",
+      "terms": [
+        "sar"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Cooperative societies (samitis) give khad-beej on short-term loan recovered at paddy procurement.",
+      "terms": [
+        "samiti",
+        "khad-beej"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JH",
+      "detail": "LAMPS/PACS supply; seed distribution on subsidy.",
+      "terms": [
+        "LAMPS"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Hill districts get freight-subsidised inputs through cooperative depots.",
+      "terms": [
+        "sahkari"
+      ],
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "khad",
+      "lang": "hi_latn",
+      "means": "chg.agri_inputs.product_value"
+    },
+    {
+      "term": "khat",
+      "lang": "mr_latn",
+      "means": "chg.agri_inputs.product_value"
+    },
+    {
+      "term": "khatar",
+      "lang": "gu_latn",
+      "means": "chg.agri_inputs.product_value"
+    },
+    {
+      "term": "eruvu",
+      "lang": "te_latn",
+      "means": "chg.agri_inputs.product_value"
+    },
+    {
+      "term": "uram",
+      "lang": "ta_latn",
+      "means": "chg.agri_inputs.product_value"
+    },
+    {
+      "term": "gobbara",
+      "lang": "kn_latn",
+      "means": "chg.agri_inputs.product_value"
+    },
+    {
+      "term": "sar",
+      "lang": "bn_latn",
+      "means": "chg.agri_inputs.product_value"
+    },
+    {
+      "term": "dawai",
+      "lang": "hi_latn",
+      "means": "chg.agri_inputs.pesticide_value"
+    },
+    {
+      "term": "favarni aushadh",
+      "lang": "mr_latn",
+      "means": "chg.agri_inputs.pesticide_value"
+    },
+    {
+      "term": "purugu mandu",
+      "lang": "te_latn",
+      "means": "chg.agri_inputs.pesticide_value"
+    },
+    {
+      "term": "poochi marundhu",
+      "lang": "ta_latn",
+      "means": "chg.agri_inputs.pesticide_value"
+    },
+    {
+      "term": "beej",
+      "lang": "hi_latn",
+      "means": "chg.agri_inputs.seed_value"
+    },
+    {
+      "term": "biyane",
+      "lang": "mr_latn",
+      "means": "chg.agri_inputs.seed_value"
+    },
+    {
+      "term": "vittanalu",
+      "lang": "te_latn",
+      "means": "chg.agri_inputs.seed_value"
+    },
+    {
+      "term": "byaj",
+      "lang": "hi_latn",
+      "means": "chg.agri_inputs.udhaar_interest"
+    },
+    {
+      "term": "rupaya saikda",
+      "lang": "hi_latn",
+      "means": "chg.agri_inputs.udhaar_interest"
+    },
+    {
+      "term": "vaddi",
+      "lang": "te_latn",
+      "means": "chg.agri_inputs.udhaar_interest"
+    },
+    {
+      "term": "fasal jama",
+      "lang": "hi_latn",
+      "means": "chg.agri_inputs.produce_barter_credit"
+    },
+    {
+      "term": "pashu aahar",
+      "lang": "hi_latn",
+      "means": "chg.agri_inputs.cattle_feed_value"
+    },
+    {
+      "term": "pend",
+      "lang": "mr_latn",
+      "means": "chg.agri_inputs.cattle_feed_value"
+    },
+    {
+      "term": "punnakku",
+      "lang": "ta_latn",
+      "means": "chg.agri_inputs.cattle_feed_value"
+    },
+    {
+      "term": "anudan",
+      "lang": "hi_latn",
+      "means": "chg.agri_inputs.govt_subsidy_info"
+    },
+    {
+      "term": "palledari",
+      "lang": "hi_latn",
+      "means": "chg.agri_inputs.rake_handling"
+    },
+    {
+      "term": "thibak",
+      "lang": "mr_latn",
+      "means": "chg.agri_inputs.mi_system_value"
+    },
+    {
+      "term": "fuvara",
+      "lang": "hi_latn",
+      "means": "chg.agri_inputs.mi_system_value"
+    },
+    {
+      "term": "kalti",
+      "lang": "hi_latn",
+      "means": "chg.agri_inputs.implement_value"
+    },
+    {
+      "term": "bori",
+      "lang": "hi_latn",
+      "means": "fld.agri_inputs.bag_size"
+    },
+    {
+      "term": "basta",
+      "lang": "te_latn",
+      "means": "fld.agri_inputs.bag_size"
+    },
+    {
+      "term": "goni",
+      "lang": "mr_latn",
+      "means": "fld.agri_inputs.bag_size"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "fertiliser licence no",
+      "PoS txn / iFMS",
+      "DAP",
+      "urea 45 kg",
+      "NPK 10:26:26",
+      "CIR no",
+      "insecticide licence",
+      "seed lot no + germination %",
+      "neem coated urea",
+      "subsidy borne by GoI",
+      "Bt cotton BG-II",
+      "Form 21 + chassis no + HP",
+      "PMKSY / drip subsidy"
+    ],
+    "medium": [
+      "kharif/rabi",
+      "bags × MRP",
+      "EC/WP/SC formulation",
+      "zinc sulphate",
+      "hybrid seed packet 450 g/475 g",
+      "rotavator",
+      "cattle feed 50 kg"
+    ],
+    "weak": [
+      "kisan",
+      "village",
+      "acre",
+      "udhaar till harvest"
+    ],
+    "hsn_prefixes": [
+      "3101",
+      "3102",
+      "3103",
+      "3104",
+      "3105",
+      "1209",
+      "3808",
+      "8701",
+      "8432",
+      "8433",
+      "8424",
+      "8413",
+      "8201",
+      "2309",
+      "2306",
+      "2833"
+    ],
+    "units": [
+      "unit.bag",
+      "unit.kilogram",
+      "unit.litre",
+      "unit.millilitre",
+      "unit.pack",
+      "unit.bottle",
+      "unit.acre",
+      "unit.hectare",
+      "unit.piece"
+    ],
+    "negative": [
+      "moisture cut",
+      "arhat",
+      "per candy",
+      "kapas purchase",
+      "KOT",
+      "room tariff",
+      "making charges"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.agri_inputs.rate_le_mrp",
+      "check": "rate ≤ mrp_per_unit for every fertiliser/pesticide/seed line (tolerance ₹0.50)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.agri_inputs.urea_mrp",
+      "check": "urea 45 kg rate ≈ statutory MRP (currently ~₹266.50 incl. taxes — verify); higher → overcharging",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.agri_inputs.qty",
+      "check": "quantity_total = no_of_bags × bag_size (±0.01)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.agri_inputs.back_calc",
+      "check": "taxable + gst = MRP-inclusive line value (±₹1 per invoice)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.agri_inputs.rate_bucket",
+      "check": "seed lines 0%; fertiliser 5%; chemical pesticide 18%; tractor/implements 5%; cattle feed 0% — flag mismatches",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.agri_inputs.subsidy_not_billed",
+      "check": "subsidy_per_unit never added to payable or taxable value",
+      "severity": "error"
+    },
+    {
+      "id": "rule.agri_inputs.expiry",
+      "check": "expiry_date ≥ invoice_date for pesticide/seed lines",
+      "severity": "error"
+    },
+    {
+      "id": "rule.agri_inputs.licence_present",
+      "check": "fertiliser line ⇒ fertiliser_licence_no; pesticide ⇒ insecticide_licence_no; seed ⇒ seed_licence_no",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.agri_inputs.urea_per_acre",
+      "check": "urea bags / land_area_acre ≤ 6 (high usage → diversion risk)",
+      "severity": "info"
+    },
+    {
+      "id": "rule.agri_inputs.interest_calc",
+      "check": "udhaar interest = principal × rate_pm/100 × months (±₹1); rate_pm ≤ 3",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.agri_inputs.mi_subsidy",
+      "check": "govt_subsidy ≤ subsidy_pct × min(invoice_total, cost_norm × area)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.agri_inputs.composition_no_tax",
+      "check": "composition dealer bill shows no GST and carries the composition legend",
+      "severity": "error"
+    },
+    {
+      "id": "rule.agri_inputs.mixed_doc",
+      "check": "invoice with both 0% and taxable lines to unregistered buyer may be invoice-cum-bill of supply",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Village krushi seva kendra udhaar parchi settled at harvest (Yavatmal, Vidarbha)",
+      "scale": "scale.nano",
+      "state": "state.MH",
+      "document": "doc.estimate_kacha_bill",
+      "header": {
+        "shop": "Shri Ganesh Krushi Seva Kendra",
+        "gst_status": "composition (bill of supply in book; parchi given to farmer)",
+        "farmer_name": "Ramesh Wankhede",
+        "village": "Ner",
+        "crop_season": "kharif",
+        "date": "2026-06-20",
+        "credit_due_date": "Diwali (2026-11-20)",
+        "interest_rate_pm": 2
+      },
+      "lines": [
+        {
+          "product": "DAP 18-46-0 50kg",
+          "qty": 2,
+          "rate": 1350.0,
+          "amount": 2700.0,
+          "hsn": "3105"
+        },
+        {
+          "product": "Urea neem coated 45kg",
+          "qty": 2,
+          "rate": 266.5,
+          "amount": 533.0,
+          "hsn": "3102"
+        },
+        {
+          "product": "Bt cotton BG-II 475 g",
+          "qty": 2,
+          "rate": 901.0,
+          "amount": 1802.0,
+          "hsn": "1209"
+        },
+        {
+          "product": "Emamectin benzoate 5% SG 250 g",
+          "qty": 1,
+          "rate": 650.0,
+          "amount": 650.0,
+          "hsn": "3808"
+        }
+      ],
+      "totals": {
+        "principal": 5685.0,
+        "interest_5_months_at_2pct": 568.5,
+        "due_at_harvest": 6253.5,
+        "produce_credit_soybean_1_qtl_at_4600": 4600.0,
+        "cash_received": 1653.5,
+        "balance": 0.0
+      },
+      "notes": "Composition dealer: no GST shown; legend required on bill of supply. Interest is a 'byaj' entry in the bahi, not on the parchi. Soybean taken in settlement is a separate purchase (check APMC trader licence). Rates are MRP-level (DAP/Bt MRP — verify current)."
+    },
+    {
+      "title": "Agro dealer invoice-cum-bill of supply with PoS sale (Ludhiana)",
+      "scale": "scale.small",
+      "state": "state.PB",
+      "document": "doc.invoice_cum_bill_of_supply",
+      "header": {
+        "dealer": "Gill Khad Bhandar",
+        "gstin": "03ABCPG1234K1Z5",
+        "fertiliser_licence_no": "DAO/FERT/LDH/0412",
+        "insecticide_licence_no": "INS/LDH/0098",
+        "seed_licence_no": "SD/LDH/0311",
+        "pos_receipt_no": "2611050012345",
+        "farmer_name": "Gurpreet Singh",
+        "farmer_aadhaar_masked": "XXXX-XXXX-4417",
+        "crop_season": "rabi",
+        "invoice_no": "GKB/26-27/1184",
+        "date": "2026-11-05"
+      },
+      "lines": [
+        {
+          "product": "Urea neem coated 45 kg",
+          "hsn": "3102",
+          "qty": 10,
+          "mrp_rate": 266.5,
+          "line_value_incl_gst": 2665.0,
+          "gst_rate": 5,
+          "taxable_value": 2538.1,
+          "cgst": 63.45,
+          "sgst": 63.45
+        },
+        {
+          "product": "DAP 18-46-0 50 kg",
+          "hsn": "3105",
+          "qty": 5,
+          "mrp_rate": 1350.0,
+          "line_value_incl_gst": 6750.0,
+          "gst_rate": 5,
+          "taxable_value": 6428.57,
+          "cgst": 160.72,
+          "sgst": 160.71
+        },
+        {
+          "product": "Zinc sulphate 21% 10 kg",
+          "hsn": "2833",
+          "qty": 3,
+          "mrp_rate": 620.0,
+          "line_value_incl_gst": 1860.0,
+          "gst_rate": 5,
+          "taxable_value": 1771.43,
+          "cgst": 44.29,
+          "sgst": 44.28
+        },
+        {
+          "product": "Chlorantraniliprole 18.5% SC 150 ml",
+          "hsn": "3808",
+          "qty": 4,
+          "mrp_rate": 1410.0,
+          "line_value_incl_gst": 5640.0,
+          "gst_rate": 18,
+          "taxable_value": 4779.66,
+          "cgst": 430.17,
+          "sgst": 430.17
+        },
+        {
+          "product": "Wheat seed HD-3086 certified 40 kg",
+          "hsn": "1209",
+          "qty": 2,
+          "mrp_rate": 1800.0,
+          "line_value_incl_gst": 3600.0,
+          "gst_rate": 0,
+          "taxable_value": 3600.0,
+          "cgst": 0.0,
+          "sgst": 0.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 19117.76,
+        "cgst": 698.63,
+        "sgst": 698.61,
+        "gross": 20515.0,
+        "round_off": 0.0,
+        "invoice_total": 20515.0,
+        "subsidy_info_on_pos_slip": "per-bag GoI subsidy shown, not charged"
+      },
+      "notes": "All MRP-inclusive lines back-calculated. Seed line nil-rated (bill-of-supply part). Pesticide at 18% (verify CTPR status)."
+    },
+    {
+      "title": "Tractor + rotavator sale with exchange and bank loan (Vidisha)",
+      "scale": "scale.medium",
+      "state": "state.MP",
+      "document": "doc.tax_invoice",
+      "header": {
+        "dealer": "Narmada Tractors",
+        "gstin": "23AAEFN5678L1Z2",
+        "buyer": "Shivraj Patel (unregistered farmer)",
+        "vehicle_chassis_no": "MBNAAAXXXXXX12345",
+        "vehicle_engine_no": "ZJT4XXXX",
+        "financier": "State Bank of India",
+        "invoice_no": "NT/26-27/0419",
+        "date": "2026-10-02"
+      },
+      "lines": [
+        {
+          "item": "47 HP 2WD tractor",
+          "hsn": "8701",
+          "taxable_value": 740000.0,
+          "gst_rate": 5
+        },
+        {
+          "item": "Rotavator 6 ft",
+          "hsn": "8432",
+          "taxable_value": 110000.0,
+          "gst_rate": 5
+        },
+        {
+          "item": "Canopy + drawbar + bumper",
+          "hsn": "8708",
+          "taxable_value": 18000.0,
+          "gst_rate": 18
+        }
+      ],
+      "charges": [
+        {
+          "charge": "chg.agri_inputs.tractor_rto_charges",
+          "amount": 14650.0,
+          "in_taxable_value": false
+        },
+        {
+          "charge": "chg.agri_inputs.tractor_insurance",
+          "amount": 9800.0,
+          "in_taxable_value": false
+        }
+      ],
+      "totals": {
+        "taxable_5pct": 850000.0,
+        "cgst_2_5": 21250.0,
+        "sgst_2_5": 21250.0,
+        "taxable_18pct": 18000.0,
+        "cgst_9": 1620.0,
+        "sgst_9": 1620.0,
+        "invoice_value_goods": 913740.0,
+        "reimbursements": 24450.0,
+        "on_road_total": 938190.0,
+        "less_booking_advance": 21000.0,
+        "less_old_tractor_exchange": 150000.0,
+        "less_bank_loan_disbursed": 520000.0,
+        "balance_cash": 247190.0
+      },
+      "notes": "Accessories at 18% (verify if tractor-specific parts at 5%). Exchange of old tractor is a separate purchase from farmer (unregistered — no GST). TCS not applicable (< ₹10 L). Road tax on agricultural tractor per MP rules (verify)."
+    },
+    {
+      "title": "Drip irrigation system under PMKSY, small farmer, 1 ha cotton (Jalgaon)",
+      "scale": "scale.large",
+      "state": "state.MH",
+      "document": "doc.tax_invoice",
+      "header": {
+        "supplier": "Regional MI company dealer",
+        "scheme_application_id": "MAHADBT/MI/2026/0081234",
+        "farmer_category": "small_marginal",
+        "area_covered_ha": 1.0,
+        "spacing": "1.2 m x 0.6 m inline 16 mm",
+        "date": "2026-07-14"
+      },
+      "lines": [
+        {
+          "item": "Drip system BoQ (laterals, drippers, screen+sand filter, venturi, valves)",
+          "hsn": "8424",
+          "taxable_value": 128000.0,
+          "gst_rate": 5
+        },
+        {
+          "item": "Installation & commissioning",
+          "hsn": "8424",
+          "taxable_value": 6000.0,
+          "gst_rate": 5
+        },
+        {
+          "item": "PVC main/sub-main pipes 63/75 mm",
+          "hsn": "3917",
+          "taxable_value": 9500.0,
+          "gst_rate": 18
+        }
+      ],
+      "totals": {
+        "gst_5": 6700.0,
+        "gst_18": 1710.0,
+        "invoice_total": 151910.0,
+        "cost_norm_per_ha_assumed": 112000.0,
+        "govt_subsidy_55pct_of_lower": 61600.0,
+        "farmer_share": 90310.0
+      },
+      "notes": "Cost norm per ha is notified per spacing by state (assumed figure — verify). GST charged on full value; subsidy reduces farmer's payment only (verify valuation)."
+    },
+    {
+      "title": "Fertiliser company e-invoice to dealer, DAP 30 MT (Gujarat plant → Rajasthan)",
+      "scale": "scale.enterprise_listed",
+      "state": "state.GJ",
+      "document": "doc.tax_invoice",
+      "header": {
+        "supplier_gstin": "24AAACXXXXXX1Z9",
+        "buyer_gstin": "08AAGFXXXXXX1Z1",
+        "place_of_supply": "Rajasthan (08)",
+        "irn": "64-char hash",
+        "e_way_bill": "yes",
+        "rake/truck": "RJ14GB XXXX",
+        "date": "2026-09-28"
+      },
+      "lines": [
+        {
+          "item": "DAP 18-46-0, 50 kg",
+          "hsn": "310530",
+          "no_of_bags": 600,
+          "quantity_kg": 30000,
+          "rate_per_bag": 1160.0,
+          "taxable_value": 696000.0,
+          "igst_rate": 5
+        }
+      ],
+      "totals": {
+        "taxable_value": 696000.0,
+        "igst": 34800.0,
+        "invoice_total": 730800.0,
+        "dealer_resale_mrp_taxable_per_bag": 1285.71,
+        "dealer_margin_per_bag_taxable": 125.71
+      },
+      "notes": "Freight to dealer point borne by company (freight subsidy). Dealer's buyer TDS u/s 194Q (393 in 2025 Act) 0.1% if its turnover > ₹10 cr and purchases from supplier > ₹50 L. Price/margin figures illustrative."
+    }
+  ],
+  "edge_cases": [
+    "Urea sold above MRP with 'loading/bhada' added to disguise overcharge — check rate + per-bag extras against MRP.",
+    "Tagging: every urea invoice carries nano urea/zinc/bio-stimulant — FCO violation and audit signal.",
+    "PoS stock vs physical stock mismatch; PoS sale in farmer's name but bags diverted to industry (urea to plywood/dairy adulteration).",
+    "Seeds (0%) sold with pesticides (18%) and fertiliser (5%) on one bill to an unregistered farmer — invoice-cum-bill of supply; composition dealers include exempt seed turnover in aggregate turnover.",
+    "Udhaar interest charged only in khata at harvest; strictly part of value of supply (sec 15(2)(d)) — almost never declared by nano dealers.",
+    "Barter: dealer receives cotton/soybean against dues — creates a separate produce purchase (APMC licence/market fee, 194Q not applicable to farmer).",
+    "Drip subsidy rejected after installation (land record mismatch) — supplier raises debit on farmer; GST already paid on full value.",
+    "Seed for sowing (exempt) vs same oilseed for crushing (5%) — classification depends on use and labelling.",
+    "Expired pesticide re-labelled — batch/expiry must be on invoice.",
+    "Tractor sold for haulage (commercial) but registered as agricultural to save road tax — RTO compliance issue.",
+    "Fertiliser company credit notes for rate difference/scheme without ITC reversal by dealer (sec 15(3)/34).",
+    "Sikkim/organic zones: chemical input invoice itself is a red flag.",
+    "Bio-stimulants moved under FCO schedule — some products may lose 5% eligibility; rate depends on FCO coverage (verify)."
+  ],
+  "related_verticals": [
+    "vert.agri_mandi_apmc",
+    "vert.agro_processing",
+    "vert.dairy_poultry_fisheries_meat",
+    "vert.kirana_general_retail",
+    "vert.automobile_dealership_service",
+    "vert.equipment_rental_hire",
+    "vert.chemicals_plastics_packaging",
+    "vert.solar_renewable_energy",
+    "vert.financial_services_nbfc",
+    "vert.government_supply_b2g"
+  ],
+  "sources_to_verify": [
+    "Fertiliser (Control) Order 1985 and amendments (cash memo format, dealer registration)",
+    "Department of Fertilizers: NBS subsidy rates per season; urea MRP & dealer margin; iFMS/DBT guidelines",
+    "Insecticides Act 1968 & Insecticides Rules 1971; CIB&RC banned/restricted list",
+    "Seeds Act 1966; Seed (Control) Order 1983; Cotton Seeds Price (Control) Order 2015 annual MRP notification",
+    "CBIC GST 2.0 rate notifications (Sep 2025) for chapters 31, 38, 84, 87 and exemption notification for seeds/feed",
+    "PMKSY-Per Drop More Crop operational guidelines & state cost norms (MahaDBT, GGRC, Horticulture depts)",
+    "Rule 138(14) CGST Rules (e-way bill exemption for exempt goods)",
+    "Income-tax Act 2025 section 393/394 tables (sl. nos. for 194Q/194H/206C(1F) equivalents)"
+  ]
+}

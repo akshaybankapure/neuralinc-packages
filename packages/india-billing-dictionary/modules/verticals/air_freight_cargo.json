@@ -1,0 +1,5015 @@
+{
+  "id": "vert.air_freight_cargo",
+  "name": "Air freight and air cargo – export/import forwarding, airlines/GSAs, terminals, domestic air cargo",
+  "sector": "services",
+  "summary": "Billing for goods moved by air: airline MAWB and forwarder HAWB freight priced on chargeable weight (max of gross and L×B×H/6000, rounded to 0.5 kg) under IATA rate classes (M, N, Q45…Q1000, C, R/S, ULD), plus per-kg fuel and security surcharges, X-ray, AWB fee and coded 'Other Charges' (due carrier / due agent); cargo-terminal TSP and demurrage; DO, CC fee, customs brokerage and EDI; special cargo (DG, perishables, pharma active containers, valuables, live animals). GST: domestic and export freight 18% (export exemption lapsed 1 Oct 2022; POS destination for Indian parties → IGST), import freight up to the Indian customs station exempt; local charges 18% at recipient POS; pure-agent recovery of terminal/duty costs. Freight is often in USD (Rule 34 conversion).",
+  "subsegments": [
+    {
+      "id": "vert.air_freight_cargo.export_forwarding",
+      "name": "Export air forwarding (IATA agent / consolidator)",
+      "notes": "Books airline space, issues HAWBs under a MAWB, clears customs via CHA.",
+      "billing_specifics": [
+        "Freight + MYC + SCC + X-ray + AWB fee on chargeable weight",
+        "Two invoices common: transport (IGST, POS destination) and local charges (CGST+SGST)",
+        "TSP recovered at actuals when terminal invoices are in exporter's name",
+        "Prepaid vs collect per incoterm"
+      ]
+    },
+    {
+      "id": "vert.air_freight_cargo.import_forwarding",
+      "name": "Import air forwarding & DO",
+      "notes": "Destination agent for overseas forwarders; collect shipments.",
+      "billing_specifics": [
+        "Inbound freight (collect) exempt; CC fee, DO, handling, CHA taxable 18%",
+        "Terminal import TSP + demurrage after free time",
+        "Duty paid on behalf as pure agent"
+      ]
+    },
+    {
+      "id": "vert.air_freight_cargo.airline_gsa",
+      "name": "Airline cargo / GSA (general sales agent)",
+      "notes": "Sells airline capacity to agents; CASS settlement.",
+      "billing_specifics": [
+        "MAWB charges: weight charge + due-carrier other charges",
+        "CASS billing to IATA agents fortnightly",
+        "Agent incentives/commission adjustments"
+      ]
+    },
+    {
+      "id": "vert.air_freight_cargo.cargo_terminal",
+      "name": "Airport cargo terminal operator (custodian)",
+      "notes": "AAICLAS and private terminal operators at metro airports.",
+      "billing_specifics": [
+        "Published tariff per kg with minimum per AWB; export, import, transhipment, courier, perishables, DG, valuables",
+        "Demurrage after free time on slab rates; waivers on customs orders",
+        "18% GST; invoices in name of exporter/importer/CHA"
+      ]
+    },
+    {
+      "id": "vert.air_freight_cargo.domestic_air_cargo",
+      "name": "Domestic air cargo (airline/agents)",
+      "notes": "Metro-to-metro, NE, A&N, Ladakh, perishables.",
+      "billing_specifics": [
+        "Per kg with minimum + FSC + SSC + X-ray + AWB fee; 18%",
+        "POS: registered recipient location, else origin state",
+        "Sub-agents sell 'all-in per kg' rates on cash receipts"
+      ]
+    },
+    {
+      "id": "vert.air_freight_cargo.pharma_cold_chain",
+      "name": "Pharma / perishables cold chain",
+      "notes": "Hyderabad, Mumbai, Bengaluru, Ahmedabad pharma exports; Kerala/Punjab perishables to Gulf.",
+      "billing_specifics": [
+        "Active container rental per unit + dry ice; temperature logs",
+        "PIL/PER/COL handling and cool-room storage",
+        "Krishi UDAN-type support for perishables at notified airports (verify)"
+      ]
+    },
+    {
+      "id": "vert.air_freight_cargo.special_cargo",
+      "name": "DG, valuables, live animals, outsize/charter",
+      "notes": "",
+      "billing_specifics": [
+        "DG fee per AWB + DGD preparation",
+        "VAL % of declared value; strongroom",
+        "AVI fees; charter lump sum"
+      ]
+    },
+    {
+      "id": "vert.air_freight_cargo.express_via_air",
+      "name": "Courier / e-commerce exports via air (CSB-IV/V)",
+      "notes": "Express operators using courier terminals.",
+      "billing_specifics": [
+        "Courier slab tariffs (see vert.courier_express_parcel)",
+        "CSB-V for commercial exports with benefits (value cap – verify)"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.freight_forwarder",
+    "role.customs_broker",
+    "role.transporter",
+    "role.service_provider",
+    "role.exporter",
+    "role.importer",
+    "role.pure_agent",
+    "role.commission_agent"
+  ],
+  "typical_channels": [
+    "chan.export",
+    "chan.import",
+    "chan.b2b_credit",
+    "chan.b2b_cash"
+  ],
+  "hsn_sac": [
+    {
+      "code": "9965",
+      "description": "Goods transport services",
+      "gst_rate_pct": 18,
+      "notes": "Air transport of goods 18%.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996531",
+      "description": "Air transport services of letters, parcels and other goods",
+      "gst_rate_pct": 18,
+      "notes": "Inbound international (to customs station in India) exempt; export taxable since 1 Oct 2022.",
+      "confidence": "verify"
+    },
+    {
+      "code": "996712",
+      "description": "Customs house agency services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996713",
+      "description": "Clearing and forwarding services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996719",
+      "description": "Other cargo and baggage handling services (terminal TSP)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996729",
+      "description": "Other storage and warehousing",
+      "gst_rate_pct": 18,
+      "notes": "Forwarder warehouse/demurrage",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996761",
+      "description": "Airport operation services (excl. cargo handling)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996763",
+      "description": "Other supporting services for air transport",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "996603",
+      "description": "Rental services of aircraft with operator (charter)",
+      "gst_rate_pct": 18,
+      "notes": "Classification of cargo charters vs transport of goods – verify",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.chargeable_weight",
+    "bm.tariff_slab",
+    "bm.weight_based",
+    "bm.per_piece",
+    "bm.contract_rate",
+    "bm.cost_plus",
+    "bm.commission",
+    "bm.time_based",
+    "bm.percentage_of_value"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.air_freight_cargo.mawb_no",
+      "name": "Master air waybill (MAWB) number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "MAWB",
+          "MAWB No",
+          "master AWB",
+          "air waybill no",
+          "AWB"
+        ]
+      },
+      "validation": "11 digits: 3-digit IATA airline prefix + 8-digit serial; last serial digit = (first 7 serial digits) mod 7. E.g. 176-12345675, 098-87654324.",
+      "examples": [
+        "176-12345675",
+        "098-87654324"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.hawb_no",
+      "name": "House air waybill (HAWB) number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "HAWB",
+          "house AWB",
+          "HAWB No",
+          "house bill"
+        ]
+      },
+      "validation": "Forwarder-generated alphanumeric (6–20 chars), often prefixed with forwarder code/branch",
+      "examples": [
+        "BOMFRA26-0412",
+        "DEL2611457"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.carrier",
+      "name": "Airline / carrier (and IATA prefix)",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "carrier",
+          "airline",
+          "by first carrier",
+          "operating carrier"
+        ]
+      },
+      "examples": [
+        "Emirates SkyCargo (176)",
+        "Air India (098)"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.flight_no_date",
+      "name": "Flight number / date",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "flight",
+          "flight/date",
+          "FLT",
+          "requested flight"
+        ]
+      },
+      "examples": [
+        "EK 505 / 03 DEC"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.airport_of_departure",
+      "name": "Airport of departure (IATA code)",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "AOD",
+          "airport of departure",
+          "origin",
+          "from"
+        ]
+      },
+      "validation": "3-letter IATA code e.g. BOM DEL BLR MAA HYD CCU COK AMD",
+      "examples": [
+        "BOM"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.airport_of_destination",
+      "name": "Airport of destination (IATA code)",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "AODest",
+          "airport of destination",
+          "destination",
+          "to"
+        ]
+      },
+      "examples": [
+        "FRA"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.routing",
+      "name": "Routing / transit points",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "routing",
+          "via",
+          "to/by"
+        ]
+      },
+      "examples": [
+        "BOM-DXB-FRA"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.shipper",
+      "name": "Shipper name & address",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "shipper",
+          "exporter",
+          "consignor"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.consignee",
+      "name": "Consignee name & address",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "consignee",
+          "importer",
+          "receiver"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.notify_party",
+      "name": "Notify party / also notify",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "notify",
+          "also notify",
+          "notify party"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.agent_iata_code",
+      "name": "Issuing carrier's agent & IATA/CASS code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "agent IATA code",
+          "IATA code",
+          "CASS code",
+          "agent"
+        ]
+      },
+      "validation": "IATA agent numeric code (7 digits + check, format varies – verify)"
+    },
+    {
+      "id": "fld.air_freight_cargo.charges_code",
+      "name": "Charges code / payment",
+      "type": "enum",
+      "enum": [
+        "PP",
+        "CC",
+        "PX",
+        "CX",
+        "partial"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "PP",
+          "prepaid",
+          "CC",
+          "collect",
+          "WT/VAL PPD COLL",
+          "other PPD COLL"
+        ]
+      },
+      "validation": "PP = prepaid at origin; CC = charges collect at destination (attracts CC fee)"
+    },
+    {
+      "id": "fld.air_freight_cargo.currency",
+      "name": "Currency of AWB/invoice",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "currency",
+          "curr",
+          "CUR"
+        ]
+      },
+      "examples": [
+        "INR",
+        "USD",
+        "EUR"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.declared_value_carriage",
+      "name": "Declared value for carriage",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "declared value for carriage",
+          "DVC",
+          "NVD"
+        ]
+      },
+      "validation": "NVD = no value declared → airline liability limited (Montreal Convention SDR/kg – verify current limit)"
+    },
+    {
+      "id": "fld.air_freight_cargo.declared_value_customs",
+      "name": "Declared value for customs",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "declared value for customs",
+          "NCV",
+          "DVC customs"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.handling_information",
+      "name": "Handling information / SHC",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "handling information",
+          "SHC",
+          "special handling",
+          "SSR"
+        ]
+      },
+      "examples": [
+        "PIL CRT 15-25C",
+        "DGR UN3481",
+        "PER COL"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.sb_be_no",
+      "name": "Shipping bill / bill of entry no & date",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SB No",
+          "shipping bill",
+          "BE No",
+          "bill of entry",
+          "LEO date"
+        ]
+      },
+      "validation": "SB/BE numbers 7 digits + date; port code e.g. INBOM4 (air cargo Mumbai) – verify codes"
+    },
+    {
+      "id": "fld.air_freight_cargo.incoterm",
+      "name": "Incoterm 2020",
+      "type": "enum",
+      "enum": [
+        "EXW",
+        "FCA",
+        "CPT",
+        "CIP",
+        "DAP",
+        "DPU",
+        "DDP",
+        "FOB",
+        "CFR",
+        "CIF"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "incoterm",
+          "terms of delivery",
+          "FCA BOM",
+          "EXW"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.roe",
+      "name": "Rate of exchange applied",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ROE",
+          "ex rate",
+          "exchange rate",
+          "conversion rate"
+        ]
+      },
+      "validation": "Rule 34 CGST Rules: services → GAAP rate on date of time of supply; customs assessable value uses CBIC notified rate"
+    },
+    {
+      "id": "fld.air_freight_cargo.igm_egm_no",
+      "name": "IGM / EGM number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IGM",
+          "EGM",
+          "import general manifest",
+          "export general manifest"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.terminal_operator",
+      "name": "Cargo terminal operator",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "terminal",
+          "cargo terminal",
+          "TSP",
+          "custodian"
+        ]
+      },
+      "examples": [
+        "AAICLAS Chennai",
+        "Mumbai air cargo terminal (MIAL)",
+        "GMR Hyderabad Air Cargo"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.free_time_expiry",
+      "name": "Free storage time expiry",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "free time",
+          "free period till",
+          "demurrage from"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.forwarder_invoice_no",
+      "name": "Forwarder invoice number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "invoice no",
+          "bill no",
+          "debit note no"
+        ]
+      },
+      "validation": "≤16 chars per FY; freight (IGST) and local charges (CGST/SGST) often on separate invoices"
+    },
+    {
+      "id": "fld.air_freight_cargo.accounting_information",
+      "name": "Accounting information box",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "accounting information",
+          "acctg info"
+        ]
+      },
+      "examples": [
+        "FREIGHT PREPAID",
+        "FREIGHT COLLECT"
+      ]
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.air_freight_cargo.pieces",
+      "name": "No. of pieces (RCP)",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": true,
+      "aliases": {
+        "en": [
+          "pieces",
+          "RCP",
+          "no of pcs",
+          "pkgs"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.gross_weight",
+      "name": "Gross weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": true,
+      "aliases": {
+        "en": [
+          "gross weight",
+          "G/W",
+          "actual weight"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.weight_unit",
+      "name": "kg / lb",
+      "type": "enum",
+      "enum": [
+        "K",
+        "L"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "kg lb",
+          "K/L"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.rate_class",
+      "name": "Rate class",
+      "type": "enum",
+      "enum": [
+        "M",
+        "N",
+        "Q",
+        "C",
+        "R",
+        "S",
+        "U",
+        "E",
+        "X",
+        "Y",
+        "K"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate class",
+          "RC"
+        ]
+      },
+      "validation": "M minimum; N normal (<45 kg); Q quantity (45/100/300/500/1000 breaks); C specific commodity; R class-rate reduction; S class-rate surcharge; U/E/X/Y ULD; K rate per kg (verify ULD codes)"
+    },
+    {
+      "id": "fld.air_freight_cargo.commodity_item_no",
+      "name": "Commodity item no. (for C) / % (for R/S)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "commodity item no",
+          "CIN",
+          "item no"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.weight_break",
+      "name": "Weight break applied",
+      "type": "enum",
+      "enum": [
+        "MIN",
+        "N",
+        "Q45",
+        "Q100",
+        "Q300",
+        "Q500",
+        "Q1000"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "+45",
+          "+100",
+          "+300",
+          "+500",
+          "+1000",
+          "slab"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.dimensions",
+      "name": "Dimensions L×B×H (cm) × pieces",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "dims",
+          "dimensions",
+          "measurements"
+        ]
+      },
+      "examples": [
+        "8 × 80×60×60 cm"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.volume_cbm",
+      "name": "Volume (CBM)",
+      "type": "quantity",
+      "unit": "unit.cubic_metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CBM",
+          "volume",
+          "MC"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.volumetric_weight",
+      "name": "Volumetric weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "vol wt",
+          "volume weight",
+          "dimensional weight"
+        ]
+      },
+      "validation": "cm³/6000 (= CBM × 166.67)"
+    },
+    {
+      "id": "fld.air_freight_cargo.chargeable_weight",
+      "name": "Chargeable weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": true,
+      "aliases": {
+        "en": [
+          "chargeable weight",
+          "C/W",
+          "chg wt"
+        ]
+      },
+      "validation": "max(gross, volumetric) rounded up to next 0.5 kg; may be raised to next weight break if cheaper"
+    },
+    {
+      "id": "fld.air_freight_cargo.rate_charge",
+      "name": "Rate / charge per kg",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate/charge",
+          "rate",
+          "tariff"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.freight_total",
+      "name": "Total weight charge",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "total",
+          "weight charge",
+          "freight"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.nature_quantity",
+      "name": "Nature & quantity of goods",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "nature and quantity of goods",
+          "description",
+          "commodity",
+          "said to contain"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.uld_type",
+      "name": "ULD type",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ULD",
+          "PMC",
+          "AKE",
+          "PAG",
+          "pallet"
+        ]
+      },
+      "examples": [
+        "PMC",
+        "AKE"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.shc_line",
+      "name": "Special handling code",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SHC"
+        ]
+      },
+      "examples": [
+        "PER",
+        "PIL",
+        "DGR",
+        "AVI",
+        "VAL",
+        "HEA",
+        "COL",
+        "CRT",
+        "ERT",
+        "RCL",
+        "ELI",
+        "ELM"
+      ]
+    },
+    {
+      "id": "fld.air_freight_cargo.temperature_range",
+      "name": "Temperature range",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "temp",
+          "temperature",
+          "2-8C",
+          "15-25C"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.other_charge_code",
+      "name": "Other charges code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "other charges",
+          "OC code"
+        ]
+      },
+      "validation": "2-letter code + C (due carrier) or A (due agent): AWC, MYC, SCC, FCC, RAC, PUA, CHA, CDA …"
+    },
+    {
+      "id": "fld.air_freight_cargo.due_party",
+      "name": "Due agent / due carrier",
+      "type": "enum",
+      "enum": [
+        "A",
+        "C"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "due agent",
+          "due carrier"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.pp_cc_line",
+      "name": "Prepaid / collect (line)",
+      "type": "enum",
+      "enum": [
+        "PP",
+        "CC"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "prepaid",
+          "collect"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.amount_fc",
+      "name": "Amount in foreign currency",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "USD",
+          "EUR",
+          "amount FC"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.roe_line",
+      "name": "ROE (line)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ROE",
+          "ex rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.amount_inr",
+      "name": "Amount in INR",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "INR",
+          "amount ₹"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.gst_rate_line",
+      "name": "GST rate / treatment (line)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST",
+          "tax",
+          "IGST 18%",
+          "exempt"
+        ]
+      }
+    },
+    {
+      "id": "fld.air_freight_cargo.pure_agent_flag",
+      "name": "Pure-agent reimbursement flag",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "reimbursement",
+          "at actuals",
+          "pure agent",
+          "on behalf"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.air_freight_cargo.airline_freight",
+      "name": "Air freight – weight charge (N/Q weight breaks)",
+      "kind": "base_value",
+      "description": "Chargeable weight × rate for the applicable weight break (N <45 kg, Q45, Q100, Q300, Q500, Q1000).",
+      "aliases": {
+        "en": [
+          "air freight",
+          "weight charge",
+          "freight",
+          "A/F",
+          "airfreight",
+          "tariff freight",
+          "net net rate"
+        ],
+        "hi_latn": [
+          "hawai bhada",
+          "air ka bhada",
+          "hawai jahaz bhada"
+        ],
+        "ta_latn": [
+          "vimana sarakku kattanam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "air freight",
+          "weight charge",
+          "Q45",
+          "Q100",
+          "+45",
+          "+100",
+          "+300",
+          "+500"
+        ],
+        "regex": [
+          "(?i)\\bQ\\s?(45|100|300|500|1000)\\b",
+          "(?i)\\+\\s?(45|100|300|500|1000)\\s*kg",
+          "(?i)air\\s*freight"
+        ],
+        "co_occurs_with": [
+          "fld.air_freight_cargo.chargeable_weight",
+          "fld.air_freight_cargo.rate_class"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.chargeable_weight",
+          "calc.tiered",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.air_freight_cargo.chargeable_weight",
+        "formula": "best = min over breaks b ≥ applicable of max(chargeable_kg, b_kg) × rate_b ; never below M",
+        "typical_range": {
+          "INR_per_kg_export_Europe": [
+            120,
+            320
+          ],
+          "USD_per_kg_export_US": [
+            2.5,
+            6
+          ],
+          "INR_per_kg_domestic": [
+            25,
+            90
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996531",
+        "itc": "available",
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Freight Income (forwarder) / Freight Outward (exporter)",
+        "side": "cr"
+      },
+      "printed_as": [
+        "Weight charge",
+        "Air freight",
+        "A/F"
+      ],
+      "edge_cases": [
+        "Weight-break check: 290 kg × Q100 rate may exceed 300 kg × Q300 rate – charge at 300 kg.",
+        "Net-net forwarder rates differ from published TACT rates; AWB may show 'AS AGREED'."
+      ]
+    },
+    {
+      "id": "chg.air_freight_cargo.minimum_charge_m",
+      "name": "Minimum charge (rate class M)",
+      "kind": "charge",
+      "description": "Airline minimum per AWB for the route when weight charge is lower.",
+      "aliases": {
+        "en": [
+          "minimum",
+          "M",
+          "min charge",
+          "MIN"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "minimum",
+          "MIN",
+          " M "
+        ],
+        "regex": [
+          "(?i)\\bmin(imum)?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.minimum_charge"
+        ],
+        "formula": "max(M_amount, weight_charge)",
+        "typical_range": {
+          "INR_domestic": [
+            800,
+            2000
+          ],
+          "USD_international": [
+            50,
+            150
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.specific_commodity_rate",
+      "name": "Specific commodity rate (C)",
+      "kind": "base_value",
+      "description": "Lower rate for a commodity item number on a route (e.g. perishables, garments) with a minimum weight.",
+      "aliases": {
+        "en": [
+          "SCR",
+          "specific commodity rate",
+          "commodity rate",
+          "C rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "SCR",
+          "commodity rate",
+          "C"
+        ],
+        "regex": [
+          "(?i)\\bscr\\b",
+          "(?i)specific\\s*commodity"
+        ],
+        "co_occurs_with": [
+          "fld.air_freight_cargo.commodity_item_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(kg, scr_min_kg) × scr_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.class_rate_rs",
+      "name": "Class rate reduction / surcharge (R/S)",
+      "kind": "adjustment",
+      "description": "Percent of normal rate for classes (newspapers/books R; live animals, valuables, human remains S).",
+      "aliases": {
+        "en": [
+          "class rate",
+          "R",
+          "S",
+          "% of N"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "class rate",
+          "% of normal"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "N_rate × class_pct/100 × chargeable_kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.uld_rate",
+      "name": "ULD / pivot weight charge (U/E)",
+      "kind": "base_value",
+      "description": "Bulk unitised rate per ULD up to pivot weight plus over-pivot rate per kg.",
+      "aliases": {
+        "en": [
+          "ULD rate",
+          "pivot weight",
+          "BUC",
+          "per pallet",
+          "PMC rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ULD",
+          "pivot",
+          "PMC",
+          "AKE",
+          "BUC"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_weight"
+        ],
+        "formula": "uld_basic_charge + max(0, kg − pivot_kg) × over_pivot_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.fuel_surcharge_my",
+      "name": "Fuel surcharge (MY / MYC)",
+      "kind": "charge",
+      "description": "Per-kg fuel surcharge, normally on chargeable weight (some carriers on gross).",
+      "aliases": {
+        "en": [
+          "fuel surcharge",
+          "FSC",
+          "MY",
+          "MYC",
+          "fuel"
+        ],
+        "hi_latn": [
+          "fuel charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "FSC",
+          "MYC",
+          "fuel surcharge",
+          "MY"
+        ],
+        "regex": [
+          "(?i)\\bMY[CA]?\\b",
+          "(?i)\\bf\\.?s\\.?c\\b",
+          "(?i)fuel\\s*sur"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "basis": "fld.air_freight_cargo.chargeable_weight",
+        "formula": "chargeable_kg × fsc_per_kg",
+        "typical_range": {
+          "INR_per_kg_international": [
+            40,
+            140
+          ],
+          "INR_per_kg_domestic": [
+            10,
+            30
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.security_surcharge_sc",
+      "name": "Security surcharge (SC / SCC)",
+      "kind": "charge",
+      "description": "Per-kg airline security surcharge (chargeable or gross weight).",
+      "aliases": {
+        "en": [
+          "security surcharge",
+          "SSC",
+          "SCC",
+          "war risk/security"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "SSC",
+          "SCC",
+          "security surcharge"
+        ],
+        "regex": [
+          "(?i)\\bSC[CA]\\b",
+          "(?i)\\bs\\.?s\\.?c\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "chargeable_kg × ssc_per_kg",
+        "typical_range": {
+          "INR_per_kg": [
+            3,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.xray_screening",
+      "name": "X-ray / security screening charge",
+      "kind": "charge",
+      "description": "Screening of cargo (by airline, terminal or BCAS regulated agent) per kg with minimum.",
+      "aliases": {
+        "en": [
+          "X-ray",
+          "xray",
+          "screening charges",
+          "XRY",
+          "ETD screening"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "x-ray",
+          "xray",
+          "screening",
+          "XDC",
+          "XRC"
+        ],
+        "regex": [
+          "(?i)x[- ]?ray",
+          "(?i)screening"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min, gross_kg × rate_per_kg)",
+        "typical_range": {
+          "INR_per_kg": [
+            1,
+            6
+          ],
+          "INR_min": [
+            150,
+            500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "With freight → freight treatment; billed separately by terminal/RA → 18% local. Other-charge code used varies by carrier (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.awb_fee",
+      "name": "AWB fee (AWC) / e-AWB fee",
+      "kind": "charge",
+      "description": "Per-AWB documentation fee due carrier; forwarders add own HAWB fee.",
+      "aliases": {
+        "en": [
+          "AWB fee",
+          "AWC",
+          "airway bill fee",
+          "AWB charges",
+          "e-AWB"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "AWB fee",
+          "AWC",
+          "AWA",
+          "airway bill fee"
+        ],
+        "regex": [
+          "(?i)\\bAW[CA]\\b",
+          "(?i)a\\.?w\\.?b\\.?\\s*(fee|chg|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per AWB",
+        "typical_range": {
+          "INR": [
+            150,
+            2000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.hawb_doc_fee",
+      "name": "HAWB / documentation fee (forwarder)",
+      "kind": "charge",
+      "description": "Forwarder's documentation/handling fee per house bill.",
+      "aliases": {
+        "en": [
+          "HAWB fee",
+          "documentation",
+          "doc fee",
+          "handling fee",
+          "DO fee origin"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "HAWB",
+          "documentation",
+          "doc charges",
+          "handling"
+        ],
+        "regex": [
+          "(?i)h\\.?a\\.?w\\.?b\\.?\\s*(fee|chg)",
+          "(?i)doc(umentation)?\\s*(fee|chg|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per HAWB",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Local ancillary service (handling, clearance, documentation) – 18%; POS = recipient location if registered (sec 12(2)) → usually CGST+SGST; may be pure agent only if rule 33 conditions met.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.cc_fee",
+      "name": "Charges collect fee (FC / CC fee)",
+      "kind": "charge",
+      "description": "Fee at destination on collect shipments – % of collect charges with minimum.",
+      "aliases": {
+        "en": [
+          "CC fee",
+          "charges collect fee",
+          "FCC",
+          "collect fee",
+          "disbursement on collect"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "CC fee",
+          "FCC",
+          "collect fee"
+        ],
+        "regex": [
+          "(?i)\\bFC[CA]\\b",
+          "(?i)c\\.?c\\.?\\s*fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min_cc, collect_charges × cc_pct/100)",
+        "typical_range": {
+          "pct": [
+            2,
+            5
+          ],
+          "USD_min": [
+            10,
+            30
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Local ancillary service (handling, clearance, documentation) – 18%; POS = recipient location if registered (sec 12(2)) → usually CGST+SGST; may be pure agent only if rule 33 conditions met.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.dg_surcharge",
+      "name": "Dangerous goods surcharge (RA / RAC)",
+      "kind": "charge",
+      "description": "Carrier DG acceptance fee per AWB (often with per-kg element); DGR shipments need Shipper's Declaration.",
+      "aliases": {
+        "en": [
+          "DG surcharge",
+          "dangerous goods fee",
+          "RAC",
+          "DGR",
+          "haz surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DGR",
+          "RAC",
+          "dangerous goods",
+          "UN"
+        ],
+        "regex": [
+          "(?i)\\bRA[CA]\\b",
+          "(?i)\\bdgr?\\b",
+          "(?i)\\bUN\\s?\\d{4}\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight"
+        ],
+        "formula": "flat_per_awb (+ kg × rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.dg_documentation",
+      "name": "DG declaration preparation / DG check fee",
+      "kind": "charge",
+      "description": "Forwarder fee for preparing/ checking DG declaration and labels (IATA DGR-trained staff).",
+      "aliases": {
+        "en": [
+          "DG documentation",
+          "DGD fee",
+          "DG check"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DGD",
+          "DG check",
+          "dangerous goods declaration"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per AWB",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Local ancillary service (handling, clearance, documentation) – 18%; POS = recipient location if registered (sec 12(2)) → usually CGST+SGST; may be pure agent only if rule 33 conditions met.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.perishable_handling",
+      "name": "Perishable / pharma handling (PER/PIL/COL)",
+      "kind": "charge",
+      "description": "Special handling for perishables (fruit, vegetables, flowers, fish) and pharma at terminals – cool chain, priority build-up.",
+      "aliases": {
+        "en": [
+          "perishable handling",
+          "PER",
+          "PIL",
+          "pharma handling",
+          "cool chain",
+          "COL"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "perishable",
+          "PER",
+          "PIL",
+          "pharma",
+          "COL",
+          "2-8"
+        ],
+        "regex": [
+          "(?i)\\b(PER|PIL|COL|CRT|ERT)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min, kg × rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Terminal charges for perishables may carry separate exemptions only where agricultural produce handling is exempt (verify for terminal cool-room services).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.active_container_rental",
+      "name": "Active temperature-controlled container rental",
+      "kind": "charge",
+      "description": "Rental of active containers (e.g. RKN/RAP-type) per unit per lease period, plus dry ice/battery recharge.",
+      "aliases": {
+        "en": [
+          "active container",
+          "Envirotainer",
+          "RKN",
+          "RAP",
+          "container lease",
+          "temp-controlled unit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RKN",
+          "RAP",
+          "active container",
+          "lease"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container",
+          "calc.per_time"
+        ],
+        "formula": "units × rental_per_unit (+ extra days × rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Billed with freight → follows transport (POS destination for exports); billed standalone → rental of equipment 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.passive_packaging",
+      "name": "Passive thermal packaging / thermal blankets",
+      "kind": "charge",
+      "description": "Thermal blankets, gel packs, insulated shippers.",
+      "aliases": {
+        "en": [
+          "thermal blanket",
+          "passive packaging",
+          "gel packs",
+          "dry ice"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "thermal blanket",
+          "dry ice",
+          "gel"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "units × price",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite with forwarding service; sold separately = goods at goods rate.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.live_animals",
+      "name": "Live animals handling (AVI)",
+      "kind": "charge",
+      "description": "Special handling and S-class rates for pets/livestock; vet certificates.",
+      "aliases": {
+        "en": [
+          "AVI",
+          "live animals",
+          "pet shipping"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "AVI",
+          "live animal",
+          "pet"
+        ],
+        "regex": [
+          "(?i)\\bAVI\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "AVI fee + S-class freight",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.valuable_cargo",
+      "name": "Valuable cargo surcharge (VAL)",
+      "kind": "charge",
+      "description": "Surcharge for gold, jewellery, banknotes, high-value electronics; % of declared value or S-class rate; strongroom.",
+      "aliases": {
+        "en": [
+          "VAL",
+          "valuable cargo",
+          "valuables surcharge",
+          "strongroom"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "VAL",
+          "valuable",
+          "strong room"
+        ],
+        "regex": [
+          "(?i)\\bVAL\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_weight"
+        ],
+        "formula": "declared_value_carriage × pct | S-class rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.heavy_outsize",
+      "name": "Heavy / outsize piece surcharge (HEA/BIG)",
+      "kind": "charge",
+      "description": "Per piece above ~150 kg or maindeck-only dimensions; special loading.",
+      "aliases": {
+        "en": [
+          "HEA",
+          "heavy piece",
+          "outsize",
+          "BIG",
+          "maindeck"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "HEA",
+          "heavy",
+          "outsize",
+          "BIG"
+        ],
+        "regex": [
+          "(?i)\\b(HEA|BIG)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_weight"
+        ],
+        "formula": "pieces × rate | kg × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.terminal_export_tsp",
+      "name": "Export terminal storage & processing (TSP) charges",
+      "kind": "charge",
+      "description": "Cargo terminal export handling per kg (chargeable/gross per tariff) with minimum per AWB; separate tariffs for general, perishables, DG, valuables.",
+      "aliases": {
+        "en": [
+          "TSP",
+          "terminal charges",
+          "export handling",
+          "cargo terminal charges",
+          "AAICLAS charges",
+          "terminal handling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TSP",
+          "terminal",
+          "AAICLAS",
+          "export handling"
+        ],
+        "regex": [
+          "(?i)\\bt\\.?s\\.?p\\b",
+          "(?i)terminal\\s*(storage|handling|charges?)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min_per_awb, kg × tsp_rate)",
+        "typical_range": {
+          "INR_per_kg_export_general": [
+            3,
+            10
+          ],
+          "INR_min_per_AWB": [
+            300,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Terminal operator charges 18% to the party named on its invoice; forwarder recovering it at actuals is pure agent only if the terminal invoice is in the client's name.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.terminal_import_tsp",
+      "name": "Import terminal storage & processing (TSP) charges",
+      "kind": "charge",
+      "description": "Import handling per kg with minimum; free-time storage then demurrage.",
+      "aliases": {
+        "en": [
+          "import TSP",
+          "import handling",
+          "terminal charges import",
+          "ICH"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "import handling",
+          "TSP",
+          "terminal"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min, chargeable_kg × rate)",
+        "typical_range": {
+          "INR_per_kg_import": [
+            6,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "Same as export TSP.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.airport_demurrage",
+      "name": "Airport cargo terminal demurrage / storage",
+      "kind": "charge",
+      "description": "Storage after free time (import commonly ~48–72 hours excluding holidays – verify per terminal), per kg per day with slab escalation.",
+      "aliases": {
+        "en": [
+          "demurrage",
+          "storage",
+          "ground rent",
+          "warehouse charges",
+          "SR",
+          "SRC"
+        ],
+        "hi_latn": [
+          "demurage",
+          "damrej",
+          "godown kiraya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "demurrage",
+          "storage",
+          "SRC",
+          "SRA"
+        ],
+        "regex": [
+          "(?i)demurr?age",
+          "(?i)\\bS[OR][CA]\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_weight",
+          "calc.tiered"
+        ],
+        "formula": "Σ_days_after_free (kg × rate_slab(day))",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "notes": "18%; demurrage waivers via custodian/customs certificate for detention by authorities.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.cold_room_storage",
+      "name": "Cold room / cool chain storage at terminal",
+      "kind": "charge",
+      "description": "Temperature-controlled storage per kg per day/hour at terminal pharma/perishable centres.",
+      "aliases": {
+        "en": [
+          "cold room",
+          "cool room",
+          "cold storage",
+          "pharma zone storage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cold room",
+          "cool room",
+          "2-8"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_weight"
+        ],
+        "formula": "kg × hours/days × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Storage of agricultural produce may be exempt (verify for fresh produce at terminals).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.delivery_order_fee",
+      "name": "Delivery order (DO) charges",
+      "kind": "charge",
+      "description": "Fee by airline/consol agent for issuing DO to the consignee/CHA for import release.",
+      "aliases": {
+        "en": [
+          "DO charges",
+          "delivery order",
+          "DO fee",
+          "release order"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "DO",
+          "delivery order"
+        ],
+        "regex": [
+          "(?i)\\bd\\.?o\\.?\\s*(chg|charges?|fee)",
+          "(?i)delivery\\s*order"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per HAWB/MAWB",
+        "typical_range": {
+          "INR": [
+            1000,
+            6000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Local ancillary service (handling, clearance, documentation) – 18%; POS = recipient location if registered (sec 12(2)) → usually CGST+SGST; may be pure agent only if rule 33 conditions met.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.pickup_trucking",
+      "name": "Pickup / trucking to airport (PU)",
+      "kind": "charge",
+      "description": "Road leg from shipper to airport terminal (or terminal to consignee).",
+      "aliases": {
+        "en": [
+          "pickup",
+          "PU",
+          "PUA",
+          "cartage",
+          "trucking",
+          "local transport"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pickup",
+          "PUA",
+          "trucking",
+          "cartage"
+        ],
+        "regex": [
+          "(?i)\\bPU[CA]\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_trip",
+          "calc.per_weight"
+        ],
+        "formula": "per trip by vehicle | kg × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Forwarder's integrated road leg → part of forwarding service 18% (or within export freight); separately invoiced by GTA → GTA rules.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.origin_clearance_handling",
+      "name": "Clearance & handling – origin (CH)",
+      "kind": "charge",
+      "description": "Origin forwarder handling, carting, tallying, labelling at terminal.",
+      "aliases": {
+        "en": [
+          "origin handling",
+          "CHA",
+          "clearance and handling origin",
+          "carting"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "origin handling",
+          "CHA",
+          "carting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight"
+        ],
+        "formula": "flat + kg × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Local ancillary service (handling, clearance, documentation) – 18%; POS = recipient location if registered (sec 12(2)) → usually CGST+SGST; may be pure agent only if rule 33 conditions met.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.destination_clearance_handling",
+      "name": "Clearance & handling – destination (CD)",
+      "kind": "charge",
+      "description": "Destination agent handling/clearance (shown on collect AWBs or billed by destination agent).",
+      "aliases": {
+        "en": [
+          "destination handling",
+          "CDA",
+          "clearance and handling destination",
+          "DTHC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "destination handling",
+          "CDA"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight"
+        ],
+        "formula": "flat + kg × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "If performed abroad and billed in foreign currency to Indian importer → import of service (RCM) where applicable (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.customs_brokerage",
+      "name": "Customs clearance / CHA agency fee",
+      "kind": "charge",
+      "description": "Customs broker's fee for filing SB/BE, examination attendance, LEO/OOC.",
+      "aliases": {
+        "en": [
+          "agency charges",
+          "CHA charges",
+          "customs clearance",
+          "clearing charges",
+          "brokerage"
+        ],
+        "hi_latn": [
+          "clearing charge",
+          "CHA kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "agency",
+          "CHA",
+          "clearance",
+          "clearing"
+        ],
+        "regex": [
+          "(?i)c\\.?h\\.?a\\.?\\s*(fee|chg|charges?)",
+          "(?i)customs\\s*clearance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "flat per SB/BE (+ % of CIF for imports)",
+        "typical_range": {
+          "INR_per_SB": [
+            1500,
+            6000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996712",
+        "notes": "Local ancillary service (handling, clearance, documentation) – 18%; POS = recipient location if registered (sec 12(2)) → usually CGST+SGST; may be pure agent only if rule 33 conditions met.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.customs_broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.edi_filing",
+      "name": "EDI / ICEGATE filing charges",
+      "kind": "charge",
+      "description": "Electronic filing of shipping bill/bill of entry through service centre or own ICEGATE.",
+      "aliases": {
+        "en": [
+          "EDI charges",
+          "filing charges",
+          "ICEGATE",
+          "SB filing",
+          "BE filing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "EDI",
+          "filing",
+          "ICEGATE"
+        ],
+        "regex": [
+          "(?i)\\bedi\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per document",
+        "typical_range": {
+          "INR": [
+            300,
+            1500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Local ancillary service (handling, clearance, documentation) – 18%; POS = recipient location if registered (sec 12(2)) → usually CGST+SGST; may be pure agent only if rule 33 conditions met.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.customs_broker",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.customs_examination",
+      "name": "Customs examination / opening & re-packing",
+      "kind": "charge",
+      "description": "Labour and terminal charges for customs examination, opening, re-packing.",
+      "aliases": {
+        "en": [
+          "examination charges",
+          "opening charges",
+          "repacking",
+          "exam charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "examination",
+          "opening",
+          "repacking"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_piece"
+        ],
+        "formula": "flat or per package",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Local ancillary service (handling, clearance, documentation) – 18%; POS = recipient location if registered (sec 12(2)) → usually CGST+SGST; may be pure agent only if rule 33 conditions met.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.customs_overtime_fee",
+      "name": "Customs overtime / merchant overtime (MOT) fee",
+      "kind": "reimbursement",
+      "description": "Fee payable to Customs for services outside working hours, recovered at actuals.",
+      "aliases": {
+        "en": [
+          "MOT",
+          "overtime fee",
+          "customs OT",
+          "merchant overtime"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "MOT",
+          "overtime"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "as per Customs (Fees for Rendering Services by Customs Officers) regulations – actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Government fee – pure-agent reimbursement (verify current applicability).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.customs_broker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.packing_crating",
+      "name": "Packing / crating / palletisation (PK)",
+      "kind": "charge",
+      "description": "Export-worthy packing, ISPM-15 wooden crates, pallets, shrink wrap, strapping.",
+      "aliases": {
+        "en": [
+          "packing",
+          "crating",
+          "palletisation",
+          "shrink wrap",
+          "strapping",
+          "PK"
+        ],
+        "hi_latn": [
+          "packing kharcha",
+          "lakdi ki peti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "packing",
+          "crating",
+          "pallet",
+          "shrink"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_volume"
+        ],
+        "formula": "pieces × rate | cbm × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Packing service 18%; goods (pallets/crates) sold at their rate – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.labelling_marking",
+      "name": "Labelling / marking",
+      "kind": "charge",
+      "description": "Shipping marks, DG/orientation labels, HAWB labels.",
+      "aliases": {
+        "en": [
+          "labelling",
+          "marking",
+          "labels"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "label",
+          "marking"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Local ancillary service (handling, clearance, documentation) – 18%; POS = recipient location if registered (sec 12(2)) → usually CGST+SGST; may be pure agent only if rule 33 conditions met.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.uld_buildup",
+      "name": "ULD build-up / breakdown charges",
+      "kind": "charge",
+      "description": "Forwarder-built ULDs (BUP) at terminal – build-up and breakdown fees.",
+      "aliases": {
+        "en": [
+          "build up",
+          "BUP",
+          "breakdown",
+          "ULD handling",
+          "UH"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "BUP",
+          "build up",
+          "UHC"
+        ],
+        "regex": [
+          "(?i)\\bBUP\\b",
+          "(?i)\\bUH[CA]\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "ulds × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.cargo_insurance",
+      "name": "Cargo insurance (IN)",
+      "kind": "reimbursement",
+      "description": "Marine cargo (air) insurance arranged by forwarder – premium % of CIF+10%.",
+      "aliases": {
+        "en": [
+          "insurance",
+          "IN",
+          "INA",
+          "cargo insurance",
+          "marine policy"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "insurance",
+          "INA",
+          "premium"
+        ],
+        "regex": [
+          "(?i)\\bIN[CA]\\b",
+          "(?i)insurance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "(CIF × 110%) × premium_pct",
+        "typical_range": {
+          "premium_pct": [
+            0.05,
+            0.3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Insurance premium 18% charged by insurer; forwarder recovering at actuals in client's name = pure agent; markup → its own 18% service.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.awb_amendment",
+      "name": "AWB / SB amendment or cancellation fee",
+      "kind": "charge",
+      "description": "Correction of AWB, manifest, or shipping bill; cancellation after booking.",
+      "aliases": {
+        "en": [
+          "amendment fee",
+          "correction charges",
+          "cancellation",
+          "no-show"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "amendment",
+          "correction",
+          "cancellation",
+          "no show"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per amendment",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Local ancillary service (handling, clearance, documentation) – 18%; POS = recipient location if registered (sec 12(2)) → usually CGST+SGST; may be pure agent only if rule 33 conditions met.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.charter_freight",
+      "name": "Charter freight (lump sum)",
+      "kind": "base_value",
+      "description": "Full/part aircraft charter for project/urgent cargo.",
+      "aliases": {
+        "en": [
+          "charter",
+          "ACMI",
+          "part charter",
+          "freighter charter"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "charter",
+          "part charter"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_trip"
+        ],
+        "formula": "lump sum per flight (+ positioning)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.consol_margin",
+      "name": "Consolidation / co-loading spread",
+      "kind": "informational",
+      "description": "Difference between MAWB (airline) cost and HAWB selling rate – forwarder's margin, not a separate line.",
+      "aliases": {
+        "en": [
+          "consol",
+          "co-loading",
+          "margin",
+          "buy-sell"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "consol",
+          "co-load",
+          "co-loader"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "Σ HAWB charges − MAWB cost",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Forwarder acting as principal pays GST on full HAWB value (not only margin); pure-agent treatment of airline freight is rarely valid when the forwarder issues its own HAWB.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.domestic_air_freight",
+      "name": "Domestic air cargo freight",
+      "kind": "base_value",
+      "description": "Domestic AWB: per kg with minimum + FSC + security + X-ray; booked via airline cargo/GSA or agents.",
+      "aliases": {
+        "en": [
+          "domestic air freight",
+          "domestic cargo",
+          "air cargo charges",
+          "airline cargo"
+        ],
+        "hi_latn": [
+          "hawai cargo",
+          "flight se maal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "domestic",
+          "air cargo",
+          "per kg"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.chargeable_weight",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min, chargeable_kg × rate)",
+        "typical_range": {
+          "INR_per_kg": [
+            25,
+            90
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996531",
+        "notes": "18%; POS registered recipient location, else origin airport state.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.domestic_terminal",
+      "name": "Domestic terminal charges (outbound/inbound)",
+      "kind": "charge",
+      "description": "Domestic cargo terminal handling per kg with minimum (e.g. AAICLAS domestic).",
+      "aliases": {
+        "en": [
+          "domestic TSP",
+          "domestic terminal",
+          "dom handling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "domestic terminal",
+          "TSP"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min, kg × rate)",
+        "typical_range": {
+          "INR_per_kg": [
+            1.5,
+            6
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996719",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.ra_screening",
+      "name": "Regulated agent screening / known-consignor fee",
+      "kind": "charge",
+      "description": "Screening and secure storage by BCAS-approved regulated agent before tender to airline.",
+      "aliases": {
+        "en": [
+          "RA screening",
+          "regulated agent",
+          "known consignor",
+          "secure cargo"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "regulated agent",
+          "RA",
+          "screening"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min, kg × rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Local ancillary service (handling, clearance, documentation) – 18%; POS = recipient location if registered (sec 12(2)) → usually CGST+SGST; may be pure agent only if rule 33 conditions met.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.duties_on_behalf",
+      "name": "Customs duty / IGST paid on behalf",
+      "kind": "reimbursement",
+      "description": "Duty paid by forwarder/CHA from its ICEGATE account on importer's behalf.",
+      "aliases": {
+        "en": [
+          "duty",
+          "customs duty",
+          "duty paid",
+          "IGST paid on behalf"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "duty",
+          "customs duty",
+          "BCD",
+          "IGST"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "as per bill of entry challan",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Pure agent (rule 33): excluded from forwarder's taxable value.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.customs_broker",
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.disbursement_fee",
+      "name": "Disbursement / finance fee on duty advanced",
+      "kind": "charge",
+      "description": "Fee (% of duty with minimum) for funding duty.",
+      "aliases": {
+        "en": [
+          "disbursement fee",
+          "finance charges",
+          "duty funding fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "disbursement",
+          "finance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.minimum_charge"
+        ],
+        "formula": "max(min, duty × pct)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Local ancillary service (handling, clearance, documentation) – 18%; POS = recipient location if registered (sec 12(2)) → usually CGST+SGST; may be pure agent only if rule 33 conditions met.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.forwarder_storage",
+      "name": "Forwarder warehouse storage / consolidation handling",
+      "kind": "charge",
+      "description": "Storage at forwarder's warehouse before tendering; consolidation handling per kg.",
+      "aliases": {
+        "en": [
+          "warehouse charges",
+          "storage",
+          "consolidation handling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "warehouse",
+          "storage",
+          "consol handling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_weight"
+        ],
+        "formula": "kg × days × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996729",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.transit_charges",
+      "name": "Transit / transhipment charges (TR)",
+      "kind": "charge",
+      "description": "Transit handling at hub airports.",
+      "aliases": {
+        "en": [
+          "transit",
+          "transhipment",
+          "TR"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transit",
+          "transhipment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.roe_difference",
+      "name": "Exchange-rate difference / ROE adjustment",
+      "kind": "adjustment",
+      "description": "Difference between ROE used on invoice and bank/agreed rate; lines often bill USD at their own ROE.",
+      "aliases": {
+        "en": [
+          "exchange difference",
+          "ROE difference",
+          "currency adjustment",
+          "CAF"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ROE",
+          "exchange",
+          "currency"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "amount_fc × (roe_invoice − roe_agreed)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Taxable value in foreign currency converted per Rule 34 (services: GAAP rate on date of time of supply); ROE markup is part of consideration.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.agent_commission_incentive",
+      "name": "Airline commission / incentive to agent",
+      "kind": "adjustment",
+      "description": "IATA agent commission (legacy) or volume incentives from airlines – reduces agent's net cost.",
+      "aliases": {
+        "en": [
+          "commission",
+          "incentive",
+          "PLB",
+          "volume incentive"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "incentive"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "freight × pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Incentive received by agent from airline is the agent's supply to the airline (18%) – verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.gst_air",
+      "name": "GST on air freight & forwarding (18%)",
+      "kind": "tax",
+      "description": "IGST 18% on export/domestic freight; CGST+SGST on local charges; import freight exempt.",
+      "aliases": {
+        "en": [
+          "IGST",
+          "CGST",
+          "SGST",
+          "GST 18%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "IGST",
+          "CGST",
+          "SGST"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable × 18/100 by line POS",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996531",
+        "notes": "Transport of goods by air: domestic 18% (SAC 996531). Export (India → abroad) became taxable from 1 Oct 2022 when the exemption lapsed; between Indian supplier and Indian recipient POS = destination outside India (IGST Act sec 12(8) proviso) → IGST 18%. Import (abroad → customs station in India) is exempt (value already in customs assessable value). Surcharges billed with the freight follow it.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.air_freight_cargo.tds_194c",
+      "name": "TDS on freight/forwarding (194C / 2025 Act s.393)",
+      "kind": "tax_withholding",
+      "description": "1%/2% on resident forwarder/agent bills excluding GST & pure-agent items; foreign airlines' freight not subject to TDS (s.172 regime).",
+      "aliases": {
+        "en": [
+          "TDS",
+          "194C"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TDS",
+          "194C"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "taxable_value × (1|2)/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194C; 194J may be applied by some on CHA fees (verify); non-resident airlines taxed under s.172/44BBA with no TDS per CBDT Circular 723/1995; it_2025 equivalents – verify section numbers.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.freight_forwarder",
+          "role.transporter",
+          "role.customs_broker",
+          "role.service_provider"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.fuel_surcharge",
+    "chg.surcharge",
+    "chg.handling",
+    "chg.packing_forwarding",
+    "chg.insurance_transit",
+    "chg.documentation_fee",
+    "chg.demurrage",
+    "chg.reimbursement_pure_agent",
+    "chg.bank_charges",
+    "chg.late_payment_interest",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tds_income_tax"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Volume & volumetric weight",
+      "formula": "cbm = Σ L×B×H/1,000,000 ; vol_kg = Σ L×B×H(cm)/6000 (= cbm × 166.67)",
+      "output": "volumetric_weight"
+    },
+    {
+      "step": 2,
+      "name": "Chargeable weight",
+      "formula": "ceil_0.5(max(gross_kg, vol_kg))",
+      "output": "chargeable_weight",
+      "notes": "lb shipments: round to next 1 lb"
+    },
+    {
+      "step": 3,
+      "name": "Rate class & weight break",
+      "formula": "class = C if SCR applies & cheaper; else N/Q by weight; for each higher break b: alt = max(chargeable, b) × rate_b; choose min",
+      "output": "weight_charge"
+    },
+    {
+      "step": 4,
+      "name": "Minimum",
+      "formula": "weight_charge = max(weight_charge, M)",
+      "output": "weight_charge"
+    },
+    {
+      "step": 5,
+      "name": "Class adjustments",
+      "formula": "R/S: N_rate × pct; ULD: basic + over-pivot",
+      "output": "weight_charge"
+    },
+    {
+      "step": 6,
+      "name": "Carrier surcharges",
+      "formula": "MYC = chargeable × fsc_per_kg ; SCC = chargeable × ssc_per_kg ; X-ray = max(min, gross × rate) ; AWC flat ; RAC/DG ; VAL ; HEA",
+      "output": "due_carrier"
+    },
+    {
+      "step": 7,
+      "name": "Agent charges",
+      "formula": "HAWB/doc fee, pickup, packing, RA screening, DGD, insurance",
+      "output": "due_agent"
+    },
+    {
+      "step": 8,
+      "name": "Collect handling",
+      "formula": "CC fee = max(min, collect_total × pct) at destination",
+      "output": "cc_fee"
+    },
+    {
+      "step": 9,
+      "name": "Terminal",
+      "formula": "TSP = max(min_per_awb, kg × tariff); demurrage = Σ days beyond free × kg × slab_rate",
+      "output": "terminal"
+    },
+    {
+      "step": 10,
+      "name": "Customs",
+      "formula": "CHA fee + EDI + examination + MOT (actuals) + duty on behalf (actuals)",
+      "output": "customs"
+    },
+    {
+      "step": 11,
+      "name": "Currency",
+      "formula": "amount_inr = amount_fc × ROE (Rule 34: services – GAAP rate on time of supply)",
+      "output": "inr"
+    },
+    {
+      "step": 12,
+      "name": "Classify lines for GST",
+      "formula": "export/domestic transport (+ surcharges) → IGST 18% (export POS destination); import transport → exempt; local services → POS recipient (CGST+SGST/IGST); pure-agent → outside value",
+      "output": "tax_class"
+    },
+    {
+      "step": 13,
+      "name": "Tax",
+      "formula": "Σ taxable_by_class × 18%",
+      "output": "gst"
+    },
+    {
+      "step": 14,
+      "name": "Invoice total",
+      "formula": "taxable + gst + exempt + pure_agent ± round_off",
+      "output": "invoice_total"
+    },
+    {
+      "step": 15,
+      "name": "Withholding",
+      "formula": "TDS 194C on taxable value excluding GST & reimbursements (resident forwarders)",
+      "output": "tds"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.airway_bill_master",
+      "when": "Airline contract of carriage (MAWB), 11-digit number, issued by airline/IATA agent",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.airway_bill_house",
+      "when": "Forwarder's HAWB to each shipper under a consol MAWB",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.commercial_invoice",
+      "when": "Exporter's invoice for customs and consignee",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.export_invoice",
+      "when": "GST export invoice (LUT or IGST) for the goods",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "Pieces, dims, weights – basis for volumetric weight",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.shipping_bill",
+      "when": "Export customs declaration (LEO before tendering)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "Import customs declaration",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.delivery_order",
+      "when": "Import release order from airline/consol agent",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.certificate_of_origin",
+      "when": "Preferential/required by buyer",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.insurance_policy",
+      "when": "Cargo insurance (CIP/CIF)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "Forwarder/CHA/terminal invoices (often split: freight IGST vs local CGST/SGST)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "Forwarders/terminals with AATO > ₹5 cr – B2B and export-of-service invoices",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "Post-shipment charges (demurrage, amendments)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "Rate corrections, weight re-measurement",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.pod",
+      "when": "Delivery to consignee/terminal release",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.letter_of_credit",
+      "when": "LC-backed exports require AWB consigned to bank",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ebrc",
+      "when": "Export realisation (exporter's side)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.courier_docket",
+      "when": "Express/courier exports via air",
+      "mandatory": false
+    }
+  ],
+  "document_flows": [
+    {
+      "name": "Export air consol",
+      "flow": [
+        "doc.proforma_invoice",
+        "doc.export_invoice",
+        "doc.packing_list",
+        "doc.shipping_bill",
+        "doc.airway_bill_house",
+        "doc.airway_bill_master",
+        "doc.tax_invoice",
+        "doc.ebrc"
+      ],
+      "notes": "Booking → carting at terminal (TSP) → customs exam/LEO → MAWB/HAWB → flight → forwarder invoices."
+    },
+    {
+      "name": "Import air (collect)",
+      "flow": [
+        "doc.airway_bill_master",
+        "doc.airway_bill_house",
+        "doc.delivery_order",
+        "doc.bill_of_entry",
+        "doc.tax_invoice",
+        "doc.pod"
+      ],
+      "notes": "IGM → DO against CC charges → BE & duty → terminal TSP/demurrage → out-of-charge → delivery."
+    },
+    {
+      "name": "Domestic air cargo",
+      "flow": [
+        "doc.tax_invoice",
+        "doc.e_way_bill",
+        "doc.airway_bill_master",
+        "doc.pod"
+      ],
+      "notes": "E-way bill applies to goods moved by air too (Part B: AWB no. & date)."
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.igst",
+      "when": "Export freight between Indian parties (POS destination); inter-state domestic air cargo/local charges",
+      "notes": "18%"
+    },
+    {
+      "tax": "tax.gst.cgst",
+      "when": "Local charges / domestic air cargo where POS = supplier state",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "Same",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "Intra-UT (e.g. Chandigarh, Ladakh, A&N)",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "Import of services from overseas agents (destination handling billed to Indian party) where applicable",
+      "notes": "Verify case by case"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "Resident forwarders/CHA/terminals",
+      "notes": "it_1961: 194C (194J sometimes on CHA – verify); it_2025: s.393 Table (verify)"
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "Import duty (pure-agent recovery)",
+      "notes": "Air freight included in assessable value (capped at 20% of FOB – verify)"
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "Import IGST paid on BE",
+      "notes": "Pure-agent recovery"
+    },
+    {
+      "tax": "tax.customs.sws",
+      "when": "Import social welfare surcharge",
+      "notes": ""
+    },
+    {
+      "tax": "tax.foreign.vat",
+      "when": "Destination charges billed by foreign agents may include foreign VAT",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.air_freight_cargo.awb_issuance",
+      "name": "AWB issuance & e-AWB",
+      "applies_when": "Every air shipment",
+      "detail": "MAWB by airline/IATA agent with valid prefix & check digit; e-AWB under IATA e-freight resolutions; HAWB by forwarder.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.air_freight_cargo.bcas_security",
+      "name": "BCAS cargo security",
+      "applies_when": "All outbound air cargo",
+      "detail": "Screening by airline/terminal or BCAS regulated agent; known consignor programme.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.air_freight_cargo.dgr",
+      "name": "IATA Dangerous Goods Regulations",
+      "applies_when": "DG shipments",
+      "detail": "Shipper's Declaration, trained staff, labels; carrier acceptance check.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.air_freight_cargo.customs_export",
+      "name": "Export customs – shipping bill & LEO",
+      "applies_when": "International exports",
+      "detail": "SB via ICEGATE; LEO before loading; EGM by airline.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.air_freight_cargo.customs_import",
+      "name": "Import customs – bill of entry",
+      "applies_when": "International imports",
+      "detail": "BE filed (advance/prior), duty payment, out-of-charge; IGM by airline.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.air_freight_cargo.cblr",
+      "name": "Customs broker licence (CBLR 2018)",
+      "applies_when": "Persons filing customs documents for others",
+      "detail": "Licence, KYC of clients, obligations.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.air_freight_cargo.gst_pos_export_freight",
+      "name": "POS & taxability of export freight",
+      "applies_when": "Forwarder/airline billing Indian exporter",
+      "detail": "POS destination outside India (sec 12(8) proviso) → IGST 18%; export exemption lapsed 30 Sep 2022 (verify continuing position).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.air_freight_cargo.lut_export_service",
+      "name": "LUT for export of services",
+      "applies_when": "Forwarder billing overseas agents/recipients",
+      "detail": "LUT (RFD-11) each FY; realisation in convertible foreign exchange (or INR where RBI permits).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.air_freight_cargo.e_invoice",
+      "name": "E-invoice",
+      "applies_when": "AATO > ₹5 cr",
+      "detail": "IRN for B2B and export invoices of forwarders/terminals.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.air_freight_cargo.eway_air",
+      "name": "E-way bill for domestic air",
+      "applies_when": "Domestic air movement > ₹50,000",
+      "detail": "Part B: transport document no. (AWB) and date.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.air_freight_cargo.tds_nonresident_airline",
+      "name": "No TDS on freight to non-resident airlines",
+      "applies_when": "Payments to foreign airlines/GSA for freight",
+      "detail": "s.172/44BBA regime and CBDT Circular 723/1995 (1961 Act); verify 2025-Act equivalents.",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Sub-agent near an airport (often unregistered or composition-ineligible service provider) booking domestic cargo for traders – 'all-in ₹/kg' cash receipt, airline AWB issued by a registered GSA/agent; no volumetric checks until the terminal weighs; perishables (fish, flowers, vegetables) booked daily on cash.",
+    "scale.micro": "Small IATA/non-IATA forwarder co-loading through consolidators; Excel/Tally invoices; CHA tie-up; buys MAWB space via co-loaders, issues HAWBs.",
+    "scale.small": "Registered forwarder + CHA licence under CBLR 2018; forwarding software; separate freight (IGST) and local charge invoices; LUT for export-of-service billing to overseas agents.",
+    "scale.medium": "Multi-city IATA agent with CASS, own consol MAWBs, pharma/perishable desks, e-AWB, ICEGATE direct filing; e-invoicing.",
+    "scale.large": "National forwarder/3PL with ERP, rate engines, customer portals, multi-GSTIN, contract airline allocations, active container leasing.",
+    "scale.enterprise_listed": "Listed logistics groups and airport/terminal operators: published tariffs, Ind-AS revenue (principal vs agent judgments), large pharma contracts, airline GSA businesses, automated CASS reconciliation."
+  },
+  "role_variations": {
+    "role.freight_forwarder": "Principal on HAWB: GST on full HAWB value; pure agent only for items billed in client's name at actuals; may export services to overseas agents under LUT.",
+    "role.customs_broker": "CBLR 2018 licence; agency fee 18%; duties/terminal charges as pure agent.",
+    "role.transporter": "Airline/GSA: MAWB charges due carrier; foreign airlines bill in FC; domestic airlines issue tax invoices.",
+    "role.exporter": "Chooses incoterm; pays prepaid freight (IGST 18% since Oct 2022, ITC available); terminal invoices in own name.",
+    "role.importer": "Pays collect charges, DO, TSP, demurrage, duty; inbound freight exempt.",
+    "role.pure_agent": "Recovers terminal/duty/MOT at actuals meeting rule 33 conditions.",
+    "role.commission_agent": "Airline sales agent earning incentives/commission (18% on supply to airline – verify).",
+    "role.service_provider": "Cargo terminal operator billing published TSP tariffs."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "Mumbai CSIA – largest international air cargo gateway (terminal operated under MIAL); Pune limited international freighter ops; pharma/garment/engineering exports.",
+      "terms": [
+        "BOM",
+        "TSP",
+        "MIAL"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Delhi IGI – multiple cargo terminal operators (verify current operators); North India gateway incl. garments from NCR.",
+      "terms": [
+        "DEL"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru KIA – electronics, perishables, pharma; private terminal operators (verify names).",
+      "terms": [
+        "BLR"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad RGIA – GMR Hyderabad Air Cargo, major pharma export hub with temperature-controlled zone.",
+      "terms": [
+        "HYD",
+        "pharma zone"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Chennai – AAICLAS-operated cargo complex; Coimbatore & Tiruchirappalli for Gulf perishables.",
+      "terms": [
+        "MAA",
+        "AAICLAS"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata – AAICLAS; gateway for NE and Bangladesh/Bhutan transhipments.",
+      "terms": [
+        "CCU"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Kochi (CIAL), Thiruvananthapuram, Kozhikode – seafood, vegetables & fruits to Gulf in bellies.",
+      "terms": [
+        "COK",
+        "TRV",
+        "CCJ"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Ahmedabad – pharma/diamonds/textiles; Surat limited cargo.",
+      "terms": [
+        "AMD"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Amritsar – perishables (kinnow, vegetables) to Gulf; Mohali/Chandigarh limited.",
+      "terms": [
+        "ATQ"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CH",
+      "detail": "Chandigarh airport cargo – UT → CGST + UTGST on intra-UT local charges.",
+      "terms": [
+        "IXC",
+        "UTGST"
+      ],
+      "confidence": "statutory"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Lucknow/Varanasi cargo; Noida International (Jewar) airport cargo hub coming up (verify operational status).",
+      "terms": [
+        "LKO",
+        "VNS"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Guwahati – NE air cargo gateway; perishables (pineapple, ginger) under Krishi UDAN type schemes (verify).",
+      "terms": [
+        "GAU",
+        "Krishi UDAN"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MN",
+      "detail": "Imphal – air cargo lifeline during road blockades; high demand-driven domestic rates.",
+      "terms": [
+        "IMF"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Agartala – domestic cargo; special category state.",
+      "terms": [
+        "IXA"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "Lengpui (Aizawl) – limited cargo.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.NL",
+      "detail": "Dimapur – domestic cargo.",
+      "terms": [
+        "DMU"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AR",
+      "detail": "Itanagar (Hollongi) – limited cargo.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.ML",
+      "detail": "Shillong (Umroi) – limited; cargo via Guwahati.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Pakyong limited; cargo via Bagdogra (WB).",
+      "terms": [
+        "IXB"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Srinagar – fruit/saffron/handicrafts outbound; winter road closures raise air demand.",
+      "terms": [
+        "SXR"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.LA",
+      "detail": "Leh – essential supplies by air; UT → CGST+UTGST; high rates & weight restrictions in summer heat.",
+      "terms": [
+        "IXL"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AN",
+      "detail": "Port Blair – air cargo for perishables/medicines; UT → CGST+UTGST intra-UT; mainland-to-island POS rules matter.",
+      "terms": [
+        "IXZ"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.LD",
+      "detail": "Agatti – very limited cargo capacity.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Goa – Dabolim and Mopa (Manohar International) airports; seafood/pharma limited.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Bhubaneswar – domestic & limited international cargo.",
+      "terms": [
+        "BBI"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Jaipur – gems/jewellery/handicraft exports; valuables handling.",
+      "terms": [
+        "JAI",
+        "VAL"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Indore – cargo terminal with perishables/pharma exports (verify international freighter ops).",
+      "terms": [
+        "IDR"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Patna – domestic cargo; litchi season perishables (Muzaffarpur) via Patna/Darbhanga.",
+      "terms": [
+        "PAT"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Visakhapatnam, Vijayawada – seafood (shrimp) perishables.",
+      "terms": [
+        "VTZ"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Raipur – domestic.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Ranchi – domestic.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Dehradun – domestic limited.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "No major cargo airport; uses Delhi IGI.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Negligible air cargo.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PY",
+      "detail": "Negligible air cargo; Chennai gateway.",
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DH",
+      "detail": "Uses Mumbai/Surat gateways.",
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "hawai bhada",
+      "lang": "hi_latn",
+      "means": "chg.air_freight_cargo.airline_freight"
+    },
+    {
+      "term": "hawai cargo / flight se maal",
+      "lang": "hi_latn",
+      "means": "chg.air_freight_cargo.domestic_air_freight"
+    },
+    {
+      "term": "MAWB",
+      "lang": "en",
+      "means": "doc.airway_bill_master"
+    },
+    {
+      "term": "HAWB",
+      "lang": "en",
+      "means": "doc.airway_bill_house"
+    },
+    {
+      "term": "DO",
+      "lang": "en",
+      "means": "chg.air_freight_cargo.delivery_order_fee"
+    },
+    {
+      "term": "TSP",
+      "lang": "en",
+      "means": "chg.air_freight_cargo.terminal_export_tsp",
+      "note": "terminal storage & processing"
+    },
+    {
+      "term": "MYC",
+      "lang": "en",
+      "means": "chg.air_freight_cargo.fuel_surcharge_my"
+    },
+    {
+      "term": "SCC",
+      "lang": "en",
+      "means": "chg.air_freight_cargo.security_surcharge_sc"
+    },
+    {
+      "term": "AWC",
+      "lang": "en",
+      "means": "chg.air_freight_cargo.awb_fee"
+    },
+    {
+      "term": "FCC / CC fee",
+      "lang": "en",
+      "means": "chg.air_freight_cargo.cc_fee"
+    },
+    {
+      "term": "RAC",
+      "lang": "en",
+      "means": "chg.air_freight_cargo.dg_surcharge"
+    },
+    {
+      "term": "demurage / damrej",
+      "lang": "hi_latn",
+      "means": "chg.air_freight_cargo.airport_demurrage"
+    },
+    {
+      "term": "CHA charges / clearing charge",
+      "lang": "hi_latn",
+      "means": "chg.air_freight_cargo.customs_brokerage"
+    },
+    {
+      "term": "co-loader",
+      "lang": "en",
+      "means": "chg.air_freight_cargo.consol_margin"
+    },
+    {
+      "term": "PIL / PER",
+      "lang": "en",
+      "means": "chg.air_freight_cargo.perishable_handling"
+    },
+    {
+      "term": "RKN",
+      "lang": "en",
+      "means": "chg.air_freight_cargo.active_container_rental"
+    },
+    {
+      "term": "NVD",
+      "lang": "en",
+      "means": "fld.air_freight_cargo.declared_value_carriage",
+      "note": "no value declared"
+    },
+    {
+      "term": "AS AGREED",
+      "lang": "en",
+      "means": "fld.air_freight_cargo.rate_charge",
+      "note": "rate suppressed on AWB"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "MAWB / HAWB number",
+      "airport of departure/destination IATA codes",
+      "chargeable weight + rate class",
+      "MYC / SCC / AWC other charges",
+      "Q45/Q100/+45 weight breaks",
+      "TSP / terminal charges",
+      "delivery order",
+      "IGM/EGM",
+      "SAC 996531"
+    ],
+    "medium": [
+      "volumetric /6000",
+      "X-ray",
+      "CC fee",
+      "DGR / PIL / PER",
+      "shipping bill / bill of entry",
+      "ROE USD"
+    ],
+    "weak": [
+      "air",
+      "cargo",
+      "freight",
+      "flight"
+    ],
+    "hsn_prefixes": [
+      "9965",
+      "996531",
+      "996712",
+      "996713",
+      "996719",
+      "996761",
+      "996763"
+    ],
+    "units": [
+      "unit.kilogram",
+      "unit.cubic_metre",
+      "unit.piece",
+      "unit.pallet",
+      "unit.day"
+    ],
+    "regex": {
+      "awb": "\\b(\\d{3})[- ]?(\\d{4})[ ]?(\\d{3})(\\d)\\b",
+      "awb_compact": "\\b(\\d{3})[- ]?(\\d{8})\\b",
+      "awb_check": "int(serial[:7]) % 7 == int(serial[7]); e.g. 176-12345675 (1234567 mod 7 = 5), 098-87654324 (8765432 mod 7 = 4)",
+      "hawb": "(?i)\\bHAWB\\s*(?:no\\.?|#)?\\s*[:\\-]?\\s*([A-Z0-9][A-Z0-9\\-/]{5,19})",
+      "iata_airport": "\\b(BOM|DEL|BLR|MAA|HYD|CCU|COK|AMD|TRV|CCJ|ATQ|GAU|IXZ|IXL|SXR|PNQ|JAI|LKO|GOI|GOX|BBI|IDR|PAT|VTZ|IXC|IMF|IXA|IXB|CJB|TRZ|NAG|[A-Z]{3})\\b",
+      "other_charge_code": "\\b(AW|MY|SC|FC|RA|IN|PU|CH|CD|SO|SR|UH|XB|XD|CG|FE|TR|PK)(C|A)\\b",
+      "weight_break": "(?i)\\b(Q\\s?(45|100|300|500|1000)|\\+\\s?(45|100|300|500|1000))\\b",
+      "volumetric": "(?i)/\\s*6000|166\\.67\\s*kg"
+    },
+    "negative": [
+      "bill of lading",
+      "container",
+      "TEU",
+      "LR No",
+      "vehicle no",
+      "per MT",
+      "consignment note GTA",
+      "rake"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.air_freight_cargo.vol_6000",
+      "check": "volumetric_weight = Σ L×B×H(cm)/6000 (±0.1 kg)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.air_freight_cargo.chargeable_max",
+      "check": "chargeable_weight = ceil_0.5(max(gross_weight, volumetric_weight))",
+      "severity": "error"
+    },
+    {
+      "id": "rule.air_freight_cargo.weight_break",
+      "check": "weight_charge = min over breaks of max(chargeable, break) × rate_break; ≥ M minimum",
+      "severity": "error"
+    },
+    {
+      "id": "rule.air_freight_cargo.fsc_per_kg",
+      "check": "MYC = chargeable_weight × fsc_rate (or gross if contract says) (±₹1)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.air_freight_cargo.ssc_per_kg",
+      "check": "SCC = chargeable_weight × ssc_rate (±₹1)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.air_freight_cargo.xray_min",
+      "check": "X-ray = max(min, gross_kg × rate)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.air_freight_cargo.awb_mod7",
+      "check": "MAWB 8-digit serial: last digit = first 7 digits mod 7; prefix is a valid IATA airline code",
+      "severity": "error"
+    },
+    {
+      "id": "rule.air_freight_cargo.cc_fee",
+      "check": "CC fee = max(min, collect_total × pct) only when charges_code = CC",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.air_freight_cargo.demurrage_days",
+      "check": "demurrage days = max(0, storage_days − free_days) per terminal calendar; amount = Σ kg × slab_rate",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.air_freight_cargo.export_freight_gst",
+      "check": "Export freight between Indian parties carries IGST 18% (not exempt, not CGST/SGST)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.air_freight_cargo.import_freight_exempt",
+      "check": "Inbound international freight up to Indian customs station shown as exempt; destination local charges taxed 18%",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.air_freight_cargo.pure_agent_conditions",
+      "check": "Reimbursement lines excluded from taxable value only if third-party invoice is in client's name and recovered at actuals",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.air_freight_cargo.roe_rule34",
+      "check": "INR = FC × ROE; ROE within tolerance of RBI/GAAP rate on invoice date; flag markup > 1%",
+      "severity": "info"
+    },
+    {
+      "id": "rule.air_freight_cargo.hawb_le_mawb_wt",
+      "check": "Σ HAWB chargeable weights ≤ MAWB chargeable weight (consol)",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Export air consol – Mumbai (BOM) → Frankfurt (FRA), engineering parts, prepaid",
+      "scale": "scale.medium",
+      "state": "state.MH",
+      "header": {
+        "forwarder_invoice_no": "BOM/AE/26-27/1182 (freight) & BOM/LC/26-27/0907 (local)",
+        "mawb_no": "176-12345675",
+        "hawb_no": "BOMFRA26-0412",
+        "airport_of_departure": "BOM",
+        "airport_of_destination": "FRA",
+        "routing": "BOM-DXB-FRA",
+        "charges_code": "PP",
+        "incoterm": "CPT",
+        "shipper": "Bhiwandi engineering exporter (GSTIN 27…)",
+        "sb_no": "SB 7xxxxxx dated 02-12-2026"
+      },
+      "lines": [
+        {
+          "field": "fld.air_freight_cargo.volumetric_weight",
+          "desc": "8 × 80×60×60 cm / 6000",
+          "value": 384
+        },
+        {
+          "field": "fld.air_freight_cargo.gross_weight",
+          "value": 340
+        },
+        {
+          "field": "fld.air_freight_cargo.chargeable_weight",
+          "value": 384
+        },
+        {
+          "charge": "chg.air_freight_cargo.airline_freight",
+          "desc": "Q300 384 kg × ₹185 (Q500 check: 500 × ₹170 = ₹85,000 – not cheaper)",
+          "amount": 71040
+        },
+        {
+          "charge": "chg.air_freight_cargo.fuel_surcharge_my",
+          "desc": "MYC 384 × ₹95",
+          "amount": 36480
+        },
+        {
+          "charge": "chg.air_freight_cargo.security_surcharge_sc",
+          "desc": "SCC 384 × ₹12",
+          "amount": 4608
+        },
+        {
+          "charge": "chg.air_freight_cargo.xray_screening",
+          "desc": "340 kg gross × ₹4",
+          "amount": 1360
+        },
+        {
+          "charge": "chg.air_freight_cargo.awb_fee",
+          "desc": "AWC",
+          "amount": 1500
+        },
+        {
+          "charge": "chg.air_freight_cargo.hawb_doc_fee",
+          "desc": "local invoice",
+          "amount": 1000
+        },
+        {
+          "charge": "chg.air_freight_cargo.customs_brokerage",
+          "desc": "local invoice",
+          "amount": 2500
+        },
+        {
+          "charge": "chg.air_freight_cargo.edi_filing",
+          "desc": "local invoice",
+          "amount": 1000
+        },
+        {
+          "charge": "chg.air_freight_cargo.pickup_trucking",
+          "desc": "Bhiwandi → BOM terminal, local invoice",
+          "amount": 3500
+        },
+        {
+          "charge": "chg.air_freight_cargo.terminal_export_tsp",
+          "desc": "Pure agent: terminal invoice in exporter's name 384 × ₹7 = ₹2,688 + GST 18% ₹483.84",
+          "amount": 3171.84
+        }
+      ],
+      "totals": {
+        "freight_invoice_taxable": 114988,
+        "freight_invoice_igst_18": 20697.84,
+        "local_invoice_taxable": 8000,
+        "local_cgst_9": 720,
+        "local_sgst_9": 720,
+        "pure_agent_reimbursement": 3171.84,
+        "grand_total_both": 148297.68,
+        "round_off": 0.32,
+        "grand_total_rounded": 148298,
+        "tds_194c_2pct_on_122988": 2460
+      },
+      "notes": "Freight invoice: POS = destination outside India (sec 12(8) proviso) → IGST although both parties in MH. Local invoice: POS = recipient (MH) → CGST+SGST. Exporter takes ITC of both and of the terminal's GST."
+    },
+    {
+      "title": "Import air collect – Hong Kong (HKG) → Delhi (DEL), electronics, USD freight",
+      "scale": "scale.small",
+      "state": "state.DL",
+      "header": {
+        "mawb_no": "160-xxxxxxxx (airline prefix 160)",
+        "hawb_no": "HKGDEL2611457",
+        "charges_code": "CC",
+        "incoterm": "FCA Hong Kong",
+        "consignee": "Delhi electronics importer (GSTIN 07…)",
+        "roe": "84.50 (illustrative)",
+        "chargeable_weight": 250
+      },
+      "lines": [
+        {
+          "charge": "chg.air_freight_cargo.airline_freight",
+          "desc": "Collect freight 250 kg × USD 5.80 = USD 1,450 × 84.50",
+          "amount": 122525,
+          "gst": "exempt – inbound air freight to customs station"
+        },
+        {
+          "charge": "chg.air_freight_cargo.cc_fee",
+          "desc": "5% × ₹1,22,525",
+          "amount": 6126.25
+        },
+        {
+          "charge": "chg.air_freight_cargo.delivery_order_fee",
+          "amount": 3500
+        },
+        {
+          "charge": "chg.air_freight_cargo.customs_brokerage",
+          "amount": 3000
+        },
+        {
+          "charge": "chg.air_freight_cargo.edi_filing",
+          "desc": "BE filing",
+          "amount": 800
+        },
+        {
+          "charge": "chg.air_freight_cargo.terminal_import_tsp",
+          "desc": "Pure agent: 250 × ₹10.50 = ₹2,625 + demurrage 2 days × 250 kg × ₹2 = ₹1,000; + GST 18% ₹652.50 (terminal invoice in importer's name)",
+          "amount": 4277.5
+        }
+      ],
+      "totals": {
+        "exempt_value": 122525,
+        "taxable_value": 13426.25,
+        "cgst_9": 1208.36,
+        "sgst_9": 1208.36,
+        "pure_agent": 4277.5,
+        "invoice_total": 142645.47,
+        "round_off": -0.47,
+        "payable": 142645
+      },
+      "notes": "Customs assessable value includes the air freight (capped at 20% of FOB if higher – verify). Duty paid by importer directly on ICEGATE (not on this invoice)."
+    },
+    {
+      "title": "Domestic air cargo – Chennai (MAA) → Port Blair (IXZ), medicines & groceries, unregistered buyer",
+      "scale": "scale.micro",
+      "state": "state.TN",
+      "header": {
+        "mawb_no": "098-87654324",
+        "airport_of_departure": "MAA",
+        "airport_of_destination": "IXZ",
+        "shipper": "Port Blair shopkeeper (unregistered) booking via Chennai agent",
+        "pieces": 5,
+        "gross_weight": 120
+      },
+      "lines": [
+        {
+          "field": "fld.air_freight_cargo.volumetric_weight",
+          "desc": "5 × 60×40×40/6000",
+          "value": 80
+        },
+        {
+          "field": "fld.air_freight_cargo.chargeable_weight",
+          "value": 120
+        },
+        {
+          "charge": "chg.air_freight_cargo.domestic_air_freight",
+          "desc": "120 × ₹48 (min ₹1,500)",
+          "amount": 5760
+        },
+        {
+          "charge": "chg.air_freight_cargo.fuel_surcharge_my",
+          "desc": "120 × ₹18",
+          "amount": 2160
+        },
+        {
+          "charge": "chg.air_freight_cargo.security_surcharge_sc",
+          "desc": "120 × ₹4",
+          "amount": 480
+        },
+        {
+          "charge": "chg.air_freight_cargo.xray_screening",
+          "desc": "120 × ₹2",
+          "amount": 240
+        },
+        {
+          "charge": "chg.air_freight_cargo.awb_fee",
+          "amount": 250
+        },
+        {
+          "charge": "chg.air_freight_cargo.hawb_doc_fee",
+          "desc": "agent handling",
+          "amount": 500
+        }
+      ],
+      "totals": {
+        "taxable_value": 9390,
+        "cgst_9": 845.1,
+        "sgst_9": 845.1,
+        "round_off": -0.2,
+        "invoice_total": 11080
+      },
+      "notes": "Unregistered recipient → POS = location where goods handed over for transport (Chennai, TN) → CGST+SGST. AAICLAS domestic outbound charges (₹420) paid by shipper at terminal separately."
+    },
+    {
+      "title": "Sub-agent cash receipt – Imphal (IMF) → Delhi, handloom, all-in per kg",
+      "scale": "scale.nano",
+      "state": "state.MN",
+      "header": {
+        "document": "handwritten cash receipt",
+        "agent": "unregistered sub-agent (services turnover below ₹10 L Manipur threshold)",
+        "awb": "airline domestic AWB issued by registered GSA",
+        "gross_weight": 35
+      },
+      "lines": [
+        {
+          "charge": "chg.air_freight_cargo.domestic_air_freight",
+          "desc": "All-in 35 kg × ₹95/kg (includes airline freight, FSC, SSC, X-ray, AWB fee)",
+          "amount": 3325
+        },
+        {
+          "charge": "chg.air_freight_cargo.packing_crating",
+          "desc": "gunny + carton packing",
+          "amount": 200
+        },
+        {
+          "charge": "chg.air_freight_cargo.pickup_trucking",
+          "desc": "shop to airport",
+          "amount": 150
+        }
+      ],
+      "totals": {
+        "total_cash": 3675,
+        "gst": 0
+      },
+      "notes": "Airline's own invoice (18%) is raised on the GSA/agent; the sub-agent's markup is outside GST only while below threshold. During highway blockades all-in rates double – no contract, rate on WhatsApp."
+    },
+    {
+      "title": "Pharma export – Hyderabad (HYD) → New York (JFK), active containers, USD billing",
+      "scale": "scale.enterprise_listed",
+      "state": "state.TS",
+      "header": {
+        "mawb_no": "157-xxxxxxxx (airline prefix 157)",
+        "shc": "PIL CRT 15-25C",
+        "charges_code": "PP",
+        "chargeable_weight": 1250,
+        "roe": "84.40 (GAAP/bank rate on invoice date, illustrative)",
+        "shipper": "Hyderabad pharma exporter (GSTIN 36…)"
+      },
+      "lines": [
+        {
+          "charge": "chg.air_freight_cargo.airline_freight",
+          "desc": "Q1000 1,250 kg × USD 3.10",
+          "amount_fc": 3875
+        },
+        {
+          "charge": "chg.air_freight_cargo.fuel_surcharge_my",
+          "desc": "1,250 × USD 0.95",
+          "amount_fc": 1187.5
+        },
+        {
+          "charge": "chg.air_freight_cargo.security_surcharge_sc",
+          "desc": "1,250 × USD 0.15",
+          "amount_fc": 187.5
+        },
+        {
+          "charge": "chg.air_freight_cargo.active_container_rental",
+          "desc": "2 × USD 2,600",
+          "amount_fc": 5200
+        },
+        {
+          "charge": "chg.air_freight_cargo.customs_brokerage",
+          "amount": 4000
+        },
+        {
+          "charge": "chg.air_freight_cargo.edi_filing",
+          "amount": 1000
+        },
+        {
+          "charge": "chg.air_freight_cargo.pickup_trucking",
+          "desc": "reefer truck plant → terminal",
+          "amount": 12000
+        }
+      ],
+      "totals": {
+        "freight_usd": 10450,
+        "freight_inr": 881980,
+        "freight_igst_18": 158756.4,
+        "local_taxable": 17000,
+        "local_cgst_9": 1530,
+        "local_sgst_9": 1530,
+        "grand_total": 1060796.4,
+        "round_off": -0.4,
+        "grand_total_rounded": 1060796
+      },
+      "notes": "Active container rental billed with the carriage follows the freight (POS destination → IGST). Weight break check: Q1000 used (Q500 rate higher)."
+    }
+  ],
+  "edge_cases": [
+    "Weight-break 'next break cheaper' rule: 280 kg at Q100 ₹210 = ₹58,800 vs 300 kg at Q300 ₹185 = ₹55,500 → bill 300 kg at Q300.",
+    "Low-density cargo (garments, thermocol): volumetric 1.8× gross – shipper disputes; forwarder must show dims.",
+    "AWB check digit fails (mod 7) → mis-keyed MAWB; reject before matching airline invoice.",
+    "Export freight billed without GST citing the pre-Oct-2022 exemption – no longer valid; IGST 18% applies between Indian parties (verify).",
+    "Indian forwarder billing a foreign agent (recipient abroad) for Indian-origin services – export of service under LUT possible after sec 13(9) omission (verify).",
+    "Import freight shown on Indian forwarder's invoice: exempt only for transport up to the customs station; destination handling/DO taxable.",
+    "Forwarder shows airline freight 'at actuals' as reimbursement while issuing own HAWB – pure-agent claim fails; GST on full value.",
+    "TSP invoice in forwarder's name recovered from client: not pure agent (forwarder took ITC) – must charge GST on recovery.",
+    "FSC/SSC computed on gross weight by one airline and chargeable by another – check contract before flagging.",
+    "Demurrage free time excludes Sundays/holidays at some terminals – count working hours per tariff (verify).",
+    "Collect shipment's CC fee percentage applied on total collect charges including MYC/SCC (not only weight charge).",
+    "USD invoice converted at forwarder's ROE above bank rate – excess is taxable consideration; customs uses CBIC rate for assessable value.",
+    "Customs valuation: air freight above 20% of FOB capped at 20% for assessable value (verify current proviso).",
+    "Domestic air cargo to an unregistered buyer: POS = state where goods handed over (origin) → CGST+SGST at origin even for Port Blair or Leh deliveries.",
+    "E-way bill still needed for domestic air movement > ₹50,000; Part B carries airway bill number and date."
+  ],
+  "related_verticals": [
+    "vert.courier_express_parcel",
+    "vert.ocean_shipping_freight_forwarding",
+    "vert.import_export_trade",
+    "vert.road_transport_gta",
+    "vert.warehousing_cold_storage_3pl",
+    "vert.pharma_medical_distribution",
+    "vert.agri_mandi_apmc",
+    "vert.jewellery_bullion"
+  ],
+  "sources_to_verify": [
+    "CBIC Notification 12/2017-CTR and IGST exemption notification – lapse of export air/sea freight exemption on 30 Sep 2022; inbound air freight exemption",
+    "IGST Act sec 12(8) proviso and omission of sec 13(9) (Finance Act 2023, from 1 Oct 2023)",
+    "Rule 33 (pure agent) and Rule 34 (exchange rate) of CGST Rules 2017",
+    "Customs Valuation (Determination of Value of Imported Goods) Rules 2007 rule 10 – air freight 20% of FOB proviso",
+    "IATA TACT rules – rate classes, weight breaks, chargeable weight rounding; IATA Other Charges codes (Resolution 600a-type list)",
+    "Airport cargo terminal tariffs (AAICLAS, MIAL, Delhi, Bengaluru, GMR Hyderabad) – free time and demurrage slabs",
+    "BCAS air cargo security programme – regulated agent / known consignor",
+    "Customs Brokers Licensing Regulations 2018",
+    "CBDT Circular 723/1995 (no TDS on freight to non-resident shipping/airlines) and Income-tax Act 2025 equivalents",
+    "Customs (Fees for Rendering Services by Customs Officers) Regulations – overtime fees",
+    "Courier Imports and Exports (Electronic Declaration and Processing) Regulations 2010 – CSB-V value cap",
+    "Montreal Convention 1999 liability limit (SDR per kg) as revised"
+  ]
+}

@@ -1,0 +1,3253 @@
+{
+  "module": "hsn_vertical_map",
+  "version": "1.0.0",
+  "as_of": "2026-12-16",
+  "how_to_use": [
+    "Strip spaces/dots from the HSN/SAC on the line; take the longest prefix present in 'entries' (8 → 6 → 4 → 2 digits).",
+    "Codes starting with 99 are SAC (services). Chapter 77 is reserved (unused).",
+    "Each matched entry gives candidate verticals; feed them to 09_combination_engine.detection as an 'hsn' signal (weight per engine).",
+    "Typical rates are a sanity check, not a rate master: exact rate depends on the full 8-digit tariff item, description and date.",
+    "An invoice whose lines map to several verticals is normal (mixed retail, dealer + contractor). Weight by line value."
+  ],
+  "entries": [
+    {
+      "prefix": "01",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Live animals",
+      "verticals": [
+        "vert.dairy_poultry_fisheries_meat",
+        "vert.agri_mandi_apmc"
+      ],
+      "typical_gst_rates_pct": [
+        0
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "02",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Meat and edible offal",
+      "verticals": [
+        "vert.dairy_poultry_fisheries_meat"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "fresh exempt; frozen/packaged 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "03",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Fish, crustaceans",
+      "verticals": [
+        "vert.dairy_poultry_fisheries_meat"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "fresh exempt; frozen/dried/packaged 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "04",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Dairy, eggs, honey",
+      "verticals": [
+        "vert.dairy_poultry_fisheries_meat",
+        "vert.kirana_general_retail",
+        "vert.fmcg_distribution"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "milk/curd/paneer exempt; butter/ghee/cheese 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "05",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Other animal products",
+      "verticals": [
+        "vert.dairy_poultry_fisheries_meat"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "06",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Live trees, plants, flowers",
+      "verticals": [
+        "vert.agri_mandi_apmc",
+        "vert.agri_inputs"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "07",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Vegetables",
+      "verticals": [
+        "vert.agri_mandi_apmc",
+        "vert.kirana_general_retail"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "fresh exempt; dried/frozen packaged 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "08",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Fruits and nuts",
+      "verticals": [
+        "vert.agri_mandi_apmc",
+        "vert.kirana_general_retail",
+        "vert.agro_processing"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "dry fruits 5%; raw cashew RCM from agriculturist",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "09",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Coffee, tea, spices",
+      "verticals": [
+        "vert.agri_mandi_apmc",
+        "vert.agro_processing",
+        "vert.fmcg_distribution"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "10",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Cereals",
+      "verticals": [
+        "vert.agri_mandi_apmc",
+        "vert.agro_processing",
+        "vert.kirana_general_retail"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "loose exempt; pre-packaged labelled 5% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "11",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Milling products, flour",
+      "verticals": [
+        "vert.agro_processing",
+        "vert.kirana_general_retail"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "12",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Oilseeds, seeds",
+      "verticals": [
+        "vert.agri_mandi_apmc",
+        "vert.agri_inputs"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "sowing seeds exempt",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "13",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Lac, gums, resins",
+      "verticals": [
+        "vert.timber_forest_produce",
+        "vert.chemicals_plastics_packaging"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "14",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Vegetable plaiting materials",
+      "verticals": [
+        "vert.timber_forest_produce"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "tendu leaves (1404) TCS 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "15",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Fats and oils",
+      "verticals": [
+        "vert.agro_processing",
+        "vert.fmcg_distribution",
+        "vert.kirana_general_retail"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "edible oils 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "16",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Meat/fish preparations",
+      "verticals": [
+        "vert.dairy_poultry_fisheries_meat",
+        "vert.fmcg_distribution"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "17",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Sugar, confectionery",
+      "verticals": [
+        "vert.agro_processing",
+        "vert.fmcg_distribution",
+        "vert.food_beverage_restaurants"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "jaggery exempt (verify)",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "18",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Cocoa, chocolate",
+      "verticals": [
+        "vert.fmcg_distribution"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "19",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Cereal preparations, bakery",
+      "verticals": [
+        "vert.fmcg_distribution",
+        "vert.food_beverage_restaurants",
+        "vert.kirana_general_retail"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "roti/chapati/khakhra exempt",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "20",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Vegetable/fruit preparations",
+      "verticals": [
+        "vert.fmcg_distribution"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "21",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Misc edible preparations",
+      "verticals": [
+        "vert.fmcg_distribution",
+        "vert.food_beverage_restaurants"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "namkeen, ice cream (2105) 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "22",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Beverages, spirits, vinegar",
+      "verticals": [
+        "vert.fmcg_distribution",
+        "vert.liquor_alcobev"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18,
+        40
+      ],
+      "notes": "aerated/sugared 40%; potable alcohol outside GST (2203–2208)",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "23",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Food industry residues, animal feed",
+      "verticals": [
+        "vert.agri_inputs",
+        "vert.agro_processing"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "cattle feed exempt (verify)",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "24",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Tobacco",
+      "verticals": [
+        "vert.tobacco_pan_masala"
+      ],
+      "typical_gst_rates_pct": [
+        18,
+        40
+      ],
+      "notes": "40% on RSP from 1 Feb 2026; bidis 18%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "25",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Salt, stone, cement, sand",
+      "verticals": [
+        "vert.cement_building_materials",
+        "vert.mining_coal_minerals"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5,
+        18
+      ],
+      "notes": "cement 2523 18%; salt exempt",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "26",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Ores, slag, ash",
+      "verticals": [
+        "vert.mining_coal_minerals"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "27",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Mineral fuels, oils",
+      "verticals": [
+        "vert.petroleum_fuel_gas",
+        "vert.mining_coal_minerals"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "petrol/diesel/ATF/natural gas/crude outside GST; LPG domestic 5%; coal 18% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "28",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Inorganic chemicals",
+      "verticals": [
+        "vert.chemicals_plastics_packaging"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "29",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Organic chemicals",
+      "verticals": [
+        "vert.chemicals_plastics_packaging",
+        "vert.pharma_medical_distribution"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "30",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Pharmaceutical products",
+      "verticals": [
+        "vert.pharma_medical_distribution"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "most medicines 5%; notified life-saving nil",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "31",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Fertilisers",
+      "verticals": [
+        "vert.agri_inputs"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "32",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Tanning, dyes, paints, inks",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood",
+        "vert.chemicals_plastics_packaging"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "33",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Essential oils, cosmetics",
+      "verticals": [
+        "vert.cosmetics_personal_care",
+        "vert.fmcg_distribution"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "hair oil/shampoo/toothpaste 5% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "34",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Soap, detergents, wax, candles",
+      "verticals": [
+        "vert.fmcg_distribution",
+        "vert.cosmetics_personal_care"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "35",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Albuminoidal, glues, enzymes",
+      "verticals": [
+        "vert.chemicals_plastics_packaging"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "36",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Explosives, matches, fireworks",
+      "verticals": [
+        "vert.chemicals_plastics_packaging",
+        "vert.mining_coal_minerals"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "matches 5% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "37",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Photographic goods",
+      "verticals": [
+        "vert.advertising_media_events"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "38",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Misc chemical products, pesticides",
+      "verticals": [
+        "vert.agri_inputs",
+        "vert.chemicals_plastics_packaging"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "bio-pesticides 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "39",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Plastics and articles",
+      "verticals": [
+        "vert.chemicals_plastics_packaging",
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "PVC pipes etc.",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "40",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Rubber and articles, tyres",
+      "verticals": [
+        "vert.automobile_dealership_service",
+        "vert.chemicals_plastics_packaging",
+        "vert.agri_mandi_apmc"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "tyres 4011 18%; natural rubber 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "41",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Raw hides, leather",
+      "verticals": [
+        "vert.footwear_leather"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "42",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Leather articles, bags",
+      "verticals": [
+        "vert.footwear_leather",
+        "vert.optical_watches_accessories"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "luxury handbags TCS > ₹10 L",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "43",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Furskins",
+      "verticals": [
+        "vert.footwear_leather"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "44",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Wood, plywood",
+      "verticals": [
+        "vert.timber_forest_produce",
+        "vert.hardware_paints_sanitary_tiles_plywood",
+        "vert.furniture_home_furnishing"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "timber TCS 2.5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "45",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Cork",
+      "verticals": [
+        "vert.chemicals_plastics_packaging"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "46",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Basketware",
+      "verticals": [
+        "vert.furniture_home_furnishing"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "handicraft",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "47",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Pulp",
+      "verticals": [
+        "vert.printing_publishing"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "48",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Paper, paperboard",
+      "verticals": [
+        "vert.printing_publishing",
+        "vert.stationery_books_toys_gifts",
+        "vert.chemicals_plastics_packaging"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "exercise books nil (verify); cartons 18%",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "49",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Printed books, newspapers",
+      "verticals": [
+        "vert.stationery_books_toys_gifts",
+        "vert.printing_publishing"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5,
+        18
+      ],
+      "notes": "books/newspapers exempt",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "50",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Silk",
+      "verticals": [
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "silk yarn RCM",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "51",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Wool",
+      "verticals": [
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "52",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Cotton",
+      "verticals": [
+        "vert.textiles_apparel",
+        "vert.agro_processing"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "raw cotton RCM from agriculturist",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "53",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Other vegetable fibres, jute",
+      "verticals": [
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "54",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Man-made filaments",
+      "verticals": [
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "verify post 2.0",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "55",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Man-made staple fibres",
+      "verticals": [
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "56",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Wadding, felt, ropes",
+      "verticals": [
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "57",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Carpets",
+      "verticals": [
+        "vert.furniture_home_furnishing",
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "58",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Special fabrics, embroidery",
+      "verticals": [
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "59",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Coated textiles",
+      "verticals": [
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "60",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Knitted fabrics",
+      "verticals": [
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "61",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Knitted apparel",
+      "verticals": [
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "≤ ₹2,500/piece 5%, above 18%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "62",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Woven apparel",
+      "verticals": [
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "≤ ₹2,500/piece 5%, above 18%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "63",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Made-ups, worn clothing",
+      "verticals": [
+        "vert.textiles_apparel",
+        "vert.furniture_home_furnishing"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "64",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Footwear",
+      "verticals": [
+        "vert.footwear_leather"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "≤ ₹2,500/pair 5%, above 18% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "65",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Headgear",
+      "verticals": [
+        "vert.textiles_apparel"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "66",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Umbrellas",
+      "verticals": [
+        "vert.optical_watches_accessories"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "67",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Feathers, artificial flowers, hair",
+      "verticals": [
+        "vert.cosmetics_personal_care"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "68",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Stone, plaster, cement articles",
+      "verticals": [
+        "vert.cement_building_materials",
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "fly ash bricks/AAC blocks rates — verify",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "69",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Ceramics, tiles, sanitaryware, bricks",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood",
+        "vert.cement_building_materials"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "bricks (6901) special scheme — verify",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "70",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Glass",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "71",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Precious metals, stones, jewellery, imitation jewellery",
+      "verticals": [
+        "vert.jewellery_bullion"
+      ],
+      "typical_gst_rates_pct": [
+        0.25,
+        3,
+        5,
+        18
+      ],
+      "notes": "EWB exempt; 7117 imitation jewellery 5%/18% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "72",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Iron and steel",
+      "verticals": [
+        "vert.steel_metals_scrap"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "scrap 7204: GST TDS 2% B2B, RCM from unregistered, TCS 1%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "73",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Articles of iron/steel",
+      "verticals": [
+        "vert.steel_metals_scrap",
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "74",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Copper",
+      "verticals": [
+        "vert.steel_metals_scrap"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "75",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Nickel",
+      "verticals": [
+        "vert.steel_metals_scrap"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "76",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Aluminium",
+      "verticals": [
+        "vert.steel_metals_scrap"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "78",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Lead",
+      "verticals": [
+        "vert.steel_metals_scrap"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "79",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Zinc",
+      "verticals": [
+        "vert.steel_metals_scrap"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "80",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Tin",
+      "verticals": [
+        "vert.steel_metals_scrap"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "81",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Other base metals",
+      "verticals": [
+        "vert.steel_metals_scrap"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "82",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Tools, cutlery",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood",
+        "vert.industrial_machinery_spares"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "hand agri tools exempt/5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "83",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Misc base metal articles (locks)",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "84",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Machinery, computers, appliances",
+      "verticals": [
+        "vert.industrial_machinery_spares",
+        "vert.consumer_electronics_mobile",
+        "vert.agri_inputs",
+        "vert.solar_renewable_energy"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "agri machinery 5%; ACs/dishwashers 18%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "85",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Electrical machinery, electronics, mobiles",
+      "verticals": [
+        "vert.consumer_electronics_mobile",
+        "vert.hardware_paints_sanitary_tiles_plywood",
+        "vert.solar_renewable_energy",
+        "vert.industrial_machinery_spares"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "solar cells/modules 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "86",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Railway locomotives, parts",
+      "verticals": [
+        "vert.industrial_machinery_spares"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "87",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Vehicles and parts",
+      "verticals": [
+        "vert.automobile_dealership_service"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18,
+        40
+      ],
+      "notes": "EV 5%, small cars/2W ≤350cc 18%, large 40%, tractors 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "88",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Aircraft",
+      "verticals": [
+        "vert.industrial_machinery_spares"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18,
+        40
+      ],
+      "notes": "personal aircraft 40%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "89",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Ships, boats",
+      "verticals": [
+        "vert.industrial_machinery_spares"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        40
+      ],
+      "notes": "yachts 40%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "90",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Optical, medical, measuring instruments",
+      "verticals": [
+        "vert.optical_watches_accessories",
+        "vert.pharma_medical_distribution",
+        "vert.healthcare_hospitals_diagnostics"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "spectacles/lenses 5% (verify); medical devices 5%",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "91",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Clocks, watches",
+      "verticals": [
+        "vert.optical_watches_accessories"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "luxury watches TCS > ₹10 L",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "92",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Musical instruments",
+      "verticals": [
+        "vert.stationery_books_toys_gifts"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "93",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Arms, ammunition",
+      "verticals": [
+        "vert.government_supply_b2g"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "94",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Furniture, bedding, lamps, prefab",
+      "verticals": [
+        "vert.furniture_home_furnishing",
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "95",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Toys, games, sports",
+      "verticals": [
+        "vert.stationery_books_toys_gifts"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "96",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Misc manufactured (pens, brushes)",
+      "verticals": [
+        "vert.stationery_books_toys_gifts",
+        "vert.cosmetics_personal_care"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5,
+        18
+      ],
+      "notes": "pencils/sharpeners nil (verify)",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "97",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Works of art, antiques",
+      "verticals": [
+        "vert.stationery_books_toys_gifts"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "art TCS > ₹10 L",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "98",
+      "level": "chapter",
+      "type": "hsn",
+      "description": "Project imports, baggage (customs)",
+      "verticals": [
+        "vert.import_export_trade"
+      ],
+      "typical_gst_rates_pct": [],
+      "notes": "customs-only chapter",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "0401",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.dairy_poultry_fisheries_meat"
+      ]
+    },
+    {
+      "prefix": "0402",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.dairy_poultry_fisheries_meat",
+        "vert.fmcg_distribution"
+      ]
+    },
+    {
+      "prefix": "0405",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.dairy_poultry_fisheries_meat",
+        "vert.fmcg_distribution"
+      ]
+    },
+    {
+      "prefix": "0406",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.dairy_poultry_fisheries_meat",
+        "vert.fmcg_distribution"
+      ]
+    },
+    {
+      "prefix": "0407",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.dairy_poultry_fisheries_meat"
+      ]
+    },
+    {
+      "prefix": "0713",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agri_mandi_apmc",
+        "vert.agro_processing"
+      ]
+    },
+    {
+      "prefix": "0801",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agro_processing"
+      ]
+    },
+    {
+      "prefix": "0902",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agri_mandi_apmc",
+        "vert.fmcg_distribution"
+      ]
+    },
+    {
+      "prefix": "0910",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agri_mandi_apmc"
+      ]
+    },
+    {
+      "prefix": "1001",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agri_mandi_apmc",
+        "vert.agro_processing"
+      ]
+    },
+    {
+      "prefix": "1006",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agri_mandi_apmc",
+        "vert.agro_processing"
+      ]
+    },
+    {
+      "prefix": "1101",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agro_processing",
+        "vert.kirana_general_retail"
+      ]
+    },
+    {
+      "prefix": "1201",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agri_mandi_apmc"
+      ]
+    },
+    {
+      "prefix": "1207",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agri_mandi_apmc"
+      ]
+    },
+    {
+      "prefix": "1404",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.timber_forest_produce",
+        "vert.tobacco_pan_masala"
+      ]
+    },
+    {
+      "prefix": "1701",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agro_processing"
+      ]
+    },
+    {
+      "prefix": "1704",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.fmcg_distribution",
+        "vert.food_beverage_restaurants"
+      ]
+    },
+    {
+      "prefix": "1905",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.fmcg_distribution",
+        "vert.food_beverage_restaurants"
+      ]
+    },
+    {
+      "prefix": "2106",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.fmcg_distribution",
+        "vert.tobacco_pan_masala"
+      ]
+    },
+    {
+      "prefix": "210690",
+      "level": "subheading",
+      "type": "hsn",
+      "verticals": [
+        "vert.food_beverage_restaurants",
+        "vert.fmcg_distribution"
+      ]
+    },
+    {
+      "prefix": "2202",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.fmcg_distribution"
+      ]
+    },
+    {
+      "prefix": "2203",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.liquor_alcobev"
+      ]
+    },
+    {
+      "prefix": "2204",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.liquor_alcobev"
+      ]
+    },
+    {
+      "prefix": "2207",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.liquor_alcobev",
+        "vert.chemicals_plastics_packaging"
+      ]
+    },
+    {
+      "prefix": "2208",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.liquor_alcobev"
+      ]
+    },
+    {
+      "prefix": "2401",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.tobacco_pan_masala",
+        "vert.agri_mandi_apmc"
+      ]
+    },
+    {
+      "prefix": "2402",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.tobacco_pan_masala"
+      ]
+    },
+    {
+      "prefix": "2403",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.tobacco_pan_masala"
+      ]
+    },
+    {
+      "prefix": "2505",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.cement_building_materials",
+        "vert.mining_coal_minerals"
+      ]
+    },
+    {
+      "prefix": "2517",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.cement_building_materials",
+        "vert.mining_coal_minerals"
+      ]
+    },
+    {
+      "prefix": "2523",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.cement_building_materials"
+      ]
+    },
+    {
+      "prefix": "2601",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.mining_coal_minerals"
+      ]
+    },
+    {
+      "prefix": "2701",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.mining_coal_minerals"
+      ]
+    },
+    {
+      "prefix": "2702",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.mining_coal_minerals"
+      ]
+    },
+    {
+      "prefix": "2709",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.petroleum_fuel_gas"
+      ]
+    },
+    {
+      "prefix": "2710",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.petroleum_fuel_gas"
+      ]
+    },
+    {
+      "prefix": "271019",
+      "level": "subheading",
+      "type": "hsn",
+      "verticals": [
+        "vert.petroleum_fuel_gas"
+      ]
+    },
+    {
+      "prefix": "2711",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.petroleum_fuel_gas"
+      ]
+    },
+    {
+      "prefix": "3004",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.pharma_medical_distribution"
+      ]
+    },
+    {
+      "prefix": "3005",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.pharma_medical_distribution"
+      ]
+    },
+    {
+      "prefix": "3006",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.pharma_medical_distribution",
+        "vert.healthcare_hospitals_diagnostics"
+      ]
+    },
+    {
+      "prefix": "3102",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agri_inputs"
+      ]
+    },
+    {
+      "prefix": "3105",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agri_inputs"
+      ]
+    },
+    {
+      "prefix": "3208",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ]
+    },
+    {
+      "prefix": "3209",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ]
+    },
+    {
+      "prefix": "3304",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.cosmetics_personal_care"
+      ]
+    },
+    {
+      "prefix": "3305",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.cosmetics_personal_care",
+        "vert.fmcg_distribution"
+      ]
+    },
+    {
+      "prefix": "3306",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.fmcg_distribution"
+      ]
+    },
+    {
+      "prefix": "3401",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.fmcg_distribution"
+      ]
+    },
+    {
+      "prefix": "3402",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.fmcg_distribution"
+      ]
+    },
+    {
+      "prefix": "3808",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agri_inputs"
+      ]
+    },
+    {
+      "prefix": "3917",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ]
+    },
+    {
+      "prefix": "3923",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.chemicals_plastics_packaging"
+      ]
+    },
+    {
+      "prefix": "4011",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.automobile_dealership_service"
+      ]
+    },
+    {
+      "prefix": "4012",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.automobile_dealership_service"
+      ]
+    },
+    {
+      "prefix": "4403",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.timber_forest_produce"
+      ]
+    },
+    {
+      "prefix": "4407",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.timber_forest_produce"
+      ]
+    },
+    {
+      "prefix": "4412",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ]
+    },
+    {
+      "prefix": "4802",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.printing_publishing",
+        "vert.stationery_books_toys_gifts"
+      ]
+    },
+    {
+      "prefix": "4819",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.chemicals_plastics_packaging",
+        "vert.printing_publishing"
+      ]
+    },
+    {
+      "prefix": "4820",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.stationery_books_toys_gifts"
+      ]
+    },
+    {
+      "prefix": "4901",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.stationery_books_toys_gifts",
+        "vert.printing_publishing"
+      ]
+    },
+    {
+      "prefix": "4902",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.printing_publishing"
+      ]
+    },
+    {
+      "prefix": "4911",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.printing_publishing",
+        "vert.advertising_media_events"
+      ]
+    },
+    {
+      "prefix": "5201",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agro_processing",
+        "vert.agri_mandi_apmc"
+      ]
+    },
+    {
+      "prefix": "5205",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.textiles_apparel"
+      ]
+    },
+    {
+      "prefix": "5208",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.textiles_apparel"
+      ]
+    },
+    {
+      "prefix": "5407",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.textiles_apparel"
+      ]
+    },
+    {
+      "prefix": "6810",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.cement_building_materials"
+      ]
+    },
+    {
+      "prefix": "6901",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.cement_building_materials"
+      ]
+    },
+    {
+      "prefix": "6907",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ]
+    },
+    {
+      "prefix": "6910",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ]
+    },
+    {
+      "prefix": "7005",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ]
+    },
+    {
+      "prefix": "7007",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood",
+        "vert.automobile_dealership_service"
+      ]
+    },
+    {
+      "prefix": "7102",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.jewellery_bullion"
+      ]
+    },
+    {
+      "prefix": "7106",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.jewellery_bullion"
+      ]
+    },
+    {
+      "prefix": "7108",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.jewellery_bullion"
+      ]
+    },
+    {
+      "prefix": "7113",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.jewellery_bullion"
+      ]
+    },
+    {
+      "prefix": "7117",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.jewellery_bullion",
+        "vert.optical_watches_accessories"
+      ]
+    },
+    {
+      "prefix": "7204",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.steel_metals_scrap"
+      ]
+    },
+    {
+      "prefix": "7213",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.steel_metals_scrap"
+      ]
+    },
+    {
+      "prefix": "7214",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.steel_metals_scrap",
+        "vert.cement_building_materials"
+      ]
+    },
+    {
+      "prefix": "7308",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.steel_metals_scrap",
+        "vert.construction_contracting_real_estate"
+      ]
+    },
+    {
+      "prefix": "7318",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood",
+        "vert.industrial_machinery_spares"
+      ]
+    },
+    {
+      "prefix": "7404",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.steel_metals_scrap"
+      ]
+    },
+    {
+      "prefix": "7602",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.steel_metals_scrap"
+      ]
+    },
+    {
+      "prefix": "8413",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.industrial_machinery_spares",
+        "vert.agri_inputs"
+      ]
+    },
+    {
+      "prefix": "8415",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.consumer_electronics_mobile"
+      ]
+    },
+    {
+      "prefix": "8418",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.consumer_electronics_mobile"
+      ]
+    },
+    {
+      "prefix": "8424",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agri_inputs"
+      ]
+    },
+    {
+      "prefix": "8432",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.agri_inputs"
+      ]
+    },
+    {
+      "prefix": "8450",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.consumer_electronics_mobile"
+      ]
+    },
+    {
+      "prefix": "8471",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.consumer_electronics_mobile",
+        "vert.it_software_saas"
+      ]
+    },
+    {
+      "prefix": "8482",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.industrial_machinery_spares",
+        "vert.automobile_dealership_service"
+      ]
+    },
+    {
+      "prefix": "8504",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.solar_renewable_energy",
+        "vert.consumer_electronics_mobile"
+      ]
+    },
+    {
+      "prefix": "8507",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.automobile_dealership_service",
+        "vert.consumer_electronics_mobile",
+        "vert.solar_renewable_energy"
+      ]
+    },
+    {
+      "prefix": "8517",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.consumer_electronics_mobile"
+      ]
+    },
+    {
+      "prefix": "8528",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.consumer_electronics_mobile"
+      ]
+    },
+    {
+      "prefix": "8541",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.solar_renewable_energy"
+      ]
+    },
+    {
+      "prefix": "8544",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.hardware_paints_sanitary_tiles_plywood"
+      ]
+    },
+    {
+      "prefix": "8701",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.automobile_dealership_service",
+        "vert.agri_inputs"
+      ]
+    },
+    {
+      "prefix": "8703",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.automobile_dealership_service"
+      ]
+    },
+    {
+      "prefix": "8704",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.automobile_dealership_service"
+      ]
+    },
+    {
+      "prefix": "8708",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.automobile_dealership_service"
+      ]
+    },
+    {
+      "prefix": "8711",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.automobile_dealership_service"
+      ]
+    },
+    {
+      "prefix": "8712",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.automobile_dealership_service",
+        "vert.stationery_books_toys_gifts"
+      ]
+    },
+    {
+      "prefix": "9001",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.optical_watches_accessories"
+      ]
+    },
+    {
+      "prefix": "9003",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.optical_watches_accessories"
+      ]
+    },
+    {
+      "prefix": "9004",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.optical_watches_accessories"
+      ]
+    },
+    {
+      "prefix": "9018",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.healthcare_hospitals_diagnostics",
+        "vert.pharma_medical_distribution"
+      ]
+    },
+    {
+      "prefix": "9021",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.healthcare_hospitals_diagnostics",
+        "vert.pharma_medical_distribution"
+      ]
+    },
+    {
+      "prefix": "9102",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.optical_watches_accessories"
+      ]
+    },
+    {
+      "prefix": "9401",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.furniture_home_furnishing"
+      ]
+    },
+    {
+      "prefix": "9403",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.furniture_home_furnishing"
+      ]
+    },
+    {
+      "prefix": "9404",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.furniture_home_furnishing"
+      ]
+    },
+    {
+      "prefix": "9503",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.stationery_books_toys_gifts"
+      ]
+    },
+    {
+      "prefix": "9506",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.stationery_books_toys_gifts"
+      ]
+    },
+    {
+      "prefix": "9608",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.stationery_books_toys_gifts"
+      ]
+    },
+    {
+      "prefix": "9609",
+      "level": "heading",
+      "type": "hsn",
+      "verticals": [
+        "vert.stationery_books_toys_gifts"
+      ]
+    },
+    {
+      "prefix": "9954",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Construction services",
+      "verticals": [
+        "vert.construction_contracting_real_estate",
+        "vert.solar_renewable_energy"
+      ],
+      "typical_gst_rates_pct": [
+        1,
+        5,
+        18
+      ],
+      "notes": "works contract 18%; residential 1%/5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9961",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Wholesale trade services (commission)",
+      "verticals": [
+        "vert.agri_mandi_apmc",
+        "vert.fmcg_distribution"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        18
+      ],
+      "notes": "agri commission agents exempt (verify)",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "9962",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Retail trade services (commission)",
+      "verticals": [
+        "vert.kirana_general_retail"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9963",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Accommodation, food & beverage",
+      "verticals": [
+        "vert.hotels_hospitality",
+        "vert.food_beverage_restaurants"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "rooms ≤ ₹7,500 5%; restaurants 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "996311",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Room or unit accommodation",
+      "verticals": [
+        "vert.hotels_hospitality"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "996331",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Restaurant / food serving",
+      "verticals": [
+        "vert.food_beverage_restaurants"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "996334",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Banquet / outdoor catering",
+      "verticals": [
+        "vert.food_beverage_restaurants",
+        "vert.hotels_hospitality",
+        "vert.advertising_media_events"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "9964",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Passenger transport",
+      "verticals": [
+        "vert.travel_tourism_ticketing"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9965",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Goods transport",
+      "verticals": [
+        "vert.road_transport_gta",
+        "vert.rail_freight_multimodal",
+        "vert.air_freight_cargo",
+        "vert.ocean_shipping_freight_forwarding"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5,
+        18
+      ],
+      "notes": "GTA 5%/18%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "996511",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Road transport of goods (GTA)",
+      "verticals": [
+        "vert.road_transport_gta",
+        "vert.packers_movers"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "996512",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Rail transport of goods",
+      "verticals": [
+        "vert.rail_freight_multimodal"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "996521",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Coastal/ocean freight",
+      "verticals": [
+        "vert.ocean_shipping_freight_forwarding"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "996531",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Air freight",
+      "verticals": [
+        "vert.air_freight_cargo"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "export freight — verify exemption status",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "9966",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Rental of transport vehicles with operator",
+      "verticals": [
+        "vert.equipment_rental_hire",
+        "vert.travel_tourism_ticketing"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9967",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Supporting transport services (cargo handling, storage, forwarding, CHA)",
+      "verticals": [
+        "vert.warehousing_cold_storage_3pl",
+        "vert.ocean_shipping_freight_forwarding",
+        "vert.air_freight_cargo",
+        "vert.road_transport_gta"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        18
+      ],
+      "notes": "agri storage exempt",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "996719",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Cargo handling, loading/unloading",
+      "verticals": [
+        "vert.warehousing_cold_storage_3pl",
+        "vert.road_transport_gta"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "996729",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Storage and warehousing",
+      "verticals": [
+        "vert.warehousing_cold_storage_3pl"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "996791",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Goods transport agency services other than GTA (forwarding)",
+      "verticals": [
+        "vert.ocean_shipping_freight_forwarding",
+        "vert.air_freight_cargo"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9968",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Postal and courier",
+      "verticals": [
+        "vert.courier_express_parcel"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9969",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Electricity, gas, water distribution",
+      "verticals": [
+        "vert.utilities_electricity_water_telecom"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        18
+      ],
+      "notes": "electricity transmission/distribution exempt",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9971",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Financial services",
+      "verticals": [
+        "vert.financial_services_nbfc"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        18
+      ],
+      "notes": "interest exempt; fees 18%; individual insurance exempt",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9972",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Real estate services (rent, sale)",
+      "verticals": [
+        "vert.rent_leasing_property",
+        "vert.construction_contracting_real_estate"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9973",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Leasing/rental without operator",
+      "verticals": [
+        "vert.equipment_rental_hire",
+        "vert.rent_leasing_property"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "same rate as goods for some (verify)",
+      "confidence": "verify"
+    },
+    {
+      "prefix": "9981",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Research & development",
+      "verticals": [
+        "vert.professional_services"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9982",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Legal and accounting",
+      "verticals": [
+        "vert.professional_services"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "legal RCM",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9983",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Other professional, technical, business (IT, consulting, architecture, advertising)",
+      "verticals": [
+        "vert.professional_services",
+        "vert.it_software_saas",
+        "vert.advertising_media_events"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "998313",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "IT consulting & support",
+      "verticals": [
+        "vert.it_software_saas"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "998314",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "IT design & development",
+      "verticals": [
+        "vert.it_software_saas"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "998361",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Advertising services",
+      "verticals": [
+        "vert.advertising_media_events"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9984",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Telecom, broadcasting, information supply",
+      "verticals": [
+        "vert.utilities_electricity_water_telecom",
+        "vert.it_software_saas"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9985",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Support services (manpower, security, cleaning, travel arrangement, events)",
+      "verticals": [
+        "vert.manpower_security_facility",
+        "vert.travel_tourism_ticketing",
+        "vert.advertising_media_events"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "tour operators 5%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "998513",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Manpower supply",
+      "verticals": [
+        "vert.manpower_security_facility"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "998525",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Security services",
+      "verticals": [
+        "vert.manpower_security_facility"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "RCM if non-body-corporate",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "998533",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Cleaning services",
+      "verticals": [
+        "vert.manpower_security_facility"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "998552",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Tour operator services",
+      "verticals": [
+        "vert.travel_tourism_ticketing"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9986",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Agriculture, mining support services",
+      "verticals": [
+        "vert.agri_inputs",
+        "vert.mining_coal_minerals",
+        "vert.equipment_rental_hire"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        18
+      ],
+      "notes": "agri support exempt",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9987",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Maintenance, repair, installation",
+      "verticals": [
+        "vert.repair_maintenance_amc",
+        "vert.automobile_dealership_service"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9988",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Manufacturing services on inputs owned by others (job work)",
+      "verticals": [
+        "vert.manufacturing_job_work",
+        "vert.textiles_apparel",
+        "vert.jewellery_bullion",
+        "vert.printing_publishing",
+        "vert.agro_processing"
+      ],
+      "typical_gst_rates_pct": [
+        1.5,
+        5,
+        18
+      ],
+      "notes": "textiles/food/leather/printing 5%, diamonds 1.5%, others 18%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9989",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Other manufacturing services (printing, publishing)",
+      "verticals": [
+        "vert.printing_publishing"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9991",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Public administration",
+      "verticals": [
+        "vert.government_supply_b2g"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9992",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Education",
+      "verticals": [
+        "vert.education_training"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        18
+      ],
+      "notes": "schools exempt; coaching 18%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9993",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Human health and social care",
+      "verticals": [
+        "vert.healthcare_hospitals_diagnostics"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        5,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9994",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Sewage, waste",
+      "verticals": [
+        "vert.utilities_electricity_water_telecom"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9995",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Membership organisations (RWA, clubs)",
+      "verticals": [
+        "vert.rent_leasing_property",
+        "vert.salon_wellness_fitness"
+      ],
+      "typical_gst_rates_pct": [
+        0,
+        18
+      ],
+      "notes": "RWA > ₹7,500/member/month",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9996",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Recreational, cultural, sporting (cinema, events, gaming)",
+      "verticals": [
+        "vert.advertising_media_events",
+        "vert.salon_wellness_fitness"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18,
+        40
+      ],
+      "notes": "betting/casino/online gaming 40%",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9997",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Other services (salons, laundry, beauty, fitness)",
+      "verticals": [
+        "vert.salon_wellness_fitness",
+        "vert.repair_maintenance_amc"
+      ],
+      "typical_gst_rates_pct": [
+        5,
+        18
+      ],
+      "notes": "salons/gyms 5% no ITC",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "999711",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Laundry, dry cleaning",
+      "verticals": [
+        "vert.repair_maintenance_amc"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "999721",
+      "level": "sac_code",
+      "type": "sac",
+      "description": "Hairdressing & barbers",
+      "verticals": [
+        "vert.salon_wellness_fitness"
+      ],
+      "typical_gst_rates_pct": [
+        5
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9998",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Domestic services",
+      "verticals": [
+        "vert.manpower_security_facility"
+      ],
+      "typical_gst_rates_pct": [
+        18
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "prefix": "9999",
+      "level": "sac_group",
+      "type": "sac",
+      "description": "Services by extraterritorial organisations",
+      "verticals": [
+        "vert.government_supply_b2g"
+      ],
+      "typical_gst_rates_pct": [
+        0
+      ],
+      "notes": "",
+      "confidence": "common_practice"
+    }
+  ]
+}

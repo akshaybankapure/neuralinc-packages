@@ -1,0 +1,4261 @@
+{
+  "id": "vert.salon_wellness_fitness",
+  "name": "Salons, spas, gyms, yoga, fitness classes and tattoo studios",
+  "sector": "services",
+  "summary": "Personal-care and physical well-being services billed per service from a menu (by stylist level, hair length, duration or body area), by term memberships (gym/yoga), by prepaid packages/series and wallets with later redemption, and by per-sq-inch/per-hour (tattoo). Under GST 2.0 (22 Sep 2025) salons, barbers, beauty parlours, spas, wellness centres, gyms, health clubs and yoga centres pay 5% without ITC (SAC 99972x). Retail products sold on the same bill are separate supplies at 5% or 18% by HSN. Ranges from the unregistered one-chair barber (cash, price board, no bill) to listed/franchise chains with CRM-driven bills, packages, gift cards and aggregator (home-service app) bookings.",
+  "subsegments": [
+    {
+      "id": "vert.salon_wellness_fitness.unisex_salon_chain",
+      "name": "Unisex salon chains / franchise salons",
+      "notes": "Naturals, Lakme Salon, Green Trends, Toni&Guy, Jawed Habib, Enrich, BBlunt type franchise/COCO.",
+      "billing_specifics": [
+        "Menu priced by stylist level & hair length",
+        "Membership cards with % off services",
+        "Prepaid value packages (pay 10k get 12k)",
+        "Retail products at MRP with HSN-wise GST 5%/18% on same bill",
+        "Franchise royalty to brand 18% (not on customer bill)",
+        "CRM bill keyed on mobile number, SMS/WhatsApp e-bill"
+      ]
+    },
+    {
+      "id": "vert.salon_wellness_fitness.neighbourhood_parlour",
+      "name": "Neighbourhood beauty parlour (ladies)",
+      "notes": "Home-run or single-shop parlours; threading, waxing, facials, bridal.",
+      "billing_specifics": [
+        "Handwritten receipt or no bill",
+        "Mostly unregistered (< ₹20 L)",
+        "Bridal packages with advance in cash/UPI",
+        "Products used are local/brand mixed"
+      ]
+    },
+    {
+      "id": "vert.salon_wellness_fitness.mens_barber",
+      "name": "Men's barber / grooming lounge",
+      "notes": "From roadside barber to premium men's grooming studios.",
+      "billing_specifics": [
+        "Haircut + shave + beard styling + head massage",
+        "Nano: price board, cash, no bill",
+        "Premium: POS bill with GST 5%"
+      ]
+    },
+    {
+      "id": "vert.salon_wellness_fitness.spa_wellness",
+      "name": "Day spa / wellness centre / hotel spa",
+      "notes": "Massage, body treatments, Ayurveda wellness.",
+      "billing_specifics": [
+        "Priced by duration (60/90/120 min)",
+        "Couple packages",
+        "Hotel spa charged to room folio",
+        "Ayurvedic treatment by AYUSH doctor may be healthcare exempt; wellness massage 5%"
+      ]
+    },
+    {
+      "id": "vert.salon_wellness_fitness.gym_fitness",
+      "name": "Gyms, fitness centres, CrossFit boxes",
+      "notes": "Cult.fit, Gold's, Anytime Fitness, local gyms.",
+      "billing_specifics": [
+        "Monthly/quarterly/half-yearly/annual plan billed upfront",
+        "Joining fee",
+        "PT packs of 12/24 sessions",
+        "Freeze/pause and transfer fees",
+        "Supplements at 18% (verify) at counter",
+        "EMI on cards for annual plans"
+      ]
+    },
+    {
+      "id": "vert.salon_wellness_fitness.yoga_studio",
+      "name": "Yoga studios, pilates, meditation centres",
+      "notes": "Batch-based monthly fees, workshops, TTCs.",
+      "billing_specifics": [
+        "Monthly batch fee",
+        "Drop-in class",
+        "TTC courses possibly 18%",
+        "Charitable yoga by registered trusts exempt"
+      ]
+    },
+    {
+      "id": "vert.salon_wellness_fitness.fitness_classes",
+      "name": "Dance / Zumba / martial arts / aerobic classes",
+      "notes": "Class packs and batch fees.",
+      "billing_specifics": [
+        "Monthly batch fee",
+        "Class pack with validity",
+        "Dance coaching vs recreation classification issue"
+      ]
+    },
+    {
+      "id": "vert.salon_wellness_fitness.tattoo_studio",
+      "name": "Tattoo & piercing studios",
+      "notes": "Custom tattoo, cover-ups, piercing, removal.",
+      "billing_specifics": [
+        "Per sq inch or per hour with minimum",
+        "Design fee adjustable",
+        "Booking advance non-refundable",
+        "Piercing jewellery is goods (3% gold/silver)"
+      ]
+    },
+    {
+      "id": "vert.salon_wellness_fitness.home_services_aggregator",
+      "name": "Home salon / spa via aggregator app",
+      "notes": "Urban Company, Yes Madam type.",
+      "billing_specifics": [
+        "Customer gets a partner invoice for service (5%) plus the platform's own invoice for platform/convenience fee (18%)",
+        "Platform deducts commission (18%) and TCS 0.5% (sec 52) from registered partners",
+        "Partner buys product kits from platform"
+      ]
+    },
+    {
+      "id": "vert.salon_wellness_fitness.bridal_studio",
+      "name": "Bridal makeup artists (freelance / studio)",
+      "notes": "Instagram-led freelance MUAs.",
+      "billing_specifics": [
+        "Package per function",
+        "Advance to block date",
+        "Travel/stay for outstation",
+        "Often unregistered or below threshold; UPI receipts only"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.service_provider",
+    "role.retailer",
+    "role.franchisee",
+    "role.franchisor",
+    "role.ecommerce_seller",
+    "role.aggregator"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.b2c_retail",
+    "chan.door_to_door",
+    "chan.marketplace",
+    "chan.subscription",
+    "chan.d2c_website",
+    "chan.tele_order"
+  ],
+  "hsn_sac": [
+    {
+      "code": "999721",
+      "description": "Hairdressing and barbers' services",
+      "gst_rate_pct": 5,
+      "notes": "No ITC (GST 2.0)",
+      "confidence": "statutory"
+    },
+    {
+      "code": "999722",
+      "description": "Cosmetic treatment, manicuring and pedicuring services",
+      "gst_rate_pct": 5,
+      "notes": "No ITC; cosmetic surgery by hospitals is a separate question (verify)",
+      "confidence": "statutory"
+    },
+    {
+      "code": "999723",
+      "description": "Physical well-being services incl. health clubs & fitness centres (gyms, spas, yoga)",
+      "gst_rate_pct": 5,
+      "notes": "No ITC",
+      "confidence": "statutory"
+    },
+    {
+      "code": "999729",
+      "description": "Other beauty treatment services n.e.c. (tattoo, PMU — verify)",
+      "gst_rate_pct": 5,
+      "notes": "Inclusion of tattoo in 5% entry — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "999293",
+      "description": "Commercial training/coaching (yoga TTC, fitness certification)",
+      "gst_rate_pct": 18,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "997212",
+      "description": "Renting of non-residential property (chair/booth rental)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "common_practice"
+    },
+    {
+      "code": "3305",
+      "description": "Hair preparations — shampoo, hair oil",
+      "gst_rate_pct": 5,
+      "notes": "GST 2.0; other hair preparations may differ (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "3401",
+      "description": "Toilet soap",
+      "gst_rate_pct": 5,
+      "notes": "GST 2.0",
+      "confidence": "verify"
+    },
+    {
+      "code": "3304",
+      "description": "Beauty/make-up preparations, manicure preparations",
+      "gst_rate_pct": 18,
+      "notes": "Talcum/face powder 5% under GST 2.0 (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "3303",
+      "description": "Perfumes and toilet waters",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2106",
+      "description": "Protein supplements / food preparations n.e.c.",
+      "gst_rate_pct": 18,
+      "notes": "verify per SKU",
+      "confidence": "verify"
+    },
+    {
+      "code": "7113",
+      "description": "Piercing jewellery of gold/silver",
+      "gst_rate_pct": 3,
+      "notes": "",
+      "confidence": "statutory"
+    }
+  ],
+  "billing_models": [
+    "bm.per_piece",
+    "bm.time_based",
+    "bm.subscription",
+    "bm.package",
+    "bm.mrp_based",
+    "bm.area_based",
+    "bm.commission",
+    "bm.prepaid_recharge"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.salon_wellness_fitness.outlet_code",
+      "name": "Outlet / branch code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "branch",
+          "outlet",
+          "centre",
+          "studio code"
+        ]
+      },
+      "examples": [
+        "BLR-IND-02"
+      ]
+    },
+    {
+      "id": "fld.salon_wellness_fitness.customer_mobile",
+      "name": "Customer mobile (CRM key)",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "mobile",
+          "phone",
+          "contact no",
+          "client no"
+        ]
+      },
+      "validation": "10 digits starting 6-9; salons key the customer record on mobile, not name",
+      "examples": [
+        "98450xxxxx"
+      ]
+    },
+    {
+      "id": "fld.salon_wellness_fitness.customer_gender",
+      "name": "Client gender (menu selector)",
+      "type": "enum",
+      "enum": [
+        "male",
+        "female",
+        "unisex",
+        "kids"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "gender",
+          "M/F",
+          "gents/ladies"
+        ],
+        "hi_latn": [
+          "gents",
+          "ladies"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.appointment_datetime",
+      "name": "Appointment date-time",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "appointment",
+          "slot",
+          "booking time"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.membership_id",
+      "name": "Membership / card number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "member id",
+          "membership no",
+          "card no",
+          "privilege card"
+        ]
+      },
+      "examples": [
+        "GOLD-004512"
+      ]
+    },
+    {
+      "id": "fld.salon_wellness_fitness.membership_tier",
+      "name": "Membership tier",
+      "type": "enum",
+      "enum": [
+        "silver",
+        "gold",
+        "platinum",
+        "prepaid_wallet",
+        "family",
+        "corporate"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "tier",
+          "plan",
+          "card type"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.membership_start",
+      "name": "Membership start date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "start date",
+          "valid from",
+          "joining date",
+          "DOJ"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.membership_end",
+      "name": "Membership end / expiry date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "valid till",
+          "expiry",
+          "end date"
+        ]
+      },
+      "validation": "end >= start; extended by freeze days"
+    },
+    {
+      "id": "fld.salon_wellness_fitness.booking_channel",
+      "name": "Booking channel",
+      "type": "enum",
+      "enum": [
+        "walk_in",
+        "phone",
+        "app_own",
+        "aggregator",
+        "home_service",
+        "corporate_tieup"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "source",
+          "booked via"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.aggregator_order_id",
+      "name": "Aggregator booking ID",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "booking id",
+          "order id",
+          "UC job id"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.bill_type",
+      "name": "Bill type",
+      "type": "enum",
+      "enum": [
+        "tax_invoice",
+        "bill_of_supply",
+        "receipt_voucher_package",
+        "estimate_no_bill"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "invoice type"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.customer_gstin",
+      "name": "Client GSTIN (corporate wellness)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "GST no"
+        ]
+      },
+      "validation": "15-char GSTIN; mostly absent (B2C)"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.salon_wellness_fitness.service_name",
+      "name": "Service name",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "service",
+          "treatment",
+          "particulars",
+          "description"
+        ],
+        "hi_latn": [
+          "cutting",
+          "shave",
+          "dadhi",
+          "champi"
+        ],
+        "ta_latn": [
+          "mudi vettu"
+        ]
+      },
+      "examples": [
+        "Haircut - Senior Stylist",
+        "Global Colour (Long)",
+        "Swedish Massage 60 min"
+      ]
+    },
+    {
+      "id": "fld.salon_wellness_fitness.service_category",
+      "name": "Service category",
+      "type": "enum",
+      "enum": [
+        "hair",
+        "skin",
+        "nails",
+        "makeup",
+        "spa_massage",
+        "grooming_men",
+        "bridal",
+        "fitness_membership",
+        "personal_training",
+        "group_class",
+        "yoga",
+        "tattoo_piercing",
+        "retail_product",
+        "package",
+        "voucher"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "category",
+          "dept"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.service_code",
+      "name": "Service / SKU code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "code",
+          "item code",
+          "SKU"
+        ]
+      },
+      "examples": [
+        "HC-SR",
+        "CLR-GL-L"
+      ]
+    },
+    {
+      "id": "fld.salon_wellness_fitness.staff_code",
+      "name": "Stylist / therapist / trainer code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "stylist",
+          "artist",
+          "therapist",
+          "trainer",
+          "done by",
+          "staff"
+        ]
+      },
+      "validation": "for commission ledger only; commission never on bill",
+      "examples": [
+        "ST07"
+      ]
+    },
+    {
+      "id": "fld.salon_wellness_fitness.stylist_level",
+      "name": "Stylist level (price tier)",
+      "type": "enum",
+      "enum": [
+        "junior",
+        "senior",
+        "art_director",
+        "creative_director",
+        "master"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "level",
+          "grade"
+        ]
+      },
+      "validation": "price for same service differs by level in chains"
+    },
+    {
+      "id": "fld.salon_wellness_fitness.hair_length",
+      "name": "Hair length band",
+      "type": "enum",
+      "enum": [
+        "short",
+        "medium",
+        "long",
+        "extra_long"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "length",
+          "short/medium/long"
+        ]
+      },
+      "validation": "colour/keratin/smoothening priced by length"
+    },
+    {
+      "id": "fld.salon_wellness_fitness.duration_min",
+      "name": "Duration (minutes)",
+      "type": "quantity",
+      "unit": "unit.hour",
+      "required": false,
+      "aliases": {
+        "en": [
+          "duration",
+          "mins",
+          "time"
+        ]
+      },
+      "validation": "massage/spa priced by 30/60/90/120 min",
+      "examples": [
+        30,
+        60,
+        90
+      ]
+    },
+    {
+      "id": "fld.salon_wellness_fitness.qty",
+      "name": "Quantity / sessions",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty",
+          "nos",
+          "sessions",
+          "units"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.rate",
+      "name": "Rate / menu price",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "price",
+          "amount",
+          "MRP"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.product_brand_used",
+      "name": "Product brand used in service",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "brand",
+          "product used",
+          "colour brand"
+        ]
+      },
+      "examples": [
+        "L'Oreal Inoa",
+        "Schwarzkopf Igora",
+        "O3+"
+      ]
+    },
+    {
+      "id": "fld.salon_wellness_fitness.product_qty_used_g",
+      "name": "Product quantity used (g/ml)",
+      "type": "quantity",
+      "unit": "unit.gram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "grams",
+          "ml used",
+          "tube"
+        ]
+      },
+      "validation": "internal consumption tracking; drives extra-product charge"
+    },
+    {
+      "id": "fld.salon_wellness_fitness.retail_mrp",
+      "name": "Retail product MRP (tax-inclusive)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MRP",
+          "retail price"
+        ]
+      },
+      "validation": "retail line price <= MRP (Legal Metrology)"
+    },
+    {
+      "id": "fld.salon_wellness_fitness.hsn_sac",
+      "name": "HSN / SAC",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "SAC",
+          "HSN/SAC"
+        ]
+      },
+      "examples": [
+        "999721",
+        "999722",
+        "999723",
+        "3305",
+        "3304"
+      ]
+    },
+    {
+      "id": "fld.salon_wellness_fitness.gst_rate",
+      "name": "GST rate %",
+      "type": "percent",
+      "enum": [
+        "0",
+        "5",
+        "18"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %",
+          "tax %"
+        ]
+      },
+      "validation": "services 5% (no ITC); retail 5% or 18% by HSN"
+    },
+    {
+      "id": "fld.salon_wellness_fitness.discount_pct",
+      "name": "Line discount %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "disc %",
+          "offer",
+          "member discount"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.package_id",
+      "name": "Package / series ID",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "package",
+          "series",
+          "combo",
+          "pack no"
+        ]
+      },
+      "examples": [
+        "PKG-HAIRSPA-6"
+      ]
+    },
+    {
+      "id": "fld.salon_wellness_fitness.sessions_total",
+      "name": "Package sessions purchased",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "total sessions",
+          "no. of sittings"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.sessions_used",
+      "name": "Sessions redeemed to date",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "used",
+          "availed",
+          "consumed"
+        ]
+      },
+      "validation": "sessions_used <= sessions_total"
+    },
+    {
+      "id": "fld.salon_wellness_fitness.sessions_balance",
+      "name": "Sessions balance",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "balance",
+          "remaining"
+        ]
+      },
+      "validation": "= sessions_total - sessions_used"
+    },
+    {
+      "id": "fld.salon_wellness_fitness.wallet_balance",
+      "name": "Prepaid wallet balance",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "wallet",
+          "card balance",
+          "prepaid balance"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.voucher_code",
+      "name": "Gift voucher / coupon code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "voucher",
+          "GV no",
+          "gift card"
+        ]
+      },
+      "examples": [
+        "GV-2026-88213"
+      ]
+    },
+    {
+      "id": "fld.salon_wellness_fitness.membership_term",
+      "name": "Membership term",
+      "type": "enum",
+      "enum": [
+        "monthly",
+        "quarterly",
+        "half_yearly",
+        "annual",
+        "two_year",
+        "lifetime"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "plan",
+          "duration",
+          "tenure"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.freeze_days",
+      "name": "Freeze / pause days",
+      "type": "quantity",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "freeze",
+          "pause",
+          "hold days"
+        ]
+      },
+      "validation": "usually capped e.g. 15/30/60 days per plan"
+    },
+    {
+      "id": "fld.salon_wellness_fitness.class_type",
+      "name": "Class / batch",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "batch",
+          "class",
+          "slot"
+        ]
+      },
+      "examples": [
+        "Zumba 7 AM",
+        "Hatha Yoga Evening",
+        "CrossFit"
+      ]
+    },
+    {
+      "id": "fld.salon_wellness_fitness.body_area",
+      "name": "Body area (waxing / tattoo / laser)",
+      "type": "enum",
+      "enum": [
+        "full_arms",
+        "half_arms",
+        "full_legs",
+        "half_legs",
+        "underarms",
+        "face",
+        "upper_lip",
+        "full_body",
+        "back",
+        "forearm",
+        "wrist",
+        "neck",
+        "chest"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "area",
+          "part"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.tattoo_size_sq_in",
+      "name": "Tattoo size (sq inch)",
+      "type": "quantity",
+      "unit": "unit.unit_generic",
+      "required": false,
+      "aliases": {
+        "en": [
+          "size",
+          "sq inch",
+          "inches"
+        ]
+      },
+      "validation": "price = max(min_charge, size * rate_per_sq_in)"
+    },
+    {
+      "id": "fld.salon_wellness_fitness.tattoo_colour",
+      "name": "Tattoo colour type",
+      "type": "enum",
+      "enum": [
+        "black_grey",
+        "colour",
+        "white",
+        "uv"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "colour",
+          "black & grey"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.sitting_hours",
+      "name": "Sitting hours",
+      "type": "quantity",
+      "unit": "unit.hour",
+      "required": false,
+      "aliases": {
+        "en": [
+          "hours",
+          "sitting"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.locker_no",
+      "name": "Locker number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "locker"
+        ]
+      }
+    },
+    {
+      "id": "fld.salon_wellness_fitness.home_service_address_pin",
+      "name": "Home-service PIN code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PIN",
+          "location"
+        ]
+      },
+      "validation": "drives travel charge zone"
+    },
+    {
+      "id": "fld.salon_wellness_fitness.line_amount",
+      "name": "Line amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "total",
+          "net"
+        ]
+      },
+      "validation": "= qty*rate - discount (±0.5)"
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.salon_wellness_fitness.service_fee",
+      "name": "Service fee (menu service)",
+      "kind": "base_value",
+      "description": "Price of each menu service — haircut, shave, colour, facial, massage, manicure, waxing etc.; the core line on every salon/spa bill.",
+      "aliases": {
+        "en": [
+          "service",
+          "haircut",
+          "facial",
+          "cleanup",
+          "massage",
+          "treatment"
+        ],
+        "hi": [
+          "बाल कटाई",
+          "हजामत"
+        ],
+        "hi_latn": [
+          "baal katai",
+          "cutting",
+          "hajamat",
+          "shave",
+          "dadhi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "haircut",
+          "hair cut",
+          "facial",
+          "clean up",
+          "manicure",
+          "pedicure",
+          "massage",
+          "threading",
+          "waxing"
+        ],
+        "regex": [
+          "(?i)hair\\s*cut|h/c",
+          "(?i)facial|clean\\s*-?up",
+          "(?i)mani(cure)?|pedi(cure)?"
+        ],
+        "co_occurs_with": [
+          "fld.salon_wellness_fitness.staff_code",
+          "fld.salon_wellness_fitness.service_name"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "qty * menu_rate(service, stylist_level, hair_length)",
+        "typical_range": {
+          "INR_nano_haircut": [
+            40,
+            150
+          ],
+          "INR_chain_haircut": [
+            400,
+            2500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999721",
+        "itc": "not_available",
+        "notes": "GST 2.0 (22 Sep 2025): beauty & physical well-being services (salons, barbers, beauty parlours, spas, gyms, health clubs, yoga centres) 5% without ITC. Hair/barber 999721; cosmetic treatment, manicure/pedicure 999722; other beauty 999729.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      },
+      "printed_as": [
+        "one line per service",
+        "combo line"
+      ]
+    },
+    {
+      "id": "chg.salon_wellness_fitness.stylist_level_premium",
+      "name": "Stylist level premium",
+      "kind": "charge",
+      "description": "Higher price when service done by senior/art/creative director (chain practice). Usually built into a separate menu price; sometimes shown as an add-on.",
+      "aliases": {
+        "en": [
+          "senior stylist",
+          "creative director",
+          "art director",
+          "master stylist"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "senior stylist",
+          "creative director",
+          "art director",
+          "director cut"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_line"
+        ],
+        "basis": "fld.salon_wellness_fitness.stylist_level",
+        "formula": "menu_rate(level) - menu_rate(junior)  |  base * premium_pct/100",
+        "typical_range": {
+          "pct": [
+            20,
+            150
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999721",
+        "itc": "not_available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.hair_length_surcharge",
+      "name": "Hair length surcharge",
+      "kind": "charge",
+      "description": "Extra for medium/long/extra-long hair on colour, keratin, smoothening, spa.",
+      "aliases": {
+        "en": [
+          "long hair",
+          "extra length",
+          "length charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "long hair",
+          "medium length",
+          "extra long",
+          "below shoulder",
+          "waist length"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.flat"
+        ],
+        "basis": "fld.salon_wellness_fitness.hair_length",
+        "formula": "price(length_band) - price(short)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999721",
+        "itc": "not_available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.colour_service",
+      "name": "Hair colour service",
+      "kind": "base_value",
+      "description": "Root touch-up, global colour, highlights per streak/foil, balayage, fashion colour. Brand of colour used often printed (Inoa, Majirel, Igora).",
+      "aliases": {
+        "en": [
+          "root touch up",
+          "global colour",
+          "highlights",
+          "balayage",
+          "streaks",
+          "ombre"
+        ],
+        "hi_latn": [
+          "mehendi",
+          "colour lagana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "root touch",
+          "global colour",
+          "global color",
+          "highlights",
+          "balayage",
+          "streak"
+        ],
+        "regex": [
+          "(?i)r\\.?t\\.?u|root\\s*touch",
+          "(?i)global\\s*colou?r"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_piece",
+          "calc.slab"
+        ],
+        "formula": "flat by length  |  streaks * rate_per_streak",
+        "typical_range": {
+          "INR_root_touch": [
+            600,
+            3000
+          ],
+          "INR_global": [
+            1500,
+            9000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999721",
+        "itc": "not_available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.chemical_treatment",
+      "name": "Chemical treatment (keratin / smoothening / rebonding / botox)",
+      "kind": "base_value",
+      "description": "High-ticket chemical services priced by hair length and brand.",
+      "aliases": {
+        "en": [
+          "keratin",
+          "smoothening",
+          "rebonding",
+          "hair botox",
+          "nanoplastia",
+          "straightening",
+          "perming"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "keratin",
+          "smoothening",
+          "rebonding",
+          "botox",
+          "nanoplastia",
+          "perm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.flat"
+        ],
+        "formula": "price_table[service][length_band][brand]",
+        "typical_range": {
+          "INR": [
+            3000,
+            25000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999721",
+        "itc": "not_available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.product_usage_extra",
+      "name": "Extra product charge",
+      "kind": "charge",
+      "description": "Extra tube/bowl of colour or extra ampoule when hair needs more than standard quantity.",
+      "aliases": {
+        "en": [
+          "extra tube",
+          "extra colour",
+          "additional product",
+          "extra bowl",
+          "ampoule"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "extra tube",
+          "extra colour",
+          "extra product",
+          "ampoule",
+          "add on serum"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "basis": "fld.salon_wellness_fitness.product_qty_used_g",
+        "formula": "extra_units * rate_per_tube",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999721",
+        "itc": "not_available",
+        "notes": "Products consumed in a service are part of the composite service (5%), not a sale of goods at 18%.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.addon_service",
+      "name": "Add-on (head massage, serum, mask, hot towel)",
+      "kind": "charge",
+      "description": "Small add-ons sold over a base service.",
+      "aliases": {
+        "en": [
+          "add on",
+          "head massage",
+          "champi",
+          "hot towel",
+          "mask",
+          "ampoule",
+          "detan"
+        ],
+        "hi_latn": [
+          "champi",
+          "maalish",
+          "malish"
+        ],
+        "ta_latn": [
+          "thalai massage"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "add on",
+          "add-on",
+          "head massage",
+          "champi",
+          "detan",
+          "hot oil"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999721",
+        "itc": "not_available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.waxing_per_area",
+      "name": "Waxing / threading by area",
+      "kind": "base_value",
+      "description": "Priced per body area and wax type (regular / chocolate / Rica / peel-off).",
+      "aliases": {
+        "en": [
+          "waxing",
+          "threading",
+          "full arms",
+          "full legs",
+          "underarms",
+          "upper lip",
+          "Rica"
+        ],
+        "hi_latn": [
+          "bhaun",
+          "eyebrow banwana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "waxing",
+          "wax",
+          "threading",
+          "eyebrow",
+          "upper lip",
+          "rica"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "basis": "fld.salon_wellness_fitness.body_area",
+        "formula": "sum(area_rate[area][wax_type])",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999722",
+        "itc": "not_available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.nail_extension",
+      "name": "Nail extensions / nail art",
+      "kind": "base_value",
+      "description": "Gel / acrylic extensions per set, refills, nail art per finger, removal charge.",
+      "aliases": {
+        "en": [
+          "nail extension",
+          "gel nails",
+          "acrylic",
+          "nail art",
+          "refill",
+          "gel polish"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "nail extension",
+          "gel polish",
+          "acrylic",
+          "nail art",
+          "refill"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "set_price  |  fingers * art_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999722",
+        "itc": "not_available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.lash_brow_service",
+      "name": "Lash extensions / microblading / lamination",
+      "kind": "base_value",
+      "description": "Semi-permanent cosmetic services; microblading/PMU sometimes treated like tattooing.",
+      "aliases": {
+        "en": [
+          "eyelash extension",
+          "lash lift",
+          "microblading",
+          "brow lamination",
+          "PMU"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "eyelash",
+          "lash lift",
+          "microblading",
+          "lamination",
+          "permanent makeup"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per session; touch-up within 30-45 days often free or discounted",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999722",
+        "itc": "not_available",
+        "notes": "Classification 999722 vs 999729 — both 5% under GST 2.0 (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.spa_massage",
+      "name": "Spa / massage therapy",
+      "kind": "base_value",
+      "description": "Swedish, deep tissue, Balinese, Thai, aromatherapy, Abhyanga; priced by duration.",
+      "aliases": {
+        "en": [
+          "massage",
+          "spa",
+          "body massage",
+          "Swedish",
+          "deep tissue",
+          "Balinese",
+          "Thai",
+          "abhyanga",
+          "reflexology"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "massage",
+          "spa",
+          "60 min",
+          "90 min",
+          "reflexology",
+          "body polish",
+          "body scrub"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "basis": "fld.salon_wellness_fitness.duration_min",
+        "formula": "rate[duration_min]",
+        "typical_range": {
+          "INR_60min": [
+            1200,
+            6000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999723",
+        "itc": "not_available",
+        "notes": "GST 2.0 (22 Sep 2025): beauty & physical well-being services (salons, barbers, beauty parlours, spas, gyms, health clubs, yoga centres) 5% without ITC. Panchakarma/Ayurvedic treatment by an authorised AYUSH practitioner in a clinical establishment is healthcare (exempt) — not a spa service.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.steam_sauna_jacuzzi",
+      "name": "Steam / sauna / jacuzzi access",
+      "kind": "charge",
+      "description": "Wet-area usage charge in spa or gym.",
+      "aliases": {
+        "en": [
+          "steam",
+          "sauna",
+          "jacuzzi",
+          "steam bath",
+          "spa access"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "steam",
+          "sauna",
+          "jacuzzi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "flat per session",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999723",
+        "itc": "not_available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.bridal_package",
+      "name": "Bridal / groom package",
+      "kind": "base_value",
+      "description": "Bundle: HD/airbrush makeup, hairdo, draping, nail, pre-bridal sessions; priced as a package, booked with advance.",
+      "aliases": {
+        "en": [
+          "bridal makeup",
+          "bridal package",
+          "HD makeup",
+          "airbrush makeup",
+          "pre-bridal",
+          "groom package",
+          "engagement makeup"
+        ],
+        "hi_latn": [
+          "dulhan makeup",
+          "shaadi makeup"
+        ],
+        "pa_latn": [
+          "vyah makeup"
+        ],
+        "ta_latn": [
+          "kalyana makeup"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bridal",
+          "airbrush",
+          "hd makeup",
+          "pre bridal",
+          "pre-bridal",
+          "groom",
+          "sangeet",
+          "mehendi function"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "package_price (+ add-ons for extra family members)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999722",
+        "itc": "not_available",
+        "notes": "Composite supply; principal = beauty service at 5%. Artist's own travel/stay billed as part of the package (follows principal).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.trial_charge",
+      "name": "Makeup / hair trial charge",
+      "kind": "charge",
+      "description": "Trial session before the event; often adjusted in final package.",
+      "aliases": {
+        "en": [
+          "trial",
+          "makeup trial",
+          "hair trial"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "trial"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat; adjust_against_package = true/false",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999722",
+        "itc": "not_available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.early_morning_surcharge",
+      "name": "Early-morning / odd-hour surcharge",
+      "kind": "charge",
+      "description": "Extra for bridal slots before 6 AM or late night, or Sunday/holiday premium.",
+      "aliases": {
+        "en": [
+          "early morning charge",
+          "odd hours",
+          "before 6 am",
+          "holiday surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "early morning",
+          "odd hour",
+          "before 6",
+          "night charges"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "flat | base * pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999722",
+        "itc": "not_available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.artist_travel_charge",
+      "name": "Artist travel / venue / outstation charge",
+      "kind": "charge",
+      "description": "Travel to venue or customer's home; outstation adds stay & food at actuals or per day.",
+      "aliases": {
+        "en": [
+          "travel charge",
+          "conveyance",
+          "venue charge",
+          "outstation",
+          "visiting charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "travel",
+          "conveyance",
+          "outstation",
+          "venue",
+          "visiting charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_distance",
+          "calc.actuals"
+        ],
+        "basis": "fld.salon_wellness_fitness.home_service_address_pin",
+        "formula": "flat zone fee | km * rate | actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999722",
+        "itc": "not_available",
+        "notes": "Not a pure-agent reimbursement unless the client contracts and pays the cab/hotel directly; normally part of the composite beauty service.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.home_service_fee",
+      "name": "Home-service / doorstep fee",
+      "kind": "charge",
+      "description": "Visiting fee for home salon / home spa / home PT.",
+      "aliases": {
+        "en": [
+          "home service charge",
+          "doorstep fee",
+          "visit fee",
+          "home visit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "home service",
+          "doorstep",
+          "visit fee",
+          "at home"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.minimum_charge"
+        ],
+        "formula": "flat or min order value top-up",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999721",
+        "itc": "not_available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.hygiene_kit_charge",
+      "name": "Hygiene / disposable kit charge",
+      "kind": "charge",
+      "description": "Single-use kit (towel, cape, blade, gloves) charged per visit — common since 2020.",
+      "aliases": {
+        "en": [
+          "hygiene kit",
+          "disposable kit",
+          "safety kit",
+          "sanitisation charge",
+          "PPE charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hygiene kit",
+          "disposable kit",
+          "safety kit",
+          "sanitization"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per visit (₹20-150)",
+        "typical_range": {
+          "INR": [
+            20,
+            150
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999721",
+        "itc": "not_available",
+        "notes": "Consumer complaints treat compulsory unadvertised kit charges as unfair trade practice; must be on rate card.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.retail_product_5",
+      "name": "Retail product sale @5% (shampoo, hair oil, soap, talc)",
+      "kind": "base_value",
+      "description": "Take-home products sold on the same bill; GST by HSN. Under GST 2.0 hair oil, shampoo, toilet soap, toothpaste, talcum/face powder moved to 5%.",
+      "aliases": {
+        "en": [
+          "retail",
+          "shampoo",
+          "conditioner",
+          "hair oil",
+          "soap",
+          "talc",
+          "home care"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "shampoo",
+          "hair oil",
+          "conditioner",
+          "soap",
+          "talc"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp",
+          "calc.per_piece"
+        ],
+        "basis": "fld.salon_wellness_fitness.retail_mrp",
+        "formula": "taxable = MRP_incl * 100/105",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "3305",
+        "itc": "available",
+        "notes": "Goods: separate supply, not composite with the service. ITC available on traded goods. Conditioner classification (3305) at 5% — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.retail_product_18",
+      "name": "Retail product sale @18% (make-up, perfume, serum, styling)",
+      "kind": "base_value",
+      "description": "Make-up (3304), perfumes (3303), hair styling/serums (3305 other — verify), supplements and accessories at 18%.",
+      "aliases": {
+        "en": [
+          "lipstick",
+          "foundation",
+          "perfume",
+          "serum",
+          "wax",
+          "gel",
+          "makeup kit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lipstick",
+          "kajal",
+          "foundation",
+          "perfume",
+          "serum",
+          "hair wax",
+          "styling gel"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp",
+          "calc.per_piece"
+        ],
+        "basis": "fld.salon_wellness_fitness.retail_mrp",
+        "formula": "taxable = MRP_incl * 100/118",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "3304",
+        "itc": "available",
+        "notes": "Rate by HSN; confirm each SKU's HSN against the rate schedule. Kajal/kohl 5%? — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.package_sale",
+      "name": "Package / series sale (prepaid)",
+      "kind": "advance",
+      "description": "Prepaid series (e.g. 6 hair spas, 10 facials) or value package (pay ₹10,000 get ₹12,000 services). GST charged at time of sale because an advance for services is taxable on receipt.",
+      "aliases": {
+        "en": [
+          "package",
+          "series",
+          "combo",
+          "prepaid package",
+          "value card",
+          "pay X get Y"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "package",
+          "series",
+          "sittings",
+          "pay 10000 get",
+          "value card"
+        ],
+        "co_occurs_with": [
+          "fld.salon_wellness_fitness.sessions_total"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "basis": "fld.salon_wellness_fitness.package_id",
+        "formula": "taxable = package_price; GST 5% on package_price (not on bonus value)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999721",
+        "itc": "not_available",
+        "notes": "Time of supply for services = earlier of invoice/receipt (sec 13); tax the advance. Bonus value is a discount, not taxable. Mixed packages including retail goods need goods/services split.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Advance from customers (liability)",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.package_redemption",
+      "name": "Package redemption (zero-value line)",
+      "kind": "informational",
+      "description": "Service availed against a prepaid package; printed at ₹0 or with 'paid by package' payment line. No fresh GST.",
+      "aliases": {
+        "en": [
+          "redeemed",
+          "package redemption",
+          "paid via package",
+          "series used"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "redeem",
+          "redemption",
+          "package used",
+          "series"
+        ],
+        "co_occurs_with": [
+          "fld.salon_wellness_fitness.sessions_balance"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "line_value_shown - package_debit = 0; sessions_balance -= qty",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "GST already paid on package sale; charging again double-taxes. Upgrade top-ups taxed on the top-up amount only.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Memo (no ledger)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.wallet_load",
+      "name": "Prepaid wallet / membership card load",
+      "kind": "advance",
+      "description": "Money loaded on salon card/wallet with bonus (e.g. load ₹5,000 get ₹6,000).",
+      "aliases": {
+        "en": [
+          "wallet",
+          "card load",
+          "prepaid card",
+          "recharge",
+          "money card"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "wallet",
+          "load",
+          "top up",
+          "recharge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "basis": "fld.salon_wellness_fitness.wallet_balance",
+        "formula": "taxable = amount_paid (bonus is discount); GST at load if wallet is specific to the salon's services",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999721",
+        "itc": "not_available",
+        "notes": "If the card can buy both 5% services and 18% retail, rate is not determinable at load — many chains tax at redemption treating load as a voucher. Verify treatment.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Advance from customers (liability)",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.wallet_redemption",
+      "name": "Wallet / card redemption",
+      "kind": "payment",
+      "description": "Bill settled from wallet balance.",
+      "aliases": {
+        "en": [
+          "paid by wallet",
+          "card redemption",
+          "wallet"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "wallet",
+          "card balance",
+          "redeemed"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "payment = min(wallet_balance, bill_total)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Cash / Bank / Receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.gift_voucher_sale",
+      "name": "Gift voucher sale",
+      "kind": "advance",
+      "description": "Gift card / voucher sold for later use. Finance Act 2025 omitted the voucher time-of-supply provisions and the GST Council (Dec 2024) recommended vouchers are neither goods nor services — GST arises only on the underlying supply at redemption.",
+      "aliases": {
+        "en": [
+          "gift voucher",
+          "gift card",
+          "GV",
+          "e-gift card"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gift voucher",
+          "gift card",
+          "gv"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "basis": "fld.salon_wellness_fitness.voucher_code",
+        "formula": "no GST at issue; record liability",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Pre-2025 practice: GST at issue for single-purpose vouchers. Confirm notification/effective date of the omission of sec 12(4)/13(4) and the voucher circular.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Advance from customers (liability)",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.gift_voucher_redemption",
+      "name": "Gift voucher redemption",
+      "kind": "payment",
+      "description": "Voucher value used as payment; GST computed on the services/products actually supplied.",
+      "aliases": {
+        "en": [
+          "GV redeemed",
+          "voucher used",
+          "gift card payment"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "voucher",
+          "gv",
+          "gift card"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "payment = voucher_value; taxable value of services unchanged",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Unredeemed expired voucher (breakage): no supply → no GST under the post-2025 view (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Cash / Bank / Receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.membership_fee",
+      "name": "Membership fee (gym / club / salon card)",
+      "kind": "base_value",
+      "description": "Gym or salon membership for a term (monthly/quarterly/half-yearly/annual).",
+      "aliases": {
+        "en": [
+          "membership",
+          "plan fee",
+          "subscription",
+          "annual membership",
+          "quarterly plan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "membership",
+          "annual plan",
+          "quarterly",
+          "monthly fee",
+          "subscription"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "basis": "fld.salon_wellness_fitness.membership_term",
+        "formula": "plan_price(term); pro-rata for mid-month start = plan_price * days_left/days_in_month",
+        "typical_range": {
+          "INR_month_neighbourhood_gym": [
+            500,
+            1500
+          ],
+          "INR_year_premium_chain": [
+            15000,
+            60000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999723",
+        "itc": "not_available",
+        "notes": "GST 2.0 (22 Sep 2025): beauty & physical well-being services (salons, barbers, beauty parlours, spas, gyms, health clubs, yoga centres) 5% without ITC. Whole term taxed upfront when invoiced/received in advance.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.joining_fee",
+      "name": "Joining / admission / registration fee",
+      "kind": "charge",
+      "description": "One-time fee on enrolment; often waived in offers.",
+      "aliases": {
+        "en": [
+          "joining fee",
+          "admission fee",
+          "registration",
+          "enrolment fee",
+          "one-time fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "joining",
+          "admission",
+          "registration fee",
+          "enrolment"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat (₹500-5,000)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999723",
+        "itc": "not_available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.pt_session_fee",
+      "name": "Personal training (PT) sessions",
+      "kind": "base_value",
+      "description": "PT billed per session or as a pack of 12/24 sessions; trainer level pricing.",
+      "aliases": {
+        "en": [
+          "personal training",
+          "PT",
+          "PT sessions",
+          "trainer fee",
+          "one-on-one"
+        ],
+        "hi_latn": [
+          "trainer fees"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "personal training",
+          "pt",
+          "pt sessions",
+          "trainer"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "sessions * rate_per_session",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999723",
+        "itc": "not_available",
+        "notes": "Trainer paid by the gym as employee/contractor (194J / 194C TDS by gym) — not on customer bill.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.group_class_fee",
+      "name": "Group class / drop-in (Zumba, yoga, CrossFit, dance)",
+      "kind": "base_value",
+      "description": "Per class drop-in, class pack or monthly batch fee.",
+      "aliases": {
+        "en": [
+          "drop in",
+          "class pack",
+          "zumba",
+          "batch fee",
+          "workshop",
+          "bootcamp"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "zumba",
+          "drop-in",
+          "class pack",
+          "crossfit",
+          "pilates",
+          "aerobics",
+          "batch"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "formula": "classes * rate | monthly batch fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999723",
+        "itc": "not_available",
+        "notes": "Dance classes as recreation 999723 5% vs coaching 18% (999293) — verify classification.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.yoga_class_fee",
+      "name": "Yoga class / batch fee",
+      "kind": "base_value",
+      "description": "Monthly batch, per session, private yoga, prenatal yoga.",
+      "aliases": {
+        "en": [
+          "yoga",
+          "yoga class",
+          "asana",
+          "pranayama",
+          "meditation class"
+        ],
+        "hi": [
+          "योग"
+        ],
+        "hi_latn": [
+          "yog"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "yoga",
+          "pranayama",
+          "meditation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_unit"
+        ],
+        "formula": "monthly fee | sessions * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999723",
+        "itc": "not_available",
+        "notes": "GST 2.0 names yoga centres in the 5% no-ITC entry. Charitable-trust yoga (sec 12AB) for 'advancement of yoga' is exempt under the charitable activities entry.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.yoga_ttc_fee",
+      "name": "Yoga teacher training course (TTC) fee",
+      "kind": "base_value",
+      "description": "200/300-hr TTC certification courses.",
+      "aliases": {
+        "en": [
+          "TTC",
+          "teacher training",
+          "200 hour",
+          "RYT",
+          "certification course"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ttc",
+          "teacher training",
+          "200 hr",
+          "ryt"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "course_fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999293",
+        "itc": "available",
+        "notes": "Commercial training not leading to a qualification recognised by law → 18% (999293). If run by a school of yoga under Yoga Certification Board-recognised scheme, check education exemption. Verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.freeze_fee",
+      "name": "Membership freeze / pause fee",
+      "kind": "charge",
+      "description": "Fee to pause membership; extends end date by freeze days.",
+      "aliases": {
+        "en": [
+          "freeze",
+          "pause",
+          "hold",
+          "membership freeze"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "freeze",
+          "pause",
+          "hold"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "basis": "fld.salon_wellness_fitness.freeze_days",
+        "formula": "flat | freeze_days * per_day_fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999723",
+        "itc": "not_available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Free freeze (no fee) changes membership_end only — no bill line."
+      ]
+    },
+    {
+      "id": "chg.salon_wellness_fitness.transfer_fee",
+      "name": "Membership transfer / upgrade fee",
+      "kind": "charge",
+      "description": "Transfer to another person or branch, or upgrade to higher tier (difference + fee).",
+      "aliases": {
+        "en": [
+          "transfer fee",
+          "upgrade",
+          "branch transfer",
+          "name change"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "transfer",
+          "upgrade",
+          "branch change"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat + (new_plan_price - unused_value_old_plan)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999723",
+        "itc": "not_available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.locker_towel_fee",
+      "name": "Locker / towel / key-card charges",
+      "kind": "charge",
+      "description": "Monthly locker rent, towel service, replacement key-card.",
+      "aliases": {
+        "en": [
+          "locker",
+          "towel",
+          "key card",
+          "access card",
+          "RFID band"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "locker",
+          "towel",
+          "key card",
+          "access card"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "flat per month/visit",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999723",
+        "itc": "not_available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.access_card_deposit",
+      "name": "Access-card / locker key deposit",
+      "kind": "deposit",
+      "description": "Refundable deposit; not consideration until forfeited.",
+      "aliases": {
+        "en": [
+          "card deposit",
+          "key deposit",
+          "refundable deposit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "deposit",
+          "refundable"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat; forfeited deposit becomes taxable at 5%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Forfeiture for lost card = consideration for the service → GST at forfeiture (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Deposits received (liability)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.diet_consultation",
+      "name": "Diet / nutrition consultation & body composition analysis",
+      "kind": "charge",
+      "description": "Dietician consult, InBody/BCA scan, fitness assessment.",
+      "aliases": {
+        "en": [
+          "diet plan",
+          "nutrition",
+          "BCA",
+          "InBody",
+          "fitness assessment"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "diet",
+          "nutrition",
+          "bca",
+          "inbody",
+          "body composition"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per consult",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999723",
+        "itc": "not_available",
+        "notes": "Consult by a registered dietician as part of healthcare may be exempt; as gym add-on bundled at 5%. Verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.supplement_sale",
+      "name": "Supplements / protein / gym merchandise sale",
+      "kind": "base_value",
+      "description": "Whey protein, BCAA, shakers, gloves sold at gym counter.",
+      "aliases": {
+        "en": [
+          "protein",
+          "whey",
+          "supplement",
+          "BCAA",
+          "shaker",
+          "gym gloves"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "whey",
+          "protein",
+          "supplement",
+          "bcaa",
+          "shaker"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp",
+          "calc.per_piece"
+        ],
+        "formula": "taxable = MRP * 100/(100+rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "2106",
+        "itc": "available",
+        "notes": "Protein concentrates/food preparations (2106) — rate under GST 2.0 to be checked per SKU (18% assumed). FSSAI licence needed for sale.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.tattoo_fee",
+      "name": "Tattoo fee (per sq inch / per hour)",
+      "kind": "base_value",
+      "description": "Custom tattoo priced per square inch or per hour, subject to minimum; colour costs more than black & grey.",
+      "aliases": {
+        "en": [
+          "tattoo",
+          "ink",
+          "per inch",
+          "sitting",
+          "cover-up",
+          "custom tattoo"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tattoo",
+          "sq inch",
+          "per inch",
+          "sitting",
+          "cover up"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_time",
+          "calc.minimum_charge"
+        ],
+        "basis": "fld.salon_wellness_fitness.tattoo_size_sq_in",
+        "formula": "max(min_charge, size_sq_in * rate_sq_in[colour])  |  hours * hourly_rate",
+        "typical_range": {
+          "INR_per_sq_in": [
+            300,
+            1500
+          ],
+          "INR_min": [
+            1500,
+            3500
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999729",
+        "itc": "not_available",
+        "notes": "Treated as 'other beauty treatment' (999729) within 9997 at 5% — classification not settled; some studios charge 18%. Verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.tattoo_design_fee",
+      "name": "Tattoo design / stencil fee",
+      "kind": "charge",
+      "description": "Custom artwork fee, often adjusted against tattoo.",
+      "aliases": {
+        "en": [
+          "design fee",
+          "custom design",
+          "artwork",
+          "stencil"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "design fee",
+          "stencil",
+          "artwork"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat; adjustable",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999729",
+        "itc": "not_available",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.tattoo_touchup",
+      "name": "Tattoo touch-up / removal / piercing",
+      "kind": "charge",
+      "description": "Touch-up (often free within 30 days), laser removal per session, piercing with jewellery.",
+      "aliases": {
+        "en": [
+          "touch up",
+          "laser removal",
+          "piercing",
+          "nose piercing",
+          "ear piercing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "touch up",
+          "touch-up",
+          "removal",
+          "piercing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "flat per session; piercing jewellery is goods (3%/18% by metal)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999729",
+        "itc": "not_available",
+        "notes": "Laser tattoo removal by a dermatologist clinic → healthcare? (cosmetic, not exempt). Gold/silver stud = jewellery 3%. Verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.booking_advance",
+      "name": "Booking advance / token",
+      "kind": "advance",
+      "description": "Advance paid to block bridal/tattoo/spa slot; adjusted in final bill. GST on advance at receipt (receipt voucher).",
+      "aliases": {
+        "en": [
+          "advance",
+          "booking amount",
+          "token",
+          "deposit for slot"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "booking amount",
+          "token",
+          "blocking"
+        ],
+        "co_occurs_with": [
+          "chg.advance_adjusted"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "typically 25-50% of package; GST 5% on advance at receipt, adjusted in final invoice",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "999722",
+        "itc": "not_available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Advance from customers (liability)",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.cancellation_noshow_fee",
+      "name": "Cancellation / no-show / late fee",
+      "kind": "charge",
+      "description": "Forfeited advance or fee for late cancellation or no-show.",
+      "aliases": {
+        "en": [
+          "cancellation charge",
+          "no show",
+          "late cancellation",
+          "forfeited advance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cancellation",
+          "no show",
+          "no-show",
+          "forfeit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "flat | advance_forfeited",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "999722",
+        "itc": "not_available",
+        "notes": "CBIC Circular 178/10/2022-GST: cancellation charges are consideration for the main supply and taxed at its rate.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.membership_discount",
+      "name": "Member / package discount",
+      "kind": "discount",
+      "description": "Fixed % off services for card holders, often services only (not retail).",
+      "aliases": {
+        "en": [
+          "member discount",
+          "card discount",
+          "privilege discount",
+          "member price"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "member discount",
+          "membership discount",
+          "privilege"
+        ],
+        "co_occurs_with": [
+          "chg.loyalty_redemption"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "eligible_services_total * member_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Pre-supply discount on invoice reduces taxable value (sec 15(3)(a)).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.happy_hour_discount",
+      "name": "Happy-hours / weekday / first-visit discount",
+      "kind": "discount",
+      "description": "Off-peak, weekday, student, first-visit or app-booking discounts.",
+      "aliases": {
+        "en": [
+          "happy hours",
+          "weekday offer",
+          "first visit",
+          "student discount",
+          "flat off"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "happy hour",
+          "weekday",
+          "first visit",
+          "student",
+          "flat off"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.flat"
+        ],
+        "formula": "line * pct/100 | flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Discount allowed",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.aggregator_platform_fee",
+      "name": "Aggregator platform / convenience fee (to customer)",
+      "kind": "charge",
+      "description": "Fee charged by the booking app (Urban Company-type) to the customer on its own invoice — not part of salon's bill.",
+      "aliases": {
+        "en": [
+          "platform fee",
+          "convenience fee",
+          "booking fee",
+          "visitation fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "platform fee",
+          "convenience fee",
+          "booking fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per booking",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998599",
+        "itc": "available",
+        "notes": "Platform's own service to customer at 18%. Beauty services are not in the sec 9(5) list, so the salon partner is the supplier of the beauty service (if registered); the ECO collects TCS (sec 52). Verify SAC.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_operator",
+          "role.aggregator"
+        ],
+        "scales": [],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.aggregator_commission",
+      "name": "Aggregator commission (partner side)",
+      "kind": "deduction",
+      "description": "Platform's commission/take rate deducted from partner payouts; platform invoices partner with 18% GST.",
+      "aliases": {
+        "en": [
+          "commission",
+          "take rate",
+          "platform commission",
+          "partner fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "take rate",
+          "service fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "gross_booking_value * commission_pct/100 (+18% GST)",
+        "typical_range": {
+          "pct": [
+            15,
+            35
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998599",
+        "itc": "available",
+        "notes": "Partner salon at 5% no-ITC cannot claim this ITC (5% entry denies ITC on inputs and input services). Verify SAC.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.product_kit_purchase_partner",
+      "name": "Product kit purchase by home-service partner",
+      "kind": "deduction",
+      "description": "Partners buy branded product kits/consumables from platform; deducted from payout.",
+      "aliases": {
+        "en": [
+          "kit purchase",
+          "product purchase",
+          "consumables",
+          "partner kit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "kit",
+          "consumable",
+          "product purchase"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "kit_price incl GST",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "3304",
+        "itc": "not_available",
+        "notes": "ITC blocked for partner on 5% no-ITC service.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Deductions / Receivable adjustment",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.stylist_commission_memo",
+      "name": "Stylist commission / incentive (internal memo)",
+      "kind": "informational",
+      "description": "Per-service or target-based commission to stylists (e.g. 10-40% of service value, 5-10% on retail) tracked by staff code; never printed on customer bill.",
+      "aliases": {
+        "en": [
+          "commission",
+          "incentive",
+          "target bonus",
+          "stylist share"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "commission",
+          "incentive",
+          "staff share"
+        ],
+        "co_occurs_with": [
+          "fld.salon_wellness_fitness.staff_code"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "sum(service_net_value_by_staff) * comm_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Salary/wages to employees — no GST. Chair-rental/booth-rental model (stylist rents chair) = renting service 18% by salon to stylist — verify.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Memo (no ledger)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.chair_rental",
+      "name": "Chair / booth rental (stylist pays salon)",
+      "kind": "base_value",
+      "description": "Freelance stylist rents a chair/station for a monthly fee or revenue share.",
+      "aliases": {
+        "en": [
+          "chair rent",
+          "booth rent",
+          "station rent",
+          "revenue share"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "chair rent",
+          "booth rent",
+          "station rent"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.percent_of_base"
+        ],
+        "formula": "monthly rent | stylist_revenue * share_pct/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997212",
+        "itc": "available",
+        "notes": "Commercial renting/space-sharing 18%; revenue-share models may be argued as joint service. Verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.tip_to_staff",
+      "name": "Tip to staff",
+      "kind": "informational",
+      "description": "Voluntary tip added on card/UPI; passed to staff.",
+      "aliases": {
+        "en": [
+          "tip",
+          "gratuity"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tip",
+          "gratuity"
+        ],
+        "co_occurs_with": [
+          "chg.tips_gratuity"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "customer-entered",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Voluntary tip passed fully to staff is not consideration for the salon (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Memo (no ledger)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.salon_wellness_fitness.nano_cash_service",
+      "name": "Nano barber cash service (no bill)",
+      "kind": "base_value",
+      "description": "Roadside/one-chair barber: price board, cash/UPI, no bill; turnover far below ₹20 L, unregistered.",
+      "aliases": {
+        "en": [
+          "kati",
+          "cutting",
+          "shave",
+          "dadhi"
+        ],
+        "hi_latn": [
+          "kating",
+          "dadhi banana",
+          "baal katwana"
+        ],
+        "mr_latn": [
+          "dadhi",
+          "kesh kartan"
+        ],
+        "ta_latn": [
+          "savaram",
+          "mudi vettu"
+        ],
+        "te_latn": [
+          "kshavaram"
+        ],
+        "bn_latn": [
+          "chul kata",
+          "dari kamano"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cutting",
+          "shave",
+          "dadhi",
+          "champi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "sum(price_board[service])",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Unregistered (below threshold): no GST charged; any slip is an estimate/cash memo, not a tax invoice.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [],
+        "scales": [
+          "scale.nano"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.mrp",
+    "chg.coupon_discount",
+    "chg.festive_offer_discount",
+    "chg.loyalty_redemption",
+    "chg.special_discount",
+    "chg.convenience_fee",
+    "chg.platform_fee",
+    "chg.card_surcharge",
+    "chg.emi_processing_fee",
+    "chg.tips_gratuity",
+    "chg.service_charge",
+    "chg.advance_adjusted",
+    "chg.deposit_refundable",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.utgst",
+    "chg.gst_tcs",
+    "chg.tds_income_tax",
+    "chg.tax_inclusive_adjustment",
+    "chg.carry_bag"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Service lines",
+      "formula": "for each service: qty * menu_rate(service, stylist_level, hair_length, duration) + add-ons + surcharges",
+      "output": "services_gross"
+    },
+    {
+      "step": 2,
+      "name": "Package / wallet redemptions",
+      "formula": "redeemed lines carried at ₹0 taxable (already taxed at sale); sessions_balance -= qty",
+      "output": "services_chargeable"
+    },
+    {
+      "step": 3,
+      "name": "Service discounts",
+      "formula": "member% on eligible services + offers + coupon (on-invoice, pre-supply)",
+      "output": "services_discount"
+    },
+    {
+      "step": 4,
+      "name": "Service taxable value",
+      "formula": "services_chargeable - services_discount",
+      "output": "services_taxable"
+    },
+    {
+      "step": 5,
+      "name": "Service GST",
+      "formula": "services_taxable * 5% → CGST 2.5% + SGST 2.5% (intra) | IGST 5% (rare: home-service across border)",
+      "output": "services_gst"
+    },
+    {
+      "step": 6,
+      "name": "Retail products (MRP inclusive)",
+      "formula": "per SKU: taxable = round(MRP_after_discount * 100/(100+rate),2); tax = MRP_after_discount - taxable; group by rate 5/18",
+      "output": "retail_taxable_by_rate, retail_gst_by_rate"
+    },
+    {
+      "step": 7,
+      "name": "Membership / package sale (if any)",
+      "formula": "taxable = price paid (bonus value ignored); GST 5%",
+      "output": "advance_taxable"
+    },
+    {
+      "step": 8,
+      "name": "Advance adjustment",
+      "formula": "less booking advance already taxed on receipt voucher (reduce both value and GST)",
+      "output": "net_after_advance"
+    },
+    {
+      "step": 9,
+      "name": "Invoice total",
+      "formula": "services_taxable + services_gst + retail_incl + advance_taxable*1.05 - advance_adjusted",
+      "output": "grand_total_before_round"
+    },
+    {
+      "step": 10,
+      "name": "Round off",
+      "formula": "round to nearest rupee",
+      "output": "grand_total"
+    },
+    {
+      "step": 11,
+      "name": "Payments",
+      "formula": "cash + UPI + card + wallet + gift voucher = grand_total (tip recorded separately)",
+      "output": "payments"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "registered salon/gym/spa for every service or sale (B2C invoice may be issued without customer name; consolidated daily invoice allowed for B2C below ₹200 if customer doesn't ask — Rule 46 proviso)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.pos_receipt",
+      "when": "chain POS bill doubling as tax invoice",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "advance for bridal/tattoo booking or package/membership sold before service (Rule 50)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.refund_voucher",
+      "when": "advance refunded on cancellation where no service supplied (Rule 51)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "composition (services 6%) or wholly exempt supplier",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "unregistered parlour/barber giving a handwritten slip",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "bridal quote / informal slip with no GST",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "membership cancellation refund, retail return",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.marketplace_settlement",
+      "when": "aggregator payout statement to partner (commission, TCS, kit purchases)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tcs_certificate",
+      "when": "ECO TCS (GSTR-8) credit visible to registered partner",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state services 2.5% / retail 2.5% or 9%",
+      "notes": "5% services without ITC"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "UTs without legislature (Chandigarh, Ladakh, etc.)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state (rare; home-service/bridal outside state where supplier is located — place of supply for performance-based services = where performed)",
+      "notes": "sec 12(3)/(4) IGST Act — performance-based services: location where actually performed"
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "aggregator collects 0.5% from registered partners",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "gym/salon pays trainers/stylists as professionals/contractors (194J/194C → 393); corporate wellness client deducts 194J/194C on bills (verify which)",
+      "notes": "it_1961: 194J/194C; it_2025: 393(1) Table (verify sl. no.)"
+    },
+    {
+      "tax": "tax.state.professional_tax",
+      "when": "employer deducts from staff salary (state-wise)",
+      "notes": "not on customer bill"
+    },
+    {
+      "tax": "tax.local.trade_licence",
+      "when": "municipal trade/health licence for salons/spas/gyms",
+      "notes": "annual fee, not on bill"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.salon_wellness_fitness.gst_5_no_itc",
+      "name": "5% without ITC — no ITC on rent, products used, equipment",
+      "applies_when": "salon/spa/gym/yoga services from 22 Sep 2025",
+      "detail": "Supplier cannot claim ITC on goods/services used for these services; ITC on traded retail goods still allowed. Mixed suppliers must apportion common ITC (Rule 42/43).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.salon_wellness_fitness.shops_establishment",
+      "name": "Shops & Establishments registration",
+      "applies_when": "any premises with staff (state Act)",
+      "detail": "State Shops & Establishments Act registration/intimation; working hours, weekly off, register of employees.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.salon_wellness_fitness.trade_health_licence",
+      "name": "Municipal trade / health licence",
+      "applies_when": "salons, spas, gyms in municipal limits",
+      "detail": "E.g. BBMP trade licence (Bengaluru), MCD health trade licence (Delhi), BMC/Mumbai licence under MMC Act sec 394 — names & fees vary; verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.salon_wellness_fitness.spa_regulation",
+      "name": "Spa / massage centre licensing",
+      "applies_when": "massage parlours/spas",
+      "detail": "Several cities require police/municipal spa licence, CCTV, cross-gender massage rules (e.g. Delhi spa guidelines; High Court directions) — verify locally.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.salon_wellness_fitness.fire_noc",
+      "name": "Fire NOC",
+      "applies_when": "larger gyms/spas, malls, basements",
+      "detail": "State fire service NOC based on area/occupancy.",
+      "confidence": "regional_practice"
+    },
+    {
+      "id": "comp.salon_wellness_fitness.legal_metrology_mrp",
+      "name": "Retail at or below MRP",
+      "applies_when": "selling pre-packaged products",
+      "detail": "Legal Metrology (Packaged Commodities) Rules — cannot charge above MRP; salon retail line must not exceed printed MRP.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.salon_wellness_fitness.fssai_supplements",
+      "name": "FSSAI registration for supplements",
+      "applies_when": "gym sells protein/supplements",
+      "detail": "FSSAI basic registration/state licence by turnover.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.salon_wellness_fitness.consumer_protection",
+      "name": "Consumer protection — rate card & refund terms",
+      "applies_when": "all",
+      "detail": "Display rate list; hidden charges (hygiene kit), non-refundable membership clauses challenged under Consumer Protection Act 2019; CCPA guidelines on service charge (2022) apply by analogy — verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.salon_wellness_fitness.tattoo_hygiene",
+      "name": "Tattoo hygiene & age rules",
+      "applies_when": "tattoo/piercing studios",
+      "detail": "No central statute; some municipalities/health departments issue guidelines (sterilisation, minors consent). Verify locally.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.salon_wellness_fitness.eco_tcs_registration",
+      "name": "Registration for aggregator partners",
+      "applies_when": "partner supplying through an ECO",
+      "detail": "Sec 24(ix) compulsory registration for suppliers through ECO who must collect TCS, but service suppliers below threshold are exempted (Notification 65/2017-CT — verify).",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "One-chair barber / home parlour: price board on wall (cutting ₹50-150, shave ₹30-60), cash/UPI QR, no bill or a hand-written slip, unregistered (< ₹20 L). No GST, no CRM; bridal advance in UPI with WhatsApp confirmation.",
+    "scale.micro": "Single unisex salon or local gym: billing app/Excel or printed receipt book; may be GST registered if > ₹20 L or because of aggregator/corporate clients; 5% on services, retail few SKUs; memberships in a register.",
+    "scale.small": "2-5 outlets or franchisee of a chain: POS/salon software (Zenoti, Salonist, Dingg type), CRM on mobile, packages and wallets, staff-wise commission reports, retail HSN-wise 5%/18%.",
+    "scale.medium": "Regional chain/franchisee group or multi-branch gym: central CRM, gift cards, app bookings, card EMI on annual plans, franchise royalty & marketing fee (18%) invoices from brand.",
+    "scale.large": "National chains (salon/gym), premium spas in hotels: multi-state GSTINs, e-invoicing for B2B corporate wellness tie-ups if AATO > ₹5 cr, aggregated gift-card liability, deferred revenue on memberships (Ind AS 115).",
+    "scale.enterprise_listed": "Listed fitness/wellness or beauty companies: memberships recognised over time (Ind AS 115) though GST paid upfront; breakage estimates for vouchers/packages; franchise royalty income; ECO & app platform.",
+    "scale.government": "Government gyms/yoga centres (sports authority, municipal gyms) charge nominal membership; local authority services may be outside GST or exempt (verify); AYUSH wellness centres free/nominal."
+  },
+  "role_variations": {
+    "role.service_provider": "Bills services at 5% without ITC; issues receipt vouchers for advances.",
+    "role.retailer": "Same counter sells products at MRP; ITC on goods purchased for resale allowed; apportion common ITC.",
+    "role.franchisee": "Pays franchise fee (one-time) and royalty 4-10% of revenue + marketing fee to brand at 18% — cannot claim ITC on these for the 5% services.",
+    "role.franchisor": "Bills royalty/brand fee 18%; may supply products to franchisees (goods at HSN rate).",
+    "role.ecommerce_seller": "Home-service partner: invoices customer via app; receives payout net of commission, kit purchases and 0.5% TCS.",
+    "role.aggregator": "Platform invoices customer its own platform/convenience fee at 18% and partner its commission at 18%; collects TCS under sec 52."
+  },
+  "state_variations": [
+    {
+      "state": "state.MH",
+      "detail": "Mumbai/Pune: Maharashtra Shops & Establishments (Regulation of Employment) Act 2017 registration; BMC trade licence; Pune/Mumbai spa raids → police licence practices. Professional tax on staff ₹200/month (₹300 Feb).",
+      "terms": [
+        "dadhi",
+        "kesh kartan"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Bengaluru: BBMP trade licence; Karnataka Shops & Commercial Establishments Act 1961; professional tax ₹200/month above salary threshold.",
+      "terms": [
+        "kudalu kattu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Chennai: Greater Chennai Corporation trade licence; Tamil terms savaram (shave), mudi vettu (haircut); many barber shops run by caste-based traditional workers, cash only.",
+      "terms": [
+        "savaram",
+        "mudi vettu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Delhi: MCD health trade licence; Delhi spa guidelines (police verification of staff, CCTV) — verify current status; no professional tax in Delhi.",
+      "terms": [
+        "cutting",
+        "facial"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Kerala: strong Ayurveda wellness segment — Ayurveda resorts/clinics; Green Leaf/Olive Leaf classification by Kerala Tourism for Ayurveda centres; treatments by registered Ayurveda doctors may be healthcare-exempt, wellness massage 5%.",
+      "terms": [
+        "uzhichil",
+        "abhyangam",
+        "pizhichil"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Goa: tourist-driven spas, tattoo studios (Baga/Anjuna); Goa Registration of Tourist Trade Act registration may be needed for tourist-facing businesses (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Kolkata: chul kata (haircut), dari kamano (shave); parlour culture strong; professional tax WB slabs on staff.",
+      "terms": [
+        "chul kata",
+        "dari kamano"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Punjab: bridal/wedding makeup heavy season (Nov-Feb); 'vyah' makeup packages; many freelance MUAs on UPI.",
+      "terms": [
+        "vyah makeup"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "UP: nano barbers dominant in small towns; 'kating/cutting' at ₹40-80; unregistered.",
+      "terms": [
+        "kating",
+        "hajamat"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad: GHMC trade licence; Telugu kshavaram (shave).",
+      "terms": [
+        "kshavaram"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.LA",
+      "detail": "Ladakh (UT without legislature): UTGST instead of SGST.",
+      "terms": [],
+      "confidence": "statutory"
+    },
+    {
+      "state": "state.CH",
+      "detail": "Chandigarh (UT): CGST + UTGST.",
+      "terms": [],
+      "confidence": "statutory"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "cutting / kating",
+      "lang": "hi_latn",
+      "means": "chg.salon_wellness_fitness.service_fee"
+    },
+    {
+      "term": "hajamat",
+      "lang": "hi_latn",
+      "means": "chg.salon_wellness_fitness.service_fee"
+    },
+    {
+      "term": "dadhi",
+      "lang": "hi_latn",
+      "means": "chg.salon_wellness_fitness.service_fee"
+    },
+    {
+      "term": "champi",
+      "lang": "hi_latn",
+      "means": "chg.salon_wellness_fitness.addon_service"
+    },
+    {
+      "term": "maalish",
+      "lang": "hi_latn",
+      "means": "chg.salon_wellness_fitness.spa_massage"
+    },
+    {
+      "term": "mehendi (hair)",
+      "lang": "hi_latn",
+      "means": "chg.salon_wellness_fitness.colour_service"
+    },
+    {
+      "term": "dulhan makeup",
+      "lang": "hi_latn",
+      "means": "chg.salon_wellness_fitness.bridal_package"
+    },
+    {
+      "term": "savaram",
+      "lang": "ta_latn",
+      "means": "chg.salon_wellness_fitness.service_fee"
+    },
+    {
+      "term": "mudi vettu",
+      "lang": "ta_latn",
+      "means": "chg.salon_wellness_fitness.service_fee"
+    },
+    {
+      "term": "kshavaram",
+      "lang": "te_latn",
+      "means": "chg.salon_wellness_fitness.service_fee"
+    },
+    {
+      "term": "chul kata",
+      "lang": "bn_latn",
+      "means": "chg.salon_wellness_fitness.service_fee"
+    },
+    {
+      "term": "uzhichil / abhyangam",
+      "lang": "ml_latn",
+      "means": "chg.salon_wellness_fitness.spa_massage"
+    },
+    {
+      "term": "kesh kartan",
+      "lang": "mr_latn",
+      "means": "chg.salon_wellness_fitness.service_fee"
+    },
+    {
+      "term": "bhaun / eyebrow",
+      "lang": "hi_latn",
+      "means": "chg.salon_wellness_fitness.waxing_per_area"
+    },
+    {
+      "term": "series / sittings",
+      "lang": "en",
+      "means": "chg.salon_wellness_fitness.package_sale"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "haircut",
+      "hair spa",
+      "global colour",
+      "root touch up",
+      "keratin",
+      "facial",
+      "clean up",
+      "waxing",
+      "threading",
+      "manicure",
+      "pedicure",
+      "stylist",
+      "bridal makeup",
+      "membership + joining fee + PT",
+      "SAC 999721/999722/999723",
+      "tattoo per sq inch"
+    ],
+    "medium": [
+      "massage 60 min",
+      "package balance",
+      "sessions remaining",
+      "freeze",
+      "locker",
+      "Zumba",
+      "yoga batch",
+      "trainer"
+    ],
+    "weak": [
+      "service",
+      "therapist",
+      "member",
+      "wallet"
+    ],
+    "hsn_prefixes": [
+      "99972",
+      "999721",
+      "999722",
+      "999723",
+      "999729",
+      "3305",
+      "3304",
+      "3303"
+    ],
+    "units": [
+      "unit.hour",
+      "unit.month",
+      "unit.unit_generic",
+      "unit.piece"
+    ],
+    "negative": [
+      "consultation fee by MBBS doctor",
+      "OPD",
+      "pet grooming (999792)",
+      "dry cleaning (99971)",
+      "hotel room night",
+      "per kg"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.salon_wellness_fitness.service_rate_5",
+      "check": "service lines with SAC 99972x carry GST 5% (from 22 Sep 2025); 18% on these is an error unless invoice date < 22 Sep 2025",
+      "severity": "error"
+    },
+    {
+      "id": "rule.salon_wellness_fitness.no_itc_claim",
+      "check": "supplier's purchase register: no ITC on salon/gym inputs once 5% no-ITC rate used (except goods for resale)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.salon_wellness_fitness.retail_mrp",
+      "check": "retail line inclusive price <= MRP; taxable = incl*100/(100+rate) ±₹0.02",
+      "severity": "error"
+    },
+    {
+      "id": "rule.salon_wellness_fitness.package_balance",
+      "check": "sessions_balance = sessions_total - sessions_used and >= 0",
+      "severity": "error"
+    },
+    {
+      "id": "rule.salon_wellness_fitness.redemption_not_taxed",
+      "check": "lines paid by package/series carry zero additional GST",
+      "severity": "error"
+    },
+    {
+      "id": "rule.salon_wellness_fitness.gst_arith",
+      "check": "CGST = SGST = round(taxable*rate/2/100,2) per rate group (±₹0.01 each, ±₹1 total)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.salon_wellness_fitness.membership_dates",
+      "check": "membership_end = membership_start + term + freeze_days (±1 day)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.salon_wellness_fitness.payment_match",
+      "check": "sum(payments excluding tip) = grand_total (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.salon_wellness_fitness.voucher_no_gst_at_issue",
+      "check": "gift voucher sale lines carry no GST post Finance Act 2025 change (verify effective date)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.salon_wellness_fitness.unregistered_no_tax",
+      "check": "bill without GSTIN must not show CGST/SGST",
+      "severity": "error"
+    },
+    {
+      "id": "rule.salon_wellness_fitness.advance_adjust",
+      "check": "advance adjusted on final invoice <= advance receipts; GST on advance reversed in final invoice",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Nano barber shop, Kanpur — cash, no bill",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "header": {
+        "document": "doc.estimate_kacha_bill",
+        "registered": false,
+        "payment": "cash/UPI QR",
+        "note": "price board on wall; no slip unless asked"
+      },
+      "lines": [
+        {
+          "service": "Cutting",
+          "qty": 1,
+          "rate": 80,
+          "amount": 80,
+          "gst": 0
+        },
+        {
+          "service": "Shave",
+          "qty": 1,
+          "rate": 40,
+          "amount": 40,
+          "gst": 0
+        },
+        {
+          "service": "Champi (head massage)",
+          "qty": 1,
+          "rate": 50,
+          "amount": 50,
+          "gst": 0
+        }
+      ],
+      "totals": {
+        "total": 170,
+        "gst": 0,
+        "paid_cash": 170
+      },
+      "notes": "Turnover ~₹4 L/year, unregistered; no GST may be collected. Recognise as service_fee lines with 'not_applicable' GST."
+    },
+    {
+      "title": "Unisex salon franchise, Indiranagar Bengaluru — services 5% + retail 5%/18% with member discount",
+      "scale": "scale.small",
+      "state": "state.KA",
+      "header": {
+        "document": "doc.tax_invoice",
+        "invoice_no": "IND/25-26/04812",
+        "date": "2026-11-14",
+        "supplier_gstin": "29AAxxxxxxx1Z5",
+        "customer_mobile": "98450xxxxx",
+        "membership_tier": "gold (10% on services)",
+        "place_of_supply": "29-Karnataka"
+      },
+      "lines": [
+        {
+          "service": "Haircut - Senior Stylist",
+          "sac": "999721",
+          "qty": 1,
+          "rate": 900,
+          "amount": 900,
+          "gst_rate": 5
+        },
+        {
+          "service": "Global Colour (Long) - Inoa",
+          "sac": "999721",
+          "qty": 1,
+          "rate": 3800,
+          "amount": 3800,
+          "gst_rate": 5
+        },
+        {
+          "service": "Hair Spa (Medium)",
+          "sac": "999721",
+          "qty": 1,
+          "rate": 1500,
+          "amount": 1500,
+          "gst_rate": 5
+        },
+        {
+          "item": "Shampoo 1L (retail)",
+          "hsn": "3305",
+          "mrp_incl": 750,
+          "taxable": 714.29,
+          "gst_rate": 5,
+          "gst": 35.71
+        },
+        {
+          "item": "Hair styling wax 100g (retail)",
+          "hsn": "3305",
+          "mrp_incl": 650,
+          "taxable": 550.85,
+          "gst_rate": 18,
+          "gst": 99.15,
+          "note": "rate assumed 18% — verify HSN"
+        }
+      ],
+      "totals": {
+        "services_gross": 6200,
+        "member_discount_10pct": 620.0,
+        "services_taxable": 5580.0,
+        "cgst_2_5": 139.5,
+        "sgst_2_5": 139.5,
+        "retail_taxable_5": 714.29,
+        "retail_gst_5": 35.71,
+        "retail_taxable_18": 550.85,
+        "retail_gst_18": 99.15,
+        "grand_total_before_round": 7259.0,
+        "round_off": 0.0,
+        "grand_total": 7259.0,
+        "paid": {
+          "card": 7259.0
+        },
+        "tip_on_card_separate": 200
+      },
+      "notes": "Retail GST split shown inside MRP. Retail CGST/SGST each = half of retail_gst. Tip ₹200 to stylist ST07 recorded outside invoice total."
+    },
+    {
+      "title": "Gym annual membership + 12 PT sessions, Baner Pune — joining fee waived",
+      "scale": "scale.micro",
+      "state": "state.MH",
+      "header": {
+        "document": "doc.tax_invoice",
+        "invoice_no": "BNR/2627/0317",
+        "date": "2026-10-03",
+        "membership_id": "BNR-1192",
+        "membership_start": "2026-10-03",
+        "membership_end": "2027-10-02",
+        "freeze_allowed_days": 30
+      },
+      "lines": [
+        {
+          "item": "Annual membership",
+          "sac": "999723",
+          "amount": 18000,
+          "gst_rate": 5
+        },
+        {
+          "item": "Joining fee",
+          "sac": "999723",
+          "amount": 1000,
+          "gst_rate": 5
+        },
+        {
+          "item": "PT pack 12 sessions @800",
+          "sac": "999723",
+          "qty": 12,
+          "rate": 800,
+          "amount": 9600,
+          "gst_rate": 5
+        },
+        {
+          "item": "Offer: joining fee waived",
+          "amount": -1000
+        }
+      ],
+      "totals": {
+        "gross": 28600,
+        "discount": 1000,
+        "taxable": 27600,
+        "cgst_2_5": 690.0,
+        "sgst_2_5": 690.0,
+        "grand_total": 28980.0,
+        "payment": "credit card 6-month no-cost EMI (bank subvention borne by gym — separate)"
+      },
+      "notes": "Whole year taxed upfront (advance for services). Gym books deferred revenue monthly for accounts but GST is not spread."
+    },
+    {
+      "title": "Bridal makeup studio, South Delhi — package with advance adjusted (receipt voucher earlier)",
+      "scale": "scale.micro",
+      "state": "state.DL",
+      "header": {
+        "document": "doc.tax_invoice",
+        "invoice_no": "MUA/26-27/041",
+        "date": "2026-12-05",
+        "earlier_receipt_voucher": "RV/26-27/019 dated 2026-09-28 for ₹15,000 incl. GST"
+      },
+      "lines": [
+        {
+          "item": "Bridal HD makeup + hairdo + draping (wedding day)",
+          "sac": "999722",
+          "amount": 45000,
+          "gst_rate": 5
+        },
+        {
+          "item": "Makeup trial",
+          "sac": "999722",
+          "amount": 3000,
+          "gst_rate": 5
+        },
+        {
+          "item": "Venue travel (Gurugram farmhouse)",
+          "sac": "999722",
+          "amount": 2500,
+          "gst_rate": 5,
+          "note": "inter-state performance location: place of supply = Haryana → IGST would apply for this function (verify); simplified here as intra-state"
+        },
+        {
+          "item": "Family makeup x2 @4,000",
+          "sac": "999722",
+          "qty": 2,
+          "rate": 4000,
+          "amount": 8000,
+          "gst_rate": 5
+        }
+      ],
+      "totals": {
+        "taxable_total": 58500,
+        "gst_on_total": 2925.0,
+        "advance_received_incl": 15000,
+        "advance_taxable": 14285.71,
+        "advance_gst": 714.29,
+        "balance_taxable": 44214.29,
+        "balance_cgst": 1105.36,
+        "balance_sgst": 1105.35,
+        "balance_due": 46425.0,
+        "round_off": 0.0,
+        "balance_paid_upi": 46425.0
+      },
+      "notes": "Advance taxed on receipt voucher (₹14,285.71 + ₹714.29). Final invoice shows full value and deducts advance; only the balance GST is paid now. If wedding venue is in Haryana, the service is performed there → IGST; flag."
+    },
+    {
+      "title": "Tattoo studio, Anjuna Goa — colour tattoo 16 sq in with design fee",
+      "scale": "scale.micro",
+      "state": "state.GA",
+      "header": {
+        "document": "doc.tax_invoice",
+        "invoice_no": "INK/26/233",
+        "date": "2026-12-12",
+        "customer": "walk-in tourist (B2C)"
+      },
+      "lines": [
+        {
+          "item": "Custom colour tattoo (forearm) 4x4 in",
+          "sac": "999729",
+          "size_sq_in": 16,
+          "rate_per_sq_in": 450,
+          "minimum": 2500,
+          "amount": 7200,
+          "gst_rate": 5
+        },
+        {
+          "item": "Custom design fee",
+          "sac": "999729",
+          "amount": 1500,
+          "gst_rate": 5
+        }
+      ],
+      "totals": {
+        "taxable": 8700,
+        "cgst_2_5": 217.5,
+        "sgst_2_5": 217.5,
+        "grand_total": 9135.0,
+        "round_off": 0.0,
+        "paid": 9135.0
+      },
+      "notes": "Rate 5% assumes tattoo falls in 9997 beauty services entry — verify; some studios charge 18%."
+    }
+  ],
+  "edge_cases": [
+    "Package sold before 22 Sep 2025 at 18% and redeemed after: no re-computation on redemption; refunds of unused value use original rate.",
+    "Mixed package with services (5%) and retail kit (18%): split value by stand-alone prices; if a single price with no split, principal-supply test (composite) may push whole to one rate — verify.",
+    "Customer redeems package at another branch in another state: branches are distinct persons; inter-branch cross-charge (ISD/cross-charge) needed — verify.",
+    "Gym annual plan refunded mid-way: issue credit note for unused portion; GST reversal only if credit note within sec 34 time limit (30 Nov of next FY).",
+    "Free trial class / free first haircut: no consideration → no supply; no invoice needed.",
+    "Hotel spa charged to room folio: spa service 5%; it's not part of room tariff composite unless packaged (verify).",
+    "Stylist renting chair and billing customers directly: salon's invoice is for rent (18%); stylist invoices services (5%) if registered.",
+    "Aggregator home-salon booking cancelled by customer: platform charges cancellation fee — whose supply? Usually platform's own fee at 18% (verify).",
+    "Unregistered parlour shows '5% GST' on a slip: illegal collection — flag.",
+    "Corporate wellness (gym access for employees) billed B2B: 5% no ITC; corporate cannot claim ITC either (sec 17(5)(b) blocks fitness/health club membership).",
+    "Tattoo partly done over two sittings with advance: advance taxed on receipt; final invoice nets advance.",
+    "Ayurvedic massage by a registered BAMS doctor at a clinic: healthcare exempt; same massage in a spa: 5%.",
+    "Card surcharge (2%) added at POS: part of value (sec 15) → taxed at 5%."
+  ],
+  "related_verticals": [
+    "vert.cosmetics_personal_care",
+    "vert.hotels_hospitality",
+    "vert.healthcare_hospitals_diagnostics",
+    "vert.education_training",
+    "vert.ecommerce_marketplace_seller",
+    "vert.jewellery_bullion"
+  ],
+  "sources_to_verify": [
+    "CBIC rate notifications effective 22 Sep 2025 (GST 2.0) — heading 9997 beauty & physical well-being services 5% no ITC",
+    "Rate schedule for 3303/3304/3305/3401/2106 post GST 2.0",
+    "Finance Act 2025 omission of sec 12(4)/13(4) CGST Act (vouchers) and related CBIC voucher circular",
+    "CBIC Circular 178/10/2022-GST (cancellation charges, liquidated damages)",
+    "Sec 17(5)(b) CGST Act — blocked ITC on health/fitness club membership",
+    "IGST Act sec 12/13 place of supply for performance-based services",
+    "State Shops & Establishments Acts; city spa guidelines; municipal trade licence schedules"
+  ]
+}

@@ -1,0 +1,1532 @@
+{
+  "module": "business_profile",
+  "version": "1.0.0",
+  "as_of": "2026-12-16",
+  "purpose": "Describes WHO is billing. A business profile = scale + footprint + constitution + GST registration + one or more roles + one or more verticals + channels + customer types + states. 09_combination_engine resolves a profile into the documents, taxes, charges and checks that apply.",
+  "profile_shape": {
+    "scale": "one of scales[].id",
+    "footprint": "one of footprints[].id",
+    "constitution": "one of constitutions[].id",
+    "gst_registration": "one or more gst_registration_types[].id (one per state GSTIN)",
+    "roles": "one or more roles[].id (see role_combinations)",
+    "verticals": "one or more vert.* (primary first)",
+    "channels": "one or more channels[].id",
+    "customer_types": "one or more customer_types[].id",
+    "states": "one or more state.* where registered / operating",
+    "software": "optional: billing software detected (see billing_software)"
+  },
+  "scales": [
+    {
+      "id": "scale.nano",
+      "name": "Nano / informal",
+      "definition": "Below GST registration threshold or composition; owner-run; often unregistered under Udyam too.",
+      "thresholds": {
+        "turnover_inr": "< 40 L goods / < 20 L services (lower in special-category states)",
+        "confidence": "statutory"
+      },
+      "billing_reality": [
+        "Handwritten kacha bill / parchi / chitthi from a carbon book, or none at all",
+        "Khata (credit book) per customer; settled weekly, monthly or at harvest",
+        "No GSTIN, no HSN, no tax line; round figures; rate often per kg/pao/dozen spoken",
+        "UPI QR at counter; payment proof = UPI SMS screenshot",
+        "Apps: Khatabook, OkCredit, Vyapar free tier, WhatsApp text bills"
+      ],
+      "documents_typical": [
+        "doc.estimate_kacha_bill",
+        "doc.cash_memo",
+        "doc.ledger_khata",
+        "doc.cash_receipt"
+      ],
+      "gst_registration_typical": [
+        "gstreg.unregistered",
+        "gstreg.composition_goods"
+      ],
+      "signals": [
+        "no GSTIN on header",
+        "handwritten",
+        "rubber stamp",
+        "Shree/786 header",
+        "total only, no tax",
+        "mobile number as identity"
+      ],
+      "data_quality_risks": [
+        "missing invoice number or reused numbers",
+        "dates without year",
+        "mixed units (kg + pao)",
+        "overwritten figures",
+        "Hindi/regional numerals"
+      ]
+    },
+    {
+      "id": "scale.micro",
+      "name": "Micro (Udyam)",
+      "definition": "Investment in plant & machinery/equipment ≤ ₹2.5 cr and turnover ≤ ₹10 cr (from 1 Apr 2025).",
+      "thresholds": {
+        "investment_inr": "≤ 2.5 cr",
+        "turnover_inr": "≤ 10 cr",
+        "confidence": "statutory"
+      },
+      "billing_reality": [
+        "GST-registered (regular or composition); printed or software bills",
+        "Software: Tally Prime, Busy, Marg (pharma/FMCG), Vyapar, myBillBook, Zoho Books, GoFrugal (retail), Swil, Logic ERP, RetailGraph",
+        "HSN at 4 digits (AATO ≤ ₹5 cr); e-invoice only if AATO > ₹5 cr",
+        "Credit sales with dhara (credit days) and interest clauses; MSME 45-day payment protection"
+      ],
+      "documents_typical": [
+        "doc.tax_invoice",
+        "doc.bill_of_supply",
+        "doc.delivery_challan",
+        "doc.e_way_bill",
+        "doc.credit_note",
+        "doc.statement_of_account"
+      ],
+      "gst_registration_typical": [
+        "gstreg.regular",
+        "gstreg.composition_goods",
+        "gstreg.composition_services"
+      ],
+      "signals": [
+        "Udyam number printed",
+        "GSTIN",
+        "Tally-style layout 'Tax Invoice' + 'Original for Recipient'",
+        "bank details + UPI QR"
+      ]
+    },
+    {
+      "id": "scale.small",
+      "name": "Small (Udyam)",
+      "definition": "Investment ≤ ₹25 cr and turnover ≤ ₹100 cr.",
+      "thresholds": {
+        "investment_inr": "≤ 25 cr",
+        "turnover_inr": "≤ 100 cr",
+        "confidence": "statutory"
+      },
+      "billing_reality": [
+        "E-invoice (IRN + QR) mandatory once AATO > ₹5 cr; report within 30 days if AATO ≥ ₹10 cr",
+        "HSN at 6 digits once AATO > ₹5 cr",
+        "Multiple godowns/branches; possibly multi-state registrations (distinct persons)",
+        "Distributor/dealer schemes settled by credit notes; DMS integration"
+      ],
+      "documents_typical": [
+        "doc.e_invoice_irn",
+        "doc.tax_invoice",
+        "doc.e_way_bill",
+        "doc.credit_note",
+        "doc.debit_note",
+        "doc.purchase_order",
+        "doc.goods_receipt_note"
+      ],
+      "gst_registration_typical": [
+        "gstreg.regular"
+      ],
+      "signals": [
+        "IRN 64-char hash",
+        "Ack No/Ack Date",
+        "signed QR",
+        "6-digit HSN"
+      ]
+    },
+    {
+      "id": "scale.medium",
+      "name": "Medium (Udyam)",
+      "definition": "Investment ≤ ₹125 cr and turnover ≤ ₹500 cr.",
+      "thresholds": {
+        "investment_inr": "≤ 125 cr",
+        "turnover_inr": "≤ 500 cr",
+        "confidence": "statutory"
+      },
+      "billing_reality": [
+        "ERP (Tally with TDL customisations, SAP Business One, Microsoft Dynamics, Oracle NetSuite, Odoo, Focus, Marg ERP 9+)",
+        "Multi-state registrations, ISD, branch transfers, job work ITC-04",
+        "TDS 194Q (393) on purchases > ₹50 L as buyer (turnover > ₹10 cr)"
+      ],
+      "documents_typical": [
+        "doc.e_invoice_irn",
+        "doc.e_way_bill",
+        "doc.branch_transfer_invoice",
+        "doc.job_work_challan",
+        "doc.isd_invoice"
+      ],
+      "gst_registration_typical": [
+        "gstreg.regular",
+        "gstreg.isd"
+      ],
+      "signals": [
+        "ERP document numbers with series prefixes",
+        "plant/branch codes",
+        "PO references"
+      ]
+    },
+    {
+      "id": "scale.large",
+      "name": "Large",
+      "definition": "Turnover > ₹500 cr; group companies; national distribution.",
+      "billing_reality": [
+        "SAP S/4HANA, Oracle EBS/Fusion; GSP/ASP integrations for e-invoice & e-way bill",
+        "B2C dynamic QR mandatory (AATO > ₹500 cr)",
+        "Automated scheme accruals, rate contracts, vendor portals"
+      ],
+      "documents_typical": [
+        "doc.e_invoice_irn",
+        "doc.e_way_bill",
+        "doc.dispatch_advice",
+        "doc.purchase_order"
+      ],
+      "gst_registration_typical": [
+        "gstreg.regular",
+        "gstreg.isd",
+        "gstreg.tds_deductor"
+      ],
+      "signals": [
+        "B2C dynamic UPI QR",
+        "CIN printed",
+        "corporate office + plant addresses",
+        "multiple GSTINs listed"
+      ]
+    },
+    {
+      "id": "scale.enterprise_listed",
+      "name": "Listed enterprise / MNC",
+      "definition": "Listed on NSE/BSE or subsidiary of a multinational.",
+      "billing_reality": [
+        "Global ERP instances; India localisation packs; transfer pricing on related-party invoices",
+        "CIN, LEI on invoices; strict document series per GSTIN per FY"
+      ],
+      "documents_typical": [
+        "doc.e_invoice_irn",
+        "doc.commercial_invoice",
+        "doc.export_invoice"
+      ],
+      "gst_registration_typical": [
+        "gstreg.regular",
+        "gstreg.isd",
+        "gstreg.sez_unit"
+      ],
+      "signals": [
+        "CIN starting L (listed)",
+        "LEI",
+        "global brand header"
+      ]
+    },
+    {
+      "id": "scale.government",
+      "name": "Government / PSU / local body",
+      "definition": "Department, PSU, municipal body, autonomous body.",
+      "billing_reality": [
+        "Mostly buyer: deducts GST TDS 2% (sec 51) and income-tax TDS",
+        "As seller: utility bills, tender documents, auction sale notes, fees (often exempt/non-taxable)",
+        "Payments through PFMS / state treasury; GeM for procurement"
+      ],
+      "documents_typical": [
+        "doc.gem_contract",
+        "doc.work_order",
+        "doc.utility_bill",
+        "doc.tds_certificate"
+      ],
+      "gst_registration_typical": [
+        "gstreg.tds_deductor",
+        "gstreg.regular"
+      ],
+      "signals": [
+        "Government emblem",
+        "DDO code",
+        "PFMS",
+        "GeM contract no. GEMC-…"
+      ]
+    }
+  ],
+  "footprints": [
+    {
+      "id": "footprint.single_counter",
+      "notes": "Thela, gumti, home business, single counter."
+    },
+    {
+      "id": "footprint.single_shop",
+      "notes": "One premises."
+    },
+    {
+      "id": "footprint.multi_outlet_city",
+      "notes": "Same GSTIN, additional places of business; outlet codes on bills."
+    },
+    {
+      "id": "footprint.regional_multi_city",
+      "notes": "Same state → same GSTIN, multiple APOBs."
+    },
+    {
+      "id": "footprint.multi_state",
+      "notes": "One GSTIN per state (distinct persons); inter-branch supplies taxable; ISD."
+    },
+    {
+      "id": "footprint.national",
+      "notes": "Pan-India GSTINs, C&F network."
+    },
+    {
+      "id": "footprint.multinational",
+      "notes": "Cross-border related-party invoices; transfer pricing; import of services RCM."
+    },
+    {
+      "id": "footprint.online_only",
+      "notes": "Warehouse / virtual office; marketplace APOBs."
+    }
+  ],
+  "constitutions": [
+    {
+      "id": "const.individual",
+      "pan_4th_char": "P",
+      "gst_notes": "Registered in own name; trade name optional.",
+      "name": "Individual (unregistered business / professional)",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}P[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.proprietorship",
+      "pan_4th_char": "P",
+      "gst_notes": "PAN of proprietor; 'Prop.' printed under trade name; very common for lala/kirana businesses.",
+      "name": "Sole proprietorship",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}P[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.huf",
+      "pan_4th_char": "H",
+      "gst_notes": "Karta signs; common in traditional trading families ('… & Sons (HUF)').",
+      "name": "Hindu Undivided Family",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}H[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.partnership",
+      "pan_4th_char": "F",
+      "gst_notes": "Firm PAN; 'For M/s … Partner'; partner remuneration TDS 194T (393) from FY 2025-26.",
+      "name": "Partnership firm",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}F[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.llp",
+      "pan_4th_char": "F",
+      "gst_notes": "LLPIN printed (AAA-1234).",
+      "name": "Limited Liability Partnership",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}F[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.opc",
+      "pan_4th_char": "C",
+      "gst_notes": "CIN with OPC.",
+      "name": "One Person Company",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}C[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.private_ltd",
+      "pan_4th_char": "C",
+      "gst_notes": "CIN starts with U; 'Pvt. Ltd.'",
+      "name": "Private limited company",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}C[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.public_ltd_unlisted",
+      "pan_4th_char": "C",
+      "gst_notes": "CIN starts with U.",
+      "name": "Public limited, unlisted",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}C[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.public_ltd_listed",
+      "pan_4th_char": "C",
+      "gst_notes": "CIN starts with L.",
+      "name": "Public limited, listed",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}C[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.section8",
+      "pan_4th_char": "C",
+      "gst_notes": "Charitable activities may be exempt (12AB registered).",
+      "name": "Section 8 (not-for-profit) company",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}C[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.trust",
+      "pan_4th_char": "T",
+      "gst_notes": "Religious/charitable trust; exemptions for charitable activities, temple room rent < ₹1,000 exempt (verify).",
+      "name": "Trust",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}T[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.society",
+      "pan_4th_char": "A",
+      "gst_notes": "Societies (incl. RWAs) — PAN 'A' (AOP).",
+      "name": "Registered society",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}A[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.cooperative",
+      "pan_4th_char": "A",
+      "gst_notes": "Dairy/credit/marketing co-ops; supplies to members.",
+      "name": "Co-operative society",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}A[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.aop_boi",
+      "pan_4th_char": "A/B",
+      "gst_notes": "AOP = A, BOI = B.",
+      "name": "Association of persons / body of individuals",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}[AB][A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.govt_dept",
+      "pan_4th_char": "G",
+      "gst_notes": "TAN for TDS; GSTIN for TDS deductor.",
+      "name": "Government department",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}G[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.psu",
+      "pan_4th_char": "C",
+      "gst_notes": "Company PAN; GST TDS deductor.",
+      "name": "Public sector undertaking",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}C[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.local_authority",
+      "pan_4th_char": "L",
+      "gst_notes": "Municipal bodies; PAN 4th char L.",
+      "name": "Local authority / municipal body",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}L[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    },
+    {
+      "id": "const.foreign_company",
+      "pan_4th_char": "C",
+      "gst_notes": "Branch/project office registers as regular or NRTP; OIDAR registers separately.",
+      "name": "Foreign company / branch / liaison office",
+      "detect": {
+        "pan_regex": "^[A-Z]{3}C[A-Z][0-9]{4}[A-Z]$",
+        "gstin_rule": "GSTIN chars 3–12 = PAN; PAN 4th char tells constitution"
+      }
+    }
+  ],
+  "gst_registration_types": [
+    {
+      "id": "gstreg.regular",
+      "can_charge_gst": true,
+      "can_take_itc": true,
+      "invoice_doc": "doc.tax_invoice",
+      "inter_state_outward": true,
+      "returns": "GSTR-1/IFF + GSTR-3B (monthly or QRMP quarterly ≤ ₹5 cr)",
+      "notes": "Default."
+    },
+    {
+      "id": "gstreg.composition_goods",
+      "can_charge_gst": false,
+      "can_take_itc": false,
+      "invoice_doc": "doc.bill_of_supply",
+      "inter_state_outward": false,
+      "tax_on_own_turnover_pct": {
+        "manufacturer": 1,
+        "trader": 1,
+        "trader_basis": "taxable turnover of goods (exempt excluded)"
+      },
+      "threshold_inr": "1.5 cr (75 L special category)",
+      "mandatory_legend": "composition taxable person, not eligible to collect tax on supplies",
+      "board_at_premises": "'Composition taxable person' displayed",
+      "barred": [
+        "inter-state outward supply",
+        "supply through ECO of services (intra-state goods via ECO allowed from 1 Oct 2023 — verify)",
+        "manufacturers of ice cream, pan masala, tobacco, aerated water, fly ash bricks/tiles (verify current list)",
+        "non-taxable goods supply",
+        "casual/NRTP"
+      ],
+      "returns": "CMP-08 quarterly, GSTR-4 annual"
+    },
+    {
+      "id": "gstreg.composition_restaurant",
+      "can_charge_gst": false,
+      "can_take_itc": false,
+      "invoice_doc": "doc.bill_of_supply",
+      "inter_state_outward": false,
+      "tax_on_own_turnover_pct": 5,
+      "threshold_inr": "1.5 cr",
+      "notes": "Restaurants not serving alcohol (verify) may opt; outdoor catering not eligible."
+    },
+    {
+      "id": "gstreg.composition_services",
+      "can_charge_gst": false,
+      "can_take_itc": false,
+      "invoice_doc": "doc.bill_of_supply",
+      "inter_state_outward": false,
+      "tax_on_own_turnover_pct": 6,
+      "threshold_inr": "50 L",
+      "notes": "Sec 10(2A) for service providers / mixed suppliers."
+    },
+    {
+      "id": "gstreg.unregistered",
+      "can_charge_gst": false,
+      "can_take_itc": false,
+      "invoice_doc": "doc.cash_memo",
+      "inter_state_outward": false,
+      "notes": "Buyer may need to pay RCM on specified goods/services; no tax shown. If a bill from unregistered person shows GST → red flag."
+    },
+    {
+      "id": "gstreg.casual",
+      "can_charge_gst": true,
+      "can_take_itc": true,
+      "invoice_doc": "doc.tax_invoice",
+      "inter_state_outward": true,
+      "notes": "Advance tax deposit; validity 90 days (extendable); exhibitions/trade fairs/melas."
+    },
+    {
+      "id": "gstreg.nrtp",
+      "can_charge_gst": true,
+      "can_take_itc": "imports only",
+      "invoice_doc": "doc.tax_invoice",
+      "inter_state_outward": true,
+      "notes": "Foreign persons making occasional supplies."
+    },
+    {
+      "id": "gstreg.isd",
+      "can_charge_gst": false,
+      "can_take_itc": "distributes",
+      "invoice_doc": "doc.isd_invoice",
+      "inter_state_outward": null,
+      "notes": "Mandatory for common input services from 1 Apr 2025."
+    },
+    {
+      "id": "gstreg.tds_deductor",
+      "can_charge_gst": false,
+      "can_take_itc": false,
+      "invoice_doc": null,
+      "notes": "Govt depts/PSUs deduct 2% on contract value > ₹2.5 L; also B2B metal scrap buyers (from 10 Oct 2024)."
+    },
+    {
+      "id": "gstreg.tcs_eco",
+      "can_charge_gst": true,
+      "can_take_itc": true,
+      "invoice_doc": "doc.tax_invoice",
+      "notes": "Collects 0.5% TCS on net taxable supplies by sellers; pays tax under sec 9(5) for notified services (cabs, restaurants, hotel stays, housekeeping)."
+    },
+    {
+      "id": "gstreg.oidar",
+      "can_charge_gst": true,
+      "can_take_itc": false,
+      "invoice_doc": "doc.tax_invoice",
+      "notes": "Foreign digital service providers to Indian non-taxable recipients; simplified registration."
+    },
+    {
+      "id": "gstreg.uin",
+      "can_charge_gst": false,
+      "can_take_itc": "refund",
+      "invoice_doc": null,
+      "notes": "Embassies/UN bodies; suppliers bill with UIN, buyer claims refund."
+    },
+    {
+      "id": "gstreg.sez_unit",
+      "can_charge_gst": true,
+      "can_take_itc": true,
+      "invoice_doc": "doc.tax_invoice",
+      "notes": "Purchases zero-rated (LUT/with IGST); supplies to DTA = import for buyer (bill of entry)."
+    },
+    {
+      "id": "gstreg.sez_developer",
+      "can_charge_gst": true,
+      "can_take_itc": true,
+      "invoice_doc": "doc.tax_invoice",
+      "notes": "As SEZ unit."
+    },
+    {
+      "id": "gstreg.temporary_id",
+      "can_charge_gst": false,
+      "can_take_itc": false,
+      "invoice_doc": null,
+      "notes": "Issued for one-off liabilities (e.g. unregistered person liable under RCM, enforcement)."
+    }
+  ],
+  "roles": [
+    {
+      "id": "role.manufacturer",
+      "billing_behaviour": "Makes goods; bills ex-works/FOR; GST on full value; may run depots (branch transfers).",
+      "documents": [
+        "doc.tax_invoice",
+        "doc.e_way_bill",
+        "doc.test_certificate"
+      ],
+      "typical_counterparties": [
+        "role.distributor",
+        "role.dealer",
+        "role.institutional_supplier",
+        "role.exporter"
+      ]
+    },
+    {
+      "id": "role.contract_manufacturer",
+      "billing_behaviour": "Manufactures for brand owner; either buys RM and sells finished goods (supply of goods) or converts brand owner's RM (job work).",
+      "documents": [
+        "doc.tax_invoice",
+        "doc.job_work_challan"
+      ],
+      "typical_counterparties": [
+        "role.brand_owner"
+      ]
+    },
+    {
+      "id": "role.job_worker",
+      "billing_behaviour": "Bills only conversion/labour charges on principal's material; goods move on job work challan, not invoice. Job work rates: 5% textiles/food/leather/printing etc., 1.5% diamonds, 18% general (GST 2.0).",
+      "documents": [
+        "doc.job_work_challan",
+        "doc.service_invoice",
+        "doc.delivery_challan"
+      ],
+      "typical_counterparties": [
+        "role.principal"
+      ]
+    },
+    {
+      "id": "role.principal",
+      "billing_behaviour": "Sends inputs/capital goods to job worker without tax under sec 143; ITC-04 reporting; must get back inputs in 1 year, capital goods in 3.",
+      "documents": [
+        "doc.job_work_challan"
+      ],
+      "typical_counterparties": [
+        "role.job_worker"
+      ]
+    },
+    {
+      "id": "role.brand_owner",
+      "billing_behaviour": "Owns brand/IP; buys from contract manufacturers; sets MRP and trade margins.",
+      "documents": [
+        "doc.purchase_order",
+        "doc.tax_invoice"
+      ],
+      "typical_counterparties": [
+        "role.contract_manufacturer",
+        "role.c_and_f_agent",
+        "role.super_stockist"
+      ]
+    },
+    {
+      "id": "role.importer",
+      "billing_behaviour": "Imports on bill of entry; pays BCD + SWS + IGST; resells domestically.",
+      "documents": [
+        "doc.bill_of_entry",
+        "doc.commercial_invoice",
+        "doc.delivery_order"
+      ],
+      "typical_counterparties": [
+        "role.customs_broker",
+        "role.freight_forwarder"
+      ]
+    },
+    {
+      "id": "role.exporter",
+      "billing_behaviour": "Exports with or without IGST; LUT; shipping bill; eBRC.",
+      "documents": [
+        "doc.export_invoice",
+        "doc.shipping_bill",
+        "doc.packing_list",
+        "doc.ebrc"
+      ],
+      "typical_counterparties": [
+        "role.freight_forwarder",
+        "role.customs_broker"
+      ]
+    },
+    {
+      "id": "role.merchant_exporter",
+      "billing_behaviour": "Buys from domestic manufacturer (may get 0.1% concessional supply) and exports within 90 days.",
+      "documents": [
+        "doc.export_invoice",
+        "doc.shipping_bill"
+      ],
+      "typical_counterparties": [
+        "role.manufacturer"
+      ]
+    },
+    {
+      "id": "role.c_and_f_agent",
+      "billing_behaviour": "Company's depot agent: receives stock transfers, bills on company's behalf (company GSTIN) or as consignment agent; earns commission (18%) on value handled.",
+      "documents": [
+        "doc.branch_transfer_invoice",
+        "doc.service_invoice"
+      ],
+      "typical_counterparties": [
+        "role.manufacturer",
+        "role.super_stockist",
+        "role.distributor"
+      ]
+    },
+    {
+      "id": "role.super_stockist",
+      "billing_behaviour": "Buys from company at PTSS, sells to distributors at PTD; covers rural/remote areas.",
+      "documents": [
+        "doc.tax_invoice",
+        "doc.credit_note"
+      ],
+      "typical_counterparties": [
+        "role.distributor",
+        "role.sub_distributor"
+      ]
+    },
+    {
+      "id": "role.distributor",
+      "billing_behaviour": "Buys at PTD, sells to retailers at PTR; beat-wise salesmen; scheme pass-through; claims with company.",
+      "documents": [
+        "doc.tax_invoice",
+        "doc.credit_note",
+        "doc.debit_note",
+        "doc.statement_of_account"
+      ],
+      "typical_counterparties": [
+        "role.retailer",
+        "role.wholesaler",
+        "role.sub_distributor"
+      ]
+    },
+    {
+      "id": "role.sub_distributor",
+      "billing_behaviour": "Sub-stockist in smaller towns, buys from distributor.",
+      "documents": [
+        "doc.tax_invoice"
+      ],
+      "typical_counterparties": [
+        "role.retailer"
+      ]
+    },
+    {
+      "id": "role.wholesaler",
+      "billing_behaviour": "Open-market bulk seller (mandi/market lane); cash-and-carry or dhara credit; thin margins; may sell to retailers and consumers.",
+      "documents": [
+        "doc.tax_invoice",
+        "doc.estimate_kacha_bill"
+      ],
+      "typical_counterparties": [
+        "role.retailer",
+        "role.sub_dealer"
+      ]
+    },
+    {
+      "id": "role.dealer",
+      "billing_behaviour": "Authorised dealer of a brand (cement, steel, paints, autos); dealer price list; target incentives.",
+      "documents": [
+        "doc.tax_invoice",
+        "doc.credit_note"
+      ],
+      "typical_counterparties": [
+        "role.sub_dealer",
+        "role.retailer",
+        "role.contractor"
+      ]
+    },
+    {
+      "id": "role.sub_dealer",
+      "billing_behaviour": "Buys from dealer; retails locally.",
+      "documents": [
+        "doc.tax_invoice"
+      ],
+      "typical_counterparties": [
+        "role.retailer"
+      ]
+    },
+    {
+      "id": "role.retailer",
+      "billing_behaviour": "Sells to consumers; B2C invoices; MRP-based; may also sell to small businesses.",
+      "documents": [
+        "doc.tax_invoice",
+        "doc.cash_memo",
+        "doc.pos_receipt"
+      ],
+      "typical_counterparties": []
+    },
+    {
+      "id": "role.franchisee",
+      "billing_behaviour": "Operates under franchisor's brand; buys stock from franchisor; pays royalty/franchise fee (18%).",
+      "documents": [
+        "doc.tax_invoice"
+      ],
+      "typical_counterparties": [
+        "role.franchisor"
+      ]
+    },
+    {
+      "id": "role.franchisor",
+      "billing_behaviour": "Charges franchise fee, royalty % of sales, marketing fund; supplies stock.",
+      "documents": [
+        "doc.service_invoice",
+        "doc.tax_invoice"
+      ],
+      "typical_counterparties": [
+        "role.franchisee"
+      ]
+    },
+    {
+      "id": "role.commission_agent",
+      "billing_behaviour": "Arhatiya / commission agent: sells or buys on principal's behalf for commission %; may or may not take title (kacha vs pakka arhatiya). Schedule I para 3: agent supplies between principal and agent are deemed supplies when agent issues invoice in own name.",
+      "documents": [
+        "doc.mandi_sale_bill",
+        "doc.mandi_purchase_form",
+        "doc.sauda_patrak"
+      ],
+      "typical_counterparties": [
+        "role.farmer_producer",
+        "role.trader_stockist"
+      ]
+    },
+    {
+      "id": "role.broker",
+      "billing_behaviour": "Dalal: brings buyer and seller together; bills brokerage (dalali) %; never takes title.",
+      "documents": [
+        "doc.sauda_patrak",
+        "doc.service_invoice"
+      ],
+      "typical_counterparties": [
+        "role.wholesaler",
+        "role.manufacturer"
+      ]
+    },
+    {
+      "id": "role.consignment_agent",
+      "billing_behaviour": "Receives consignor's goods by stock transfer/consignment; sells and remits less commission & expenses (account sales).",
+      "documents": [
+        "doc.delivery_challan",
+        "doc.statement_of_account"
+      ],
+      "typical_counterparties": [
+        "role.manufacturer"
+      ]
+    },
+    {
+      "id": "role.trader_stockist",
+      "billing_behaviour": "Holds stock for positional gains (grains, metals, cotton).",
+      "documents": [
+        "doc.tax_invoice"
+      ],
+      "typical_counterparties": [
+        "role.commission_agent",
+        "role.broker"
+      ]
+    },
+    {
+      "id": "role.service_provider",
+      "billing_behaviour": "Bills services (SAC 99xx).",
+      "documents": [
+        "doc.service_invoice"
+      ],
+      "typical_counterparties": []
+    },
+    {
+      "id": "role.contractor",
+      "billing_behaviour": "Works contract / supply-and-install / labour contract; RA bills; TDS 194C (393).",
+      "documents": [
+        "doc.running_account_bill",
+        "doc.measurement_book",
+        "doc.work_order"
+      ],
+      "typical_counterparties": [
+        "role.sub_contractor"
+      ]
+    },
+    {
+      "id": "role.sub_contractor",
+      "billing_behaviour": "Bills main contractor; back-to-back terms.",
+      "documents": [
+        "doc.running_account_bill"
+      ],
+      "typical_counterparties": [
+        "role.contractor"
+      ]
+    },
+    {
+      "id": "role.ecommerce_seller",
+      "billing_behaviour": "Sells via marketplace; marketplace generates invoice in seller's name; subject to GST TCS 0.5% and TDS 194-O (393).",
+      "documents": [
+        "doc.tax_invoice",
+        "doc.marketplace_settlement"
+      ],
+      "typical_counterparties": [
+        "role.ecommerce_operator"
+      ]
+    },
+    {
+      "id": "role.ecommerce_operator",
+      "billing_behaviour": "Runs marketplace; bills sellers for commission/fees; collects TCS; pays tax under sec 9(5) for notified services.",
+      "documents": [
+        "doc.service_invoice",
+        "doc.tcs_certificate"
+      ],
+      "typical_counterparties": [
+        "role.ecommerce_seller"
+      ]
+    },
+    {
+      "id": "role.aggregator",
+      "billing_behaviour": "Platform aggregating service providers (cabs, salons, home services, food).",
+      "documents": [
+        "doc.service_invoice"
+      ],
+      "typical_counterparties": [
+        "role.service_provider"
+      ]
+    },
+    {
+      "id": "role.transporter",
+      "billing_behaviour": "GTA / fleet owner / truck owner; LR + freight bill.",
+      "documents": [
+        "doc.lorry_receipt",
+        "doc.consignment_note",
+        "doc.freight_bill"
+      ],
+      "typical_counterparties": [
+        "role.broker"
+      ]
+    },
+    {
+      "id": "role.freight_forwarder",
+      "billing_behaviour": "Forwarder/NVOCC/consolidator; HAWB/HBL; freight + local charges.",
+      "documents": [
+        "doc.airway_bill_house",
+        "doc.bill_of_lading_house",
+        "doc.service_invoice"
+      ],
+      "typical_counterparties": [
+        "role.customs_broker"
+      ]
+    },
+    {
+      "id": "role.customs_broker",
+      "billing_behaviour": "CHA: agency fees + pure-agent reimbursements of duty/port charges.",
+      "documents": [
+        "doc.service_invoice",
+        "doc.bill_of_entry",
+        "doc.shipping_bill"
+      ],
+      "typical_counterparties": [
+        "role.importer",
+        "role.exporter"
+      ]
+    },
+    {
+      "id": "role.pure_agent",
+      "billing_behaviour": "Recovers expenses at actuals in client's name (Rule 33 conditions).",
+      "documents": [
+        "doc.service_invoice"
+      ],
+      "typical_counterparties": []
+    },
+    {
+      "id": "role.repairer",
+      "billing_behaviour": "Repair/service centre; job card; parts + labour.",
+      "documents": [
+        "doc.job_card",
+        "doc.service_invoice"
+      ],
+      "typical_counterparties": []
+    },
+    {
+      "id": "role.rental_provider",
+      "billing_behaviour": "Rents movable goods/equipment/vehicles.",
+      "documents": [
+        "doc.service_invoice"
+      ],
+      "typical_counterparties": []
+    },
+    {
+      "id": "role.landlord",
+      "billing_behaviour": "Rents immovable property.",
+      "documents": [
+        "doc.rent_invoice"
+      ],
+      "typical_counterparties": []
+    },
+    {
+      "id": "role.institutional_supplier",
+      "billing_behaviour": "Supplies hospitals, hotels, canteens, schools on rate contracts.",
+      "documents": [
+        "doc.tax_invoice",
+        "doc.purchase_order"
+      ],
+      "typical_counterparties": []
+    },
+    {
+      "id": "role.govt_supplier",
+      "billing_behaviour": "Sells to government via tender/GeM; GST TDS; LD; EMD/PBG.",
+      "documents": [
+        "doc.gem_contract",
+        "doc.tax_invoice"
+      ],
+      "typical_counterparties": []
+    },
+    {
+      "id": "role.d2c_brand",
+      "billing_behaviour": "Sells directly to consumers online/offline.",
+      "documents": [
+        "doc.tax_invoice"
+      ],
+      "typical_counterparties": [
+        "role.ecommerce_operator"
+      ]
+    },
+    {
+      "id": "role.cooperative_society",
+      "billing_behaviour": "Collects from/supplies to members (milk, credit, marketing).",
+      "documents": [
+        "doc.statement_of_account",
+        "doc.cash_receipt"
+      ],
+      "typical_counterparties": [
+        "role.farmer_producer"
+      ]
+    },
+    {
+      "id": "role.farmer_producer",
+      "billing_behaviour": "Agriculturist / FPO; own produce exempt; not required to register for sale of own produce.",
+      "documents": [
+        "doc.purchase_bill_urd",
+        "doc.mandi_sale_bill"
+      ],
+      "typical_counterparties": [
+        "role.commission_agent"
+      ]
+    },
+    {
+      "id": "role.auctioneer",
+      "billing_behaviour": "Conducts auctions (tea, forest produce, vehicles, mandi); commission on hammer price.",
+      "documents": [
+        "doc.sauda_patrak",
+        "doc.service_invoice"
+      ],
+      "typical_counterparties": []
+    }
+  ],
+  "role_combinations": [
+    {
+      "id": "combo.retail_plus_wholesale",
+      "roles": [
+        "role.retailer",
+        "role.wholesaler"
+      ],
+      "description": "Same shop sells loose to consumers and in bulk to smaller shops (very common: kirana-cum-wholesale, hardware, pharma, textiles).",
+      "billing_rules": [
+        "Two price lists: retail (MRP / MRP less small discount) vs wholesale (bulk rate, often ex-tax)",
+        "B2B invoices carry buyer GSTIN and tax split; B2C may be tax-inclusive cash memo",
+        "Separate invoice series per channel is common (R/ vs W/ prefixes) but not mandatory — one series per GSTIN per FY suffices",
+        "Udhaar khata for both, but wholesale udhaar has dhara days + interest"
+      ],
+      "detection": [
+        "same GSTIN issues both B2C and B2B invoices",
+        "series prefixes R/W, CS/CR",
+        "price per unit differs for same SKU by buyer type"
+      ]
+    },
+    {
+      "id": "combo.distributor_plus_retail",
+      "roles": [
+        "role.distributor",
+        "role.retailer"
+      ],
+      "description": "Distributor that also runs a retail counter or outlet (FMCG, pharma stockist-cum-chemist, electronics).",
+      "billing_rules": [
+        "Pharma: separate drug licences for wholesale (20B/21B) and retail (20/21) — invoices must use the matching licence number",
+        "Scheme benefits from company apply to secondary sales; retail sales at MRP",
+        "Stock may be in one ledger; GST same GSTIN"
+      ],
+      "detection": [
+        "two drug licence numbers printed",
+        "PTR and MRP both on lines",
+        "both 'Retail Invoice' and 'Tax Invoice' titles"
+      ]
+    },
+    {
+      "id": "combo.manufacturer_plus_trader",
+      "roles": [
+        "role.manufacturer",
+        "role.trader_stockist"
+      ],
+      "description": "Manufactures some SKUs and trades bought-out SKUs to complete the range.",
+      "billing_rules": [
+        "Same invoice can mix manufactured & traded lines",
+        "Composition: manufacturer and trader both 1% (verify) but on whole turnover"
+      ],
+      "detection": [
+        "batch numbers on some lines only",
+        "'traded goods' notes"
+      ]
+    },
+    {
+      "id": "combo.manufacturer_plus_job_worker",
+      "roles": [
+        "role.manufacturer",
+        "role.job_worker"
+      ],
+      "description": "Uses spare capacity for job work on others' material (textile processors, foundries, printers).",
+      "billing_rules": [
+        "Sale invoices (goods rate) and job work invoices (job work SAC rate) from same GSTIN",
+        "Job work inward challans tracked separately; customer material not in own stock"
+      ],
+      "detection": [
+        "SAC 9988 lines",
+        "'conversion charges', 'labour charges on your material'"
+      ]
+    },
+    {
+      "id": "combo.dealer_plus_contractor",
+      "roles": [
+        "role.dealer",
+        "role.contractor"
+      ],
+      "description": "Building-material dealer who also executes supply-and-apply jobs (paints, waterproofing, tiles, modular kitchens).",
+      "billing_rules": [
+        "Plain material sale → goods rate",
+        "Supply + installation on immovable property → works contract 18%",
+        "Labour-only bills → 18% (or exempt for pure labour in specific govt/housing cases — verify)"
+      ],
+      "detection": [
+        "'supply & apply', 'with labour', per sq ft rates including material"
+      ]
+    },
+    {
+      "id": "combo.trader_plus_commission_agent",
+      "roles": [
+        "role.trader_stockist",
+        "role.commission_agent"
+      ],
+      "description": "Mandi firm buying on own account (pakka) and also selling for farmers on commission (kacha).",
+      "billing_rules": [
+        "Own-account sales: tax invoice/bill of supply on exempt produce",
+        "Commission sales: J-form/patti to farmer, commission bill/fee to buyer"
+      ],
+      "detection": [
+        "arhat % line + own-account sales in same books"
+      ]
+    },
+    {
+      "id": "combo.retailer_plus_repairer",
+      "roles": [
+        "role.retailer",
+        "role.repairer"
+      ],
+      "description": "Mobile/electronics/watch/optical shops selling goods and repairing them.",
+      "billing_rules": [
+        "Goods sale at goods rate; repair labour 18%; parts used in repair billed as goods or as part of composite repair (principal supply = repair service)"
+      ],
+      "detection": [
+        "job card number alongside product invoices"
+      ]
+    },
+    {
+      "id": "combo.manufacturer_exporter_domestic",
+      "roles": [
+        "role.manufacturer",
+        "role.exporter"
+      ],
+      "description": "Sells domestically and exports.",
+      "billing_rules": [
+        "Separate export invoice series is common",
+        "LUT ARN on export invoices; domestic invoices normal GST"
+      ],
+      "detection": [
+        "'EXP/' series",
+        "currency USD + INR on same document"
+      ]
+    },
+    {
+      "id": "combo.franchise_retail",
+      "roles": [
+        "role.franchisee",
+        "role.retailer"
+      ],
+      "description": "Franchise store: buys from franchisor, sells to consumers under brand POS.",
+      "billing_rules": [
+        "Customer invoice in franchisee's GSTIN with brand layout",
+        "Royalty invoice from franchisor monthly (18%)"
+      ],
+      "detection": [
+        "brand header + different legal name 'operated by'"
+      ]
+    },
+    {
+      "id": "combo.online_offline_seller",
+      "roles": [
+        "role.retailer",
+        "role.ecommerce_seller"
+      ],
+      "description": "Shop also sells on marketplaces/quick-commerce.",
+      "billing_rules": [
+        "Marketplace generates invoices in seller GSTIN with marketplace series",
+        "Additional place of business for marketplace warehouses (other states → separate GSTIN)",
+        "TCS credit in GSTR-2B/electronic cash ledger"
+      ],
+      "detection": [
+        "invoice series with marketplace codes",
+        "Order ID fields"
+      ]
+    },
+    {
+      "id": "combo.landlord_plus_trader",
+      "roles": [
+        "role.landlord",
+        "role.wholesaler"
+      ],
+      "description": "Trader renting out part of premises; rent income aggregated for GST threshold.",
+      "billing_rules": [
+        "Commercial rent invoices at 18% from same GSTIN",
+        "Residential rent exempt but counts in aggregate turnover"
+      ],
+      "detection": [
+        "rent invoices with SAC 9972"
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "id": "chan.walk_in_counter",
+      "name": "Walk-in counter sale",
+      "notes": "B2C; invoice may be skipped below ₹200 if customer doesn't ask (consolidated daily invoice); cash/UPI."
+    },
+    {
+      "id": "chan.b2b_credit",
+      "name": "B2B on credit (udhaar, dhara)",
+      "notes": "Dhara/credit days; interest clause; statement of account; MSME 45-day rule if buyer must pay a micro/small supplier."
+    },
+    {
+      "id": "chan.b2b_cash",
+      "name": "B2B cash-and-carry",
+      "notes": "Cash-and-carry; cash ≥ ₹2 L per person per day prohibited (269ST / 2025 Act equivalent)."
+    },
+    {
+      "id": "chan.b2c_retail",
+      "name": "B2C retail",
+      "notes": "Tax-inclusive pricing; MRP rules (Legal Metrology) for packaged goods."
+    },
+    {
+      "id": "chan.b2g_tender",
+      "name": "Government tender",
+      "notes": "EMD/PBG; GST TDS 2%; LD; inspection."
+    },
+    {
+      "id": "chan.gem_portal",
+      "name": "Government e-Marketplace (GeM)",
+      "notes": "GeM order + CRAC; transaction charges; payment within 10 days of CRAC (verify)."
+    },
+    {
+      "id": "chan.marketplace",
+      "name": "Online marketplace",
+      "notes": "Seller invoices via platform; GST TCS 0.5%; TDS 194-O (393); fee invoices from marketplace."
+    },
+    {
+      "id": "chan.quick_commerce",
+      "name": "Quick-commerce dark store",
+      "notes": "Dark store sells; platform/ seller split models; platform fee, delivery fee, small cart fee, handling fee on consumer bill."
+    },
+    {
+      "id": "chan.d2c_website",
+      "name": "Own website / app",
+      "notes": "Own invoice; payment gateway MDR; logistics aggregator COD remittance."
+    },
+    {
+      "id": "chan.social_commerce",
+      "name": "WhatsApp / Instagram / social selling",
+      "notes": "Informal; WhatsApp/Instagram order; UPI; often unregistered nano sellers; parcel via India Post/courier."
+    },
+    {
+      "id": "chan.van_sales",
+      "name": "Van sales / route sales",
+      "notes": "Invoice printed on handheld at outlet; beat route; cash collection."
+    },
+    {
+      "id": "chan.door_to_door",
+      "name": "Door-to-door / pheriwala",
+      "notes": "Pheriwala/hawkers; no bills; sometimes weekly instalment (kist) collection."
+    },
+    {
+      "id": "chan.tele_order",
+      "name": "Phone / WhatsApp order",
+      "notes": "WhatsApp/phone order to local shop; home delivery; khata."
+    },
+    {
+      "id": "chan.export",
+      "name": "Export",
+      "notes": "Zero-rated; LUT; shipping bill; foreign currency."
+    },
+    {
+      "id": "chan.import",
+      "name": "Import",
+      "notes": "Bill of entry; customs duties; IGST credit."
+    },
+    {
+      "id": "chan.consignment",
+      "name": "Consignment / stock transfer to agent",
+      "notes": "Goods move on delivery challan; agent sells; account sales statement."
+    },
+    {
+      "id": "chan.approval_sale",
+      "name": "Goods on approval (jangad)",
+      "notes": "Goods on approval (jewellery jangad); invoice on acceptance or within 6 months (sec 31(7))."
+    },
+    {
+      "id": "chan.auction",
+      "name": "Auction / mandi bidding",
+      "notes": "Mandi/tea/forest/vehicle auctions; buyer pays hammer price + commission + levies."
+    },
+    {
+      "id": "chan.institutional",
+      "name": "Institutional / bulk buyers",
+      "notes": "Rate contracts; POs; long credit."
+    },
+    {
+      "id": "chan.modern_trade",
+      "name": "Modern trade (supermarket chains)",
+      "notes": "Listing fees, back margins, GRN-based payment, shortage/damage deductions, ASN."
+    },
+    {
+      "id": "chan.general_trade",
+      "name": "General trade (kirana network)",
+      "notes": "Kirana network via distributors."
+    },
+    {
+      "id": "chan.horeca",
+      "name": "Hotels, restaurants, caterers",
+      "notes": "Bulk packs; monthly credit."
+    },
+    {
+      "id": "chan.csd_canteen",
+      "name": "Canteen Stores Department / CPC",
+      "notes": "CSD price lists; special margins; GST rules for CSD supplies (refund to CSD — verify)."
+    },
+    {
+      "id": "chan.dealer_network",
+      "name": "Dealer network",
+      "notes": "Dealer price lists; incentives by credit note."
+    },
+    {
+      "id": "chan.subscription",
+      "name": "Subscription / standing order",
+      "notes": "Recurring invoices (milk, newspapers, SaaS, gym)."
+    },
+    {
+      "id": "chan.exhibition_fair",
+      "name": "Exhibition / fair / mela",
+      "notes": "Casual registration if outside state; stall billing."
+    },
+    {
+      "id": "chan.branch_transfer",
+      "name": "Branch / stock transfer (distinct persons)",
+      "notes": "Same GSTIN: delivery challan; different state GSTIN: tax invoice (distinct persons), valuation per Rule 28."
+    }
+  ],
+  "customer_types": [
+    {
+      "id": "cust.b2b_registered",
+      "invoice": "doc.tax_invoice with buyer GSTIN; ITC available to buyer",
+      "gstr1_table": "4A/4B (B2B)"
+    },
+    {
+      "id": "cust.b2b_unregistered",
+      "invoice": "doc.tax_invoice without GSTIN; treated like B2C for reporting",
+      "gstr1_table": "7 / 5 (B2CL if inter-state > ₹1 L)"
+    },
+    {
+      "id": "cust.b2c_consumer",
+      "invoice": "doc.tax_invoice / doc.cash_memo; address mandatory if value ≥ ₹50,000 and unregistered (Rule 46(e) — verify threshold)",
+      "gstr1_table": "7 (B2CS) / 5 (B2CL)"
+    },
+    {
+      "id": "cust.composition_dealer",
+      "invoice": "doc.tax_invoice; buyer cannot take ITC",
+      "gstr1_table": "4A"
+    },
+    {
+      "id": "cust.sez",
+      "invoice": "doc.sez_invoice — zero-rated, IGST or LUT; endorsement by SEZ officer",
+      "gstr1_table": "6B"
+    },
+    {
+      "id": "cust.export_overseas",
+      "invoice": "doc.export_invoice — zero-rated",
+      "gstr1_table": "6A"
+    },
+    {
+      "id": "cust.deemed_export",
+      "invoice": "doc.tax_invoice with tax; refund to supplier/recipient",
+      "gstr1_table": "6C"
+    },
+    {
+      "id": "cust.govt",
+      "invoice": "doc.tax_invoice; GST TDS 2% deducted if contract > ₹2.5 L",
+      "gstr1_table": "4A"
+    },
+    {
+      "id": "cust.uin_embassy",
+      "invoice": "doc.tax_invoice with UIN",
+      "gstr1_table": "4A"
+    },
+    {
+      "id": "cust.ecommerce_operator",
+      "invoice": "Seller supplies through ECO: report ECO GSTIN (table 14)",
+      "gstr1_table": "14/15"
+    },
+    {
+      "id": "cust.related_party",
+      "invoice": "Valuation per Rule 28 (open market value / 90% of buyer's resale price option)",
+      "gstr1_table": "4A"
+    },
+    {
+      "id": "cust.distinct_person",
+      "invoice": "doc.branch_transfer_invoice — taxable even without consideration (Schedule I)",
+      "gstr1_table": "4A"
+    },
+    {
+      "id": "cust.agriculturist",
+      "invoice": "Usually B2C; farmer's own produce sale to trader → doc.purchase_bill_urd / mandi forms",
+      "gstr1_table": "7"
+    },
+    {
+      "id": "cust.tourist_foreign",
+      "invoice": "doc.tax_invoice; tourist refund scheme for goods taken abroad (notified, limited — verify operational)",
+      "gstr1_table": "7"
+    }
+  ],
+  "billing_software": [
+    {
+      "name": "Tally Prime / Tally ERP 9",
+      "signals": [
+        "'Tax Invoice' with 'Original for Recipient' row",
+        "'E. & O.E'",
+        "'This is a Computer Generated Invoice'",
+        "Vch No. style"
+      ],
+      "typical_scales": [
+        "scale.micro",
+        "scale.small",
+        "scale.medium"
+      ]
+    },
+    {
+      "name": "Busy",
+      "signals": [
+        "'BUSY' footer sometimes",
+        "Bill No. + Dt. layout"
+      ],
+      "typical_scales": [
+        "scale.micro",
+        "scale.small"
+      ]
+    },
+    {
+      "name": "Marg ERP",
+      "signals": [
+        "pharma/FMCG columns: Batch, Exp, MRP, PTR, Free, Sch",
+        "Marg footer"
+      ],
+      "typical_scales": [
+        "scale.micro",
+        "scale.small"
+      ]
+    },
+    {
+      "name": "Vyapar / myBillBook / Khatabook / OkCredit",
+      "signals": [
+        "mobile-generated PDF",
+        "app watermark/footer",
+        "UPI QR"
+      ],
+      "typical_scales": [
+        "scale.nano",
+        "scale.micro"
+      ]
+    },
+    {
+      "name": "GoFrugal / Ginesys / Logic ERP / RetailGraph / Swil",
+      "signals": [
+        "POS thermal receipt",
+        "counter/cashier ids"
+      ],
+      "typical_scales": [
+        "scale.micro",
+        "scale.small",
+        "scale.medium"
+      ]
+    },
+    {
+      "name": "Zoho Books / Zoho Invoice",
+      "signals": [
+        "clean template",
+        "'Balance Due'",
+        "payment link"
+      ],
+      "typical_scales": [
+        "scale.micro",
+        "scale.small"
+      ]
+    },
+    {
+      "name": "SAP / Oracle / Dynamics / NetSuite",
+      "signals": [
+        "document numbers 9–10 digits",
+        "plant/company code",
+        "IRN QR",
+        "multiple references (SO/DO/PO)"
+      ],
+      "typical_scales": [
+        "scale.medium",
+        "scale.large",
+        "scale.enterprise_listed"
+      ]
+    },
+    {
+      "name": "Handwritten carbon book",
+      "signals": [
+        "printed header with blank lines",
+        "serial number pre-printed",
+        "rubber stamp + signature"
+      ],
+      "typical_scales": [
+        "scale.nano",
+        "scale.micro"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5867 @@
+{
+  "id": "vert.stationery_books_toys_gifts",
+  "name": "Stationery, books, toys and gifts",
+  "sector": "mixed",
+  "summary": "Publishers, printers, book distributors, bookshops, school-set suppliers, stationery makers/wholesalers/retailers, xerox counters, toy makers/importers/shops, handicraft and GI toys, gift and corporate-gifting suppliers. Defining billing traits: nil-rated books (bill of supply) mixed with 5/18% stationery and toys on one bill; trade discount off printed MRP; sale-or-return with challans and settlement; class-wise school kits where a single price makes a mixed supply taxed at the highest rate; GST 2.0 moved exercise books, pencils, erasers, sharpeners, maps to nil and toys to 5% (verify); BIS ISI mark mandatory on toys; strong school-season (Apr-Jun) and festival (Diwali, Onam, Navaratri, Christmas) seasonality.",
+  "subsegments": [
+    {
+      "id": "vert.stationery_books_toys_gifts.book_retail",
+      "name": "Bookshops (trade, academic, regional language)",
+      "notes": "General and academic bookshops; nil-rated books, often mixed with stationery and gifts.",
+      "billing_specifics": [
+        "Books 4901 nil -> bill of supply if nothing else on the bill",
+        "Discount off printed price 5-20%; foreign titles at conversion rate",
+        "Mixed basket with pens/gifts -> invoice-cum-bill of supply (registered dealer, unregistered buyer)",
+        "ISBN scanned at POS in chains; title + qty handwritten in small shops"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.textbook_school_supply",
+      "name": "School textbook dealers and class-set suppliers",
+      "notes": "April-June season; class-wise sets for CBSE/ICSE/state board, often tied to a school.",
+      "billing_specifics": [
+        "Class set billed per student with component list",
+        "Single-price kit = mixed supply at highest rate; itemise to keep books/notebooks nil",
+        "State-board books at printed price, no discount",
+        "Advance booking in March, delivery at school or shop",
+        "Old-book buyback adjusted on same bill"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.publishing",
+      "name": "Publishers and book distributors",
+      "notes": "Trade, educational, STM and regional publishers; distributors/stockists; sale-or-return to bookshops.",
+      "billing_specifics": [
+        "Trade discount 25-40% off MRP on invoice",
+        "SOR: challan then settlement bill of supply / credit notes for returns",
+        "Royalty to authors under RCM with self-invoice",
+        "Printing job work purchased from printers at 5% (verify)",
+        "Specimen copies on zero-value challan"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.book_printing",
+      "name": "Book and notebook printers (job work and own paper)",
+      "notes": "Sivakasi, Delhi-Noida, Kolkata, Chennai presses; notebook converters.",
+      "billing_specifics": [
+        "Publisher paper -> job work printing 5% (verify)",
+        "Own paper + content of publisher -> supply of printed books (goods, nil)",
+        "Per forme/per 1000 impressions + binding per copy",
+        "Job work challan for paper received"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.stationery_retail",
+      "name": "School/college-gate and neighbourhood stationery shops",
+      "notes": "Notebooks, pens, art material, xerox, binding, lamination, gifts.",
+      "billing_specifics": [
+        "Mostly kacha slips or Vyapar bills; many under Rs 40 L threshold",
+        "Post GST 2.0: notebooks, pencils, erasers, sharpeners, crayons nil; pens 18% (verify)",
+        "Xerox/print per page and binding as services",
+        "Book covering service in June"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.stationery_wholesale",
+      "name": "Stationery wholesalers and brand distributors",
+      "notes": "Nai Sarak, Princess Street, Aminabad, Parrys, Avenue Road.",
+      "billing_specifics": [
+        "Billing at PTR / MRP less margin, dozen/gross/box units",
+        "Free-qty schemes (12+1)",
+        "Mixed nil/5/18% buckets on one tax invoice",
+        "Bundle (gaddi) packing and transport parcel charges",
+        "E-way bill value excludes exempt lines"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.notebook_manufacturing",
+      "name": "Exercise book / notebook / register manufacturers",
+      "notes": "Branded (Classmate, Navneet, Sundaram) and local converters; paper reels -> notebooks.",
+      "billing_specifics": [
+        "Exercise books nil from 22 Sep 2025 (verify) -> inverted duty: paper input 18%/5% with nil output, ITC lapses/reversal under rule 42",
+        "Registers/diaries/account books 18% (verify) - classify carefully",
+        "Sale by dozen/bundle, pages and GSM on invoice"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.office_stationery_b2b",
+      "name": "Office stationery suppliers (corporate, govt/GeM)",
+      "notes": "Monthly supply to offices: paper reams, files, pens, toner.",
+      "billing_specifics": [
+        "Tax invoice with PO reference, monthly consolidated billing",
+        "GeM orders: contract no on invoice, GST TDS 2% if govt contract > Rs 2.5 L",
+        "194Q 0.1% TDS by large buyers above Rs 50 L",
+        "Rate contract for 12 months"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.toy_retail",
+      "name": "Toy shops and chains",
+      "notes": "Neighbourhood toy shops, mall chains, marketplaces.",
+      "billing_specifics": [
+        "Toys 5% (verify; old 12%), video game consoles 18% (verify)",
+        "BIS ISI mark + CM/L no mandatory on toys (QCO 2020)",
+        "Batteries billed separately at 18% (verify)",
+        "MRP-inclusive POS back-calculation",
+        "Gift wrap and assembly add-ons"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.toy_manufacturing_import",
+      "name": "Toy manufacturers and importers",
+      "notes": "NCR (Noida/YEIDA toy park), Mumbai, Chennai, Koppal (KA) clusters; importers from China/Vietnam.",
+      "billing_specifics": [
+        "BIS licence per product type; batch testing",
+        "Import: BCD 70% (verify), mandatory sample testing before clearance",
+        "Distributor margin 15-25%, retailer 30-40%",
+        "EPR for electric toys under E-Waste Rules 2022 (verify)"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.handmade_traditional_toys",
+      "name": "Handicraft and GI toys/dolls",
+      "notes": "Channapatna, Kondapalli, Etikoppaka, Varanasi, Thanjavur, Krishnanagar artisans and co-operatives.",
+      "billing_specifics": [
+        "Handicraft toys 5% (verify)",
+        "Artisans registered with DC (Handicrafts) and GI authorised users exempt from toy QCO (verify)",
+        "Piece rate; sold via co-operatives, Cauvery/Lepakshi/Poompuhar emporia",
+        "Navaratri Golu/Dasara doll season sales"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.gift_shops",
+      "name": "Gift and novelty shops",
+      "notes": "Archies-type card & gift stores, local gift centres, photo frames, showpieces.",
+      "billing_specifics": [
+        "Each article at own HSN rate: handicraft 5%, plastic/glass/ceramic articles 18%, imitation jewellery 3%",
+        "Gift wrap charge, greeting cards 5% (verify)",
+        "Gift vouchers redeemed as payment"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.corporate_gifting",
+      "name": "Corporate and festival gifting suppliers",
+      "notes": "Diwali/Onam/New Year hampers, branded merchandise, employee kits.",
+      "billing_specifics": [
+        "Hamper at one price = mixed supply at highest rate",
+        "Logo branding setup + per piece",
+        "Inter-state B2B -> IGST, e-way bill above Rs 50,000",
+        "Buyer cannot take ITC on gifts (17(5)(h))"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.party_festive_supplies",
+      "name": "Party, festive and seasonal decor",
+      "notes": "Balloons, Diwali lights/rangoli, Christmas decor, rakhi, return gifts; Sadar Bazar, Masjid Bunder.",
+      "billing_specifics": [
+        "Seasonal wholesale on cash/short credit",
+        "Festive articles 9505 rate verify",
+        "Rakhi (non-precious) nil (verify)"
+      ]
+    },
+    {
+      "id": "vert.stationery_books_toys_gifts.second_hand_books",
+      "name": "Second-hand and footpath book trade",
+      "notes": "Daryaganj, College Street, Moore Market, Koti, Abids, Ashok Rajpath.",
+      "billing_specifics": [
+        "Unregistered, cash, no bills or kacha slips",
+        "Buy at 25-40% of MRP, sell at 40-60%",
+        "Books nil so GST rarely relevant"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.brand_owner",
+    "role.manufacturer",
+    "role.job_worker",
+    "role.importer",
+    "role.distributor",
+    "role.super_stockist",
+    "role.wholesaler",
+    "role.retailer",
+    "role.institutional_supplier",
+    "role.consignment_agent",
+    "role.commission_agent",
+    "role.ecommerce_seller",
+    "role.service_provider",
+    "role.govt_supplier"
+  ],
+  "typical_channels": [
+    "chan.walk_in_counter",
+    "chan.b2c_retail",
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.institutional",
+    "chan.consignment",
+    "chan.approval_sale",
+    "chan.gem_portal",
+    "chan.marketplace",
+    "chan.d2c_website",
+    "chan.exhibition_fair",
+    "chan.general_trade",
+    "chan.modern_trade",
+    "chan.dealer_network",
+    "chan.import"
+  ],
+  "hsn_sac": [
+    {
+      "code": "4901",
+      "description": "Printed books, brochures, leaflets (incl. textbooks, guides)",
+      "gst_rate_pct": 0,
+      "notes": "Nil-rated (notification 2/2017-CT(R) entry). Bill of supply; no ITC on inputs attributable.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "4902",
+      "description": "Newspapers, journals and periodicals",
+      "gst_rate_pct": 0,
+      "notes": "Nil-rated.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "4903",
+      "description": "Children's picture, drawing or colouring books",
+      "gst_rate_pct": 0,
+      "notes": "Nil-rated.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "4905",
+      "description": "Maps, hydrographic charts, globes, atlases",
+      "gst_rate_pct": 0,
+      "notes": "Moved to nil under GST 2.0 (was 12%)",
+      "confidence": "verify"
+    },
+    {
+      "code": "4820",
+      "description": "Exercise books, graph books, laboratory notebooks, notebooks",
+      "gst_rate_pct": 0,
+      "notes": "Moved to nil under GST 2.0 (was 12%)",
+      "confidence": "verify"
+    },
+    {
+      "code": "4820",
+      "description": "Registers, account books, diaries, letter pads, order/receipt books, binders",
+      "gst_rate_pct": 18,
+      "notes": "Not covered by the exercise-book nil entry",
+      "confidence": "verify"
+    },
+    {
+      "code": "4817",
+      "description": "Envelopes, letter cards, plain postcards, boxes of paper stationery",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "4802",
+      "description": "Uncoated paper/paperboard (writing, printing, copier paper reams)",
+      "gst_rate_pct": 18,
+      "notes": "Some exercise-book paper entries may be 5% after GST 2.0",
+      "confidence": "verify"
+    },
+    {
+      "code": "4909",
+      "description": "Printed greeting cards, postcards with message",
+      "gst_rate_pct": 5,
+      "notes": "Was 12%; new slab assumed 5%",
+      "confidence": "verify"
+    },
+    {
+      "code": "4911",
+      "description": "Other printed matter: calendars, posters, trade catalogues, pictures",
+      "gst_rate_pct": 18,
+      "notes": "Some sub-items (e.g. 4911 10 trade advertising material) may differ",
+      "confidence": "verify"
+    },
+    {
+      "code": "9608",
+      "description": "Ball-point pens, gel pens, fountain pens, markers, refills",
+      "gst_rate_pct": 18,
+      "notes": "Ink refills and pens unchanged at 18% (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "9609",
+      "description": "Pencils, crayons, pastels, drawing charcoal, tailor's chalk",
+      "gst_rate_pct": 0,
+      "notes": "Pencils, crayons, pastels moved to nil (was 12%); chalk sticks may differ",
+      "confidence": "verify"
+    },
+    {
+      "code": "4016",
+      "description": "Erasers (rubber)",
+      "gst_rate_pct": 0,
+      "notes": "Erasers moved to nil (was 5%)",
+      "confidence": "verify"
+    },
+    {
+      "code": "8214",
+      "description": "Pencil sharpeners and blades",
+      "gst_rate_pct": 0,
+      "notes": "Sharpeners moved to nil (was 12%)",
+      "confidence": "verify"
+    },
+    {
+      "code": "9017",
+      "description": "Geometry boxes / mathematical instrument sets, scales, protractors",
+      "gst_rate_pct": 5,
+      "notes": "Was 12%; likely 5%",
+      "confidence": "verify"
+    },
+    {
+      "code": "9610",
+      "description": "Slates and boards with writing surface",
+      "gst_rate_pct": 5,
+      "notes": "Was 12%; likely 5%",
+      "confidence": "verify"
+    },
+    {
+      "code": "3213",
+      "description": "Artists', students' and poster colours",
+      "gst_rate_pct": 18,
+      "notes": "Some students' colours may have moved to 5%",
+      "confidence": "verify"
+    },
+    {
+      "code": "4202",
+      "description": "School bags, satchels, pencil pouches",
+      "gst_rate_pct": 18,
+      "notes": "Rate post GST 2.0 to verify (some 4202 items moved to 5%)",
+      "confidence": "verify"
+    },
+    {
+      "code": "3926",
+      "description": "Plastic office/school supplies (files, folders, rulers, pencil boxes)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "9503",
+      "description": "Toys (tricycles, dolls, puzzles, models, ride-ons, construction sets)",
+      "gst_rate_pct": 5,
+      "notes": "Was 12% (electronic toys 18% earlier); GST 2.0 5%",
+      "confidence": "verify"
+    },
+    {
+      "code": "9504",
+      "description": "Video game consoles and machines",
+      "gst_rate_pct": 18,
+      "notes": "Was 28%",
+      "confidence": "verify"
+    },
+    {
+      "code": "9504",
+      "description": "Playing cards, chess, carrom boards, ludo, board games",
+      "gst_rate_pct": 5,
+      "notes": "Was 12%",
+      "confidence": "verify"
+    },
+    {
+      "code": "9505",
+      "description": "Festive, carnival or other entertainment articles (Christmas decor, magic tricks)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "4420",
+      "description": "Wooden statuettes, caskets, ornamental handicraft articles",
+      "gst_rate_pct": 5,
+      "notes": "Handicraft entry (5%)",
+      "confidence": "verify"
+    },
+    {
+      "code": "6913",
+      "description": "Ceramic statuettes / ornamental articles",
+      "gst_rate_pct": 5,
+      "notes": "Handicraft entry; non-handicraft ceramics 18%",
+      "confidence": "verify"
+    },
+    {
+      "code": "8306",
+      "description": "Brass/metal statuettes, photo frames, ornaments",
+      "gst_rate_pct": 5,
+      "notes": "Handicraft entry for handmade; machine-made 18%",
+      "confidence": "verify"
+    },
+    {
+      "code": "7013",
+      "description": "Glassware for decoration (gift items)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "7117",
+      "description": "Imitation jewellery (gift)",
+      "gst_rate_pct": 3,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "3406",
+      "description": "Candles (gift/decor)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "4823",
+      "description": "Paper party plates/cups",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998912",
+      "description": "Printing of books/newspapers on job work (customer paper)",
+      "gst_rate_pct": 5,
+      "notes": "Job work in relation to printing of 4901/4902",
+      "confidence": "verify"
+    },
+    {
+      "code": "998912",
+      "description": "Other printing services (job work, other than books)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "9989",
+      "description": "Photocopying, binding, lamination services",
+      "gst_rate_pct": 18,
+      "notes": "Under Rs 20 L services threshold many shops unregistered",
+      "confidence": "verify"
+    },
+    {
+      "code": "9961",
+      "description": "Commission agent / consignment services",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "9973",
+      "description": "Licensing of copyright (author royalty) - RCM when by author",
+      "gst_rate_pct": 18,
+      "notes": "Rate after GST 2.0 verify (was 12%)",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.mrp_based",
+    "bm.per_piece",
+    "bm.consignment_sale",
+    "bm.approval_sale",
+    "bm.package",
+    "bm.job_work_conversion",
+    "bm.commission",
+    "bm.contract_rate",
+    "bm.subscription",
+    "bm.running_account",
+    "bm.barter_exchange",
+    "bm.weight_based"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.stationery_books_toys_gifts.document_type",
+      "name": "Document type",
+      "type": "enum",
+      "enum": [
+        "estimate/kacha slip",
+        "cash memo",
+        "tax invoice",
+        "bill of supply",
+        "invoice-cum-bill of supply",
+        "delivery challan (SOR/approval)",
+        "credit note",
+        "POS receipt"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "bill of supply",
+          "tax invoice",
+          "estimate",
+          "cash memo",
+          "challan"
+        ],
+        "hi_latn": [
+          "kacha bill",
+          "parchi",
+          "pakka bill"
+        ],
+        "bn_latn": [
+          "cash memo",
+          "chalan"
+        ]
+      },
+      "validation": "Only nil/exempt lines -> bill of supply; mixed to unregistered buyer -> invoice-cum-bill of supply (rule 46A) allowed."
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.buyer_category",
+      "name": "Buyer category",
+      "type": "enum",
+      "enum": [
+        "consumer/parent",
+        "school",
+        "library",
+        "bookshop",
+        "stationery retailer",
+        "corporate",
+        "government/GeM",
+        "e-commerce"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "customer type",
+          "party type"
+        ],
+        "hi_latn": [
+          "grahak"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.school_name",
+      "name": "School name (for class sets)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "school",
+          "school name",
+          "institution"
+        ],
+        "hi_latn": [
+          "vidyalaya",
+          "school"
+        ],
+        "mr_latn": [
+          "shala"
+        ],
+        "ta_latn": [
+          "palli"
+        ],
+        "bn_latn": [
+          "bidyalay"
+        ]
+      },
+      "examples": [
+        "St. Xavier's High School",
+        "DAV Public School"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.academic_year",
+      "name": "Academic session",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "session",
+          "academic year",
+          "A.Y."
+        ],
+        "hi_latn": [
+          "satra",
+          "session"
+        ]
+      },
+      "validation": "YYYY-YY; April-March for CBSE/most states, June-April for some state boards",
+      "examples": [
+        "2026-27"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.class_standard",
+      "name": "Class / standard / grade",
+      "type": "enum",
+      "enum": [
+        "Nursery",
+        "LKG",
+        "UKG",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "class",
+          "std",
+          "grade",
+          "standard"
+        ],
+        "hi_latn": [
+          "kaksha",
+          "class"
+        ],
+        "mr_latn": [
+          "iyatta"
+        ],
+        "gu_latn": [
+          "dhoran"
+        ],
+        "ta_latn": [
+          "vaguppu"
+        ],
+        "bn_latn": [
+          "shreni"
+        ],
+        "te_latn": [
+          "taragati"
+        ],
+        "kn_latn": [
+          "taragati"
+        ]
+      },
+      "examples": [
+        "Std 7",
+        "Class V"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.board",
+      "name": "Board / curriculum",
+      "type": "enum",
+      "enum": [
+        "CBSE",
+        "ICSE/ISC",
+        "State board",
+        "IB",
+        "IGCSE/Cambridge",
+        "NIOS"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "board",
+          "syllabus",
+          "curriculum"
+        ],
+        "hi_latn": [
+          "board"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.student_name",
+      "name": "Student name (set billing)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "student",
+          "child name",
+          "name of student"
+        ],
+        "hi_latn": [
+          "chhatra",
+          "bachche ka naam"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.order_basis",
+      "name": "Supply basis",
+      "type": "enum",
+      "enum": [
+        "firm sale",
+        "sale or return",
+        "approval",
+        "consignment",
+        "specimen/free"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "terms",
+          "firm",
+          "SOR",
+          "on approval",
+          "consignment"
+        ],
+        "hi_latn": [
+          "pakki bikri",
+          "wapsi shart"
+        ],
+        "bn_latn": [
+          "ferot shorte"
+        ]
+      },
+      "validation": "SOR/approval -> challan first; invoice at sale or within 6 months (sec 31(7))"
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.return_window_days",
+      "name": "Return window (days)",
+      "type": "number",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "returns within",
+          "return period"
+        ],
+        "hi_latn": [
+          "wapsi muddat"
+        ]
+      },
+      "validation": "typical 90-180 for trade books; 0 for firm sale",
+      "examples": [
+        "120"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.settlement_date",
+      "name": "SOR settlement date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "settlement date",
+          "return due date"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.credit_days",
+      "name": "Credit days",
+      "type": "number",
+      "unit": "unit.day",
+      "required": false,
+      "aliases": {
+        "en": [
+          "credit",
+          "due in",
+          "payment terms"
+        ],
+        "hi_latn": [
+          "udhaar din",
+          "muddat"
+        ],
+        "gu_latn": [
+          "mudat"
+        ],
+        "bn_latn": [
+          "dhar"
+        ]
+      },
+      "validation": "MSE supplier: buyer must pay within 45 days (MSMED sec 15)",
+      "examples": [
+        "30",
+        "60",
+        "90"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.conversion_rate_header",
+      "name": "Foreign currency conversion rates applied",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "conversion rate",
+          "GBP @",
+          "USD @"
+        ]
+      },
+      "examples": [
+        "GBP 1 = INR 118; USD 1 = INR 92"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.po_reference",
+      "name": "PO / library order / GeM order ref",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PO no",
+          "order no",
+          "GeM contract no",
+          "library order"
+        ]
+      },
+      "examples": [
+        "GEMC-511687712345678"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.occasion",
+      "name": "Gifting occasion / season",
+      "type": "enum",
+      "enum": [
+        "school opening",
+        "Diwali",
+        "Onam",
+        "Christmas",
+        "Raksha Bandhan",
+        "Navaratri/Golu/Dasara",
+        "Durga Puja",
+        "Poila Baishakh",
+        "Eid",
+        "New Year",
+        "corporate event",
+        "birthday/return gift"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "occasion",
+          "festival"
+        ],
+        "hi_latn": [
+          "tyohar",
+          "avsar"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.delivery_mode",
+      "name": "Delivery mode",
+      "type": "enum",
+      "enum": [
+        "counter",
+        "school delivery",
+        "bus parcel",
+        "transport/LR",
+        "book post/VPP",
+        "courier",
+        "marketplace logistics"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "dispatch through",
+          "despatch",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.supplier_bis_licence_holder",
+      "name": "Toy manufacturer BIS licence holder",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "manufacturer",
+          "licensee"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.place_of_supply",
+      "name": "Place of supply",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "POS",
+          "place of supply",
+          "state code"
+        ]
+      },
+      "validation": "Inter-state -> IGST; books nil either way"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.stationery_books_toys_gifts.item_category",
+      "name": "Item category",
+      "type": "enum",
+      "enum": [
+        "printed book",
+        "textbook",
+        "guide/help book",
+        "children picture/colouring book",
+        "exercise book/notebook",
+        "register/diary/account book",
+        "writing instrument",
+        "pencil/eraser/sharpener",
+        "geometry/maths instrument",
+        "art & craft",
+        "paper/office supplies",
+        "school bag",
+        "toy",
+        "board game/cards",
+        "video game",
+        "gift article",
+        "greeting card",
+        "party/festive decor",
+        "handicraft toy",
+        "imitation jewellery"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "category",
+          "item group",
+          "dept"
+        ],
+        "hi_latn": [
+          "vibhag"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.isbn",
+      "name": "ISBN",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ISBN",
+          "ISBN-13",
+          "ISBN-10",
+          "EAN"
+        ],
+        "hi_latn": [
+          "ISBN"
+        ]
+      },
+      "validation": "ISBN-13 starts 978/979 and passes mod-10 check; India prefix 978-81 / 978-93",
+      "examples": [
+        "9789352134755",
+        "978-81-7450-724-3"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.title",
+      "name": "Title / item description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "title",
+          "description",
+          "particulars",
+          "item"
+        ],
+        "hi_latn": [
+          "vivaran",
+          "naam"
+        ],
+        "bn_latn": [
+          "boier naam",
+          "bibaran"
+        ],
+        "mr_latn": [
+          "tapshil"
+        ],
+        "gu_latn": [
+          "vigat"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.author",
+      "name": "Author",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "author",
+          "by",
+          "writer"
+        ],
+        "hi_latn": [
+          "lekhak"
+        ],
+        "bn_latn": [
+          "lekhok"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.publisher",
+      "name": "Publisher / brand",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "publisher",
+          "pub",
+          "brand",
+          "make",
+          "company"
+        ],
+        "hi_latn": [
+          "prakashak",
+          "company"
+        ],
+        "bn_latn": [
+          "prokashok"
+        ]
+      },
+      "examples": [
+        "NCERT",
+        "Balbharati",
+        "S. Chand",
+        "Navneet",
+        "Classmate",
+        "DOMS",
+        "Camlin",
+        "Funskool"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.edition",
+      "name": "Edition / year / reprint",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "edition",
+          "ed.",
+          "reprint",
+          "year"
+        ],
+        "hi_latn": [
+          "sanskaran"
+        ]
+      },
+      "examples": [
+        "2026 ed.",
+        "Rev. 3rd ed."
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.language",
+      "name": "Language / medium",
+      "type": "enum",
+      "enum": [
+        "English",
+        "Hindi",
+        "Marathi",
+        "Gujarati",
+        "Bengali",
+        "Tamil",
+        "Telugu",
+        "Kannada",
+        "Malayalam",
+        "Odia",
+        "Punjabi",
+        "Urdu",
+        "Assamese",
+        "Sanskrit",
+        "Bilingual"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "medium",
+          "language"
+        ],
+        "hi_latn": [
+          "madhyam"
+        ],
+        "mr_latn": [
+          "madhyam"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.binding",
+      "name": "Binding",
+      "type": "enum",
+      "enum": [
+        "paperback",
+        "hardbound",
+        "spiral",
+        "board book",
+        "perfect bound",
+        "stapled"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "PB",
+          "HB",
+          "binding"
+        ],
+        "hi_latn": [
+          "jild"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.hsn_code",
+      "name": "HSN code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "HSN/SAC"
+        ]
+      },
+      "validation": "4 digits if AATO <= Rs 5 cr, 6 digits above; 4901 / 4820 / 9608 / 9503 etc.",
+      "examples": [
+        "4901",
+        "482020",
+        "9503"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.gst_rate",
+      "name": "GST rate",
+      "type": "percent",
+      "required": true,
+      "aliases": {
+        "en": [
+          "GST %",
+          "tax %",
+          "rate of tax"
+        ]
+      },
+      "validation": "one of 0/3/5/18/40; 12 and 28 invalid after 22 Sep 2025",
+      "examples": [
+        "0",
+        "5",
+        "18"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.qty",
+      "name": "Quantity",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty",
+          "copies",
+          "pcs",
+          "nos"
+        ],
+        "hi_latn": [
+          "nag",
+          "sankhya",
+          "pratiyan",
+          "adad"
+        ],
+        "bn_latn": [
+          "kopi",
+          "khana"
+        ],
+        "gu_latn": [
+          "nang"
+        ],
+        "ta_latn": [
+          "ennikai"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.uom",
+      "name": "Unit",
+      "type": "enum",
+      "enum": [
+        "PCS",
+        "NOS",
+        "DOZ",
+        "SET",
+        "PKT",
+        "BOX",
+        "REAM",
+        "GROSS",
+        "BUNDLE",
+        "SHEET",
+        "PAIR"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "unit",
+          "UOM",
+          "UQC"
+        ]
+      },
+      "validation": "GST UQC: dozen=DOZ, ream=? use OTH or NOS; pencils often by gross (144) / box of 10"
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.pack_size",
+      "name": "Pack size / inner",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pack of",
+          "box of",
+          "inner"
+        ],
+        "hi_latn": [
+          "packet me"
+        ]
+      },
+      "examples": [
+        "10",
+        "12",
+        "20"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.mrp_printed",
+      "name": "MRP / printed price per unit",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "MRP",
+          "price",
+          "P.P.",
+          "list price",
+          "cover price"
+        ],
+        "hi_latn": [
+          "MRP",
+          "chhapi kimat"
+        ],
+        "bn_latn": [
+          "dam"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.currency_of_price",
+      "name": "Currency of printed price",
+      "type": "enum",
+      "enum": [
+        "INR",
+        "USD",
+        "GBP",
+        "EUR",
+        "SGD",
+        "AUD"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "currency",
+          "£",
+          "$"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.foreign_price",
+      "name": "Foreign printed price",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "foreign price",
+          "GBP price",
+          "USD price"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.conversion_rate",
+      "name": "Conversion rate (INR per foreign unit)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "conv rate",
+          "conversion",
+          "rate of exchange"
+        ]
+      },
+      "examples": [
+        "118.00"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.discount_pct",
+      "name": "Discount %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "disc %",
+          "less %",
+          "TD %"
+        ],
+        "hi_latn": [
+          "chhoot %",
+          "kamishan %"
+        ],
+        "bn_latn": [
+          "chhar %"
+        ],
+        "gu_latn": [
+          "vatav %"
+        ],
+        "mr_latn": [
+          "sut %"
+        ],
+        "ta_latn": [
+          "thallupadi %"
+        ]
+      },
+      "validation": "0-70; >45 on new trade titles -> warn (remainder/bargain stock?)"
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.net_rate",
+      "name": "Net rate per unit",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "net",
+          "rate",
+          "net rate",
+          "D.P."
+        ],
+        "hi_latn": [
+          "net bhav",
+          "rate"
+        ]
+      },
+      "validation": "net_rate = mrp_or_converted * (1 - disc/100) (+-0.01)"
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.line_amount",
+      "name": "Line amount (taxable/exempt value)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount",
+          "value",
+          "total",
+          "taxable value"
+        ],
+        "hi_latn": [
+          "rakam",
+          "raashi"
+        ],
+        "bn_latn": [
+          "taka",
+          "mot"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.pages",
+      "name": "Pages / sheets (notebooks)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pages",
+          "pg",
+          "pp",
+          "sheets",
+          "leaves"
+        ],
+        "hi_latn": [
+          "panne",
+          "prishth"
+        ],
+        "mr_latn": [
+          "pane"
+        ],
+        "ta_latn": [
+          "pakkangal"
+        ]
+      },
+      "validation": "notebook pages = 2 x leaves; common 72/96/100/120/140/160/172/200/240",
+      "examples": [
+        "172",
+        "200",
+        "92"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.ruling",
+      "name": "Ruling",
+      "type": "enum",
+      "enum": [
+        "single line",
+        "double line",
+        "four line (English)",
+        "square/maths",
+        "unruled/drawing",
+        "interleaf (practical)",
+        "graph",
+        "account ruled"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "ruling",
+          "ruled",
+          "lined"
+        ],
+        "hi_latn": [
+          "line wali",
+          "char line",
+          "square wali"
+        ],
+        "mr_latn": [
+          "reghi"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.notebook_size",
+      "name": "Notebook size",
+      "type": "enum",
+      "enum": [
+        "A4",
+        "A5",
+        "B5",
+        "long (approx 19x33 cm)",
+        "king size",
+        "crown",
+        "register",
+        "pocket",
+        "small (17x24 cm)"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "size",
+          "long book",
+          "king size",
+          "register"
+        ],
+        "hi_latn": [
+          "lambi copy",
+          "choti copy",
+          "register"
+        ],
+        "bn_latn": [
+          "khata"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.gsm",
+      "name": "Paper GSM",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "gsm",
+          "paper weight"
+        ]
+      },
+      "examples": [
+        "54",
+        "58",
+        "70"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.age_grade",
+      "name": "Toy age grading",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "age",
+          "3+",
+          "for ages",
+          "not for children under 3"
+        ]
+      },
+      "validation": "Toys with small parts must carry \"Not suitable for children under 3 years\" (IS 9873)",
+      "examples": [
+        "3+",
+        "6-12 yrs"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.bis_licence_no",
+      "name": "BIS licence (CM/L) number on toy",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CM/L",
+          "ISI",
+          "BIS licence",
+          "IS 9873",
+          "IS 15644"
+        ]
+      },
+      "validation": "Format CM/L-XXXXXXXXXX (10 digits); required for toys unless handicraft/GI artisan exemption",
+      "examples": [
+        "CM/L-7600012345"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.is_standard",
+      "name": "Indian Standard applied",
+      "type": "enum",
+      "enum": [
+        "IS 9873 (Part 1-9)",
+        "IS 15644 (electric toys)",
+        "none/exempt"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "IS",
+          "standard"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.battery_operated",
+      "name": "Battery / electric toy",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "B/O",
+          "battery operated",
+          "R/C",
+          "remote control",
+          "electric"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.country_of_origin",
+      "name": "Country of origin",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "made in",
+          "COO",
+          "origin"
+        ]
+      },
+      "examples": [
+        "India",
+        "China",
+        "Vietnam"
+      ]
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.kit_id",
+      "name": "Kit / set identifier",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "set no",
+          "kit code",
+          "combo id"
+        ]
+      },
+      "validation": "All component lines with same kit_id must be priced individually or the kit is a mixed supply at the highest rate"
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.return_qty",
+      "name": "Returned quantity",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "returned",
+          "return qty",
+          "unsold"
+        ],
+        "hi_latn": [
+          "wapas"
+        ],
+        "bn_latn": [
+          "ferot"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.personalisation_text",
+      "name": "Engraving / personalisation text",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "name to print",
+          "engraving text",
+          "message"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.gi_tag",
+      "name": "GI / handicraft status",
+      "type": "enum",
+      "enum": [
+        "Channapatna toys",
+        "Kondapalli toys",
+        "Etikoppaka toys",
+        "Varanasi wooden lacquerware & toys",
+        "Thanjavur dolls",
+        "Krishnanagar clay dolls",
+        "Kashmir papier-mache",
+        "Bankura terracotta",
+        "Kinnal craft",
+        "none"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GI",
+          "handicraft",
+          "handmade"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.colour_variant",
+      "name": "Colour / variant / design",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "colour",
+          "design",
+          "variant",
+          "shade"
+        ],
+        "hi_latn": [
+          "rang"
+        ]
+      }
+    },
+    {
+      "id": "fld.stationery_books_toys_gifts.mrp_check_price",
+      "name": "Selling price incl. GST per unit",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "selling price",
+          "SP",
+          "offer price"
+        ]
+      },
+      "validation": "<= mrp_printed (Legal Metrology); for nil items equals net rate"
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.stationery_books_toys_gifts.mrp_gross_value",
+      "name": "Gross value at printed MRP / list price",
+      "kind": "base_value",
+      "description": "Books, branded notebooks, pens and toys are invoiced off the printed MRP (books: printed price, often in foreign currency for imported titles). Line gross = MRP x qty before any discount.",
+      "aliases": {
+        "en": [
+          "MRP",
+          "printed price",
+          "list price",
+          "cover price",
+          "P.P.",
+          "catalogue price",
+          "published price"
+        ],
+        "hi": [
+          "मूल्य",
+          "छपी कीमत",
+          "एमआरपी"
+        ],
+        "hi_latn": [
+          "chhapi keemat",
+          "mulya",
+          "kimat",
+          "em ar pi"
+        ],
+        "bn": [
+          "মূল্য",
+          "দাম"
+        ],
+        "bn_latn": [
+          "mulyo",
+          "dam",
+          "chhapa dam"
+        ],
+        "mr_latn": [
+          "kimmat",
+          "chhapil kimmat"
+        ],
+        "ta_latn": [
+          "vilai",
+          "achchu vilai"
+        ],
+        "gu_latn": [
+          "kimat",
+          "chhapeli kimat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mrp",
+          "printed price",
+          "list price",
+          "cover price",
+          "p.p.",
+          "price rs"
+        ],
+        "regex": [
+          "(?i)\\bm\\.?r\\.?p\\.?\\b",
+          "(?i)\\bp\\.?\\s?p\\.?\\b",
+          "(?i)cover\\s*price"
+        ],
+        "co_occurs_with": [
+          "fld.stationery_books_toys_gifts.isbn",
+          "fld.stationery_books_toys_gifts.discount_pct"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "basis": "fld.stationery_books_toys_gifts.mrp_printed",
+        "formula": "qty * mrp_per_unit  (imported books: qty * foreign_price * conversion_rate)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Value bucket depends on HSN: 4901/4903 nil, 4820 exercise books nil (GST 2.0, verify), toys 5% (verify), pens/diaries 18% (verify). MRP is tax-inclusive for taxable goods.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.wholesaler",
+          "role.distributor",
+          "role.manufacturer",
+          "role.brand_owner"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales",
+        "side": "cr"
+      },
+      "printed_as": [
+        "MRP column + Disc% + Net",
+        "only net rate (kacha bills)"
+      ]
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.publisher_trade_discount",
+      "name": "Publisher / distributor trade discount off MRP",
+      "kind": "discount",
+      "description": "Discount a publisher or distributor gives a bookseller off the printed price. Trade books 25-40%, textbooks 15-25%, academic/STM 10-20%, remainder/bargain stock 50-70%. Printed per line or as a flat % below the subtotal.",
+      "aliases": {
+        "en": [
+          "trade discount",
+          "TD",
+          "disc %",
+          "less discount",
+          "bookseller discount",
+          "trade terms",
+          "commission"
+        ],
+        "hi": [
+          "छूट",
+          "कमीशन",
+          "कटौती"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "chhut",
+          "kamishan",
+          "commision",
+          "katauti"
+        ],
+        "bn": [
+          "ছাড়",
+          "কমিশন"
+        ],
+        "bn_latn": [
+          "chhar",
+          "kamishon",
+          "commission"
+        ],
+        "mr": [
+          "सूट"
+        ],
+        "mr_latn": [
+          "sut",
+          "soot",
+          "kami"
+        ],
+        "gu": [
+          "વટાવ"
+        ],
+        "gu_latn": [
+          "vatav",
+          "vataav"
+        ],
+        "ta": [
+          "தள்ளுபடி"
+        ],
+        "ta_latn": [
+          "thallupadi",
+          "tallupadi"
+        ],
+        "ml_latn": [
+          "kizhivu",
+          "discount"
+        ],
+        "te_latn": [
+          "taggimpu",
+          "discount"
+        ],
+        "kn_latn": [
+          "riyayati",
+          "kadita"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "trade discount",
+          "disc",
+          "less",
+          "commission",
+          "td %",
+          "discount @"
+        ],
+        "regex": [
+          "(?i)(less|disc(ount)?)\\s*@?\\s*\\d{1,2}(\\.\\d+)?\\s*%",
+          "(?i)\\bt\\.?d\\.?\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.percent_of_subtotal"
+        ],
+        "basis": "fld.stationery_books_toys_gifts.mrp_printed",
+        "formula": "line_gross * td_pct/100",
+        "typical_range": {
+          "pct_trade_books": [
+            25,
+            40
+          ],
+          "pct_textbooks": [
+            15,
+            25
+          ],
+          "pct_academic_imported": [
+            10,
+            20
+          ],
+          "pct_remainders": [
+            50,
+            70
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Shown on invoice before supply = deducted from value (sec 15(3)(a)). On nil-rated books it only changes the exempt value. Bengali/Hindi trade calls it \"commission\" but it is a price discount, not a commission service.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.wholesaler",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "Disc % column",
+        "flat % below subtotal"
+      ],
+      "edge_cases": [
+        "\"Commission 35%\" on a publisher bill is a trade discount, not a 194H commission payment - do not deduct TDS."
+      ]
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.retail_counter_discount",
+      "name": "Counter discount to consumer on books / notebooks",
+      "kind": "discount",
+      "description": "Bookshops in school season give 5-15% off MRP on textbooks/notebooks (private publisher titles); state-board textbooks usually sold at printed price with no discount.",
+      "aliases": {
+        "en": [
+          "discount",
+          "less",
+          "off",
+          "special price"
+        ],
+        "hi_latn": [
+          "chhoot",
+          "kam kiya",
+          "discount"
+        ],
+        "mr_latn": [
+          "sut"
+        ],
+        "ta_latn": [
+          "thallupadi"
+        ],
+        "bn_latn": [
+          "chhar"
+        ],
+        "gu_latn": [
+          "vatav"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "discount",
+          "off",
+          "less",
+          "% off"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.flat"
+        ],
+        "formula": "line_gross * disc_pct/100  |  flat amount",
+        "typical_range": {
+          "pct": [
+            5,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Reduces taxable value for taxable items when shown on the bill; for MRP-inclusive items re-back-calculate tax on discounted price.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.library_supply_discount",
+      "name": "Library / institutional supply discount",
+      "kind": "discount",
+      "description": "Discount to libraries (public, university, Raja Rammohun Roy Library Foundation bulk buys) and institutions; typically 10-15% on Indian titles, foreign titles at agreed conversion rate less 5-10%. Govt libraries follow GFR/purchase committee norms.",
+      "aliases": {
+        "en": [
+          "library discount",
+          "institutional discount",
+          "library rate"
+        ],
+        "hi_latn": [
+          "pustakalaya chhoot",
+          "library chhoot"
+        ],
+        "bn_latn": [
+          "granthagar chhar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "library discount",
+          "institutional",
+          "library rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "line_gross * lib_disc_pct/100",
+        "typical_range": {
+          "pct": [
+            10,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.institutional_supplier",
+          "role.distributor",
+          "role.govt_supplier"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.foreign_price_conversion",
+      "name": "Foreign-priced book conversion rate",
+      "kind": "adjustment",
+      "description": "Imported books carry USD/GBP/EUR prices. Distributors bill at a \"conversion rate\" (agreed rupee rate per currency unit, often above the RBI reference rate, e.g. GBP 1 = INR 115-125) fixed by the Goodwill Committee/importer price list; line = foreign_price x conversion_rate x qty, then trade discount.",
+      "aliases": {
+        "en": [
+          "conversion rate",
+          "conv rate",
+          "exchange rate",
+          "GBP rate",
+          "USD rate",
+          "goodwill rate",
+          "Rs equivalent"
+        ],
+        "hi_latn": [
+          "conversion rate",
+          "pound rate",
+          "dollar rate"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "conversion rate",
+          "conv. rate",
+          "£",
+          "us$",
+          "gbp",
+          "usd",
+          "goodwill"
+        ],
+        "regex": [
+          "(?i)(gbp|usd|eur|£|\\$)\\s*\\d+(\\.\\d{1,2})?",
+          "(?i)conv(ersion)?\\.?\\s*rate"
+        ],
+        "co_occurs_with": [
+          "fld.stationery_books_toys_gifts.currency_of_price",
+          "fld.stationery_books_toys_gifts.conversion_rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "basis": "fld.stationery_books_toys_gifts.foreign_price",
+        "formula": "foreign_price * conversion_rate * qty",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Books are nil-rated so no GST; conversion only changes the value. Library tenders may cap the conversion rate.",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.distributor",
+          "role.institutional_supplier"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Conversion rate printed in the header applies to every foreign-priced line; Indian-priced lines on the same bill ignore it."
+      ]
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.sale_or_return_credit",
+      "name": "Sale-or-return (SOR) unsold copies credit",
+      "kind": "adjustment",
+      "description": "Publishers/distributors send books on sale-or-return; after 3-6 months the bookshop returns unsold copies and gets credit. Either the dispatch is on delivery challan and only sold copies are invoiced at settlement, or full invoice with credit note for returns.",
+      "aliases": {
+        "en": [
+          "sale or return",
+          "SOR",
+          "returns credit",
+          "unsold return",
+          "books returned",
+          "return credit note"
+        ],
+        "hi_latn": [
+          "wapsi",
+          "vapasi",
+          "maal wapas",
+          "return"
+        ],
+        "bn_latn": [
+          "ferot",
+          "return"
+        ],
+        "mr_latn": [
+          "parat",
+          "maal parat"
+        ],
+        "ta_latn": [
+          "thirumbal"
+        ],
+        "gu_latn": [
+          "parat",
+          "maal parat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sale or return",
+          "s.o.r",
+          "returned",
+          "unsold",
+          "return credit"
+        ],
+        "regex": [
+          "(?i)\\bs\\.?o\\.?r\\.?\\b",
+          "(?i)sale\\s*or\\s*return"
+        ],
+        "co_occurs_with": [
+          "fld.stationery_books_toys_gifts.return_qty",
+          "fld.stationery_books_toys_gifts.order_basis"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.actuals"
+        ],
+        "formula": "returned_qty * (mrp * (1 - td_pct/100))",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Goods sent on approval/SOR: invoice due on supply or 6 months from removal, whichever earlier (sec 31(7) CGST; rule 55 challan). Nil-rated books -> bill of supply, credit note has no tax. For taxable stationery/toys returns, credit note under sec 34 by 30 Nov of next FY.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.distributor",
+          "role.retailer"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Returned copies with price stickers/stamps defaced are often refused or credited at 50%."
+      ]
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.return_handling_deduction",
+      "name": "Return handling / restocking deduction",
+      "kind": "deduction",
+      "description": "Distributor deducts 5-10% of credit value on returned stock (handling, re-jacketing) or refuses returns beyond the window.",
+      "aliases": {
+        "en": [
+          "return handling",
+          "restocking charge",
+          "return deduction"
+        ],
+        "hi_latn": [
+          "wapsi katauti",
+          "return kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "return handling",
+          "restocking",
+          "handling on returns"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.flat"
+        ],
+        "formula": "return_credit_value * pct/100",
+        "typical_range": {
+          "pct": [
+            5,
+            10
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Reduces the credit; on taxable goods it is a reduction of the credit note value, not a separate service, if part of terms.",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.brand_owner"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.damaged_copies_deduction",
+      "name": "Damaged / soiled copy deduction",
+      "kind": "deduction",
+      "description": "Copies returned torn, water-damaged, stamped or with stickers are credited partly or not at all; transit-damaged copies (bundle burst) claimed from transporter.",
+      "aliases": {
+        "en": [
+          "damaged copies",
+          "soiled",
+          "defective copies",
+          "torn"
+        ],
+        "hi_latn": [
+          "kharab maal",
+          "fata hua",
+          "damage"
+        ],
+        "bn_latn": [
+          "nosto boi",
+          "chhera"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "damaged",
+          "soiled",
+          "torn",
+          "defective"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.actuals"
+        ],
+        "formula": "damaged_qty * net_rate * (1 - salvage_pct)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.consignment_commission",
+      "name": "Consignment commission to bookshop/stockist",
+      "kind": "charge",
+      "description": "When a publisher keeps stock with a bookshop on consignment (title remains with publisher), the bookshop sells to consumers in the publisher name? No - in practice the shop buys at settlement. Where a true commission agent model is used (book fair stalls, exhibition agents), agent earns 20-30% commission on sales.",
+      "aliases": {
+        "en": [
+          "consignment commission",
+          "agency commission",
+          "agent commission",
+          "stall commission"
+        ],
+        "hi_latn": [
+          "dalali",
+          "kamishan",
+          "adat"
+        ],
+        "bn_latn": [
+          "kamishon"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "consignment commission",
+          "agency commission",
+          "commission on sales"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "net_sales_value * comm_pct/100",
+        "typical_range": {
+          "pct": [
+            15,
+            30
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9961",
+        "itc": "available",
+        "notes": "Commission agent service 18% (SAC 9961/9962 verify). Income-tax TDS it_1961: 194H 2% above Rs 20,000; it_2025: 393(1) Table - commission or brokerage (verify sl. no.). Agent is a deemed supplier of goods only if invoicing in own name.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.consignment_agent",
+          "role.commission_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.school_commission",
+      "name": "School / teacher commission on book-set sales",
+      "kind": "charge",
+      "description": "Common (and frowned upon) practice: vendor pays the school or trust 10-30% of book-set sales for exclusive tie-up. Shows up as \"development fee\", \"donation\" or a credit note to the school, rarely on the parent bill.",
+      "aliases": {
+        "en": [
+          "school commission",
+          "development fee",
+          "school share",
+          "tie-up commission",
+          "donation"
+        ],
+        "hi_latn": [
+          "school ka hissa",
+          "kamishan",
+          "cut"
+        ],
+        "mr_latn": [
+          "shala kamishan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "school commission",
+          "development fee",
+          "school share"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "school_set_sales * pct/100",
+        "typical_range": {
+          "pct": [
+            10,
+            30
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9961",
+        "notes": "If the school/trust receives commission it is a taxable supply by the school (not an education service), 18% (verify); TDS 194H it_1961 / 393 it_2025 (verify sl. no.). CBSE affiliation bye-laws and several state fee-regulation orders bar forcing parents to buy from a particular vendor (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.distributor"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Never on the parent invoice; appears in the vendor's purchase/expense ledger or as credit notes to the school."
+      ]
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.author_royalty",
+      "name": "Author royalty (publisher side)",
+      "kind": "charge",
+      "description": "Publisher pays authors 7.5-15% of MRP (or net receipts) on copies sold, half-yearly/annual royalty statements. Supply of copyright of original literary work by author to publisher is under reverse charge unless the author registers and opts for forward charge.",
+      "aliases": {
+        "en": [
+          "royalty",
+          "author royalty",
+          "royalty statement"
+        ],
+        "hi": [
+          "रॉयल्टी",
+          "मानदेय"
+        ],
+        "hi_latn": [
+          "royalty",
+          "mandey"
+        ],
+        "bn_latn": [
+          "royalty",
+          "sammanik"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "royalty",
+          "royalty statement",
+          "copies sold"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_unit"
+        ],
+        "formula": "copies_sold * mrp * royalty_pct/100",
+        "typical_range": {
+          "pct_of_mrp": [
+            7.5,
+            15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "hsn_sac": "9973",
+        "itc": "available",
+        "notes": "RCM entry for author/composer copyright services (notification 13/2017-CT(R) as amended); rate on copyright licensing post GST 2.0 verify (was 12%). Publisher issues self-invoice. TDS it_1961: 194J 10% royalty (threshold Rs 50,000 from FY 2025-26, verify); it_2025: 393(1) Table - fees for professional services / royalty (verify sl. no.).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Direct expenses - royalty",
+        "side": "dr"
+      },
+      "edge_cases": [
+        "Advance against royalty paid on signing is adjusted against future statements; GST/RCM on advance for services is due on payment."
+      ]
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.printing_job_work",
+      "name": "Book printing job work (publisher's paper)",
+      "kind": "charge",
+      "description": "Printer prints and binds books using paper owned by the publisher (job work). Billed per forme / per 1000 impressions / per copy, plus binding per copy.",
+      "aliases": {
+        "en": [
+          "printing charges",
+          "job work printing",
+          "per forme",
+          "impression charges",
+          "press charges"
+        ],
+        "hi_latn": [
+          "chhapai",
+          "chapai",
+          "chhapaai majduri"
+        ],
+        "ta_latn": [
+          "achchu kooli"
+        ],
+        "mr_latn": [
+          "chhapai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "printing",
+          "per forme",
+          "impressions",
+          "job work",
+          "chhapai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece",
+          "calc.slab"
+        ],
+        "formula": "formes * impressions/1000 * rate_per_1000 + copies * binding_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "998912",
+        "itc": "available",
+        "notes": "Job work printing of books (4901) on publisher-owned paper: 5% (verify after GST 2.0); printing on own paper of books is a supply of goods (books, nil); other printing services 18%. TDS 194C (it_1961) / 393(1) contractor (it_2025) 1%/2%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.job_worker",
+          "role.manufacturer"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Printing job work income",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Printer supplying own paper and printing the content of a publisher = supply of printed books (goods, 4901, nil) per CBIC circular on printing (verify)."
+      ]
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.binding_charge",
+      "name": "Binding / spiral / lamination charge (stationery counter)",
+      "kind": "charge",
+      "description": "Stationery and xerox shops charge for spiral binding (Rs 20-60), hard binding (Rs 80-250 thesis binding), lamination (Rs 10-40 per sheet), book covering.",
+      "aliases": {
+        "en": [
+          "binding",
+          "spiral binding",
+          "hard binding",
+          "lamination",
+          "thesis binding"
+        ],
+        "hi_latn": [
+          "binding",
+          "spiral",
+          "lamination",
+          "jild"
+        ],
+        "bn_latn": [
+          "bandhai"
+        ],
+        "ta_latn": [
+          "binding"
+        ],
+        "mr_latn": [
+          "bandhani"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "binding",
+          "spiral",
+          "lamination",
+          "laminate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_unit"
+        ],
+        "formula": "qty * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9989",
+        "notes": "Service; 18% if registered (most xerox shops are under threshold).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider",
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.photocopy_print_charge",
+      "name": "Xerox / print-out charge per page",
+      "kind": "charge",
+      "description": "Per-page charge for photocopy (Rs 1-2 B/W, Rs 5-15 colour) and computer print-outs; common in school/college-gate stationery shops.",
+      "aliases": {
+        "en": [
+          "xerox",
+          "photocopy",
+          "print out",
+          "printout",
+          "copy charges"
+        ],
+        "hi_latn": [
+          "xerox",
+          "photocopy",
+          "print"
+        ],
+        "ta_latn": [
+          "xerox"
+        ],
+        "bn_latn": [
+          "xerox",
+          "photocopy"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "xerox",
+          "photocopy",
+          "print out",
+          "per page"
+        ],
+        "negative_keywords": [
+          "xerox machine",
+          "photocopier sale"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "pages * rate_per_page",
+        "typical_range": {
+          "INR_per_page_bw": [
+            1,
+            3
+          ],
+          "INR_per_page_colour": [
+            5,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9989",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.book_covering_charge",
+      "name": "Book covering / name slip labour (school season)",
+      "kind": "charge",
+      "description": "June-season service: covering notebooks/textbooks with brown paper or plastic, sticking name slips. Rs 3-10 per book plus material.",
+      "aliases": {
+        "en": [
+          "covering",
+          "book cover charges",
+          "name slip",
+          "labelling"
+        ],
+        "hi_latn": [
+          "cover chadhana",
+          "kavar",
+          "gatta chadhana",
+          "naam parchi"
+        ],
+        "mr_latn": [
+          "kavhar",
+          "cover ghalne"
+        ],
+        "bn_latn": [
+          "malat",
+          "cover"
+        ],
+        "ta_latn": [
+          "attai podudhal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "covering",
+          "cover",
+          "name slip",
+          "brown cover",
+          "labels"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "books * rate_per_book",
+        "typical_range": {
+          "INR_per_book": [
+            3,
+            10
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Usually unregistered shops; if registered it is a service (18%, verify) unless naturally bundled with the cover material sale.",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.school_kit_bundle_price",
+      "name": "School kit / book-set single price",
+      "kind": "base_value",
+      "description": "Class-wise set (textbooks + notebooks + stationery + bag) sold for one price. If one price is charged, it is a mixed supply (sec 8(b)) taxed at the highest rate of any item in the kit; nil-rated books inside get taxed too. Itemising each component at its own price keeps each at its own rate.",
+      "aliases": {
+        "en": [
+          "school set",
+          "book set",
+          "class set",
+          "kit",
+          "combo",
+          "school kit"
+        ],
+        "hi_latn": [
+          "set",
+          "class ka set",
+          "copy kitab set",
+          "kit"
+        ],
+        "mr_latn": [
+          "sanch",
+          "set"
+        ],
+        "bn_latn": [
+          "set",
+          "boi set"
+        ],
+        "ta_latn": [
+          "set",
+          "puthaga set"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "school set",
+          "class set",
+          "kit",
+          "combo",
+          "set price",
+          "std",
+          "class"
+        ],
+        "regex": [
+          "(?i)(class|std\\.?|grade)\\s*[-:]?\\s*([1-9]|1[0-2]|lkg|ukg|nursery)\\s*(book\\s*)?set"
+        ],
+        "co_occurs_with": [
+          "fld.stationery_books_toys_gifts.kit_id",
+          "fld.stationery_books_toys_gifts.class_standard"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "single_price_incl_tax / (1 + max_component_rate/100)  (if single price)  |  sum(component_price) (if itemised)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Mixed supply = highest rate (sec 8(b) CGST Act). Not a composite supply: books, bag and pens are not naturally bundled. Show component lines with HSN and price to avoid taxing books.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer",
+          "role.institutional_supplier"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Kit containing only nil-rated items (textbooks + notebooks + pencils post GST 2.0) stays nil even at a single price.",
+        "Retailer prints component list but no component prices: treat as single-price mixed supply."
+      ]
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.kit_packing_charge",
+      "name": "Kit packing / set preparation charge",
+      "kind": "charge",
+      "description": "Per-set charge for sorting, packing and labelling class sets for schools (Rs 20-100 per set), or built into the set price.",
+      "aliases": {
+        "en": [
+          "packing charges",
+          "set packing",
+          "kit preparation"
+        ],
+        "hi_latn": [
+          "packing",
+          "set banai"
+        ],
+        "mr_latn": [
+          "packing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "set packing",
+          "packing charges",
+          "kit packing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "sets * rate_per_set",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Ancillary to the supply -> follows the principal; for a mixed-rate invoice apportion or tax at highest rate (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.dozen_scheme_free",
+      "name": "Dozen scheme / free piece (13 for 12, 11 for 10)",
+      "kind": "discount",
+      "description": "Notebook and pencil brands give \"1 free per dozen\" or \"11 for 10\" to retailers; shown as free qty line at zero value or as rate reduced.",
+      "aliases": {
+        "en": [
+          "free",
+          "scheme",
+          "12+1",
+          "10+1",
+          "bonus qty",
+          "free goods"
+        ],
+        "hi_latn": [
+          "free",
+          "muft",
+          "scheme",
+          "ek free",
+          "dozen par ek"
+        ],
+        "gu_latn": [
+          "free",
+          "scheme"
+        ],
+        "ta_latn": [
+          "ilavasam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "free",
+          "12+1",
+          "10+1",
+          "scheme",
+          "bonus"
+        ],
+        "regex": [
+          "(?i)\\b\\d{1,3}\\s*\\+\\s*\\d{1,2}\\b\\s*(free|scheme)?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.formula"
+        ],
+        "formula": "free_qty * 0  (effective rate = value / (paid_qty + free_qty))",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Free qty under a pre-agreed scheme is a price reduction (no separate GST); ITC on free goods given away outside a sale is blocked 17(5)(h).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.retailer_margin_off_mrp",
+      "name": "Retailer / stockist margin built off MRP",
+      "kind": "discount",
+      "description": "Branded stationery (notebooks, pens, art material) is billed to retailers at MRP less margin: stockist 6-10%, retailer 20-35% (pens 25-35%, notebooks 15-25%). Distributor price lists show \"PTR\" (price to retailer) ex-GST.",
+      "aliases": {
+        "en": [
+          "margin",
+          "PTR",
+          "price to retailer",
+          "dealer price",
+          "DP",
+          "net rate",
+          "landing"
+        ],
+        "hi_latn": [
+          "margin",
+          "dealer rate",
+          "net rate",
+          "landing"
+        ],
+        "gu_latn": [
+          "margin",
+          "net bhav"
+        ],
+        "mr_latn": [
+          "margin"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ptr",
+          "dealer price",
+          "d.p.",
+          "margin",
+          "net rate",
+          "landing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp",
+          "calc.percent_of_base"
+        ],
+        "formula": "ptr_ex_gst = mrp / (1 + gst_rate/100) * (1 - margin_pct/100)",
+        "typical_range": {
+          "pct_retailer": [
+            15,
+            35
+          ],
+          "pct_stockist": [
+            6,
+            10
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.super_stockist",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.mrp_inclusive_back_calculation",
+      "name": "Tax back-calculation from MRP (counter sale)",
+      "kind": "adjustment",
+      "description": "Retail counters sell taxable stationery/toys at MRP inclusive of GST; POS back-calculates taxable value = price / (1 + rate) per line, then rounds tax to paise.",
+      "aliases": {
+        "en": [
+          "incl. GST",
+          "inclusive of all taxes",
+          "MRP incl",
+          "tax included"
+        ],
+        "hi_latn": [
+          "GST sahit",
+          "sab tax milake"
+        ],
+        "ta_latn": [
+          "vari udpada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "inclusive of all taxes",
+          "incl gst",
+          "incl. of taxes",
+          "mrp incl"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "taxable = selling_price / (1 + rate/100); tax = selling_price - taxable",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Different rates on one bill (nil books, 5% toys, 18% pens) each back-calculated separately.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.old_book_buyback_credit",
+      "name": "Old textbook buyback / exchange credit",
+      "kind": "adjustment",
+      "description": "Second-hand textbook markets (Daryaganj, College Street, Moore Market, Koti, Ashok Rajpath) buy last year's books at 25-40% of MRP and sell at 50-60% of MRP; the buyback is adjusted against the new purchase.",
+      "aliases": {
+        "en": [
+          "old books",
+          "exchange",
+          "buyback",
+          "second hand credit"
+        ],
+        "hi_latn": [
+          "purani kitab",
+          "raddi",
+          "badli",
+          "exchange"
+        ],
+        "bn_latn": [
+          "puron boi",
+          "second hand"
+        ],
+        "ta_latn": [
+          "pazhaya puthagam"
+        ],
+        "mr_latn": [
+          "juni pustake"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "old books",
+          "exchange",
+          "buyback",
+          "second hand",
+          "used books"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.manual"
+        ],
+        "formula": "old_mrp_total * buyback_pct/100",
+        "typical_range": {
+          "pct_of_mrp_buy": [
+            25,
+            40
+          ],
+          "pct_of_mrp_sell": [
+            40,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Used books remain 4901 nil-rated; no margin-scheme question arises. Exchange is barter: value of new books unaffected (nil anyway).",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.library_membership_fee",
+      "name": "Lending library membership / reading fee",
+      "kind": "charge",
+      "description": "Circulating libraries and book-rental apps charge monthly/annual membership or per-book rental.",
+      "aliases": {
+        "en": [
+          "membership",
+          "rental",
+          "reading fee",
+          "library fee",
+          "subscription"
+        ],
+        "hi_latn": [
+          "sadasyata shulk",
+          "kiraya"
+        ],
+        "bn_latn": [
+          "granthagar chanda"
+        ],
+        "ml_latn": [
+          "vayanashala varisankhya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "membership",
+          "rental fee",
+          "library fee",
+          "reading charges"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "months * monthly_fee",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9973",
+        "notes": "Renting/leasing of books is a service; rate after GST 2.0 verify (leasing of goods follows the goods rate in some entries; books nil -> possibly nil/exempt). Public libraries by govt/local authority are outside scope.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.library_refundable_deposit",
+      "name": "Library / rental refundable deposit",
+      "kind": "deposit",
+      "description": "Security deposit taken against books lent (Rs 200-2000) refunded on closure.",
+      "aliases": {
+        "en": [
+          "deposit",
+          "security deposit",
+          "refundable"
+        ],
+        "hi_latn": [
+          "jama",
+          "zamanat",
+          "deposit"
+        ],
+        "bn_latn": [
+          "jama"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "deposit",
+          "refundable"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "fixed amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Not consideration until forfeited/adjusted; forfeiture against lost book = compensation (verify treatment).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.late_return_fine",
+      "name": "Late return / lost book fine",
+      "kind": "charge",
+      "description": "Per-day late fee or replacement value of lost/damaged book charged by rental library or school book bank.",
+      "aliases": {
+        "en": [
+          "late fee",
+          "fine",
+          "lost book",
+          "overdue"
+        ],
+        "hi_latn": [
+          "jurmana",
+          "late fine",
+          "dand"
+        ],
+        "bn_latn": [
+          "jorimana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "late fee",
+          "fine",
+          "overdue",
+          "lost book"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.actuals"
+        ],
+        "formula": "days_late * fine_per_day | replacement_mrp",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Ancillary to the rental service; treat as part of it.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.bis_testing_charge",
+      "name": "Toy testing / BIS lab charges recovered",
+      "kind": "charge",
+      "description": "Importers and small toy makers pay NABL/BIS-recognised labs for testing to IS 9873/IS 15644; some distributors recover a per-SKU testing charge from brand partners.",
+      "aliases": {
+        "en": [
+          "testing charges",
+          "lab testing",
+          "BIS testing",
+          "sample testing"
+        ],
+        "hi_latn": [
+          "jaanch shulk",
+          "testing"
+        ],
+        "ta_latn": [
+          "testing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "testing charges",
+          "bis",
+          "lab test",
+          "is 9873"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.actuals"
+        ],
+        "formula": "skus * test_fee | actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998346",
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer",
+          "role.manufacturer",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.battery_cells_line",
+      "name": "Batteries sold with toys / remotes",
+      "kind": "charge",
+      "description": "Battery-operated toys sold \"batteries not included\"; cells billed as a separate line at their own rate.",
+      "aliases": {
+        "en": [
+          "battery",
+          "cells",
+          "AA",
+          "AAA",
+          "batteries"
+        ],
+        "hi_latn": [
+          "cell",
+          "battery"
+        ],
+        "ta_latn": [
+          "battery",
+          "cell"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "battery",
+          "cells",
+          "aa",
+          "aaa",
+          "lr44"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "qty * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "8506",
+        "notes": "Primary cells 8506 18% (verify); if packed inside the toy box at one price -> part of toy (composite, principal = toy).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.toy_assembly_demo",
+      "name": "Ride-on / large toy assembly and delivery",
+      "kind": "charge",
+      "description": "Assembly of cycles, ride-on cars, play-houses, swings at home; Rs 150-800.",
+      "aliases": {
+        "en": [
+          "assembly",
+          "fitting",
+          "installation",
+          "demo"
+        ],
+        "hi_latn": [
+          "fitting",
+          "jodna",
+          "assembly"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "assembly",
+          "fitting charges",
+          "installation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_piece"
+        ],
+        "formula": "flat per item",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Composite with toy when supplied together (principal = toy 5%, verify); separate contract -> 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.engraving_personalisation",
+      "name": "Engraving / name printing / personalisation",
+      "kind": "charge",
+      "description": "Name engraving on pens, mementos, trophies, photo frames; name printing on diaries, mugs, T-shirts; charged per letter (Rs 1-5), per line, or per piece (Rs 30-300).",
+      "aliases": {
+        "en": [
+          "engraving",
+          "name printing",
+          "personalisation",
+          "customisation",
+          "laser marking"
+        ],
+        "hi_latn": [
+          "naam likhwai",
+          "khudai",
+          "engraving"
+        ],
+        "gu_latn": [
+          "naam lakhavu"
+        ],
+        "ta_latn": [
+          "peyar podudhal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "engraving",
+          "name printing",
+          "personalised",
+          "customised",
+          "per letter"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "formula": "letters * rate_per_letter | pieces * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If done on the item being sold, naturally bundled -> principal item rate; standalone on customer's item -> 18% service.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.logo_branding_charge",
+      "name": "Corporate logo printing / branding on gifts",
+      "kind": "charge",
+      "description": "Screen/pad/UV/laser logo printing on corporate gifts (pens, diaries, mugs, bags); setup/screen charge per colour plus per-piece printing.",
+      "aliases": {
+        "en": [
+          "branding",
+          "logo printing",
+          "screen charges",
+          "pad printing",
+          "setup charges"
+        ],
+        "hi_latn": [
+          "branding",
+          "logo chhapai"
+        ],
+        "ta_latn": [
+          "branding"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "branding",
+          "logo printing",
+          "screen charge",
+          "pad print",
+          "uv print",
+          "laser"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.flat"
+        ],
+        "formula": "setup_per_colour * colours + pieces * print_rate",
+        "typical_range": {
+          "INR_setup_per_colour": [
+            500,
+            2000
+          ],
+          "INR_per_piece": [
+            5,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Printing on supplier's own goods = part of supply of goods (principal rate); printing on client-supplied goods = service 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.wholesaler",
+          "role.service_provider"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.hamper_assembly_charge",
+      "name": "Gift hamper basket and assembly",
+      "kind": "charge",
+      "description": "Basket/box, shrink-wrap, ribbon, card and assembly labour for festival/corporate hampers (Rs 80-500 per hamper).",
+      "aliases": {
+        "en": [
+          "hamper packing",
+          "basket",
+          "assembly",
+          "hamper charges"
+        ],
+        "hi_latn": [
+          "tokri",
+          "hamper packing",
+          "sajawat"
+        ],
+        "bn_latn": [
+          "tattwa sajano"
+        ],
+        "ml_latn": [
+          "onakkit packing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hamper",
+          "basket",
+          "hamper packing",
+          "assembly"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "hampers * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Hamper at one price = mixed supply at highest rate of contents (sec 8(b)); separately priced basket = own HSN.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "Bengali \"tattwa\" (wedding gift trays) decoration is a similar charge."
+      ]
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.specimen_copies_free",
+      "name": "Specimen / inspection copies to teachers",
+      "kind": "informational",
+      "description": "Publishers send free specimen copies to teachers/schools to get titles prescribed; recorded on delivery challan at zero value.",
+      "aliases": {
+        "en": [
+          "specimen",
+          "inspection copy",
+          "free copy",
+          "gratis"
+        ],
+        "hi_latn": [
+          "namuna",
+          "specimen",
+          "muft prati"
+        ],
+        "bn_latn": [
+          "namuna kopi"
+        ],
+        "mr_latn": [
+          "namuna prat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "specimen",
+          "inspection copy",
+          "gratis",
+          "not for sale"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "qty * 0",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "nil",
+        "notes": "Books nil-rated so no GST; specimen of taxable items (workbooks with stationery kits) -> ITC reversal 17(5)(h). Copies stamped \"Specimen - not for sale\".",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.display_shelf_rental",
+      "name": "Display / shelf space / promotion fee charged by stores",
+      "kind": "charge",
+      "description": "Chains and modern-trade stores charge publishers and brands for end-cap display, window, catalogue listing, \"listing fee\".",
+      "aliases": {
+        "en": [
+          "display charges",
+          "listing fee",
+          "visibility",
+          "shelf rental",
+          "promotion fee",
+          "end cap"
+        ],
+        "hi_latn": [
+          "display",
+          "visibility kharcha"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "display",
+          "listing fee",
+          "visibility",
+          "promotion"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "agreed lumpsum per period",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9983",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.book_post_postage",
+      "name": "Book post / registered book packet postage",
+      "kind": "reimbursement",
+      "description": "India Post \"Book Post\"/\"Registered Book Packet\" or courier recovered from customer on mail orders, library supplies, VPP (value payable post).",
+      "aliases": {
+        "en": [
+          "postage",
+          "book post",
+          "VPP",
+          "regd. book packet",
+          "courier charges"
+        ],
+        "hi_latn": [
+          "dak kharch",
+          "daak kharcha",
+          "VPP"
+        ],
+        "bn_latn": [
+          "dak kharach"
+        ],
+        "mr_latn": [
+          "tapal kharch"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "postage",
+          "book post",
+          "v.p.p",
+          "regd",
+          "courier"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.flat"
+        ],
+        "formula": "actual postage",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Delivery charged by the seller is part of the value of supply (sec 15); for nil-rated books it stays exempt (follows principal). Pure-agent treatment only if rule 33 conditions met.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "VPP/COD: postal money order commission deducted by post office from remittance."
+      ]
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.bundle_packing_gaddi",
+      "name": "Bundle / gaddi packing and transport to bus/rail",
+      "kind": "charge",
+      "description": "Wholesalers in Nai Sarak, Aminabad, Ashok Rajpath pack books in gunny/plastic bundles (\"gaddi\", \"bori\") and send by bus parcel/transport; charge per bundle plus cartage to transport office.",
+      "aliases": {
+        "en": [
+          "bundle charges",
+          "packing",
+          "cartage",
+          "parcel"
+        ],
+        "hi_latn": [
+          "gaddi",
+          "bori",
+          "palledari",
+          "rickshaw bhada",
+          "parcel kharcha"
+        ],
+        "bn_latn": [
+          "bostha",
+          "mute bhara"
+        ],
+        "ta_latn": [
+          "moottai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bundle",
+          "gaddi",
+          "bori",
+          "cartage",
+          "parcel",
+          "packing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "bundles * rate_per_bundle + cartage",
+        "typical_range": {
+          "INR_per_bundle": [
+            30,
+            150
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.wholesaler",
+          "role.distributor"
+        ],
+        "scales": [
+          "scale.micro",
+          "scale.small",
+          "scale.medium"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.book_agent_commission",
+      "name": "Publisher field-rep / school agent commission",
+      "kind": "charge",
+      "description": "Freelance agents who get titles adopted in schools earn 5-15% of sales of those titles.",
+      "aliases": {
+        "en": [
+          "agent commission",
+          "rep commission",
+          "adoption commission"
+        ],
+        "hi_latn": [
+          "agent kamishan",
+          "dalali"
+        ],
+        "mr_latn": [
+          "dalali"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "agent commission",
+          "adoption",
+          "rep commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "adopted_title_sales * pct/100",
+        "typical_range": {
+          "pct": [
+            5,
+            15
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9961",
+        "itc": "available",
+        "notes": "TDS it_1961 194H 2% (threshold Rs 20,000); it_2025 393(1) Table commission (verify sl. no.). Agent unregistered below Rs 20 L -> no GST.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.commission_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.advance_booking_textbooks",
+      "name": "Advance booking for textbooks / sets",
+      "kind": "advance",
+      "description": "Parents pay advance in March-April to book class sets before stock arrives; adjusted at delivery.",
+      "aliases": {
+        "en": [
+          "advance",
+          "booking amount",
+          "token"
+        ],
+        "hi_latn": [
+          "advance",
+          "bayana",
+          "peshgi",
+          "booking"
+        ],
+        "mr_latn": [
+          "agau"
+        ],
+        "gu_latn": [
+          "advance",
+          "bana"
+        ],
+        "bn_latn": [
+          "agrim"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "booking",
+          "token amount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "amount received",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "GST on advances for goods not payable (notification 66/2017-CT); receipt voucher still issued by registered dealer.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.gift_voucher_redemption",
+      "name": "Gift voucher / gift card redemption",
+      "kind": "payment",
+      "description": "Gift shops and book chains sell gift vouchers; redemption is a mode of payment. Since voucher amendments (2024), GST arises on the underlying supply at redemption, not on voucher issue.",
+      "aliases": {
+        "en": [
+          "gift voucher",
+          "gift card",
+          "GV",
+          "voucher redeemed"
+        ],
+        "hi_latn": [
+          "gift voucher",
+          "coupon"
+        ],
+        "bn_latn": [
+          "gift voucher"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gift voucher",
+          "gift card",
+          "gv redeemed"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "voucher face value applied",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Voucher is neither goods nor services after the 2024 amendment (verify); taxable value of the item is not reduced by voucher payment.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.corporate_gift_bulk_discount",
+      "name": "Corporate bulk-order slab discount",
+      "kind": "discount",
+      "description": "Slab discount for corporate gift orders: 100+ pcs 5%, 500+ 10%, 1000+ 15%.",
+      "aliases": {
+        "en": [
+          "bulk discount",
+          "volume discount",
+          "slab discount",
+          "corporate rate"
+        ],
+        "hi_latn": [
+          "thok chhoot",
+          "bulk discount"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bulk discount",
+          "volume",
+          "slab",
+          "corporate rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.percent_of_subtotal"
+        ],
+        "formula": "subtotal * slab_pct(qty)/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.wholesaler",
+          "role.institutional_supplier"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.occasion_gift_card_message",
+      "name": "Greeting card / message card with gift",
+      "kind": "charge",
+      "description": "Cards, tags and envelopes added with gifts; billed separately at card rate or free.",
+      "aliases": {
+        "en": [
+          "greeting card",
+          "message card",
+          "gift tag",
+          "card"
+        ],
+        "hi_latn": [
+          "card",
+          "shubhkamna card"
+        ],
+        "bn_latn": [
+          "card"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "greeting card",
+          "message card",
+          "gift tag"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "qty * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "4909",
+        "notes": "Printed greeting cards 4909: old 12% slab abolished; new rate 5% assumed (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.chopda_pujan_binding",
+      "name": "Bahi-khata / chopda made-to-order binding and name printing",
+      "kind": "charge",
+      "description": "Before Diwali (Dhanteras-Labh Pancham) traders in GJ/MH/RJ buy red cloth-bound chopda/bahi; stationers print firm name in gold foil and number pages, Rs 20-100 per book extra.",
+      "aliases": {
+        "en": [
+          "chopda printing",
+          "bahi binding",
+          "name in gold",
+          "foil printing"
+        ],
+        "gu": [
+          "ચોપડા"
+        ],
+        "gu_latn": [
+          "chopda",
+          "chopda pujan",
+          "naam chhapai"
+        ],
+        "hi_latn": [
+          "bahi",
+          "bahi khata",
+          "lal bahi"
+        ],
+        "mwr_latn": [
+          "bahi",
+          "khata bahi"
+        ],
+        "mr_latn": [
+          "vahi",
+          "chopdi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "chopda",
+          "bahi",
+          "khata",
+          "foil",
+          "name printing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "books * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Account books/registers 4820 rate (18%, verify - not part of the nil-rated exercise-book entry).",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "states": [
+          "state.GJ",
+          "state.MH",
+          "state.RJ",
+          "state.MP"
+        ]
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.pre_gst2_mrp_restickering",
+      "name": "MRP revision sticker / price protection credit (GST 2.0)",
+      "kind": "adjustment",
+      "description": "After the 22 Sep 2025 rate cuts (notebooks/pencils to nil, toys to 5% - verify), brands gave retailers price-protection credit notes and allowed revised-MRP stickers on old stock.",
+      "aliases": {
+        "en": [
+          "price protection",
+          "revised MRP",
+          "MRP sticker",
+          "rate cut credit"
+        ],
+        "hi_latn": [
+          "naya MRP",
+          "rate kam",
+          "sticker"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "revised mrp",
+          "price protection",
+          "new mrp",
+          "sticker"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.actuals"
+        ],
+        "formula": "stock_qty * (old_ptr - new_ptr)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Legal Metrology allowed old packages with revised-MRP stickers for a limited window (till 31 Dec 2025, verify). Post-supply discount credit note valid under sec 15(3)(b)/34 only if agreement existed and ITC reversed by recipient.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.brand_owner",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.customs_duty_imported_toys",
+      "name": "Customs duty on imported toys (landed cost)",
+      "kind": "tax",
+      "description": "Importers add BCD + SWS + IGST on toys/games; landed cost drives distributor price. BCD on toys (9503) raised to 70% (Budget 2023, verify current), SWS 10% of BCD, IGST at toy rate.",
+      "aliases": {
+        "en": [
+          "customs duty",
+          "BCD",
+          "SWS",
+          "landed cost",
+          "IGST on import"
+        ],
+        "hi_latn": [
+          "custom duty",
+          "seema shulk"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bcd",
+          "customs",
+          "sws",
+          "bill of entry"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "assessable_value * bcd_pct + bcd * 10% + (av + bcd + sws) * igst_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "notes": "Not on the sales invoice; shows on bill of entry. Mandatory sample testing of toy consignments before clearance (DGFT, verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.textbook_board_dealer_commission",
+      "name": "State textbook board dealer commission",
+      "kind": "discount",
+      "description": "State textbook bureaus (Balbharati MH, TN Textbook & Educational Services Corpn, Karnataka Textbook Society, UP/MP boards) sell to authorised dealers at a fixed discount (typically 10-20%, verify) and dealers sell at printed price.",
+      "aliases": {
+        "en": [
+          "dealer commission",
+          "board discount",
+          "textbook commission"
+        ],
+        "mr_latn": [
+          "vikreta kamishan",
+          "Balbharati sut"
+        ],
+        "ta_latn": [
+          "virpanaiyalar thallupadi"
+        ],
+        "hi_latn": [
+          "board kamishan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "balbharati",
+          "textbook corporation",
+          "board",
+          "dealer commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line"
+        ],
+        "formula": "printed_price * dealer_pct/100",
+        "typical_range": {
+          "pct": [
+            10,
+            20
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Nil-rated goods; govt bureau may be outside GST registration need for exempt supplies.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.dealer",
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.stationery_books_toys_gifts.raddi_scrap_paper_sale",
+      "name": "Unsold/pulped book and paper waste sale (raddi)",
+      "kind": "base_value",
+      "description": "Publishers and shops sell pulped/unsaleable books and paper trimmings as waste paper by kg.",
+      "aliases": {
+        "en": [
+          "waste paper",
+          "pulping",
+          "raddi",
+          "paper scrap"
+        ],
+        "hi": [
+          "रद्दी"
+        ],
+        "hi_latn": [
+          "raddi",
+          "kabadi"
+        ],
+        "bn_latn": [
+          "bajje kagoj"
+        ],
+        "ta_latn": [
+          "pazhaya kagitham"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "raddi",
+          "waste paper",
+          "pulping",
+          "scrap"
+        ],
+        "negative_keywords": [
+          "raddi wala app"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg * rate_per_kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "4707",
+        "notes": "Waste paper 4707: 5% (verify; was 5% pre-GST 2.0 too) for B2B; GST TDS 2% on B2B metal scrap does not apply to paper. Income-tax TCS on scrap 1% (206C(1) it_1961 / 394 it_2025) applies to \"scrap\" from manufacture (verify applicability to waste paper).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.mrp",
+    "chg.base_price",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.quantity_discount",
+    "chg.scheme_discount",
+    "chg.special_discount",
+    "chg.festive_offer_discount",
+    "chg.coupon_discount",
+    "chg.loyalty_redemption",
+    "chg.free_goods",
+    "chg.rate_difference",
+    "chg.turnover_discount",
+    "chg.freight_outward",
+    "chg.freight_inward",
+    "chg.packing_forwarding",
+    "chg.delivery_charge",
+    "chg.hamali_labour",
+    "chg.gift_wrapping",
+    "chg.carry_bag",
+    "chg.installation",
+    "chg.card_surcharge",
+    "chg.cod_fee",
+    "chg.platform_fee",
+    "chg.sample_free",
+    "chg.damage_deduction",
+    "chg.shortage_deduction",
+    "chg.late_payment_interest",
+    "chg.advance_adjusted",
+    "chg.previous_balance",
+    "chg.credit_note_adjusted",
+    "chg.brokerage_commission",
+    "chg.testing_inspection",
+    "chg.certification_fee",
+    "chg.round_off",
+    "chg.tax_inclusive_adjustment",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.gst_tcs",
+    "chg.gst_tds",
+    "chg.tds_income_tax",
+    "chg.tcs_income_tax"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Line gross",
+      "formula": "qty * mrp_printed  |  qty * foreign_price * conversion_rate  |  qty * list_rate",
+      "output": "line_gross"
+    },
+    {
+      "step": 2,
+      "name": "Line discount",
+      "formula": "line_gross * discount_pct/100 (trade / counter / library / board dealer)",
+      "output": "line_discount"
+    },
+    {
+      "step": 3,
+      "name": "Line value",
+      "formula": "line_value = line_gross - line_discount; free-scheme lines at 0",
+      "output": "line_value"
+    },
+    {
+      "step": 4,
+      "name": "Rate bucket",
+      "formula": "rate = rate_by_hsn(item_category, hsn) in {0, 3, 5, 18}",
+      "output": "rate_bucket"
+    },
+    {
+      "step": 5,
+      "name": "Kit test",
+      "formula": "if kit sold at single price: kit_rate = max(rate of components); else each component keeps own rate",
+      "output": "kit_rate"
+    },
+    {
+      "step": 6,
+      "name": "Taxable value (B2B ex-tax)",
+      "formula": "taxable_line = line_value (ex-GST rate)",
+      "output": "taxable_line"
+    },
+    {
+      "step": 7,
+      "name": "Taxable value (B2C MRP-inclusive)",
+      "formula": "taxable_line = selling_price_incl / (1 + rate/100); tax_line = selling_price_incl - taxable_line",
+      "output": "taxable_line"
+    },
+    {
+      "step": 8,
+      "name": "Invoice-level charges",
+      "formula": "freight/packing/branding: follows principal - apportion by value across buckets, or (conservative software practice) tax at highest rate present (verify)",
+      "output": "charges_by_bucket"
+    },
+    {
+      "step": 9,
+      "name": "GST by bucket",
+      "formula": "intra: cgst = sgst = taxable_bucket * rate/2/100; inter: igst = taxable_bucket * rate/100; nil bucket 0",
+      "output": "gst_by_bucket"
+    },
+    {
+      "step": 10,
+      "name": "Invoice total",
+      "formula": "sum(exempt values) + sum(taxable) + sum(gst)",
+      "output": "gross_total"
+    },
+    {
+      "step": 11,
+      "name": "Round off",
+      "formula": "round(gross_total) - gross_total (|x| <= 0.99)",
+      "output": "round_off"
+    },
+    {
+      "step": 12,
+      "name": "Adjustments",
+      "formula": "less advance / old-book buyback / gift voucher / returns credit; plus previous balance",
+      "output": "net_payable"
+    },
+    {
+      "step": 13,
+      "name": "Withholding",
+      "formula": "TCS 0.5% by marketplace on net taxable (sec 52); GST TDS 2% govt (sec 51) on taxable > 2.5 L contract; IT 194Q 0.1% by buyer",
+      "output": "withholding"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "only nil/exempt goods (books, notebooks post GST 2.0) by a registered person; also every bill of a composition dealer",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "taxable goods/services (pens, toys, diaries, gifts) by a regular registered person",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.invoice_cum_bill_of_supply",
+      "when": "registered person selling both taxable and exempt goods to an unregistered buyer (rule 46A)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "nano/unregistered shops and school-season counters; also pre-bill estimates of class sets",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "unregistered retail cash sales",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.pos_receipt",
+      "when": "chains (POS with ISBN/EAN scanning)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "sale-or-return / approval / consignment dispatch, specimen copies, school delivery before billing (rule 55)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.approval_memo",
+      "when": "goods sent on approval to schools/corporates",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "SOR periodic settlement statement listing sold/returned copies",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "returns of unsold copies/stock; post-sale discounts; price protection",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.purchase_order",
+      "when": "school, library, corporate and govt orders",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.gem_contract",
+      "when": "govt purchase via GeM",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "advance booking of class sets by registered dealer",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "taxable consignment > Rs 50,000 inter-state (intra-state limit per state); exempt goods (books) do not need one (rule 138(14), verify)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "B2B invoices when AATO > Rs 5 cr",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "transport parcels from wholesale markets",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.courier_docket",
+      "when": "mail orders, book post, marketplace",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.job_work_challan",
+      "when": "publisher sends paper to printer",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "publisher paying royalty to unregistered/RCM author",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "import of toys/books",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "BIS/NABL test report for toys",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.warranty_card",
+      "when": "electronic toys, calculators, game consoles",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.marketplace_settlement",
+      "when": "sellers on marketplaces",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "udhaar accounts with schools/retailers; Diwali/Poila Baishakh new khata",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "school deliveries listing set components per student",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state taxable lines",
+      "notes": "Nil on books/notebooks; 5/18/3 on others"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state taxable lines",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "intra-UT supplies in UTs without legislature (Chandigarh, Ladakh, Lakshadweep, A&N, DNH&DD)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state, imports, SEZ",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "author royalty (copyright by author to publisher), legal fees, GTA under RCM option",
+      "notes": "Self-invoice by publisher"
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "marketplace sales: operator collects 0.5% of net taxable value",
+      "notes": "Not on nil-rated books (no taxable value) - verify"
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "supplies to govt departments/PSUs where contract taxable value > Rs 2.5 L",
+      "notes": "2% (1+1 or IGST 2)"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "royalty to authors 194J 10% (it_1961) / 393(1) (it_2025, verify sl. no.); commission 194H 2% / 393(1); printing contract 194C 1-2% / 393(1); purchase of goods 194Q 0.1% above Rs 50 L / 393(1)",
+      "notes": "Give both section references on TDS certificates"
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "waste paper scrap 206C(1) 1% (it_1961) / 394 (it_2025) if treated as scrap (verify)",
+      "notes": "206C(1H) omitted from 1 Apr 2025"
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "import of toys (70%, verify), printed books (nil BCD, verify), stationery",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.sws",
+      "when": "10% of BCD on imports",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "imports at the goods rate",
+      "notes": ""
+    },
+    {
+      "tax": "tax.local.trade_licence",
+      "when": "municipal trade licence for shops",
+      "notes": "Shops & Establishments registration separately"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.stationery_books_toys_gifts.toys_qco_bis",
+      "name": "Toys (Quality Control) Order 2020 - BIS ISI mark",
+      "applies_when": "manufacture, import, sale, stock or distribution of toys for children under 14",
+      "detail": "From 1 Jan 2021 toys must conform to IS 9873 (Parts 1-9, mechanical/flammability/chemical) or IS 15644 (electric toys) and bear the Standard Mark under a BIS licence (CM/L number). Exemption for toys made and sold by artisans registered with the Development Commissioner (Handicrafts) and by registered GI proprietors/authorised users (verify current exemption text).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.toy_import_testing",
+      "name": "Toy import sample testing",
+      "applies_when": "import consignments of toys",
+      "detail": "DGFT/customs require samples from each consignment tested at NABL labs and released only on conformity (DGFT policy condition, 2019-20; verify current).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.legal_metrology",
+      "name": "Legal Metrology (Packaged Commodities) declarations",
+      "applies_when": "pre-packed stationery, toys, gift items for retail sale",
+      "detail": "MRP incl. taxes, net quantity/count, manufacturer/packer/importer name and address, month-year of manufacture/import, country of origin, consumer care. Selling above MRP is an offence. Books: treatment as packaged commodity unclear - publishers print price; verify exemption.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.isbn",
+      "name": "ISBN allocation",
+      "applies_when": "publishers issuing books",
+      "detail": "Free ISBN from the Raja Rammohun Roy National Agency for ISBN (Ministry of Education) via online portal; voluntary but needed for distribution/libraries.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.printer_imprint",
+      "name": "Printer's and publisher's imprint on books",
+      "applies_when": "printed books and periodicals",
+      "detail": "Press and Registration of Periodicals Act 2023 replaced PRB Act 1867; books' declaration/imprint obligations moved/changed - verify current requirement for books.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.copyright_rcm",
+      "name": "Royalty to authors under RCM",
+      "applies_when": "publisher pays royalty to individual authors",
+      "detail": "RCM notification entry on copyright services by authors/composers to publishers; author may opt forward charge if registered. Self-invoice + payment voucher; TDS 194J/393.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.mixed_supply",
+      "name": "Mixed supply rule for kits/hampers",
+      "applies_when": "single price for a set of differently-taxed items",
+      "detail": "Sec 8(b) CGST Act: mixed supply taxed at the rate of the item attracting the highest rate. Itemised prices avoid it.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.rule_42_reversal",
+      "name": "ITC reversal for exempt outputs",
+      "applies_when": "dealers/manufacturers selling both nil (books/notebooks) and taxable goods",
+      "detail": "Common ITC reversal under rule 42/43 proportionate to exempt turnover; notebook makers after GST 2.0 face ITC accumulation (no refund for nil output, verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.eway_exempt",
+      "name": "E-way bill exemption for nil-rated goods",
+      "applies_when": "transport of books/exempt goods",
+      "detail": "Rule 138(14)(d): no e-way bill for goods exempt under the nil-rate notification; for mixed consignments the taxable value counts (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.school_vendor_rules",
+      "name": "School book/uniform vendor restrictions",
+      "applies_when": "school-linked set sales",
+      "detail": "CBSE affiliation bye-laws and state fee-regulation orders (Delhi DoE, Maharashtra, UP, Gujarat etc.) restrict schools from compelling purchase from specific vendors and from commercial activity; verify per state.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.epr_ewaste",
+      "name": "EPR for electric toys and batteries",
+      "applies_when": "producers/importers of battery/electric toys",
+      "detail": "E-Waste (Management) Rules 2022 cover toys, leisure and sports equipment; Battery Waste Management Rules 2022 for cells; plastic packaging EPR for brand owners (verify thresholds).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.composition",
+      "name": "Composition scheme for stationery/book shops",
+      "applies_when": "turnover <= Rs 1.5 cr",
+      "detail": "1% on turnover of taxable supplies (traders, exempt turnover excluded - verify); bill of supply with composition legend; no inter-state outward supply; cannot collect tax.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.msme_45_days",
+      "name": "MSME 45-day payment",
+      "applies_when": "buyer purchases from Udyam micro/small supplier",
+      "detail": "Pay within 45 days (written agreement) else interest 3x bank rate; 43B(h) disallowance.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.cash_pan",
+      "name": "Cash limit and PAN",
+      "applies_when": "large cash sales (school/corporate)",
+      "detail": "No cash receipt >= Rs 2 L from one person per day/transaction/event (269ST it_1961; corresponding section in it_2025, verify); PAN quoted for sale > Rs 2 L.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.stationery_books_toys_gifts.einvoice",
+      "name": "E-invoice",
+      "applies_when": "AATO > Rs 5 cr, B2B",
+      "detail": "IRN/QR on B2B tax invoices incl. those with nil lines (nil-only bills of supply are outside e-invoice - verify).",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "School-gate khokha / pan-cum-stationery or footpath book seller. Unregistered (well under Rs 40 L). Hand-written kacha slip or no bill; prices from memory or MRP; \"set\" written as one total; udhaar in a diary for known parents; xerox Rs 1-2/page; covering charges in June. Never prints HSN/GST. Second-hand book sellers buy/sell by eye at % of MRP.",
+    "scale.micro": "Neighbourhood bookshop-stationery (1-3 counters). Often registered because of school-season turnover; Vyapar/Khatabook/myBillBook bills; invoice-cum-bill of supply; mixed nil books + 18% pens; composition common earlier, now regular to claim ITC on gifts. School lists pinned on wall, sets pre-packed with component list.",
+    "scale.small": "Bookshop with school tie-ups or stationery wholesaler (Nai Sarak, Aminabad, Princess Street). Tally/Busy/Marg; HSN-wise rate buckets; dozen/gross units; trade discount column; bundle packing and transport LR; school delivery challans and per-student set bills; SOR accounts with distributors.",
+    "scale.medium": "Regional distributor/publisher or toy importer. Busy/Tally Prime or ERP-lite; e-way bills for taxable consignments; credit notes for SOR returns; price-protection credit notes post GST 2.0; e-invoice once AATO > Rs 5 cr; RCM self-invoices for royalty; BIS licence and test reports.",
+    "scale.large": "Book/toy/gift chains (Crossword, Sapna Book House, Higginbothams, Starmark, Hamleys India, Archies) and large distributors. POS with ISBN/EAN scan, loyalty, gift vouchers; SAP/Oracle/LS Retail back-end; marketplace TCS reconciliation; display-fee income from publishers.",
+    "scale.enterprise_listed": "Listed manufacturers/publishers (Navneet Education, S Chand, DOMS Industries, Kokuyo Camlin, Linc, Flair Writing, Archies Ltd). SAP; e-invoice for all B2B; distributor DMS with schemes/claims; 6-digit HSN; returns provisioning; inverted-duty ITC planning after notebooks went nil."
+  },
+  "role_variations": {
+    "role.brand_owner": "Publisher/brand: bills distributors at MRP less 35-50% (books) or PTR; SOR terms; specimen challans; RCM royalty; credit notes for returns.",
+    "role.manufacturer": "Notebook/toy/pen maker: tax invoice to distributors; exercise books nil vs registers 18%; BIS licence on toys; job work challans for printing/binding.",
+    "role.job_worker": "Printer/binder on publisher paper: job work invoice 5% (verify) per forme/per copy; returns printed books on challan.",
+    "role.distributor": "Bills retailers at MRP less retailer margin; schemes 12+1; bundles/transport charges; handles SOR returns; e-way bill for taxable consignments.",
+    "role.wholesaler": "Cash-and-carry in wholesale markets; dozen/gross pricing; mixed buckets; low documentation for walk-in retailers.",
+    "role.retailer": "Counter/MRP-inclusive pricing; invoice-cum-bill of supply for mixed baskets; class sets; gift wrap/covering add-ons.",
+    "role.institutional_supplier": "Supplies schools/libraries/offices against PO/rate contract; library discount, conversion rates, GeM; GST TDS for govt.",
+    "role.importer": "Imports toys/books; BCD/SWS/IGST on bill of entry; mandatory toy testing; sells to distributors at landed cost + margin.",
+    "role.consignment_agent": "Book-fair stall/agency on commission: commission invoice 18% to publisher; sales may be in principal's name.",
+    "role.ecommerce_seller": "Marketplace books/toys: TCS 0.5% on taxable, 194O 0.1%; settlement report reconciles commission, shipping, returns.",
+    "role.retailer+role.wholesaler": "Combo shop (common in school markets): retail counter bills MRP-inclusive invoice-cum-bill of supply; wholesale counter bills ex-tax with trade discount to small shops; same SKU, two price lists."
+  },
+  "state_variations": [
+    {
+      "state": "state.DL",
+      "detail": "Nai Sarak (Chandni Chowk) - textbook and stationery wholesale; Chawri Bazar - paper and wedding cards; Sadar Bazar - toys, gifts, Diwali decor and party supplies wholesale; Daryaganj Sunday book market (now Mahila Haat) for second-hand books. Delhi DoE orders restrict schools from forcing book/uniform vendors (verify).",
+      "terms": [
+        "copy",
+        "kitab",
+        "set",
+        "gaddi",
+        "kami",
+        "chhoot"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "College Street (Boi Para) - publishers, new and second-hand books; Kolkata International Book Fair (Jan-Feb) stall sales and commission; Poila Baishakh haal khata (new ledger, dues settled, sweets); Burrabazar stationery/toys wholesale; Krishnanagar clay dolls; Bankura terracotta horse gifts.",
+      "terms": [
+        "boi",
+        "khata",
+        "chhar",
+        "kamishon",
+        "haal khata",
+        "ferot"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Mumbai Princess Street/Kalbadevi stationery wholesale, Girgaon and Fort footpath books, Masjid Bunder toys/party goods; Pune Appa Balwant Chowk (ABC) textbook and guide hub (Navneet/Target digests); Balbharati textbooks sold at printed price through authorised dealers; Diwali ank (special issue magazines); chopda/vahi pujan on Diwali.",
+      "terms": [
+        "vahya",
+        "pustak",
+        "sut",
+        "vahi",
+        "sanch",
+        "parat"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Chennai Moore Market (second-hand) and Parrys/Broadway stationery wholesale, Higginbothams; TN Textbook and Educational Services Corporation; Sivakasi - notebooks, diaries, calendars, labels printing hub (calendar/diary season Oct-Dec); Thanjavur dolls and Navaratri Golu doll sales.",
+      "terms": [
+        "nottu puthagam",
+        "puthagam",
+        "thallupadi",
+        "golu bommai",
+        "kazhivu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Channapatna lacquered wooden toys (GI); Bengaluru Avenue Road/Balepet books & stationery wholesale; Sapna Book House; Karnataka Textbook Society; Mysuru Dasara gombe habba doll season; Kinnal craft toys; Koppal toy cluster.",
+      "terms": [
+        "pustaka",
+        "riyayati",
+        "gombe",
+        "channapatna gombe"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Kondapalli toys (GI, tella poniki wood) and Etikoppaka lacquer toys (GI) sold via Lepakshi emporia and co-operatives; Vijayawada stationery and textbook wholesale; AP govt textbooks.",
+      "terms": [
+        "pustakam",
+        "taggimpu",
+        "bommalu",
+        "kondapalli bommalu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad Koti and Sultan Bazar textbook/stationery market, Abids Sunday book market; Telangana Govt Textbook Press.",
+      "terms": [
+        "pustakam",
+        "taggimpu",
+        "Koti books"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Lucknow Aminabad books & stationery wholesale; Prayagraj Katra competitive-exam books; Varanasi wooden lacquerware and toys (GI); Noida/YEIDA toy manufacturing cluster; school-season \"copy-kitab\" sets; UP fee regulation on school-vendor tie-ups (verify).",
+      "terms": [
+        "copy",
+        "kitab",
+        "kunji",
+        "set",
+        "kami"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Patna Ashok Rajpath book market (school, college, competitive exam books, guides/kunji), kacha slips dominant, udhaar.",
+      "terms": [
+        "copy-kitab",
+        "kunji",
+        "guide",
+        "chhoot"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Jaipur gifts and handicrafts (blue pottery, brass, marble idols, lac bangles), Johari Bazaar imitation jewellery; Kota coaching study material; red cloth bahi-khata on Diwali (Marwari bahi pujan).",
+      "terms": [
+        "bahi",
+        "tohfa",
+        "vatav",
+        "lal bahi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Onam and Vishu gifting; Kottayam publishing hub (DC Books etc.); KBPS prints state textbooks (free distribution in govt schools); Malayalam book fairs.",
+      "terms": [
+        "pusthakam",
+        "kizhivu",
+        "onakkodi",
+        "sammanam"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Ahmedabad Relief Road/Gandhi Road stationery wholesale; Diwali chopda pujan - red bound chopda with firm name in gold foil, bought Dhanteras to Labh Pancham; Gujarati \"nondhpothi\" notebooks.",
+      "terms": [
+        "chopdi",
+        "chopda",
+        "nondhpothi",
+        "vatav",
+        "bhet"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Punjabi-medium textbooks (PSEB); Jalandhar/Ludhiana school markets; Gurmukhi titles on bills.",
+      "terms": [
+        "kitaab",
+        "copy",
+        "chhoot"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Cuttack Binod Bihari book market; Odia textbook bureau; Raghurajpur pattachitra gifts.",
+      "terms": [
+        "bahi",
+        "khata",
+        "rihati"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Guwahati Panbazar book market; Assamese publishers; Bihu gifting (gamosa crossover - textiles).",
+      "terms": [
+        "kitap",
+        "rehai"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Kashmir papier-mache and walnut-wood gift articles (handicraft 5%, GI); Srinagar book markets.",
+      "terms": [
+        "tohfa",
+        "kar-e-kalamdani"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Indore and Bhopal school markets; Chhindwara/Gwalior; bahi-khata Diwali purchase.",
+      "terms": [
+        "bahi",
+        "copy",
+        "set"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Gurugram corporate gifting buyers (inter-state IGST purchases from Jaipur/Delhi); school-vendor restrictions under Haryana School Education Rules (verify).",
+      "terms": [
+        "tohfa",
+        "gift hamper"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CH",
+      "detail": "UT: CGST + UTGST on taxable intra-UT supplies; Sector 17/22 book markets.",
+      "terms": [
+        "kitaab",
+        "copy"
+      ],
+      "confidence": "statutory"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Panaji book shops; Konkani/Marathi titles; Christmas decor and gift season.",
+      "terms": [
+        "pustak",
+        "bhet"
+      ],
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "copy",
+      "lang": "hi_latn",
+      "means": "fld.stationery_books_toys_gifts.item_category"
+    },
+    {
+      "term": "kitab",
+      "lang": "hi_latn",
+      "means": "fld.stationery_books_toys_gifts.title"
+    },
+    {
+      "term": "kunji",
+      "lang": "hi_latn",
+      "means": "fld.stationery_books_toys_gifts.item_category"
+    },
+    {
+      "term": "chhoot",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.retail_counter_discount"
+    },
+    {
+      "term": "kamishan",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.publisher_trade_discount"
+    },
+    {
+      "term": "chhar",
+      "lang": "bn_latn",
+      "means": "chg.stationery_books_toys_gifts.publisher_trade_discount"
+    },
+    {
+      "term": "sut",
+      "lang": "mr_latn",
+      "means": "chg.stationery_books_toys_gifts.publisher_trade_discount"
+    },
+    {
+      "term": "vatav",
+      "lang": "gu_latn",
+      "means": "chg.stationery_books_toys_gifts.publisher_trade_discount"
+    },
+    {
+      "term": "thallupadi",
+      "lang": "ta_latn",
+      "means": "chg.stationery_books_toys_gifts.publisher_trade_discount"
+    },
+    {
+      "term": "kizhivu",
+      "lang": "ml_latn",
+      "means": "chg.stationery_books_toys_gifts.retail_counter_discount"
+    },
+    {
+      "term": "riyayati",
+      "lang": "kn_latn",
+      "means": "chg.stationery_books_toys_gifts.retail_counter_discount"
+    },
+    {
+      "term": "taggimpu",
+      "lang": "te_latn",
+      "means": "chg.stationery_books_toys_gifts.retail_counter_discount"
+    },
+    {
+      "term": "ferot",
+      "lang": "bn_latn",
+      "means": "chg.stationery_books_toys_gifts.sale_or_return_credit"
+    },
+    {
+      "term": "wapsi",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.sale_or_return_credit"
+    },
+    {
+      "term": "parat",
+      "lang": "mr_latn",
+      "means": "chg.stationery_books_toys_gifts.sale_or_return_credit"
+    },
+    {
+      "term": "gaddi",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.bundle_packing_gaddi"
+    },
+    {
+      "term": "palledari",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.bundle_packing_gaddi"
+    },
+    {
+      "term": "cover chadhana",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.book_covering_charge"
+    },
+    {
+      "term": "kavhar",
+      "lang": "mr_latn",
+      "means": "chg.stationery_books_toys_gifts.book_covering_charge"
+    },
+    {
+      "term": "sanch",
+      "lang": "mr_latn",
+      "means": "chg.stationery_books_toys_gifts.school_kit_bundle_price"
+    },
+    {
+      "term": "set",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.school_kit_bundle_price"
+    },
+    {
+      "term": "vahya",
+      "lang": "mr_latn",
+      "means": "fld.stationery_books_toys_gifts.item_category"
+    },
+    {
+      "term": "nottu puthagam",
+      "lang": "ta_latn",
+      "means": "fld.stationery_books_toys_gifts.item_category"
+    },
+    {
+      "term": "chopda",
+      "lang": "gu_latn",
+      "means": "chg.stationery_books_toys_gifts.chopda_pujan_binding"
+    },
+    {
+      "term": "bahi",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.chopda_pujan_binding"
+    },
+    {
+      "term": "haal khata",
+      "lang": "bn_latn",
+      "means": "doc.ledger_khata"
+    },
+    {
+      "term": "raddi",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.raddi_scrap_paper_sale"
+    },
+    {
+      "term": "namuna",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.specimen_copies_free"
+    },
+    {
+      "term": "dak kharch",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.book_post_postage"
+    },
+    {
+      "term": "VPP",
+      "lang": "en",
+      "means": "chg.stationery_books_toys_gifts.book_post_postage"
+    },
+    {
+      "term": "purani kitab",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.old_book_buyback_credit"
+    },
+    {
+      "term": "bayana",
+      "lang": "hi_latn",
+      "means": "chg.stationery_books_toys_gifts.advance_booking_textbooks"
+    },
+    {
+      "term": "khilona",
+      "lang": "hi_latn",
+      "means": "fld.stationery_books_toys_gifts.item_category"
+    },
+    {
+      "term": "gombe",
+      "lang": "kn_latn",
+      "means": "fld.stationery_books_toys_gifts.gi_tag"
+    },
+    {
+      "term": "bommalu",
+      "lang": "te_latn",
+      "means": "fld.stationery_books_toys_gifts.gi_tag"
+    },
+    {
+      "term": "golu bommai",
+      "lang": "ta_latn",
+      "means": "fld.stationery_books_toys_gifts.gi_tag"
+    },
+    {
+      "term": "tohfa",
+      "lang": "ur_latn",
+      "means": "fld.stationery_books_toys_gifts.item_category"
+    },
+    {
+      "term": "upahar",
+      "lang": "hi_latn",
+      "means": "fld.stationery_books_toys_gifts.item_category"
+    },
+    {
+      "term": "dasta",
+      "lang": "hi_latn",
+      "means": "fld.stationery_books_toys_gifts.uom"
+    },
+    {
+      "term": "rim",
+      "lang": "hi_latn",
+      "means": "fld.stationery_books_toys_gifts.uom"
+    },
+    {
+      "term": "PTR",
+      "lang": "en",
+      "means": "chg.stationery_books_toys_gifts.retailer_margin_off_mrp"
+    },
+    {
+      "term": "12+1",
+      "lang": "en",
+      "means": "chg.stationery_books_toys_gifts.dozen_scheme_free"
+    },
+    {
+      "term": "SOR",
+      "lang": "en",
+      "means": "chg.stationery_books_toys_gifts.sale_or_return_credit"
+    },
+    {
+      "term": "conv rate",
+      "lang": "en",
+      "means": "chg.stationery_books_toys_gifts.foreign_price_conversion"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "ISBN",
+      "978-81",
+      "978-93",
+      "bill of supply + books",
+      "class set / std set",
+      "textbook",
+      "notebook 172 pages",
+      "long book",
+      "four line",
+      "CM/L",
+      "IS 9873",
+      "BIS ISI toy",
+      "sale or return",
+      "specimen copy",
+      "trade discount 35%",
+      "Balbharati",
+      "NCERT",
+      "Navneet",
+      "Classmate",
+      "DOMS",
+      "Camlin",
+      "Natraj",
+      "Apsara",
+      "Reynolds",
+      "Funskool",
+      "gift hamper",
+      "gift wrap"
+    ],
+    "medium": [
+      "pages",
+      "ruled",
+      "dozen",
+      "gross",
+      "ream",
+      "MRP",
+      "publisher",
+      "author",
+      "edition",
+      "geometry box",
+      "school bag",
+      "puzzle",
+      "board game",
+      "greeting card",
+      "engraving",
+      "lamination",
+      "xerox",
+      "binding"
+    ],
+    "weak": [
+      "set",
+      "pcs",
+      "nos",
+      "box",
+      "pack",
+      "card"
+    ],
+    "hsn_prefixes": [
+      "4901",
+      "4902",
+      "4903",
+      "4905",
+      "4820",
+      "4817",
+      "4802",
+      "4909",
+      "4911",
+      "9608",
+      "9609",
+      "4016",
+      "8214",
+      "9017",
+      "9610",
+      "3213",
+      "4202",
+      "3926",
+      "9503",
+      "9504",
+      "9505",
+      "4420",
+      "6913",
+      "8306",
+      "7013",
+      "7117",
+      "3406",
+      "4823",
+      "998912"
+    ],
+    "units": [
+      "unit.piece",
+      "unit.dozen",
+      "unit.gross",
+      "unit.set",
+      "unit.pack",
+      "unit.box",
+      "unit.ream",
+      "unit.bundle",
+      "unit.sheet",
+      "unit.pair"
+    ],
+    "negative": [
+      "gross wt + net wt + purity (jewellery)",
+      "metre/fabric",
+      "batch no + expiry (pharma)",
+      "printing job work for labels/cartons only (printing_publishing)",
+      "kWh",
+      "per bag cement",
+      "fireworks/crackers (Sivakasi, other vertical)"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.stationery_books_toys_gifts.nil_books_no_tax",
+      "check": "HSN 4901/4902/4903 lines must carry 0% GST and no tax amount",
+      "severity": "error"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.bill_of_supply_no_tax",
+      "check": "Document type bill of supply must show no CGST/SGST/IGST",
+      "severity": "error"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.no_old_slabs",
+      "check": "gst_rate in {12, 28} invalid for invoice date >= 22 Sep 2025",
+      "severity": "error"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.exercise_book_rate",
+      "check": "HSN 4820 described as exercise book/notebook/graph/lab book with gst_rate > 0 on/after 22 Sep 2025 -> warn (nil, verify); register/diary at 0% -> warn",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.line_arith",
+      "check": "line_amount = qty * net_rate (+-0.50) and net_rate = price * (1 - discount_pct/100) (+-0.01)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.foreign_conv",
+      "check": "for foreign-priced lines: line_gross = qty * foreign_price * conversion_rate (+-1.00)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.mrp_ceiling",
+      "check": "selling price incl. GST per unit <= MRP printed (Legal Metrology)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.mrp_back_calc",
+      "check": "B2C MRP-inclusive: taxable = price/(1+rate) and tax = price - taxable, rounded to paise (+-0.01 per line)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.gst_bucket_sum",
+      "check": "sum of GST per rate bucket = bucket taxable * rate (+-1.00 per bucket); CGST = SGST (+-0.01)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.kit_highest_rate",
+      "check": "kit_id lines with no individual prices and a single kit price -> tax rate must equal max component rate",
+      "severity": "error"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.isbn_checksum",
+      "check": "ISBN-13: sum(digit_i * (1 if i even else 3)) mod 10 == 0; ISBN-10 mod 11 check",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.toy_bis",
+      "check": "item_category toy with no bis_licence_no and gi_tag none -> warn (QCO 2020)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.discount_range",
+      "check": "trade discount > 45% on current titles or > 70% on any -> warn (remainder stock / data entry)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.sor_qty",
+      "check": "settlement: billed_qty = dispatched_qty - returned_qty (exact) for SOR challans; invoice within 6 months of dispatch",
+      "severity": "error"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.mixed_doc_type",
+      "check": "registered seller with both nil and taxable lines: document must be tax invoice or invoice-cum-bill of supply",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.round_off",
+      "check": "|round_off| <= 0.99",
+      "severity": "error"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.ewb_value",
+      "check": "e-way bill needed when taxable consignment value (excluding exempt lines) > Rs 50,000 inter-state / state limit intra-state",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.cash_limit",
+      "check": "cash received from one person >= Rs 2,00,000 -> error (269ST / it_2025 equivalent)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.b2cl",
+      "check": "inter-state B2C invoice > Rs 1,00,000 -> report as B2CL",
+      "severity": "info"
+    },
+    {
+      "id": "rule.stationery_books_toys_gifts.composition_legend",
+      "check": "composition dealer: bill of supply with legend, no tax, no inter-state sale",
+      "severity": "error"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Class 3 copy-kitab set on kacha parchi, school-gate stationery khokha, Patna (June school opening)",
+      "scale": "scale.nano",
+      "state": "state.BR",
+      "header": {
+        "document_type": "estimate/kacha slip",
+        "seller": "Sharma Stationery & Xerox, Ashok Rajpath (unregistered)",
+        "date": "2026-06-22",
+        "customer": "Ramesh ji (beta Class 3, DPS)",
+        "gstin": null
+      },
+      "lines": [
+        {
+          "item": "Copy (long, 172 pg) Natraj-type",
+          "qty": 6,
+          "rate": 40,
+          "amount": 240
+        },
+        {
+          "item": "Pencil box (10 pencils)",
+          "qty": 1,
+          "rate": 50,
+          "amount": 50
+        },
+        {
+          "item": "Rubber + kater (eraser+sharpener)",
+          "qty": 1,
+          "rate": 10,
+          "amount": 10
+        },
+        {
+          "item": "Geometry box",
+          "qty": 1,
+          "rate": 120,
+          "amount": 120
+        },
+        {
+          "item": "Brown cover sheet",
+          "qty": 10,
+          "rate": 3,
+          "amount": 30
+        },
+        {
+          "item": "Name slip packet",
+          "qty": 1,
+          "rate": 10,
+          "amount": 10
+        },
+        {
+          "item": "Cover chadhai (8 kitab x Rs 5)",
+          "qty": 8,
+          "rate": 5,
+          "amount": 40
+        }
+      ],
+      "totals": {
+        "gross": 500,
+        "chhoot (discount)": -20,
+        "net": 480,
+        "paid_cash": 300,
+        "baaki (udhaar in diary)": 180
+      },
+      "notes": "No GST, no HSN; unregistered (< Rs 40 L). Textbooks bought separately from school. Covering labour Rs 40 is a service but irrelevant below threshold. If this shop were registered post GST 2.0: copies, pencils, eraser, sharpener nil; geometry box 5% (verify); covering 18% (verify)."
+    },
+    {
+      "title": "Std 7 school purchase, invoice-cum-bill of supply, bookshop at Appa Balwant Chowk, Pune",
+      "scale": "scale.micro",
+      "state": "state.MH",
+      "header": {
+        "document_type": "invoice-cum-bill of supply",
+        "seller_gstin": "27ABCPD1234E1Z5",
+        "invoice_no": "ABC/26-27/01482",
+        "date": "2026-06-08",
+        "buyer": "Parent (unregistered)",
+        "place_of_supply": "27-Maharashtra",
+        "software": "Vyapar"
+      },
+      "lines": [
+        {
+          "item": "Balbharati Std 7 textbook set (Marathi medium)",
+          "hsn": "4901",
+          "qty": 1,
+          "mrp": 520,
+          "disc_pct": 0,
+          "value": 520.0,
+          "gst_pct": 0
+        },
+        {
+          "item": "Navneet Std 7 digest (all subjects)",
+          "hsn": "4901",
+          "qty": 1,
+          "mrp": 380,
+          "disc_pct": 10,
+          "value": 342.0,
+          "gst_pct": 0
+        },
+        {
+          "item": "Notebook long 200 pg, single line",
+          "hsn": "4820",
+          "qty": 12,
+          "mrp": 45,
+          "disc_pct": 10,
+          "value": 486.0,
+          "gst_pct": 0
+        },
+        {
+          "item": "Ball pen pack of 10 (MRP 100 incl.)",
+          "hsn": "9608",
+          "qty": 1,
+          "price_incl": 100,
+          "taxable": 84.75,
+          "gst_pct": 18,
+          "cgst": 7.63,
+          "sgst": 7.62
+        },
+        {
+          "item": "Geometry box (MRP 150 incl.)",
+          "hsn": "9017",
+          "qty": 1,
+          "price_incl": 150,
+          "taxable": 142.86,
+          "gst_pct": 5,
+          "cgst": 3.57,
+          "sgst": 3.57
+        },
+        {
+          "item": "School bag (MRP 1,180 incl.)",
+          "hsn": "4202",
+          "qty": 1,
+          "price_incl": 1180,
+          "taxable": 1000.0,
+          "gst_pct": 18,
+          "cgst": 90.0,
+          "sgst": 90.0
+        }
+      ],
+      "totals": {
+        "exempt_nil_value": 1348.0,
+        "taxable_value": 1227.61,
+        "cgst": 101.2,
+        "sgst": 101.19,
+        "total_gst": 202.39,
+        "grand_total": 2778.0,
+        "round_off": 0.0,
+        "payable": 2778
+      },
+      "notes": "Rule 46A invoice-cum-bill of supply. Balbharati books at printed price (no discount). Notebooks nil from 22 Sep 2025 (verify). Geometry box 5% and school bag 18% are assumptions marked verify. HSN 4-digit (AATO < Rs 5 cr)."
+    },
+    {
+      "title": "Stationery wholesale, Nai Sarak Delhi to retailer in Meerut (UP), inter-state tax invoice (Busy)",
+      "scale": "scale.small",
+      "state": "state.DL",
+      "header": {
+        "document_type": "tax invoice",
+        "seller_gstin": "07AAKFG5678L1Z2",
+        "buyer_gstin": "09ABDPS4321K1Z9",
+        "invoice_no": "NS/2627/3317",
+        "date": "2026-04-04",
+        "place_of_supply": "09-Uttar Pradesh",
+        "credit_days": 30,
+        "transport": "Bus parcel, LR 55821"
+      },
+      "lines": [
+        {
+          "item": "Notebook 172 pg long, MRP 60 (50 dozen)",
+          "hsn": "4820",
+          "qty": 600,
+          "uom": "PCS",
+          "rate": 42.0,
+          "note": "MRP less 30%",
+          "value": 25200.0,
+          "gst_pct": 0,
+          "igst": 0
+        },
+        {
+          "item": "Ball pen box of 10 (MRP 100)",
+          "hsn": "9608",
+          "qty": 100,
+          "uom": "BOX",
+          "rate": 61.02,
+          "note": "PTR ex-GST = 100/1.18 x (1-28%)",
+          "value": 6102.0,
+          "gst_pct": 18,
+          "igst": 1098.36
+        },
+        {
+          "item": "Diary 2027 executive",
+          "hsn": "4820",
+          "qty": 50,
+          "uom": "PCS",
+          "rate": 150,
+          "disc_pct": 20,
+          "value": 6000.0,
+          "gst_pct": 18,
+          "igst": 1080.0
+        },
+        {
+          "item": "Geometry box",
+          "hsn": "9017",
+          "qty": 24,
+          "uom": "PCS",
+          "rate": 90,
+          "value": 2160.0,
+          "gst_pct": 5,
+          "igst": 108.0
+        },
+        {
+          "item": "Freight & gaddi packing (2 bundles + bus parcel)",
+          "hsn": "9965",
+          "qty": 1,
+          "rate": 590.0,
+          "value": 590.0,
+          "gst_pct": 18,
+          "igst": 106.2
+        }
+      ],
+      "totals": {
+        "nil_value": 25200.0,
+        "taxable_18": 12692.0,
+        "igst_18": 2284.56,
+        "taxable_5": 2160.0,
+        "igst_5": 108.0,
+        "total_igst": 2392.56,
+        "grand_total": 42444.56,
+        "round_off": 0.44,
+        "payable": 42445
+      },
+      "notes": "Freight taxed at highest rate present (conservative software practice; pro-rata apportionment across buckets is the alternative - verify). E-way bill: taxable consignment value = Rs 17244.56 (< Rs 50,000) because exempt notebooks are excluded -> not required (verify). Pen 18%, diary 18%, geometry box 5% marked verify."
+    },
+    {
+      "title": "Bengali publisher (College Street) sale-or-return settlement with Kolkata bookshop, bill of supply",
+      "scale": "scale.small",
+      "state": "state.WB",
+      "header": {
+        "document_type": "bill of supply",
+        "seller_gstin": "19AABFM2468P1ZX",
+        "buyer_gstin": "19ACQPB1357R1Z4",
+        "bill_no": "SOR/26-27/0091",
+        "date": "2026-10-15",
+        "order_basis": "sale or return",
+        "challan_ref": "DC/26-27/0412 dated 2026-06-10 (500 copies)",
+        "credit_days": 60
+      },
+      "lines": [
+        {
+          "item": "Novel (Bengali), MRP 350",
+          "hsn": "4901",
+          "dispatched": 500,
+          "returned_good": 120,
+          "returned_damaged": 30,
+          "billed_qty": 350,
+          "disc_pct": 35,
+          "net_rate": 227.5,
+          "value": 79625.0,
+          "gst_pct": 0
+        },
+        {
+          "item": "Damaged copies - shop bears 50% of net",
+          "hsn": "4901",
+          "qty": 30,
+          "rate": 113.75,
+          "value": 3412.5,
+          "gst_pct": 0
+        }
+      ],
+      "totals": {
+        "nil_value": 83037.5,
+        "gst": 0,
+        "round_off": 0.5,
+        "payable": 83038
+      },
+      "notes": "Dispatch on delivery challan (rule 55); bill of supply raised at settlement within 6 months (sec 31(7)). No GST (nil-rated), no credit note needed because only sold copies are billed. Bengali trade calls the 35% \"kamishon\" - it is a trade discount, no 194H TDS."
+    },
+    {
+      "title": "Toy chain POS receipt-cum-tax invoice, Bengaluru mall store",
+      "scale": "scale.large",
+      "state": "state.KA",
+      "header": {
+        "document_type": "tax invoice (POS)",
+        "seller_gstin": "29AAECT9876Q1ZM",
+        "invoice_no": "BLR07-2627-018842",
+        "date": "2026-10-18",
+        "occasion": "Navaratri/Dasara",
+        "payment": "card"
+      },
+      "lines": [
+        {
+          "item": "RC car (imported, BIS CM/L-7600012345), coupon 10%",
+          "hsn": "9503",
+          "price_incl": 2699.1,
+          "gst_pct": 5,
+          "taxable": 2570.57,
+          "gst": 128.53,
+          "cgst": 64.27,
+          "sgst": 64.26
+        },
+        {
+          "item": "Channapatna wooden toy set (GI, handicraft)",
+          "hsn": "9503",
+          "price_incl": 850,
+          "gst_pct": 5,
+          "taxable": 809.52,
+          "gst": 40.48,
+          "cgst": 20.24,
+          "sgst": 20.24
+        },
+        {
+          "item": "Board game (family)",
+          "hsn": "9504",
+          "price_incl": 699,
+          "gst_pct": 5,
+          "taxable": 665.71,
+          "gst": 33.29,
+          "cgst": 16.65,
+          "sgst": 16.64
+        },
+        {
+          "item": "AA batteries pack of 4",
+          "hsn": "8506",
+          "price_incl": 120,
+          "gst_pct": 18,
+          "taxable": 101.69,
+          "gst": 18.31,
+          "cgst": 9.16,
+          "sgst": 9.15
+        },
+        {
+          "item": "Gift wrap",
+          "hsn": "4823",
+          "price_incl": 50,
+          "gst_pct": 18,
+          "taxable": 42.37,
+          "gst": 7.63,
+          "cgst": 3.82,
+          "sgst": 3.81
+        }
+      ],
+      "totals": {
+        "taxable_5": 4045.8,
+        "gst_5": 202.3,
+        "taxable_18": 144.06,
+        "gst_18": 25.94,
+        "total_taxable": 4189.86,
+        "total_gst": 228.24,
+        "gross": 4418.1,
+        "round_off": -0.1,
+        "payable": 4418
+      },
+      "notes": "MRP-inclusive back-calculation per line. Toys/board games 5% (verify), batteries 18% (verify), gift wrap billed separately at 18% (some chains treat as follows-principal; verify). Coupon reduces the transaction value of the RC car line. Channapatna toy may rely on GI/artisan exemption from BIS mark."
+    },
+    {
+      "title": "Diwali corporate gift hampers, Jaipur supplier to Gurugram company (inter-state, single hamper price = mixed supply)",
+      "scale": "scale.medium",
+      "state": "state.RJ",
+      "header": {
+        "document_type": "tax invoice",
+        "seller_gstin": "08AAGFJ1122H1Z6",
+        "buyer_gstin": "06AAACX3344B1ZQ",
+        "invoice_no": "JG/26-27/0207",
+        "date": "2026-10-28",
+        "place_of_supply": "06-Haryana",
+        "po_reference": "PO-HR-55120",
+        "irn": "required if seller AATO > Rs 5 cr",
+        "e_way_bill": "required (> Rs 50,000 inter-state)"
+      },
+      "lines": [
+        {
+          "item": "Diwali hamper (brass diya set + pen set + diary, basket packed) - single price",
+          "hsn": "8306",
+          "qty": 200,
+          "rate": 1500,
+          "value": 300000,
+          "gst_pct": 18,
+          "igst": 54000.0,
+          "note": "mixed supply -> highest rate 18%; HSN of highest-rated item may be used instead (verify practice)"
+        },
+        {
+          "item": "Logo branding on pen and diary (setup included)",
+          "hsn": "9608",
+          "qty": 200,
+          "rate": 40,
+          "value": 8000,
+          "gst_pct": 18,
+          "igst": 1440.0
+        },
+        {
+          "item": "Freight Jaipur-Gurugram",
+          "hsn": "9965",
+          "qty": 1,
+          "rate": 6000,
+          "value": 6000,
+          "gst_pct": 18,
+          "igst": 1080.0
+        }
+      ],
+      "totals": {
+        "taxable": 314000,
+        "igst_18": 56520.0,
+        "grand_total": 370520.0,
+        "round_off": 0.0,
+        "payable": 370520
+      },
+      "notes": "If priced per component (diya 600 @5%, pen set 500 @18%, diary 400 @18%) GST per hamper = Rs 192.00 instead of Rs 270.00, saving Rs 78.00 x 200 = Rs 15600.00. Buyer cannot claim ITC on gifts (17(5)(h)); employee gifts above Rs 50,000/yr are perquisites. Handicraft 5% rate for brass diya: verify."
+    }
+  ],
+  "edge_cases": [
+    "Single-price school kit with textbooks + notebooks + bag: mixed supply at 18% (bag rate) taxes even the nil books; itemise prices to keep books nil.",
+    "Kit of only textbooks + notebooks + pencils/erasers/sharpeners is wholly nil after GST 2.0 (verify) even at a single price.",
+    "Exercise book vs register/diary: same HSN 4820 but exercise/graph/lab notebooks nil (verify) and registers/diaries/account books 18% (verify); \"long book\" and \"practical book\" count as exercise books.",
+    "Inverted duty for notebook makers after GST 2.0: inputs (paper, board, ink) taxed, output nil -> ITC cannot be used and is not refundable for nil output; affects pricing (verify relief).",
+    "Bill dated before vs after 22 Sep 2025: notebooks 12% -> nil, toys 12% -> 5%; credit notes for pre-change invoices keep the original rate.",
+    "Sale-or-return dispatch older than 6 months without return or invoice is deemed supplied (sec 31(7)); for nil books only a bill of supply is due.",
+    "\"Commission 35%\" on publisher bills is a trade discount; real commission (book-fair agent) is a taxable service with TDS 194H/393.",
+    "Foreign-priced books: conversion rate printed in header; libraries often cap it; Indian-priced reprints on same bill ignore it.",
+    "Toy without ISI mark/CM/L: sale is an offence under QCO 2020 unless handicraft/GI artisan exemption; flag for compliance, not tax.",
+    "Battery inside toy box at one price = part of toy (composite, toy rate); batteries sold separately = 18% (verify).",
+    "Gift hamper containing food (dry fruits, chocolates) plus decor: still mixed supply at highest rate; food items belong to food verticals.",
+    "Gift voucher redemption is payment, not discount; coupon/discount shown on bill reduces taxable value.",
+    "Second-hand books: nil-rated, so margin scheme question does not arise; second-hand toys/gifts sold as-is may use rule 32(5) margin valuation (verify eligibility).",
+    "Printer using own paper to print a publisher's book supplies goods (4901, nil); using publisher's paper supplies job work service (5%, verify).",
+    "Author royalty: RCM on publisher unless author registered and opted forward charge; advance royalty triggers RCM on payment.",
+    "Composition stationery shop selling books + pens: cannot collect tax, prints bill of supply with legend; composition tax on taxable turnover only (verify).",
+    "E-way bill: mixed consignment value counts only taxable lines (verify); a lorry of textbooks alone needs no EWB but needs invoice/challan copy.",
+    "School collects money for books on its own receipt and pays vendor: GST position of school (pure agent vs supplier) is disputed; vendor bills parents or school depending on contract (verify).",
+    "Chopda/bahi bought for Diwali pujan is an account book (18%, verify), not an exercise book.",
+    "Rakhi (non-precious thread) nil (verify) but rakhi gift sets with chocolates or silver coins are mixed supplies."
+  ],
+  "related_verticals": [
+    "vert.printing_publishing",
+    "vert.textiles_apparel",
+    "vert.kirana_general_retail",
+    "vert.ecommerce_marketplace_seller",
+    "vert.education_training",
+    "vert.import_export_trade",
+    "vert.government_supply_b2g",
+    "vert.chemicals_plastics_packaging",
+    "vert.jewellery_bullion",
+    "vert.consumer_electronics_mobile",
+    "vert.food_beverage_restaurants"
+  ],
+  "sources_to_verify": [
+    "CBIC GST rate notifications of Sep 2025 (GST 2.0) - entries for 4820 exercise books, 9609 pencils/crayons, 4016 erasers, 8214 sharpeners, 4905 maps/globes, 9503 toys, 9504 games, 4909 cards, 9017 geometry boxes, 4202 school bags",
+    "Notification 2/2017-CT(R) (nil goods) as amended - 4901/4902/4903",
+    "RCM services notification 13/2017-CT(R) as amended - author copyright entry",
+    "Rule 46A, rule 55 and sec 31(7) CGST Act (invoice-cum-bill of supply; goods on approval)",
+    "Rule 138(14) CGST Rules - e-way bill exemptions for exempt goods",
+    "Toys (Quality Control) Order 2020 (DPIIT) and amendments; BIS IS 9873 / IS 15644",
+    "DGFT notification on sample testing of imported toys; Customs Tariff for 9503 BCD",
+    "Legal Metrology (Packaged Commodities) Rules 2011 - applicability to books; GST 2.0 MRP re-sticker circular",
+    "Press and Registration of Periodicals Act 2023 - book imprint requirements",
+    "Income-tax Act 2025 section 393 table serial numbers for 194J/194H/194C/194Q equivalents; section for 269ST equivalent",
+    "State fee-regulation / school vendor orders (Delhi DoE, Maharashtra, UP, Gujarat, Haryana)"
+  ]
+}

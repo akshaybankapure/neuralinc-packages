@@ -1,0 +1,4505 @@
+{
+  "id": "vert.steel_metals_scrap",
+  "name": "Steel, metals and scrap (ferrous, stainless, non-ferrous, scrap recycling)",
+  "sector": "mixed",
+  "summary": "Trading, processing and manufacture of iron & steel (TMT, structurals, flat products, pipes), stainless steel, non-ferrous metals (copper, brass, aluminium, zinc, lead) and the scrap chain (kabadi → dealer → furnace). Billing is weight-based (MT/kg) with size/grade/section extras over a base rate, theoretical vs actual weight bases, weighbridge slips, processing lines (cutting-bending, slitting, fabrication), LME/MCX-linked non-ferrous pricing, and scrap-specific tax layers (GST 18%, RCM from unregistered, GST TDS 2% B2B scrap, income-tax TCS 1%).",
+  "subsegments": [
+    {
+      "id": "vert.steel_metals_scrap.tmt_rebar",
+      "name": "TMT bars / rebars (primary & secondary)",
+      "notes": "Fe415/500/500D/550/550D/600 bars, 8-32 mm (6 and 36/40 mm on order), 12 m standard length. Primary (integrated mill brands) vs secondary (induction-furnace / re-rolling mills, Raipur, Jalna, Mandi Gobindgarh, Durg).",
+      "billing_specifics": [
+        "Priced per MT on a 'base' size (usually 12-25 mm) plus size extra for 8/10 mm (and 28/32 mm) and grade extra for Fe550D/CRS/EQR.",
+        "Billed on actual weighbridge weight (most dealers) or theoretical weight (d²/162 kg/m × 12 m × pieces) — invoice must state the basis.",
+        "Pieces and bundles printed for site counting; loose bars may carry 'loose extra'.",
+        "Cutting & bending (CAB) charged per MT for cut-to-length / bent rebar from service centres.",
+        "Binding wire (tie wire, 18/20 SWG annealed) billed as a separate item per kg — often ~1% of rebar tonnage.",
+        "Price usually 'ex-yard' with freight & loading separate, or 'FOR site' with freight folded into rate."
+      ]
+    },
+    {
+      "id": "vert.steel_metals_scrap.structural_sections",
+      "name": "Structural steel — angles, channels, beams, joists, flats, rounds, squares",
+      "notes": "ISA (angles), ISMC (channels), ISMB/ISLB/NPB/WPB (beams), flats (patti), squares, rounds; IS 2062 E250/E350.",
+      "billing_specifics": [
+        "Per MT on theoretical sectional weight (kg/m from IS 808 handbook) × length, or actual weight.",
+        "Section extra over a base section (e.g. ISA 50×50 base; heavy beams/light angles carry extras).",
+        "Length extra for non-standard / cut lengths; 'cut piece' sale at retail per kg.",
+        "MTC (IS 2062 grade, heat no.) demanded by projects; secondary-rolled sections sold without MTC at discount."
+      ]
+    },
+    {
+      "id": "vert.steel_metals_scrap.flat_products",
+      "name": "Sheets, plates and coils — HR, CR, GP, GC, PPGI, chequered, electrical",
+      "notes": "HR coils/sheets/plates (IS 2062), CR coils (IS 513), GP/GI (IS 277 zinc coat Z120-Z275), GC corrugated roofing, colour-coated PPGI/PPGL (galvalume), chequered plates.",
+      "billing_specifics": [
+        "Per MT for coils/plates; per kg or per sheet for retail; roofing sheets per running foot / per sheet / per kg.",
+        "Thickness extra (below 2 mm HR / thin CR), width extra (non-standard widths), coating extra per GSM, colour extra.",
+        "Service-centre processing: slitting, cut-to-length (CTL), shearing, blanking, per MT charges.",
+        "Sheet weight = thickness(mm) × width(m) × length(m) × 7.85 kg; coil sold on actual weight with tag weight."
+      ]
+    },
+    {
+      "id": "vert.steel_metals_scrap.pipes_tubes",
+      "name": "Pipes and tubes — ERW/GI/MS black, hollow sections, seamless",
+      "notes": "IS 1239 (L/M/H class, 15-150 NB), IS 3589 large dia, IS 4923 square/rectangular hollow sections (SHS/RHS), IS 1161 structural tubes.",
+      "billing_specifics": [
+        "Per MT (dealer) or per kg / per length of 6 m (retail); GI pipe per length common in hardware shops.",
+        "Class L/M/H (light/medium/heavy, 'A/B/C class' colloquially) changes weight per metre.",
+        "Threading & socket extra per length; galvanizing extra per MT over black pipe."
+      ]
+    },
+    {
+      "id": "vert.steel_metals_scrap.stainless_steel",
+      "name": "Stainless steel — sheets, coils, pipes, bars, utensil circles",
+      "notes": "Grades 304/304L/316/202/201/409/430/J4; finishes 2B, BA, No.4, HL, mirror (No.8).",
+      "billing_specifics": [
+        "Per kg, grade-wise; 304 tracks nickel (LME Ni) + ferro-chrome; 200-series cheaper.",
+        "Finish extra / PVC-coating extra per kg; cut-to-size circles (Jagadhri, Wazirpur, Ahmedabad).",
+        "Weight = t × w × l × 7.93 (304) kg; grade verification via spectro / MTC."
+      ]
+    },
+    {
+      "id": "vert.steel_metals_scrap.non_ferrous",
+      "name": "Non-ferrous — copper, brass, aluminium, zinc, lead, nickel",
+      "notes": "Copper cathode/rods (8 mm CCR), wire, sheets; brass rods/billets (Jamnagar, Rajkot, Moradabad, Rewari); aluminium ingots, wire rods, extrusions, sheets; zinc/lead ingots.",
+      "billing_specifics": [
+        "Rate = LME (USD/t) × exchange rate + import-parity duty + premium; or MCX settlement price (₹/kg) + premium ₹/kg.",
+        "Provisional invoice at day's rate, final price fixed on quotational period (QP) average → debit/credit note.",
+        "Conversion/fabrication charges per kg added over metal value for rods, wires, extrusions.",
+        "Brass priced as copper-zinc formula: (Cu% × Cu rate + Zn% × Zn rate) + conversion."
+      ]
+    },
+    {
+      "id": "vert.steel_metals_scrap.scrap_trade",
+      "name": "Scrap — kabadi, scrap dealers, aggregators, ship-breaking, furnace supply",
+      "notes": "Chain: household kabadi/pheri-wala → local godown (bhangar/aakri) → scrap dealer/aggregator → induction furnace / re-roller / foundry / secondary aluminium smelter. Ship-breaking at Alang (GJ).",
+      "billing_specifics": [
+        "Per kg (kabadi) or per MT (dealer → furnace); grades HMS 1, HMS 2, HMS 1&2 80:20, shredded, CRC bundles, turnings, borings, cast iron (CI) scrap, re-rollable plates, Al (Taint Tabor, Tense, utensil), Cu (Berry/Candy, Millberry, Birch/Cliff), brass honey, SS 304/202 scrap.",
+        "Deductions at furnace gate: dust/mud (mitti kat), moisture, oil on turnings, attached non-metal, tare (bori, cart, drum), rejection of sealed/explosive items.",
+        "Weighbridge slip (kanta parchi) gross/tare/net drives billing.",
+        "Tax layers: GST 18%; RCM on purchases from unregistered (Oct 2024); GST TDS 2% by registered buyer on B2B metal scrap (10 Oct 2024); income-tax TCS 1% on scrap (206C(1) → sec 394)."
+      ]
+    },
+    {
+      "id": "vert.steel_metals_scrap.semis_primary_inputs",
+      "name": "Semis & primary inputs — pig iron, sponge iron (DRI), billets, ingots, ferro-alloys",
+      "notes": "Raipur/Durgapur/Odisha sponge iron, billets & ingots sold to re-rollers; ferro-alloys (Fe-Si, Si-Mn) to furnaces.",
+      "billing_specifics": [
+        "Per MT ex-plant; FOR destination for trucks; Fe(M) metallisation % and fines % adjustments on DRI.",
+        "Quality penalties/bonus per % of Fe/C/S/P outside spec — via debit/credit note."
+      ]
+    },
+    {
+      "id": "vert.steel_metals_scrap.fabrication_job_work",
+      "name": "Fabrication & job work — cutting, bending, galvanising, structural fabrication",
+      "notes": "Job workers on principal's steel (sec 143 challan) and own-material fabricators (sheds, gates, grills, PEB).",
+      "billing_specifics": [
+        "Per kg / per MT fabrication rate on finished weight; galvanising per kg; painting per sq m or per kg.",
+        "Job work on principal's material: invoice only for job charges; scrap/offcuts returned or adjusted.",
+        "Erection at site often per MT; fabrication + erection = works contract when on immovable property."
+      ]
+    },
+    {
+      "id": "vert.steel_metals_scrap.retail_loha_shop",
+      "name": "Retail loha/hardware-cum-steel shop",
+      "notes": "Village or town shop selling sariya, angles, patti, GI sheets, pipes, wire by kg or piece; often composition or unregistered.",
+      "billing_specifics": [
+        "Per kg rate board updated daily ('aaj ka rate'), per piece for sheets/pipes, cash memo or kacha parchi.",
+        "Weighed on platform scale; bundles broken; cutting by gas/hacksaw charged per cut."
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.manufacturer",
+    "role.distributor",
+    "role.dealer",
+    "role.sub_dealer",
+    "role.retailer",
+    "role.wholesaler",
+    "role.trader_stockist",
+    "role.job_worker",
+    "role.contractor",
+    "role.importer",
+    "role.broker"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.walk_in_counter",
+    "chan.dealer_network",
+    "chan.institutional",
+    "chan.b2g_tender",
+    "chan.gem_portal",
+    "chan.auction",
+    "chan.import",
+    "chan.branch_transfer"
+  ],
+  "hsn_sac": [
+    {
+      "code": "7201",
+      "description": "Pig iron and spiegeleisen",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7203",
+      "description": "Sponge iron / DRI",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7204",
+      "description": "Ferrous waste and scrap; remelting scrap ingots (HMS, turnings, CI scrap)",
+      "gst_rate_pct": 18,
+      "notes": "RCM when supplied by unregistered person to registered person (from Oct 2024 — verify notification). GST TDS 2% on B2B supply (from 10 Oct 2024).",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7206",
+      "description": "Iron & non-alloy steel ingots",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7207",
+      "description": "Semi-finished non-alloy steel (billets, blooms, slabs)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7208",
+      "description": "Flat-rolled, width ≥600 mm, hot-rolled (HR coils/plates/sheets)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7209",
+      "description": "Flat-rolled, width ≥600 mm, cold-rolled (CR)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7210",
+      "description": "Flat-rolled, clad/plated/coated (GP/GI, galvalume, PPGI, tinplate)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7211",
+      "description": "Flat-rolled, width <600 mm, not clad (HR/CR strips)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7213",
+      "description": "Bars and rods, hot-rolled, in irregularly wound coils (wire rod)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7214",
+      "description": "Other bars and rods, forged/hot-rolled (TMT rebars, rounds)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7216",
+      "description": "Angles, shapes and sections (ISA, ISMC, ISMB)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7217",
+      "description": "Wire of iron/non-alloy steel (binding wire, GI wire)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7218-7223",
+      "description": "Stainless steel — ingots, flat-rolled (7219/7220), bars (7222), wire (7223)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7228",
+      "description": "Bars, rods, angles of other alloy steel",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7304",
+      "description": "Seamless tubes and pipes",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7306",
+      "description": "Other tubes, pipes, hollow profiles (ERW, GI, SHS/RHS)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7308",
+      "description": "Structures and parts (fabricated), PEB, sheds, gates",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7317",
+      "description": "Nails, tacks, staples",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7318",
+      "description": "Screws, bolts, nuts, washers",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7403",
+      "description": "Refined copper and copper alloys, unwrought (cathode, brass billets)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7404",
+      "description": "Copper waste and scrap (incl. brass scrap)",
+      "gst_rate_pct": 18,
+      "notes": "RCM from unregistered; GST TDS 2% B2B — as for 7204.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7407",
+      "description": "Copper bars, rods, profiles (CCR, brass rods)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7408",
+      "description": "Copper wire",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7409",
+      "description": "Copper plates, sheets, strip",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7411",
+      "description": "Copper tubes and pipes",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7601",
+      "description": "Unwrought aluminium (ingots, billets)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7602",
+      "description": "Aluminium waste and scrap",
+      "gst_rate_pct": 18,
+      "notes": "RCM from unregistered; GST TDS 2% B2B.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7604",
+      "description": "Aluminium bars, rods, profiles (extrusions)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7606",
+      "description": "Aluminium plates, sheets, strip",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7801/7901",
+      "description": "Unwrought lead / zinc",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7802/7902",
+      "description": "Lead / zinc waste and scrap",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7202",
+      "description": "Ferro-alloys",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9988",
+      "description": "Job work — manufacturing services on physical inputs owned by others (cutting, bending, galvanising, fabrication)",
+      "gst_rate_pct": 18,
+      "notes": "GST 2.0 retained 5% only for specified job work (textiles, food, printing etc.); metal job work believed 18% — verify current entry.",
+      "confidence": "verify"
+    },
+    {
+      "code": "9954",
+      "description": "Works contract — fabrication & erection of structures at site",
+      "gst_rate_pct": 18,
+      "notes": "Default works contract rate.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9965/9967",
+      "description": "GTA freight / supporting transport (if billed by transporter)",
+      "gst_rate_pct": 5,
+      "notes": "GTA 5% RCM/forward without ITC or 18% with ITC (opt-in).",
+      "confidence": "statutory"
+    }
+  ],
+  "billing_models": [
+    "bm.weight_based",
+    "bm.per_piece",
+    "bm.length_based",
+    "bm.contract_rate",
+    "bm.job_work_conversion",
+    "bm.auction",
+    "bm.cost_plus"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.steel_metals_scrap.weighbridge_slip_no",
+      "name": "Weighbridge / kanta slip number",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "WB slip",
+          "kanta parchi",
+          "weighment slip",
+          "weight slip"
+        ],
+        "hi_latn": [
+          "kanta parchi",
+          "dharam kanta parchi"
+        ],
+        "mr_latn": [
+          "vajan pavti"
+        ]
+      },
+      "examples": [
+        "WB/2312/4471"
+      ]
+    },
+    {
+      "id": "fld.steel_metals_scrap.vehicle_no",
+      "name": "Vehicle number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "truck no",
+          "veh no",
+          "lorry no",
+          "gaadi no"
+        ],
+        "hi_latn": [
+          "gaadi number"
+        ]
+      },
+      "validation": "^[A-Z]{2}[0-9]{1,2}[A-Z]{0,3}[0-9]{4}$",
+      "examples": [
+        "MH21AB4512"
+      ]
+    },
+    {
+      "id": "fld.steel_metals_scrap.gross_weight",
+      "name": "Gross weight (loaded vehicle)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "gross",
+          "gr wt",
+          "bhara vajan"
+        ],
+        "hi_latn": [
+          "bhari gaadi"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.tare_weight",
+      "name": "Tare weight (empty vehicle)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tare",
+          "empty wt",
+          "khali gaadi"
+        ],
+        "hi_latn": [
+          "khali vajan",
+          "tare"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.net_weight",
+      "name": "Net weight",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": true,
+      "aliases": {
+        "en": [
+          "net",
+          "net wt",
+          "N.W."
+        ],
+        "hi_latn": [
+          "shuddh vajan",
+          "net vajan"
+        ]
+      },
+      "validation": "gross − tare (± 0 kg; WB resolution 10/20 kg)"
+    },
+    {
+      "id": "fld.steel_metals_scrap.price_basis",
+      "name": "Price basis / delivery terms",
+      "type": "enum",
+      "enum": [
+        "ex_yard",
+        "ex_works",
+        "ex_godown",
+        "FOR_destination",
+        "FOR_site",
+        "FOT"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "ex-works",
+          "ex-yard",
+          "FOR",
+          "delivered",
+          "door delivery"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.weight_basis",
+      "name": "Weight basis",
+      "type": "enum",
+      "enum": [
+        "actual_weighbridge",
+        "theoretical",
+        "tag_weight",
+        "mill_weight"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "wt basis",
+          "actual wt",
+          "theoretical wt",
+          "TW",
+          "AW"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.mtc_no",
+      "name": "Mill test certificate number",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "MTC",
+          "TC no",
+          "test certificate",
+          "mill TC"
+        ]
+      },
+      "examples": [
+        "MTC/24-25/88123"
+      ]
+    },
+    {
+      "id": "fld.steel_metals_scrap.lr_no",
+      "name": "LR / bilty number",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GR no",
+          "bilty",
+          "LR",
+          "builty"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.eway_bill_no",
+      "name": "E-way bill number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EWB",
+          "e-way",
+          "eway no"
+        ]
+      },
+      "validation": "12 digits"
+    },
+    {
+      "id": "fld.steel_metals_scrap.price_reference",
+      "name": "Metal price reference (LME/MCX/mill price list date)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LME",
+          "MCX",
+          "base price ref",
+          "price list no",
+          "mill circular"
+        ]
+      },
+      "examples": [
+        "MCX Cu 15-Dec-2026 settlement",
+        "LME Al cash 3-month avg Nov-26"
+      ]
+    },
+    {
+      "id": "fld.steel_metals_scrap.exchange_rate",
+      "name": "Exchange rate used (USD/INR)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RBI ref rate",
+          "TT selling",
+          "SBI TT",
+          "ex rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.tcs_applicable",
+      "name": "TCS (scrap/income-tax) applicable",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "TCS 206C(1)",
+          "TCS 1%",
+          "TCS u/s 394"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.gst_tds_applicable",
+      "name": "GST TDS on metal scrap applicable",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST TDS 2%",
+          "TDS u/s 51",
+          "scrap TDS"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.buyer_pan",
+      "name": "Buyer PAN (TCS/194Q)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PAN"
+        ]
+      },
+      "validation": "^[A-Z]{5}[0-9]{4}[A-Z]$"
+    },
+    {
+      "id": "fld.steel_metals_scrap.po_no",
+      "name": "Purchase order / rate contract no",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PO",
+          "order no",
+          "RC no"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.site_address",
+      "name": "Delivery site / ship-to",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "site",
+          "ship to",
+          "consignee",
+          "delivery at"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.rcm_flag",
+      "name": "Reverse charge applicable",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RCM",
+          "reverse charge Y/N",
+          "tax payable on reverse charge"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.qp_period",
+      "name": "Quotational period for final pricing",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "QP",
+          "M+1 average",
+          "pricing period"
+        ]
+      },
+      "examples": [
+        "M-1 LME avg",
+        "Day of dispatch"
+      ]
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.steel_metals_scrap.product_category",
+      "name": "Product category",
+      "type": "enum",
+      "enum": [
+        "TMT",
+        "wire_rod",
+        "angle",
+        "channel",
+        "beam",
+        "flat",
+        "round",
+        "square",
+        "HR_coil",
+        "HR_sheet",
+        "plate",
+        "CR_coil",
+        "CR_sheet",
+        "GP_coil",
+        "GC_sheet",
+        "PPGI",
+        "chequered_plate",
+        "ERW_pipe",
+        "GI_pipe",
+        "SHS_RHS",
+        "SS_sheet",
+        "SS_pipe",
+        "copper",
+        "brass",
+        "aluminium",
+        "zinc",
+        "lead",
+        "scrap",
+        "pig_iron",
+        "sponge_iron",
+        "billet",
+        "binding_wire"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "item",
+          "material",
+          "product"
+        ],
+        "hi_latn": [
+          "saman",
+          "maal"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.dia_mm",
+      "name": "Bar diameter (mm)",
+      "type": "enum",
+      "unit": "unit.millimetre",
+      "enum": [
+        "6",
+        "8",
+        "10",
+        "12",
+        "16",
+        "20",
+        "25",
+        "28",
+        "32",
+        "36",
+        "40"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "dia",
+          "size",
+          "Ø",
+          "mm",
+          "sut"
+        ],
+        "hi_latn": [
+          "sut",
+          "soot",
+          "mm"
+        ],
+        "gu_latn": [
+          "sut"
+        ],
+        "mr_latn": [
+          "soot"
+        ]
+      },
+      "validation": "TMT standard diameters per IS 1786",
+      "examples": [
+        "8",
+        "12",
+        "16"
+      ]
+    },
+    {
+      "id": "fld.steel_metals_scrap.grade",
+      "name": "Steel grade",
+      "type": "enum",
+      "enum": [
+        "Fe415",
+        "Fe415D",
+        "Fe500",
+        "Fe500D",
+        "Fe550",
+        "Fe550D",
+        "Fe600",
+        "CRS",
+        "E250",
+        "E350",
+        "E410",
+        "IS513 CR1-CR5",
+        "SS304",
+        "SS304L",
+        "SS316",
+        "SS202",
+        "SS201",
+        "SS409",
+        "SS430"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "grade",
+          "Fe",
+          "quality"
+        ]
+      },
+      "examples": [
+        "Fe500D",
+        "E250BR",
+        "304"
+      ]
+    },
+    {
+      "id": "fld.steel_metals_scrap.length_m",
+      "name": "Bar / section / pipe length (m)",
+      "type": "number",
+      "unit": "unit.metre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "length",
+          "L",
+          "lambai"
+        ],
+        "hi_latn": [
+          "lambai"
+        ]
+      },
+      "validation": "TMT standard 12 m; pipes 6 m; sections 5.5–13 m",
+      "examples": [
+        "12",
+        "6"
+      ]
+    },
+    {
+      "id": "fld.steel_metals_scrap.pieces",
+      "name": "Number of pieces / bars",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pcs",
+          "nos",
+          "bars",
+          "lengths"
+        ],
+        "hi_latn": [
+          "nag",
+          "number",
+          "piece"
+        ],
+        "mr_latn": [
+          "nag"
+        ],
+        "gu_latn": [
+          "nang"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.bundles",
+      "name": "Number of bundles",
+      "type": "quantity",
+      "unit": "unit.bundle",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bdl",
+          "bundles",
+          "bundle"
+        ],
+        "hi_latn": [
+          "bandal",
+          "gaddi",
+          "bhari"
+        ],
+        "gu_latn": [
+          "bandal"
+        ],
+        "mr_latn": [
+          "bandal"
+        ],
+        "ta_latn": [
+          "kattu"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.theoretical_weight_kg",
+      "name": "Theoretical weight (kg)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "TW",
+          "theo wt",
+          "calc wt",
+          "sectional wt"
+        ]
+      },
+      "validation": "TMT: d²/162 × length_m × pieces"
+    },
+    {
+      "id": "fld.steel_metals_scrap.actual_weight_kg",
+      "name": "Actual (weighed) weight (kg)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "AW",
+          "actual wt",
+          "kanta wt",
+          "weighbridge wt"
+        ],
+        "hi_latn": [
+          "kanta vajan",
+          "asli vajan"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.billed_qty_mt",
+      "name": "Billed quantity (MT)",
+      "type": "quantity",
+      "unit": "unit.metric_ton",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty MT",
+          "tonnage",
+          "MT",
+          "ton"
+        ],
+        "hi_latn": [
+          "ton",
+          "tan"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.base_rate",
+      "name": "Base rate per MT / kg",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "basic",
+          "base price",
+          "basic rate",
+          "BP"
+        ],
+        "hi_latn": [
+          "base rate",
+          "bhav"
+        ],
+        "gu_latn": [
+          "bhav"
+        ],
+        "mr_latn": [
+          "dar"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.size_extra",
+      "name": "Size extra per MT",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "size extra",
+          "SE",
+          "dia extra",
+          "size diff"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.grade_extra",
+      "name": "Grade extra per MT",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "grade extra",
+          "GE",
+          "550 extra",
+          "D extra"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.net_rate",
+      "name": "Net rate per MT / kg",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "rate",
+          "net rate",
+          "landed rate"
+        ],
+        "hi_latn": [
+          "bhav",
+          "rate"
+        ]
+      },
+      "validation": "base_rate + size_extra + grade_extra + other extras − discounts"
+    },
+    {
+      "id": "fld.steel_metals_scrap.thickness_mm",
+      "name": "Thickness (mm) / gauge (SWG/BWG)",
+      "type": "number",
+      "unit": "unit.millimetre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "thk",
+          "thickness",
+          "gauge",
+          "SWG",
+          "gej"
+        ],
+        "hi_latn": [
+          "mota",
+          "gej",
+          "gauge"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.width_mm",
+      "name": "Width (mm)",
+      "type": "number",
+      "unit": "unit.millimetre",
+      "required": false,
+      "aliases": {
+        "en": [
+          "width",
+          "W",
+          "chaudai"
+        ],
+        "hi_latn": [
+          "chaudai"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.coating_gsm",
+      "name": "Zinc / AZ coating (GSM)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "coating",
+          "zinc coat",
+          "Z120",
+          "Z275",
+          "AZ150",
+          "GSM"
+        ]
+      },
+      "examples": [
+        "Z120",
+        "Z275",
+        "AZ150"
+      ]
+    },
+    {
+      "id": "fld.steel_metals_scrap.section_designation",
+      "name": "Section designation",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "section",
+          "size",
+          "ISA",
+          "ISMC",
+          "ISMB"
+        ]
+      },
+      "examples": [
+        "ISA 50x50x6",
+        "ISMC 100",
+        "ISMB 200",
+        "Flat 50x6"
+      ]
+    },
+    {
+      "id": "fld.steel_metals_scrap.pipe_nb_od",
+      "name": "Pipe NB / OD",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "NB",
+          "OD",
+          "inch",
+          "suta"
+        ]
+      },
+      "examples": [
+        "25 NB (1\")",
+        "48.3 OD"
+      ]
+    },
+    {
+      "id": "fld.steel_metals_scrap.pipe_class",
+      "name": "Pipe class",
+      "type": "enum",
+      "enum": [
+        "L",
+        "M",
+        "H",
+        "A",
+        "B",
+        "C"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "class",
+          "light",
+          "medium",
+          "heavy",
+          "B class",
+          "C class"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.ss_finish",
+      "name": "Stainless finish",
+      "type": "enum",
+      "enum": [
+        "2B",
+        "BA",
+        "No.1",
+        "No.4",
+        "HL",
+        "Mirror",
+        "PVC"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "finish",
+          "matt",
+          "mirror",
+          "BA"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.lme_mcx_price",
+      "name": "Underlying metal price (LME USD/t or MCX ₹/kg)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LME",
+          "MCX",
+          "base metal price",
+          "LME cash"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.premium",
+      "name": "Premium over LME/MCX",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "premium",
+          "prem",
+          "conversion premium"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.metal_content_pct",
+      "name": "Metal content / composition (%)",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Cu %",
+          "Zn %",
+          "recovery",
+          "yield"
+        ]
+      },
+      "examples": [
+        "Cu 58 / Zn 39 / Pb 3"
+      ]
+    },
+    {
+      "id": "fld.steel_metals_scrap.scrap_grade",
+      "name": "Scrap grade",
+      "type": "enum",
+      "enum": [
+        "HMS1",
+        "HMS2",
+        "HMS1&2 80:20",
+        "shredded",
+        "CRC_bundle",
+        "turnings",
+        "borings",
+        "CI_scrap",
+        "re_rollable",
+        "MS_mixed",
+        "Al_tense",
+        "Al_taint_tabor",
+        "Al_utensil",
+        "Cu_berry_candy",
+        "Cu_millberry",
+        "Cu_birch_cliff",
+        "brass_honey",
+        "SS304_scrap",
+        "SS202_scrap",
+        "battery_lead"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "grade",
+          "scrap type",
+          "maal"
+        ],
+        "hi_latn": [
+          "loha",
+          "bhangar",
+          "kabaad"
+        ],
+        "mr_latn": [
+          "bhangar"
+        ],
+        "ml_latn": [
+          "aakri"
+        ],
+        "kn_latn": [
+          "aakri"
+        ],
+        "ta_latn": [
+          "pazhaya irumbu",
+          "scrap"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.impurity_pct",
+      "name": "Impurity / dust deduction (%)",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "dust",
+          "mitti",
+          "kachra",
+          "impurity"
+        ],
+        "hi_latn": [
+          "mitti kat",
+          "dhool kat",
+          "kachra"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.moisture_pct",
+      "name": "Moisture / oil deduction (%)",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "moisture",
+          "oil",
+          "wet"
+        ],
+        "hi_latn": [
+          "nami",
+          "geela",
+          "tel kat"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.heat_no",
+      "name": "Heat number / cast number",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "heat no",
+          "cast no",
+          "batch"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.brand_mill",
+      "name": "Brand / mill",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "brand",
+          "make",
+          "company",
+          "mill"
+        ]
+      }
+    },
+    {
+      "id": "fld.steel_metals_scrap.is_standard",
+      "name": "IS standard / BIS licence",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IS",
+          "ISI",
+          "BIS",
+          "CM/L"
+        ]
+      },
+      "examples": [
+        "IS 1786:2008",
+        "IS 2062:2011",
+        "IS 277:2018",
+        "IS 1239-1"
+      ]
+    },
+    {
+      "id": "fld.steel_metals_scrap.hsn",
+      "name": "HSN code",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "HSN/SAC"
+        ]
+      },
+      "validation": "4/6/8 digits; chapter 72-81 or 9988"
+    },
+    {
+      "id": "fld.steel_metals_scrap.uom",
+      "name": "Unit of measure",
+      "type": "enum",
+      "enum": [
+        "MT",
+        "KG",
+        "QTL",
+        "NOS",
+        "BDL",
+        "MTR",
+        "SHEET",
+        "RFT",
+        "LENGTH"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "UOM",
+          "unit"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.steel_metals_scrap.metal_value",
+      "name": "Basic metal value (qty × base rate)",
+      "kind": "base_value",
+      "description": "Quantity (MT/kg) × base rate for the grade/size.",
+      "aliases": {
+        "en": [
+          "basic",
+          "basic value",
+          "material value",
+          "amount"
+        ],
+        "hi": [
+          "मूल्य"
+        ],
+        "hi_latn": [
+          "maal ki keemat",
+          "rakam"
+        ],
+        "gu_latn": [
+          "rakam"
+        ],
+        "mr_latn": [
+          "rakkam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "basic",
+          "base rate",
+          "rate/mt",
+          "pmt"
+        ],
+        "regex": [
+          "(?i)\\b(rate|basic)\\s*/?\\s*(p\\.?m\\.?t|mt|ton)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "basis": "fld.steel_metals_scrap.billed_qty_mt",
+        "formula": "billed_qty_mt × base_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "7214",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.dealer",
+          "role.distributor",
+          "role.sub_dealer",
+          "role.retailer",
+          "role.wholesaler"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales — iron & steel",
+        "side": "cr"
+      },
+      "printed_as": [
+        "line amount"
+      ]
+    },
+    {
+      "id": "chg.steel_metals_scrap.size_extra",
+      "name": "Size extra (dia / section extra)",
+      "kind": "charge",
+      "description": "Premium per MT for sizes other than the base size (8/10 mm and 28/32 mm TMT; light/heavy sections).",
+      "aliases": {
+        "en": [
+          "size extra",
+          "SE",
+          "dia extra",
+          "size diff"
+        ],
+        "hi_latn": [
+          "size extra",
+          "sut extra"
+        ],
+        "gu_latn": [
+          "size vadharo"
+        ],
+        "mr_latn": [
+          "size jada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "size extra",
+          "dia extra",
+          "size diff"
+        ],
+        "regex": [
+          "(?i)size\\s*(extra|diff)"
+        ],
+        "co_occurs_with": [
+          "fld.steel_metals_scrap.dia_mm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "billed_qty_mt × size_extra_per_mt (e.g. 8 mm +₹2,000–3,500; 10 mm +₹1,000–2,000; 32 mm +₹500–1,500)",
+        "typical_range": {
+          "INR_per_MT": [
+            0,
+            4000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "printed_as": [
+        "separate column",
+        "merged into rate"
+      ],
+      "edge_cases": [
+        "Often merged into rate; for audit split net_rate − base_rate."
+      ]
+    },
+    {
+      "id": "chg.steel_metals_scrap.grade_extra",
+      "name": "Grade extra (Fe550D / CRS / EQR)",
+      "kind": "charge",
+      "description": "Premium for higher or special grades over Fe500/Fe500D base.",
+      "aliases": {
+        "en": [
+          "grade extra",
+          "GE",
+          "550D extra",
+          "CRS extra"
+        ],
+        "hi_latn": [
+          "grade extra"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "grade extra",
+          "550d",
+          "crs extra"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "billed_qty_mt × grade_extra_per_mt",
+        "typical_range": {
+          "INR_per_MT": [
+            300,
+            2500
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.section_length_extra",
+      "name": "Section / length extra",
+      "kind": "charge",
+      "description": "Extra for non-standard sections, odd lengths, heavy/light sections, cut lengths from mill.",
+      "aliases": {
+        "en": [
+          "length extra",
+          "section extra",
+          "cut length extra",
+          "odd length"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "length extra",
+          "section extra",
+          "odd length"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "billed_qty_mt × extra_per_mt"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.thickness_width_extra",
+      "name": "Thickness / width extra (flat products)",
+      "kind": "charge",
+      "description": "Extra per MT for thin gauges, non-standard widths, tight tolerance.",
+      "aliases": {
+        "en": [
+          "thickness extra",
+          "width extra",
+          "gauge extra",
+          "thk extra"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "thickness extra",
+          "width extra",
+          "gauge extra"
+        ],
+        "co_occurs_with": [
+          "fld.steel_metals_scrap.thickness_mm",
+          "fld.steel_metals_scrap.width_mm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "billed_qty_mt × (thk_extra + width_extra)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.coating_colour_extra",
+      "name": "Coating / colour extra (GP, PPGI)",
+      "kind": "charge",
+      "description": "Extra per MT for zinc coating class (Z120→Z275), AZ coating or colour (PPGI/PPGL).",
+      "aliases": {
+        "en": [
+          "coating extra",
+          "zinc extra",
+          "colour extra",
+          "GSM extra"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "coating extra",
+          "zinc extra",
+          "colour extra",
+          "gsm"
+        ],
+        "co_occurs_with": [
+          "fld.steel_metals_scrap.coating_gsm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "billed_qty_mt × coating_extra_per_mt"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.loose_bundle_extra",
+      "name": "Loose / bundle-break extra",
+      "kind": "charge",
+      "description": "Retail/dealer extra when bundles are broken and loose bars sold.",
+      "aliases": {
+        "en": [
+          "loose extra",
+          "bundle break",
+          "loose bar"
+        ],
+        "hi_latn": [
+          "khula maal extra",
+          "bandal tod"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "loose extra",
+          "bundle break"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_piece"
+        ],
+        "formula": "loose_qty_mt × extra or pieces × ₹/piece"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.cutting_bending",
+      "name": "Cutting & bending (CAB) charges",
+      "kind": "charge",
+      "description": "Cut-to-length and bending of rebars as per bar bending schedule (BBS) at service centre or site.",
+      "aliases": {
+        "en": [
+          "cutting bending",
+          "CAB",
+          "C&B",
+          "BBS charges",
+          "cut & bend"
+        ],
+        "hi_latn": [
+          "katai mudai",
+          "katai-modai",
+          "cutting bending"
+        ],
+        "mr_latn": [
+          "kapne vakavne"
+        ],
+        "ta_latn": [
+          "vettu madippu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cutting & bending",
+          "cab",
+          "c&b",
+          "bbs"
+        ],
+        "regex": [
+          "(?i)\\bc\\s*&\\s*b\\b",
+          "(?i)cut(ting)?\\s*(&|and)\\s*bend"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "cab_qty_mt × rate_per_mt (₹1,500–3,500/MT)",
+        "typical_range": {
+          "INR_per_MT": [
+            1200,
+            4000
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "With supply of bars → composite supply, principal = steel (18%). Standalone on customer's bars → job work 9988 (18%, verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "Process scrap (end cuts) may be retained by processor and credited or ignored."
+      ]
+    },
+    {
+      "id": "chg.steel_metals_scrap.cutting_per_cut",
+      "name": "Cutting charges per cut (retail / sections / pipes)",
+      "kind": "charge",
+      "description": "Hacksaw/gas/chop-saw cuts charged per cut at retail.",
+      "aliases": {
+        "en": [
+          "cutting",
+          "cut charges",
+          "per cut"
+        ],
+        "hi_latn": [
+          "katai",
+          "kataai",
+          "cutting"
+        ],
+        "gu_latn": [
+          "kapai"
+        ],
+        "mr_latn": [
+          "kapai"
+        ],
+        "ta_latn": [
+          "vettu kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cutting",
+          "per cut",
+          "katai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "number_of_cuts × rate_per_cut (₹10–100)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.slitting_ctl",
+      "name": "Slitting / cut-to-length / shearing charges",
+      "kind": "charge",
+      "description": "Service-centre processing of coils into slits or sheets.",
+      "aliases": {
+        "en": [
+          "slitting",
+          "CTL",
+          "cut to length",
+          "shearing",
+          "decoiling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "slitting",
+          "ctl",
+          "cut to length",
+          "shearing",
+          "decoiling"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "processed_qty_mt × rate (₹400–1,200/MT)",
+        "typical_range": {
+          "INR_per_MT": [
+            300,
+            1500
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.binding_wire",
+      "name": "Binding wire (tie wire)",
+      "kind": "base_value",
+      "description": "Annealed binding wire sold with rebar, separate line per kg.",
+      "aliases": {
+        "en": [
+          "binding wire",
+          "tie wire",
+          "BW",
+          "annealed wire"
+        ],
+        "hi_latn": [
+          "bandhai taar",
+          "baandhne ka taar",
+          "binding taar"
+        ],
+        "mr_latn": [
+          "bandhani tar"
+        ],
+        "ta_latn": [
+          "kattu kambi"
+        ],
+        "te_latn": [
+          "binding wire"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "binding wire",
+          "tie wire",
+          "bandhai"
+        ],
+        "co_occurs_with": [
+          "fld.steel_metals_scrap.dia_mm"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg × rate_per_kg (≈1% of rebar weight is typical consumption)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "7217",
+        "notes": "Separate goods; 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.loading_mt",
+      "name": "Loading charges per MT (crane / hydra / manual)",
+      "kind": "charge",
+      "description": "Loading at yard by crane, hydra or labour; per MT or per vehicle.",
+      "aliases": {
+        "en": [
+          "loading",
+          "crane loading",
+          "hydra charges",
+          "lifting"
+        ],
+        "hi_latn": [
+          "chadhai",
+          "lodding",
+          "loading"
+        ],
+        "mr_latn": [
+          "chadhai",
+          "loding"
+        ],
+        "gu_latn": [
+          "chadhamani"
+        ],
+        "ta_latn": [
+          "etrukooli"
+        ],
+        "te_latn": [
+          "loading hamali"
+        ],
+        "kn_latn": [
+          "hamali"
+        ],
+        "bn_latn": [
+          "bojhai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "loading",
+          "crane",
+          "hydra",
+          "chadhai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_trip"
+        ],
+        "formula": "qty_mt × ₹/MT (₹100–400) or flat per truck"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Part of composite supply when supplier loads goods it sells.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.mathadi_levy",
+      "name": "Mathadi / union hamali levy (Maharashtra) / headload union charges (Kerala)",
+      "kind": "charge",
+      "description": "Statutory-board-linked loading/unloading levy in Maharashtra markets (Kalamboli steel market) and union headload charges in Kerala.",
+      "aliases": {
+        "en": [
+          "mathadi",
+          "hamali levy",
+          "union charges",
+          "headload"
+        ],
+        "mr": [
+          "माथाडी"
+        ],
+        "mr_latn": [
+          "mathadi",
+          "mathadi levy",
+          "hamali"
+        ],
+        "ml_latn": [
+          "chumattu kooli",
+          "nokku kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mathadi",
+          "hamali levy",
+          "nokku kooli",
+          "chumattu"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_unit"
+        ],
+        "formula": "qty × board rate (verify current board rate)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "When recovered by supplier as part of sale → composite; when paid on behalf of buyer at actuals, may be pure-agent reimbursement.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": [
+          "state.MH",
+          "state.KL"
+        ]
+      },
+      "edge_cases": [
+        "Kerala 'nokku kooli' (charge without work) is unlawful; still appears on informal slips — flag."
+      ]
+    },
+    {
+      "id": "chg.steel_metals_scrap.yard_storage",
+      "name": "Yard rent / storage / holding charges",
+      "kind": "charge",
+      "description": "Charged when buyer delays lifting booked material beyond free days.",
+      "aliases": {
+        "en": [
+          "yard rent",
+          "storage",
+          "holding charges",
+          "ground rent"
+        ],
+        "hi_latn": [
+          "godown bhada",
+          "jagah bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "yard rent",
+          "storage",
+          "holding"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.per_weight"
+        ],
+        "formula": "qty_mt × ₹/MT/day × days beyond free period"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9967",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.theoretical_actual_adjustment",
+      "name": "Theoretical vs actual weight adjustment",
+      "kind": "adjustment",
+      "description": "Credit/debit for difference between theoretical and weighed weight when contract is on one basis and supply billed on the other.",
+      "aliases": {
+        "en": [
+          "weight difference",
+          "TW/AW diff",
+          "weight variation",
+          "rolling margin"
+        ],
+        "hi_latn": [
+          "vajan farak",
+          "kam vajan",
+          "kanta farak"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "weight difference",
+          "weight variation",
+          "tw/aw",
+          "rolling margin"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "(contract_basis_weight − billed_weight) × net_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Post-sale correction via credit/debit note (sec 34) with GST.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "edge_cases": [
+        "Secondary mills roll on the minus side (bar lighter than nominal); buyer on theoretical billing overpays — rule rule.steel_metals_scrap.rolling_tolerance flags it."
+      ]
+    },
+    {
+      "id": "chg.steel_metals_scrap.short_weight_deduction",
+      "name": "Short weight deduction at receiver's weighbridge",
+      "kind": "deduction",
+      "description": "Buyer deducts difference when its weighbridge shows less than invoice weight beyond tolerance (often 0.2–0.5%).",
+      "aliases": {
+        "en": [
+          "short weight",
+          "shortage",
+          "weight short"
+        ],
+        "hi_latn": [
+          "kam vajan",
+          "shortage",
+          "ghat"
+        ],
+        "mr_latn": [
+          "kami vajan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "short weight",
+          "shortage",
+          "weight short"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "max(0, invoice_wt − receiver_wt − tolerance_wt) × rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Settled by debit note from buyer / credit note by seller.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.scrap_dust_deduction",
+      "name": "Dust / mud / impurity deduction (scrap)",
+      "kind": "deduction",
+      "description": "Percentage or kg cut from scrap weight for dust, mud, rust flakes, attached non-metals.",
+      "aliases": {
+        "en": [
+          "dust deduction",
+          "impurity",
+          "kachra cut",
+          "dirt"
+        ],
+        "hi": [
+          "मिट्टी कट"
+        ],
+        "hi_latn": [
+          "mitti kat",
+          "mitti kaat",
+          "dhool kat",
+          "kachra kat",
+          "katauti",
+          "kat"
+        ],
+        "mr_latn": [
+          "mati kapat",
+          "ghat"
+        ],
+        "gu_latn": [
+          "dhul kapat",
+          "kapat"
+        ],
+        "ta_latn": [
+          "mann kazhivu"
+        ],
+        "pa_latn": [
+          "mitti kaat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "mitti",
+          "dust",
+          "impurity",
+          "kachra",
+          "katauti"
+        ],
+        "regex": [
+          "(?i)(mitti|dhool|dust)\\s*(kat|kaat|cut)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_weight"
+        ],
+        "formula": "net_wt × impurity_pct/100 (deducted kg) — typical 0.5–5%",
+        "typical_range": {
+          "pct": [
+            0.5,
+            5
+          ]
+        }
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Reduces quantity/value before tax.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.wholesaler",
+          "role.trader_stockist",
+          "role.dealer",
+          "role.retailer"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "deducted kg",
+        "less x%"
+      ]
+    },
+    {
+      "id": "chg.steel_metals_scrap.moisture_oil_deduction",
+      "name": "Moisture / oil deduction (turnings, borings, wet scrap)",
+      "kind": "deduction",
+      "description": "Cut for coolant/oil on turnings and moisture on rain-soaked scrap.",
+      "aliases": {
+        "en": [
+          "moisture",
+          "oil cut",
+          "wet deduction"
+        ],
+        "hi_latn": [
+          "nami kat",
+          "tel kat",
+          "geela kat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "moisture",
+          "oil cut",
+          "wet"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "net_wt × moisture_pct/100"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.wholesaler",
+          "role.trader_stockist",
+          "role.dealer",
+          "role.retailer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.tare_bag_deduction",
+      "name": "Tare / bori / cart deduction",
+      "kind": "deduction",
+      "description": "Weight of gunny bags, drums, handcart deducted at kabadi godown.",
+      "aliases": {
+        "en": [
+          "tare",
+          "bori kat",
+          "bag weight",
+          "box weight"
+        ],
+        "hi_latn": [
+          "bori kat",
+          "bardana kat",
+          "tare"
+        ],
+        "mr_latn": [
+          "pote kapat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tare",
+          "bori",
+          "bardana"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_piece"
+        ],
+        "formula": "bags × kg_per_bag (0.5–1 kg)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.wholesaler",
+          "role.trader_stockist",
+          "role.dealer",
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.quality_rejection",
+      "name": "Quality rejection / penalty (scrap, DRI, billets)",
+      "kind": "deduction",
+      "description": "Penalty per MT for off-spec chemistry (S, P, Cu), metallisation shortfall, sealed containers or mixed grade.",
+      "aliases": {
+        "en": [
+          "quality penalty",
+          "rejection",
+          "off grade",
+          "downgrade"
+        ],
+        "hi_latn": [
+          "maal kharab",
+          "rejection",
+          "grade kam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rejection",
+          "penalty",
+          "downgrade",
+          "off grade"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.formula"
+        ],
+        "formula": "rejected_mt × rate  |  qty × penalty_per_pct × (spec − actual)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.ldt_price",
+      "name": "Ship-breaking LDT price (Alang)",
+      "kind": "base_value",
+      "description": "Ship bought by light displacement tonne (LDT) in USD/LDT; re-rollable plates & scrap later sold per MT.",
+      "aliases": {
+        "en": [
+          "LDT",
+          "light displacement tonnage",
+          "per LDT"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ldt",
+          "light displacement"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "LDT × USD_per_LDT × exchange_rate (+ customs on import)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": [
+          "state.GJ"
+        ]
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.lme_metal_component",
+      "name": "LME / MCX metal component",
+      "kind": "base_value",
+      "description": "Underlying metal price: LME USD/t × exchange rate ÷ 1000 (₹/kg) or MCX ₹/kg on the pricing date / QP average.",
+      "aliases": {
+        "en": [
+          "LME",
+          "MCX",
+          "metal price",
+          "LME cash",
+          "MCX settlement"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lme",
+          "mcx",
+          "cash settlement",
+          "3-month"
+        ],
+        "regex": [
+          "(?i)\\b(lme|mcx)\\b"
+        ],
+        "co_occurs_with": [
+          "fld.steel_metals_scrap.lme_mcx_price",
+          "fld.steel_metals_scrap.exchange_rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "qty_kg × (LME_usd_t × fx /1000)  |  qty_kg × MCX_rs_kg"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "7403",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.premium_over_lme",
+      "name": "Premium over LME/MCX (producer/dealer premium)",
+      "kind": "charge",
+      "description": "Location/product premium per kg or per MT added to metal component.",
+      "aliases": {
+        "en": [
+          "premium",
+          "prem",
+          "producer premium",
+          "dealer premium"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "premium",
+          "prem"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qty × premium_per_kg"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.conversion_charge",
+      "name": "Conversion / fabrication charges (non-ferrous rods, wire, extrusions)",
+      "kind": "charge",
+      "description": "Per-kg conversion over metal value (e.g. brass rods ₹/kg, Al extrusion ₹/kg, Cu wire drawing).",
+      "aliases": {
+        "en": [
+          "conversion",
+          "labour",
+          "making",
+          "fabrication charges"
+        ],
+        "hi_latn": [
+          "majduri",
+          "conversion",
+          "banwai"
+        ],
+        "gu_latn": [
+          "majuri",
+          "banamani"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "conversion",
+          "making",
+          "fabrication charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "finished_kg × conversion_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Own-metal sale: part of goods value. Customer's metal (job work): SAC 9988 18% (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.price_fixation_adjustment",
+      "name": "Final price fixation adjustment (QP / LME average)",
+      "kind": "adjustment",
+      "description": "Debit/credit note for difference between provisional and final metal price after quotational period.",
+      "aliases": {
+        "en": [
+          "price fixation",
+          "final price",
+          "QP adjustment",
+          "provisional to final"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "price fixation",
+          "final price",
+          "qp",
+          "provisional"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "qty × (final_price − provisional_price)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Debit note (increase) or credit note (decrease) under sec 34.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.price_difference_cn",
+      "name": "Price drop / rate difference credit (mill to dealer)",
+      "kind": "adjustment",
+      "description": "Mill passes market price drop on stock or monthly price support via credit note.",
+      "aliases": {
+        "en": [
+          "rate difference",
+          "price support",
+          "price protection",
+          "RD"
+        ],
+        "hi_latn": [
+          "rate farak"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rate difference",
+          "price support",
+          "price protection"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "eligible_qty_mt × ₹/MT"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "GST reduction allowed only if sec 15(3)/34 conditions met (agreement pre-exists, linked to invoices); otherwise commercial CN without GST.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.distributor",
+          "role.dealer"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.dealer_incentive_cn",
+      "name": "Dealer volume incentive / target CN",
+      "kind": "discount",
+      "description": "Monthly/quarterly tonnage target incentive per MT by credit note.",
+      "aliases": {
+        "en": [
+          "target incentive",
+          "volume incentive",
+          "QD",
+          "slab discount"
+        ],
+        "hi_latn": [
+          "target scheme"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "incentive",
+          "target",
+          "volume discount"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab",
+          "calc.per_weight"
+        ],
+        "formula": "achieved_mt × slab_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.dealer",
+          "role.distributor"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.galvanising_job",
+      "name": "Galvanising charges",
+      "kind": "charge",
+      "description": "Hot-dip galvanising per kg (on post-galvanised weight).",
+      "aliases": {
+        "en": [
+          "galvanizing",
+          "HDG",
+          "zinc coating charges"
+        ],
+        "hi_latn": [
+          "galvanize"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "galvanizing",
+          "galvanising",
+          "hdg"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "galvanised_kg × rate (₹18–35/kg)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.fabrication_charges",
+      "name": "Fabrication charges (per kg / per MT)",
+      "kind": "charge",
+      "description": "Cutting, drilling, welding, assembly of structures; on finished weight.",
+      "aliases": {
+        "en": [
+          "fabrication",
+          "fab charges",
+          "welding",
+          "majduri"
+        ],
+        "hi_latn": [
+          "fabrication",
+          "welding majduri",
+          "banwai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fabrication",
+          "welding",
+          "fab"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "finished_kg × rate (₹12–40/kg)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9988",
+        "notes": "Own-material fabricated structures: goods 7308 18%. Fabrication+erection fixed to building: works contract 9954 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.erection_charges",
+      "name": "Erection charges",
+      "kind": "charge",
+      "description": "Site erection of structural steel / PEB per MT.",
+      "aliases": {
+        "en": [
+          "erection",
+          "installation"
+        ],
+        "hi_latn": [
+          "fitting",
+          "erection"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "erection"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "erected_mt × rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9954",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.painting_primer",
+      "name": "Primer / painting charges",
+      "kind": "charge",
+      "description": "Shot blasting, red-oxide/epoxy primer per kg or per sq m.",
+      "aliases": {
+        "en": [
+          "painting",
+          "primer",
+          "shot blasting",
+          "red oxide"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "primer",
+          "painting",
+          "shot blast"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_area"
+        ],
+        "formula": "kg × rate or sqm × rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.machining_drilling",
+      "name": "Machining / drilling / hole punching",
+      "kind": "charge",
+      "description": "Per hole / per piece machining.",
+      "aliases": {
+        "en": [
+          "drilling",
+          "punching",
+          "holes",
+          "machining"
+        ],
+        "hi_latn": [
+          "ched",
+          "drill"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "drilling",
+          "punching",
+          "holes"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "holes × rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.third_party_testing",
+      "name": "Third-party testing / inspection",
+      "kind": "charge",
+      "description": "NABL lab testing of rebar samples, TPI, spectro test for SS.",
+      "aliases": {
+        "en": [
+          "testing",
+          "TPI",
+          "lab test",
+          "spectro"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "testing",
+          "tpi",
+          "spectro",
+          "inspection"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.actuals"
+        ],
+        "formula": "per sample fee or actuals"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "If incurred as pure agent at actuals in buyer's name → reimbursement outside value.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.kabadi_commission",
+      "name": "Kabadi / aggregator commission (dalali)",
+      "kind": "charge",
+      "description": "Commission to middleman for arranging scrap lots.",
+      "aliases": {
+        "en": [
+          "dalali",
+          "commission",
+          "brokerage"
+        ],
+        "hi_latn": [
+          "dalali",
+          "aadhat",
+          "commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dalali",
+          "commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.percent_of_base"
+        ],
+        "formula": "qty × ₹/kg or % of value"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9961",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.broker",
+          "role.commission_agent"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.offcut_buyback",
+      "name": "Offcut / end-cut scrap buyback credit",
+      "kind": "adjustment",
+      "description": "Credit for process scrap returned by fabricator or retained by processor.",
+      "aliases": {
+        "en": [
+          "offcut credit",
+          "scrap return",
+          "end cut"
+        ],
+        "hi_latn": [
+          "kattan wapsi",
+          "tukda"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "offcut",
+          "end cut",
+          "scrap return"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "scrap_kg × scrap_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Separate supply of scrap by the returner; if job worker returns principal's scrap under challan, no supply.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.rcm_scrap",
+      "name": "RCM on scrap bought from unregistered seller",
+      "kind": "tax",
+      "description": "Registered buyer pays GST 18% under reverse charge on metal scrap purchased from unregistered person; issues self-invoice and payment voucher.",
+      "aliases": {
+        "en": [
+          "RCM",
+          "reverse charge",
+          "self invoice"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "reverse charge",
+          "rcm",
+          "self invoice"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "purchase_value × 18% (CGST 9 + SGST 9, or IGST 18)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "rcm",
+        "rate_pct": 18,
+        "itc": "available",
+        "notes": "Notified Oct 2024 for metal scrap (ch. 72-81) from unregistered to registered — verify notification and effective date.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.wholesaler",
+          "role.trader_stockist",
+          "role.dealer",
+          "role.retailer"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Duties & taxes — RCM payable",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.gst_tds_scrap",
+      "name": "GST TDS 2% on B2B metal scrap",
+      "kind": "tax_withholding",
+      "description": "Registered buyer deducts 2% GST TDS (1% CGST + 1% SGST, or 2% IGST) on taxable value of metal scrap from registered seller.",
+      "aliases": {
+        "en": [
+          "GST TDS",
+          "TDS 2%",
+          "TDS u/s 51",
+          "scrap TDS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "gst tds",
+          "tds 2%",
+          "sec 51"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable_value × 2% (when contract value > ₹2.5 L — verify threshold)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "rate_pct": 2,
+        "notes": "From 10 Oct 2024; memo on invoice, deducted at payment; seller claims credit in electronic cash ledger.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "GST TDS receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.tcs_scrap",
+      "name": "Income-tax TCS 1% on scrap (206C(1) → sec 394)",
+      "kind": "tax_withholding",
+      "description": "Seller collects 1% TCS from buyer on sale of scrap (waste from manufacture/mechanical working).",
+      "aliases": {
+        "en": [
+          "TCS",
+          "TCS on scrap",
+          "206C",
+          "TCS 1%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tcs",
+          "206c",
+          "tcs on scrap"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "invoice_value_incl_gst × 1% (practice; verify inclusion of GST)"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "rate_pct": 1,
+        "notes": "it_1961: 206C(1) scrap; it_2025: sec 394 table (verify sl. no.). Not collected if buyer furnishes declaration for manufacturing use (verify) or is govt etc.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "TCS payable",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.tds_194q_memo",
+      "name": "TDS on purchase of goods 0.1% (194Q → sec 393) memo",
+      "kind": "tax_withholding",
+      "description": "Buyer with turnover > ₹10 cr deducts 0.1% on purchases above ₹50 L from a seller in the year.",
+      "aliases": {
+        "en": [
+          "194Q",
+          "TDS 0.1%",
+          "TDS on purchase"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194q",
+          "tds 0.1"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "(cumulative_purchase − 50,00,000) × 0.1%"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "outside_scope",
+        "rate_pct": 0.1,
+        "notes": "it_1961: 194Q; it_2025: sec 393 (verify sl. no.). Where TCS on scrap applies, TCS prevails and 194Q not applied (verify).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.royalty_ore_inputs",
+      "name": "Mineral royalty / transit fee recovery (DRI/pig iron inputs)",
+      "kind": "reimbursement",
+      "description": "Rare on steel invoices; appears when iron ore fines or flux are resold with royalty pass.",
+      "aliases": {
+        "en": [
+          "royalty",
+          "transit pass fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "royalty",
+          "transit fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "qty × royalty_rate"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.steel_metals_scrap.freight_for_rate",
+      "name": "Freight included in FOR rate",
+      "kind": "informational",
+      "description": "FOR destination price embeds freight; no separate line but landed rate > ex-yard rate.",
+      "aliases": {
+        "en": [
+          "FOR",
+          "delivered rate",
+          "landed"
+        ],
+        "hi_latn": [
+          "gaadi bhada shamil",
+          "bhada sahit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "for site",
+          "delivered",
+          "landed"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "FOR_rate − ex_yard_rate = embedded freight/MT"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "notes": "Composite supply with steel; whole value 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.quantity_discount",
+    "chg.turnover_discount",
+    "chg.rate_difference",
+    "chg.freight_outward",
+    "chg.freight_inward",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.handling",
+    "chg.weighment",
+    "chg.toll",
+    "chg.insurance_transit",
+    "chg.demurrage",
+    "chg.detention",
+    "chg.late_payment_interest",
+    "chg.testing_inspection",
+    "chg.certification_fee",
+    "chg.quality_deduction",
+    "chg.shortage_deduction",
+    "chg.damage_deduction",
+    "chg.brokerage_commission",
+    "chg.advance_adjusted",
+    "chg.previous_balance",
+    "chg.credit_note_adjusted",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.tcs_income_tax",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.compensation_cess_legacy",
+    "chg.dharmada_charity"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Determine billed weight",
+      "formula": "weight_basis=actual → net_wt = gross − tare (WB slip); theoretical → Σ pieces × length_m × d²/162 (TMT) or sectional kg/m × length",
+      "output": "billed_qty"
+    },
+    {
+      "step": 2,
+      "name": "Scrap deductions",
+      "formula": "payable_wt = net_wt − tare_bags − net_wt×(impurity_pct + moisture_pct)/100",
+      "output": "payable_wt"
+    },
+    {
+      "step": 3,
+      "name": "Net rate",
+      "formula": "net_rate = base_rate + size_extra + grade_extra + section/thickness/coating extras (non-ferrous: LME×fx/1000 or MCX + premium + conversion)",
+      "output": "net_rate"
+    },
+    {
+      "step": 4,
+      "name": "Line value",
+      "formula": "line_value = billed_qty × net_rate",
+      "output": "line_value"
+    },
+    {
+      "step": 5,
+      "name": "Processing & service lines",
+      "formula": "+ cutting_bending + slitting + cutting_per_cut + loading + freight (if supplier delivers) + binding wire line",
+      "output": "gross_value"
+    },
+    {
+      "step": 6,
+      "name": "On-invoice discounts",
+      "formula": "taxable_value = gross_value − trade/cash/quantity discounts shown on invoice",
+      "output": "taxable_value"
+    },
+    {
+      "step": 7,
+      "name": "GST",
+      "formula": "intra: CGST 9% + SGST 9% of taxable_value; inter: IGST 18%; RCM purchase: no GST on seller's bill, buyer self-invoices",
+      "output": "gst"
+    },
+    {
+      "step": 8,
+      "name": "Invoice total and round off",
+      "formula": "invoice_total = round(taxable_value + gst)",
+      "output": "invoice_total"
+    },
+    {
+      "step": 9,
+      "name": "TCS (scrap)",
+      "formula": "tcs = 1% × invoice_total (if scrap & seller liable) → added to amount receivable",
+      "output": "tcs"
+    },
+    {
+      "step": 10,
+      "name": "Memo withholdings by buyer",
+      "formula": "gst_tds = 2% × taxable_value (B2B scrap); tds_194q = 0.1% over ₹50 L; net_receivable = invoice_total + tcs − gst_tds − tds",
+      "output": "net_receivable"
+    },
+    {
+      "step": 11,
+      "name": "Post-sale adjustments",
+      "formula": "price fixation / weight difference / rate difference / incentive → debit or credit note with GST",
+      "output": "dn_cn"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "every taxable sale by registered dealer/mill",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.weighbridge_slip",
+      "when": "every truck dispatch / scrap receipt; basis for actual-weight billing",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "consignment > ₹50,000 (inter-state; intra-state as per state limit) — vehicle no. mandatory in Part B",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "seller AATO > ₹5 cr",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "mill test certificate with heat no. for TMT/structural/plates; demanded by projects/govt",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.lorry_receipt",
+      "when": "when goods move through a GTA",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "stock transfer, job work send-out, goods on approval",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.job_work_challan",
+      "when": "sending steel to job worker for cutting/bending/galvanising (sec 143)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "registered buyer purchasing metal scrap from unregistered kabadi",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.payment_voucher",
+      "when": "RCM payment to unregistered supplier",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.purchase_bill_urd",
+      "when": "internal record of kabadi purchase (name, address, weight, rate)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "village loha shop / kabadi parchi",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "rate difference, incentive, short weight, price fixation down",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "price fixation up, quality penalty by buyer",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tcs_certificate",
+      "when": "quarterly to scrap buyers from whom TCS collected",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "GST TDS certificate (GSTR-7A) / income-tax TDS certificate",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.loading_slip",
+      "when": "yard dispatch slip with bundle/piece count",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.purchase_order",
+      "when": "project / OEM purchases with rate contract",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state sale",
+      "notes": "9% on iron/steel/non-ferrous/scrap"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state sale",
+      "notes": "9%"
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state sale / import",
+      "notes": "18%"
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "metal scrap bought from unregistered by registered person",
+      "notes": "18% paid by buyer (verify notification date Oct 2024)"
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "registered recipient of metal scrap from registered supplier; govt/PSU contracts",
+      "notes": "2% of taxable value (10 Oct 2024)"
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "sale of scrap",
+      "notes": "1% — 206C(1) (1961) / sec 394 (2025 Act)"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "buyer purchases > ₹50 L (194Q → 393); contractor payments for fabrication (194C → 393)",
+      "notes": "0.1% / 1-2%"
+    },
+    {
+      "tax": "tax.gst.compensation_cess",
+      "when": "never applied to steel; listed only for legacy detection",
+      "notes": "Abolished 1 Feb 2026"
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "imported scrap, steel, copper, aluminium",
+      "notes": "BCD varies by heading; steel scrap BCD nil (verify); anti-dumping on certain flat products/SS"
+    },
+    {
+      "tax": "tax.customs.anti_dumping",
+      "when": "imports of specified steel/aluminium products from specified countries",
+      "notes": "verify current duties"
+    },
+    {
+      "tax": "tax.customs.safeguard",
+      "when": "steel flat products safeguard duty (provisional 2025 — verify status)",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.steel_metals_scrap.bis_qco_steel",
+      "name": "BIS certification under Steel Quality Control Orders",
+      "applies_when": "manufacture, import, sale of notified steel products (TMT IS 1786, IS 2062, IS 277, IS 513, SS flat products etc.)",
+      "detail": "Selling non-BIS notified steel is an offence; invoice should carry IS no./licence; secondary mills need BIS licence (verify product list).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.steel_metals_scrap.mtc_traceability",
+      "name": "Mill test certificate & heat traceability",
+      "applies_when": "project / govt supplies",
+      "detail": "MTC with chemical & mechanical properties, heat no. tagged to bundles; dealer passes on mill MTC copy.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.steel_metals_scrap.scrap_rcm_self_invoice",
+      "name": "Self-invoice & RCM for scrap from unregistered",
+      "applies_when": "registered dealer buys scrap from kabadi",
+      "detail": "Self-invoice within 30 days, pay RCM in cash, ITC thereafter; keep kabadi ID/address.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.steel_metals_scrap.gst_tds_scrap_registration",
+      "name": "GST TDS registration & GSTR-7 for scrap buyers",
+      "applies_when": "registered buyers of metal scrap from registered sellers",
+      "detail": "Buyer obtains TDS registration (gstreg.tds_deductor), files GSTR-7 monthly by 10th.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.steel_metals_scrap.tcs_scrap_returns",
+      "name": "TCS on scrap — collection, deposit, quarterly statement",
+      "applies_when": "seller of scrap",
+      "detail": "Collect at debit or receipt, deposit by 7th, quarterly TCS statement and certificate (2025 Act forms — verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.steel_metals_scrap.pcb_hazardous_waste",
+      "name": "Pollution control / hazardous waste rules for scrap",
+      "applies_when": "importers & processors of metal scrap, battery lead, e-waste",
+      "detail": "SPCB authorisation, Hazardous & Other Wastes Rules; imported scrap pre-shipment inspection certificate (PSIC) and radiation check (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.steel_metals_scrap.metal_scrap_recycling_policy",
+      "name": "Steel Scrap Recycling Policy / vehicle scrapping (RVSF)",
+      "applies_when": "registered vehicle scrapping facilities, shredders",
+      "detail": "Certificate of deposit for scrapped vehicles; RVSF registration (verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.steel_metals_scrap.cash_limit",
+      "name": "Cash payment/receipt limits",
+      "applies_when": "kabadi purchases in cash; retail sales",
+      "detail": "Payer: business expense in cash > ₹10,000/day to one person disallowed (40A(3) in 1961 Act — verify 2025 Act section); receiver: ₹2 L cash prohibition (269ST).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.steel_metals_scrap.weights_measures",
+      "name": "Legal Metrology — weighbridge verification",
+      "applies_when": "every weighbridge/scale used for trade",
+      "detail": "Annual stamping/verification of weighbridges & platform scales by state Legal Metrology.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.steel_metals_scrap.eway_vehicle",
+      "name": "E-way bill with vehicle number; re-weighment checks",
+      "applies_when": "every steel/scrap truck",
+      "detail": "Mobile squads check weight vs EWB; mismatch → detention/penalty u/s 129.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Kabadi/pheri-wala and village loha shop: per-kg rate chalked daily, platform scale, kacha parchi with item, kg, rate, amount; mitti/bori cut by eye; cash; no GST (unregistered). Retail shop sells sariya by piece/kg, angles per kg, GI sheets per sheet, cutting per cut.",
+    "scale.micro": "Town steel shop / scrap godown, often composition (1%, bill of supply) or regular small taxpayer: handwritten or Tally/Vyapar invoice, rate per kg/quintal, weight from nearby dharam kanta; RCM self-invoices often missed (risk).",
+    "scale.small": "Authorised TMT dealer / scrap dealer: GST invoice per MT with dia-wise lines, pieces & bundles, size/grade extra, loading & freight; WB slip attached; e-way bill per truck; TCS on scrap; GST TDS memo from buyer; monthly CN for mill incentives.",
+    "scale.medium": "Distributor / stockyard / service centre / secondary mill: ERP invoices, e-invoice IRN, MTC per heat, CAB/slitting lines, price circulars with size/grade extra matrix, credit limits, rate-difference CNs, 194Q handling; induction furnaces buying 25–35 MT scrap trucks with lab/visual deductions.",
+    "scale.large": "Integrated mill regional sales / large non-ferrous producer: price list per region with ex-stockyard/FOR rates, freight equalisation, rake dispatch with RR, QP-based provisional invoices then final DN/CN, project contracts with escalation linked to price index.",
+    "scale.enterprise_listed": "Listed steel/non-ferrous majors: SAP e-invoices, distributor-dealer-retailer channel portals, digital MTC/QR on bundles, export invoices (LUT), auction/e-sale of process scrap with TCS & GST TDS, formula pricing (LME + premium + duty parity), hedging-linked settlement."
+  },
+  "role_variations": {
+    "role.manufacturer": "Mill invoices distributors/dealers ex-works or FOR at price-circular rate; size/grade extras; MTC; monthly target and price-support CNs; sells process scrap with TCS 1%.",
+    "role.distributor": "Stockyard buys trucks/rakes from mill, sells to dealers & projects; adds yard handling, CAB; passes mill schemes via CN.",
+    "role.dealer": "Buys from mill/distributor at dealer price; sells per MT to builders & retailers; actual weight billing; freight local; earns per-MT margin and target incentive.",
+    "role.sub_dealer": "Buys from dealer at dealer + margin; sells to retail/local masons; loose bundles; often composition.",
+    "role.retailer": "Loha shop: per kg/piece, cutting per cut, kacha bill or cash memo; combines with hardware/cement.",
+    "role.wholesaler": "Scrap dealer / aggregator: buys per kg from kabadis (RCM), sorts/grades, sells per MT to furnaces with TCS; GST TDS deducted by buyer.",
+    "role.job_worker": "Cutting/bending, galvanising, slitting on principal's material under sec 143 challan; invoices only processing charges (9988).",
+    "role.contractor": "Fabricator/erector: fabrication + erection per MT or per kg; works contract if fixed to structure; TDS 194C → 393.",
+    "role.importer": "Imports scrap/non-ferrous: BCD + SWS + IGST; PSIC; sells per MT; price linked to CFR USD/t.",
+    "role.trader_stockist": "Retail+dealer combo: same shop issues per-MT B2B invoices to builders and per-kg cash memos to walk-ins; two price lists."
+  },
+  "state_variations": [
+    {
+      "state": "state.PB",
+      "detail": "Mandi Gobindgarh — India's largest secondary steel (re-rolling, induction furnace) cluster; imported & domestic scrap, 'Gobindgarh rate' benchmark for HMS and ingots; Ludhiana for fasteners & cycles.",
+      "terms": [
+        "Gobindgarh rate",
+        "billet",
+        "patti"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Raipur/Durg/Bhilai — sponge iron, billets, TMT secondary mills; 'Raipur rate' for TMT & sponge daily; heavy trade in ingots; coal-based DRI fines/char.",
+      "terms": [
+        "Raipur rate",
+        "sponge",
+        "billet"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Jalna TMT hub ('Jalna rate'); Kalamboli (Navi Mumbai) iron & steel market with mathadi hamali levy; Mumbai Bhangarwalas (Kurla, Dharavi); Pune per-MT 'actual weight' billing; Marathi 'bhangar', 'loha'.",
+      "terms": [
+        "Jalna rate",
+        "mathadi",
+        "bhangar",
+        "lokhand"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Alang/Sosiya ship-breaking (per LDT; re-rollable plates sold per MT), Bhavnagar/Sihor re-rolling mills; Jamnagar brass parts (brass rods/scrap per kg linked to Cu/Zn); Ahmedabad SS pipes & sheets.",
+      "terms": [
+        "LDT",
+        "re-rollable",
+        "pitai"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Jagadhri — brass, aluminium utensils & non-ferrous scrap hub; Rewari brassware; Faridabad/Gurugram auto component steel & CR coil service centres; Bahadurgarh.",
+      "terms": [
+        "Jagadhri",
+        "bartan scrap"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Muzaffarnagar/Ghaziabad/Meerut induction furnace & rolling mill cluster consuming HMS; Moradabad brassware (brass scrap & sheets); Kanpur scrap trade; Hindi 'kabaad', 'sariya'.",
+      "terms": [
+        "kabaad",
+        "sariya",
+        "patti"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Mayapuri (vehicle scrap/auto parts), Mundka, Loha Mandi Naraina (steel stockists), Wazirpur (SS pipes/utensil circles); per-kg 'aaj ka bhav'.",
+      "terms": [
+        "loha mandi",
+        "mayapuri"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Howrah/Durgapur — castings, re-rolling, secondary steel; Kolkata Burrabazar iron dealers; Bengali 'lohar rod', 'chhat'.",
+      "terms": [
+        "lohar rod",
+        "chhat"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Jamshedpur/Bokaro — integrated mill dispatch, ancillary fabrication; Giridih sponge iron.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Rourkela, Kalinganagar, Angul, Jharsuguda — integrated steel & sponge iron; aluminium smelters (primary Al ingots, wire rods) with LME-linked pricing.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Ballari/Koppal/Vijayanagara steel belt; Bengaluru dealers; Kannada 'kambi' (rod), 'aakri' (scrap shop).",
+      "terms": [
+        "kambi",
+        "aakri"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Chennai (Parrys/Broadway iron dealers), Coimbatore foundries buying CI & borings; Tamil 'kambi' for TMT, 'irumbu' iron, 'pazhaya saman kadai' scrap.",
+      "terms": [
+        "kambi",
+        "irumbu",
+        "pazhaya irumbu"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Kerala 'kambi' for TMT; 'aakri kada' scrap shops; headload worker union charges at unloading ('nokku kooli' unlawful but reported).",
+      "terms": [
+        "kambi",
+        "aakri",
+        "chumattu kooli",
+        "nokku kooli"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AP",
+      "detail": "Visakhapatnam steel plant dispatch; Vijayawada dealers; Telugu 'kaddi'/'rod', 'inumu' (iron), 'paata saamaanu' scrap.",
+      "terms": [
+        "inumu",
+        "kaddi"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad (Ranigunj/Feelkhana) iron market; Telugu/Urdu mix 'sariya', 'loha'.",
+      "terms": [
+        "sariya"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Bhiwadi/Neemrana secondary steel & rolling; Jaipur dealers; Marwari 'lohe ri chhad'.",
+      "terms": [
+        "chhad"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Pithampur/Indore steel traders, Gwalior/Malanpur re-rolling; Hindi 'sariya', 'gaddar' (girder).",
+      "terms": [
+        "gaddar",
+        "sariya"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Patna/Muzaffarpur dealers; per-kg village sale; Bhojpuri 'chhad', 'sariya'.",
+      "terms": [
+        "chhad"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.AS",
+      "detail": "Guwahati dealers; inbound from mills; special-category registration threshold ₹40 L goods applies (only Manipur, Mizoram, Nagaland, Tripura, etc. at ₹20 L — verify list).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Goa — imports of ship scrap/ores via Mormugao; Konkani 'lokhond'.",
+      "terms": [
+        "lokhond"
+      ],
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "sariya",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.product_category"
+    },
+    {
+      "term": "saria",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.product_category"
+    },
+    {
+      "term": "chhad",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.product_category"
+    },
+    {
+      "term": "kambi",
+      "lang": "ta_latn",
+      "means": "fld.steel_metals_scrap.product_category"
+    },
+    {
+      "term": "kambi",
+      "lang": "ml_latn",
+      "means": "fld.steel_metals_scrap.product_category"
+    },
+    {
+      "term": "kambi",
+      "lang": "kn_latn",
+      "means": "fld.steel_metals_scrap.product_category"
+    },
+    {
+      "term": "kaddi",
+      "lang": "te_latn",
+      "means": "fld.steel_metals_scrap.product_category"
+    },
+    {
+      "term": "patti",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.product_category"
+    },
+    {
+      "term": "chadar",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.product_category"
+    },
+    {
+      "term": "patra",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.product_category"
+    },
+    {
+      "term": "gaddar",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.product_category"
+    },
+    {
+      "term": "jist",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.section_designation"
+    },
+    {
+      "term": "sut",
+      "lang": "gu_latn",
+      "means": "fld.steel_metals_scrap.dia_mm"
+    },
+    {
+      "term": "soot",
+      "lang": "mr_latn",
+      "means": "fld.steel_metals_scrap.dia_mm"
+    },
+    {
+      "term": "nag",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.pieces"
+    },
+    {
+      "term": "bandal",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.bundles"
+    },
+    {
+      "term": "kanta parchi",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.weighbridge_slip_no"
+    },
+    {
+      "term": "dharam kanta",
+      "lang": "hi_latn",
+      "means": "chg.weighment"
+    },
+    {
+      "term": "tulai",
+      "lang": "hi_latn",
+      "means": "chg.weighment"
+    },
+    {
+      "term": "chadhai",
+      "lang": "hi_latn",
+      "means": "chg.steel_metals_scrap.loading_mt"
+    },
+    {
+      "term": "utrai",
+      "lang": "hi_latn",
+      "means": "chg.unloading"
+    },
+    {
+      "term": "bhada",
+      "lang": "hi_latn",
+      "means": "chg.freight_outward"
+    },
+    {
+      "term": "katai mudai",
+      "lang": "hi_latn",
+      "means": "chg.steel_metals_scrap.cutting_bending"
+    },
+    {
+      "term": "bandhai taar",
+      "lang": "hi_latn",
+      "means": "chg.steel_metals_scrap.binding_wire"
+    },
+    {
+      "term": "mitti kat",
+      "lang": "hi_latn",
+      "means": "chg.steel_metals_scrap.scrap_dust_deduction"
+    },
+    {
+      "term": "dhool kat",
+      "lang": "hi_latn",
+      "means": "chg.steel_metals_scrap.scrap_dust_deduction"
+    },
+    {
+      "term": "katauti",
+      "lang": "hi_latn",
+      "means": "chg.steel_metals_scrap.scrap_dust_deduction"
+    },
+    {
+      "term": "bori kat",
+      "lang": "hi_latn",
+      "means": "chg.steel_metals_scrap.tare_bag_deduction"
+    },
+    {
+      "term": "nami kat",
+      "lang": "hi_latn",
+      "means": "chg.steel_metals_scrap.moisture_oil_deduction"
+    },
+    {
+      "term": "kabaad",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.scrap_grade"
+    },
+    {
+      "term": "bhangar",
+      "lang": "mr_latn",
+      "means": "fld.steel_metals_scrap.scrap_grade"
+    },
+    {
+      "term": "aakri",
+      "lang": "ml_latn",
+      "means": "fld.steel_metals_scrap.scrap_grade"
+    },
+    {
+      "term": "aakri",
+      "lang": "kn_latn",
+      "means": "fld.steel_metals_scrap.scrap_grade"
+    },
+    {
+      "term": "pazhaya irumbu",
+      "lang": "ta_latn",
+      "means": "fld.steel_metals_scrap.scrap_grade"
+    },
+    {
+      "term": "raddi",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.scrap_grade"
+    },
+    {
+      "term": "mathadi",
+      "lang": "mr_latn",
+      "means": "chg.steel_metals_scrap.mathadi_levy"
+    },
+    {
+      "term": "nokku kooli",
+      "lang": "ml_latn",
+      "means": "chg.steel_metals_scrap.mathadi_levy"
+    },
+    {
+      "term": "bhav",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.base_rate"
+    },
+    {
+      "term": "vajan",
+      "lang": "hi_latn",
+      "means": "fld.steel_metals_scrap.net_weight"
+    },
+    {
+      "term": "dalali",
+      "lang": "hi_latn",
+      "means": "chg.steel_metals_scrap.kabadi_commission"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "Fe500D",
+      "Fe550D",
+      "TMT",
+      "per MT with dia mm columns",
+      "size extra",
+      "ISMB/ISMC/ISA",
+      "HMS 1&2",
+      "MTC / heat no.",
+      "LME + premium",
+      "MCX copper",
+      "TCS 206C(1) scrap",
+      "GST TDS 2% scrap",
+      "IS 1786",
+      "IS 2062",
+      "kanta parchi with gross/tare/net",
+      "mitti kat"
+    ],
+    "medium": [
+      "bundles + pieces",
+      "binding wire",
+      "cutting & bending",
+      "GP/GC sheet",
+      "SWG/gauge",
+      "Z120/Z275",
+      "NB pipe class",
+      "SS 304/202",
+      "turnings/borings",
+      "brass honey",
+      "LDT"
+    ],
+    "weak": [
+      "kg",
+      "MT",
+      "ton",
+      "rate per kg",
+      "loading",
+      "vehicle no"
+    ],
+    "hsn_prefixes": [
+      "72",
+      "73",
+      "74",
+      "75",
+      "76",
+      "78",
+      "79",
+      "7204",
+      "7214",
+      "7216",
+      "7208",
+      "7210",
+      "7306",
+      "7404",
+      "7602",
+      "9988"
+    ],
+    "units": [
+      "unit.metric_ton",
+      "unit.kilogram",
+      "unit.quintal",
+      "unit.piece",
+      "unit.bundle",
+      "unit.coil",
+      "unit.sheet",
+      "unit.metre",
+      "unit.running_foot"
+    ],
+    "negative": [
+      "per bag 50 kg cement",
+      "per brass sand",
+      "per sq ft tiles",
+      "karat/HUID (jewellery)",
+      "per litre paint",
+      "mustard/grain per quintal at mandi"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.steel_metals_scrap.tmt_theoretical_weight",
+      "check": "TMT kg/m = d²/162 (8 mm 0.395, 10 mm 0.617, 12 mm 0.889, 16 mm 1.580, 20 mm 2.469, 25 mm 3.858, 28 mm 4.840, 32 mm 6.321); theoretical_weight_kg = pieces × length_m × d²/162 (±0.5%)",
+      "severity": "error",
+      "tolerance": "0.5%"
+    },
+    {
+      "id": "rule.steel_metals_scrap.rolling_tolerance",
+      "check": "IS 1786 mass tolerance per bar: 8–10 mm ±7%, 12–16 mm ±5%, >16 mm ±3% (batch tolerance tighter — verify); if actual < theoretical beyond tolerance on theoretical-basis billing → warn underweight bars",
+      "severity": "warn",
+      "tolerance": "per dia band"
+    },
+    {
+      "id": "rule.steel_metals_scrap.bundle_count",
+      "check": "Typical pieces per bundle (12 m): 8 mm 10, 10 mm 7, 12 mm 5, 16 mm 3, 20 mm 2, 25/28/32 mm 1 → pieces ≈ bundles × std_count (mill-specific; warn only)",
+      "severity": "info"
+    },
+    {
+      "id": "rule.steel_metals_scrap.wb_net",
+      "check": "net_weight = gross_weight − tare_weight exactly; billed qty ≤ net_weight (+0) for actual-basis bills",
+      "severity": "error",
+      "tolerance": "0 kg"
+    },
+    {
+      "id": "rule.steel_metals_scrap.line_amount",
+      "check": "line_amount = billed_qty × net_rate (±₹1 per line)",
+      "severity": "error",
+      "tolerance": "₹1"
+    },
+    {
+      "id": "rule.steel_metals_scrap.net_rate_build",
+      "check": "net_rate = base_rate + size_extra + grade_extra + other extras (±₹1/MT)",
+      "severity": "warn",
+      "tolerance": "₹1/MT"
+    },
+    {
+      "id": "rule.steel_metals_scrap.sheet_weight",
+      "check": "sheet/plate kg = thickness_mm × width_m × length_m × density (7.85 MS, 7.93 SS304, 2.70 Al, 8.96 Cu, 8.5 brass) (±2%)",
+      "severity": "warn",
+      "tolerance": "2%"
+    },
+    {
+      "id": "rule.steel_metals_scrap.pipe_weight",
+      "check": "MS pipe kg/m = (OD_mm − t_mm) × t_mm × 0.02466 (±4%)",
+      "severity": "warn",
+      "tolerance": "4%"
+    },
+    {
+      "id": "rule.steel_metals_scrap.scrap_payable_wt",
+      "check": "payable_wt = net_wt − tare − net_wt × (impurity_pct + moisture_pct)/100 (±1 kg)",
+      "severity": "error",
+      "tolerance": "1 kg"
+    },
+    {
+      "id": "rule.steel_metals_scrap.gst_rate",
+      "check": "Iron/steel/non-ferrous/scrap GST must be 18%; 28% or 12% on a post-22-Sep-2025 bill = error; 5% only for GTA freight line",
+      "severity": "error"
+    },
+    {
+      "id": "rule.steel_metals_scrap.scrap_tax_layers",
+      "check": "If HSN 7204/7404/7602/7802/7902 and buyer registered → expect GST TDS 2% memo (from 10 Oct 2024) and TCS 1%; if seller unregistered → buyer self-invoice RCM",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.steel_metals_scrap.non_ferrous_price",
+      "check": "LME component ₹/kg = LME_usd_t × fx / 1000 (±0.5%); brass rate ≈ Cu%×Cu + Zn%×Zn + conversion",
+      "severity": "warn",
+      "tolerance": "0.5%"
+    },
+    {
+      "id": "rule.steel_metals_scrap.eway_vehicle",
+      "check": "Invoice > ₹50,000 moving by road must cite e-way bill with vehicle no.; WB net weight should match EWB qty",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.steel_metals_scrap.tcs_base",
+      "check": "TCS = 1% of sale consideration (practice: incl. GST — verify) rounded to rupee",
+      "severity": "warn",
+      "tolerance": "₹1"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Kabadi kacha parchi to scrap godown, Ghaziabad (and the godown's RCM self-invoice)",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "document": "doc.estimate_kacha_bill",
+      "header": {
+        "seller": "Rafiq (pheri-wala, unregistered)",
+        "buyer": "Shree Balaji Scrap Traders (registered regular)",
+        "date": "2026-12-12",
+        "weighing": "godown platform scale",
+        "payment": "cash ₹ 9,000 + UPI balance"
+      },
+      "lines": [
+        {
+          "item": "Loha (mixed MS scrap)",
+          "gross_kg": 412,
+          "bori_cart_tare_kg": 12,
+          "net_kg": 400,
+          "mitti_kat_2pct_kg": 8,
+          "payable_kg": 392,
+          "rate_per_kg": 30,
+          "amount": 11760
+        },
+        {
+          "item": "Aluminium bartan (utensil scrap)",
+          "kg": 18,
+          "rate_per_kg": 140,
+          "amount": 2520
+        },
+        {
+          "item": "Tamba jali (copper wire, burnt)",
+          "kg": 2.5,
+          "rate_per_kg": 720,
+          "amount": 1800.0
+        }
+      ],
+      "totals": {
+        "parchi_total": 16080.0,
+        "gst_on_parchi": 0,
+        "buyer_self_invoice_rcm": {
+          "taxable_value": 16080.0,
+          "cgst_9": 1447.2,
+          "sgst_9": 1447.2,
+          "rcm_payable_cash": 2894.4
+        }
+      },
+      "notes": "Parchi lines: 'loha 412-12=400, mitti 8, 392 × 30 = 11,760'. Kabadi is unregistered so no GST on parchi; the registered godown pays 18% RCM on metal scrap from unregistered (from Oct 2024 — verify) via self-invoice and payment voucher, then takes ITC. Cash > ₹10,000 per day to one person is disallowed as expense (40A(3) — verify 2025 Act section), hence split cash/UPI."
+    },
+    {
+      "title": "TMT dealer tax invoice to builder, Pune (actual weight, size & grade extra, FOR site)",
+      "scale": "scale.small",
+      "state": "state.MH",
+      "document": "doc.tax_invoice",
+      "header": {
+        "seller": "Shivam Steel Traders, Hadapsar (GSTIN 27…)",
+        "buyer": "Sai Developers (GSTIN 27…)",
+        "invoice_no": "SST/26-27/1184",
+        "date": "2026-12-14",
+        "price_basis": "FOR_site",
+        "weight_basis": "actual_weighbridge",
+        "weighbridge_slip_no": "WB/1412/0457",
+        "vehicle_no": "MH12QW4412",
+        "eway_bill_no": "1412 3456 7890",
+        "mtc_no": "MTC/JLN/26/7781 (mill copy)",
+        "place_of_supply": "27-Maharashtra"
+      },
+      "lines": [
+        {
+          "item": "TMT 8 mm Fe550D, 12 m",
+          "hsn": "7214",
+          "dia_mm": 8,
+          "kg_per_m": 0.395,
+          "pieces": 250,
+          "bundles": 25,
+          "theoretical_kg": 1185.2,
+          "actual_kg_weighbridge": 1185,
+          "qty_mt": 1.185,
+          "base_rate": 52000,
+          "size_extra": 2500,
+          "grade_extra": 750,
+          "net_rate_per_mt": 55250,
+          "amount": 65471.25
+        },
+        {
+          "item": "TMT 12 mm Fe550D, 12 m",
+          "hsn": "7214",
+          "dia_mm": 12,
+          "kg_per_m": 0.889,
+          "pieces": 320,
+          "bundles": 64,
+          "theoretical_kg": 3413.3,
+          "actual_kg_weighbridge": 3420,
+          "qty_mt": 3.42,
+          "base_rate": 52000,
+          "size_extra": 0,
+          "grade_extra": 750,
+          "net_rate_per_mt": 52750,
+          "amount": 180405.0
+        },
+        {
+          "item": "TMT 16 mm Fe550D, 12 m",
+          "hsn": "7214",
+          "dia_mm": 16,
+          "kg_per_m": 1.58,
+          "pieces": 150,
+          "bundles": 50,
+          "theoretical_kg": 2844.4,
+          "actual_kg_weighbridge": 2844,
+          "qty_mt": 2.844,
+          "base_rate": 52000,
+          "size_extra": 0,
+          "grade_extra": 750,
+          "net_rate_per_mt": 52750,
+          "amount": 150021.0
+        },
+        {
+          "item": "Binding wire 20 SWG",
+          "hsn": "7217",
+          "qty_kg": 20,
+          "rate_per_kg": 78,
+          "amount": 1560.0
+        },
+        {
+          "item": "Loading by hydra",
+          "qty_mt": 7.449,
+          "rate_per_mt": 250,
+          "amount": 1862.25
+        },
+        {
+          "item": "Freight to site (local, 10-wheeler)",
+          "amount": 3500.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 402819.5,
+        "cgst_9": 36253.76,
+        "sgst_9": 36253.76,
+        "gross": 475327.02,
+        "round_off": -0.02,
+        "invoice_total": 475327,
+        "memo": "Buyer turnover > ₹10 cr: 194Q TDS 0.1% only once cumulative purchases cross ₹50 L in FY (it_2025 sec 393 — verify)."
+      },
+      "notes": "8 mm: 250 bars × 12 m × 0.395 = 1,185 kg = actual (on-weight); 12 mm theoretical 3,413.8 kg vs actual 3,420 kg (+0.18%); 16 mm 2,844 kg = theoretical. Loading & freight by the supplier delivering its own goods are part of a composite supply → 18%."
+    },
+    {
+      "title": "Scrap dealer to induction furnace — HMS 1&2 (80:20), Ghaziabad → Muzaffarnagar, with TCS 1% and GST TDS 2%",
+      "scale": "scale.medium",
+      "state": "state.UP",
+      "document": "doc.tax_invoice",
+      "header": {
+        "seller": "Ganga Metal Recyclers (GSTIN 09…)",
+        "buyer": "Shakti Ispat Pvt Ltd (induction furnace, GSTIN 09…, TDS-registered)",
+        "invoice_no": "GMR/2627/0932",
+        "date": "2026-12-10",
+        "vehicle_no": "UP14KT9081",
+        "weighbridge": "buyer gate WB: gross 39,240 kg, tare 14,380 kg, net 24,860 kg",
+        "eway_bill_no": "1912 0071 2290"
+      },
+      "lines": [
+        {
+          "item": "Ferrous scrap HMS 1&2 (80:20)",
+          "hsn": "7204",
+          "net_kg": 24860,
+          "impurity_deduction_1_5pct_kg": 373,
+          "payable_kg": 24487,
+          "rate_per_mt": 34500,
+          "amount": 844801.5
+        }
+      ],
+      "totals": {
+        "taxable_value": 844801.5,
+        "cgst_9": 76032.14,
+        "sgst_9": 76032.14,
+        "round_off": 0.22,
+        "invoice_total": 996866,
+        "tcs_1pct_206C1_sec394": 9969,
+        "amount_receivable": 1006835,
+        "buyer_gst_tds_2pct_memo": 16896.04,
+        "cgst_tds_1pct": 8448.02,
+        "sgst_tds_1pct": 8448.02,
+        "net_expected_payment": 989938.96
+      },
+      "notes": "Furnace's gate weighbridge and visual inspection decide the 1.5% dust/rust deduction; invoice raised on payable weight. TCS computed on invoice value incl. GST (common practice — verify). GST TDS 2% on taxable value of B2B metal scrap (from 10 Oct 2024) is deducted by buyer and appears in seller's cash ledger."
+    },
+    {
+      "title": "Steel service centre — HR coil slit, Chennai (TN) → Bengaluru (KA) auto ancillary, IGST + e-invoice",
+      "scale": "scale.large",
+      "state": "state.TN",
+      "document": "doc.tax_invoice",
+      "header": {
+        "seller": "Coromandel Steel Processors Ltd (GSTIN 33…, AATO > ₹5 cr)",
+        "buyer": "Precision Pressings Pvt Ltd (GSTIN 29…)",
+        "irn": "64-char IRN + QR",
+        "price_basis": "FOR_destination",
+        "weight_basis": "actual_weighbridge",
+        "mtc_no": "HRC heat 7A44821",
+        "place_of_supply": "29-Karnataka",
+        "eway_bill_no": "3312 9001 4471"
+      },
+      "lines": [
+        {
+          "item": "HR coil IS 2062 E250, 2.5 mm × 1250 mm, slit to 4 × 310 mm",
+          "hsn": "7208",
+          "qty_mt": 18.42,
+          "base_rate": 48500,
+          "amount": 893370.0
+        },
+        {
+          "item": "Thickness extra (2.5 mm)",
+          "qty_mt": 18.42,
+          "rate_per_mt": 1000,
+          "amount": 18420.0
+        },
+        {
+          "item": "Slitting charges",
+          "qty_mt": 18.42,
+          "rate_per_mt": 650,
+          "amount": 11973.0
+        },
+        {
+          "item": "Freight to Bengaluru (FOR)",
+          "qty_mt": 18.42,
+          "rate_per_mt": 1100,
+          "amount": 20262.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 944025.0,
+        "igst_18": 169924.5,
+        "round_off": 0.5,
+        "invoice_total": 1113950
+      },
+      "notes": "Slitting and freight are part of a composite supply of the slit coil → all at 18% IGST. Width 310 mm after slitting would fall in 7211 if sold as strip — classification follows the goods actually supplied (verify heading for slit coils)."
+    },
+    {
+      "title": "Non-ferrous trader — copper rod at MCX + premium and brass rods by Cu/Zn formula + conversion, Jamnagar",
+      "scale": "scale.small",
+      "state": "state.GJ",
+      "document": "doc.tax_invoice",
+      "header": {
+        "seller": "Navkar Metals, Jamnagar (GSTIN 24…)",
+        "buyer": "Om Brass Parts, Jamnagar (GSTIN 24…)",
+        "price_reference": "MCX Cu Dec contract settlement 15-Dec-2026 ₹845/kg (illustrative); Zn ₹285/kg",
+        "date": "2026-12-15"
+      },
+      "lines": [
+        {
+          "item": "Copper rod 8 mm (CCR)",
+          "hsn": "7407",
+          "qty_kg": 500,
+          "mcx_rs_per_kg": 845.0,
+          "premium_rs_per_kg": 9.0,
+          "rate": 854.0,
+          "amount": 427000.0
+        },
+        {
+          "item": "Brass rod (CuZn39Pb3) 12 mm hex",
+          "hsn": "7407",
+          "qty_kg": 1200,
+          "metal_formula": "0.58×845.0 + 0.39×285.0 = 601.25",
+          "conversion_rs_per_kg": 48.0,
+          "rate": 649.25,
+          "amount": 779100.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 1206100.0,
+        "cgst_9": 108549.0,
+        "sgst_9": 108549.0,
+        "round_off": 0.0,
+        "invoice_total": 1423198
+      },
+      "notes": "Lead (3%) content ignored in metal formula (common practice; some add Pb value). Prices illustrative. If price is 'unfixed', invoice is provisional and a debit/credit note follows after fixation."
+    }
+  ],
+  "edge_cases": [
+    "Theoretical-basis bill on under-rolled secondary TMT: buyer pays for steel not delivered — compare actual WB weight vs pieces × d²/162 × 12.",
+    "Same truck weighed at seller's and buyer's weighbridge differs by 40–120 kg; contracts carry 0.2–0.5% tolerance before short-weight debit note.",
+    "Size extra merged into rate on dealer bills but shown separately on mill bills — normalise to base + extras before price comparison.",
+    "Scrap bought from kabadi in cash without self-invoice → missed RCM; GST officers reverse ITC on onward sale; also 40A(3) disallowance on cash > ₹10,000/day.",
+    "Furnace deducts dust/moisture after invoice → seller must issue credit note (with GST) or buyer debit note; TCS and GST TDS recomputed on reduced value.",
+    "GST TDS 2% on scrap applies only between registered persons; govt auction of scrap (e-auction by PSU) also attracts TCS 1% on buyer.",
+    "TCS on scrap not applicable where buyer uses scrap for manufacturing and gives declaration? (1961 Act Form 27C was for 206C(1) goods used for manufacturing — verify continuation under sec 394).",
+    "Ship-breaking: ship imported at USD/LDT with customs; re-rollable plates sold as 'scrap' vs 'plates' changes TCS applicability — classification disputes.",
+    "Non-ferrous provisional invoices: GST charged on provisional price; final price DN/CN must link original invoice; e-way bill on provisional value.",
+    "Job worker cutting-bending principal's TMT: offcuts are principal's scrap — if job worker sells them, it must invoice on principal's behalf or principal invoices; no TCS on job worker if not seller.",
+    "Composition dealer (village loha shop) cannot buy RCM scrap without paying RCM; cannot sell inter-state; bill of supply must carry composition legend.",
+    "Binding wire billed at TMT rate on one line (per MT) vs separate line per kg — HSN 7217 vs 7214; both 18% so tax unaffected but HSN summary differs.",
+    "Old bills (before 22 Sep 2025) for steel at 18% unchanged; but some fabricated items earlier at 12%? (none for steel) — any 28% steel bill is an OCR/rate error.",
+    "Steel safeguard / anti-dumping duties change landed cost of imported coils; domestic invoices may show 'price revision' debit notes after duty notification."
+  ],
+  "related_verticals": [
+    "vert.cement_building_materials",
+    "vert.hardware_paints_sanitary_tiles_plywood",
+    "vert.construction_contracting_real_estate",
+    "vert.mining_coal_minerals",
+    "vert.manufacturing_job_work",
+    "vert.road_transport_gta",
+    "vert.import_export_trade",
+    "vert.automobile_dealership_service",
+    "vert.government_supply_b2g"
+  ],
+  "sources_to_verify": [
+    "CBIC GST rate notifications effective 22 Sep 2025 (chapters 72-81 at 18%; job work entries under heading 9988)",
+    "CBIC notification (Oct 2024) — RCM on metal scrap supplied by unregistered person to registered person",
+    "CBIC notification (Oct 2024) — GST TDS 2% on supply of metal scrap (ch. 72-81) between registered persons; threshold",
+    "Income-tax Act, 2025 sec 394 TCS table — scrap 1%; sec 393 — 194Q/194C equivalents; cash payment disallowance section",
+    "Ministry of Steel Steel & Steel Products (Quality Control) Orders — current product list",
+    "IS 1786:2008 mass tolerance clause; IS 808 sectional weights",
+    "DGTR/CBIC current anti-dumping and safeguard duties on steel flat products and aluminium",
+    "Hazardous and Other Wastes Rules — metal scrap import conditions (PSIC, radiation check)",
+    "Maharashtra Mathadi Board levy rates for iron & steel market (Kalamboli)"
+  ]
+}

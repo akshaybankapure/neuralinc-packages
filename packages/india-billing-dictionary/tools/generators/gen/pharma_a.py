@@ -1,0 +1,73 @@
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from helpers import *
+
+V = "pharma_medical_distribution"
+F = lambda x: f"fld.{V}.{x}"
+C = lambda x: f"chg.{V}.{x}"
+
+HEADER = [
+ fld(F("seller_drug_licence_no"), "Seller drug licence number(s)", "code", req=True,
+     aliases=A(["D.L. No", "DL No", "Drug Lic No", "D/L", "20B/21B", "20/21", "Lic No"], hi=["औषधि लाइसेंस"], hi_latn=["dawa license", "DL number"]),
+     val="Wholesale: Form 20B (non-Schedule C/C1) + 21B (Schedule C/C1); retail: Form 20 + 21; homoeopathic retail 20C, wholesale 20D; restricted licence 20A; Schedule X retail 20F / wholesale 20G (verify forms for your state portal). Format is state-specific e.g. 'MH-PZ5-123456', 'UP3220B000123', 'KA-B12-20B-1234'.",
+     ex=["20B-MH-PZ5-123456 / 21B-MH-PZ5-123457", "UP/32/20B/2021/1234", "RLF20MH2023000123"]),
+ fld(F("buyer_drug_licence_no"), "Buyer (retailer/stockist/hospital) drug licence number", "code", req=True,
+     aliases=A(["Party DL No", "Customer DL", "DL No.", "Buyer D.L."]),
+     val="Mandatory on B2B sale of drugs: seller may sell only to licensed person (Drugs Rules r.65). Must not be expired; Schedule X sales need 20F/20G licence.", ex=["20-KA-B12-4567 / 21-KA-B12-4568"]),
+ fld(F("pharmacist_name_reg"), "Registered pharmacist name and registration no.", "string",
+     aliases=A(["Pharmacist", "Reg. Pharmacist", "Comp. person", "Competent person", "RPh"]), val="Retail sale must be made under supervision of a registered pharmacist (Pharmacy Act 1948); wholesale needs a competent person.", ex=["Ramesh Jadhav, MSPC 123456"]),
+ fld(F("patient_name"), "Patient name", "string", aliases=A(["Patient", "Pt. Name", "Name of patient", "Mr/Mrs"], hi=["मरीज़ का नाम"], hi_latn=["mareez", "marij"], ta_latn=["noyali"]),
+     val="Required on retail bill for Schedule H/H1/X drugs; H1 register records it.", ex=["Sunita Patil"]),
+ fld(F("patient_age_sex"), "Patient age / sex", "string", aliases=A(["Age/Sex", "Age", "Sex"]), ex=["54/F"]),
+ fld(F("patient_address_phone"), "Patient address / mobile", "string", aliases=A(["Address", "Mob", "Contact"]), val="Mobile often captured by chains for loyalty / refill reminders."),
+ fld(F("doctor_name"), "Prescribing doctor name", "string", req=False,
+     aliases=A(["Dr.", "Doctor", "Ref. By", "Prescribed by", "Consultant", "Rx by"], hi_latn=["daktar", "doctor sahab"]), ex=["Dr. A. Kulkarni"]),
+ fld(F("doctor_reg_no"), "Doctor registration number", "code",
+     aliases=A(["Reg. No.", "Regd No", "MCI/NMC Reg", "State Medical Council No", "Dr Reg"]), val="State Medical Council / NMC registration; AYUSH doctors carry state AYUSH board numbers. Required for H1 register and Schedule X.", ex=["MMC 2009/03/1234", "KMC 45678"]),
+ fld(F("prescription_ref"), "Prescription number / date", "string", aliases=A(["Rx No", "Prescription No", "Parcha", "OPD slip no"], hi=["पर्चा", "नुस्खा"], hi_latn=["parcha", "parchi", "nuskha"], ur_latn=["nuskha"]), val="Schedule X: duplicate prescription retained by chemist (verify retention period)."),
+ fld(F("ipd_uhid"), "Hospital IP no. / UHID / bed no.", "code", aliases=A(["UHID", "IP No", "MRD No", "Bed No", "Reg No"]), val="Hospital/in-house pharmacy indents billed to patient's IPD account."),
+ fld(F("salesman_mr"), "Salesman / MR / route", "string", aliases=A(["S/Man", "Salesman", "MR", "Route", "Beat", "Area"]), ex=["Ravi / Route 4 - Aminabad"]),
+ fld(F("credit_days_due"), "Credit days / due date", "string", aliases=A(["Due Date", "Cr Days", "Credit Period", "Payment terms"], hi_latn=["udhaar din", "mudat"]), ex=["21 days", "Due 06-01-2027"]),
+ fld(F("party_po_no"), "Party order no. / indent no.", "code", aliases=A(["Order No", "Indent No", "PO No", "Ord. Ref", "App order id"])),
+ fld(F("bill_type"), "Bill type", "enum", enum=["cash", "credit", "cash_memo", "challan", "sample", "branch_transfer", "free_scheme_bill", "replacement"], aliases=A(["Cash/Credit", "CASH MEMO", "CREDIT BILL", "Tax Invoice"])),
+ fld(F("fssai_licence_no"), "FSSAI licence no.", "code", aliases=A(["FSSAI Lic No", "FSSAI Reg"]), val="14 digits; required when nutraceuticals / health supplements / infant food are sold."),
+ fld(F("narcotic_licence_no"), "NDPS / Schedule X / psychotropic licence no.", "code", aliases=A(["NDPS Lic", "Narcotic Lic", "Form 20F", "Form 20G"]), val="Needed when bill contains NDPS-controlled or Schedule X drugs (state rules differ — verify)."),
+ fld(F("cases_boxes"), "No. of cases / boxes, weight", "string", aliases=A(["Cases", "Ctn", "Boxes", "Parcel", "Peti"], hi_latn=["peti", "dibba"]), ex=["3 cases, 1 thermocol (cold)"]),
+ fld(F("transport_cold_chain"), "Transport / cold chain details", "string", aliases=A(["Transport", "LR No", "Courier", "Cold chain", "Temp logger"]), ex=["Gati LR 554321, 2-8°C ice-gel box"]),
+]
+
+LINE = [
+ fld(F("product_name"), "Product / brand name", "string", req=True, aliases=A(["Product", "Item", "Description", "Particulars", "Medicine", "Drug name"], hi=["दवा"], hi_latn=["dawa", "dawai", "davai"], bn_latn=["oshudh"], ta_latn=["marunthu"], te_latn=["mandu"], ml_latn=["marunnu"], kn_latn=["aushadhi"]), ex=["Pantoprazole 40mg Tab", "Amoxyclav 625 Tab"]),
+ fld(F("composition"), "Composition / generic (salt) name", "string", aliases=A(["Salt", "Generic", "Content", "Composition", "Molecule"]), ex=["Amoxycillin 500mg + Clavulanic acid 125mg"]),
+ fld(F("strength"), "Strength", "string", aliases=A(["Str", "mg", "Potency"]), val="Homoeopathy: potency 6X/30C/200C/1M/Q (mother tincture).", ex=["650 mg", "40 IU/ml", "30C"]),
+ fld(F("dosage_form"), "Dosage form", "enum", enum=["tablet", "capsule", "syrup", "suspension", "injection", "vial", "ampoule", "infusion", "ointment", "cream", "gel", "drops", "inhaler", "rotacap", "powder", "sachet", "suppository", "pessary", "lotion", "spray", "churna", "bhasma", "vati", "asava_arishta", "taila", "ghrita", "avaleha", "majoon", "khamira", "arq", "globules", "mother_tincture", "dilution", "biochemic", "device", "surgical"],
+     aliases=A(["Form", "Type", "TAB", "CAP", "SYP", "INJ", "OINT", "DRP"], hi_latn=["goli", "sui", "peene ki dawa"], ta_latn=["maathirai", "oosi"], te_latn=["billa", "injection"], ml_latn=["gulika"], kn_latn=["maatre"]), ex=["TAB", "INJ", "SYP"]),
+ fld(F("pack"), "Packing / pack size", "string", req=True, aliases=A(["Pack", "Pkg", "Packing", "Unit", "Pk", "Size"]), val="Formats: '10's', '1x10', '15 TAB', '10x10' (box of 10 strips), '200 ML', '30 GM', '1 VIAL'. Pack size drives per-unit (loose) price.", ex=["10's", "1x15", "200ml", "10x10"]),
+ fld(F("manufacturer"), "Manufacturer / marketer (Mfr / Mkt)", "string", req=True, aliases=A(["Mfr", "Mfg by", "Company", "Co.", "Mkt by", "Comp"]), val="Loan-licence products show 'Mfd by <contract mfr> / Mktd by <brand owner>'.", ex=["SUN", "CIPLA", "MANKIND"]),
+ fld(F("hsn"), "HSN code", "code", req=True, aliases=A(["HSN", "HSN/SAC", "HSN Code"]), val="3003/3004 drugs, 3002 vaccines/biologicals, 3005 dressings, 3006 pharma goods, 9018/9021 devices, 3822 diagnostic reagents, 4015 gloves, 2106 nutraceuticals. 4 digits if AATO ≤ ₹5 cr else 6.", ex=["30049099", "3004", "300220"]),
+ fld(F("batch_no"), "Batch number", "code", req=True, aliases=A(["Batch", "B.No", "Btch", "Lot", "Lot No", "B/N"]), val="Mandatory on every drug line (wholesale and retail) for recall traceability; devices use lot/serial/UDI.", ex=["PTB2405A", "GT24117"]),
+ fld(F("mfg_date"), "Manufacturing date", "date", aliases=A(["Mfg", "MFD", "Mfg Dt", "DOM"]), val="Usually MM/YY; ≤ bill date.", ex=["03/26"]),
+ fld(F("expiry_date"), "Expiry date", "date", req=True, aliases=A(["Exp", "Expiry", "Exp Dt", "Use before", "E/D"], hi_latn=["expiry", "ekspairy", "date"]), val="Printed MM/YY = last day of that month. Must be > bill date; most retailers refuse < 3–6 months residual shelf life.", ex=["02/28", "11/27"]),
+ fld(F("mrp"), "MRP (incl. GST)", "money", req=True, aliases=A(["MRP", "M.R.P.", "Max Retail Price", "Rate (MRP)"], hi_latn=["printed rate", "chhapa rate"]), val="Per pack; inclusive of all taxes; selling above MRP prohibited. Scheduled formulations: MRP ≤ NPPA ceiling price + GST."),
+ fld(F("ptr"), "PTR — price to retailer (excl. GST)", "money", aliases=A(["PTR", "P.T.R", "Rate", "Retailer price", "Trade price", "TP"]), val="≈ MRP/(1+GST%) × 0.80 for branded non-scheduled; × 0.84 for NPPA-scheduled (16% retail margin)."),
+ fld(F("pts"), "PTS — price to stockist (excl. GST)", "money", aliases=A(["PTS", "P.T.S", "Stockist price", "PTD", "Distributor price", "Billing rate"]), val="≈ PTR × 0.90 (10% stockist margin); scheduled ≈ PTR × 0.92 (8%)."),
+ fld(F("rate"), "Billed rate per pack", "money", req=True, aliases=A(["Rate", "Net Rate", "Sale Rate", "Price"], hi_latn=["bhav", "rate"]), val="Wholesale: PTR (or negotiated 'net rate'); C&F/company: PTS; retail: MRP (tax inclusive)."),
+ fld(F("qty"), "Billed quantity (packs)", "quantity", req=True, unit="unit.strip", aliases=A(["Qty", "Quantity", "Nos", "Units"], hi_latn=["nag", "patta", "patti"]), ex=["10", "2"]),
+ fld(F("free_qty"), "Free / bonus quantity", "quantity", unit="unit.strip", aliases=A(["Free", "Fr", "Bonus", "Sch Qty", "F.Qty", "Deal"], hi_latn=["free", "muft", "bonus"], gu_latn=["free maal"]), val="Valued at zero; GST not charged on free qty that is part of the same supply (CBIC Circ. 92/11/2019-GST).", ex=["1", "5"]),
+ fld(F("scheme"), "Scheme text", "string", aliases=A(["Scheme", "Sch", "Deal", "Offer", "Bonus scheme"]), ex=["10+1", "10+2", "20+5", "Half scheme 5+½", "Sch 6%"]),
+ fld(F("loose_qty"), "Loose units (tabs/caps) sold from a strip", "quantity", unit="unit.tablet", aliases=A(["Loose", "Tabs", "Cut strip"], hi_latn=["khula", "khulla", "chhutta", "goli"], ta_latn=["udhiri"]), val="Retail only; rate = MRP ÷ pack size × loose qty.", ex=["5"]),
+ fld(F("discount_pct"), "Discount % on line", "percent", aliases=A(["Disc%", "Dis%", "D%", "TD%", "Less%"], hi_latn=["kam", "discount", "chhoot"]), ex=["10", "15", "2.5"]),
+ fld(F("taxable_value"), "Taxable value", "money", req=True, aliases=A(["Taxable", "Taxable Amt", "Net Amt", "Amount", "Value"])),
+ fld(F("gst_rate"), "GST rate %", "percent", req=True, aliases=A(["GST%", "Tax%", "IGST%", "C+S%"]), val="Post 22-Sep-2025: 0 (notified life-saving), 5 (most drugs/devices/Ayush), 18 (some cosmetics, supplements, APIs) — no 12%.", ex=["5", "0", "18"]),
+ fld(F("schedule"), "Drug schedule / category", "enum", enum=["OTC", "G", "H", "H1", "X", "C", "C1", "NDPS", "K", "E1_ayurvedic", "non_drug"], aliases=A(["Sch", "Schedule", "Rx", "H1", "NRx", "Narcotic"]), val="H1 → H1 register; X → Schedule X register + duplicate Rx; NDPS → state NDPS records; C/C1 → needs Form 21/21B."),
+ fld(F("product_class"), "Product class", "enum", enum=["allopathic_branded", "allopathic_generic", "jan_aushadhi", "ayurvedic", "unani", "siddha", "homoeopathic", "nutraceutical_fssai", "medical_device", "surgical_consumable", "diagnostic_reagent", "veterinary", "cosmetic_otc", "baby_care"], aliases=A(["Category", "Type", "Div"]), val="Drives licence (DL vs FSSAI vs MD), GST rate and margin norms."),
+ fld(F("storage"), "Storage condition", "enum", enum=["room_temp_below_25", "below_30", "cold_2_8", "frozen_minus_20", "protect_from_light"], aliases=A(["Storage", "Store at", "2-8°C", "Cold", "Fridge item"], hi_latn=["fridge wala"]), val="Cold-chain items (insulin, vaccines, some biologicals, eye drops) flag cold-pack charge and shorter return acceptance."),
+ fld(F("dpco_flag"), "DPCO scheduled formulation (NLEM) flag", "boolean", aliases=A(["DPCO", "NLEM", "Scheduled", "Price controlled", "NPPA"]), val="True → MRP must not exceed NPPA ceiling price + GST."),
+ fld(F("ceiling_price"), "NPPA ceiling price per unit (excl. GST)", "money", aliases=A(["Ceiling price", "CP", "NPPA price"])),
+ fld(F("barcode_gtin"), "Barcode / GTIN / QR (Schedule H2)", "code", aliases=A(["Barcode", "EAN", "GTIN", "QR", "UPC"]), val="Top-300 brands carry QR with unique product ID (verify current list/scope)."),
+ fld(F("udi_serial"), "Device UDI / serial / lot", "code", aliases=A(["Serial No", "Sr No", "UDI", "Lot No", "Implant sticker"]), val="Stents/orthopaedic implants: sticker with lot & MRP pasted on hospital bill."),
+ fld(F("rack_location"), "Rack / shelf location", "code", aliases=A(["Rack", "Shelf", "Loc", "Bin"]), ex=["A-12"]),
+ fld(F("near_expiry_flag"), "Near-expiry / short-dated flag", "boolean", aliases=A(["NE", "Short expiry", "Near exp", "SDS"], hi_latn=["date wala maal", "short date"])),
+ fld(F("return_reason"), "Return reason (credit-note lines)", "enum", enum=["expired", "near_expiry", "breakage", "leakage", "damage_in_transit", "wrong_supply", "short_supply", "salable_return", "recall", "price_revision"], aliases=A(["Reason", "Ret. Type", "Exp/Brk"], hi_latn=["tootfoot", "expiry maal"])),
+ fld(F("line_amount"), "Line amount (incl. tax for retail)", "money", req=True, aliases=A(["Amount", "Amt", "Total", "Net"], hi_latn=["rakam"])),
+]

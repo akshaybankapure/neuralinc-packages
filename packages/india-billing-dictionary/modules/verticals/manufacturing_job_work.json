@@ -1,0 +1,5012 @@
+{
+  "id": "vert.manufacturing_job_work",
+  "name": "Manufacturing job work, contract manufacturing and OEM component supply",
+  "sector": "manufacturing",
+  "summary": "Principal ↔ job worker processing (sec 143 challans, ITC-04, 1-year/3-year return limits, scrap at JW), conversion charges per piece/kg/hour/sq ft/stroke/carat, process-loss reconciliation, tooling (one-time vs amortised; tool ownership), NRE/PPAP, rejection/rework/warranty debits, RM-index escalation by supplementary invoice, contract manufacturing for brands (loan licence / P2P), OEM schedules & ASN, EOU/deemed exports. Covers one-lathe kharad shops and home stitching units up to listed OEM supplier networks.",
+  "subsegments": [
+    {
+      "id": "vert.manufacturing_job_work.engineering_machining",
+      "name": "Engineering job work — turning, CNC/VMC machining, grinding, EDM",
+      "notes": "Pune, Rajkot, Peenya, Ludhiana, Faridabad, Coimbatore, Howrah.",
+      "billing_specifics": [
+        "per piece by operation",
+        "machine-hour rate",
+        "rework/rejection debits",
+        "chips/turning scrap ownership",
+        "18% residual (verify)"
+      ]
+    },
+    {
+      "id": "vert.manufacturing_job_work.forging_casting_ht",
+      "name": "Forging, casting fettling, heat treatment, galvanising, plating, coating",
+      "notes": "",
+      "billing_specifics": [
+        "per kg / per MT",
+        "minimum lot charge",
+        "process/burning loss %",
+        "zinc pick-up in galvanising weight",
+        "per sq ft coating"
+      ]
+    },
+    {
+      "id": "vert.manufacturing_job_work.sheet_metal_fabrication",
+      "name": "Sheet metal pressing, laser cutting, welding & fabrication",
+      "notes": "",
+      "billing_specifics": [
+        "per stroke / per 1000 hits",
+        "per kg structure",
+        "per metre cut",
+        "per joint / inch-dia"
+      ]
+    },
+    {
+      "id": "vert.manufacturing_job_work.textile_job_work",
+      "name": "Textile job work — knitting, weaving, dyeing, printing, stitching (CMT), embroidery",
+      "notes": "Tiruppur, Surat, Bhiwandi, Ludhiana, Bhilwara, Panipat.",
+      "billing_specifics": [
+        "per kg grey / per metre / per pick",
+        "per piece/dozen stitching",
+        "per 1000 stitches embroidery",
+        "process loss 5–12%",
+        "5% (verify ITC)"
+      ]
+    },
+    {
+      "id": "vert.manufacturing_job_work.food_agro_job_work",
+      "name": "Food & agro job work — milling, grinding, oil expelling, co-packing",
+      "notes": "",
+      "billing_specifics": [
+        "per kg / per quintal",
+        "packing per pouch",
+        "5% food job work"
+      ]
+    },
+    {
+      "id": "vert.manufacturing_job_work.leather_footwear_job_work",
+      "name": "Leather tanning & footwear/leather goods fabrication",
+      "notes": "Kanpur, Agra, Ambur/Vaniyambadi, Kolkata.",
+      "billing_specifics": [
+        "per sq ft hide processing",
+        "per pair upper stitching",
+        "5%"
+      ]
+    },
+    {
+      "id": "vert.manufacturing_job_work.diamond_jewellery_job_work",
+      "name": "Diamond cutting/polishing and jewellery karigar job work",
+      "notes": "Surat, Mumbai, Bhavnagar, Jaipur, Kolkata.",
+      "billing_specifics": [
+        "per carat/per stone",
+        "1.5% diamonds",
+        "5% jewellery job work",
+        "yield/weight-loss records"
+      ]
+    },
+    {
+      "id": "vert.manufacturing_job_work.contract_manufacturing_brands",
+      "name": "Contract manufacturing / loan licence / co-packing for brand owners",
+      "notes": "Pharma (Baddi, Sikkim, Hyderabad), cosmetics, FMCG, electronics EMS.",
+      "billing_specifics": [
+        "conversion per 1000 units",
+        "own PM recovery",
+        "analytical/stability charges",
+        "P2P vs job-work model decides goods vs service rate"
+      ]
+    },
+    {
+      "id": "vert.manufacturing_job_work.oem_component_supply",
+      "name": "OEM component supply (own material) with schedules",
+      "notes": "Auto, appliances, electricals.",
+      "billing_specifics": [
+        "scheduling agreement + ASN",
+        "tool amortisation",
+        "quarterly RM escalation via supplementary invoices",
+        "warranty/PPM debits",
+        "returnable bins"
+      ]
+    },
+    {
+      "id": "vert.manufacturing_job_work.eou_sez_job_work",
+      "name": "EOU/SEZ units and job work for export",
+      "notes": "",
+      "billing_specifics": [
+        "zero-rated supplies",
+        "DTA clearances",
+        "deemed-export supplies to EOU"
+      ]
+    },
+    {
+      "id": "vert.manufacturing_job_work.chemical_toll_processing",
+      "name": "Chemical/API toll processing",
+      "notes": "Vapi, Ankleshwar, Hyderabad, Tarapur.",
+      "billing_specifics": [
+        "per kg conversion",
+        "yield guarantee with shortfall recovery",
+        "solvent recovery credit",
+        "18% (verify)"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.principal",
+    "role.job_worker",
+    "role.contract_manufacturer",
+    "role.brand_owner",
+    "role.manufacturer",
+    "role.sub_contractor",
+    "role.exporter"
+  ],
+  "typical_channels": [
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.institutional",
+    "chan.export",
+    "chan.b2g_tender",
+    "chan.branch_transfer"
+  ],
+  "hsn_sac": [
+    {
+      "code": "9988",
+      "description": "Manufacturing services on physical inputs owned by others (job work)",
+      "gst_rate_pct": 18,
+      "notes": "Residual; specific entries below at 5%/1.5%.",
+      "confidence": "verify"
+    },
+    {
+      "code": "998821",
+      "description": "Textile manufacturing services (knitting, dyeing, processing, stitching)",
+      "gst_rate_pct": 5,
+      "notes": "ITC position post GST 2.0 — verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "998811",
+      "description": "Meat processing services",
+      "gst_rate_pct": 5,
+      "notes": "Food job work",
+      "confidence": "verify"
+    },
+    {
+      "code": "998817",
+      "description": "Other food product manufacturing services (milling, etc.)",
+      "gst_rate_pct": 5,
+      "notes": "Ch 1-22",
+      "confidence": "verify"
+    },
+    {
+      "code": "998822",
+      "description": "Wearing apparel manufacturing services",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "998823",
+      "description": "Leather and leather product manufacturing services",
+      "gst_rate_pct": 5,
+      "notes": "Ch 41/42/64",
+      "confidence": "verify"
+    },
+    {
+      "code": "998831",
+      "description": "Diamond / precious stones / jewellery job work",
+      "gst_rate_pct": 1.5,
+      "notes": "Diamonds 1.5%; jewellery/precious metal job work 5% (verify sub-classification).",
+      "confidence": "verify"
+    },
+    {
+      "code": "998912",
+      "description": "Printing services (printing on customer material)",
+      "gst_rate_pct": 5,
+      "notes": "Printing of Ch 48/49 goods job work — see vert.printing_publishing",
+      "confidence": "verify"
+    },
+    {
+      "code": "998854",
+      "description": "Pharmaceutical product manufacturing services",
+      "gst_rate_pct": 18,
+      "notes": "Residual job work (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "998873",
+      "description": "Fabricated metal / machinery manufacturing services (machining, HT, plating)",
+      "gst_rate_pct": 18,
+      "notes": "Residual (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "998881",
+      "description": "Motor vehicle manufacturing services incl. bus body building",
+      "gst_rate_pct": 18,
+      "notes": "Bus body building job work 18%",
+      "confidence": "verify"
+    },
+    {
+      "code": "8480",
+      "description": "Moulds, mould boxes, patterns (tooling sale)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9983",
+      "description": "Engineering/design/testing services (NRE, testing)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "9987",
+      "description": "Maintenance & repair (tool refurbishment)",
+      "gst_rate_pct": 18,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "7204",
+      "description": "Ferrous waste & scrap (turnings, end-cuts)",
+      "gst_rate_pct": 18,
+      "notes": "GST TDS 2% B2B; IT TCS 1%",
+      "confidence": "statutory"
+    },
+    {
+      "code": "8708",
+      "description": "Parts of motor vehicles (OEM component supply)",
+      "gst_rate_pct": 18,
+      "notes": "GST 2.0",
+      "confidence": "statutory"
+    }
+  ],
+  "billing_models": [
+    "bm.job_work_conversion",
+    "bm.per_piece",
+    "bm.weight_based",
+    "bm.time_based",
+    "bm.area_based",
+    "bm.length_based",
+    "bm.contract_rate",
+    "bm.cost_plus",
+    "bm.milestone",
+    "bm.free_of_cost"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.manufacturing_job_work.challan_no",
+      "name": "Job work challan number",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "JW challan",
+          "job work challan no",
+          "challan no",
+          "DC no",
+          "jobwork DC",
+          "outward challan",
+          "Rule 45 challan"
+        ],
+        "hi": [
+          "जॉब वर्क चालान"
+        ],
+        "hi_latn": [
+          "jobwork chalan",
+          "maal bhejne ka challan",
+          "kaam ka challan"
+        ],
+        "gu_latn": [
+          "job kaam challan"
+        ],
+        "ta_latn": [
+          "job work dc",
+          "velai challan"
+        ]
+      },
+      "validation": "Unique per FY, ≤16 chars like an invoice number; issued by principal for every dispatch to job worker (Rule 45 / Rule 55).",
+      "examples": [
+        "JW/25-26/0412",
+        "JWC-118"
+      ]
+    },
+    {
+      "id": "fld.manufacturing_job_work.challan_date",
+      "name": "Challan date (date goods left principal)",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "date of dispatch",
+          "sent on",
+          "challan dt"
+        ]
+      },
+      "validation": "Start of the 1-year (inputs) / 3-year (capital goods) return clock under sec 143."
+    },
+    {
+      "id": "fld.manufacturing_job_work.principal_gstin",
+      "name": "Principal GSTIN",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "owner of goods GSTIN",
+          "party GSTIN",
+          "customer GSTIN"
+        ]
+      },
+      "validation": "15-char GSTIN; job work u/s 143 requires a registered principal."
+    },
+    {
+      "id": "fld.manufacturing_job_work.job_worker_gstin",
+      "name": "Job worker GSTIN (or \"Unregistered\")",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "processor GSTIN",
+          "fabricator GSTIN",
+          "vendor GSTIN",
+          "karigar GSTIN"
+        ]
+      },
+      "validation": "May be blank if JW is unregistered; then the principal must clear scrap itself and, to sell directly from JW premises, declare them as its additional place of business."
+    },
+    {
+      "id": "fld.manufacturing_job_work.job_worker_address",
+      "name": "Job worker premises address",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "place of processing",
+          "delivery at",
+          "unit address"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.purpose",
+      "name": "Purpose of movement",
+      "type": "enum",
+      "enum": [
+        "for job work",
+        "return after job work",
+        "sent directly by supplier to job worker",
+        "job worker to job worker",
+        "return of rejected/unprocessed goods",
+        "return of mould/die/tool"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "nature of transaction",
+          "reason for movement",
+          "sub-type (e-way bill: job work / job work returns)"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.process_description",
+      "name": "Process to be carried out",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "process",
+          "operation",
+          "nature of job",
+          "work to be done"
+        ],
+        "hi_latn": [
+          "kaam",
+          "process",
+          "kya karna hai"
+        ],
+        "gu_latn": [
+          "kaam nu varnan"
+        ]
+      },
+      "examples": [
+        "CNC turning + drilling",
+        "dyeing & compacting",
+        "zinc plating",
+        "heat treatment - hardening & tempering"
+      ]
+    },
+    {
+      "id": "fld.manufacturing_job_work.po_wo_ref",
+      "name": "Purchase order / work order / schedule reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PO no",
+          "WO no",
+          "schedule no",
+          "SA no",
+          "scheduling agreement",
+          "job order"
+        ]
+      },
+      "examples": [
+        "4500123456",
+        "WO/JW/77"
+      ]
+    },
+    {
+      "id": "fld.manufacturing_job_work.original_challan_ref",
+      "name": "Original challan reference (on return challans / invoices)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "against challan",
+          "ref challan",
+          "our challan no",
+          "your DC no"
+        ]
+      },
+      "validation": "Return challan / job work invoice should quote the principal's original challan for ITC-04 matching."
+    },
+    {
+      "id": "fld.manufacturing_job_work.vehicle_no",
+      "name": "Vehicle number",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "truck no",
+          "tempo no",
+          "gaadi no"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.eway_bill_no",
+      "name": "E-way bill number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EWB no",
+          "e-way"
+        ]
+      },
+      "validation": "Inter-state job-work movement needs an e-way bill irrespective of value (Rule 138 proviso)."
+    },
+    {
+      "id": "fld.manufacturing_job_work.irn",
+      "name": "IRN / e-invoice ack (on job-work tax invoice)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IRN",
+          "ack no",
+          "signed QR"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.vendor_code",
+      "name": "Vendor code allotted by principal / OEM",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "supplier code",
+          "vendor no",
+          "party code"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.asn_no",
+      "name": "Advance shipping notice / ASN number",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ASN",
+          "dispatch advice no",
+          "DESADV"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.loan_licence_no",
+      "name": "Loan licence number (pharma / cosmetics contract manufacturing)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "LL no",
+          "loan licence",
+          "Form 25A",
+          "Form 28A",
+          "manufactured by ... for ..."
+        ]
+      },
+      "validation": "Drug licence of brand owner endorsed for manufacture at contract site; verify form numbers under Drugs Rules."
+    },
+    {
+      "id": "fld.manufacturing_job_work.udyam_no",
+      "name": "Udyam registration number of job worker",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "Udyam",
+          "UAM",
+          "MSME no"
+        ]
+      },
+      "validation": "UDYAM-XX-00-0000000; triggers 45-day payment rule (MSMED sec 15) and 43B(h)."
+    },
+    {
+      "id": "fld.manufacturing_job_work.tool_ownership",
+      "name": "Tool / mould ownership",
+      "type": "enum",
+      "enum": [
+        "customer owned",
+        "supplier owned",
+        "shared / amortised",
+        "customer owned - supplied FOC"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "tool owner",
+          "mould ownership",
+          "die owned by"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.price_basis_month",
+      "name": "RM price basis month / index reference",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "base RM rate",
+          "steel base",
+          "LME base",
+          "price basis"
+        ]
+      },
+      "examples": [
+        "HR coil Apr-26 ₹52,000/MT",
+        "LME Cu Q2 avg"
+      ]
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.manufacturing_job_work.part_no",
+      "name": "Part number / drawing number",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "part no",
+          "item code",
+          "drg no",
+          "drawing no",
+          "material code",
+          "P/N"
+        ],
+        "hi_latn": [
+          "part number",
+          "item no"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.part_desc",
+      "name": "Part / goods description",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "description",
+          "item",
+          "component name"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.drawing_rev",
+      "name": "Drawing revision",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rev",
+          "ECN",
+          "revision level"
+        ]
+      },
+      "examples": [
+        "Rev C"
+      ]
+    },
+    {
+      "id": "fld.manufacturing_job_work.hsn_sac",
+      "name": "HSN of goods (on challan) / SAC 9988 (on job work invoice)",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN",
+          "SAC",
+          "HSN/SAC"
+        ]
+      },
+      "validation": "Challan carries HSN of goods moved; job-work invoice carries SAC 9988xx."
+    },
+    {
+      "id": "fld.manufacturing_job_work.qty_sent",
+      "name": "Quantity sent for job work",
+      "type": "quantity",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty sent",
+          "issued qty",
+          "qty dispatched"
+        ],
+        "hi_latn": [
+          "bheja maal",
+          "diya maal"
+        ],
+        "gu_latn": [
+          "moklel maal"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.qty_received_back",
+      "name": "Quantity received back (processed)",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "received qty",
+          "OK qty received",
+          "return qty"
+        ],
+        "hi_latn": [
+          "wapas aaya",
+          "maal wapsi"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.qty_processed",
+      "name": "Quantity processed / billed for conversion",
+      "type": "quantity",
+      "required": true,
+      "aliases": {
+        "en": [
+          "processed qty",
+          "job qty",
+          "billing qty",
+          "OK qty"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.uqc",
+      "name": "Unit (UQC)",
+      "type": "enum",
+      "enum": [
+        "NOS",
+        "PCS",
+        "KGS",
+        "MTR",
+        "SQF",
+        "SET",
+        "HRS",
+        "MTS",
+        "THD"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "unit",
+          "UOM"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.input_weight_kg",
+      "name": "Input weight (kg)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RM wt",
+          "gross wt issued",
+          "input wt",
+          "cut wt"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.output_weight_kg",
+      "name": "Output / finished weight (kg)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "finish wt",
+          "net wt",
+          "FG wt"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.process_loss_pct",
+      "name": "Process loss / yield loss %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "process loss",
+          "burning loss",
+          "scale loss",
+          "yield loss",
+          "wastage %"
+        ],
+        "hi_latn": [
+          "chhijat",
+          "ghatt",
+          "ghata",
+          "kami"
+        ],
+        "gu_latn": [
+          "ghasaro",
+          "ghat"
+        ],
+        "ta_latn": [
+          "kazhivu"
+        ]
+      },
+      "validation": "(input_wt - output_wt - scrap_returned)/input_wt*100 ≤ agreed allowance."
+    },
+    {
+      "id": "fld.manufacturing_job_work.scrap_qty_kg",
+      "name": "Scrap / swarf / turning chips generated (kg)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "scrap",
+          "chips",
+          "turning",
+          "swarf",
+          "end bits",
+          "burr"
+        ],
+        "hi_latn": [
+          "kabaad",
+          "bhurada",
+          "chhilan"
+        ],
+        "mr_latn": [
+          "bhangar"
+        ],
+        "gu_latn": [
+          "bhangar"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.rejection_qty",
+      "name": "Rejected quantity",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rej qty",
+          "NG qty",
+          "not OK",
+          "line rejection"
+        ],
+        "hi_latn": [
+          "kharab maal",
+          "reject"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.rejection_type",
+      "name": "Rejection type",
+      "type": "enum",
+      "enum": [
+        "process rejection (job worker fault)",
+        "material rejection (input defect)",
+        "line rejection at customer",
+        "field/warranty return"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "rej reason",
+          "defect code"
+        ]
+      },
+      "validation": "Process rejection → job worker bears/debited; material rejection → conversion still payable."
+    },
+    {
+      "id": "fld.manufacturing_job_work.rework_qty",
+      "name": "Rework quantity",
+      "type": "quantity",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rework",
+          "RW qty",
+          "repair qty",
+          "sudhar"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.conversion_rate",
+      "name": "Conversion / job rate",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "job rate",
+          "labour rate",
+          "conversion rate",
+          "processing rate",
+          "rate per pc",
+          "rate per kg",
+          "machining rate"
+        ],
+        "hi": [
+          "मजदूरी दर"
+        ],
+        "hi_latn": [
+          "majduri",
+          "mazdoori",
+          "labour",
+          "kaam ka rate"
+        ],
+        "gu_latn": [
+          "majuri"
+        ],
+        "mr_latn": [
+          "majuri"
+        ],
+        "ta_latn": [
+          "kooli"
+        ],
+        "te_latn": [
+          "kooli"
+        ],
+        "pa_latn": [
+          "dihadi"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.rate_basis",
+      "name": "Rate basis",
+      "type": "enum",
+      "enum": [
+        "per piece",
+        "per kg",
+        "per MT",
+        "per hour",
+        "per shift",
+        "per sq ft",
+        "per metre",
+        "per stroke",
+        "per 1000 pcs",
+        "per carat",
+        "per dozen",
+        "per set"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "per",
+          "basis",
+          "UOM of rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.machine_hours",
+      "name": "Machine hours",
+      "type": "quantity",
+      "unit": "unit.hour",
+      "required": false,
+      "aliases": {
+        "en": [
+          "M/c hrs",
+          "spindle hours",
+          "CNC hrs",
+          "VMC hrs"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.machine_type",
+      "name": "Machine / process type",
+      "type": "enum",
+      "enum": [
+        "conventional lathe",
+        "CNC turning",
+        "VMC",
+        "HMC",
+        "press",
+        "forging hammer",
+        "induction hardening",
+        "furnace HT",
+        "plating line",
+        "powder coating",
+        "injection moulding",
+        "knitting",
+        "dyeing",
+        "stitching",
+        "embroidery",
+        "other"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "machine",
+          "m/c"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.surface_area_sqft",
+      "name": "Surface area (coating/plating)",
+      "type": "quantity",
+      "unit": "unit.sq_foot",
+      "required": false,
+      "aliases": {
+        "en": [
+          "area",
+          "sq ft",
+          "sqft"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.conversion_amount",
+      "name": "Conversion value (qty × rate)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "labour amount",
+          "job charges",
+          "amount"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.material_value_info",
+      "name": "Value of principal's material (informational on challan)",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "value of goods",
+          "approx value",
+          "notional value",
+          "material value"
+        ]
+      },
+      "validation": "Challan must state value of goods even though no tax is charged; not part of job worker's taxable value."
+    },
+    {
+      "id": "fld.manufacturing_job_work.own_material_value",
+      "name": "Job worker's own material used (consumables, coating powder, thread, chemicals)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "own material",
+          "consumables",
+          "material cost",
+          "powder cost"
+        ]
+      },
+      "validation": "Job worker's own consumables are part of the job-work service value (sec 15) — no separate goods rate."
+    },
+    {
+      "id": "fld.manufacturing_job_work.tool_amortisation_per_pc",
+      "name": "Tool amortisation per piece",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tool amort",
+          "TA/pc",
+          "die cost per pc",
+          "mould amortisation"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.rm_base_rate",
+      "name": "RM base rate built into piece price",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RM base",
+          "steel base rate",
+          "base price RM"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.rm_current_rate",
+      "name": "RM current / index rate for escalation",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "current RM",
+          "revised RM rate",
+          "index rate"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.gross_weight_per_pc",
+      "name": "Gross (input) weight per piece",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "gross wt/pc",
+          "input wt/pc",
+          "cut weight"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.net_weight_per_pc",
+      "name": "Net (finished) weight per piece",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "net wt/pc",
+          "finish wt"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.heat_batch_no",
+      "name": "Heat / batch / lot number",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "heat no",
+          "lot no",
+          "batch no",
+          "B.No"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.gst_rate",
+      "name": "GST rate on job work",
+      "type": "percent",
+      "enum": [
+        "0",
+        "1.5",
+        "5",
+        "18"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "GST %",
+          "tax rate"
+        ]
+      },
+      "validation": "5 textiles/food/leather/printing/handicraft/bricks; 1.5 diamonds; 18 residual & bus body (verify residual)."
+    },
+    {
+      "id": "fld.manufacturing_job_work.capital_goods_flag",
+      "name": "Capital goods / mould sent (3-year clock or no clock)",
+      "type": "enum",
+      "enum": [
+        "input",
+        "capital goods",
+        "mould/die/jig/fixture/tool",
+        "semi-finished"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "type of goods",
+          "goods category (ITC-04)"
+        ]
+      }
+    },
+    {
+      "id": "fld.manufacturing_job_work.itc04_type",
+      "name": "ITC-04 table / nature",
+      "type": "enum",
+      "enum": [
+        "sent to job worker (Table 4)",
+        "received back (Table 5A)",
+        "sent to another JW (5B)",
+        "sold from JW premises (5C)"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "ITC-04 table"
+        ]
+      },
+      "validation": "Table 4 = challans issued; Table 5 = returns/ onward / sales from JW premises (verify current table layout)."
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.manufacturing_job_work.conversion_charge_per_piece",
+      "name": "Conversion / job charges per piece",
+      "kind": "base_value",
+      "description": "Core job-work line: processed (OK) quantity × agreed piece rate. Used for machining, stitching, assembly, embroidery, polishing.",
+      "aliases": {
+        "en": [
+          "job charges",
+          "conversion charges",
+          "labour charges",
+          "processing charges",
+          "machining charges",
+          "job work charges",
+          "service charges"
+        ],
+        "hi": [
+          "मजदूरी",
+          "जॉब चार्ज"
+        ],
+        "hi_latn": [
+          "majduri",
+          "mazdoori",
+          "labour",
+          "kaam ki majduri",
+          "job charge"
+        ],
+        "gu": [
+          "મજૂરી"
+        ],
+        "gu_latn": [
+          "majuri",
+          "majoori"
+        ],
+        "mr": [
+          "मजुरी"
+        ],
+        "mr_latn": [
+          "majuri"
+        ],
+        "ta": [
+          "கூலி"
+        ],
+        "ta_latn": [
+          "kooli",
+          "velai kooli",
+          "job kooli"
+        ],
+        "te_latn": [
+          "kooli",
+          "pani kooli"
+        ],
+        "kn_latn": [
+          "kooli"
+        ],
+        "pa_latn": [
+          "dihadi",
+          "majoori"
+        ],
+        "bn_latn": [
+          "majuri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "job charges",
+          "conversion",
+          "labour charges",
+          "machining charges",
+          "processing charges",
+          "job work"
+        ],
+        "regex": [
+          "(?i)\\b(job|conversion|labou?r|processing|machining)\\s*(work\\s*)?(chg|charges?)\\b",
+          "(?i)\\bsac\\s*9988"
+        ],
+        "co_occurs_with": [
+          "fld.manufacturing_job_work.challan_no",
+          "fld.manufacturing_job_work.part_no"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_unit"
+        ],
+        "formula": "qty_processed(OK) * conversion_rate",
+        "basis": "fld.manufacturing_job_work.qty_processed",
+        "typical_range": {
+          "INR_per_pc_turning": [
+            1,
+            60
+          ],
+          "INR_per_pc_cnc_component": [
+            8,
+            400
+          ],
+          "INR_per_garment_stitching": [
+            12,
+            120
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9988",
+        "itc": "available",
+        "notes": "Job work (SAC 9988) rate depends on the goods processed: textiles, food (Ch 1-22), leather/footwear, printing of Ch 48/49 goods, handicrafts, clay bricks, umbrellas, animal feed, precious-metal jewellery 5%; cut & polished diamonds 1.5%; bus-body building and residual 'other manufacturing services' 18%. The pre-GST-2.0 12% residual job-work entry (goods of a registered principal) - its post 22 Sep 2025 mapping must be verified (generally understood to be 18%). Processing goods of an UNREGISTERED person is not 'job work' under sec 2(68) and falls in the residual 18% entry.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.job_worker",
+          "role.contract_manufacturer"
+        ]
+      },
+      "accounting": {
+        "ledger_group": "Sales - Job work income",
+        "side": "cr"
+      },
+      "printed_as": [
+        "Job work charges",
+        "Labour charges on your material",
+        "Conversion charges"
+      ],
+      "edge_cases": [
+        "Billed on OK quantity only; rejection due to job worker is not billed and may be debited.",
+        "Some job workers bill on quantity received (incl. rejections) and accept debit notes later."
+      ]
+    },
+    {
+      "id": "chg.manufacturing_job_work.conversion_charge_per_kg",
+      "name": "Conversion charges per kg / MT",
+      "kind": "base_value",
+      "description": "Weight-based processing: forging, casting (fettling), heat treatment, galvanising, dyeing, knitting, plating, extrusion.",
+      "aliases": {
+        "en": [
+          "per kg charges",
+          "processing per kg",
+          "HT charges per kg",
+          "galvanising charges",
+          "dyeing charges",
+          "knitting charges"
+        ],
+        "hi_latn": [
+          "kilo ke hisab se",
+          "per kilo majduri",
+          "rangai",
+          "dhulai"
+        ],
+        "ta_latn": [
+          "kilo kooli",
+          "dyeing kooli",
+          "saayam kooli"
+        ],
+        "gu_latn": [
+          "kilo majuri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per kg",
+          "/kg",
+          "per mt",
+          "per ton",
+          "dyeing charges",
+          "knitting charges",
+          "galvanising",
+          "heat treatment"
+        ],
+        "regex": [
+          "(?i)(rs\\.?|₹)?\\s*\\d+(\\.\\d+)?\\s*/\\s*(kg|kgs|mt|ton)",
+          "(?i)\\b(dyeing|knitting|compacting|galvani[sz]ing|hardening)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "billable_kg * rate_per_kg  (billable_kg = input weight for dyeing/knitting; output weight for HT/galvanising unless agreed)",
+        "basis": "fld.manufacturing_job_work.output_weight_kg",
+        "typical_range": {
+          "INR_per_kg_dyeing_knit_fabric": [
+            60,
+            160
+          ],
+          "INR_per_kg_heat_treatment": [
+            12,
+            70
+          ],
+          "INR_per_MT_hot_dip_galvanising": [
+            14000,
+            30000
+          ],
+          "INR_per_kg_yarn_knitting": [
+            8,
+            25
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "5% for textiles/food/leather; engineering HT/galvanising → 18% residual (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.job_worker"
+        ]
+      },
+      "accounting": {
+        "ledger_group": "Sales - Job work income",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Dyeing billed on grey (input) weight; process loss 6-12% is principal's.",
+        "Galvanising billed on weight after galvanising (zinc pick-up included) — specify in PO."
+      ]
+    },
+    {
+      "id": "chg.manufacturing_job_work.machine_hour_charge",
+      "name": "Machine-hour / spindle-hour charges",
+      "kind": "base_value",
+      "description": "Time-based job work: CNC/VMC/HMC, EDM, wire-cut, grinding, press hire with operator, billed per machine hour or shift.",
+      "aliases": {
+        "en": [
+          "machine hour rate",
+          "MHR",
+          "spindle hours",
+          "CNC hours",
+          "VMC charges per hour",
+          "wire cut charges",
+          "EDM charges"
+        ],
+        "hi_latn": [
+          "ghante ka rate",
+          "machine ghanta",
+          "ghanta majduri"
+        ],
+        "gu_latn": [
+          "kalak na",
+          "kalak majuri"
+        ],
+        "mr_latn": [
+          "taas",
+          "tasache dar"
+        ],
+        "ta_latn": [
+          "mani kooli",
+          "mani neram"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "machine hour",
+          "per hour",
+          "hrs",
+          "mhr",
+          "spindle",
+          "per shift",
+          "wire cut"
+        ],
+        "regex": [
+          "(?i)\\b\\d+(\\.\\d+)?\\s*(hrs?|hours?)\\s*[x@]",
+          "(?i)\\bm/?c\\s*hrs?\\b",
+          "(?i)per\\s*(hr|hour|shift)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "machine_hours * rate_per_hour  |  shifts * rate_per_shift (8 h/12 h)",
+        "basis": "fld.manufacturing_job_work.machine_hours",
+        "typical_range": {
+          "INR_per_hr_conventional_lathe": [
+            150,
+            400
+          ],
+          "INR_per_hr_CNC_turning": [
+            400,
+            1200
+          ],
+          "INR_per_hr_VMC": [
+            700,
+            2200
+          ],
+          "INR_per_hr_wire_EDM": [
+            300,
+            900
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9988",
+        "notes": "Engineering residual job work 18% (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.job_worker"
+        ]
+      },
+      "accounting": {
+        "ledger_group": "Sales - Job work income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.conversion_charge_per_area",
+      "name": "Coating / plating / painting per sq ft or sq m",
+      "kind": "base_value",
+      "description": "Surface treatments priced on area: powder coating, painting, anodising, plating on sheet parts.",
+      "aliases": {
+        "en": [
+          "powder coating charges",
+          "painting charges",
+          "per sq ft",
+          "anodising charges",
+          "coating charges"
+        ],
+        "hi_latn": [
+          "rangai",
+          "paint majduri",
+          "coating"
+        ],
+        "gu_latn": [
+          "kalar kaam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "powder coating",
+          "per sq ft",
+          "per sqft",
+          "anodising",
+          "painting charges",
+          "sq.mtr"
+        ],
+        "regex": [
+          "(?i)\\bper\\s*(sq\\.?\\s*ft|sqft|sq\\.?\\s*m(tr)?)\\b",
+          "(?i)powder\\s*coat"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_area",
+          "calc.per_piece"
+        ],
+        "formula": "surface_area_sqft * rate_per_sqft (minimum lot charge often applies)",
+        "basis": "fld.manufacturing_job_work.surface_area_sqft",
+        "typical_range": {
+          "INR_per_sqft_powder_coating": [
+            7,
+            30
+          ],
+          "INR_per_sqft_anodising": [
+            10,
+            40
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.job_worker"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.per_stroke_charge",
+      "name": "Press / stamping per stroke or per 1000 strokes",
+      "kind": "base_value",
+      "description": "Sheet-metal stamping job work priced per stroke or per 1000 hits, die supplied by principal.",
+      "aliases": {
+        "en": [
+          "per stroke",
+          "per hit",
+          "per 1000 strokes",
+          "press charges",
+          "pressing charges"
+        ],
+        "hi_latn": [
+          "dabai",
+          "press majduri",
+          "thappa"
+        ],
+        "gu_latn": [
+          "press kaam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per stroke",
+          "strokes",
+          "press job",
+          "per hit",
+          "blanking",
+          "piercing"
+        ],
+        "regex": [
+          "(?i)per\\s*(1000\\s*)?(stroke|hit)s?"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "formula": "strokes/1000 * rate_per_1000  |  pcs * operations * rate_per_op",
+        "typical_range": {
+          "INR_per_1000_strokes": [
+            80,
+            600
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.job_worker"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.own_consumables",
+      "name": "Job worker's own material / consumables used in processing",
+      "kind": "charge",
+      "description": "Material added by job worker (coating powder, zinc, thread, dyes & chemicals, welding wire, packing). Becomes part of the job-work service value.",
+      "aliases": {
+        "en": [
+          "material charges",
+          "consumables",
+          "own material",
+          "powder cost",
+          "chemical charges",
+          "thread charges"
+        ],
+        "hi_latn": [
+          "apna maal",
+          "saman kharcha",
+          "masala"
+        ],
+        "gu_latn": [
+          "potano maal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "material charges",
+          "consumables",
+          "chemical cost",
+          "zinc charges",
+          "thread",
+          "own material"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_weight",
+          "calc.flat"
+        ],
+        "formula": "actual consumption * rate, or included in conversion rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Sec 15 / composite: consumables supplied in course of job work follow the job-work rate; not a separate supply of goods (verify where significant own material converts it to a supply of goods).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.job_worker"
+        ]
+      },
+      "edge_cases": [
+        "If job worker adds principal-grade material (e.g. own steel), the transaction may become a supply of goods at goods rate — not job work."
+      ]
+    },
+    {
+      "id": "chg.manufacturing_job_work.process_loss_allowance",
+      "name": "Process loss allowance (normal loss)",
+      "kind": "informational",
+      "description": "Agreed normal loss of principal's material in processing (scale loss, burning loss, trimming, shrinkage). Shown on return challan/ITC-04 reconciliation; no GST.",
+      "aliases": {
+        "en": [
+          "process loss",
+          "burning loss",
+          "scale loss",
+          "yield loss",
+          "handling loss",
+          "normal loss"
+        ],
+        "hi": [
+          "छीजत"
+        ],
+        "hi_latn": [
+          "chhijat",
+          "chijat",
+          "ghatt",
+          "ghata",
+          "tutan"
+        ],
+        "gu_latn": [
+          "ghasaro",
+          "ghat"
+        ],
+        "mr_latn": [
+          "ghat",
+          "tut"
+        ],
+        "ta_latn": [
+          "sedharam",
+          "kazhivu"
+        ],
+        "te_latn": [
+          "tarugu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "process loss",
+          "burning loss",
+          "scale loss",
+          "loss %",
+          "yield"
+        ],
+        "regex": [
+          "(?i)(process|burning|scale|yield|melting)\\s*loss"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "input_wt * allowance_pct/100; actual_loss = input_wt - output_wt - scrap_returned",
+        "basis": "fld.manufacturing_job_work.input_weight_kg",
+        "typical_range": {
+          "pct_forging_scale": [
+            2,
+            6
+          ],
+          "pct_knit_dyeing": [
+            5,
+            12
+          ],
+          "pct_aluminium_casting_melt": [
+            3,
+            8
+          ],
+          "pct_machining_chip_ratio": [
+            10,
+            45
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Normal process loss is not a supply; excess loss beyond norms → recovery from job worker or deemed supply/ITC reversal by principal (verify).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.job_worker",
+          "role.principal"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.excess_loss_recovery",
+      "name": "Recovery for excess process loss / material shortage",
+      "kind": "deduction",
+      "description": "Principal debits job worker for loss above allowance, at material rate (often RM rate + 10%).",
+      "aliases": {
+        "en": [
+          "excess loss recovery",
+          "shortage debit",
+          "material shortage",
+          "excess wastage"
+        ],
+        "hi_latn": [
+          "kami ka paisa",
+          "chhijat katauti",
+          "shortage katoti"
+        ],
+        "gu_latn": [
+          "ghat kapat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "excess loss",
+          "shortage",
+          "material debit",
+          "loss recovery"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "(actual_loss_kg - allowed_loss_kg) * material_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Recovery is consideration for goods lost/not returned — treated as supply by principal (tax invoice/debit note) or as reduction of job charges via job worker credit note; practice varies (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.principal"
+        ]
+      },
+      "accounting": {
+        "ledger_group": "Indirect income / reduction of job charges",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.scrap_value_credit",
+      "name": "Scrap / swarf value credited or returned",
+      "kind": "adjustment",
+      "description": "Scrap generated at job worker belongs to principal: returned under challan, sold by job worker (if registered) with tax, or its value adjusted against job charges.",
+      "aliases": {
+        "en": [
+          "scrap credit",
+          "scrap value",
+          "chips value",
+          "turning value",
+          "scrap adjusted"
+        ],
+        "hi_latn": [
+          "kabaad ka paisa",
+          "scrap jama",
+          "bhurada"
+        ],
+        "mr_latn": [
+          "bhangar jama"
+        ],
+        "gu_latn": [
+          "bhangar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "scrap",
+          "chips",
+          "turning",
+          "swarf",
+          "scrap credit",
+          "scrap adjusted"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "scrap_kg * scrap_rate",
+        "basis": "fld.manufacturing_job_work.scrap_qty_kg",
+        "typical_range": {
+          "INR_per_kg_MS_turning": [
+            25,
+            40
+          ],
+          "INR_per_kg_brass_scrap": [
+            380,
+            520
+          ],
+          "INR_per_kg_aluminium_scrap": [
+            120,
+            180
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "7204",
+        "notes": "Sec 143(5): registered job worker may supply waste/scrap directly on payment of tax; otherwise principal supplies it. Metal scrap B2B attracts GST TDS 2% (sec 51) and income-tax TCS 1% (206C / sec 394).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.job_worker",
+          "role.principal"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.rejection_debit",
+      "name": "Rejection debit note (process rejection)",
+      "kind": "deduction",
+      "description": "Principal/OEM debits job worker for parts rejected due to process defects: conversion value + material value (+ handling %).",
+      "aliases": {
+        "en": [
+          "rejection debit",
+          "rej debit note",
+          "NG debit",
+          "process rejection",
+          "line rejection debit"
+        ],
+        "hi_latn": [
+          "reject katauti",
+          "kharab maal ka paisa",
+          "rejection kata"
+        ],
+        "gu_latn": [
+          "rejection kapat"
+        ],
+        "ta_latn": [
+          "reject kazhivu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rejection",
+          "rej",
+          "debit note",
+          "not ok",
+          "NG"
+        ],
+        "regex": [
+          "(?i)\\brej(ection)?\\b.*\\b(debit|d\\.?n\\.?)\\b",
+          "(?i)\\bline\\s*rej"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "rejection_qty * (material_cost_per_pc + conversion_rate) * (1 + handling_pct/100)",
+        "basis": "fld.manufacturing_job_work.rejection_qty",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Buyer's debit note is commercial; to reduce output GST the supplier must issue a credit note (sec 34) by 30 Nov of next FY. Recovery of material cost for scrapped parts may be a supply by principal.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.principal",
+          "role.job_worker"
+        ]
+      },
+      "accounting": {
+        "ledger_group": "Purchase returns / Reduction in job charges",
+        "side": "dr"
+      },
+      "edge_cases": [
+        "Material rejection (casting blow-holes found at machining) is principal's loss — job worker still bills conversion done till detection."
+      ]
+    },
+    {
+      "id": "chg.manufacturing_job_work.rework_charge",
+      "name": "Rework / repair charges",
+      "kind": "charge",
+      "description": "Extra operation to correct defects: billed when defect is principal's (design/material) else free.",
+      "aliases": {
+        "en": [
+          "rework charges",
+          "repair charges",
+          "correction charges",
+          "reprocessing",
+          "re-dyeing",
+          "re-plating"
+        ],
+        "hi_latn": [
+          "sudhar majduri",
+          "dobara kaam",
+          "rework"
+        ],
+        "gu_latn": [
+          "farithi kaam"
+        ],
+        "ta_latn": [
+          "marupadi velai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rework",
+          "repair",
+          "re-process",
+          "redyeing",
+          "replating"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_time"
+        ],
+        "formula": "rework_qty * rework_rate  |  hours * MHR",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.job_worker"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.rework_debit",
+      "name": "Rework cost debited to supplier",
+      "kind": "deduction",
+      "description": "OEM sorts/reworks supplier parts on its line and debits sorting/rework labour (per hour or per piece) plus line-stoppage cost.",
+      "aliases": {
+        "en": [
+          "sorting charges",
+          "rework debit",
+          "line stoppage debit",
+          "containment charges",
+          "third party inspection debit"
+        ],
+        "hi_latn": [
+          "chhatai charges",
+          "sorting katauti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sorting",
+          "containment",
+          "line stoppage",
+          "rework debit",
+          "CS1",
+          "CS2"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat",
+          "calc.per_piece"
+        ],
+        "formula": "sorting_hours * rate + line_down_minutes * cost_per_min (as per supplier quality manual)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Recovery by OEM is a service (e.g. 9983/9988) — tax invoice/debit note by OEM, ITC to supplier (verify classification).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.principal"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.tool_mould_charge_one_time",
+      "name": "Tool / die / mould development charges (one-time)",
+      "kind": "charge",
+      "description": "Separate invoice for tooling built for a customer's part. Ownership usually passes to customer (tool ownership certificate, asset tag); tool stays at supplier.",
+      "aliases": {
+        "en": [
+          "tooling charges",
+          "tool cost",
+          "die cost",
+          "mould cost",
+          "fixture charges",
+          "tool development",
+          "pattern charges"
+        ],
+        "hi_latn": [
+          "dai ka kharcha",
+          "saancha",
+          "farma",
+          "mould ka paisa"
+        ],
+        "gu_latn": [
+          "dai kharch",
+          "farmo"
+        ],
+        "mr_latn": [
+          "sacha"
+        ],
+        "ta_latn": [
+          "achu selavu",
+          "dai selavu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tooling",
+          "tool cost",
+          "die cost",
+          "mould cost",
+          "pattern",
+          "fixture",
+          "jig"
+        ],
+        "regex": [
+          "(?i)\\b(tool(ing)?|die|mou?ld|pattern|fixture|jig)\\s*(cost|charges?|development)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.formula"
+        ],
+        "formula": "lump sum, often milestone: 40% with PO / 40% on T1 sample / 20% on PPAP approval",
+        "typical_range": {
+          "INR_press_tool": [
+            80000,
+            2500000
+          ],
+          "INR_injection_mould": [
+            150000,
+            6000000
+          ],
+          "INR_casting_pattern": [
+            20000,
+            500000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "8480",
+        "itc": "available (capital goods for customer)",
+        "notes": "Moulds/dies HSN 8480 18%; if supplier only designs (no tool supplied) → SAC 9983 18%.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.manufacturer",
+          "role.job_worker"
+        ]
+      },
+      "accounting": {
+        "ledger_group": "Sales - Tooling",
+        "side": "cr"
+      },
+      "edge_cases": [
+        "Customer-owned tool sent to job worker moves under sec 143 challan with no return time limit (moulds, dies, jigs, fixtures, tools excluded from deemed-supply)."
+      ]
+    },
+    {
+      "id": "chg.manufacturing_job_work.tool_amortisation",
+      "name": "Tool amortisation built into piece price",
+      "kind": "charge",
+      "description": "Tool cost recovered over committed volume: amortisation per piece added to part price until tool cost recovered, then price reduced.",
+      "aliases": {
+        "en": [
+          "tool amortisation",
+          "TA",
+          "amortized tooling",
+          "tool recovery per pc",
+          "die amortisation"
+        ],
+        "hi_latn": [
+          "dai ka hissa per piece"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "amortisation",
+          "amortization",
+          "tool recovery",
+          "TA/pc"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "tool_cost / committed_volume per piece; stop after cumulative_qty >= committed_volume",
+        "basis": "fld.manufacturing_job_work.tool_amortisation_per_pc",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of value of the component (sec 15). If OEM supplies moulds/dies FOC, their amortised cost need not be added to value of components (CBIC Circular 47/21/2018-GST — verify); if supplier owns tool and charges it, include.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.manufacturer"
+        ]
+      },
+      "edge_cases": [
+        "Volume shortfall: OEM pays balance unamortised tool cost as lump-sum (separate 18% invoice)."
+      ]
+    },
+    {
+      "id": "chg.manufacturing_job_work.tool_maintenance",
+      "name": "Tool maintenance / refurbishment charges",
+      "kind": "charge",
+      "description": "Periodic regrinding, polishing, insert replacement of customer-owned tools; per shot/stroke counts or per event.",
+      "aliases": {
+        "en": [
+          "tool maintenance",
+          "die repair",
+          "mould maintenance",
+          "regrinding",
+          "refurbishment"
+        ],
+        "hi_latn": [
+          "dai marammat",
+          "dhaar lagai"
+        ],
+        "gu_latn": [
+          "dai riper"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tool maintenance",
+          "die repair",
+          "regrind",
+          "refurbish",
+          "mould repair"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.actuals"
+        ],
+        "formula": "per event lump sum or ₹ per 1000 shots",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9987",
+        "notes": "Repair/maintenance of customer-owned tool — SAC 9987 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.nre_development",
+      "name": "NRE / development / engineering charges",
+      "kind": "charge",
+      "description": "Non-recurring engineering: design, 3D modelling, prototype, process development, validation, billed separately or amortised.",
+      "aliases": {
+        "en": [
+          "NRE",
+          "development charges",
+          "engineering charges",
+          "design charges",
+          "prototype charges",
+          "validation charges"
+        ],
+        "hi_latn": [
+          "development kharcha",
+          "design ka paisa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "NRE",
+          "development",
+          "engineering charges",
+          "prototype",
+          "design"
+        ],
+        "regex": [
+          "(?i)\\bNRE\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_time"
+        ],
+        "formula": "lump sum or engineer hours * rate",
+        "typical_range": {
+          "INR_per_engineer_hour": [
+            800,
+            4000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9983",
+        "notes": "Engineering/design services SAC 9983 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.sample_ppap",
+      "name": "Sample / PPAP / first article charges",
+      "kind": "charge",
+      "description": "T0/T1 samples, PPAP documentation, FAI, ISIR; billed or free. Sample quantities sent on delivery challan if free.",
+      "aliases": {
+        "en": [
+          "sample charges",
+          "PPAP charges",
+          "FAI",
+          "ISIR",
+          "first article",
+          "trial charges"
+        ],
+        "hi_latn": [
+          "namuna",
+          "sample ka paisa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sample",
+          "PPAP",
+          "FAI",
+          "ISIR",
+          "trial lot",
+          "T1"
+        ],
+        "regex": [
+          "(?i)\\bPPAP\\b",
+          "(?i)\\bT[0-3]\\s*sample"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_piece"
+        ],
+        "formula": "sample_qty * sample_rate  or lump sum",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Free samples: delivery challan; ITC on inputs of free samples is blocked (sec 17(5)(h)) — practice of reversal varies (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.trial_run",
+      "name": "Trial / setup / changeover charges",
+      "kind": "charge",
+      "description": "Setting charges for small batches; die setting, machine setup, colour change in moulding.",
+      "aliases": {
+        "en": [
+          "setting charges",
+          "setup charges",
+          "changeover",
+          "die setting",
+          "colour change charges"
+        ],
+        "hi_latn": [
+          "setting",
+          "set karne ka"
+        ],
+        "gu_latn": [
+          "setting charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "setting charges",
+          "setup",
+          "changeover",
+          "die setting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.minimum_charge"
+        ],
+        "formula": "per setup lump sum; often waived above MOQ",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.minimum_lot_charge",
+      "name": "Minimum lot / batch charge",
+      "kind": "charge",
+      "description": "If quantity below minimum, bill minimum (common for plating, heat treatment, galvanising, coating).",
+      "aliases": {
+        "en": [
+          "minimum charges",
+          "min lot charge",
+          "minimum batch"
+        ],
+        "hi_latn": [
+          "kam se kam",
+          "minimum"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "minimum charge",
+          "min. lot",
+          "minimum billing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.minimum_charge"
+        ],
+        "formula": "max(qty*rate, minimum_lot_amount)",
+        "typical_range": {
+          "INR_per_lot_HT": [
+            500,
+            3000
+          ],
+          "INR_per_lot_plating": [
+            300,
+            2000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.rm_price_escalation",
+      "name": "Raw-material price escalation / de-escalation",
+      "kind": "adjustment",
+      "description": "Piece price adjusted for RM index movement (steel HR coil, LME aluminium/copper/zinc, polymer producer prices) — quarterly; billed by supplementary invoice/debit note or credit note.",
+      "aliases": {
+        "en": [
+          "price escalation",
+          "RM escalation",
+          "price variation",
+          "PVC",
+          "steel price increase",
+          "LME adjustment",
+          "retro price",
+          "price revision"
+        ],
+        "hi_latn": [
+          "bhav badhotri",
+          "rate badhot",
+          "rate farak"
+        ],
+        "gu_latn": [
+          "bhav vadharo",
+          "bhav ferfar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "escalation",
+          "price variation",
+          "retro",
+          "price revision",
+          "RM index",
+          "LME",
+          "supplementary"
+        ],
+        "regex": [
+          "(?i)\\b(price|rm)\\s*(escalation|variation|revision)\\b",
+          "(?i)\\bretro(spective)?\\b",
+          "(?i)supplementary\\s*invoice"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "(rm_current_rate - rm_base_rate) * gross_weight_per_pc * qty_supplied_in_period  (± with scrap credit at (current-base)*(gross-net) in some formulas)",
+        "basis": "fld.manufacturing_job_work.rm_current_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Upward revision: supplementary invoice/debit note u/s 34(3) — tax at original rate; downward: credit note u/s 34 (time limit 30 Nov next FY). E-invoice applies to debit/credit notes too.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.manufacturer",
+          "role.job_worker"
+        ]
+      },
+      "edge_cases": [
+        "Retro price agreed months later for supplies across FYs — debit note relates to original FY invoices; credit note window may have closed."
+      ]
+    },
+    {
+      "id": "chg.manufacturing_job_work.exchange_rate_variation",
+      "name": "Forex / import content variation",
+      "kind": "adjustment",
+      "description": "Price adjustment for imported content when USD/INR moves beyond band.",
+      "aliases": {
+        "en": [
+          "forex variation",
+          "FERV",
+          "exchange variation",
+          "USD adjustment"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "forex",
+          "exchange rate variation",
+          "FERV"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.formula"
+        ],
+        "formula": "import_content_value * (current_rate - base_rate)/base_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.packing_forwarding_jw",
+      "name": "Packing & forwarding (job work / OEM)",
+      "kind": "charge",
+      "description": "Packing in customer-specified bins/boxes, VCI, pallets; often % of value or per box.",
+      "aliases": {
+        "en": [
+          "P&F",
+          "packing charges",
+          "packing & forwarding",
+          "box charges"
+        ],
+        "hi_latn": [
+          "packing",
+          "bardana"
+        ],
+        "gu_latn": [
+          "packing kharch"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "P&F",
+          "packing",
+          "forwarding",
+          "VCI"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_subtotal",
+          "calc.per_container",
+          "calc.flat"
+        ],
+        "formula": "subtotal * pct/100  |  boxes * rate",
+        "typical_range": {
+          "pct": [
+            0.5,
+            3
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Part of value of the supply (sec 15(2)(c)), taxed at principal supply rate.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.returnable_packaging",
+      "name": "Returnable bins / trolleys / pallets",
+      "kind": "informational",
+      "description": "OEM-owned bins and trolleys move between supplier and OEM under delivery challan; non-return debited.",
+      "aliases": {
+        "en": [
+          "returnable bins",
+          "trolley",
+          "crates",
+          "pallet",
+          "bin charges"
+        ],
+        "hi_latn": [
+          "bin",
+          "crate",
+          "trolley wapsi"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bins",
+          "trolley",
+          "returnable packaging",
+          "crate",
+          "pallet"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_container"
+        ],
+        "formula": "not billed; loss = bins_short * bin_cost",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Returnable packing moves on delivery challan without GST (Circular 76/50/2018-GST on returnable packages — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.inspection_charge",
+      "name": "Inspection / third-party inspection charges",
+      "kind": "charge",
+      "description": "Customer or TPI inspection at supplier works (pre-dispatch inspection, stage inspection), CMM reports, NDT.",
+      "aliases": {
+        "en": [
+          "inspection charges",
+          "TPI",
+          "PDI",
+          "CMM report charges",
+          "NDT charges",
+          "testing charges"
+        ],
+        "hi_latn": [
+          "jaanch",
+          "inspection"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "inspection",
+          "TPI",
+          "PDI",
+          "CMM",
+          "NDT",
+          "MPI",
+          "UT"
+        ],
+        "regex": [
+          "(?i)\\b(TPI|PDI|CMM|NDT|MPI)\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_piece",
+          "calc.actuals"
+        ],
+        "formula": "per visit / per report / actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9983",
+        "notes": "Testing & analysis SAC 998346 18% if billed independently; inside composite supply follows principal.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.heat_treatment_outsourced",
+      "name": "Outsourced secondary process (HT / plating) recharged",
+      "kind": "charge",
+      "description": "Supplier gets HT/plating done at another job worker and recharges with markup.",
+      "aliases": {
+        "en": [
+          "HT charges",
+          "plating charges",
+          "outside process",
+          "sub-contract charges"
+        ],
+        "hi_latn": [
+          "bahar ka kaam",
+          "plating"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "heat treatment",
+          "plating",
+          "sub-contract",
+          "outside processing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.percent_of_line"
+        ],
+        "formula": "vendor_cost * (1 + markup)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Recharge is part of supplier's value — not pure agent (sec 15).",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.cutting_charge",
+      "name": "Cutting / slitting / shearing charges",
+      "kind": "charge",
+      "description": "Steel service centre / cutting job work: slitting coils, sheet shearing, CNC laser/plasma cutting per kg or per metre of cut.",
+      "aliases": {
+        "en": [
+          "cutting charges",
+          "slitting charges",
+          "shearing",
+          "laser cutting",
+          "plasma cutting",
+          "CTL charges"
+        ],
+        "hi_latn": [
+          "katai",
+          "katting",
+          "kaat"
+        ],
+        "gu_latn": [
+          "kapai"
+        ],
+        "mr_latn": [
+          "kapai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cutting",
+          "slitting",
+          "shearing",
+          "laser",
+          "plasma",
+          "CTL"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_length",
+          "calc.per_piece"
+        ],
+        "formula": "kg * rate  |  cut_length_m * rate_per_m",
+        "typical_range": {
+          "INR_per_kg_slitting": [
+            0.8,
+            3
+          ],
+          "INR_per_m_laser_MS_3mm": [
+            15,
+            60
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.welding_fabrication_charge",
+      "name": "Welding / fabrication labour",
+      "kind": "base_value",
+      "description": "Fabrication on principal-supplied steel; per kg of structure, per joint, per inch-dia, or per day.",
+      "aliases": {
+        "en": [
+          "fabrication charges",
+          "welding charges",
+          "erection-fabrication labour",
+          "per kg fabrication"
+        ],
+        "hi_latn": [
+          "welding",
+          "jodai",
+          "fabrication majduri",
+          "gas welding"
+        ],
+        "ta_latn": [
+          "welding kooli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fabrication",
+          "welding",
+          "per joint",
+          "inch dia"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_unit",
+          "calc.per_time"
+        ],
+        "formula": "structure_kg * rate  |  joints * rate  |  inch_dia * rate",
+        "typical_range": {
+          "INR_per_kg_light_structure": [
+            8,
+            25
+          ],
+          "INR_per_inch_dia_piping": [
+            60,
+            250
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9988",
+        "notes": "If fabricated structure is fixed to land/building at site → works contract 18%.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.stitching_cmt",
+      "name": "Stitching / CMT (cut-make-trim) charges",
+      "kind": "base_value",
+      "description": "Garment job work: cutting, stitching, kaj-button, ironing, packing per piece/dozen on principal's fabric.",
+      "aliases": {
+        "en": [
+          "CMT",
+          "stitching charges",
+          "tailoring job",
+          "cut make trim",
+          "fabrication (garments)"
+        ],
+        "hi": [
+          "सिलाई"
+        ],
+        "hi_latn": [
+          "silai",
+          "silaai",
+          "cutting silai",
+          "kaj button"
+        ],
+        "bn_latn": [
+          "selai"
+        ],
+        "ta_latn": [
+          "thayyal kooli"
+        ],
+        "gu_latn": [
+          "silai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "stitching",
+          "CMT",
+          "silai",
+          "per dozen",
+          "kaj button",
+          "ironing"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pcs * rate_per_pc (or dozens * rate_per_dozen)",
+        "typical_range": {
+          "INR_per_shirt": [
+            25,
+            90
+          ],
+          "INR_per_tshirt_knit": [
+            8,
+            25
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Job work on textiles 5% (ITC position — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.job_worker"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.embroidery_printing_jw",
+      "name": "Embroidery / printing / washing job work (textile)",
+      "kind": "base_value",
+      "description": "Computerised embroidery per 1000 stitches, screen/digital printing per piece, garment washing per piece/kg.",
+      "aliases": {
+        "en": [
+          "embroidery charges",
+          "per 1000 stitches",
+          "printing charges",
+          "washing charges",
+          "zari work"
+        ],
+        "hi_latn": [
+          "kadhai",
+          "karhai",
+          "chhapai",
+          "dhulai",
+          "zari"
+        ],
+        "gu_latn": [
+          "bharat kaam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "embroidery",
+          "stitches",
+          "garment wash",
+          "print",
+          "zari"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "formula": "stitches/1000 * rate  |  pcs * rate",
+        "typical_range": {
+          "INR_per_1000_stitches": [
+            0.25,
+            1.5
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.job_worker"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.diamond_job_work",
+      "name": "Diamond cutting & polishing job work",
+      "kind": "base_value",
+      "description": "Surat/Mumbai/Bhavnagar diamond job work billed per carat or per stone (4P, round, fancy).",
+      "aliases": {
+        "en": [
+          "ghat majuri",
+          "diamond labour",
+          "polishing charges",
+          "cutting charges"
+        ],
+        "gu_latn": [
+          "ghat",
+          "ghatai",
+          "paasa",
+          "majuri",
+          "taliya",
+          "mathala"
+        ],
+        "hi_latn": [
+          "heera majduri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per carat",
+          "cts",
+          "polishing",
+          "diamond",
+          "ghat"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "formula": "carats * rate_per_ct",
+        "typical_range": {
+          "INR_per_ct": [
+            200,
+            5000
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 1.5,
+        "hsn_sac": "9988",
+        "notes": "Job work on diamonds 1.5% (CGST 0.75 + SGST 0.75).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": [
+          "state.GJ",
+          "state.MH"
+        ],
+        "roles": [
+          "role.job_worker"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.jewellery_job_work",
+      "name": "Jewellery making job work (on principal's gold)",
+      "kind": "base_value",
+      "description": "Karigar making charges on customer-supplied gold; per gram or per piece; wastage settled in metal.",
+      "aliases": {
+        "en": [
+          "making charges (job)",
+          "karigari",
+          "ghadai"
+        ],
+        "hi_latn": [
+          "ghadai",
+          "banwai",
+          "karigari"
+        ],
+        "bn_latn": [
+          "banani"
+        ],
+        "ta_latn": [
+          "sei kuli"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "karigari",
+          "making on your gold",
+          "ghadai",
+          "banwai"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight",
+          "calc.per_piece"
+        ],
+        "formula": "net_wt_g * rate_per_g",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Job work on Ch 71 jewellery 5%. Job workers in jewellery are not exempt from inter-state registration (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.food_processing_jw",
+      "name": "Food processing job work (milling, packing, roasting)",
+      "kind": "base_value",
+      "description": "Flour milling, dal processing, spice grinding, oil expelling, packing on principal's material — per kg/quintal.",
+      "aliases": {
+        "en": [
+          "pisai",
+          "milling charges",
+          "grinding charges",
+          "packing charges (food)",
+          "oil expelling charges"
+        ],
+        "hi_latn": [
+          "pisai",
+          "peesai",
+          "chakki majduri",
+          "ghani majduri",
+          "dal mill charges"
+        ],
+        "ta_latn": [
+          "araikkum kooli",
+          "mill kooli"
+        ],
+        "te_latn": [
+          "pindi mara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pisai",
+          "milling",
+          "grinding",
+          "oil expeller",
+          "per quintal",
+          "dal mill"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg (or quintal) * rate",
+        "typical_range": {
+          "INR_per_kg_atta_chakki": [
+            3,
+            8
+          ],
+          "INR_per_quintal_dal_mill": [
+            150,
+            450
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "9988",
+        "notes": "Job work on Ch 1-22 food products 5%. Milling of paddy/wheat for an individual consumer may be exempt (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.loan_licence_conversion",
+      "name": "Loan-licence conversion charges (pharma / cosmetics)",
+      "kind": "base_value",
+      "description": "Contract manufacturer converts brand owner's RM/PM into finished packs; per 1000 tablets/capsules, per litre, per pack.",
+      "aliases": {
+        "en": [
+          "conversion charges",
+          "loan licence charges",
+          "LL charges",
+          "manufacturing charges",
+          "per 1000 tabs"
+        ],
+        "hi_latn": [
+          "conversion"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "loan licence",
+          "per 1000 tablets",
+          "conversion charges",
+          "LL",
+          "third party manufacturing"
+        ],
+        "regex": [
+          "(?i)per\\s*1000\\s*(tab|cap)",
+          "(?i)loan\\s*licen[cs]e"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "(units/1000) * rate_per_1000  + analytical & stability charges",
+        "typical_range": {
+          "INR_per_1000_tablets": [
+            40,
+            250
+          ],
+          "INR_per_1000_capsules": [
+            60,
+            300
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9988",
+        "notes": "Pharma not among the 5% job-work entries → residual (18% — verify). If contract manufacturer buys RM/PM and sells finished medicines (P2P), it is supply of goods at medicine rate (mostly 5%).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.contract_manufacturer",
+          "role.brand_owner"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.analytical_testing_charge",
+      "name": "Analytical / QC / stability testing charges",
+      "kind": "charge",
+      "description": "RM/FP testing, stability studies, COA — charged per batch by contract manufacturers and testing labs.",
+      "aliases": {
+        "en": [
+          "testing charges",
+          "analytical charges",
+          "QC charges",
+          "stability charges",
+          "COA charges"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "analytical",
+          "testing charges",
+          "stability",
+          "COA",
+          "QC charges"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "batches * rate_per_batch",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9983",
+        "notes": "Technical testing & analysis 998346 18%.",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.own_pm_supplied",
+      "name": "Packing material supplied by contract manufacturer",
+      "kind": "charge",
+      "description": "Where CM buys some PM (cartons, foil) and recovers it on the conversion bill.",
+      "aliases": {
+        "en": [
+          "PM charges",
+          "packing material cost",
+          "foil charges",
+          "carton cost"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "PM cost",
+          "packing material",
+          "foil",
+          "carton"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_unit"
+        ],
+        "formula": "consumed PM qty * rate (+ handling %)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "If supplied as part of job work, follows the job-work rate; if billed as separate goods, goods rate — consistency with contract matters (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.idle_time_charge",
+      "name": "Idle / waiting time / capacity reservation charges",
+      "kind": "charge",
+      "description": "Charged when principal fails to supply material for reserved capacity or holds machine.",
+      "aliases": {
+        "en": [
+          "idle charges",
+          "capacity reservation",
+          "waiting charges",
+          "machine holding"
+        ],
+        "hi_latn": [
+          "khali baithne ka",
+          "idle"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "idle",
+          "capacity reservation",
+          "waiting",
+          "take or pay"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "idle_hours * MHR * pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Compensation for tolerating an act — Sch II 5(e) service 18% (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.expedite_premium",
+      "name": "Urgency / overtime / expedite premium",
+      "kind": "charge",
+      "description": "Extra for urgent jobs, Sunday/night working, airfreight of parts due to supplier delay.",
+      "aliases": {
+        "en": [
+          "urgent charges",
+          "overtime",
+          "OT charges",
+          "express charges",
+          "premium freight"
+        ],
+        "hi_latn": [
+          "jaldi ka",
+          "OT",
+          "raat ka kaam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "urgent",
+          "overtime",
+          "express",
+          "premium freight"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_line",
+          "calc.flat"
+        ],
+        "formula": "line * premium_pct/100",
+        "typical_range": {
+          "pct": [
+            10,
+            50
+          ]
+        },
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.warranty_debit",
+      "name": "Warranty / field failure recovery from supplier",
+      "kind": "deduction",
+      "description": "OEM recovers warranty costs (parts + labour + handling) for supplier-attributable field failures, often as % of supply value or claim-wise.",
+      "aliases": {
+        "en": [
+          "warranty debit",
+          "field failure debit",
+          "warranty recovery",
+          "PPM debit"
+        ],
+        "hi_latn": [
+          "warranty katauti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "warranty debit",
+          "field failure",
+          "warranty recovery",
+          "PPM"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.actuals"
+        ],
+        "formula": "claim-wise actuals  |  supply_value * agreed_warranty_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Classification (reduction of price via credit note vs separate service by OEM) depends on contract — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.principal"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.delay_penalty",
+      "name": "Late delivery penalty / LD",
+      "kind": "deduction",
+      "description": "Deducted for schedule misses (per week % of delayed value, capped at 5–10%).",
+      "aliases": {
+        "en": [
+          "LD",
+          "late delivery penalty",
+          "delay penalty",
+          "schedule adherence penalty"
+        ],
+        "hi_latn": [
+          "der ka penalty",
+          "jurmana"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "LD",
+          "penalty",
+          "late delivery",
+          "delay"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "delayed_value * 0.5%/week, max cap%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "LD treatment: CBIC Circular 178/10/2022-GST says LDs are generally not consideration for a supply (verify applicability).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.principal"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.job_worker_gst_tds",
+      "name": "GST TDS deducted by Govt/PSU principal",
+      "kind": "tax_withholding",
+      "description": "Govt department / PSU principal deducts 2% GST TDS (sec 51) on job-work contracts above ₹2.5 L.",
+      "aliases": {
+        "en": [
+          "GST TDS",
+          "TDS u/s 51"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "GST TDS",
+          "sec 51"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable_value * 2% (1% CGST + 1% SGST, or 2% IGST)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.job_worker"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.tds_194c_job_work",
+      "name": "Income-tax TDS on job work (contractor)",
+      "kind": "tax_withholding",
+      "description": "Job work where material is supplied by the customer is \"work\" — TDS on conversion value excluding material if separately shown.",
+      "aliases": {
+        "en": [
+          "TDS 194C",
+          "TDS on job work",
+          "contractor TDS",
+          "TDS 393"
+        ],
+        "hi_latn": [
+          "TDS katauti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TDS",
+          "194C",
+          "393"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "conversion_value (excl. GST, excl. separately-shown material) * 1% (individual/HUF) or 2% (others); thresholds ₹30k single / ₹1 L aggregate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194C; it_2025: 393(1) Table — payment to contractor (verify sl. no.). Contract manufacturing using material bought from third parties is a sale of goods — no 194C; 194Q may apply.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.principal"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.deemed_supply_unreturned",
+      "name": "Deemed supply — inputs/capital goods not returned in time",
+      "kind": "tax",
+      "description": "If inputs not returned within 1 year (capital goods 3 years) of being sent, principal treats it as supply on the date sent out and pays tax + interest.",
+      "aliases": {
+        "en": [
+          "deemed supply",
+          "non-return of job work goods",
+          "sec 143 deemed supply",
+          "1 year limit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "deemed supply",
+          "not returned",
+          "sec 143"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "value_of_goods_not_returned * goods_GST_rate; interest from date of dispatch",
+        "basis": "fld.manufacturing_job_work.material_value_info",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Sec 143(3)/(4). Extension by Commissioner up to 1 year (inputs) / 2 years (capital goods). Moulds, dies, jigs, fixtures, tools excluded.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all",
+        "roles": [
+          "role.principal"
+        ]
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.direct_supply_to_job_worker",
+      "name": "Inputs sent directly from supplier to job worker",
+      "kind": "informational",
+      "description": "Supplier invoices the principal (Bill-to principal, ship-to job worker); principal takes ITC; 1-year clock starts on receipt by job worker.",
+      "aliases": {
+        "en": [
+          "bill to ship to",
+          "direct to job worker",
+          "ship to JW"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ship to",
+          "bill to",
+          "job worker address"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "n/a — documentation check",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Sec 143(1)(b) & sec 19(2): principal takes ITC; challan issued by principal referencing supplier invoice (Rule 45).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.jw_inter_jw_transfer",
+      "name": "Goods sent from one job worker to another",
+      "kind": "informational",
+      "description": "Principal issues challan (or JW1 endorses) for onward movement to JW2 (e.g. machining → plating).",
+      "aliases": {
+        "en": [
+          "JW to JW",
+          "onward job work",
+          "second job worker"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "to another job worker",
+          "onward"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "n/a",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Reported in ITC-04 Table 5B (verify table numbering).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.sale_from_jw_premises",
+      "name": "Supply directly from job worker premises",
+      "kind": "informational",
+      "description": "Principal sells finished goods directly from job worker premises — principal's tax invoice; JW premises declared as additional place of business unless JW is registered.",
+      "aliases": {
+        "en": [
+          "sold from job worker premises",
+          "direct dispatch from JW"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dispatch from job worker",
+          "ship from"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "n/a",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Sec 143(1)(b) second proviso; Exempt goods/notified goods condition — verify.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.eou_deemed_export_supply",
+      "name": "Supply to EOU / Advance Authorisation / EPCG holder (deemed export)",
+      "kind": "informational",
+      "description": "Supplies to EOUs etc. are deemed exports; supplier pays GST and claims refund or recipient claims refund.",
+      "aliases": {
+        "en": [
+          "deemed export",
+          "supply to EOU",
+          "EOU supply",
+          "AA supply"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "deemed export",
+          "EOU",
+          "advance authorisation"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "normal invoice marked \"deemed export\"; refund route",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Notification 48/2017-CT lists deemed exports (verify current conditions). EOU job work for DTA clients and DTA clearances attract customs duty forgone recovery — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.manufacturing_job_work.merchant_export_concession",
+      "name": "Concessional GST supply to merchant exporter",
+      "kind": "informational",
+      "description": "Manufacturer supplies to merchant exporter at 0.1% GST; goods exported within 90 days.",
+      "aliases": {
+        "en": [
+          "0.1% GST",
+          "merchant export supply"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "0.1%",
+          "merchant exporter"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "taxable_value * 0.1%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 0.1,
+        "notes": "Concessional rate notifications for merchant exporters (verify current numbering/continuation post GST 2.0).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.packing_forwarding",
+    "chg.packing_material",
+    "chg.freight_outward",
+    "chg.freight_inward",
+    "chg.insurance_transit",
+    "chg.loading",
+    "chg.unloading",
+    "chg.hamali_labour",
+    "chg.testing_inspection",
+    "chg.certification_fee",
+    "chg.trade_discount",
+    "chg.cash_discount",
+    "chg.quantity_discount",
+    "chg.rate_difference",
+    "chg.late_payment_interest",
+    "chg.quality_deduction",
+    "chg.shortage_deduction",
+    "chg.damage_deduction",
+    "chg.liquidated_damages",
+    "chg.retention_money",
+    "chg.advance_adjusted",
+    "chg.credit_note_adjusted",
+    "chg.sample_free",
+    "chg.empty_return_credit",
+    "chg.documentation_fee",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.tds_income_tax",
+    "chg.gst_tds",
+    "chg.tcs_income_tax",
+    "chg.round_off"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Conversion value",
+      "formula": "Σ qty_processed(OK) × conversion_rate  (or kg × rate, hours × MHR, sqft × rate)",
+      "output": "conversion_value"
+    },
+    {
+      "step": 2,
+      "name": "Add-ons part of job-work value",
+      "formula": "+ own_consumables + setup/minimum-lot top-up + rework (if chargeable) + tool amortisation (if supplier-owned) + outside process recharge",
+      "output": "gross_service_value"
+    },
+    {
+      "step": 3,
+      "name": "Escalation / price variation",
+      "formula": "± (rm_current - rm_base) × gross_wt × qty  (usually by separate supplementary invoice/credit note)",
+      "output": "price_adjusted_value"
+    },
+    {
+      "step": 4,
+      "name": "Trade / quantity discount on face of invoice",
+      "formula": "- discounts known at time of supply (sec 15(3)(a))",
+      "output": "net_value"
+    },
+    {
+      "step": 5,
+      "name": "Packing, freight, inspection recovered",
+      "formula": "+ P&F + freight (if supplier arranges) + inspection",
+      "output": "taxable_value"
+    },
+    {
+      "step": 6,
+      "name": "GST",
+      "formula": "taxable_value × rate (5% textile/food/leather/printing; 1.5% diamond; 18% residual — verify) → CGST+SGST intra / IGST inter",
+      "output": "gst"
+    },
+    {
+      "step": 7,
+      "name": "Round off",
+      "formula": "invoice_total = round(taxable_value + gst)",
+      "output": "invoice_total"
+    },
+    {
+      "step": 8,
+      "name": "Payment-side deductions (not on invoice)",
+      "formula": "net_payable = invoice_total - TDS 194C/393 on conversion value - GST TDS (govt) - rejection/LD/warranty debit notes + scrap/shortage adjustments",
+      "output": "net_payable"
+    },
+    {
+      "step": 9,
+      "name": "Material reconciliation (challan side)",
+      "formula": "qty_sent = qty_returned + qty_in_FG + process_loss + scrap + rejected_returned + balance_at_JW",
+      "output": "itc04_balance"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.job_work_challan",
+      "when": "principal sends inputs/semi-finished/capital goods/moulds to job worker (and job worker returns processed goods)",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "return of processed goods by unregistered job worker; returnable bins; free samples",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "job worker bills conversion charges (SAC 9988); supplier bills tooling/NRE; contract manufacturer sells finished goods",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_supply",
+      "when": "job worker under the sec 10(2A) services composition option (6%, turnover ≤ ₹50 L — verify eligibility for job work) issues a bill of supply",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "nano job workers (one-lathe shops, home-based stitching) — handwritten majduri bill",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "inter-state job-work movement irrespective of value; intra-state above state limit",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "job worker / supplier AATO > ₹5 cr; also on debit/credit notes",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.purchase_order",
+      "when": "job order / scheduling agreement from principal",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.work_order",
+      "when": "job order specifying process, rate, loss allowance",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.goods_receipt_note",
+      "when": "principal receives processed goods; GRN qty drives payment",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.debit_note",
+      "when": "rejection, excess loss, LD, warranty recovery by principal; supplementary invoice for escalation by supplier",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "supplier reduces value for rejections/de-escalation (sec 34)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.test_certificate",
+      "when": "HT report, plating thickness, CMM report, COA",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.dispatch_advice",
+      "when": "ASN to OEM",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.packing_list",
+      "when": "OEM supplies, exports",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.gate_pass",
+      "when": "material out of factory gate",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.weighbridge_slip",
+      "when": "weight-based job work (forging, galvanising, dyeing lots)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "quarterly Form 16A equivalent for TDS deducted",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.statement_of_account",
+      "when": "monthly ledger confirmation with principal",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.ledger_khata",
+      "when": "small job workers keep party-wise khata of maal aaya/gaya and majduri",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.export_invoice",
+      "when": "job work for overseas principal (export of service if conditions met) or contract-manufactured exports",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state job-work invoice",
+      "notes": "half of 5/18/1.5%"
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "intra-UT (e.g. Daman, Chandigarh)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state job work; SEZ",
+      "notes": "Place of supply for job work on goods: location of supplier? — services on goods made physically available: where services are performed (sec 12(3)/13(3)(a)) (verify)."
+    },
+    {
+      "tax": "tax.gst.tds_sec51",
+      "when": "Govt/PSU principal, contract > ₹2.5 L; metal scrap B2B",
+      "notes": "2%"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "job work with customer material",
+      "notes": "it_1961: 194C; it_2025: 393(1) Table — contractor (verify sl. no.); 1%/2%"
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "sale of scrap by principal/job worker",
+      "notes": "it_1961: 206C(1) scrap 1%; it_2025: 394 (verify sl. no.)"
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "EOU clearances to DTA / imported inputs for contract manufacturing",
+      "notes": "verify"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.manufacturing_job_work.sec143_challan",
+      "name": "Sec 143 job-work procedure & Rule 45 challan",
+      "applies_when": "registered principal sends inputs/capital goods without tax",
+      "detail": "Challan serially numbered with GSTINs, description, HSN, qty, taxable value, place of JW; return inputs within 1 year, capital goods within 3 years (extension 1/2 years by Commissioner). Moulds/dies/jigs/fixtures/tools exempt from time limit.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.manufacturing_job_work.itc04",
+      "name": "Form GST ITC-04",
+      "applies_when": "principal who sends goods for job work",
+      "detail": "Half-yearly (Apr-Sep by 25 Oct, Oct-Mar by 25 Apr) if AATO > ₹5 cr; annual by 25 Apr if AATO ≤ ₹5 cr (verify current periodicity).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.manufacturing_job_work.eway_jw",
+      "name": "E-way bill for job work",
+      "applies_when": "movement of goods for job work",
+      "detail": "Inter-state movement principal ↔ job worker: e-way bill by principal or registered JW irrespective of value. Sub-supply type \"Job work\" / \"Job work returns\". Intra-state per state threshold.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.manufacturing_job_work.jw_registration",
+      "name": "Job worker registration threshold",
+      "applies_when": "job worker turnover",
+      "detail": "Value of principal's goods not added to JW turnover; services threshold ₹20 L (₹10 L special states). Inter-state job-work service providers had a registration exemption below threshold except jewellery job work (verify current notification).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.manufacturing_job_work.scrap",
+      "name": "Waste & scrap at job worker (sec 143(5))",
+      "applies_when": "scrap generated during job work",
+      "detail": "Registered JW may supply scrap directly on payment of tax; else principal supplies it. Metal scrap: RCM? No — forward charge with GST TDS 2% by registered buyer; IT TCS 1%.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.manufacturing_job_work.msme_45day",
+      "name": "MSME 45-day payment",
+      "applies_when": "job worker/supplier is micro or small (Udyam)",
+      "detail": "Payment within agreed period max 45 days from acceptance; else compound interest 3× bank rate; buyer's deduction disallowed u/s 43B(h) (1961) / corresponding 2025 provision (verify). MSME Form 1 half-yearly by buyers.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.manufacturing_job_work.loan_licence",
+      "name": "Loan licence (Drugs & Cosmetics)",
+      "applies_when": "contract manufacturing of drugs/cosmetics for brand owner",
+      "detail": "Brand owner holds loan licence for manufacture at CM's licensed premises; label \"Manufactured by X for Y\" / \"Mfd. by under loan licence\"; batch records with CM. Verify form numbers (25A/28A) and Schedule M compliance.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.manufacturing_job_work.ppap",
+      "name": "PPAP / IATF 16949 part approval",
+      "applies_when": "auto component supply",
+      "detail": "Part approval before serial supply; change of process/job worker requires customer approval (PCN). Commercial impact: PPAP charges, tooling ownership.",
+      "confidence": "common_practice"
+    },
+    {
+      "id": "comp.manufacturing_job_work.factory_licence",
+      "name": "Factory licence / consent to operate",
+      "applies_when": "10+ workers with power (Factories Act / OSH Code), pollution category (red: plating, dyeing, galvanising)",
+      "detail": "Plating, dyeing, galvanising, foundries need SPCB consent; effluent charges sometimes recovered as surcharge.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.manufacturing_job_work.tds",
+      "name": "TDS on job work",
+      "applies_when": "principal pays job worker",
+      "detail": "it_1961: 194C; it_2025: 393 — 1% individual/HUF, 2% others on conversion value (material excluded if separately stated); ₹30k / ₹1 L thresholds.",
+      "confidence": "statutory"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "One-lathe kharad shop, home-based stitching unit, one-machine embroidery, village atta chakki: unregistered; handwritten majduri bill or khata entry (\"500 bush × ₹6\"); weekly cash/UPI settlement; principal's challan often not issued (illegal but common) — material moves on a slip; no process-loss reconciliation beyond \"maal pura aaya\". Rates per piece/dozen; no GST, no TDS below threshold.",
+    "scale.micro": "Registered (often because principals insist) small job worker with 2–10 machines in an industrial estate (Peenya, Bhosari, Rajkot GIDC, Tiruppur): Tally/Vyapar/Busy invoices with SAC 9988, 5%/18%; references principal challan no.; monthly bill to 3–10 principals; suffers TDS 2%; 60–120 day payments despite MSME 45-day rule; rejections settled by debit notes at month-end.",
+    "scale.small": "Tier-2/3 vendor to OEMs: schedules, ASN, vendor portal (SRM/Ariba), e-invoice if AATO > ₹5 cr; job work + own-material supply mixed; tooling invoices; RM escalation quarterly; PPAP; IATF/ISO; ITC-04 annual as principal for its own sub-job workers (plating, HT).",
+    "scale.medium": "Tier-1 auto/engineering supplier or contract manufacturer (pharma loan licence, FMCG co-packer): ERP (SAP B1/Oracle/Tally Prime + add-ons), self-billing/ERS by OEM in some cases, supplementary invoices for price revisions, tool amortisation tracking, warranty debit settlements, multi-plant/state GSTINs, ITC-04 half-yearly.",
+    "scale.large": "Large manufacturers acting as principals with hundreds of job workers: SAP subcontracting (PO type L, 541/543 movements), automated challans and ITC-04 from ERP, vendor-managed scrap auctions, ERS/self-billing, e-invoice on all B2B, TDS/TCS automation, blanket POs with index-linked pricing.",
+    "scale.enterprise_listed": "Listed OEMs/brand owners (auto, FMCG, pharma): global supplier quality manuals (PPM targets, CS1/CS2 containment debits), RM index portals (steel/aluminium/polymer), contract manufacturing networks across states (Baddi, Sikkim, Uttarakhand, Daman), related-party transfer pricing, segment disclosures; strict 45-day MSME compliance reporting in financial statements."
+  },
+  "role_variations": {
+    "role.principal": "Owns goods; issues job-work challans; takes ITC on inputs even when sent directly to JW; files ITC-04; liable for deemed supply if not returned in time; deducts TDS 194C/393; raises rejection/LD debits.",
+    "role.job_worker": "Bills only conversion (service) at 9988 rate; principal's material value shown only for information; may sell scrap if registered; turnover excludes principal's material; often micro/MSME.",
+    "role.contract_manufacturer": "Either (a) loan-licence/conversion model (job work, 9988) or (b) principal-to-principal model buying RM and selling FG at goods rate under brand owner's brand; label shows \"Manufactured by X for Y\".",
+    "role.brand_owner": "Supplies RM/PM or specs; pays conversion or buys FG; owns trademarks; may hold loan licence.",
+    "role.manufacturer": "OEM supplier selling own-material components per schedule; tooling & NRE invoices; escalation; warranty debits.",
+    "role.sub_contractor": "Second-level job worker (JW to JW) — e.g. plater doing work for a machining vendor.",
+    "role.exporter": "EOU/SEZ units doing job work for foreign principals (export of service / zero-rated) or getting job work done in DTA under procedure (verify)."
+  },
+  "state_variations": [
+    {
+      "state": "state.TN",
+      "detail": "Tiruppur knitwear job work: knitting per kg of yarn, dyeing/bleaching per kg (process loss 8–12%), compacting, printing per piece, stitching per piece; Coimbatore foundry/pump-casting job work per kg; Hosur/Chennai auto tier vendors; Sivakasi printing job work.",
+      "terms": [
+        "kooli",
+        "saayam (dyeing)",
+        "bleaching",
+        "compacting"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Surat: diamond job work (1.5%, per carat — \"ghat majuri\"), textile processing houses (dyeing/printing per metre), embroidery/zari job work; Rajkot: casting, forging, CNC machining job work per piece/kg; Jamnagar: brass parts job work; Morbi: ceramics; Ahmedabad/Vapi/Ankleshwar: chemical toll processing.",
+      "terms": [
+        "majuri",
+        "ghat",
+        "ghasaro",
+        "bhangar",
+        "farmo"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Pune (Bhosari, Chakan, Pimpri), Aurangabad (Waluj), Nashik (Ambad, Satpur) auto component job work — CNC/VMC per piece, plating, HT; Bhiwandi/Malegaon/Ichalkaranji powerloom weaving job work per metre/pick (\"majuri per meter\"); Mumbai jewellery karigars (Zaveri Bazaar) per gram.",
+      "terms": [
+        "majuri",
+        "bhangar",
+        "kharad",
+        "per pick"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Gurugram/Manesar/Faridabad/Bawal: Maruti/Hero/JCB tier-2/3 vendors; pressing, welding, plating; Panipat: textile/blanket job work; supplementary invoices for steel escalation common.",
+      "terms": [
+        "majduri",
+        "jobwork bill"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Ludhiana: hosiery knitting/stitching job work, cycle & auto parts, forging/fasteners; Jalandhar: hand tools & sports goods; Batala/Phagwara: foundry & machine-tool job work.",
+      "terms": [
+        "dihadi",
+        "majoori",
+        "kharad"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KA",
+      "detail": "Peenya/Bommasandra (Bengaluru) precision machining, sheet metal; Belagavi foundries; Hubballi-Dharwad; aerospace job work with AS9100 vendors.",
+      "terms": [
+        "kooli",
+        "kelasa"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Howrah light engineering & foundry job work (castings per kg, machining per piece); Kolkata garment and zari job work (Metiabruz tailoring per piece).",
+      "terms": [
+        "majuri",
+        "kaj"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Moradabad brass/metal craft job work (handicraft 5%), Aligarh locks & hardware, Kanpur/Agra leather & footwear \"fabricators\" (5%), Noida/Ghaziabad garment fabricators, Varanasi saree weaving job work.",
+      "terms": [
+        "karigar",
+        "majduri",
+        "fabricator"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Bhilwara/Pali/Balotra textile processing per metre; Jaipur gem cutting & jewellery karigars; Jodhpur handicraft job work.",
+      "terms": [
+        "rangai",
+        "chhapai",
+        "majduri"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Baddi-Barotiwala-Nalagarh pharma loan-licence/contract manufacturing hub (conversion per 1000 tabs).",
+      "terms": [
+        "loan licence",
+        "third party"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Haridwar/Rudrapur/Pantnagar pharma, FMCG co-packing and auto-component contract manufacturing.",
+      "terms": [
+        "contract manufacturing",
+        "co-packer"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Pharma contract manufacturing for national brands; special-category threshold ₹20 L goods.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Hyderabad pharma/API contract manufacturing & toll processing; defence/aerospace machining job work.",
+      "terms": [
+        "toll manufacturing"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Adityapur/Jamshedpur tier vendors to Tata Steel/Tata Motors; forging/fabrication per kg.",
+      "terms": [],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DH",
+      "detail": "Daman/Silvassa plastics, textiles (yarn texturising job work) and pharma contract units; UTGST applies intra-UT.",
+      "terms": [
+        "texturising charges"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Okhla, Bawana, Narela, Wazirpur: garment fabricators, steel pickling/cold-rolling job work, printing job work.",
+      "terms": [
+        "fabricator",
+        "jobwork"
+      ],
+      "confidence": "regional_practice"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Coir processing and spice processing job work (5% food/coir textile-type — verify classification).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Pithampur/Dewas auto & pharma contract units; Indore namkeen co-packing (food job work 5%).",
+      "terms": [],
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "majduri",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.conversion_charge_per_piece"
+    },
+    {
+      "term": "majuri",
+      "lang": "gu_latn",
+      "means": "chg.manufacturing_job_work.conversion_charge_per_piece"
+    },
+    {
+      "term": "kooli",
+      "lang": "ta_latn",
+      "means": "chg.manufacturing_job_work.conversion_charge_per_piece"
+    },
+    {
+      "term": "dihadi",
+      "lang": "pa_latn",
+      "means": "chg.manufacturing_job_work.conversion_charge_per_piece"
+    },
+    {
+      "term": "chhijat",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.process_loss_allowance"
+    },
+    {
+      "term": "ghasaro",
+      "lang": "gu_latn",
+      "means": "chg.manufacturing_job_work.process_loss_allowance"
+    },
+    {
+      "term": "bhangar",
+      "lang": "mr_latn",
+      "means": "chg.manufacturing_job_work.scrap_value_credit"
+    },
+    {
+      "term": "kabaad",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.scrap_value_credit"
+    },
+    {
+      "term": "kharad",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.conversion_charge_per_piece"
+    },
+    {
+      "term": "silai",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.stitching_cmt"
+    },
+    {
+      "term": "kadhai / karhai",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.embroidery_printing_jw"
+    },
+    {
+      "term": "rangai",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.conversion_charge_per_kg"
+    },
+    {
+      "term": "pisai",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.food_processing_jw"
+    },
+    {
+      "term": "ghat majuri",
+      "lang": "gu_latn",
+      "means": "chg.manufacturing_job_work.diamond_job_work"
+    },
+    {
+      "term": "farmo / saancha",
+      "lang": "gu_latn",
+      "means": "chg.manufacturing_job_work.tool_mould_charge_one_time"
+    },
+    {
+      "term": "dai ka kharcha",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.tool_mould_charge_one_time"
+    },
+    {
+      "term": "kharab maal",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.rejection_debit"
+    },
+    {
+      "term": "maal wapsi",
+      "lang": "hi_latn",
+      "means": "fld.manufacturing_job_work.qty_received_back"
+    },
+    {
+      "term": "jodai",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.welding_fabrication_charge"
+    },
+    {
+      "term": "katai",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.cutting_charge"
+    },
+    {
+      "term": "dabai",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.per_stroke_charge"
+    },
+    {
+      "term": "ghante ka rate",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.machine_hour_charge"
+    },
+    {
+      "term": "sedharam",
+      "lang": "ta_latn",
+      "means": "chg.manufacturing_job_work.process_loss_allowance"
+    },
+    {
+      "term": "bhav badhotri",
+      "lang": "hi_latn",
+      "means": "chg.manufacturing_job_work.rm_price_escalation"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "job work challan",
+      "SAC 9988",
+      "conversion charges",
+      "labour charges on your material",
+      "sec 143",
+      "ITC-04",
+      "material value for information only",
+      "challan no. ... dated ... (principal)",
+      "process loss",
+      "loan licence",
+      "per 1000 tablets conversion",
+      "tool amortisation",
+      "PPAP"
+    ],
+    "medium": [
+      "job charges",
+      "majduri",
+      "machining charges",
+      "dyeing charges",
+      "per kg processing",
+      "machine hours",
+      "rejection debit note",
+      "scrap returned",
+      "vendor code",
+      "ASN",
+      "supplementary invoice",
+      "RM escalation"
+    ],
+    "weak": [
+      "labour",
+      "per piece",
+      "per kg",
+      "rework",
+      "setting charges"
+    ],
+    "hsn_prefixes": [
+      "9988",
+      "998811",
+      "998812",
+      "998813",
+      "998814",
+      "998815",
+      "998816",
+      "998817",
+      "998818",
+      "998819",
+      "998821",
+      "998831",
+      "998841",
+      "998842",
+      "998843",
+      "998851",
+      "998852",
+      "998853",
+      "998860",
+      "998871",
+      "998872",
+      "998873",
+      "998874",
+      "998875",
+      "998876",
+      "998877",
+      "998879",
+      "998881",
+      "998882",
+      "998891",
+      "998892",
+      "998893",
+      "998894",
+      "998895",
+      "998896",
+      "998897",
+      "998898",
+      "998899",
+      "8480"
+    ],
+    "units": [
+      "unit.piece",
+      "unit.kilogram",
+      "unit.metric_ton",
+      "unit.hour",
+      "unit.shift",
+      "unit.sq_foot",
+      "unit.metre",
+      "unit.dozen",
+      "unit.thousand",
+      "unit.carat",
+      "unit.set"
+    ],
+    "negative": [
+      "MRP",
+      "free delivery",
+      "room night",
+      "per km",
+      "ex-showroom",
+      "HUID",
+      "MSDS (alone suggests chemicals trade)"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.manufacturing_job_work.conversion_arith",
+      "check": "conversion_amount = qty_processed × conversion_rate (±₹1 per line)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.manufacturing_job_work.material_not_taxed",
+      "check": "Principal's material value appears only as informational and is NOT in job worker's taxable value (taxable_value ≈ Σ conversion + add-ons)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.manufacturing_job_work.sac_rate",
+      "check": "SAC 9988 rate ∈ {5 (textile/food/leather/printing/handicraft/bricks/jewellery), 1.5 (diamond), 18 (residual)}; flag 12 or 28 (old slabs) post 22-Sep-2025",
+      "severity": "error"
+    },
+    {
+      "id": "rule.manufacturing_job_work.return_window",
+      "check": "For each challan line: inputs returned/consumed within 365 days, capital goods within 3 years (excl. moulds/dies/jigs/fixtures/tools) — else deemed supply",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.manufacturing_job_work.mass_balance",
+      "check": "input_weight = output_weight + scrap_returned + process_loss (process_loss_pct ≤ agreed allowance + 0.5 pp)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.manufacturing_job_work.qty_balance",
+      "check": "qty_sent ≥ qty_received_back + rejection_qty (returned) ; cumulative received ≤ cumulative sent per challan",
+      "severity": "error"
+    },
+    {
+      "id": "rule.manufacturing_job_work.ewb_interstate",
+      "check": "Inter-state job-work movement must carry e-way bill even if value < ₹50,000",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.manufacturing_job_work.challan_ref",
+      "check": "Job-work invoice / return challan quotes principal's original challan no. and date",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.manufacturing_job_work.tds_base",
+      "check": "TDS 194C/393 computed on conversion value excluding GST and separately-shown material; rate 1% or 2% by deductee status",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.manufacturing_job_work.escalation_arith",
+      "check": "escalation = (rm_current - rm_base) × gross_wt_per_pc × qty (±0.5%)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.manufacturing_job_work.tool_amort_cap",
+      "check": "Σ tool_amortisation recovered ≤ tool_cost (+ agreed interest); stop amortisation after committed volume",
+      "severity": "info"
+    },
+    {
+      "id": "rule.manufacturing_job_work.gst_split",
+      "check": "Intra-state CGST = SGST = taxable × rate/2 (±₹0.05 per rate bucket); inter-state IGST only",
+      "severity": "error"
+    },
+    {
+      "id": "rule.manufacturing_job_work.debit_note_timing",
+      "check": "Supplier credit note for rejections/de-escalation issued by 30 Nov of following FY",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.manufacturing_job_work.unregistered_principal",
+      "check": "If principal unregistered, sec 143 challan route not available and service is residual 18% (not \"job work\" 5%)",
+      "severity": "warn"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "One-lathe kharad shop majduri parchi, Rajkot (unregistered)",
+      "scale": "scale.nano",
+      "state": "state.GJ",
+      "header": {
+        "doc": "doc.estimate_kacha_bill",
+        "shop": "Shree Umiya Lathe Works (handwritten, no GSTIN)",
+        "party": "Patel Engineering, Aji GIDC",
+        "date": "2026-11-28",
+        "language": "Gujarati + English numerals",
+        "printed_words": [
+          "majuri",
+          "nang",
+          "bhav",
+          "jama",
+          "baki"
+        ]
+      },
+      "lines": [
+        {
+          "desc": "Bush turning (MS, customer material) Ø25×40",
+          "qty": 500,
+          "unit": "pcs",
+          "rate": 6,
+          "gst_pct": 0,
+          "amount": 3000.0,
+          "taxable_value": 3000.0
+        },
+        {
+          "desc": "Facing + chamfer flange",
+          "qty": 200,
+          "unit": "pcs",
+          "rate": 3,
+          "gst_pct": 0,
+          "amount": 600.0,
+          "taxable_value": 600.0
+        },
+        {
+          "desc": "Threading M12 on shafts",
+          "qty": 80,
+          "unit": "pcs",
+          "rate": 4.5,
+          "gst_pct": 0,
+          "amount": 360.0,
+          "taxable_value": 360.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "0%": 3960.0
+        },
+        "total_taxable_value": 3960.0,
+        "cgst": 0.0,
+        "sgst": 0.0,
+        "total_gst": 0.0,
+        "value_incl_gst": 3960.0,
+        "non_taxable_items": [
+          {
+            "desc": "Less: advance taken on Monday (UPI)",
+            "amount": -2000
+          }
+        ],
+        "round_off": 0.0,
+        "invoice_total": 1960.0
+      },
+      "notes": "No GST (below threshold, unregistered). Material came on a hand slip, not a Rule 45 challan — principal's compliance gap. Turning chips (≈38 kg) kept by shop as perk (\"bhurada amaru\") — commercially common, legally belongs to principal. Settled in cash/UPI weekly."
+    },
+    {
+      "title": "Knit fabric dyeing & compacting job work, Tiruppur",
+      "scale": "scale.micro",
+      "state": "state.TN",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "SDH/25-26/0913",
+        "date": "2026-12-05",
+        "supplier": "Sri Dhanalakshmi Dyeing (GSTIN 33xxxxx)",
+        "principal": "Velan Knits, Tiruppur (GSTIN 33xxxxx)",
+        "principal_challan": "VK/JW/1187 dt 28-11-2026",
+        "process_loss": "grey 1,250 kg → finished 1,150 kg (8.0% loss, allowance 10%)",
+        "place_of_supply": "Tamil Nadu (33)"
+      },
+      "lines": [
+        {
+          "desc": "Dyeing - cotton single jersey, reactive dark shade (on grey wt)",
+          "hsn": "998821",
+          "qty": 1250,
+          "unit": "kg",
+          "rate": 95,
+          "gst_pct": 5,
+          "amount": 118750.0,
+          "taxable_value": 118750.0
+        },
+        {
+          "desc": "Compacting",
+          "hsn": "998821",
+          "qty": 1150,
+          "unit": "kg",
+          "rate": 6,
+          "gst_pct": 5,
+          "amount": 6900.0,
+          "taxable_value": 6900.0
+        },
+        {
+          "desc": "Re-dyeing (shade variation - our fault, no charge)",
+          "hsn": "998821",
+          "qty": 40,
+          "unit": "kg",
+          "rate": 0,
+          "gst_pct": 5,
+          "amount": 0.0,
+          "taxable_value": 0.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "5%": 125650.0
+        },
+        "total_taxable_value": 125650.0,
+        "cgst": 3141.25,
+        "sgst": 3141.25,
+        "total_gst": 6282.5,
+        "value_incl_gst": 131932.5,
+        "round_off": 0.5,
+        "invoice_total": 131933.0
+      },
+      "notes": "Textile job work 5% (ITC position per GST 2.0 — verify). Compacting billed on finished weight. Principal will deduct TDS 2% (194C/393) on ₹1,25,650 = ₹2,513 at payment. Dyes/chemicals are the dyer's own consumables inside the rate."
+    },
+    {
+      "title": "CNC machining job worker to auto tier-1, Pune (Bhosari)",
+      "scale": "scale.small",
+      "state": "state.MH",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "PPE/2627/0451",
+        "date": "2026-12-10",
+        "supplier": "Precision Parts Engineering (Udyam micro)",
+        "principal": "XYZ Autocomp Pvt Ltd, Chakan",
+        "principal_challan": "JW-55120 dt 01-12-2026 (2,060 forgings sent)",
+        "vendor_code": "V10422",
+        "po": "4500098811"
+      },
+      "lines": [
+        {
+          "desc": "CNC turning + drilling - Hub flange P/N 47110-K01 (customer forging)",
+          "hsn": "998873",
+          "qty": 2000,
+          "unit": "pcs",
+          "rate": 38,
+          "gst_pct": 18,
+          "amount": 76000.0,
+          "taxable_value": 76000.0
+        },
+        {
+          "desc": "VMC milling - bracket keyway (machine hours)",
+          "hsn": "998873",
+          "qty": 12,
+          "unit": "hrs",
+          "rate": 950,
+          "gst_pct": 18,
+          "amount": 11400.0,
+          "taxable_value": 11400.0
+        },
+        {
+          "desc": "Rework - thread re-cutting (customer drawing change ECN-14)",
+          "hsn": "998873",
+          "qty": 150,
+          "unit": "pcs",
+          "rate": 9,
+          "gst_pct": 18,
+          "amount": 1350.0,
+          "taxable_value": 1350.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "18%": 90250.0
+        },
+        "total_taxable_value": 90250.0,
+        "invoice_level_taxable_charges": [
+          {
+            "desc": "Packing in VCI bags + returnable bins handling",
+            "amount": 1500,
+            "gst_pct": 18
+          }
+        ],
+        "cgst": 8122.5,
+        "sgst": 8122.5,
+        "total_gst": 16245.0,
+        "value_incl_gst": 106495.0,
+        "round_off": 0.0,
+        "invoice_total": 106495.0
+      },
+      "notes": "Engineering job work at 18% (residual — verify). Reconciliation: sent 2,060; returned OK 2,000; process rejection 22 (debited separately at forging cost ₹210 + conversion); material rejection 38 returned unprocessed (no debit). TDS 2% on ₹90,250 (service value excl. GST) = ₹1,805. MSME — payment due within 45 days of acceptance."
+    },
+    {
+      "title": "Pharma loan-licence conversion, Baddi (HP) to brand owner in Delhi",
+      "scale": "scale.medium",
+      "state": "state.HP",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "irn": "present (AATO > ₹5 cr)",
+        "invoice_no": "BHL/26-27/LL/0208",
+        "date": "2026-12-12",
+        "supplier": "Himalaya Healthcare Labs (contract manufacturer)",
+        "recipient": "Brand owner, New Delhi (GSTIN 07xxxxx)",
+        "loan_licence_no": "LL/HP/xxx (verify form)",
+        "place_of_supply": "per sec 12/13 (services on goods) — treated inter-state IGST here (verify)"
+      },
+      "lines": [
+        {
+          "desc": "Conversion charges - Paracetamol 650 mg tablets (RM/PM by brand owner), 50,00,000 tabs",
+          "hsn": "998854",
+          "qty": 5000,
+          "unit": "1000 tabs",
+          "rate": 85,
+          "gst_pct": 18,
+          "amount": 425000.0,
+          "taxable_value": 425000.0
+        },
+        {
+          "desc": "Blister foil (own PM, consumed)",
+          "hsn": "998854",
+          "qty": 420,
+          "unit": "kg",
+          "rate": 480,
+          "gst_pct": 18,
+          "amount": 201600.0,
+          "taxable_value": 201600.0
+        },
+        {
+          "desc": "Analytical & stability testing - 5 batches",
+          "hsn": "998346",
+          "qty": 5,
+          "unit": "batch",
+          "rate": 6500,
+          "gst_pct": 18,
+          "amount": 32500.0,
+          "taxable_value": 32500.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "18%": 659100.0
+        },
+        "total_taxable_value": 659100.0,
+        "igst": 118638.0,
+        "total_gst": 118638.0,
+        "value_incl_gst": 777738.0,
+        "round_off": 0.0,
+        "invoice_total": 777738.0
+      },
+      "notes": "Residual job work rate 18% applied to pharma conversion (verify). Own PM consumed inside job work → same rate. Finished goods return to brand owner on job-work challan; e-way bill irrespective of value as inter-state. TDS 2% on conversion ₹4,25,000 (material component separately shown may be excluded)."
+    },
+    {
+      "title": "Steel escalation supplementary invoice (debit note u/s 34), OEM tier-1, Manesar",
+      "scale": "scale.large",
+      "state": "state.HR",
+      "header": {
+        "doc": "doc.debit_note",
+        "number": "SDN/2627/0034",
+        "date": "2026-12-14",
+        "irn": "mandatory (debit note e-invoiced)",
+        "original_invoices": "1,180 invoices Jul–Sep 2026",
+        "formula": "(HRC Oct-26 ₹56,000 − base ₹52,000)/1000 × 1.55 kg = ₹6.20/pc"
+      },
+      "lines": [
+        {
+          "desc": "Supplementary invoice - steel price escalation Q2 FY26-27 on Bracket assy P/N 61200-M80 (42,000 pcs × ₹6.20; HRC +₹4,000/MT × 1.55 kg gross)",
+          "hsn": "87089900",
+          "qty": 42000,
+          "unit": "pcs",
+          "rate": 6.2,
+          "gst_pct": 18,
+          "amount": 260400.0,
+          "taxable_value": 260400.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "18%": 260400.0
+        },
+        "total_taxable_value": 260400.0,
+        "cgst": 23436.0,
+        "sgst": 23436.0,
+        "total_gst": 46872.0,
+        "value_incl_gst": 307272.0,
+        "round_off": 0.0,
+        "invoice_total": 307272.0
+      },
+      "notes": "Auto part HSN 8708 at 18% (GST 2.0). Debit note carries same rate as original supply; tax point is debit-note month. OEM accepts via portal; scrap-credit leg ignored because net weight scrap is retained by supplier per contract."
+    },
+    {
+      "title": "Diamond cutting-polishing job work, Surat (Varachha)",
+      "scale": "scale.small",
+      "state": "state.GJ",
+      "header": {
+        "doc": "doc.tax_invoice",
+        "invoice_no": "KD/26-27/219",
+        "date": "2026-12-08",
+        "supplier": "Krishna Diamonds (job worker, 60 ghantis)",
+        "principal": "Diamond exporter (Surat branch, GSTIN 24xxxxx)",
+        "rough_received": "Rough 4,350 cts on challan JW/R/552; polished output 1,285.5 cts (yield 29.6%)"
+      },
+      "lines": [
+        {
+          "desc": "Cutting & polishing job work - round brilliant, 4P",
+          "hsn": "998831",
+          "qty": 1200,
+          "unit": "cts",
+          "rate": 650,
+          "gst_pct": 1.5,
+          "amount": 780000.0,
+          "taxable_value": 780000.0
+        },
+        {
+          "desc": "Fancy shapes (pear/oval) job work",
+          "hsn": "998831",
+          "qty": 85.5,
+          "unit": "cts",
+          "rate": 1450,
+          "gst_pct": 1.5,
+          "amount": 123975.0,
+          "taxable_value": 123975.0
+        }
+      ],
+      "totals": {
+        "taxable_value_by_rate": {
+          "1.5%": 903975.0
+        },
+        "total_taxable_value": 903975.0,
+        "cgst": 6779.81,
+        "sgst": 6779.81,
+        "total_gst": 13559.62,
+        "value_incl_gst": 917534.62,
+        "round_off": 0.38,
+        "invoice_total": 917535.0
+      },
+      "notes": "Diamond job work 1.5% (CGST 0.75 + SGST 0.75). Rough loss is not a supply. Many units bill per stone or per \"patla\" — convert to carats. TDS 194C applies to job work."
+    }
+  ],
+  "edge_cases": [
+    "Principal unregistered (e.g. trader or farmer giving grain for milling): not \"job work\" under sec 2(68) → no sec 143 challan; service taxed at residual/specific rate; milling for individual farmer may be exempt (verify).",
+    "Job worker adds substantial own material (e.g. uses own steel for part of the component): transaction may become supply of goods at goods HSN rate rather than 9988 service — check contract and dominant nature.",
+    "Inputs sent directly by supplier to job worker: 1-year clock starts from date JW receives; principal must still issue challan; e-way bill by supplier shows ship-to JW.",
+    "Goods not returned within 1 year (3 years capital goods): deemed supply on date of original dispatch — tax + interest; extension can be sought (1 yr/2 yrs).",
+    "Moulds/dies/jigs/fixtures/tools sent to job worker: no time limit; but if JW uses customer tool for other customers, valuation questions arise.",
+    "Scrap at unregistered job worker: principal must clear/sell it; registered JW may sell directly charging GST; metal scrap buyer deducts GST TDS 2% and seller collects IT TCS 1%.",
+    "Rejections found at OEM line months later: OEM debit note (commercial) vs supplier credit note (GST) — credit note time limit (30 Nov next FY) may have lapsed; then no GST reduction.",
+    "Retrospective price revision across FYs: supplementary invoices allowed (no time limit for debit notes except return-filing linkage for ITC u/s 16(4) to recipient — verify).",
+    "Free-of-cost (FOC) tools/moulds from OEM: amortised value not added to component value (circular — verify); but if supplier is contractually liable for tool cost, include.",
+    "Job work for SEZ/EOU/overseas principal: zero-rated / export of service only if goods are temporarily imported for job work and re-exported (place of supply rules — verify); else IGST.",
+    "Textile job work at 5%: ITC on inputs/capital goods may be restricted under GST 2.0 entry (verify) — job workers with big machinery capex see accumulated ITC.",
+    "Process loss beyond norm discovered at year-end ITC-04 reconciliation — principal reverses ITC or pays tax on deemed supply; JW may be debited.",
+    "Job worker sends goods to sub-job worker without principal's challan: compliance break; principal's ITC-04 must show JW-to-JW movement.",
+    "Nano job worker paid in kind (keeps scrap/chips or offcuts as part payment): barter — technically a supply of services for consideration in kind.",
+    "Loan-licence manufacturer billing PM at goods rate (e.g. 18%) and conversion at service rate — mixed treatment questioned in audits; keep consistent.",
+    "Tools billed with milestone payments before tool is complete: advance for goods — no GST on advance for goods (Notification 66/2017-CT — verify), but receipt voucher needed."
+  ],
+  "related_verticals": [
+    "vert.textiles_apparel",
+    "vert.steel_metals_scrap",
+    "vert.chemicals_plastics_packaging",
+    "vert.industrial_machinery_spares",
+    "vert.printing_publishing",
+    "vert.jewellery_bullion",
+    "vert.pharma_medical_distribution",
+    "vert.agro_processing",
+    "vert.footwear_leather",
+    "vert.import_export_trade",
+    "vert.automobile_dealership_service"
+  ],
+  "sources_to_verify": [
+    "CGST Act sec 2(68), 19, 143; CGST Rules 45, 55, 138 (e-way bill job-work proviso)",
+    "GST 2.0 rate notifications (Notification 09–17/2025-CTR) — services entry heading 9988 items for 5%/1.5%/18% mapping and ITC conditions",
+    "ITC-04 periodicity (half-yearly / annual by AATO) — CBIC notification (verify)",
+    "CBIC Circular 47/21/2018-GST (moulds & dies supplied FOC by OEM) — verify",
+    "Circular on returnable packages (76/50/2018-GST) — verify",
+    "Circular 178/10/2022-GST on liquidated damages — verify",
+    "Notification 48/2017-CT (deemed exports)",
+    "Income-tax Act 2025 sec 393 table (contractor), sec 394 (scrap TCS)",
+    "Drugs Rules — loan licence forms (25A/28A) and Schedule M",
+    "MSMED Act sec 15-16; sec 43B(h) of IT Act 1961 / equivalent in 2025 Act"
+  ]
+}

@@ -1,0 +1,4847 @@
+{
+  "id": "vert.tobacco_pan_masala",
+  "name": "Tobacco products, bidis, pan masala and paan",
+  "sector": "mixed",
+  "summary": "Cigarettes, cigars, bidis, chewing tobacco (zarda, khaini, kimam, gudakhu), pan masala, hookah tobacco, tobacco leaf and tendu leaf trade, down to the paan gumti. From 1 Feb 2026 tobacco products and pan masala carry GST 40% on RSP-based value with compensation cess abolished; central excise duty (tobacco) and the Health Security se National Security Cess (pan masala, capacity-based) sit outside GST. Bidis are 18% at transaction value. Billing is MRP/RSP-driven with trade margins, schemes and beat-wise van sales; manufacturers face packing-machine registration, excise compliance and COTPA/FSS bans; bidi manufacturing runs on tendu (TCS 5%, RCM) and per-1,000 piece-rate home rollers.",
+  "subsegments": [
+    {
+      "id": "vert.tobacco_pan_masala.cigarettes",
+      "name": "Cigarettes, cigars, cheroots",
+      "notes": "Listed majors + CFAs + distributors.",
+      "billing_specifics": [
+        "RSP-based GST 40%",
+        "excise per 1,000 sticks by length at factory",
+        "packs/outers/cases",
+        "trade schemes via credit notes"
+      ]
+    },
+    {
+      "id": "vert.tobacco_pan_masala.bidis",
+      "name": "Bidi manufacturing and trade",
+      "notes": "Sagar/Jabalpur, Murshidabad, Mangaluru, Nizamabad, Vellore, Kannur.",
+      "billing_specifics": [
+        "18% GST at transaction value",
+        "rate per 1,000 / bundle of 25",
+        "home-roller wages per 1,000 with chhantai rejection",
+        "tendu purchase with TCS 5% and RCM"
+      ]
+    },
+    {
+      "id": "vert.tobacco_pan_masala.chewing_tobacco",
+      "name": "Chewing tobacco, zarda, khaini, gudakhu, snuff",
+      "notes": "UP/Bihar/GJ/OD/WB products.",
+      "billing_specifics": [
+        "40% on RSP-based value",
+        "pouch/tin per RSP",
+        "twin packs",
+        "state gutkha bans"
+      ]
+    },
+    {
+      "id": "vert.tobacco_pan_masala.pan_masala",
+      "name": "Pan masala",
+      "notes": "Kanpur/Delhi/Noida manufacturers; FSSAI.",
+      "billing_specifics": [
+        "40% on RSP",
+        "HSNS cess capacity-based (manufacturer)",
+        "machine registration under special procedure",
+        "strings/ladi of pouches"
+      ]
+    },
+    {
+      "id": "vert.tobacco_pan_masala.leaf",
+      "name": "Tobacco leaf (FCV auctions, bidi/chewing leaf trade)",
+      "notes": "Tobacco Board AP/KA; GJ/UP/BR traders.",
+      "billing_specifics": [
+        "per kg by grade, bales",
+        "RCM on buyer",
+        "board service charges"
+      ]
+    },
+    {
+      "id": "vert.tobacco_pan_masala.tendu",
+      "name": "Tendu / kendu leaf",
+      "notes": "State monopolies; federation auctions.",
+      "billing_specifics": [
+        "per standard bag",
+        "TCS 5% income tax",
+        "transit pass",
+        "GST rate verify (18%/5%)"
+      ]
+    },
+    {
+      "id": "vert.tobacco_pan_masala.distribution",
+      "name": "Distribution — super-stockist, distributor, wholesale, van sales",
+      "notes": "DMS-driven beat billing.",
+      "billing_specifics": [
+        "taxable value column > amount column",
+        "schemes, CD",
+        "194Q TDS",
+        "e-invoice/e-way bill"
+      ]
+    },
+    {
+      "id": "vert.tobacco_pan_masala.paan_shop",
+      "name": "Paan shop / gumti / petty shop (nano)",
+      "notes": "Unregistered, cash/UPI, loose sales.",
+      "billing_specifics": [
+        "no bill or parchi",
+        "paan per piece",
+        "loose sticks",
+        "mixed with kirana items"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.manufacturer",
+    "role.contract_manufacturer",
+    "role.brand_owner",
+    "role.c_and_f_agent",
+    "role.super_stockist",
+    "role.distributor",
+    "role.wholesaler",
+    "role.retailer",
+    "role.job_worker",
+    "role.contractor",
+    "role.farmer_producer",
+    "role.importer",
+    "role.exporter"
+  ],
+  "typical_channels": [
+    "chan.general_trade",
+    "chan.van_sales",
+    "chan.dealer_network",
+    "chan.walk_in_counter",
+    "chan.b2b_credit",
+    "chan.b2b_cash",
+    "chan.auction",
+    "chan.csd_canteen",
+    "chan.export"
+  ],
+  "hsn_sac": [
+    {
+      "code": "2402 20",
+      "description": "Cigarettes containing tobacco",
+      "gst_rate_pct": 40,
+      "notes": "From 1 Feb 2026 on RSP-based value; earlier 28% + cess.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2402 10",
+      "description": "Cigars, cheroots, cigarillos",
+      "gst_rate_pct": 40,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2403 99",
+      "description": "Chewing tobacco, zarda, khaini, kimam, gutkha, snuff",
+      "gst_rate_pct": 40,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2403 11",
+      "description": "Water-pipe (hookah) tobacco",
+      "gst_rate_pct": 40,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "2403 19",
+      "description": "Smoking tobacco incl. bidis (biris)",
+      "gst_rate_pct": 18,
+      "notes": "Bidis 18% under GST 2.0; other smoking tobacco 40% — verify split.",
+      "confidence": "verify"
+    },
+    {
+      "code": "2401",
+      "description": "Unmanufactured tobacco; tobacco refuse; tobacco leaves",
+      "gst_rate_pct": 40,
+      "notes": "Tobacco leaves from agriculturist under RCM; leaf rate verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "2404",
+      "description": "Products containing tobacco/nicotine for inhalation without combustion",
+      "gst_rate_pct": 40,
+      "notes": "E-cigarettes banned (PECA 2019); nicotine replacement therapy products medicinal — verify.",
+      "confidence": "verify"
+    },
+    {
+      "code": "2106 90 20",
+      "description": "Pan masala",
+      "gst_rate_pct": 40,
+      "notes": "RSP-based; HSNS cess outside GST.",
+      "confidence": "statutory"
+    },
+    {
+      "code": "1404 90 60",
+      "description": "Bidi wrapper (tendu) leaves",
+      "gst_rate_pct": 18,
+      "notes": "Possibly 5% under GST 2.0 — verify; RCM when from unregistered.",
+      "confidence": "verify"
+    },
+    {
+      "code": "1404 90 40",
+      "description": "Betel leaves (fresh)",
+      "gst_rate_pct": 0,
+      "notes": "",
+      "confidence": "statutory"
+    },
+    {
+      "code": "0802 80",
+      "description": "Areca nuts (supari)",
+      "gst_rate_pct": 5,
+      "notes": "",
+      "confidence": "verify"
+    },
+    {
+      "code": "2106 90",
+      "description": "Mouth fresheners, sweet supari, mukhwas",
+      "gst_rate_pct": 5,
+      "notes": "Rate after GST 2.0 verify (earlier 18%).",
+      "confidence": "verify"
+    },
+    {
+      "code": "3605",
+      "description": "Safety matches",
+      "gst_rate_pct": 5,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "9613",
+      "description": "Lighters",
+      "gst_rate_pct": 18,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "4813",
+      "description": "Cigarette (rolling) paper",
+      "gst_rate_pct": 18,
+      "notes": "verify GST 2.0",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.mrp_based",
+    "bm.per_piece",
+    "bm.weight_based",
+    "bm.auction",
+    "bm.job_work_conversion",
+    "bm.running_account"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.tobacco_pan_masala.supplier_name",
+      "name": "Supplier (manufacturer / CFA / distributor)",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "seller",
+          "distributor",
+          "stockist",
+          "agency"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.supplier_gstin",
+      "name": "Supplier GSTIN",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN"
+        ]
+      },
+      "validation": "15-char GSTIN; tobacco/pan masala manufacturers under special procedure"
+    },
+    {
+      "id": "fld.tobacco_pan_masala.excise_registration_no",
+      "name": "Central excise registration no. (tobacco manufacturers, from 2026)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "excise reg no",
+          "ECC",
+          "CE registration"
+        ]
+      },
+      "validation": "Format per CBIC central excise registration — verify"
+    },
+    {
+      "id": "fld.tobacco_pan_masala.srm_machine_ref",
+      "name": "Packing-machine registration reference (GST SRM)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SRM-I",
+          "machine registration",
+          "machine no"
+        ]
+      },
+      "validation": "Pan masala/tobacco special procedure under s.148 — verify form names"
+    },
+    {
+      "id": "fld.tobacco_pan_masala.fssai_licence_no",
+      "name": "FSSAI licence no. (pan masala)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "FSSAI",
+          "FSSAI lic no"
+        ]
+      },
+      "validation": "14 digits; pan masala is a food product"
+    },
+    {
+      "id": "fld.tobacco_pan_masala.distributor_code",
+      "name": "Distributor / DB code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "DB code",
+          "dist code",
+          "party code"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.beat_route",
+      "name": "Beat / route",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "beat",
+          "route",
+          "line"
+        ],
+        "hi_latn": [
+          "line",
+          "beat",
+          "route"
+        ],
+        "bn_latn": [
+          "line"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.salesman",
+      "name": "Salesman / van-sales person",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "salesman",
+          "DSR",
+          "van"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.retailer_name",
+      "name": "Retailer / outlet name",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "outlet",
+          "retailer",
+          "shop"
+        ],
+        "hi_latn": [
+          "paan bhandar",
+          "paan ki dukaan",
+          "gumti",
+          "kiosk",
+          "khokha"
+        ],
+        "te_latn": [
+          "killi shop",
+          "paan shop"
+        ],
+        "bn_latn": [
+          "paan dokan",
+          "gumti"
+        ],
+        "ml_latn": [
+          "murukkan kada"
+        ],
+        "ta_latn": [
+          "petti kadai"
+        ],
+        "kn_latn": [
+          "petty shop",
+          "beeda angadi"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.outlet_type",
+      "name": "Outlet type",
+      "type": "enum",
+      "enum": [
+        "paan shop / gumti",
+        "kirana",
+        "wholesaler",
+        "modern trade",
+        "HoReCa",
+        "CSD",
+        "duty free"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "channel",
+          "outlet type"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.retailer_gstin",
+      "name": "Retailer GSTIN (if registered)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "unregistered"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.invoice_date",
+      "name": "Invoice date",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "date",
+          "dinank"
+        ]
+      },
+      "validation": "Determines regime: ≤ 31 Jan 2026 = 28% + comp cess; ≥ 1 Feb 2026 = 40% on RSP + excise/HSNS cess outside GST; bidis 18% from 22 Sep 2025"
+    },
+    {
+      "id": "fld.tobacco_pan_masala.place_of_supply",
+      "name": "Place of supply",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "POS",
+          "state code"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.auction_platform",
+      "name": "Tobacco Board platform / tendu unit",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "platform",
+          "auction centre",
+          "lot unit",
+          "tendu unit"
+        ]
+      },
+      "examples": [
+        "Ongole-I",
+        "Periyapatna",
+        "South Seoni tendu unit"
+      ]
+    },
+    {
+      "id": "fld.tobacco_pan_masala.eway_bill_no",
+      "name": "E-way bill no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "EWB"
+        ]
+      },
+      "validation": "Required > ₹50,000 inter-state; high-value demerit goods frequently checked"
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.tobacco_pan_masala.sku",
+      "name": "SKU / brand variant",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "SKU",
+          "brand",
+          "variant",
+          "item"
+        ]
+      },
+      "examples": [
+        "KS Filter 20s",
+        "Regular 10s",
+        "Pan masala ₹10 pouch",
+        "Zarda 5g",
+        "Bidi 25s bundle"
+      ]
+    },
+    {
+      "id": "fld.tobacco_pan_masala.hsn",
+      "name": "HSN",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "HSN"
+        ]
+      },
+      "examples": [
+        "2402 20",
+        "2403 99",
+        "2106 90 20",
+        "2403 19",
+        "1404 90 60",
+        "2401"
+      ]
+    },
+    {
+      "id": "fld.tobacco_pan_masala.product_class",
+      "name": "Product class",
+      "type": "enum",
+      "enum": [
+        "cigarette",
+        "cigar/cheroot",
+        "bidi",
+        "chewing tobacco",
+        "zarda/scented",
+        "khaini",
+        "gutkha",
+        "pan masala",
+        "hookah tobacco",
+        "snuff",
+        "tobacco leaf",
+        "tendu leaf",
+        "paan",
+        "supari",
+        "accessory"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "category"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.stick_length_mm",
+      "name": "Cigarette length (mm)",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "length",
+          "mm",
+          "KS",
+          "regular"
+        ]
+      },
+      "validation": "Slabs typically ≤65, 65–70, 70–75, >75 mm (verify current excise slabs)",
+      "examples": [
+        "69",
+        "84 (KS)"
+      ]
+    },
+    {
+      "id": "fld.tobacco_pan_masala.filter_type",
+      "name": "Filter / non-filter",
+      "type": "enum",
+      "enum": [
+        "filter",
+        "non-filter"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "filter",
+          "plain"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.sticks_per_pack",
+      "name": "Sticks per pack",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sticks",
+          "10s",
+          "20s"
+        ]
+      },
+      "examples": [
+        "10",
+        "20"
+      ]
+    },
+    {
+      "id": "fld.tobacco_pan_masala.packs_per_outer",
+      "name": "Packs per outer / carton",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "outer",
+          "carton",
+          "dabba",
+          "ladi"
+        ]
+      },
+      "examples": [
+        "10",
+        "20"
+      ]
+    },
+    {
+      "id": "fld.tobacco_pan_masala.qty_packs",
+      "name": "Quantity (packs / pouches / bundles)",
+      "type": "quantity",
+      "unit": "unit.pack",
+      "required": true,
+      "aliases": {
+        "en": [
+          "qty",
+          "packs",
+          "pouches",
+          "bundles"
+        ],
+        "hi_latn": [
+          "packet",
+          "pudiya",
+          "bandal",
+          "ladi",
+          "nag"
+        ],
+        "bn_latn": [
+          "packet",
+          "bundil"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.qty_sticks",
+      "name": "Quantity (sticks)",
+      "type": "quantity",
+      "unit": "unit.piece",
+      "required": false,
+      "aliases": {
+        "en": [
+          "sticks",
+          "per thousand",
+          "mille"
+        ]
+      },
+      "validation": "qty_packs × sticks_per_pack"
+    },
+    {
+      "id": "fld.tobacco_pan_masala.bidis_per_bundle",
+      "name": "Bidis per bundle",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bundle",
+          "per bundle"
+        ],
+        "hi_latn": [
+          "bandal",
+          "gaddi",
+          "muttha"
+        ],
+        "bn_latn": [
+          "bundil",
+          "tara"
+        ],
+        "te_latn": [
+          "kattalu"
+        ]
+      },
+      "examples": [
+        "25",
+        "20",
+        "16"
+      ]
+    },
+    {
+      "id": "fld.tobacco_pan_masala.pouch_weight_g",
+      "name": "Pouch / tin net weight (g)",
+      "type": "number",
+      "unit": "unit.gram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "net wt",
+          "g",
+          "gm"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.pouches_per_string",
+      "name": "Pouches per string / ladi",
+      "type": "number",
+      "required": false,
+      "aliases": {
+        "en": [
+          "string",
+          "strip"
+        ],
+        "hi_latn": [
+          "ladi",
+          "lari",
+          "maala"
+        ],
+        "gu_latn": [
+          "lar"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.rsp_per_pack",
+      "name": "RSP per pack/pouch",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "RSP",
+          "MRP"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.rsp_per_stick",
+      "name": "RSP per stick",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "per stick",
+          "loose price"
+        ]
+      },
+      "validation": "rsp_per_pack / sticks_per_pack"
+    },
+    {
+      "id": "fld.tobacco_pan_masala.deemed_value_per_unit",
+      "name": "RSP-based taxable value per unit",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "taxable value/unit",
+          "assessable value"
+        ]
+      },
+      "validation": "RSP × 100/140 (assumed — verify)"
+    },
+    {
+      "id": "fld.tobacco_pan_masala.trade_rate",
+      "name": "Trade rate (excl. tax) per unit",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "rate",
+          "TP",
+          "DP"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.taxable_value",
+      "name": "Taxable value",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "taxable value",
+          "AV"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.gst_rate_pct",
+      "name": "GST rate %",
+      "type": "percent",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %"
+        ]
+      },
+      "validation": "40 (notified tobacco/pan masala ≥ 1 Feb 2026), 18 bidis (≥ 22 Sep 2025), 28 (legacy)"
+    },
+    {
+      "id": "fld.tobacco_pan_masala.cgst",
+      "name": "CGST",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "CGST"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.sgst",
+      "name": "SGST/UTGST",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "SGST",
+          "UTGST"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.igst",
+      "name": "IGST",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IGST"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.comp_cess_legacy",
+      "name": "Compensation cess (legacy)",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "cess",
+          "comp cess"
+        ]
+      },
+      "validation": "Must be 0 for invoices dated ≥ 1 Feb 2026"
+    },
+    {
+      "id": "fld.tobacco_pan_masala.excise_rate_per_1000",
+      "name": "Excise duty rate per 1,000 sticks",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "excise/1000",
+          "rate per mille"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.excise_amount",
+      "name": "Central excise amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "excise",
+          "CED"
+        ]
+      },
+      "validation": "qty_sticks/1000 × excise_rate_per_1000"
+    },
+    {
+      "id": "fld.tobacco_pan_masala.batch_mfg_date",
+      "name": "Batch / manufacturing date",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "batch",
+          "mfd",
+          "packed on"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.health_warning_ok",
+      "name": "Statutory pictorial warning present (85%)",
+      "type": "boolean",
+      "required": false,
+      "aliases": {
+        "en": [
+          "warning",
+          "pictorial warning"
+        ]
+      },
+      "validation": "COTPA packaging rules — warning on 85% of principal display area (verify current image set)"
+    },
+    {
+      "id": "fld.tobacco_pan_masala.leaf_grade",
+      "name": "Tobacco leaf grade",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "grade",
+          "bright",
+          "medium",
+          "low"
+        ]
+      },
+      "examples": [
+        "L1",
+        "M2",
+        "X3"
+      ]
+    },
+    {
+      "id": "fld.tobacco_pan_masala.bale_no",
+      "name": "Bale no.",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "bale",
+          "bale no"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.weight_kg",
+      "name": "Net weight (kg)",
+      "type": "quantity",
+      "unit": "unit.kilogram",
+      "required": false,
+      "aliases": {
+        "en": [
+          "kg",
+          "net kg"
+        ]
+      }
+    },
+    {
+      "id": "fld.tobacco_pan_masala.standard_bags",
+      "name": "Tendu standard bags",
+      "type": "quantity",
+      "unit": "unit.bag",
+      "required": false,
+      "aliases": {
+        "en": [
+          "standard bag",
+          "SB"
+        ],
+        "hi_latn": [
+          "manak bora",
+          "standard bora"
+        ],
+        "or_latn": [
+          "standard bag"
+        ]
+      },
+      "validation": "1 standard bag = 1,000 bundles × 50 leaves"
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.tobacco_pan_masala.rsp",
+      "name": "Retail sale price (RSP) printed on pack",
+      "kind": "informational",
+      "description": "Maximum/retail sale price declared on the package (inclusive of all taxes) under Legal Metrology (Packaged Commodities) Rules. From 1 Feb 2026 it is the basis of GST value for cigarettes, other tobacco products and pan masala.",
+      "aliases": {
+        "en": [
+          "RSP",
+          "MRP",
+          "retail sale price",
+          "max retail price",
+          "printed price"
+        ],
+        "hi": [
+          "एमआरपी",
+          "खुदरा मूल्य"
+        ],
+        "hi_latn": [
+          "MRP",
+          "chhapa rate",
+          "printed rate",
+          "khudra mulya"
+        ],
+        "mr_latn": [
+          "MRP",
+          "chhapil kimmat"
+        ],
+        "gu_latn": [
+          "MRP",
+          "chhapel bhav"
+        ],
+        "ta_latn": [
+          "MRP",
+          "adhikabatcha vilai"
+        ],
+        "te_latn": [
+          "MRP",
+          "garishta dhara"
+        ],
+        "kn_latn": [
+          "MRP",
+          "garishta bele"
+        ],
+        "bn_latn": [
+          "MRP",
+          "sorbochcho dam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RSP",
+          "MRP",
+          "retail sale price"
+        ],
+        "regex": [
+          "(?i)\\b(R\\.?S\\.?P|M\\.?R\\.?P)\\b\\s*(₹|rs\\.?)?\\s*\\d+"
+        ],
+        "co_occurs_with": [
+          "fld.tobacco_pan_masala.rsp_per_pack",
+          "fld.tobacco_pan_masala.sticks_per_pack"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "printed RSP per pack/pouch/stick",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Informational on the invoice but drives tax: see chg.tobacco_pan_masala.rsp_taxable_value.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "printed_as": [
+        "column 'MRP/RSP'",
+        "on pack only (nano bills)"
+      ]
+    },
+    {
+      "id": "chg.tobacco_pan_masala.rsp_taxable_value",
+      "name": "RSP-based taxable value (notified tobacco goods & pan masala)",
+      "kind": "base_value",
+      "description": "Taxable value for GST on notified tobacco products and pan masala derived from the RSP, irrespective of trade price or discounts. Assumed: value = RSP × qty × 100/(100+40) (RSP inclusive of GST). Some drafts/older schemes used RSP less abatement — verify notified method.",
+      "aliases": {
+        "en": [
+          "taxable value",
+          "assessable value",
+          "value on RSP",
+          "deemed value",
+          "AV"
+        ],
+        "hi_latn": [
+          "kar yogya mulya",
+          "taxable"
+        ],
+        "gu_latn": [
+          "karpatra kimat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "taxable value",
+          "assessable value",
+          "RSP based",
+          "deemed value"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "qty × RSP × 100/140  (verify; alt: qty × RSP × (1 − abatement%))",
+        "basis": "fld.tobacco_pan_masala.rsp_per_pack",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 40,
+        "hsn_sac": "2402/2403/2106 90 20",
+        "itc": "available",
+        "notes": "From 1 Feb 2026 GST 40% (CGST 20% + SGST 20% or IGST 40%), value based on retail sale price (RSP) declared on the package; compensation cess abolished; central excise duty (tobacco) / Health Security se National Security Cess (pan masala) levied outside GST. Exact RSP valuation method (deduction of tax / abatement) — verify notification. Trade discounts, schemes and distributor margins do NOT reduce RSP-based value.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.brand_owner",
+          "role.distributor",
+          "role.super_stockist",
+          "role.c_and_f_agent",
+          "role.wholesaler",
+          "role.sub_distributor"
+        ],
+        "scales": [
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Distributor invoice shows trade price lower than deemed value — GST is still on deemed value; the 'taxable value' column > 'amount' column is correct, not an error."
+      ]
+    },
+    {
+      "id": "chg.tobacco_pan_masala.transaction_value",
+      "name": "Transaction value (bidis, tendu, leaf, accessories)",
+      "kind": "base_value",
+      "description": "Normal sec 15 transaction value for goods not on RSP valuation: bidis, tendu leaves, tobacco leaf at auction, betel nut, mouth fresheners, lighters, paan.",
+      "aliases": {
+        "en": [
+          "amount",
+          "value",
+          "taxable value",
+          "rate x qty"
+        ],
+        "hi_latn": [
+          "rakam",
+          "keemat"
+        ],
+        "bn_latn": [
+          "dam",
+          "mulya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "amount",
+          "value",
+          "rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.per_piece"
+        ],
+        "formula": "qty × rate − discounts",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Bidis 18% (GST 2.0, from 22 Sep 2025); verify bidi valuation remains transaction value.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.gst_demerit_40",
+      "name": "GST @40% on tobacco products / pan masala",
+      "kind": "tax",
+      "description": "CGST 20% + SGST/UTGST 20% (intra-state) or IGST 40% (inter-state) on cigarettes, cigars, cheroots, cigarillos, chewing tobacco, zarda, khaini, gutkha, pan masala, hookah/gudaku tobacco, snuff, unmanufactured tobacco (verify leaf), from 1 Feb 2026.",
+      "aliases": {
+        "en": [
+          "GST 40%",
+          "CGST 20%",
+          "SGST 20%",
+          "IGST 40%",
+          "demerit rate"
+        ],
+        "hi_latn": [
+          "GST 40",
+          "chalis pratishat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "40%",
+          "CGST 20",
+          "SGST 20",
+          "IGST 40"
+        ],
+        "regex": [
+          "(?i)\\b(CGST|SGST|UTGST)\\s*@?\\s*20(\\.0+)?\\s*%",
+          "(?i)\\bIGST\\s*@?\\s*40(\\.0+)?\\s*%"
+        ],
+        "co_occurs_with": [
+          "chg.tobacco_pan_masala.rsp_taxable_value"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "rsp_taxable_value × 40/100 (split 20/20 or IGST 40)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 40,
+        "itc": "available",
+        "notes": "Rate is statutory per GST 2.0 + 1 Feb 2026 switch-over; ITC of 40% GST is available down the chain to registered dealers.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.brand_owner",
+          "role.distributor",
+          "role.super_stockist",
+          "role.c_and_f_agent",
+          "role.wholesaler",
+          "role.sub_distributor",
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.gst_bidi_18",
+      "name": "GST @18% on bidis",
+      "kind": "tax",
+      "description": "Bidis (biris) moved from 28% to 18% under GST 2.0 (22 Sep 2025). No compensation cess on bidis even earlier.",
+      "aliases": {
+        "en": [
+          "GST 18%",
+          "CGST 9%",
+          "SGST 9%",
+          "IGST 18%"
+        ],
+        "hi_latn": [
+          "bidi GST 18"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bidi",
+          "18%",
+          "CGST 9"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "transaction_value × 18/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "2403 19",
+        "itc": "available",
+        "notes": "18% per GST 2.0 rate notification for bidis — verify entry; earlier 28% (Jul 2017–21 Sep 2025).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.central_excise_tobacco",
+      "name": "Central excise duty on tobacco products",
+      "kind": "tax",
+      "description": "Union excise duty re-levied on tobacco products after compensation cess ended (1 Feb 2026): cigarettes specific ₹ per 1,000 sticks by length slab and filter/non-filter; chewing tobacco, zarda, hookah tobacco etc. by notified basis. Charged by the manufacturer; embedded in RSP downstream.",
+      "aliases": {
+        "en": [
+          "excise duty",
+          "CED",
+          "BED",
+          "central excise",
+          "excise per 1000 sticks"
+        ],
+        "hi": [
+          "केंद्रीय उत्पाद शुल्क"
+        ],
+        "hi_latn": [
+          "excise",
+          "utpad shulk",
+          "aabkari"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "excise duty",
+          "per 1000 sticks",
+          "CED",
+          "central excise"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.percent_of_base",
+          "calc.slab"
+        ],
+        "formula": "sticks/1000 × rate_per_1000(length_slab, filter)  |  value × ad valorem %  |  per kg (verify current tariff)",
+        "basis": "fld.tobacco_pan_masala.stick_length_mm",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "non_gst",
+        "notes": "Outside GST but, being a tax other than GST charged by supplier, forms part of transaction value (s.15(2)(a)); under RSP valuation it is subsumed in RSP. Central Excise Tariff amendments 2025-26 — rates and slabs verify; do not assume pre-2017 BED numbers.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.brand_owner"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.nccd",
+      "name": "National Calamity Contingent Duty (NCCD) on tobacco",
+      "kind": "tax",
+      "description": "NCCD — a central excise levy that continued on cigarettes, chewing tobacco, pan masala etc. after GST (2017). Whether it continues alongside the 2026 excise structure — verify.",
+      "aliases": {
+        "en": [
+          "NCCD",
+          "national calamity contingent duty",
+          "calamity duty"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "NCCD",
+          "calamity duty"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.percent_of_base"
+        ],
+        "formula": "sticks/1000 × NCCD rate | value × NCCD %",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "non_gst",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.brand_owner"
+        ],
+        "scales": [
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.health_security_cess",
+      "name": "Health Security se National Security Cess (pan masala)",
+      "kind": "tax",
+      "description": "Cess on pan masala manufacture from 1 Feb 2026, levied on production capacity (machines/packing speed) rather than per invoice — verify basis and rates. Paid by manufacturer; not normally shown as a per-unit line downstream.",
+      "aliases": {
+        "en": [
+          "health security cess",
+          "national security cess",
+          "HSNS cess",
+          "health cess"
+        ],
+        "hi": [
+          "स्वास्थ्य सुरक्षा से राष्ट्रीय सुरक्षा उपकर"
+        ],
+        "hi_latn": [
+          "swasthya suraksha se rashtriya suraksha upkar",
+          "health cess"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "health security",
+          "national security cess",
+          "HSNS"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "formula": "Σ machines × notified rate per machine per month (capacity-based — verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Separate central cess outside GST (tax.cess.health_security_pan_masala). Treatment in GST value when recovered from buyer — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.brand_owner"
+        ],
+        "scales": [
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.compensation_cess_legacy",
+      "name": "GST compensation cess on tobacco / pan masala (till 31 Jan 2026)",
+      "kind": "tax",
+      "description": "Pre-1 Feb 2026 bills: compensation cess on cigarettes (ad valorem % + specific ₹/1000 sticks by length), pan masala (60% → RSP-linked specific rate per unit from 2023), gutkha, chewing tobacco, zarda, khaini, hookah tobacco (RSP-linked specific rates from 2023 — verify factors). Not on bidis.",
+      "aliases": {
+        "en": [
+          "cess",
+          "comp cess",
+          "compensation cess",
+          "GST cess"
+        ],
+        "hi_latn": [
+          "cess",
+          "upkar",
+          "sess"
+        ],
+        "gu_latn": [
+          "sess"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "comp cess",
+          "compensation cess",
+          "cess @",
+          "cess per 1000"
+        ],
+        "regex": [
+          "(?i)\\bcomp(ensation)?\\.?\\s*cess\\b"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_piece",
+          "calc.formula"
+        ],
+        "formula": "cigarettes: value × ad_val% + sticks/1000 × specific  |  pan masala/tobacco (2023+): qty × factor × RSP_per_unit (e.g. pan masala 0.32×RSP — verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "notes": "Abolished for all goods from 1 Feb 2026. Any bill dated on/after that date showing it is an error (rule.tobacco_pan_masala.no_cess_after_feb_2026). Universal ID chg.compensation_cess_legacy.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.brand_owner",
+          "role.distributor",
+          "role.super_stockist",
+          "role.c_and_f_agent",
+          "role.wholesaler",
+          "role.sub_distributor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      },
+      "edge_cases": [
+        "Stock invoiced before 1 Feb 2026 and returned after — credit note must reverse old GST 28% + cess, new sale at 40%."
+      ]
+    },
+    {
+      "id": "chg.tobacco_pan_masala.gst_28_legacy",
+      "name": "GST @28% on tobacco / pan masala (Jul 2017 – 31 Jan 2026)",
+      "kind": "tax",
+      "description": "Old rate on tobacco products and pan masala (with compensation cess), and on bidis until 21 Sep 2025.",
+      "aliases": {
+        "en": [
+          "GST 28%",
+          "CGST 14%",
+          "SGST 14%",
+          "IGST 28%"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "28%",
+          "CGST 14",
+          "SGST 14"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "transaction_value × 28/100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "own_rate",
+        "rate_pct": 28,
+        "notes": "Historic only; validate by invoice date.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.trade_price",
+      "name": "Trade price / distributor rate",
+      "kind": "base_value",
+      "description": "Price actually charged by manufacturer to distributor or distributor to retailer (RSP minus margins). Under RSP valuation this is the commercial consideration; GST is computed separately on the RSP-based value.",
+      "aliases": {
+        "en": [
+          "trade price",
+          "TP",
+          "distributor price",
+          "DP",
+          "landing",
+          "rate"
+        ],
+        "hi_latn": [
+          "trade rate",
+          "dealer rate",
+          "net rate",
+          "landing rate"
+        ],
+        "gu_latn": [
+          "vepari bhav"
+        ],
+        "ta_latn": [
+          "kadai vilai"
+        ],
+        "bn_latn": [
+          "paikari dam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "trade price",
+          "TP",
+          "DP",
+          "landing",
+          "dealer rate"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "qty × trade_price_excl_tax",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.brand_owner",
+          "role.distributor",
+          "role.super_stockist",
+          "role.c_and_f_agent",
+          "role.wholesaler",
+          "role.sub_distributor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.distributor_margin",
+      "name": "Distributor margin (built-in)",
+      "kind": "informational",
+      "description": "Margin between distributor landed cost and retailer price (≈3–6% on cigarettes, higher on pan masala/bidi — verify). Not printed; implied by price list.",
+      "aliases": {
+        "en": [
+          "margin",
+          "distributor margin",
+          "DB margin"
+        ],
+        "hi_latn": [
+          "margin",
+          "kamai",
+          "bachat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "margin"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "(retailer_landing − distributor_landing)/RSP × 100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.super_stockist",
+          "role.c_and_f_agent",
+          "role.wholesaler",
+          "role.sub_distributor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.retailer_margin",
+      "name": "Retailer margin (built-in)",
+      "kind": "informational",
+      "description": "Paan-shop/kirana margin RSP − retailer landed price (≈4–8% cigarettes; more on pan masala, bidis; loose-stick premium where loose sale happens).",
+      "aliases": {
+        "en": [
+          "retailer margin",
+          "shop margin"
+        ],
+        "hi_latn": [
+          "dukaandar margin",
+          "munafa"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "retailer margin"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "(RSP − landing)/RSP × 100",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.trade_scheme",
+      "name": "Trade scheme / QPS discount",
+      "kind": "discount",
+      "description": "Quantity-purchase schemes, slab discounts, free packs given by brand to distributor/retailer. Under RSP valuation they do not reduce GST value; free goods still taxable on RSP-based value (verify).",
+      "aliases": {
+        "en": [
+          "scheme",
+          "QPS",
+          "trade scheme",
+          "free",
+          "slab discount"
+        ],
+        "hi_latn": [
+          "scheme",
+          "chhoot",
+          "free maal",
+          "skim"
+        ],
+        "gu_latn": [
+          "skim",
+          "vatav"
+        ],
+        "ta_latn": [
+          "scheme",
+          "thallupadi"
+        ],
+        "bn_latn": [
+          "chhar",
+          "scheme"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "scheme",
+          "QPS",
+          "free",
+          "slab"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base",
+          "calc.per_piece"
+        ],
+        "formula": "qty × scheme_per_unit | value × scheme%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "notes": "Commercial discount reduces consideration but not RSP-based taxable value.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.brand_owner",
+          "role.distributor",
+          "role.super_stockist",
+          "role.c_and_f_agent",
+          "role.wholesaler",
+          "role.sub_distributor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.credit_note_scheme",
+      "name": "Post-sale scheme credit note",
+      "kind": "adjustment",
+      "description": "Financial credit notes for achieved targets, display, price protection — issued without GST adjustment (sec 34 not used) because value is RSP-based (verify).",
+      "aliases": {
+        "en": [
+          "credit note",
+          "CN",
+          "financial CN",
+          "target incentive"
+        ],
+        "hi_latn": [
+          "credit note",
+          "CN"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "credit note",
+          "financial credit note",
+          "target"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "agreed incentive",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.brand_owner",
+          "role.distributor",
+          "role.super_stockist",
+          "role.c_and_f_agent",
+          "role.wholesaler",
+          "role.sub_distributor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.display_incentive",
+      "name": "Display / visibility payment to retailer",
+      "kind": "charge",
+      "description": "Monthly payment by tobacco company/distributor to paan shop or kirana for display panels/shelf space (where permitted — COTPA bans point-of-sale advertising beyond specified boards; verify). If retailer registered, it is retailer's taxable service at 18%.",
+      "aliases": {
+        "en": [
+          "display incentive",
+          "visibility",
+          "display rent",
+          "shelf rent"
+        ],
+        "hi_latn": [
+          "display paisa",
+          "board ka kiraya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "display",
+          "visibility",
+          "shelf rent"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "monthly flat",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "9983",
+        "itc": "available",
+        "notes": "COTPA s.5 restricts tobacco advertising; display boards at point of sale permitted only within size/warning rules — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.secondary_freight",
+      "name": "Secondary freight / delivery",
+      "kind": "charge",
+      "description": "Freight from distributor godown to retailer (van sales) or primary freight from factory/CFA. Under RSP valuation not separately taxable on notified goods (in RSP); for bidis, part of value.",
+      "aliases": {
+        "en": [
+          "freight",
+          "delivery",
+          "cartage"
+        ],
+        "hi_latn": [
+          "bhada",
+          "gaadi bhada",
+          "delivery"
+        ],
+        "bn_latn": [
+          "bhara"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "freight",
+          "delivery",
+          "bhada"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_unit"
+        ],
+        "formula": "actual or per case",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.damaged_stock_return",
+      "name": "Damaged / expired / mouldy stock replacement",
+      "kind": "adjustment",
+      "description": "Replacement or credit for damaged packs, mouldy bidis/zarda, leaking pouches, crushed cigarette outers; via credit note or free replacement.",
+      "aliases": {
+        "en": [
+          "damage",
+          "expiry return",
+          "replacement",
+          "breakage"
+        ],
+        "hi_latn": [
+          "kharab maal",
+          "damage",
+          "badli",
+          "fungus"
+        ],
+        "bn_latn": [
+          "noshto"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "damage",
+          "replacement",
+          "return"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "qty × RSP-based value (reverse GST via sec 34 credit note if goods returned)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.rsp_revision_claim",
+      "name": "RSP revision / price-change claim",
+      "kind": "adjustment",
+      "description": "When tax change (e.g. 1 Feb 2026 switch to 40% + excise) forces new RSP, old stock may need re-stickering/declaration under Legal Metrology and price-protection claims between distributor and company.",
+      "aliases": {
+        "en": [
+          "price change claim",
+          "rate difference",
+          "PD claim",
+          "revised MRP"
+        ],
+        "hi_latn": [
+          "rate difference",
+          "naya MRP",
+          "purana MRP"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rate difference",
+          "revised MRP",
+          "price protection"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "old_stock_qty × (new_value − old_value)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Legal Metrology permits declaring revised MRP on unsold stock after tax change within a window — verify the 2026 order.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.tendu_leaf_value",
+      "name": "Tendu / kendu leaf purchase value",
+      "kind": "base_value",
+      "description": "Bidi wrapper leaves bought at state forest-department/federation auctions per standard bag (1 standard bag = 1,000 bundles × 50 leaves) or from collectors; basis for TCS and GST.",
+      "aliases": {
+        "en": [
+          "tendu leaves",
+          "kendu leaves",
+          "bidi leaves",
+          "standard bag"
+        ],
+        "hi": [
+          "तेंदूपत्ता"
+        ],
+        "hi_latn": [
+          "tendu patta",
+          "tendupatta",
+          "manak bora"
+        ],
+        "or_latn": [
+          "kendu patra",
+          "kendu"
+        ],
+        "mr_latn": [
+          "tembhurni pane",
+          "tendu pane"
+        ],
+        "te_latn": [
+          "beedi aaku",
+          "tuniki aaku"
+        ],
+        "bn_latn": [
+          "kendu pata",
+          "bidi pata"
+        ],
+        "gu_latn": [
+          "timru pan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tendu",
+          "kendu",
+          "standard bag",
+          "manak bora",
+          "bidi leaves"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "standard_bags × rate_per_standard_bag",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "hsn_sac": "1404 90 60",
+        "notes": "Bidi wrapper (tendu) leaves: GST 18% earlier; GST 2.0 rate (possibly reduced to 5%) — verify. RCM applies when supplied by unregistered person/agriculturist (RCM goods list — verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.trader_stockist"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.MP",
+          "state.CG",
+          "state.OD",
+          "state.JH",
+          "state.MH",
+          "state.TS",
+          "state.AP",
+          "state.UP",
+          "state.GJ",
+          "state.RJ",
+          "state.BR",
+          "state.WB"
+        ]
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.tendu_rcm",
+      "name": "GST on tendu leaves under reverse charge",
+      "kind": "tax",
+      "description": "Registered bidi manufacturer pays GST under RCM on bidi wrapper leaves bought from unregistered suppliers/collectors.",
+      "aliases": {
+        "en": [
+          "RCM",
+          "reverse charge"
+        ],
+        "hi_latn": [
+          "RCM"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "RCM",
+          "reverse charge",
+          "tendu"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "tendu_value × rate (verify 18%/5%)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "rcm",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.tcs_tendu",
+      "name": "Income-tax TCS on tendu leaves (5%)",
+      "kind": "tax_withholding",
+      "description": "Seller (forest dept/federation/trader) collects TCS 5% on sale of tendu leaves.",
+      "aliases": {
+        "en": [
+          "TCS",
+          "TCS 5%",
+          "tax collected at source"
+        ],
+        "hi_latn": [
+          "TCS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "TCS",
+          "5%",
+          "tendu"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "sale_amount × 5/100 (whether GST included in base — verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 206C(1) tendu leaves 5%; it_2025: s.394 table — tendu leaves (verify sl. no.). Universal ID chg.tcs_income_tax.",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.trader_stockist"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.tendu_collection_wage",
+      "name": "Tendu collection wage (per standard bag)",
+      "kind": "informational",
+      "description": "Rate paid by state to tendu pluckers per standard bag (e.g. MP, CG, OD set ₹/standard bag each season — verify current) plus bonus from net auction proceeds distributed via primary cooperatives.",
+      "aliases": {
+        "en": [
+          "collection wage",
+          "sangrahan dar",
+          "plucking rate"
+        ],
+        "hi_latn": [
+          "sangrahan dar",
+          "tendupatta majduri",
+          "bonus"
+        ],
+        "or_latn": [
+          "kendu patra majuri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sangrahan",
+          "collection rate",
+          "standard bag"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "standard_bags × wage_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.MP",
+          "state.CG",
+          "state.OD",
+          "state.JH",
+          "state.MH"
+        ]
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.bidi_rolling_wage",
+      "name": "Bidi rolling wages (per 1,000 bidis)",
+      "kind": "charge",
+      "description": "Piece-rate paid to home-based bidi rollers (mostly women) through contractors/munshis ('ghar-khata'), per 1,000 bidis rolled; state minimum wage notifications fix rate per 1,000.",
+      "aliases": {
+        "en": [
+          "rolling wages",
+          "per thousand",
+          "bidi majuri",
+          "piece rate"
+        ],
+        "hi": [
+          "बीड़ी मजदूरी"
+        ],
+        "hi_latn": [
+          "bidi majduri",
+          "hazaar ki majuri",
+          "belai",
+          "lapetai"
+        ],
+        "bn_latn": [
+          "bidi bandha majuri",
+          "hazar prati"
+        ],
+        "te_latn": [
+          "beedi kooli",
+          "veyyi ki"
+        ],
+        "ta_latn": [
+          "beedi suruttu kooli"
+        ],
+        "kn_latn": [
+          "beedi kattuva kooli"
+        ],
+        "mr_latn": [
+          "vidi majuri"
+        ],
+        "ml_latn": [
+          "beedi theruppu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bidi majduri",
+          "per 1000 bidis",
+          "rolling wages",
+          "hazaar"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "bidis/1000 × wage_per_1000 (state minimum wage — verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Wages to employees/home-workers are not a supply. If rolling is outsourced to a registered job worker, job work on tobacco attracts GST (rate verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.bidi_contractor_commission",
+      "name": "Bidi contractor / sattedar commission",
+      "kind": "charge",
+      "description": "Commission per 1,000 bidis to the middleman (munshi, sattedar, gharkhata contractor) who distributes tendu + tobacco and collects rolled bidis.",
+      "aliases": {
+        "en": [
+          "contractor commission",
+          "munshi commission",
+          "sattedar"
+        ],
+        "hi_latn": [
+          "thekedar commission",
+          "munshi",
+          "sattedar"
+        ],
+        "bn_latn": [
+          "munshi",
+          "mahajan"
+        ],
+        "te_latn": [
+          "contractor commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "sattedar",
+          "munshi",
+          "contractor commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "bidis/1000 × commission_per_1000",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "notes": "Contractor's commission is a taxable service if contractor registered (18%, or job-work rate — verify); TDS 194C (it_1961) / s.393 (it_2025).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.contractor",
+          "role.job_worker"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.bidi_rejection_deduction",
+      "name": "Chhantai / rejection deduction from rollers",
+      "kind": "deduction",
+      "description": "Bidis rejected at sorting (chhat, chhantai) are deducted from roller's count without pay — common grievance; recorded on wage cards.",
+      "aliases": {
+        "en": [
+          "rejection",
+          "chhantai",
+          "chhat"
+        ],
+        "hi_latn": [
+          "chhantai",
+          "chhat",
+          "reject"
+        ],
+        "bn_latn": [
+          "chhat",
+          "batil"
+        ],
+        "te_latn": [
+          "rejection",
+          "thirasarinchu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "chhantai",
+          "chhat",
+          "rejection"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "rejected_bidis/1000 × wage_per_1000",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "regional_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contractor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.bidi_welfare_cess_legacy",
+      "name": "Beedi Workers Welfare Cess (legacy)",
+      "kind": "tax",
+      "description": "Cess under the Beedi Workers Welfare Cess Act 1976 (per 1,000 bidis) — subsumed in GST from 1 Jul 2017; appears in old manufacturer records.",
+      "aliases": {
+        "en": [
+          "beedi welfare cess",
+          "welfare cess"
+        ],
+        "hi_latn": [
+          "bidi kalyan upkar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "welfare cess",
+          "beedi cess"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "bidis/1000 × cess_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Abolished/subsumed 2017 (verify exact repeal).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.tobacco_leaf_value",
+      "name": "Tobacco leaf (auction) value",
+      "kind": "base_value",
+      "description": "FCV/bidi/chewing tobacco leaf bought per kg at Tobacco Board auctions (AP, KA) or from growers/traders (GJ Kheda-Anand bidi tobacco, UP Farrukhabad/Mainpuri chewing, Bihar khaini, WB motihari).",
+      "aliases": {
+        "en": [
+          "leaf value",
+          "bale value",
+          "tobacco leaf",
+          "FCV"
+        ],
+        "hi_latn": [
+          "tambaku patta",
+          "pattal",
+          "khaini patta"
+        ],
+        "te_latn": [
+          "pogaku",
+          "pogaaku"
+        ],
+        "kn_latn": [
+          "hogesoppu"
+        ],
+        "gu_latn": [
+          "tambaku",
+          "bidi tamaku"
+        ],
+        "bn_latn": [
+          "tamak pata"
+        ],
+        "ta_latn": [
+          "pugaiyilai"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bale",
+          "FCV",
+          "tobacco leaf",
+          "pogaku",
+          "grade"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_weight"
+        ],
+        "formula": "kg × price_per_kg (grade-wise)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "rcm",
+        "hsn_sac": "2401",
+        "notes": "Supply of tobacco leaves by agriculturist: RCM on registered buyer (RCM goods list); rate after 1 Feb 2026 (unmanufactured tobacco 40% vs tobacco leaves separate entry) — verify.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.exporter",
+          "role.trader_stockist",
+          "role.farmer_producer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.auction_service_charge",
+      "name": "Tobacco Board auction / platform service charge",
+      "kind": "charge",
+      "description": "Service charge levied by the Tobacco Board on value of FCV tobacco sold at auction platforms, from growers and buyers (verify %).",
+      "aliases": {
+        "en": [
+          "service charges",
+          "platform charges",
+          "board levy"
+        ],
+        "te_latn": [
+          "board charges"
+        ],
+        "kn_latn": [
+          "board shulka"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tobacco board",
+          "service charge",
+          "platform"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "bale_value × pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "exempt",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": [
+          "state.AP",
+          "state.KA"
+        ]
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.paan_value",
+      "name": "Paan (betel quid) sale",
+      "kind": "base_value",
+      "description": "Prepared paan at a paan shop: betel leaf + katha + chuna + supari + gulkand/elaichi (meetha/sada/banarasi/maghai/calcutta) — per piece. Tobacco paan (zarda paan, 'tambaku wala') adds zarda/kimam.",
+      "aliases": {
+        "en": [
+          "paan",
+          "pan",
+          "beeda",
+          "beda",
+          "gilori"
+        ],
+        "hi": [
+          "पान",
+          "गिलौरी",
+          "बीड़ा"
+        ],
+        "hi_latn": [
+          "paan",
+          "pan",
+          "gilori",
+          "beeda",
+          "meetha paan",
+          "saada paan",
+          "banarasi paan",
+          "maghai"
+        ],
+        "bn": [
+          "পান",
+          "খিলি"
+        ],
+        "bn_latn": [
+          "paan",
+          "khili"
+        ],
+        "ta_latn": [
+          "beeda",
+          "vettilai paakku",
+          "beedaa"
+        ],
+        "te_latn": [
+          "killi",
+          "kilii",
+          "beeda"
+        ],
+        "kn_latn": [
+          "beeda",
+          "vileyadele"
+        ],
+        "ml_latn": [
+          "murukkan",
+          "vettila"
+        ],
+        "mr_latn": [
+          "vida",
+          "paan"
+        ],
+        "gu_latn": [
+          "paan",
+          "masalo paan"
+        ],
+        "as_latn": [
+          "tamul paan"
+        ],
+        "ur_latn": [
+          "gilori",
+          "paan"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "paan",
+          "beeda",
+          "gilori",
+          "killi",
+          "meetha paan",
+          "khili"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "pieces × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "notes": "Fresh betel leaves (1404 90 40) exempt; prepared paan without tobacco — classification as food preparation (rate verify); paan with zarda contains tobacco product (40% component) — mixed supply risk; most paan shops are unregistered (below ₹40 L).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.loose_stick_sale",
+      "name": "Loose cigarette / bidi sale (per stick)",
+      "kind": "base_value",
+      "description": "Sale of single cigarettes ('loose', 'sutta', 'single') or a few bidis by paan shops — priced at RSP/stick or with a premium. Proposals to ban loose sale (COTPA amendment draft 2020); some states/cities ban — verify.",
+      "aliases": {
+        "en": [
+          "loose",
+          "single",
+          "stick",
+          "loose cigarette"
+        ],
+        "hi_latn": [
+          "khula",
+          "loose",
+          "ek cigarette",
+          "sutta",
+          "beedi ek"
+        ],
+        "te_latn": [
+          "loose cigarette",
+          "okati"
+        ],
+        "ta_latn": [
+          "thani cigarette"
+        ],
+        "bn_latn": [
+          "khuchro",
+          "single"
+        ],
+        "mr_latn": [
+          "sutti",
+          "suttya"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "loose",
+          "single",
+          "per stick",
+          "sutta",
+          "khula"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "sticks × price_per_stick",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "notes": "Pack-level RSP valuation; pro-rata per stick. Selling without statutory warnings (loose) conflicts with COTPA s.7 spirit — verify state bans.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.retailer"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.supari_mouth_freshener",
+      "name": "Supari / mouth freshener / mukhwas",
+      "kind": "base_value",
+      "description": "Plain areca (supari) 0802 80 at 5%; sweetened/scented supari, mukhwas, saunf mixes (2106) rate verify post GST 2.0. Flavoured supari banned in Maharashtra with gutkha (verify).",
+      "aliases": {
+        "en": [
+          "supari",
+          "betel nut",
+          "mouth freshener",
+          "mukhwas"
+        ],
+        "hi_latn": [
+          "supari",
+          "sopari",
+          "mukhwas",
+          "meethi supari",
+          "chikni supari"
+        ],
+        "gu_latn": [
+          "sopari",
+          "mukhvas"
+        ],
+        "mr_latn": [
+          "supari",
+          "mukhvas"
+        ],
+        "as_latn": [
+          "tamul"
+        ],
+        "kn_latn": [
+          "adike"
+        ],
+        "ta_latn": [
+          "paakku"
+        ],
+        "te_latn": [
+          "vakka"
+        ],
+        "ml_latn": [
+          "adakka"
+        ],
+        "bn_latn": [
+          "supuri"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "supari",
+          "sopari",
+          "mukhwas",
+          "mouth freshener",
+          "adike",
+          "tamul"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.per_weight"
+        ],
+        "formula": "qty × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "0802 80",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.pan_masala_value",
+      "name": "Pan masala (without tobacco)",
+      "kind": "base_value",
+      "description": "Pan masala (2106 90 20) pouches/tins — 40% GST on RSP-based value from 1 Feb 2026 (earlier 28% + cess). Food product requiring FSSAI licence; magnesium carbonate restrictions; sold in strings/strips of pouches.",
+      "aliases": {
+        "en": [
+          "pan masala",
+          "paan masala",
+          "masala pouch"
+        ],
+        "hi_latn": [
+          "pan masala",
+          "paan masala",
+          "pudiya",
+          "pouch",
+          "ladi"
+        ],
+        "gu_latn": [
+          "masalo",
+          "pan masalo"
+        ],
+        "mr_latn": [
+          "pan masala",
+          "pudi"
+        ],
+        "bn_latn": [
+          "pan masala",
+          "puriya"
+        ],
+        "ta_latn": [
+          "paan masala"
+        ],
+        "te_latn": [
+          "paan masala"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "pan masala",
+          "pudiya",
+          "ladi",
+          "masala pouch"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece",
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "pouches × RSP × 100/140 (verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 40,
+        "hsn_sac": "2106 90 20",
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.chewing_tobacco_value",
+      "name": "Chewing tobacco / zarda / khaini / kimam / gutkha",
+      "kind": "base_value",
+      "description": "Chewing tobacco (2403 99), zarda/scented tobacco, khaini (filter khaini), kimam, gudakhu, mawa/kharra ingredients; gutkha (pan masala with tobacco) prohibited under FSS regulations in most states — sold as 'twin packs'.",
+      "aliases": {
+        "en": [
+          "chewing tobacco",
+          "zarda",
+          "khaini",
+          "kimam",
+          "gutkha",
+          "gudakhu"
+        ],
+        "hi_latn": [
+          "zarda",
+          "jarda",
+          "khaini",
+          "khaini chuna",
+          "tambaku",
+          "gutkha",
+          "gutka",
+          "kimam",
+          "mainpuri",
+          "dohra"
+        ],
+        "mr_latn": [
+          "kharra",
+          "mishri",
+          "tambakhu"
+        ],
+        "gu_latn": [
+          "mava",
+          "maava",
+          "tamaku"
+        ],
+        "or_latn": [
+          "gudakhu",
+          "gundi"
+        ],
+        "bn_latn": [
+          "jorda",
+          "khoini",
+          "dokta"
+        ],
+        "te_latn": [
+          "zarda",
+          "khaini"
+        ],
+        "ta_latn": [
+          "pugaiyilai",
+          "hans",
+          "kooli"
+        ],
+        "ur_latn": [
+          "naswar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "zarda",
+          "khaini",
+          "gutkha",
+          "kimam",
+          "mava",
+          "kharra",
+          "chewing tobacco",
+          "gudakhu"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "qty × RSP × 100/140 (verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 40,
+        "hsn_sac": "2403 99",
+        "itc": "available",
+        "notes": "From 1 Feb 2026 GST 40% (CGST 20% + SGST 20% or IGST 40%), value based on retail sale price (RSP) declared on the package; compensation cess abolished; central excise duty (tobacco) / Health Security se National Security Cess (pan masala) levied outside GST. Exact RSP valuation method (deduction of tax / abatement) — verify notification.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.cigarette_value",
+      "name": "Cigarettes / cigars / cheroots",
+      "kind": "base_value",
+      "description": "Cigarettes (2402 20) by length slab (≤65 mm, 65–70, 70–75, >75 mm; filter/non-filter), cigars & cheroots (2402 10), cigarillos — sold per pack (10/20 sticks), outer/carton (10 packs), case.",
+      "aliases": {
+        "en": [
+          "cigarette",
+          "cig",
+          "smokes",
+          "king size",
+          "KS",
+          "cigar",
+          "cheroot"
+        ],
+        "hi_latn": [
+          "cigarette",
+          "sigret",
+          "sigrate",
+          "packet",
+          "dabba",
+          "sutta"
+        ],
+        "ta_latn": [
+          "cigarette",
+          "charuttu"
+        ],
+        "te_latn": [
+          "cigarette",
+          "chuttalu"
+        ],
+        "bn_latn": [
+          "cigarette",
+          "sigaret"
+        ],
+        "mr_latn": [
+          "cigarette",
+          "sigret"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cigarette",
+          "KS",
+          "king size",
+          "20s",
+          "10s",
+          "filter",
+          "cheroot"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp"
+        ],
+        "formula": "packs × RSP × 100/140 (verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 40,
+        "hsn_sac": "2402 20",
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.hookah_tobacco_value",
+      "name": "Hookah / gudaku / molasses tobacco",
+      "kind": "base_value",
+      "description": "Hookah tobacco (2403 11), gudaku, flavoured shisha — 40%; herbal (non-tobacco) shisha classification verify; hookah bars banned in several states.",
+      "aliases": {
+        "en": [
+          "hookah tobacco",
+          "shisha",
+          "molasses",
+          "gudaku"
+        ],
+        "hi_latn": [
+          "hukka tambaku",
+          "gudaku",
+          "gudakhu"
+        ],
+        "bn_latn": [
+          "tamak",
+          "gurakhu"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hookah",
+          "shisha",
+          "gudaku",
+          "molasses"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.back_calculated_from_mrp",
+          "calc.per_weight"
+        ],
+        "formula": "qty × RSP × 100/140 (verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 40,
+        "hsn_sac": "2403 11",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.accessories_value",
+      "name": "Smoking accessories (lighters, matches, rolling paper)",
+      "kind": "base_value",
+      "description": "Lighters (9613) 18%, safety matches (3605) 5% (verify), rolling paper (4813) rate verify, filters — sold alongside at paan shops/distributors.",
+      "aliases": {
+        "en": [
+          "lighter",
+          "matches",
+          "match box",
+          "rolling paper",
+          "filter"
+        ],
+        "hi_latn": [
+          "machis",
+          "maachis",
+          "lighter",
+          "rizla"
+        ],
+        "ta_latn": [
+          "theepetti"
+        ],
+        "te_latn": [
+          "aggipette"
+        ],
+        "bn_latn": [
+          "deshlai"
+        ],
+        "mr_latn": [
+          "kaadipeti"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "lighter",
+          "matches",
+          "machis",
+          "rolling paper"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "qty × rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.cash_discount_dist",
+      "name": "Cash discount (distributor)",
+      "kind": "discount",
+      "description": "Prompt-payment discount (≈0.5–1%) to retailers paying cash at van; not reducing RSP-based value.",
+      "aliases": {
+        "en": [
+          "cash discount",
+          "CD"
+        ],
+        "hi_latn": [
+          "nagad chhoot",
+          "CD"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cash discount",
+          "CD"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "trade_value × cd%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "confidence": "common_practice"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.super_stockist",
+          "role.c_and_f_agent",
+          "role.wholesaler",
+          "role.sub_distributor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.machine_registration_penalty",
+      "name": "Penalty for unregistered packing machines (s.122A CGST)",
+      "kind": "informational",
+      "description": "Penalty (₹1 lakh per machine — verify) for pan masala/tobacco manufacturers failing to register packing machines under the special procedure (Form GST SRM-I — verify) ; machine may be seized/confiscated.",
+      "aliases": {
+        "en": [
+          "122A penalty",
+          "machine penalty",
+          "SRM"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "122A",
+          "SRM-I",
+          "packing machine"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_piece"
+        ],
+        "formula": "unregistered_machines × ₹1,00,000 (verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.manufacturer",
+          "role.contract_manufacturer",
+          "role.brand_owner"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.customs_import_tobacco",
+      "name": "Customs duty on imported cigarettes/tobacco",
+      "kind": "tax",
+      "description": "BCD (cigarettes/cigars high tariff), AIDC, SWS as applicable, plus IGST 40% on import value + duties; excise-equivalent/NCCD via CVD — verify tariff lines.",
+      "aliases": {
+        "en": [
+          "BCD",
+          "customs duty",
+          "AIDC",
+          "SWS",
+          "IGST on import"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "BCD",
+          "customs",
+          "bill of entry"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "assessable_value × BCD% ...",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.importer"
+        ],
+        "scales": [
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.state_vat_tobacco_legacy",
+      "name": "State VAT / entry tax on tobacco (pre-July 2017)",
+      "kind": "tax",
+      "description": "Pre-GST state VAT on tobacco products and pan masala (rates up to 40–65% in some states, e.g. Rajasthan, Punjab, Kerala — verify) and entry tax; seen in legacy ledgers/assessments.",
+      "aliases": {
+        "en": [
+          "VAT",
+          "entry tax",
+          "sales tax"
+        ],
+        "hi_latn": [
+          "VAT",
+          "pravesh kar"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "VAT",
+          "entry tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "value × vat%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    },
+    {
+      "id": "chg.tobacco_pan_masala.tds_194q_purchase",
+      "name": "TDS on purchase of goods by distributor (194Q / s.393)",
+      "kind": "tax_withholding",
+      "description": "Large distributor/super-stockist (turnover > ₹10 cr) deducts 0.1% on purchases above ₹50 L from a brand/CFA; or seller collects nothing (206C(1H) omitted from 1 Apr 2025).",
+      "aliases": {
+        "en": [
+          "TDS 194Q",
+          "TDS"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "194Q",
+          "TDS 0.1"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "(cumulative − ₹50 L) × 0.1%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194Q; it_2025: s.393(1) table (verify sl. no.). Universal chg.tds_income_tax.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.distributor",
+          "role.super_stockist",
+          "role.c_and_f_agent",
+          "role.wholesaler",
+          "role.sub_distributor"
+        ],
+        "scales": [
+          "scale.nano",
+          "scale.micro",
+          "scale.small",
+          "scale.medium",
+          "scale.large",
+          "scale.enterprise_listed"
+        ],
+        "states": "all"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.mrp",
+    "chg.trade_discount",
+    "chg.scheme_discount",
+    "chg.cash_discount",
+    "chg.free_goods",
+    "chg.rate_difference",
+    "chg.freight_outward",
+    "chg.round_off",
+    "chg.credit_note_adjusted",
+    "chg.damage_deduction",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.utgst",
+    "chg.igst",
+    "chg.compensation_cess_legacy",
+    "chg.tcs_income_tax",
+    "chg.tds_income_tax",
+    "chg.tax_inclusive_adjustment"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Regime by date",
+      "formula": "if date ≥ 2026-02-01 → 40% on RSP-based value, no comp cess; elif date ≥ 2025-09-22 → tobacco/pan masala 28% + comp cess, bidis 18%; else 28% + cess (bidis 28%, no cess)",
+      "output": "regime"
+    },
+    {
+      "step": 2,
+      "name": "Quantity normalisation",
+      "formula": "sticks = packs × sticks_per_pack;  pouches = strings × pouches_per_string;  bidis = bundles × bidis_per_bundle",
+      "output": "qty"
+    },
+    {
+      "step": 3,
+      "name": "RSP-based taxable value (notified goods)",
+      "formula": "taxable = qty × RSP × 100/(100+40)  (verify notified method)",
+      "output": "taxable_value"
+    },
+    {
+      "step": 4,
+      "name": "Transaction value (bidis, leaf, accessories)",
+      "formula": "taxable = qty × rate − discounts (+ freight/packing if charged)",
+      "output": "taxable_value"
+    },
+    {
+      "step": 5,
+      "name": "Commercial amount",
+      "formula": "amount = qty × trade_rate_excl_tax − schemes − cash discount  (does not change taxable value of RSP goods)",
+      "output": "amount"
+    },
+    {
+      "step": 6,
+      "name": "GST",
+      "formula": "CGST = SGST = taxable × 20% (or IGST 40%);  bidis 9%+9% / 18%",
+      "output": "gst"
+    },
+    {
+      "step": 7,
+      "name": "Central excise (manufacturer invoice only)",
+      "formula": "excise = sticks/1000 × rate(length, filter)  (tobacco) — included in transaction value; embedded in RSP downstream",
+      "output": "excise"
+    },
+    {
+      "step": 8,
+      "name": "Legacy cess (pre-Feb 2026 only)",
+      "formula": "cigarettes: taxable × ad_val% + sticks/1000 × specific;  pan masala/tobacco: qty × factor × RSP",
+      "output": "comp_cess"
+    },
+    {
+      "step": 9,
+      "name": "Invoice total",
+      "formula": "total = amount + gst (+ legacy cess) ± round_off",
+      "output": "invoice_total"
+    },
+    {
+      "step": 10,
+      "name": "TCS/TDS",
+      "formula": "tendu leaves: TCS 5% (s.206C / s.394);  194Q 0.1% by large buyers",
+      "output": "withholding"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.tax_invoice",
+      "when": "every B2B sale by registered manufacturer/CFA/distributor",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.e_invoice_irn",
+      "when": "AATO > ₹5 cr (most brand owners and large distributors)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.e_way_bill",
+      "when": "consignment > ₹50,000 (state intra limits vary)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_memo",
+      "when": "paan shop / kirana sale to consumer (registered retailer: tax invoice or B2C simplified invoice)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.estimate_kacha_bill",
+      "when": "informal paan shop parchi / wholesale kacha bill",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.delivery_challan",
+      "when": "stock transfer to CFA / job-work movement of tendu/tobacco to contractors",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.job_work_challan",
+      "when": "tendu + tobacco sent to bidi contractors/home-workers",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.self_invoice_rcm",
+      "when": "tendu leaves or tobacco leaves bought from unregistered/agriculturist",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tcs_certificate",
+      "when": "TCS on tendu leaves",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "goods returns (with GST reversal) / schemes (financial)",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.transit_pass",
+      "when": "tendu leaves movement under state forest produce transit rules",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.bill_of_entry",
+      "when": "imported cigarettes/cigars/tobacco",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.excise_permit",
+      "when": "central excise clearance documents for tobacco manufacturers (2026 regime — verify)",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state: 20% (tobacco/pan masala ≥ 1 Feb 2026); 9% bidis",
+      "notes": "Value on RSP for notified goods."
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "with CGST",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state: 40% / 18%",
+      "notes": ""
+    },
+    {
+      "tax": "tax.excise.central_tobacco",
+      "when": "manufacture/clearance of tobacco products from 1 Feb 2026",
+      "notes": "Rates/slabs verify."
+    },
+    {
+      "tax": "tax.cess.health_security_pan_masala",
+      "when": "pan masala manufacture from 1 Feb 2026",
+      "notes": "Capacity-based — verify."
+    },
+    {
+      "tax": "tax.gst.compensation_cess",
+      "when": "legacy invoices up to 31 Jan 2026",
+      "notes": "Abolished from 1 Feb 2026."
+    },
+    {
+      "tax": "tax.gst.rcm",
+      "when": "tendu (bidi wrapper) leaves, tobacco leaves from agriculturist/unregistered",
+      "notes": "Verify RCM goods list."
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "sale of tendu leaves (5%)",
+      "notes": "it_1961 206C(1); it_2025 s.394 table (verify sl. no.)."
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194Q purchases; 194C bidi contractors",
+      "notes": "it_2025 s.393 tables (verify)."
+    },
+    {
+      "tax": "tax.customs.bcd",
+      "when": "imports",
+      "notes": ""
+    },
+    {
+      "tax": "tax.customs.igst_import",
+      "when": "imports at 40%",
+      "notes": ""
+    },
+    {
+      "tax": "tax.forest.transit_fee",
+      "when": "tendu leaf transit passes",
+      "notes": "State forest rules."
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.tobacco_pan_masala.special_procedure",
+      "name": "GST special procedure for pan masala / tobacco manufacturers (packing-machine registration & monthly statements)",
+      "applies_when": "manufacturers of pan masala, chewing tobacco, gutkha, zarda etc.",
+      "detail": "Register each packing machine (Form GST SRM-I), file monthly inputs/outputs statement (SRM-II) — effective 2024 under s.148 special procedure; penalty under s.122A for non-registration (verify notification and forms).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.tobacco_pan_masala.excise_registration",
+      "name": "Central excise registration and returns (tobacco)",
+      "applies_when": "tobacco product manufacturers from 1 Feb 2026",
+      "detail": "Revived excise compliance post comp-cess abolition; returns and payment per Central Excise rules — verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.tobacco_pan_masala.hsns_cess",
+      "name": "Health Security se National Security Cess registration/payment",
+      "applies_when": "pan masala manufacturers",
+      "detail": "Capacity declaration and monthly payment per machine — verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.tobacco_pan_masala.cotpa_packaging",
+      "name": "COTPA 2003 — pictorial warnings, no sale to minors, no sale within 100 yards of educational institutions, display restrictions",
+      "applies_when": "all tobacco products and sellers",
+      "detail": "Packaging & labelling rules (85% warning); s.6 sale bans; s.4 smoking in public places; s.5 advertising ban. Karnataka raised minimum age to 21 via 2024 amendment (verify).",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.tobacco_pan_masala.fss_gutkha_ban",
+      "name": "FSS regulations — tobacco/nicotine prohibited in food (gutkha/pan masala with tobacco)",
+      "applies_when": "all states; annual state food-safety commissioner bans on gutkha, scented tobacco (some include flavoured supari)",
+      "detail": "Twin-pack evasion (pan masala + zarda separately) targeted by some states.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.tobacco_pan_masala.peca",
+      "name": "Prohibition of Electronic Cigarettes Act 2019",
+      "applies_when": "any e-cigarette / heat-not-burn device",
+      "detail": "Manufacture, import, sale, storage, advertisement banned — any invoice line is illegal.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.tobacco_pan_masala.legal_metrology",
+      "name": "Legal Metrology — RSP declaration and revision on tax change",
+      "applies_when": "all packaged tobacco/pan masala",
+      "detail": "RSP printed; after 1 Feb 2026 change, revised price declaration on old stock per government permission window — verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.tobacco_pan_masala.fssai_licence",
+      "name": "FSSAI licence for pan masala manufacturers and distributors",
+      "applies_when": "pan masala (food) business",
+      "detail": "Central/state licence by turnover; magnesium carbonate and other additive restrictions.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.tobacco_pan_masala.tobacco_board",
+      "name": "Tobacco Board registration (growers, buyers, exporters of FCV)",
+      "applies_when": "FCV tobacco trade in AP/KA",
+      "detail": "Buyers/exporters registered with Board; growers' barn licences; auction on board platforms.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.tobacco_pan_masala.tendu_rules",
+      "name": "State tendu leaf (trade regulation) acts — state monopoly purchase and transit passes",
+      "applies_when": "MP, CG, OD, JH, MH, TS, AP, GJ, RJ, UP, BR",
+      "detail": "State agencies/federations purchase from collectors and sell by auction/tender; transit permits mandatory.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.tobacco_pan_masala.bidi_workers",
+      "name": "Beedi & Cigar Workers (Conditions of Employment) Act 1966 / labour codes; state minimum wages per 1,000 bidis",
+      "applies_when": "bidi manufacturers & contractors",
+      "detail": "Licences for industrial premises, wage cards, welfare via labour welfare organisation (post-2017 funding from budget — verify).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.tobacco_pan_masala.state_hookah_bans",
+      "name": "State hookah bar bans / COTPA state amendments",
+      "applies_when": "GJ, MH, PB, HP, RJ, KA, TS, UP etc. (verify list)",
+      "detail": "Restaurants/bars cannot serve hookah; affects HoReCa invoices.",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Paan gumti/khokha/petty shop: unregistered, cash/UPI, no bills — at most a parchi for party orders (e.g. 100 meetha paan for a wedding); buys cigarettes/pan masala on cash from van salesman; sells loose sticks where tolerated; also sells supari, matches, chocolates, recharge. Home bidi roller: wage card per 1,000 bidis.",
+    "scale.micro": "Kirana-cum-paan wholesaler in a mandi area or bidi contractor (munshi): may be registered; buys from distributor with tax invoice at 40%; sells to gumtis by kacha bill; bidi contractor keeps tendu/tobacco issue register and roller wage book.",
+    "scale.small": "Sub-distributor / small bidi or zarda brand: tax invoices, e-way bills, special-procedure machine registration (if manufacturer), FSSAI licence for pan masala, RSP-based value columns in Busy/Tally/Marg.",
+    "scale.medium": "Authorised distributor of ITC/GPI/VST cigarettes or a regional pan masala brand: DMS from company, beat-wise van sales, e-invoice, scheme credit notes, 194Q TDS, stock-norm claims; regional bidi manufacturer (Sagar, Murshidabad, Mangaluru, Nizamabad) with thousands of home rollers.",
+    "scale.large": "Large pan masala/chewing tobacco manufacturers and CFAs: multiple packing machines registered under special procedure, HSNS cess and excise compliance, SAP, inter-state stock transfers, national distribution, Legal Metrology RSP revision exercises.",
+    "scale.enterprise_listed": "Listed cigarette majors (ITC, Godfrey Phillips, VST): leaf buying at Tobacco Board auctions, excise per 1,000 sticks by length slab at factory gate, RSP-based GST, nationwide CFA/distributor network with DMS, export of leaf; disclosures of excise/GST changes and price increases."
+  },
+  "role_variations": {
+    "role.manufacturer": "Pays central excise (tobacco) / HSNS cess (pan masala) and GST at 40% on RSP-based value; registers packing machines; buys leaf/tendu under RCM; issues e-invoices.",
+    "role.brand_owner": "May use contract manufacturers; both must comply with machine registration and excise.",
+    "role.c_and_f_agent": "Receives stock transfers; charges C&F commission (18% service); invoices distributors on behalf of brand (if consignment model).",
+    "role.super_stockist": "Bulk buyer in rural/regional markets; invoices distributors/wholesalers at 40% with RSP-based value.",
+    "role.distributor": "Van-sales to paan shops/kiranas; tax computed on RSP-based value although trade price lower; schemes as financial credit notes.",
+    "role.wholesaler": "Cash-and-carry in mandis (e.g. Sadar Bazar, Burrabazar) selling outers to retailers; often supply to unregistered gumtis.",
+    "role.retailer": "Paan shop/kirana; mostly unregistered; registered retailers charge 40% on RSP-based value (selling at RSP).",
+    "role.farmer_producer": "Tobacco grower selling at board auction (FCV) or to traders (bidi/chewing tobacco); tendu collectors paid per standard bag.",
+    "role.job_worker": "Bidi rollers/contractors working on manufacturer's tendu and tobacco.",
+    "role.importer": "Imported cigarettes/cigars: BCD + IGST 40%; pictorial warnings required before sale.",
+    "role.exporter": "Leaf/cigarette/bidi exporters — zero-rated with LUT; leaf exports from AP/KA/GJ."
+  },
+  "state_variations": [
+    {
+      "state": "state.AP",
+      "detail": "FCV tobacco: Tobacco Board auction platforms in Prakasam, Nellore, Guntur (Ongole, Kandukur, Tangutur…); Guntur is a hub of leaf processing and exporters; bidi tobacco; 'killi' paan shops.",
+      "terms": [
+        "pogaku",
+        "bale",
+        "platform",
+        "killi",
+        "beedi aaku"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KA",
+      "detail": "FCV tobacco auctions at Mysuru/Periyapatna/Hunsur/HD Kote; Mangaluru-Udupi bidi industry (Ganesh, Bharath Beedi) with home rollers; COTPA (Karnataka Amendment) 2024 — age 21, hookah bar ban, sale near schools stricter (verify).",
+      "terms": [
+        "hogesoppu",
+        "beeda",
+        "petty shop",
+        "beedi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GJ",
+      "detail": "Kheda/Anand bidi & chewing tobacco cultivation (non-auction, trader-based); 'mava/maava' culture (supari + tobacco + lime mixed at paan shop) — gutkha ban workaround; hookah bars banned (2017 — verify).",
+      "terms": [
+        "mava",
+        "maava",
+        "masalo",
+        "tamaku",
+        "lar"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UP",
+      "detail": "Farrukhabad, Mainpuri, Rampur chewing tobacco ('Mainpuri tobacco', 'dohra'); Kanpur pan masala hub (large manufacturers); Varanasi/Lucknow paan culture (banarasi/maghai); gutkha ban since 2013 with twin packs common.",
+      "terms": [
+        "mainpuri",
+        "dohra",
+        "banarasi paan",
+        "gilori",
+        "pudiya",
+        "zarda"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.BR",
+      "detail": "Samastipur/Vaishali khaini tobacco; khaini-chuna culture; banned several pan masala brands in 2019 for magnesium carbonate (verify).",
+      "terms": [
+        "khaini",
+        "chuna",
+        "maghai paan",
+        "pudiya"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.WB",
+      "detail": "Murshidabad (Jangipur/Aurangabad/Dhulian) — India's largest bidi belt, home-based women rollers via munshis/mahajans; Cooch Behar motihari tobacco; jorda/dokta; Kolkata paan (Calcutta paan).",
+      "terms": [
+        "bidi bandha",
+        "munshi",
+        "jorda",
+        "khili",
+        "dokta"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MP",
+      "detail": "Sagar, Jabalpur, Damoh bidi industry; largest tendu (tendupatta) state via MP State Minor Forest Produce Federation — collection rate per standard bag + bonus to pluckers; transit passes.",
+      "terms": [
+        "tendupatta",
+        "manak bora",
+        "bidi majduri",
+        "sattedar"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CG",
+      "detail": "Major tendu producer through CG Rajya Laghu Vanopaj Sangh; collection rate per standard bag; gudakhu use.",
+      "terms": [
+        "tendupatta",
+        "gudakhu",
+        "manak bora"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.OD",
+      "detail": "Kendu leaf is a state monopoly via OFDC/Kendu Leaf organisation; gudakhu (tobacco paste) common; kendu GST/RCM disputes in the past.",
+      "terms": [
+        "kendu patra",
+        "gudakhu",
+        "gundi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JH",
+      "detail": "Kendu/tendu collection and bidi rolling; Pakur/Sahibganj bidi linked with Murshidabad.",
+      "terms": [
+        "kendu",
+        "bidi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MH",
+      "detail": "Gutkha + scented tobacco + flavoured supari ban (since 2012 — verify current); Gondia/Bhandara bidi; Sinnar; Vidarbha 'kharra' (supari + tobacco mix) seized frequently; 'mishri' roasted tobacco; hookah parlour ban (2018 amendment — verify).",
+      "terms": [
+        "kharra",
+        "mishri",
+        "vida",
+        "supari ban"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TS",
+      "detail": "Nizamabad/Karimnagar/Jagtial bidi belt (home rollers, 'veyyi ki' wage per 1,000); tendu collection; 'killi' paan shops in Hyderabad; hookah bar ban (2021 — verify).",
+      "terms": [
+        "beedi kooli",
+        "killi",
+        "tuniki aaku"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Vellore/Tirunelveli/Tiruchi bidi; Dindigul chewing tobacco; Tiruchi cheroot; gutkha ban since 2013 with seizures of 'Hans'/'cool lip'; petty shops.",
+      "terms": [
+        "beedi",
+        "pugaiyilai",
+        "petti kadai",
+        "charuttu",
+        "Hans"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.KL",
+      "detail": "Dinesh Beedi (cooperative) in Kannur; 'murukkan' (betel quid) shops; strict tobacco enforcement near schools (Operation Yellow — verify).",
+      "terms": [
+        "murukkan",
+        "vettila",
+        "beedi"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PB",
+      "detail": "Low tobacco use culturally (Sikh community); hookah bar ban; COTPA enforcement drives; loose tobacco sale restrictions (verify).",
+      "terms": [
+        "hukka"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HR",
+      "detail": "Hookah widespread rurally (hukka for jaggery tobacco 'gudaku'); hookah bars in cities restricted (verify).",
+      "terms": [
+        "hukka",
+        "gudaku"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Gudaku/hookah tobacco use; tendu collection in south RJ; ban on e-cigarettes earlier than PECA; gutkha ban.",
+      "terms": [
+        "gudaku",
+        "zarda",
+        "tendu"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.DL",
+      "detail": "Ban on chewable tobacco including twin packs and unpackaged products (2015 notifications — verify current); wholesale hub Chandni Chowk/Sadar Bazar for pan masala/cigarettes.",
+      "terms": [
+        "twin pack",
+        "pudiya",
+        "paan"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AS",
+      "detail": "'Tamul-paan' (raw areca + betel leaf) culture; tamul is exempt fresh produce when raw; Assam Health (Prohibition of manufacture… of gutkha, pan masala containing tobacco) Act 2013 (verify status).",
+      "terms": [
+        "tamul",
+        "paan",
+        "kwai"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.ML",
+      "detail": "'Kwai' (betel nut + leaf + lime) shops everywhere — mostly unregistered, exempt fresh produce.",
+      "terms": [
+        "kwai"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "'Tuibur' (tobacco smoke water) and local tobacco; Mizoram Tobacco Control measures (verify).",
+      "terms": [
+        "tuibur",
+        "meizial"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.NL",
+      "detail": "Local tobacco ('ganja-free' enforcement aside) and areca; minimal formal distribution (verify).",
+      "terms": [
+        "kwai"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MN",
+      "detail": "Manipur — 'kwa' (areca) culture; ban on tobacco near schools; (verify).",
+      "terms": [
+        "kwa"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "Naswar (snuff) and hookah; imported tobacco via Punjab distributors (verify).",
+      "terms": [
+        "naswar",
+        "hukka"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HP",
+      "detail": "Tobacco-free campaigns; ban on gutkha and hookah bars; sale near educational institutions policed.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Gutkha ban; tourist-area enforcement (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Gutkha ban (2005, among earliest — verify); tourism-driven cigarette retail.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.CH",
+      "detail": "Tobacco-free city initiatives; COTPA challans common.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Sikkim — strict COTPA enforcement, smoke-free state campaigns (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TR",
+      "detail": "Bidi and areca consumption; tobacco leaf traded from Assam/Bangladesh border areas (verify).",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.PY",
+      "detail": "Lower VAT history made Puducherry a cigarette arbitrage destination pre-GST; GST unified rates removed arbitrage.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.LD",
+      "detail": "Restricted; no manufacturing (verify).",
+      "terms": [],
+      "confidence": "verify"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "pudiya",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.pan_masala_value"
+    },
+    {
+      "term": "ladi",
+      "lang": "hi_latn",
+      "means": "fld.tobacco_pan_masala.pouches_per_string"
+    },
+    {
+      "term": "zarda",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.chewing_tobacco_value"
+    },
+    {
+      "term": "khaini",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.chewing_tobacco_value"
+    },
+    {
+      "term": "mava",
+      "lang": "gu_latn",
+      "means": "chg.tobacco_pan_masala.chewing_tobacco_value"
+    },
+    {
+      "term": "kharra",
+      "lang": "mr_latn",
+      "means": "chg.tobacco_pan_masala.chewing_tobacco_value"
+    },
+    {
+      "term": "gudakhu",
+      "lang": "or_latn",
+      "means": "chg.tobacco_pan_masala.chewing_tobacco_value"
+    },
+    {
+      "term": "jorda",
+      "lang": "bn_latn",
+      "means": "chg.tobacco_pan_masala.chewing_tobacco_value"
+    },
+    {
+      "term": "naswar",
+      "lang": "ur_latn",
+      "means": "chg.tobacco_pan_masala.chewing_tobacco_value"
+    },
+    {
+      "term": "mainpuri",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.chewing_tobacco_value"
+    },
+    {
+      "term": "gilori",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.paan_value"
+    },
+    {
+      "term": "killi",
+      "lang": "te_latn",
+      "means": "chg.tobacco_pan_masala.paan_value"
+    },
+    {
+      "term": "beeda",
+      "lang": "kn_latn",
+      "means": "chg.tobacco_pan_masala.paan_value"
+    },
+    {
+      "term": "murukkan",
+      "lang": "ml_latn",
+      "means": "chg.tobacco_pan_masala.paan_value"
+    },
+    {
+      "term": "khili",
+      "lang": "bn_latn",
+      "means": "chg.tobacco_pan_masala.paan_value"
+    },
+    {
+      "term": "vida",
+      "lang": "mr_latn",
+      "means": "chg.tobacco_pan_masala.paan_value"
+    },
+    {
+      "term": "tamul",
+      "lang": "as_latn",
+      "means": "chg.tobacco_pan_masala.supari_mouth_freshener"
+    },
+    {
+      "term": "sopari",
+      "lang": "gu_latn",
+      "means": "chg.tobacco_pan_masala.supari_mouth_freshener"
+    },
+    {
+      "term": "adike",
+      "lang": "kn_latn",
+      "means": "chg.tobacco_pan_masala.supari_mouth_freshener"
+    },
+    {
+      "term": "sutta",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.loose_stick_sale"
+    },
+    {
+      "term": "khula",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.loose_stick_sale"
+    },
+    {
+      "term": "dabba",
+      "lang": "hi_latn",
+      "means": "fld.tobacco_pan_masala.qty_packs"
+    },
+    {
+      "term": "bandal",
+      "lang": "hi_latn",
+      "means": "fld.tobacco_pan_masala.bidis_per_bundle"
+    },
+    {
+      "term": "gaddi",
+      "lang": "hi_latn",
+      "means": "fld.tobacco_pan_masala.bidis_per_bundle"
+    },
+    {
+      "term": "tendupatta",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.tendu_leaf_value"
+    },
+    {
+      "term": "kendu patra",
+      "lang": "or_latn",
+      "means": "chg.tobacco_pan_masala.tendu_leaf_value"
+    },
+    {
+      "term": "tuniki aaku",
+      "lang": "te_latn",
+      "means": "chg.tobacco_pan_masala.tendu_leaf_value"
+    },
+    {
+      "term": "tembhurni",
+      "lang": "mr_latn",
+      "means": "chg.tobacco_pan_masala.tendu_leaf_value"
+    },
+    {
+      "term": "manak bora",
+      "lang": "hi_latn",
+      "means": "fld.tobacco_pan_masala.standard_bags"
+    },
+    {
+      "term": "bidi majduri",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.bidi_rolling_wage"
+    },
+    {
+      "term": "veyyi ki",
+      "lang": "te_latn",
+      "means": "chg.tobacco_pan_masala.bidi_rolling_wage"
+    },
+    {
+      "term": "bidi bandha",
+      "lang": "bn_latn",
+      "means": "chg.tobacco_pan_masala.bidi_rolling_wage"
+    },
+    {
+      "term": "sattedar",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.bidi_contractor_commission"
+    },
+    {
+      "term": "munshi",
+      "lang": "bn_latn",
+      "means": "chg.tobacco_pan_masala.bidi_contractor_commission"
+    },
+    {
+      "term": "chhantai",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.bidi_rejection_deduction"
+    },
+    {
+      "term": "chhat",
+      "lang": "bn_latn",
+      "means": "chg.tobacco_pan_masala.bidi_rejection_deduction"
+    },
+    {
+      "term": "pogaku",
+      "lang": "te_latn",
+      "means": "chg.tobacco_pan_masala.tobacco_leaf_value"
+    },
+    {
+      "term": "hogesoppu",
+      "lang": "kn_latn",
+      "means": "chg.tobacco_pan_masala.tobacco_leaf_value"
+    },
+    {
+      "term": "machis",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.accessories_value"
+    },
+    {
+      "term": "gudaku",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.hookah_tobacco_value"
+    },
+    {
+      "term": "chhapa rate",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.rsp"
+    },
+    {
+      "term": "landing rate",
+      "lang": "hi_latn",
+      "means": "chg.tobacco_pan_masala.trade_price"
+    },
+    {
+      "term": "comp cess",
+      "lang": "en",
+      "means": "chg.tobacco_pan_masala.compensation_cess_legacy"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "HSN 2402 / 2403 / 2106 90 20",
+      "CGST 20% + SGST 20% with RSP column",
+      "excise per 1000 sticks",
+      "sticks / KS / 20s / 10s",
+      "pan masala",
+      "zarda / khaini / gutkha",
+      "bidi per 1000 / bundle",
+      "tendu standard bag",
+      "Tobacco Board platform / bale",
+      "comp cess per 1000 sticks (legacy)",
+      "SRM machine registration"
+    ],
+    "medium": [
+      "RSP",
+      "outer / carton",
+      "ladi / pudiya",
+      "paan / beeda / killi",
+      "supari",
+      "beat / van sales",
+      "statutory warning"
+    ],
+    "weak": [
+      "MRP",
+      "pack",
+      "scheme",
+      "matches"
+    ],
+    "hsn_prefixes": [
+      "2401",
+      "2402",
+      "2403",
+      "2404",
+      "210690",
+      "140490",
+      "080280",
+      "3605",
+      "9613",
+      "4813"
+    ],
+    "units": [
+      "unit.pack",
+      "unit.piece",
+      "unit.thousand",
+      "unit.bundle",
+      "unit.carton",
+      "unit.case",
+      "unit.kilogram",
+      "unit.gram",
+      "unit.bag",
+      "unit.bale"
+    ],
+    "negative": [
+      "aerated beverage 40% (different vertical)",
+      "car > 1200cc 40%",
+      "e-cigarette (illegal — separate compliance flag)",
+      "cumin/spices supari only (agri)",
+      "liquor VAT bill"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.tobacco_pan_masala.rate_by_date",
+      "check": "tobacco products & pan masala: date ≥ 2026-02-01 → GST 40% and comp cess 0; 2017-07-01…2026-01-31 → 28% + comp cess; bidis: ≥ 2025-09-22 → 18%, earlier 28% (no cess)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.tobacco_pan_masala.no_cess_after_feb_2026",
+      "check": "compensation cess line on invoice dated ≥ 1 Feb 2026 → error",
+      "severity": "error"
+    },
+    {
+      "id": "rule.tobacco_pan_masala.rsp_value",
+      "check": "taxable_value = qty × RSP × 100/140 (±₹0.01 per unit) for notified goods (assumed method — verify); taxable value must not fall when trade schemes increase",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.tobacco_pan_masala.gst_math",
+      "check": "CGST = SGST = 20% × taxable (±₹1) or IGST = 40% × taxable; bidis 9/9 or 18",
+      "severity": "error"
+    },
+    {
+      "id": "rule.tobacco_pan_masala.sticks",
+      "check": "qty_sticks = qty_packs × sticks_per_pack; rsp_per_stick × sticks_per_pack = rsp_per_pack (±₹0.05)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.tobacco_pan_masala.excise_math",
+      "check": "excise_amount = qty_sticks/1000 × excise_rate_per_1000 (±₹1); length slab consistent with stick_length_mm",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.tobacco_pan_masala.ecig",
+      "check": "any e-cigarette / heated tobacco device line → error (PECA 2019)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.tobacco_pan_masala.gutkha",
+      "check": "single product combining pan masala + tobacco (gutkha) → flag (FSS prohibition in most states)",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.tobacco_pan_masala.tendu_tcs",
+      "check": "tendu leaf sale: TCS 5% present (±₹1) and transit pass ref",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.tobacco_pan_masala.rcm_leaf",
+      "check": "tendu/tobacco leaf purchase from unregistered/agriculturist → RCM self-invoice expected",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.tobacco_pan_masala.mixed_paan",
+      "check": "paan with zarda billed under a single non-tobacco rate → flag mixed supply (highest rate applies, s.8(b))",
+      "severity": "info"
+    },
+    {
+      "id": "rule.tobacco_pan_masala.invoice_total",
+      "check": "invoice_total = Σ amount (trade) + Σ GST (+ legacy cess) ± round_off (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.tobacco_pan_masala.bidi_bundle",
+      "check": "bidis = bundles × bidis_per_bundle; price per 1000 = bundle_price × 1000/bidis_per_bundle",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Cigarette/pan masala distributor van-sales invoice to registered paan wholesaler (Lucknow, post 1 Feb 2026)",
+      "scale": "scale.medium",
+      "state": "state.UP",
+      "document": "doc.tax_invoice",
+      "header": {
+        "supplier": "Authorised distributor, Aminabad, Lucknow (GSTIN 09XXXXXXXXXX1Z2)",
+        "buyer": "Paan wholesaler, Chowk (GSTIN 09XXXXXXXXXX1Z7)",
+        "invoice_no": "LKO/26-27/8812",
+        "date": "2026-11-21",
+        "beat": "Chowk-2"
+      },
+      "lines": [
+        {
+          "sku": "Cigarette KS Filter 20s (84 mm)",
+          "hsn": "2402 20",
+          "qty": 20,
+          "rsp": 340.0,
+          "deemed_value_per_unit": 242.86,
+          "trade_rate_excl_tax": 222.46,
+          "amount": 4449.14,
+          "taxable_value": 4857.14,
+          "cgst_20": 971.43,
+          "sgst_20": 971.43,
+          "sticks": 400
+        },
+        {
+          "sku": "Cigarette Regular Filter 10s (69 mm)",
+          "hsn": "2402 20",
+          "qty": 50,
+          "rsp": 110.0,
+          "deemed_value_per_unit": 78.57,
+          "trade_rate_excl_tax": 71.97,
+          "amount": 3598.57,
+          "taxable_value": 3928.57,
+          "cgst_20": 785.71,
+          "sgst_20": 785.71,
+          "sticks": 500
+        },
+        {
+          "sku": "Pan masala ₹10 pouch (string of 12)",
+          "hsn": "2106 90 20",
+          "qty": 480,
+          "rsp": 10.0,
+          "deemed_value_per_unit": 7.14,
+          "trade_rate_excl_tax": 6.14,
+          "amount": 2948.57,
+          "taxable_value": 3428.57,
+          "cgst_20": 685.71,
+          "sgst_20": 685.71
+        },
+        {
+          "sku": "Zarda ₹5 pouch",
+          "hsn": "2403 99",
+          "qty": 240,
+          "rsp": 5.0,
+          "deemed_value_per_unit": 3.57,
+          "trade_rate_excl_tax": 3.07,
+          "amount": 737.14,
+          "taxable_value": 857.14,
+          "cgst_20": 171.43,
+          "sgst_20": 171.43
+        },
+        {
+          "sku": "Bidi 25s bundle (RSP ₹25)",
+          "hsn": "2403 19",
+          "qty": 100,
+          "trade_rate_excl_tax": 17.8,
+          "amount": 1780.0,
+          "taxable_value": 1780.0,
+          "cgst_9": 160.2,
+          "sgst_9": 160.2
+        }
+      ],
+      "totals": {
+        "taxable_value_RSP_based_plus_bidi": 14851.42,
+        "commercial_amount_excl_tax": 13513.42,
+        "gst_40pct_on_RSP_goods": 5228.56,
+        "gst_18pct_bidi": 320.4,
+        "total_gst": 5548.96,
+        "invoice_total": 19062.38,
+        "rounded": 19062
+      },
+      "notes": "GST on cigarettes/pan masala/zarda computed on RSP × 100/140 (assumed — verify notified method), not on trade price; margins (6% cigarettes, 10% pan masala/zarda) illustrative. Central excise/HSNS cess are embedded in RSP. Bidis at transaction value 18%."
+    },
+    {
+      "title": "Paan bhandar parchi for a wedding order (Varanasi gumti, unregistered)",
+      "scale": "scale.nano",
+      "state": "state.UP",
+      "document": "doc.estimate_kacha_bill",
+      "header": {
+        "shop": "Shiv Paan Bhandar, Lanka (unregistered)",
+        "customer": "Gupta ji (shaadi order)",
+        "date": "2026-12-05"
+      },
+      "lines": [
+        {
+          "item": "Meetha paan (gulkand, elaichi)",
+          "qty": 60,
+          "rate": 25.0,
+          "amount": 1500.0
+        },
+        {
+          "item": "Banarasi saada paan (no tobacco)",
+          "qty": 40,
+          "rate": 20.0,
+          "amount": 800.0
+        },
+        {
+          "item": "Supari packet ₹5",
+          "qty": 50,
+          "rate": 5.0,
+          "amount": 250.0
+        },
+        {
+          "item": "Mukhwas small dabba",
+          "qty": 10,
+          "rate": 20.0,
+          "amount": 200.0
+        }
+      ],
+      "totals": {
+        "total": 2750.0,
+        "advance_received": 500.0,
+        "balance": 2250.0,
+        "gst": 0
+      },
+      "notes": "No GST: turnover below ₹40 L. Tobacco paan deliberately excluded from party order; zarda paan sold over counter would contain a 40% tobacco product (bought tax-paid). No sale to minors / near schools (COTPA)."
+    },
+    {
+      "title": "Bidi manufacturer tax invoice to wholesaler (Sagar MP → Jhansi UP, IGST 18%)",
+      "scale": "scale.small",
+      "state": "state.MP",
+      "document": "doc.tax_invoice",
+      "header": {
+        "supplier": "Bidi manufacturer, Sagar (GSTIN 23XXXXXXXXXX1Z4)",
+        "buyer": "Wholesaler, Jhansi (GSTIN 09XXXXXXXXXX1Z1)",
+        "invoice_no": "SB/26-27/311",
+        "date": "2026-10-03",
+        "e_way_bill": "yes"
+      },
+      "lines": [
+        {
+          "sku": "Brand X bidi, 25 per bundle, 8,000 bundles",
+          "hsn": "2403 19",
+          "qty_bidis": 200000,
+          "rate_per_1000": 420.0,
+          "amount": 84000.0
+        },
+        {
+          "item": "Freight to Jhansi",
+          "amount": 1800.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 85800.0,
+        "igst_18pct": 15444.0,
+        "invoice_total": 101244.0,
+        "rounded": 101244
+      },
+      "notes": "Bidis 18% under GST 2.0 (verify entry); freight charged on invoice forms part of value. Rollers' wages (per 1,000) and sattedar commission are costs outside this invoice."
+    },
+    {
+      "title": "Tendu leaf lot purchase from state federation auction with TCS 5% (Madhya Pradesh)",
+      "scale": "scale.medium",
+      "state": "state.MP",
+      "document": "doc.tax_invoice",
+      "header": {
+        "seller": "State minor forest produce federation / district union (registered)",
+        "buyer": "Bidi manufacturer, Jabalpur",
+        "lot": "Unit: South Seoni (illustrative)",
+        "date": "2026-06-20",
+        "transit_pass": "required"
+      },
+      "lines": [
+        {
+          "item": "Tendu leaves (bidi wrapper), 2026 season",
+          "hsn": "1404 90 60",
+          "standard_bags": 500,
+          "rate_per_standard_bag": 9000.0,
+          "amount": 4500000.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 4500000.0,
+        "gst_18pct_assumed": 810000.0,
+        "tcs_5pct_income_tax": 225000.0,
+        "total_payable": 5535000.0
+      },
+      "notes": "GST rate on tendu leaves taken as 18% — GST 2.0 may have reduced it to 5%; verify. TCS computed on value excluding GST (verify base). Forward charge as seller is registered; RCM only when bought from unregistered collectors/traders."
+    },
+    {
+      "title": "Historical pan masala distributor invoice with GST 28% + compensation cess (Kanpur, Jan 2026)",
+      "scale": "scale.small",
+      "state": "state.UP",
+      "document": "doc.tax_invoice",
+      "header": {
+        "supplier": "Pan masala distributor, Kanpur",
+        "buyer": "Wholesaler, Unnao",
+        "invoice_no": "KNP/25-26/9931",
+        "date": "2026-01-24"
+      },
+      "lines": [
+        {
+          "sku": "Pan masala ₹10 pouch, 400 strings × 12",
+          "hsn": "2106 90 20",
+          "qty": 4800,
+          "rsp": 10.0,
+          "rate_excl_tax": 6.1,
+          "amount": 29280.0
+        }
+      ],
+      "totals": {
+        "taxable_value": 29280.0,
+        "cgst_14": 4099.2,
+        "sgst_14": 4099.2,
+        "comp_cess_0.32xRSP_per_pouch": 15360.0,
+        "invoice_total": 52838.4,
+        "rounded": 52838
+      },
+      "notes": "Pre-1 Feb 2026 regime: GST 28% on transaction value + compensation cess at an RSP-linked specific rate (factor 0.32 × RSP for pan masala assumed — verify). Same invoice dated on/after 1 Feb 2026 must be 40% on RSP-based value with no cess."
+    },
+    {
+      "title": "FCV tobacco grower sale at Tobacco Board auction platform (Ongole, Andhra Pradesh)",
+      "scale": "scale.micro",
+      "state": "state.AP",
+      "document": "doc.statement_of_account",
+      "header": {
+        "platform": "Tobacco Board auction platform, Ongole (illustrative)",
+        "grower": "Registered grower, barn licence no. (masked)",
+        "buyer": "Registered leaf buyer/exporter",
+        "date": "2026-05-12"
+      },
+      "lines": [
+        {
+          "grade": "L2",
+          "bales": 4,
+          "avg_kg_per_bale": 138.0,
+          "kg": 552.0,
+          "price_per_kg": 295.0,
+          "amount": 162840.0
+        },
+        {
+          "grade": "M3",
+          "bales": 5,
+          "avg_kg_per_bale": 131.0,
+          "kg": 655.0,
+          "price_per_kg": 262.0,
+          "amount": 171610.0
+        },
+        {
+          "grade": "X4",
+          "bales": 3,
+          "avg_kg_per_bale": 126.0,
+          "kg": 378.0,
+          "price_per_kg": 198.0,
+          "amount": 74844.0
+        }
+      ],
+      "totals": {
+        "gross_value": 409294.0,
+        "total_kg": 1585.0,
+        "less_board_service_charge_1pct_assumed": 4092.94,
+        "net_to_grower": 405201.06,
+        "gst_by_grower": 0,
+        "buyer_rcm_note": "buyer pays GST on tobacco leaves under RCM (rate post 1 Feb 2026 — verify)"
+      },
+      "notes": "Grower is an agriculturist — no GST registration; buyer discharges RCM. Service-charge % assumed; verify Tobacco Board rates."
+    }
+  ],
+  "edge_cases": [
+    "Invoice with trade price below RSP-based taxable value — correct under RSP valuation; do not 'fix' taxable value to trade price.",
+    "Stock invoiced before 1 Feb 2026 at 28% + cess and returned after — reverse old taxes via credit note; resale at 40% on RSP.",
+    "Distributor with mixed bill (cigarettes 40%, bidis 18%, matches/lighters, chocolates 5%) — each line on own rate; RSP valuation only for notified goods.",
+    "Twin pack: pan masala and zarda sold together but packed separately to dodge gutkha ban — classify each separately (both 40%); flag regulatory risk.",
+    "Paan shop selling zarda paan: mixed supply → highest rate (40%) if registered; most are unregistered so no GST but input already taxed.",
+    "Loose cigarettes: per-stick pricing can exceed pro-rata RSP — overcharging above RSP violates Legal Metrology; flag if rsp_per_stick × sticks > pack RSP.",
+    "Free packs under trade scheme still bear GST on RSP-based value (verify) — 'free' line with zero amount but positive taxable value.",
+    "Central excise on cigarettes depends on length slab — a KS (84 mm) pack billed under ≤65 mm slab is a mismatch.",
+    "Pan masala manufacturer's invoice may show no HSNS cess line because the cess is capacity-based and paid monthly — absence is not an error.",
+    "Tendu leaf GST rate uncertainty (18% vs 5% under GST 2.0) — validate against the notification for the invoice date.",
+    "Tobacco leaf (2401) bought from grower: RCM; same leaf bought from registered trader: forward charge — rate depends on whether 'tobacco leaves' entry differs from 'unmanufactured tobacco' (verify).",
+    "E-cigarettes, vapes, heat-not-burn devices appearing on bills (often disguised as 'electronic accessories') — illegal under PECA 2019.",
+    "Hookah lounges billing 'herbal hookah' at restaurant 5% while serving tobacco shisha — state bans and 40% goods rate conflict."
+  ],
+  "related_verticals": [
+    "vert.agri_mandi_apmc",
+    "vert.kirana_general_retail",
+    "vert.fmcg_distribution",
+    "vert.timber_forest_produce",
+    "vert.food_beverage_restaurants",
+    "vert.import_export_trade",
+    "vert.manufacturing_job_work"
+  ],
+  "sources_to_verify": [
+    "CBIC GST rate notifications for tobacco & pan masala effective 1 Feb 2026 and RSP valuation rule (method: RSP less tax or abatement)",
+    "GST 2.0 rate notifications (22 Sep 2025) — bidis 18%, tendu leaves rate",
+    "Central Excise (Amendment) Act 2025 / Central Excise Tariff for tobacco — rates per 1,000 sticks by length and for other tobacco products",
+    "Health Security se National Security Cess Act 2025 and rules — capacity-based levy on pan masala machines",
+    "Compensation cess rate notifications (incl. 2023 RSP-linked specific rates for pan masala/tobacco) — for legacy bills",
+    "CGST special procedure for pan masala & tobacco manufacturers (machine registration forms, s.122A penalty)",
+    "RCM goods notification (tobacco leaves, bidi wrapper leaves)",
+    "Income-tax Act 2025 s.394 TCS table (tendu leaves 5%) and s.393 TDS tables (194Q/194C equivalents)",
+    "COTPA 2003 and Packaging & Labelling Rules (current warning set); state COTPA amendments (Karnataka 2024 etc.)",
+    "FSS (Prohibition and Restrictions on Sales) Regulations 2011 reg. 2.3.4 and state annual gutkha ban orders",
+    "Tobacco Board auction service charge rates; state tendu collection rates per standard bag",
+    "Legal Metrology permission for revised MRP declaration after Feb 2026 tax change"
+  ]
+}

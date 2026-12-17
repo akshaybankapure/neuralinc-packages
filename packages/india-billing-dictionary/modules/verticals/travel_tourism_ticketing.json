@@ -1,0 +1,3679 @@
+{
+  "id": "vert.travel_tourism_ticketing",
+  "name": "Travel, tourism and ticketing — air, rail, bus, cabs, tour operators, visas, hotels booking",
+  "sector": "services",
+  "summary": "Ticketing and tour billing: air tickets build from base fare + carrier surcharges (YQ/YR) + GST (K3: 5% economy, 18% premium/business post GST 2.0) + airport/government fees (UDF/DF, ASF, PSF, CUTE) and foreign taxes; agents invoice service fees at 18% or opt for Rule 32(3) deemed value (5%/10% of basic fare); rail fares carry 5% on AC classes plus IRCTC convenience fee; bus and cab rides via aggregators fall under sec 9(5) (ECO pays GST); tour operators charge 5% without ITC on gross packages (18% with ITC option — verify); overseas tour packages attract TCS (206C(1G) → s.394, rates verify after Budget 2026-27); visas split pure-agent fees from 18% service charges; hill/protected-area permits, green taxes and monument tickets are pass-through. From neighbourhood booking counters to listed OTAs and airlines.",
+  "subsegments": [
+    {
+      "id": "vert.travel_tourism_ticketing.airline",
+      "name": "Airlines (ticket & ancillary billing)",
+      "notes": "",
+      "billing_specifics": [
+        "E-ticket with tax breakdown (YQ, YR, K3, UDF, ASF…)",
+        "B2B GST invoice per PNR to traveller's GSTIN",
+        "Ancillary invoices (seat/meal/baggage)",
+        "Credit shell/refund handling"
+      ]
+    },
+    {
+      "id": "vert.travel_tourism_ticketing.travel_agent_ota",
+      "name": "Travel agents & OTAs",
+      "notes": "IATA agents, consolidators, OTAs (MakeMyTrip, Yatra, EaseMyTrip-type).",
+      "billing_specifics": [
+        "Ticket passed through at airline value",
+        "Service fee invoice 18% or Rule 32(3) deemed value",
+        "PLB/commission income",
+        "Convenience/platform fee"
+      ]
+    },
+    {
+      "id": "vert.travel_tourism_ticketing.rail_ticketing",
+      "name": "Rail ticketing (IRCTC, authorised agents)",
+      "notes": "",
+      "billing_specifics": [
+        "Fare incl. 5% GST for AC classes",
+        "Convenience fee + GST",
+        "Tatkal charges",
+        "Cancellation/clerkage"
+      ]
+    },
+    {
+      "id": "vert.travel_tourism_ticketing.bus_ticketing",
+      "name": "Bus operators & bus aggregators",
+      "notes": "redBus-type ECOs, state RTCs.",
+      "billing_specifics": [
+        "AC 5% / non-AC exempt",
+        "ECO pays GST under 9(5) (operator-company exclusion — verify)",
+        "State RTC tickets: govt operator"
+      ]
+    },
+    {
+      "id": "vert.travel_tourism_ticketing.cab_aggregator",
+      "name": "Cab aggregators & cab rental for tours",
+      "notes": "",
+      "billing_specifics": [
+        "Ride invoice by ECO under 9(5) at 5%",
+        "Platform fee separate",
+        "Outstation per-km with min km/day, DA, tolls at actuals"
+      ]
+    },
+    {
+      "id": "vert.travel_tourism_ticketing.tour_operator",
+      "name": "Tour operators / DMCs (domestic, inbound, outbound)",
+      "notes": "",
+      "billing_specifics": [
+        "Gross package at 5% without ITC",
+        "Per-person twin-sharing pricing",
+        "TCS on overseas packages",
+        "Retention-based cancellation"
+      ]
+    },
+    {
+      "id": "vert.travel_tourism_ticketing.pilgrimage",
+      "name": "Pilgrimage tours (Haj/Umrah, Char Dham, Kailash, Amarnath)",
+      "notes": "",
+      "billing_specifics": [
+        "Haj Committee exemption vs private operators",
+        "Helicopter seat-share 5%",
+        "Yatra registration/permits"
+      ]
+    },
+    {
+      "id": "vert.travel_tourism_ticketing.visa_services",
+      "name": "Visa facilitation",
+      "notes": "VFS/BLS-type centres and agents.",
+      "billing_specifics": [
+        "Visa fee as pure agent",
+        "Service charge 18%",
+        "Courier/SMS add-ons"
+      ]
+    },
+    {
+      "id": "vert.travel_tourism_ticketing.hotel_booking",
+      "name": "Hotel booking agents & OTAs",
+      "notes": "",
+      "billing_specifics": [
+        "Commission from hotels 18%",
+        "Pass-through vs merchant model",
+        "9(5) for certain accommodation (verify)"
+      ]
+    },
+    {
+      "id": "vert.travel_tourism_ticketing.adventure_houseboat",
+      "name": "Adventure, houseboats, eco-tourism",
+      "notes": "Kerala houseboats, Rishikesh rafting, Bir paragliding, Ladakh/Sikkim/NE circuits.",
+      "billing_specifics": [
+        "Per-person activity fees",
+        "Permits & environment fees pass-through",
+        "Houseboat per bedroom per night"
+      ]
+    },
+    {
+      "id": "vert.travel_tourism_ticketing.nano_booking_counter",
+      "name": "Neighbourhood ticket booking counters",
+      "notes": "Railway/bus agents, cyber cafés.",
+      "billing_specifics": [
+        "Agent charge ₹20-100 per ticket",
+        "Cash/UPI, handwritten or printed e-ticket",
+        "Unregistered"
+      ]
+    }
+  ],
+  "typical_roles": [
+    "role.service_provider",
+    "role.commission_agent",
+    "role.pure_agent",
+    "role.aggregator",
+    "role.ecommerce_operator",
+    "role.transporter"
+  ],
+  "typical_channels": [
+    "chan.d2c_website",
+    "chan.marketplace",
+    "chan.walk_in_counter",
+    "chan.tele_order",
+    "chan.b2b_credit",
+    "chan.institutional"
+  ],
+  "hsn_sac": [
+    {
+      "code": "996425",
+      "description": "Air passenger transport (domestic & international)",
+      "gst_rate_pct": 5,
+      "notes": "Economy 5%; other than economy 18% (GST 2.0 — verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "996421",
+      "description": "Rail passenger transport",
+      "gst_rate_pct": 5,
+      "notes": "AC/first class; others exempt",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996422",
+      "description": "Road passenger transport (bus)",
+      "gst_rate_pct": 5,
+      "notes": "AC 5% no ITC; non-AC exempt",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996423",
+      "description": "Taxi / radio taxi services",
+      "gst_rate_pct": 5,
+      "notes": "No ITC; 9(5) via ECO",
+      "confidence": "statutory"
+    },
+    {
+      "code": "996601",
+      "description": "Rental of motor vehicles with operator",
+      "gst_rate_pct": 5,
+      "notes": "18% with ITC option (verify)",
+      "confidence": "verify"
+    },
+    {
+      "code": "998551",
+      "description": "Reservation services for transportation (air/rail/bus agents)",
+      "gst_rate_pct": 18,
+      "notes": "Rule 32(3) option for air",
+      "confidence": "statutory"
+    },
+    {
+      "code": "998552",
+      "description": "Reservation for accommodation, cruises, package tours / tour operator",
+      "gst_rate_pct": 5,
+      "notes": "Tour operator 5% without ITC; commission 18%",
+      "confidence": "verify"
+    },
+    {
+      "code": "998555",
+      "description": "Other reservation / convenience services",
+      "gst_rate_pct": 18,
+      "notes": "verify code",
+      "confidence": "verify"
+    },
+    {
+      "code": "998559",
+      "description": "Other travel arrangement services (visa facilitation)",
+      "gst_rate_pct": 18,
+      "notes": "verify code",
+      "confidence": "verify"
+    },
+    {
+      "code": "996311",
+      "description": "Accommodation (houseboat stays)",
+      "gst_rate_pct": 5,
+      "notes": "≤ ₹7,500/unit/day no ITC; > ₹7,500 18%",
+      "confidence": "verify"
+    },
+    {
+      "code": "996713",
+      "description": "Airport services (UDF etc. — airport operator)",
+      "gst_rate_pct": 18,
+      "notes": "verify",
+      "confidence": "verify"
+    },
+    {
+      "code": "999652",
+      "description": "Recreational/sporting (adventure activities)",
+      "gst_rate_pct": 18,
+      "notes": "verify",
+      "confidence": "verify"
+    }
+  ],
+  "billing_models": [
+    "bm.per_head",
+    "bm.package",
+    "bm.per_trip",
+    "bm.per_km",
+    "bm.commission",
+    "bm.per_room_night",
+    "bm.contract_rate"
+  ],
+  "header_fields": [
+    {
+      "id": "fld.travel_tourism_ticketing.pnr",
+      "name": "PNR / booking reference",
+      "type": "code",
+      "required": true,
+      "aliases": {
+        "en": [
+          "PNR",
+          "booking ref",
+          "record locator",
+          "booking ID"
+        ]
+      },
+      "examples": [
+        "X7K9QP",
+        "4512369870 (IRCTC PNR 10-digit)"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.ticket_number",
+      "name": "Ticket number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "ticket no",
+          "e-ticket no",
+          "ETKT",
+          "TKT"
+        ]
+      },
+      "validation": "air: 13 digits = 3-digit airline prefix + 10 serial (e.g., 098 Air India, 312 IndiGo — verify prefixes)",
+      "examples": [
+        "0982145678901"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.airline_code",
+      "name": "Airline / carrier code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "carrier",
+          "airline",
+          "AL"
+        ]
+      },
+      "examples": [
+        "AI",
+        "6E",
+        "UK",
+        "QP",
+        "SG",
+        "IX"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.booking_channel",
+      "name": "Booking channel",
+      "type": "enum",
+      "enum": [
+        "airline_direct",
+        "ota",
+        "travel_agent_gds",
+        "irctc",
+        "bus_aggregator",
+        "cab_app",
+        "tour_operator",
+        "counter"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "source"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.traveller_gstin",
+      "name": "Traveller / company GSTIN (for airline B2B invoice)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "GSTIN",
+          "GST details"
+        ]
+      },
+      "validation": "airlines issue B2B GST invoice to the GSTIN given at booking; ITC available on economy (5%) for business travel"
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.traveller_pan",
+      "name": "Traveller PAN (TCS on overseas tour)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "PAN"
+        ]
+      },
+      "validation": "higher TCS rate if PAN absent"
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.agent_iata_code",
+      "name": "Agent IATA / TIDS code",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "IATA code",
+          "agency code",
+          "TIDS"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.travel_date",
+      "name": "Date of journey",
+      "type": "date",
+      "required": true,
+      "aliases": {
+        "en": [
+          "DOJ",
+          "travel date",
+          "departure date"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.destination_country",
+      "name": "Destination country (outbound tour)",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "country",
+          "destination"
+        ]
+      },
+      "examples": [
+        "TH",
+        "AE",
+        "SG"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.place_of_supply",
+      "name": "Place of supply",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "POS"
+        ]
+      },
+      "validation": "air/rail/road passenger: place of embarkation; tour operator: depends (s.12/13 IGST)"
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.invoice_type",
+      "name": "Invoice type",
+      "type": "enum",
+      "enum": [
+        "airline_tax_invoice",
+        "agent_service_invoice",
+        "tour_operator_invoice",
+        "eco_9_5_invoice",
+        "irctc_eticket",
+        "cab_ride_invoice",
+        "visa_service_invoice"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "bill type"
+        ]
+      }
+    }
+  ],
+  "line_item_fields": [
+    {
+      "id": "fld.travel_tourism_ticketing.pax_name",
+      "name": "Passenger name",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "pax",
+          "passenger",
+          "traveller",
+          "guest"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.pax_type",
+      "name": "Passenger type",
+      "type": "enum",
+      "enum": [
+        "ADT",
+        "CHD",
+        "INF",
+        "SRC",
+        "STU",
+        "ARMED_FORCES"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "ADT/CHD/INF",
+          "pax type"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.sector",
+      "name": "Sector / route",
+      "type": "string",
+      "required": true,
+      "aliases": {
+        "en": [
+          "route",
+          "from-to",
+          "origin-destination",
+          "O&D"
+        ]
+      },
+      "examples": [
+        "DEL-BOM",
+        "BLR-DXB-BLR"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.flight_no",
+      "name": "Flight / train / bus number",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "flight no",
+          "train no",
+          "service no"
+        ]
+      },
+      "examples": [
+        "6E 2134",
+        "12951",
+        "VRL 501"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.cabin_class",
+      "name": "Cabin / travel class",
+      "type": "enum",
+      "enum": [
+        "economy",
+        "premium_economy",
+        "business",
+        "first",
+        "1A",
+        "2A",
+        "3A",
+        "3E",
+        "CC",
+        "EC",
+        "SL",
+        "2S",
+        "GN",
+        "bus_ac_sleeper",
+        "bus_non_ac_seater",
+        "cab_sedan",
+        "cab_auto"
+      ],
+      "required": true,
+      "aliases": {
+        "en": [
+          "class",
+          "cabin",
+          "coach class"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.rbd_fare_basis",
+      "name": "RBD / fare basis",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "RBD",
+          "booking class",
+          "fare basis",
+          "FBC"
+        ]
+      },
+      "examples": [
+        "Q",
+        "SAVER",
+        "TJ1YIP"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.base_fare",
+      "name": "Base fare",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "basic fare",
+          "base fare",
+          "fare",
+          "BF"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.tax_code",
+      "name": "Ticket tax code",
+      "type": "code",
+      "enum": [
+        "YQ",
+        "YR",
+        "K3",
+        "IN",
+        "P2",
+        "WO",
+        "YM",
+        "G1",
+        "JN",
+        "F6",
+        "ZR",
+        "AE",
+        "TP",
+        "XT"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "tax code",
+          "XT breakdown"
+        ]
+      },
+      "validation": "codes vary by carrier/airport; map via description — verify IATA code meanings"
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.tax_amount",
+      "name": "Tax / fee amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "tax",
+          "taxes & fees",
+          "surcharges"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.total_fare",
+      "name": "Total fare",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "total",
+          "gross fare",
+          "ticket amount"
+        ]
+      },
+      "validation": "= base + YQ + YR + K3 + airport fees"
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.baggage_allowance",
+      "name": "Baggage allowance",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "baggage",
+          "check-in",
+          "cabin"
+        ]
+      },
+      "examples": [
+        "15 kg",
+        "1PC 23kg"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.rail_quota",
+      "name": "Rail quota",
+      "type": "enum",
+      "enum": [
+        "GN",
+        "TQ",
+        "PT",
+        "LD",
+        "SS",
+        "HP",
+        "DF",
+        "FT"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "quota"
+        ]
+      },
+      "validation": "TQ = Tatkal, PT = Premium Tatkal"
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.berth_seat",
+      "name": "Berth / seat no.",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "seat",
+          "berth",
+          "coach"
+        ]
+      },
+      "examples": [
+        "B2/34 LB",
+        "12A"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.hotel_name",
+      "name": "Hotel / property",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "hotel",
+          "property",
+          "resort",
+          "houseboat"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.check_in",
+      "name": "Check-in date",
+      "type": "date",
+      "required": false,
+      "aliases": {
+        "en": [
+          "check-in",
+          "arrival"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.room_nights",
+      "name": "Room nights",
+      "type": "quantity",
+      "unit": "unit.room_night",
+      "required": false,
+      "aliases": {
+        "en": [
+          "nights",
+          "RN"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.package_code",
+      "name": "Tour package code / itinerary",
+      "type": "code",
+      "required": false,
+      "aliases": {
+        "en": [
+          "package",
+          "tour code",
+          "itinerary"
+        ]
+      },
+      "examples": [
+        "KER-5N6D-HB"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.pax_count",
+      "name": "Number of travellers",
+      "type": "quantity",
+      "unit": "unit.person",
+      "required": false,
+      "aliases": {
+        "en": [
+          "pax count",
+          "adults",
+          "children"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.package_type",
+      "name": "Package type",
+      "type": "enum",
+      "enum": [
+        "domestic_inbound",
+        "outbound_international",
+        "inbound_foreign_tourist",
+        "pilgrimage",
+        "adventure",
+        "mice_corporate",
+        "land_only",
+        "accommodation_only"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "tour type"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.visa_country_type",
+      "name": "Visa country / type",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "visa",
+          "visa type"
+        ]
+      },
+      "examples": [
+        "UAE 30-day tourist",
+        "Schengen C"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.vehicle_type_km",
+      "name": "Vehicle type & km (cab/tempo traveller)",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "vehicle",
+          "km",
+          "cab type"
+        ]
+      },
+      "examples": [
+        "Innova 300 km/day",
+        "Tempo Traveller 12 seat"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.permit_type",
+      "name": "Permit / entry fee type",
+      "type": "string",
+      "required": false,
+      "aliases": {
+        "en": [
+          "permit",
+          "ILP",
+          "PAP",
+          "entry fee"
+        ]
+      },
+      "examples": [
+        "Ladakh ILP + environment fee",
+        "Sikkim Nathula permit",
+        "Rohtang permit"
+      ]
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.refund_amount",
+      "name": "Refund amount",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "refund",
+          "refundable"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.cancellation_fee",
+      "name": "Cancellation fee",
+      "type": "money",
+      "required": false,
+      "aliases": {
+        "en": [
+          "cancellation charges",
+          "penalty",
+          "clerkage"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.line_gst_rate",
+      "name": "GST rate %",
+      "type": "percent",
+      "enum": [
+        "0",
+        "5",
+        "18"
+      ],
+      "required": false,
+      "aliases": {
+        "en": [
+          "GST %"
+        ]
+      }
+    },
+    {
+      "id": "fld.travel_tourism_ticketing.line_amount",
+      "name": "Line amount",
+      "type": "money",
+      "required": true,
+      "aliases": {
+        "en": [
+          "amount"
+        ]
+      }
+    }
+  ],
+  "charge_elements": [
+    {
+      "id": "chg.travel_tourism_ticketing.air_base_fare",
+      "name": "Air base fare",
+      "kind": "base_value",
+      "description": "Carrier's fare for the sector & RBD.",
+      "aliases": {
+        "en": [
+          "base fare",
+          "basic fare",
+          "fare",
+          "BF"
+        ],
+        "hi_latn": [
+          "kiraya",
+          "bhada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "base fare",
+          "basic fare"
+        ],
+        "co_occurs_with": [
+          "fld.travel_tourism_ticketing.cabin_class"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "basis": "fld.travel_tourism_ticketing.base_fare",
+        "formula": "fare per RBD/fare basis",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996425",
+        "itc": "available",
+        "notes": "Air passenger transport: economy 5% (with ITC of input services), other than economy 18% (raised from 12% by GST 2.0, 22 Sep 2025 — verify). Place of supply = place of embarkation (IGST s.12(9)).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.yq_fuel_surcharge",
+      "name": "YQ — carrier fuel surcharge",
+      "kind": "charge",
+      "description": "Carrier-imposed surcharge (code YQ), part of airline consideration.",
+      "aliases": {
+        "en": [
+          "YQ",
+          "fuel surcharge",
+          "carrier imposed surcharge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "yq",
+          "fuel surcharge"
+        ],
+        "co_occurs_with": [
+          "chg.fuel_surcharge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per sector by carrier",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996425",
+        "itc": "available",
+        "notes": "Included in K3 GST base.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.yr_carrier_charge",
+      "name": "YR — carrier miscellaneous charge",
+      "kind": "charge",
+      "description": "Carrier-imposed misc fee (code YR) e.g., convenience/transaction fee.",
+      "aliases": {
+        "en": [
+          "YR",
+          "carrier charge",
+          "carrier misc fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "yr",
+          "carrier imposed"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per pax per sector",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996425",
+        "itc": "available",
+        "notes": "Typically included in GST base (verify per carrier).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.k3_gst",
+      "name": "K3 — GST on air ticket",
+      "kind": "tax",
+      "description": "GST on airline consideration shown as tax code K3 (CGST+SGST or IGST by embarkation state vs carrier's registration).",
+      "aliases": {
+        "en": [
+          "K3",
+          "GST",
+          "IGST",
+          "CGST/SGST"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "k3",
+          "gst"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "rate * (base + YQ + YR); rate 5% economy, 18% premium/business",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996425",
+        "itc": "available",
+        "notes": "Air passenger transport: economy 5% (with ITC of input services), other than economy 18% (raised from 12% by GST 2.0, 22 Sep 2025 — verify). Place of supply = place of embarkation (IGST s.12(9)).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes (output)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.udf",
+      "name": "User Development Fee / Development Fee (UDF/DF)",
+      "kind": "charge",
+      "description": "Airport user fee per departing (and at some airports arriving) passenger, set by AERA per airport; codes e.g. IN/YM/UDF.",
+      "aliases": {
+        "en": [
+          "UDF",
+          "user development fee",
+          "DF",
+          "development fee",
+          "airport fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "udf",
+          "user development",
+          "development fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per pax per airport per AERA order",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "996713",
+        "itc": "available",
+        "notes": "Airport charges (UDF/DF, ASF, PSF/PHF, CUTE) are collected by airlines on behalf of airport operators/Govt and are generally excluded from the airline's taxable value as pure-agent collections; the airport operator pays GST on its own UDF supply (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.asf",
+      "name": "Aviation Security Fee (ASF)",
+      "kind": "charge",
+      "description": "Per embarking passenger security fee (domestic ~₹236; international ~US$5.2 — verify), replaced PSF security component; levied by MoCA.",
+      "aliases": {
+        "en": [
+          "ASF",
+          "aviation security fee",
+          "security fee",
+          "PSF-SC"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "asf",
+          "aviation security"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per embarking pax",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Govt levy; excluded from airline value (verify GST position).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.psf_phf",
+      "name": "Passenger Service Fee — facilitation (PSF-FC/PHF)",
+      "kind": "charge",
+      "description": "Passenger facilitation component at some airports.",
+      "aliases": {
+        "en": [
+          "PSF",
+          "passenger service fee",
+          "PHF",
+          "facilitation fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "psf",
+          "passenger service fee",
+          "phf"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per pax",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "996713",
+        "itc": "available",
+        "notes": "Airport charges (UDF/DF, ASF, PSF/PHF, CUTE) are collected by airlines on behalf of airport operators/Govt and are generally excluded from the airline's taxable value as pure-agent collections; the airport operator pays GST on its own UDF supply (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.cute_fee",
+      "name": "CUTE / common user terminal fee",
+      "kind": "charge",
+      "description": "Common user terminal equipment charge at airports.",
+      "aliases": {
+        "en": [
+          "CUTE fee",
+          "common user terminal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cute"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per pax",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "follows_principal",
+        "rate_pct": 18,
+        "hsn_sac": "996713",
+        "itc": "available",
+        "notes": "Airport charges (UDF/DF, ASF, PSF/PHF, CUTE) are collected by airlines on behalf of airport operators/Govt and are generally excluded from the airline's taxable value as pure-agent collections; the airport operator pays GST on its own UDF supply (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.rcs_levy",
+      "name": "RCS levy / regional connectivity provision",
+      "kind": "charge",
+      "description": "Levy on airlines for Regional Connectivity Scheme (UDAN) — some carriers show a per-ticket RCS provision.",
+      "aliases": {
+        "en": [
+          "RCS",
+          "RCS levy",
+          "regional connectivity",
+          "UDAN levy"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rcs"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per departure/pax as applied by carrier",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996425",
+        "itc": "available",
+        "notes": "If recovered by airline as its own charge → part of fare value (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.foreign_departure_taxes",
+      "name": "Foreign airport/government taxes (international tickets)",
+      "kind": "charge",
+      "description": "Departure/arrival taxes of foreign countries (e.g., UAE AE/F6/ZR, UK APD, Thailand TS) collected on ticket.",
+      "aliases": {
+        "en": [
+          "XT",
+          "foreign taxes",
+          "departure tax",
+          "APD"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "xt",
+          "departure tax",
+          "ae",
+          "f6",
+          "zr"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per country table",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Foreign levies, outside Indian GST.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.airline_ancillary",
+      "name": "Airline ancillaries (seat, meal, excess baggage, fast-forward)",
+      "kind": "charge",
+      "description": "Optional services sold with or after ticket.",
+      "aliases": {
+        "en": [
+          "seat selection",
+          "meal",
+          "excess baggage",
+          "extra baggage",
+          "fast forward",
+          "priority check-in"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "seat",
+          "meal",
+          "excess baggage",
+          "extra baggage",
+          "xbag",
+          "priority"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.per_weight"
+        ],
+        "formula": "per item | excess_kg * rate_per_kg",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "996425",
+        "itc": "available",
+        "notes": "Treated by carriers as separate services at 18% (meals 5%? — verify); some view ancillaries as composite with fare (5%). Verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.airline_convenience_fee",
+      "name": "Airline/OTA convenience fee",
+      "kind": "charge",
+      "description": "Per pax per sector online booking fee.",
+      "aliases": {
+        "en": [
+          "convenience fee",
+          "booking fee",
+          "transaction fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "convenience fee",
+          "booking fee"
+        ],
+        "co_occurs_with": [
+          "chg.convenience_fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per pax per sector",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998555",
+        "itc": "available",
+        "notes": "By airline: may be part of fare (YR); by OTA: OTA's own service 18%.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.airline_change_cancel_fee",
+      "name": "Airline cancellation / reissue / date-change / no-show fee",
+      "kind": "charge",
+      "description": "Penalty on change/cancel; fare difference added on reissue.",
+      "aliases": {
+        "en": [
+          "cancellation fee",
+          "change fee",
+          "reissue charge",
+          "date change",
+          "no show",
+          "fare difference"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cancellation",
+          "change fee",
+          "reissue",
+          "date change",
+          "no show",
+          "fare difference"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "per fare rules; refund = paid - penalty - non-refundable taxes",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996425",
+        "itc": "available",
+        "notes": "Circular 178/10/2022: cancellation charges follow the main supply rate.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.credit_shell",
+      "name": "Credit shell / travel voucher",
+      "kind": "advance",
+      "description": "Unused fare kept as credit for future travel.",
+      "aliases": {
+        "en": [
+          "credit shell",
+          "travel credit",
+          "future travel voucher"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "credit shell",
+          "travel credit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.manual"
+        ],
+        "formula": "credit = refundable amount",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Advance from customers (liability)",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.agent_service_fee",
+      "name": "Travel agent service / booking fee",
+      "kind": "base_value",
+      "description": "Agent's markup/service fee per ticket, invoiced separately.",
+      "aliases": {
+        "en": [
+          "service fee",
+          "service charge",
+          "booking charges",
+          "agency fee",
+          "markup"
+        ],
+        "hi_latn": [
+          "service charge",
+          "commission"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "service fee",
+          "service charge",
+          "agency fee",
+          "markup"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "flat per ticket | pct of fare",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998551",
+        "itc": "available",
+        "notes": "Option: air travel agent may instead pay GST on 5% of basic fare (domestic) / 10% (international) under CGST Rule 32(3).",
+        "confidence": "statutory"
+      },
+      "applies_to": {
+        "roles": [
+          "role.service_provider"
+        ],
+        "scales": [],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.agent_rule_32_3_value",
+      "name": "Air travel agent deemed value (Rule 32(3))",
+      "kind": "informational",
+      "description": "Deemed taxable value = 5% of basic fare (domestic) or 10% (international); GST 18% on that.",
+      "aliases": {
+        "en": [
+          "5% of basic fare",
+          "10% of basic fare",
+          "deemed value"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "basic fare",
+          "rule 32(3)"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "basis": "fld.travel_tourism_ticketing.base_fare",
+        "formula": "value = basic_fare * (5% dom | 10% intl); GST = value * 18%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998551",
+        "itc": "available",
+        "notes": "CGST Rule 32(3); option applies to air ticket bookings only.",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Memo (no ledger)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.airline_commission_plb",
+      "name": "Airline commission / PLB / GDS incentive (agent income)",
+      "kind": "base_value",
+      "description": "Commission or productivity-linked bonus from airlines; GDS segment incentives.",
+      "aliases": {
+        "en": [
+          "PLB",
+          "commission",
+          "incentive",
+          "GDS incentive",
+          "back-end"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "plb",
+          "incentive",
+          "gds"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "pct of flown revenue/segments",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998551",
+        "itc": "available",
+        "notes": "GDS incentive from foreign GDS — export of service? place of supply disputes (intermediary) — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.rail_fare",
+      "name": "Rail fare (Indian Railways)",
+      "kind": "base_value",
+      "description": "Train fare by class; GST 5% on AC/first class (collected by IR), exempt for sleeper/second class/suburban.",
+      "aliases": {
+        "en": [
+          "fare",
+          "ticket fare",
+          "base fare",
+          "reservation charge",
+          "superfast charge"
+        ],
+        "hi_latn": [
+          "kiraya",
+          "tikat"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "fare",
+          "reservation charge",
+          "superfast"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "basis": "fld.travel_tourism_ticketing.cabin_class",
+        "formula": "fare(class, distance) + reservation + superfast + tatkal",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996421",
+        "itc": "available",
+        "notes": "Rail AC/first class 5%; SL/2S/GN exempt. ITC on input services in same line (verify).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.tatkal_charge",
+      "name": "Tatkal / premium tatkal charge",
+      "kind": "charge",
+      "description": "Tatkal premium by class (min/max), dynamic for premium tatkal.",
+      "aliases": {
+        "en": [
+          "tatkal charges",
+          "TQ charges",
+          "premium tatkal"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tatkal",
+          "premium tatkal"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab"
+        ],
+        "formula": "pct of base fare with min/max per class",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996421",
+        "itc": "available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.irctc_convenience_fee",
+      "name": "IRCTC convenience fee",
+      "kind": "charge",
+      "description": "Per e-ticket fee by class/payment mode (e.g., ₹15 non-AC / ₹30 AC for UPI; higher for cards — verify) + GST 18%.",
+      "aliases": {
+        "en": [
+          "convenience fee",
+          "IRCTC fee",
+          "service charge"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "convenience fee",
+          "irctc"
+        ],
+        "co_occurs_with": [
+          "chg.convenience_fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per ticket by class/payment mode",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998555",
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.rail_cancellation",
+      "name": "Rail cancellation / clerkage charges",
+      "kind": "charge",
+      "description": "Flat cancellation per class (or % close to departure) and clerkage.",
+      "aliases": {
+        "en": [
+          "cancellation charges",
+          "clerkage",
+          "refund deduction"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cancellation",
+          "clerkage",
+          "tdr"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat",
+          "calc.percent_of_base"
+        ],
+        "formula": "per Railway Passengers (Cancellation & Refund of Fare) Rules",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "996421",
+        "itc": "available",
+        "notes": "GST on cancellation of AC tickets at 5% (follows principal — Circular 178/10/2022).",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.bus_fare_eco",
+      "name": "Bus fare via aggregator (sec 9(5))",
+      "kind": "base_value",
+      "description": "Inter-city bus seats booked on ECO; ECO pays GST for operators (except where operator is a company — verify).",
+      "aliases": {
+        "en": [
+          "bus fare",
+          "seat fare",
+          "ticket fare"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "bus",
+          "seat",
+          "sleeper",
+          "boarding point"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "seat fare",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996422",
+        "itc": "not_available",
+        "notes": "Non-AC stage/contract carriage exempt; AC omnibus 5% (no ITC). Sec 9(5): ECO liable for passenger transport by omnibus (from 1 Jan 2022) — exclusion for company-owned operators (verify).",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [
+          "role.ecommerce_operator",
+          "role.aggregator"
+        ],
+        "scales": [],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.cab_fare_eco",
+      "name": "Cab / auto ride fare via aggregator (sec 9(5))",
+      "kind": "base_value",
+      "description": "Ride fare incl. base, per-km, per-minute, surge; ECO pays GST under 9(5).",
+      "aliases": {
+        "en": [
+          "ride fare",
+          "trip fare",
+          "base fare",
+          "surge",
+          "per km",
+          "waiting charge"
+        ],
+        "hi_latn": [
+          "bhada",
+          "bhaada"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ride fare",
+          "trip fare",
+          "surge",
+          "per km",
+          "waiting"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_distance",
+          "calc.per_time",
+          "calc.formula"
+        ],
+        "formula": "base + km*rate + min*rate × surge",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996423",
+        "itc": "not_available",
+        "notes": "Passenger transport by motor cab 5% (no ITC) — ECO liable under 9(5). Auto-rickshaw rides via ECO: GST applicability changed 2022 (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.cab_rental_tour",
+      "name": "Cab rental for tours (with driver)",
+      "kind": "base_value",
+      "description": "Per-day/per-km cab hire with driver; driver allowance, night halt, tolls, parking, state permit tax.",
+      "aliases": {
+        "en": [
+          "cab hire",
+          "taxi rental",
+          "per km",
+          "driver allowance",
+          "night charges",
+          "DA"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "per km",
+          "driver allowance",
+          "night halt",
+          "da",
+          "min 250 km"
+        ],
+        "co_occurs_with": [
+          "chg.toll"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_distance",
+          "calc.per_time"
+        ],
+        "formula": "max(km, min_km/day*days) * rate + DA*days + tolls/parking at actuals",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996601",
+        "itc": "not_available",
+        "notes": "Renting motor vehicle with operator: 5% no ITC or 18% with ITC (verify GST 2.0); RCM where non-body-corporate supplies to body corporate (if 5%).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.interstate_permit_tax",
+      "name": "Inter-state tourist vehicle permit tax / border tax",
+      "kind": "reimbursement",
+      "description": "State entry/permit tax for tourist vehicles (AITP vehicles pay centrally; others at border).",
+      "aliases": {
+        "en": [
+          "permit tax",
+          "border tax",
+          "state tax",
+          "entry tax"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "permit",
+          "border tax",
+          "state tax"
+        ],
+        "co_occurs_with": [
+          "tax.state.road_tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "formula": "actual receipt",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Recovered at actuals (pure agent if conditions met).",
+        "confidence": "regional_practice"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.tour_package_5",
+      "name": "Tour package (tour operator, 5% without ITC)",
+      "kind": "base_value",
+      "description": "Bundled package (transport + stay + sightseeing); GST 5% on gross amount, no ITC on inputs (other than input tour operator services).",
+      "aliases": {
+        "en": [
+          "tour package",
+          "holiday package",
+          "package cost",
+          "land package",
+          "all inclusive"
+        ],
+        "hi_latn": [
+          "yatra package",
+          "tour"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tour package",
+          "package",
+          "itinerary",
+          "land package"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit",
+          "calc.flat"
+        ],
+        "basis": "fld.travel_tourism_ticketing.pax_count",
+        "formula": "pax * package_rate (twin/triple sharing)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "998552",
+        "itc": "not_available",
+        "notes": "Tour operator services 5% without ITC (gross value). 18% with ITC option — verify under GST 2.0. Accommodation-only bookings are not 'tour operator' service.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.tour_package_18_itc",
+      "name": "Tour operator services at 18% (with ITC) / B2B DMC services",
+      "kind": "base_value",
+      "description": "Where operator opts or doesn't meet the 5% conditions (e.g., B2B ground handling).",
+      "aliases": {
+        "en": [
+          "tour package with ITC",
+          "DMC services",
+          "ground handling"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "dmc",
+          "ground handling",
+          "with itc"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "value",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998552",
+        "itc": "available",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.outbound_tour_value",
+      "name": "Outbound (foreign) tour package for Indian residents",
+      "kind": "base_value",
+      "description": "Packages for travel abroad; GST and place-of-supply treatment depend on the recipient's location and where services are performed.",
+      "aliases": {
+        "en": [
+          "international package",
+          "overseas tour",
+          "foreign tour"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "overseas",
+          "international package",
+          "foreign tour"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "pax * package_rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "998552",
+        "itc": "not_available",
+        "notes": "IGST s.13(?) / s.12 POS disputes; Indian operator billing Indian resident usually charges GST 5% (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.tcs_overseas_tour",
+      "name": "TCS on overseas tour package (206C(1G)(b) → s.394)",
+      "kind": "tax_withholding",
+      "description": "Seller of overseas tour package collects TCS from buyer.",
+      "aliases": {
+        "en": [
+          "TCS",
+          "tax collected at source",
+          "TCS on tour"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tcs",
+          "206c"
+        ],
+        "co_occurs_with": [
+          "chg.tcs_income_tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "amount * rate (Finance Act 2025: 5% up to ₹10 L, 20% above; Budget 2026-27 change — verify)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 206C(1G)(b); it_2025: 394 Table (verify sl. no.). Base incl./excl. GST — verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes / TDS receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.hotel_booking_commission",
+      "name": "Hotel booking commission (agent/OTA income)",
+      "kind": "base_value",
+      "description": "Commission from hotel on room bookings (10-25%).",
+      "aliases": {
+        "en": [
+          "hotel commission",
+          "booking commission",
+          "markup on hotel"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "hotel commission",
+          "booking commission"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "room_revenue * comm_pct",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998552",
+        "itc": "available",
+        "notes": "Hotel itself charges 5% (≤ ₹7,500/night, no ITC) or 18%. OTA as ECO under 9(5) for hotels? — 9(5) covers accommodation by unregistered/small suppliers (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.hotel_tariff_passthrough",
+      "name": "Hotel room tariff (booked by agent, pass-through)",
+      "kind": "reimbursement",
+      "description": "Room charges collected by agent on behalf of hotel (pure agent) where hotel invoices guest.",
+      "aliases": {
+        "en": [
+          "room tariff",
+          "hotel charges",
+          "accommodation"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "room tariff",
+          "hotel charges",
+          "accommodation"
+        ],
+        "co_occurs_with": [
+          "chg.reimbursement_pure_agent"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "basis": "fld.travel_tourism_ticketing.room_nights",
+        "formula": "room_nights * tariff (hotel invoice)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "If agent buys and resells in own name → its own supply (tour operator or accommodation booking).",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.visa_fee",
+      "name": "Visa fee (embassy/consulate)",
+      "kind": "reimbursement",
+      "description": "Government visa fee collected and paid to mission.",
+      "aliases": {
+        "en": [
+          "visa fee",
+          "embassy fee",
+          "consular fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "visa fee",
+          "embassy fee",
+          "consular"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals"
+        ],
+        "basis": "fld.travel_tourism_ticketing.visa_country_type",
+        "formula": "per mission schedule",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "Pure agent; excluded from value.",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.visa_service_charge",
+      "name": "Visa service / VFS / agent visa processing fee",
+      "kind": "base_value",
+      "description": "Processing fee by VFS/BLS-type centres and agents; courier, SMS, premium lounge.",
+      "aliases": {
+        "en": [
+          "VFS fee",
+          "service charge",
+          "visa processing",
+          "BLS fee",
+          "courier"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "vfs",
+          "service charge",
+          "visa processing",
+          "bls"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per applicant",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998559",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.travel_insurance",
+      "name": "Travel insurance premium",
+      "kind": "base_value",
+      "description": "Overseas/domestic travel cover sold with tickets/packages.",
+      "aliases": {
+        "en": [
+          "travel insurance",
+          "travel protection",
+          "trip insurance"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "travel insurance",
+          "travel protect"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "premium per plan",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "997139",
+        "itc": "available",
+        "notes": "General insurance 18% (not individual health exemption — verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.houseboat_charge",
+      "name": "Houseboat cruise / stay (Kerala backwaters)",
+      "kind": "base_value",
+      "description": "Per night/day cruise incl. meals; per-bedroom pricing; overnight anchoring rules.",
+      "aliases": {
+        "en": [
+          "houseboat",
+          "kettuvallam",
+          "day cruise",
+          "overnight cruise",
+          "shikara"
+        ],
+        "ml_latn": [
+          "kettuvallam",
+          "vallam"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "houseboat",
+          "kettuvallam",
+          "shikara",
+          "cruise"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time",
+          "calc.flat"
+        ],
+        "formula": "bedrooms * night_rate (+ AC hours)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996311",
+        "itc": "not_available",
+        "notes": "Treated as accommodation (≤ ₹7,500 per unit per day: 5% no ITC) or tourism transport — verify classification. Kerala houseboat registration under Kerala Inland Vessels Rules.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.ladakh_permit_fees",
+      "name": "Ladakh ILP / environment fee / wildlife fee / Red Cross donation",
+      "kind": "reimbursement",
+      "description": "Protected-area permit with environment fee, wildlife protection fee per day and Red Cross contribution (Indians/foreigners).",
+      "aliases": {
+        "en": [
+          "ILP",
+          "inner line permit",
+          "environment fee",
+          "wildlife fee",
+          "Red Cross"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "ilp",
+          "inner line",
+          "environment fee",
+          "wildlife fee"
+        ],
+        "co_occurs_with": [
+          "tax.state.tourism_levy"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_unit"
+        ],
+        "formula": "per person (+ per day wildlife)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Govt fees — pure agent; amounts verify (LAHDC).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.sikkim_permits_fees",
+      "name": "Sikkim / NE permits & tourism fees (RAP/PAP, ILP, entry fee)",
+      "kind": "reimbursement",
+      "description": "Sikkim restricted area permits (Nathula, North Sikkim), tourist entry/sustainability fee (verify), Arunachal ILP, Nagaland/Mizoram ILP.",
+      "aliases": {
+        "en": [
+          "permit",
+          "RAP",
+          "PAP",
+          "ILP",
+          "Nathula permit",
+          "entry fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "permit",
+          "rap",
+          "pap",
+          "ilp",
+          "nathula"
+        ],
+        "co_occurs_with": [
+          "tax.state.tourism_levy"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_unit"
+        ],
+        "formula": "per person/vehicle",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Govt fees; amounts verify.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.hill_green_tax",
+      "name": "Green tax / congestion fee / eco-tax (HP, UK, J&K, Nilgiris)",
+      "kind": "reimbursement",
+      "description": "Vehicle green tax at state/town entry (HP, Manali–Rohtang NGT permits, Uttarakhand green cess, Ooty/Kodaikanal e-pass).",
+      "aliases": {
+        "en": [
+          "green tax",
+          "green cess",
+          "Rohtang permit",
+          "congestion fee",
+          "eco tax",
+          "e-pass"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "green tax",
+          "green cess",
+          "rohtang",
+          "congestion",
+          "eco tax"
+        ],
+        "co_occurs_with": [
+          "tax.state.green_tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_trip"
+        ],
+        "formula": "per vehicle entry",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "non_gst",
+        "notes": "Rates verify per state/town notifications.",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.monument_entry_tickets",
+      "name": "Monument / park entry & activity tickets",
+      "kind": "reimbursement",
+      "description": "ASI monument tickets, national park entry, safari fees, camera fees — included in packages at actuals.",
+      "aliases": {
+        "en": [
+          "entry ticket",
+          "ASI ticket",
+          "safari fee",
+          "camera fee",
+          "park entry"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "entry ticket",
+          "safari",
+          "camera fee",
+          "asi"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.actuals",
+          "calc.per_unit"
+        ],
+        "formula": "per person",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "exempt",
+        "notes": "Admission to protected monuments (ASI) exempt; safari/activity by state forest dept — govt service exemptions vary (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Reimbursement recoverable (pure agent)",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.adventure_activity",
+      "name": "Adventure activities (rafting, paragliding, trekking, scuba)",
+      "kind": "base_value",
+      "description": "Per person activity fee with gear, guide, permit.",
+      "aliases": {
+        "en": [
+          "rafting",
+          "paragliding",
+          "trekking",
+          "scuba",
+          "bungee",
+          "skiing"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "rafting",
+          "paragliding",
+          "trek",
+          "scuba",
+          "bungee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "pax * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "999652",
+        "itc": "available",
+        "notes": "Recreational/sporting services 18% unless part of 5% tour package (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.guide_escort_fee",
+      "name": "Guide / tour escort / tour manager fee",
+      "kind": "charge",
+      "description": "Local guide per day or tour manager.",
+      "aliases": {
+        "en": [
+          "guide fee",
+          "escort",
+          "tour manager"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "guide",
+          "escort",
+          "tour manager"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_time"
+        ],
+        "formula": "days * rate",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "998552",
+        "itc": "not_available",
+        "notes": "Part of package (5%); standalone guide services 18% (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.pilgrimage_package",
+      "name": "Pilgrimage package (Haj/Umrah, Char Dham, Kailash, Amarnath)",
+      "kind": "base_value",
+      "description": "Religious tour packages; Haj via Haj Committee under bilateral arrangement exempt; private operators 5% (verify).",
+      "aliases": {
+        "en": [
+          "Haj",
+          "Umrah",
+          "Char Dham",
+          "yatra",
+          "Kailash Mansarovar",
+          "Amarnath"
+        ],
+        "hi_latn": [
+          "yatra",
+          "tirth yatra"
+        ],
+        "ur_latn": [
+          "hajj",
+          "umrah"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "haj",
+          "umrah",
+          "char dham",
+          "yatra",
+          "kailash",
+          "amarnath"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "pax * package",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "998552",
+        "itc": "not_available",
+        "notes": "Notification 12/2017-CT(R) exemption for religious pilgrimage facilitated by MEA under bilateral arrangement (specified organisation) — private tour operators taxable (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.helicopter_seat_share",
+      "name": "Helicopter seat-share (Kedarnath, Vaishno Devi, Amarnath)",
+      "kind": "base_value",
+      "description": "Per seat fare on helicopter shuttle.",
+      "aliases": {
+        "en": [
+          "helicopter",
+          "heli ticket",
+          "seat share",
+          "heli service"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "helicopter",
+          "heli",
+          "seat share"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.per_unit"
+        ],
+        "formula": "per seat per sector",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "996425",
+        "itc": "available",
+        "notes": "Seat-share basis 5% (CBIC clarification 2023); charter 18% (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.ota_platform_fee",
+      "name": "OTA platform / convenience fee",
+      "kind": "charge",
+      "description": "OTA's own fee on ticket/hotel bookings.",
+      "aliases": {
+        "en": [
+          "platform fee",
+          "convenience fee",
+          "booking fee"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "platform fee",
+          "convenience fee"
+        ],
+        "co_occurs_with": [
+          "chg.platform_fee"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "per booking",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998555",
+        "itc": "available",
+        "confidence": "common_practice"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.tour_cancellation_charges",
+      "name": "Tour package cancellation / retention charges",
+      "kind": "charge",
+      "description": "Retention slabs by days before departure (e.g., 25% > 30 days, 100% < 7 days).",
+      "aliases": {
+        "en": [
+          "cancellation charges",
+          "retention",
+          "forfeiture"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "cancellation",
+          "retention",
+          "forfeit"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.slab"
+        ],
+        "formula": "package * slab_pct(days_before)",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "follows_principal",
+        "rate_pct": 5,
+        "hsn_sac": "998552",
+        "itc": "not_available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Other operating income",
+        "side": "cr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.tour_advance",
+      "name": "Tour booking advance",
+      "kind": "advance",
+      "description": "Advance to block package; GST at receipt for services.",
+      "aliases": {
+        "en": [
+          "booking amount",
+          "advance",
+          "deposit"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "advance",
+          "booking amount"
+        ],
+        "co_occurs_with": [
+          "chg.advance_adjusted"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "pct of package",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 5,
+        "hsn_sac": "998552",
+        "itc": "not_available",
+        "confidence": "statutory"
+      },
+      "accounting": {
+        "ledger_group": "Advance from customers (liability)",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.tds_on_agent_commission",
+      "name": "TDS on commission (194H → s.393)",
+      "kind": "tax_withholding",
+      "description": "Airlines/hotels deduct TDS on commission paid to agents (2%); 194C on cab/bus hire for corporates.",
+      "aliases": {
+        "en": [
+          "TDS",
+          "194H",
+          "194C"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "tds",
+          "194h",
+          "194c"
+        ],
+        "co_occurs_with": [
+          "chg.tds_income_tax"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.percent_of_base"
+        ],
+        "formula": "commission * 2%",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": false,
+        "gst": "not_applicable",
+        "notes": "it_1961: 194H/194C; it_2025: 393(1) Table (verify sl. no.). Ticket purchases by corporates: no TDS on airfare (verify).",
+        "confidence": "verify"
+      },
+      "accounting": {
+        "ledger_group": "Duties & Taxes / TDS receivable",
+        "side": "dr"
+      }
+    },
+    {
+      "id": "chg.travel_tourism_ticketing.nano_counter_booking_fee",
+      "name": "Small booking counter fee (rail/bus agent)",
+      "kind": "base_value",
+      "description": "Neighbourhood booking agent (authorised IRCTC agent / bus agent) charges ₹20-₹100 per ticket.",
+      "aliases": {
+        "en": [
+          "agent charge",
+          "booking charge",
+          "service charge"
+        ],
+        "hi_latn": [
+          "agent ka charge",
+          "tikat booking"
+        ]
+      },
+      "detect": {
+        "keywords": [
+          "agent charge",
+          "booking charge"
+        ]
+      },
+      "calc": {
+        "methods": [
+          "calc.flat"
+        ],
+        "formula": "flat per ticket",
+        "rounding": "paise"
+      },
+      "tax_treatment": {
+        "in_taxable_value": true,
+        "gst": "own_rate",
+        "rate_pct": 18,
+        "hsn_sac": "998555",
+        "itc": "available",
+        "notes": "IRCTC caps authorised agent service charges (verify); most nano agents unregistered.",
+        "confidence": "verify"
+      },
+      "applies_to": {
+        "roles": [],
+        "scales": [
+          "scale.nano",
+          "scale.micro"
+        ],
+        "states": "all"
+      },
+      "accounting": {
+        "ledger_group": "Sales / Revenue from operations",
+        "side": "cr"
+      }
+    }
+  ],
+  "uses_universal_charges": [
+    "chg.base_price",
+    "chg.convenience_fee",
+    "chg.platform_fee",
+    "chg.service_charge",
+    "chg.fuel_surcharge",
+    "chg.toll",
+    "chg.reimbursement_pure_agent",
+    "chg.advance_adjusted",
+    "chg.coupon_discount",
+    "chg.card_surcharge",
+    "chg.round_off",
+    "chg.cgst",
+    "chg.sgst",
+    "chg.igst",
+    "chg.utgst",
+    "chg.tcs_income_tax",
+    "chg.tds_income_tax",
+    "chg.gst_tcs"
+  ],
+  "computation_order": [
+    {
+      "step": 1,
+      "name": "Air fare components",
+      "formula": "base_fare (RBD) + YQ + YR",
+      "output": "airline_value"
+    },
+    {
+      "step": 2,
+      "name": "K3 GST",
+      "formula": "K3 = airline_value * (5% economy | 18% premium/business); CGST+SGST if embarkation state = carrier's registered state there (airlines register in each state) — typically IGST/CGST+SGST per embarkation",
+      "output": "k3"
+    },
+    {
+      "step": 3,
+      "name": "Airport & govt fees",
+      "formula": "UDF/DF(airport) + ASF + PSF-FC + CUTE (+ foreign taxes on intl)",
+      "output": "airport_fees"
+    },
+    {
+      "step": 4,
+      "name": "Ticket total",
+      "formula": "airline_value + k3 + airport_fees (+ ancillaries with their GST)",
+      "output": "ticket_total"
+    },
+    {
+      "step": 5,
+      "name": "Agent invoice",
+      "formula": "option A: service_fee * 18%; option B (Rule 32(3)): 18% * (5% domestic | 10% international) * basic_fare",
+      "output": "agent_gst"
+    },
+    {
+      "step": 6,
+      "name": "Tour package",
+      "formula": "pax * per-person rate (+ supplements) - discounts → GST 5% (no ITC) on gross; permits/entry fees as pure-agent lines outside value",
+      "output": "package_total"
+    },
+    {
+      "step": 7,
+      "name": "TCS on overseas package",
+      "formula": "TCS = rate(slab) * amount (Budget 2026-27 rates — verify)",
+      "output": "tcs"
+    },
+    {
+      "step": 8,
+      "name": "Rail",
+      "formula": "fare(class) incl. 5% GST on AC + tatkal + IRCTC convenience fee (+18%)",
+      "output": "rail_total"
+    },
+    {
+      "step": 9,
+      "name": "Cancellation/refund",
+      "formula": "refund = paid - cancellation_fee(+GST at principal rate) - non-refundable components; taxes like UDF/ASF refundable",
+      "output": "refund"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "doc.ticket_itinerary",
+      "when": "every air/rail/bus booking (e-ticket = invoice for passenger transport where it has prescribed particulars — Rule 54(4))",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.tax_invoice",
+      "when": "agent service fee, tour package, airline B2B GST invoice, visa service",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.receipt_voucher",
+      "when": "tour/booking advance",
+      "mandatory": true
+    },
+    {
+      "doc": "doc.refund_voucher",
+      "when": "refund of advance for cancelled tour",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.credit_note",
+      "when": "post-invoice cancellation/refund",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.hotel_folio",
+      "when": "hotel stays within packages",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tcs_certificate",
+      "when": "TCS on overseas tour",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.tds_certificate",
+      "when": "commission from airlines/hotels",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.cash_receipt",
+      "when": "nano booking counters",
+      "mandatory": false
+    },
+    {
+      "doc": "doc.insurance_policy",
+      "when": "travel insurance",
+      "mandatory": false
+    }
+  ],
+  "taxes": [
+    {
+      "tax": "tax.gst.cgst",
+      "when": "intra-state (embarkation in supplier's registered state)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.sgst",
+      "when": "intra-state",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.igst",
+      "when": "inter-state / international",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.utgst",
+      "when": "UTs (Ladakh, A&N, Chandigarh, DNH&DD, Lakshadweep)",
+      "notes": ""
+    },
+    {
+      "tax": "tax.gst.tcs_sec52",
+      "when": "OTA collects 0.5% from registered hotels/operators (where not under 9(5))",
+      "notes": ""
+    },
+    {
+      "tax": "tax.it.tcs",
+      "when": "overseas tour package (206C(1G)(b) → s.394)",
+      "notes": "verify rates"
+    },
+    {
+      "tax": "tax.it.tds",
+      "when": "194H on commission; 194C on vehicle hire by businesses",
+      "notes": "→ s.393"
+    },
+    {
+      "tax": "tax.state.tourism_levy",
+      "when": "state tourism/permit/environment fees (Ladakh, Sikkim, NE)",
+      "notes": "pass-through"
+    },
+    {
+      "tax": "tax.state.green_tax",
+      "when": "hill-state vehicle green tax/cess",
+      "notes": ""
+    },
+    {
+      "tax": "tax.state.road_tax",
+      "when": "tourist vehicle permit/border tax",
+      "notes": ""
+    }
+  ],
+  "compliance": [
+    {
+      "id": "comp.travel_tourism_ticketing.rule_32_3",
+      "name": "Air travel agent valuation option (Rule 32(3))",
+      "applies_when": "air ticket bookings by agents",
+      "detail": "5% of basic fare (domestic) / 10% (international) as value; 18% GST.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.travel_tourism_ticketing.eticket_invoice",
+      "name": "Ticket as tax invoice (Rule 54(4))",
+      "applies_when": "passenger transport",
+      "detail": "Ticket in any form serves as tax invoice even if not serially numbered and without recipient address.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.travel_tourism_ticketing.sec_9_5",
+      "name": "Sec 9(5) ECO liability (passenger transport, accommodation)",
+      "applies_when": "rides, bus seats, certain accommodation via ECO",
+      "detail": "ECO pays GST as supplier; exclusions (company bus operators; registered accommodation suppliers) — verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.travel_tourism_ticketing.tcs_overseas",
+      "name": "TCS on overseas tour package",
+      "applies_when": "selling foreign tour packages",
+      "detail": "Collect at receipt; PAN mandatory else higher rate; quarterly TCS return; rates/threshold per latest Finance Act — verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.travel_tourism_ticketing.dgca_refund_rules",
+      "name": "DGCA CAR on refunds & passenger charter",
+      "applies_when": "airline cancellations",
+      "detail": "Refund timelines (7 days card / 30 days agent), statutory taxes refundable on no-show (verify CAR Section 3 Series M Part II).",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.travel_tourism_ticketing.state_tourist_trade",
+      "name": "State tourist trade registration",
+      "applies_when": "tour operators/guides/houseboats in Goa, Kerala, Sikkim, J&K, HP",
+      "detail": "E.g., Goa Registration of Tourist Trade Act 1982; Kerala houseboat registration; Sikkim tourism trade registration — verify.",
+      "confidence": "verify"
+    },
+    {
+      "id": "comp.travel_tourism_ticketing.protected_area_permits",
+      "name": "Protected/Restricted Area Permits",
+      "applies_when": "foreigners and Indians in notified areas (Ladakh, Sikkim, Arunachal, Nagaland, Mizoram, A&N)",
+      "detail": "PAP/RAP/ILP issuance and fees; operators recover at actuals.",
+      "confidence": "statutory"
+    },
+    {
+      "id": "comp.travel_tourism_ticketing.irctc_agent",
+      "name": "IRCTC authorised agent rules",
+      "applies_when": "rail booking agents",
+      "detail": "Licensed agents only; Tatkal booking time restrictions; capped service charges (verify).",
+      "confidence": "verify"
+    }
+  ],
+  "scale_variations": {
+    "scale.nano": "Cyber-café/rail-bus booking counter: prints IRCTC/bus e-ticket, charges ₹20-100 cash; no GST registration; handwritten slip.",
+    "scale.micro": "Local travel agent: books via OTA B2B portals/GDS sub-agent, issues service-fee invoices, small domestic packages; often Rule 32(3) for air.",
+    "scale.small": "IATA agency/consolidator, regional tour operator: GDS, BSP settlements, packages at 5%, TCS on outbound, corporate credit accounts with TDS.",
+    "scale.medium": "Corporate TMCs/MICE operators: monthly statements per cost-centre, management fee model, airline GST invoice reconciliation for client ITC.",
+    "scale.large": "National tour operators/DMCs, cab rental fleets: multi-state GSTINs, e-invoicing for B2B, inbound foreign-tourist export of services (where applicable).",
+    "scale.enterprise_listed": "Listed OTAs, airlines, IRCTC: ECO obligations (9(5), TCS), segment GST, Ind AS 115 agent vs principal revenue.",
+    "scale.government": "IRCTC, state tourism corporations (KTDC, MTDC, RTDC), state RTCs, Haj Committee: govt/PSU billing; pilgrimage exemptions; GeM procurement of travel by departments (with GST TDS where applicable)."
+  },
+  "role_variations": {
+    "role.service_provider": "Airline/tour operator invoicing its own supply.",
+    "role.commission_agent": "Agent earning commission/PLB from airlines/hotels (18%).",
+    "role.pure_agent": "Agent collecting visa fees, permits, hotel tariffs on behalf of client at actuals.",
+    "role.aggregator": "Cab/bus aggregator liable under 9(5).",
+    "role.ecommerce_operator": "OTA collecting TCS and/or paying 9(5) GST.",
+    "role.transporter": "Bus/cab operator."
+  },
+  "state_variations": [
+    {
+      "state": "state.KL",
+      "detail": "Kerala backwater houseboats (Alappuzha/Kumarakom) — registration, per-bedroom tariffs, overnight halt rules; Kerala Tourism classification; KTDC packages.",
+      "terms": [
+        "kettuvallam",
+        "vallam"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.LA",
+      "detail": "Ladakh (UT, UTGST): ILP for certain areas (Indians may need for Nubra/Pangong etc. — rules changed 2021/2023, verify), environment fee, wildlife fee per day, Red Cross donation (LAHDC).",
+      "terms": [
+        "ILP",
+        "environment fee"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.SK",
+      "detail": "Sikkim: RAP/PAP for North Sikkim/Nathula; Sikkim Tourist Trade Act registration; tourist entry/sustainability fee per person (2024-25 — verify).",
+      "terms": [
+        "permit",
+        "Nathula"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AR",
+      "detail": "Arunachal Pradesh ILP (e-ILP) fee per person; PAP for foreigners.",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.NL",
+      "detail": "Nagaland ILP (extended to Dimapur 2019).",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MZ",
+      "detail": "Mizoram ILP.",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.MN",
+      "detail": "Manipur ILP (since 2019).",
+      "terms": [
+        "ILP"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.HP",
+      "detail": "HP: green tax on outside vehicles; Rohtang/Atal tunnel permits under NGT orders; Manali/Shimla congestion fees (verify).",
+      "terms": [
+        "green tax",
+        "Rohtang permit"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.UK",
+      "detail": "Uttarakhand: green cess on outside vehicles (2024-25 — verify); Char Dham yatra registration; Kedarnath helicopter seat-share (5%).",
+      "terms": [
+        "green cess",
+        "yatra registration"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.JK",
+      "detail": "J&K (UT): Amarnath Yatra registration and helicopter; Gulmarg gondola (JKCCC); shikara rates fixed by tourism dept.",
+      "terms": [
+        "shikara",
+        "yatra"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.GA",
+      "detail": "Goa Registration of Tourist Trade Act 1982 — hotels, travel agents, taxi operators register; Goa taxi app (GoaMiles) tariffs.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.TN",
+      "detail": "Ooty/Kodaikanal e-pass regime for tourist vehicles (Madras HC 2024 — verify).",
+      "terms": [
+        "e-pass"
+      ],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.AN",
+      "detail": "Andaman & Nicobar (UT): RAP for foreigners relaxed for some islands; ferry tickets via govt DSS; eco-tourism fees.",
+      "terms": [],
+      "confidence": "verify"
+    },
+    {
+      "state": "state.RJ",
+      "detail": "Rajasthan: heritage hotel stays, RTDC packages; monument composite tickets.",
+      "terms": [],
+      "confidence": "regional_practice"
+    }
+  ],
+  "regional_terms": [
+    {
+      "term": "kiraya / bhada",
+      "lang": "hi_latn",
+      "means": "chg.travel_tourism_ticketing.air_base_fare"
+    },
+    {
+      "term": "tikat",
+      "lang": "hi_latn",
+      "means": "chg.travel_tourism_ticketing.rail_fare"
+    },
+    {
+      "term": "yatra",
+      "lang": "hi_latn",
+      "means": "chg.travel_tourism_ticketing.pilgrimage_package"
+    },
+    {
+      "term": "kettuvallam",
+      "lang": "ml_latn",
+      "means": "chg.travel_tourism_ticketing.houseboat_charge"
+    },
+    {
+      "term": "Tatkal",
+      "lang": "hi_latn",
+      "means": "chg.travel_tourism_ticketing.tatkal_charge"
+    },
+    {
+      "term": "DA (driver allowance)",
+      "lang": "en",
+      "means": "chg.travel_tourism_ticketing.cab_rental_tour"
+    },
+    {
+      "term": "agent ka charge",
+      "lang": "hi_latn",
+      "means": "chg.travel_tourism_ticketing.nano_counter_booking_fee"
+    }
+  ],
+  "detection_signals": {
+    "strong": [
+      "PNR",
+      "e-ticket number",
+      "YQ",
+      "K3",
+      "UDF",
+      "ASF",
+      "fare basis",
+      "sector",
+      "train no + class + quota",
+      "tour package per person twin sharing",
+      "TCS on overseas tour",
+      "visa fee + VFS",
+      "IATA"
+    ],
+    "medium": [
+      "baggage",
+      "boarding point",
+      "check-in",
+      "itinerary",
+      "convenience fee",
+      "Tatkal",
+      "seat no"
+    ],
+    "weak": [
+      "travel",
+      "trip",
+      "booking"
+    ],
+    "hsn_prefixes": [
+      "9964",
+      "99855",
+      "996421",
+      "996422",
+      "996423",
+      "996425",
+      "998551",
+      "998552",
+      "9966",
+      "996311"
+    ],
+    "units": [
+      "unit.person",
+      "unit.room_night",
+      "unit.trip",
+      "unit.kilometre",
+      "unit.day"
+    ],
+    "negative": [
+      "freight / cargo AWB (see air freight)",
+      "LR / consignment note",
+      "per kg goods",
+      "hotel folio only (see hotels)"
+    ]
+  },
+  "validation_rules": [
+    {
+      "id": "rule.travel_tourism_ticketing.k3_rate",
+      "check": "K3 = (base+YQ+YR) × 5% economy / 18% other (±₹1); 12% after 22 Sep 2025 ⇒ error",
+      "severity": "error"
+    },
+    {
+      "id": "rule.travel_tourism_ticketing.ticket_total",
+      "check": "total = base + Σ taxes & fees (±₹1)",
+      "severity": "error"
+    },
+    {
+      "id": "rule.travel_tourism_ticketing.ticket_no_format",
+      "check": "air ticket number 13 digits; prefix matches airline code table",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.travel_tourism_ticketing.rule32_3",
+      "check": "if agent uses Rule 32(3): GST = 18% × 5%/10% × basic fare (±₹0.5) and no separate service-fee GST",
+      "severity": "error"
+    },
+    {
+      "id": "rule.travel_tourism_ticketing.tour_no_itc",
+      "check": "5% tour package supplier should not claim ITC except on input tour-operator services",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.travel_tourism_ticketing.pass_through_outside_value",
+      "check": "visa fees/permits/monument tickets at actuals excluded from taxable value only if pure-agent conditions met",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.travel_tourism_ticketing.tcs_overseas",
+      "check": "overseas package invoice shows TCS at applicable rate and PAN",
+      "severity": "warn"
+    },
+    {
+      "id": "rule.travel_tourism_ticketing.rail_gst_class",
+      "check": "GST only on AC/first-class rail fares",
+      "severity": "error"
+    },
+    {
+      "id": "rule.travel_tourism_ticketing.eco_9_5",
+      "check": "ride/bus invoices via ECO show ECO as supplier liable (9(5)) with 5% and no ITC",
+      "severity": "info"
+    }
+  ],
+  "example_invoices": [
+    {
+      "title": "Domestic economy DEL-BOM e-ticket + agent service fee (two agent options)",
+      "scale": "scale.small",
+      "state": "state.DL",
+      "header": {
+        "document": "doc.ticket_itinerary",
+        "pnr": "X7K9QP",
+        "ticket_number": "312xxxxxxxxxx",
+        "airline_code": "6E",
+        "travel_date": "2026-12-20",
+        "cabin_class": "economy",
+        "place_of_supply": "07-Delhi (embarkation)"
+      },
+      "lines": [
+        {
+          "code": "BF",
+          "desc": "Base fare",
+          "amount": 4500
+        },
+        {
+          "code": "YQ",
+          "desc": "Fuel surcharge",
+          "amount": 700
+        },
+        {
+          "code": "K3",
+          "desc": "GST 5% on base+YQ",
+          "amount": 260.0
+        },
+        {
+          "code": "UDF",
+          "desc": "User development fee DEL (illustrative)",
+          "amount": 130
+        },
+        {
+          "code": "ASF",
+          "desc": "Aviation security fee",
+          "amount": 236
+        }
+      ],
+      "totals": {
+        "ticket_total": 5826.0,
+        "agent_option_A_service_fee": 300,
+        "agent_option_A_gst_18": 54.0,
+        "agent_option_A_customer_pays": 6180.0,
+        "agent_option_B_rule_32_3_value_5pct_of_base": 225.0,
+        "agent_option_B_gst_18": 40.5
+      },
+      "notes": "UDF/ASF amounts illustrative — verify AERA/MoCA. K3 on base+YQ."
+    },
+    {
+      "title": "International business class BOM-DXB — K3 at 18% (post GST 2.0)",
+      "scale": "scale.enterprise_listed",
+      "state": "state.MH",
+      "header": {
+        "document": "doc.tax_invoice",
+        "variant": "airline B2B GST invoice to corporate GSTIN",
+        "pnr": "AB12CD",
+        "airline_code": "AI",
+        "cabin_class": "business",
+        "traveller_gstin": "27AAxxxxxxx1Z2"
+      },
+      "lines": [
+        {
+          "code": "BF",
+          "amount": 32000
+        },
+        {
+          "code": "YQ",
+          "amount": 6500
+        },
+        {
+          "code": "YR",
+          "amount": 450
+        },
+        {
+          "code": "K3",
+          "desc": "IGST/CGST+SGST 18%",
+          "amount": 7011.0
+        },
+        {
+          "code": "UDF/IN",
+          "desc": "BOM UDF international (illustrative)",
+          "amount": 615
+        },
+        {
+          "code": "ASF",
+          "desc": "ASF international (USD-based, illustrative)",
+          "amount": 450
+        },
+        {
+          "code": "F6/ZR/AE",
+          "desc": "UAE taxes (illustrative)",
+          "amount": 2100
+        }
+      ],
+      "totals": {
+        "airline_value": 38950,
+        "k3_18": 7011.0,
+        "ticket_total": 49126.0
+      },
+      "notes": "Business class 18% from 22 Sep 2025 (verify). Corporate ITC on business-class air travel: allowed unless blocked (17(5)(b) blocks only certain travel benefits to employees for personal use — verify)."
+    },
+    {
+      "title": "Outbound Thailand 5N package, Ahmedabad tour operator — 5% GST + TCS",
+      "scale": "scale.small",
+      "state": "state.GJ",
+      "header": {
+        "document": "doc.tax_invoice",
+        "invoice_no": "AMD/TP/26-27/219",
+        "date": "2026-11-02",
+        "package_code": "BKK-PTY-5N",
+        "package_type": "outbound_international",
+        "traveller_pan": "ABCPxxxxxK"
+      },
+      "lines": [
+        {
+          "desc": "Bangkok-Pattaya 5N/6D incl. flights, hotels, transfers, sightseeing (twin sharing)",
+          "sac": "998552",
+          "pax": 2,
+          "rate_per_person": 65000,
+          "amount": 130000,
+          "gst_rate": 5
+        }
+      ],
+      "totals": {
+        "taxable": 130000,
+        "cgst_2_5": 3250.0,
+        "sgst_2_5": 3250.0,
+        "invoice_total": 136500.0,
+        "tcs_5pct_on_invoice_total": 6825.0,
+        "amount_collected": 143325.0
+      },
+      "notes": "TCS rate shown at 5% (Finance Act 2025 slab up to ₹10 L) — Budget 2026-27 may have changed rate/base; verify. GST POS for outbound tours — verify."
+    },
+    {
+      "title": "Kerala 4N package (Munnar 3N + Alleppey houseboat 1N), Kochi DMC — 5% no ITC + pass-through entry tickets",
+      "scale": "scale.micro",
+      "state": "state.KL",
+      "header": {
+        "document": "doc.tax_invoice",
+        "invoice_no": "KCH/26/0788",
+        "date": "2026-12-01",
+        "pax_count": 2,
+        "package_type": "domestic_inbound"
+      },
+      "lines": [
+        {
+          "desc": "Package: Innova cab 4 days, 3N Munnar hotel (CP), 1N premium houseboat (AP)",
+          "sac": "998552",
+          "amount": 42000,
+          "gst_rate": 5
+        },
+        {
+          "desc": "Eravikulam NP entry tickets (at actuals, pure agent)",
+          "amount": 600,
+          "gst": 0
+        }
+      ],
+      "totals": {
+        "taxable": 42000,
+        "cgst_2_5": 1050.0,
+        "sgst_2_5": 1050.0,
+        "pass_through": 600,
+        "total": 44700.0
+      },
+      "notes": "Entry ticket amount illustrative. Houseboat cost is inside package (no separate GST line)."
+    },
+    {
+      "title": "IRCTC e-ticket 3A Mumbai-Delhi + convenience fee",
+      "scale": "scale.enterprise_listed",
+      "state": "state.MH",
+      "header": {
+        "document": "doc.ticket_itinerary",
+        "pnr": "45123xxxxx",
+        "train": "12951",
+        "class": "3A",
+        "quota": "GN"
+      },
+      "lines": [
+        {
+          "desc": "Ticket fare (incl. 5% GST on AC class)",
+          "amount": 1845.0,
+          "taxable_backcalc": 1757.14,
+          "gst_5": 87.86
+        },
+        {
+          "desc": "IRCTC convenience fee (UPI)",
+          "amount": 30,
+          "gst_18": 5.4
+        }
+      ],
+      "totals": {
+        "total_paid": 1880.4
+      },
+      "notes": "Railways' fare amount is shown inclusive of GST on ticket; convenience fee amounts verify."
+    },
+    {
+      "title": "Bus booking counter, Indore — sleeper ticket + agent charge (nano)",
+      "scale": "scale.nano",
+      "state": "state.MP",
+      "header": {
+        "document": "doc.cash_receipt",
+        "registered": false
+      },
+      "lines": [
+        {
+          "desc": "Indore-Pune non-AC sleeper (operator ticket)",
+          "amount": 900,
+          "gst": 0,
+          "note": "non-AC bus exempt"
+        },
+        {
+          "desc": "Agent charge",
+          "amount": 50,
+          "gst": 0
+        }
+      ],
+      "totals": {
+        "collected_cash": 950
+      },
+      "notes": "Counter unregistered; non-AC passenger transport exempt."
+    }
+  ],
+  "edge_cases": [
+    "Ticket booked before 22 Sep 2025, flown after, business class: GST at 12% charged at booking stands (time of supply) — don't flag.",
+    "Agent bundles flight + hotel into one price: becomes tour operator package (5% no ITC) or two supplies? — decide by contract.",
+    "Refund of no-show ticket: airline must refund statutory levies (UDF/ASF) even if fare non-refundable.",
+    "Corporate gets airline B2B invoice (ITC on economy 5%) but agent's service fee invoice separately at 18%.",
+    "Inbound tour for foreign tourists paid in forex: export of service only if place of supply outside India — usually not (performance in India) — verify.",
+    "Outbound tour for Indian resident fully performed abroad: POS issues; TCS separately mandatory.",
+    "Rail e-ticket printed by nano agent who adds ₹50: agent's charge outside IRCTC; cap rules may be breached.",
+    "Credit shell used for new booking with fare difference: GST on difference at current rate.",
+    "Houseboat booking via OTA: OTA under 9(5) for accommodation by unregistered houseboat owners? — verify.",
+    "Helicopter charter (not seat-share) for pilgrims: 18%.",
+    "Group Haj via private tour operator: not exempt; 5% package (verify).",
+    "TCS on overseas tour: if buyer furnishes declaration of LRS exceeding threshold, rate changes — verify."
+  ],
+  "related_verticals": [
+    "vert.hotels_hospitality",
+    "vert.financial_services_nbfc",
+    "vert.road_transport_gta",
+    "vert.food_beverage_restaurants",
+    "vert.advertising_media_events",
+    "vert.ecommerce_marketplace_seller"
+  ],
+  "sources_to_verify": [
+    "GST 2.0 rate notifications for air passenger transport (economy/other) and tour operators",
+    "CGST Rule 32(3), Rule 54(4)",
+    "Sec 9(5) notifications (passenger transport, omnibus, accommodation)",
+    "CBIC clarification on helicopter seat-share (2023)",
+    "AERA airport tariff orders (UDF/DF per airport); MoCA ASF order",
+    "DGCA CAR on refunds",
+    "Finance Act 2025 & Budget 2026-27 — TCS on overseas tour package",
+    "IRCTC convenience fee schedule",
+    "State permit/green tax notifications (Ladakh, Sikkim, HP, Uttarakhand, NE ILP)",
+    "Notification 12/2017-CT(R) pilgrimage exemption"
+  ]
+}
