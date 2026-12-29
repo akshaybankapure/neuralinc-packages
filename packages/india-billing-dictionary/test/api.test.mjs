@@ -73,6 +73,27 @@ test("GST rate validity by date and tax split", () => {
   assert.equal(lib.backCalculate(118, 18), 100);
 });
 
+test("tax split rounds each tax to the nearest paisa", () => {
+  const split = (taxableValue, ratePct, placeOfSupplyCode) =>
+    lib.splitGst({ taxableValue, ratePct, supplierStateCode: "27", placeOfSupplyCode });
+  // 2.5% of 100.10 is 2.5025: rounding the 5% total first would give 2.51
+  const intra = split(100.1, 5, "27");
+  assert.deepEqual([intra.cgst, intra.sgst, intra.total_tax], [2.5, 2.5, 5]);
+  // exactly half a paisa (10.075), which binary floating point stores slightly low
+  assert.equal(split(201.5, 5, "29").igst, 10.08);
+  assert.equal(split(-201.5, 5, "29").igst, -10.08);
+  assert.ok(Object.is(split(-0.01, 5, "29").igst, 0));
+  // compare with exact integer arithmetic (amounts in paise)
+  for (let paise = 1; paise <= 20_000; paise++) {
+    for (const rate of [0.25, 5, 18, 40]) {
+      const scaled = paise * rate * 4; // an integer: tax in paise * 400
+      const value = paise / 100;
+      assert.equal(split(value, rate, "29").igst, Math.floor((scaled + 200) / 400) / 100, `IGST ${rate}% of ${value}`);
+      assert.equal(split(value, rate, "27").cgst, Math.floor((scaled + 400) / 800) / 100, `CGST at ${rate}% of ${value}`);
+    }
+  }
+});
+
 test("apparel ₹2,500 rule with 18% default in the circular band", () => {
   assert.equal(lib.apparelGstRate({ valuePerPiece: 2500 }).rate_pct, 5);
   assert.equal(lib.apparelGstRate({ valuePerPiece: 2500.01 }).rate_pct, 18);
