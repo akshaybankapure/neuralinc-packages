@@ -6,6 +6,8 @@
   first and then halve it, which could be one paisa too high per tax.
 - `splitGst` and `backCalculate` round exact half-paisa amounts up reliably, and treat negative amounts (credit
   notes) the same way as positive ones.
+- `isValidGstRate`, `validGstRates` and `compensationCessAllowed` compare Indian calendar dates. They used the UTC
+  date, so a local midnight in India, or a string such as `"22 Sep 2025"`, counted as the day before.
 
 ## 1.0.0
 

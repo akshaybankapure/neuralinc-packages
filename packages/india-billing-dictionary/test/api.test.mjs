@@ -138,6 +138,39 @@ test("detect a composition bill and an unregistered parchi", () => {
   assert.equal(nano.gst_registration.value, "gstreg.unregistered");
 });
 
+test("date-aware rate checks use the Indian calendar date in any system time zone", () => {
+  const systemZone = process.env.TZ;
+  try {
+    for (const tz of ["Asia/Kolkata", "UTC", "America/Los_Angeles", "Asia/Tokyo"]) {
+      process.env.TZ = tz;
+      // Strings without a zone name a calendar date, whatever the format.
+      for (const day of ["21 Sep 2025", "09/21/2025", "2025-09-21", "2025-09-21T23:59:59"]) {
+        assert.equal(lib.isValidGstRate(12, day), true, `${day} in ${tz}`);
+      }
+      for (const day of ["22 Sep 2025", "Sep-22-2025", "09/22/2025", "2025-09-22", " 2025-09-22 ", "2025-09-22T00:00", "2025-09-22 23:30:00"]) {
+        assert.equal(lib.isValidGstRate(12, day), false, `${day} in ${tz}`);
+      }
+      // Moments in time: midnight in India on 22 Sep is 18:30 UTC on 21 Sep.
+      assert.equal(lib.isValidGstRate(12, new Date("2025-09-21T18:29:59Z")), true, tz);
+      assert.equal(lib.isValidGstRate(12, new Date("2025-09-21T18:30:00Z")), false, tz);
+      assert.equal(lib.isValidGstRate(12, "2025-09-21T18:29:59.999Z"), true, tz);
+      assert.equal(lib.isValidGstRate(12, "2025-09-21T18:30:00.000Z"), false, tz);
+      assert.equal(lib.isValidGstRate(12, "2025-09-22T00:00:00+05:30"), false, tz);
+      assert.equal(lib.isValidGstRate(12, "Sun, 21 Sep 2025 18:30:00 GMT"), false, tz);
+      assert.equal(lib.isValidGstRate(12, new Date("2025-09-21T18:30:00Z").toString()), false, tz);
+      assert.equal(lib.compensationCessAllowed("1 Feb 2026", "tobacco_pan_masala"), false, tz);
+      assert.throws(() => lib.isValidGstRate(12, "not a date"), RangeError);
+      assert.throws(() => lib.isValidGstRate(12, new Date(NaN)), RangeError);
+    }
+    process.env.TZ = "Asia/Kolkata";
+    assert.equal(lib.isValidGstRate(12, new Date(2025, 8, 22)), false);
+    assert.equal(lib.isValidGstRate(12, new Date(2025, 8, 21)), true);
+  } finally {
+    if (systemZone === undefined) delete process.env.TZ;
+    else process.env.TZ = systemZone;
+  }
+});
+
 test("resolve a profile: dealer + retailer, cement + hardware, Maharashtra", () => {
   const r = lib.resolveProfile({
     scale: "scale.micro",

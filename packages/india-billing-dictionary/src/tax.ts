@@ -11,23 +11,38 @@ const RATES_FROM_2_0 = [0, 0.1, 0.25, 1, 1.5, 3, 5, 6, 18, 40];
 /** GST state codes of UTs without legislature (UTGST instead of SGST). */
 export const UTGST_STATE_CODES = ["04", "26", "31", "35", "38"];
 
-function iso(date: string | Date): string {
-  return (typeof date === "string" ? new Date(date) : date).toISOString().slice(0, 10);
+/** India is UTC+05:30 all year. */
+const IST_OFFSET_MS = 330 * 60_000;
+
+/**
+ * Indian calendar date (YYYY-MM-DD) for a date. A string without a time zone names a calendar date
+ * and is used as written. A `Date`, or a string with a time zone, is a moment in time and becomes
+ * the date in India at that moment. Throws a RangeError if the date cannot be parsed.
+ */
+function indianDate(date: string | Date): string {
+  const d = typeof date === "string" ? new Date(date) : date;
+  if (typeof date === "string") {
+    // JavaScript reads date-only ISO strings as UTC, and other strings without a zone as local time.
+    if (/^\d{4}(?:-\d{2}){0,2}$/.test(date)) return d.toISOString().slice(0, 10);
+    const hasZone = /:\d{2}.*(?:Z|[+-]\d{2}:?\d{2})|\b(?:GMT|UTC?|[ECMP][SD]T)\b/i.test(date);
+    if (!hasZone) return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10);
+  }
+  return new Date(d.getTime() + IST_OFFSET_MS).toISOString().slice(0, 10);
 }
 
 /** GST rates (%) that can legitimately appear on an invoice of this date. Includes composition and special rates. */
 export function validGstRates(date: string | Date): number[] {
-  return iso(date) >= GST_2_0_DATE ? [...RATES_FROM_2_0] : [...RATES_BEFORE_2_0];
+  return indianDate(date) >= GST_2_0_DATE ? [...RATES_FROM_2_0] : [...RATES_BEFORE_2_0];
 }
 
-/** True if `ratePct` is a valid GST rate on `date` (e.g. 12% is invalid after 22 Sep 2025). */
+/** True if `ratePct` is a valid GST rate on `date` (e.g. 12% is invalid from 22 Sep 2025). */
 export function isValidGstRate(ratePct: number, date: string | Date): boolean {
   return validGstRates(date).includes(ratePct);
 }
 
 /** True if a compensation-cess line is plausible on this date for this kind of goods. */
 export function compensationCessAllowed(date: string | Date, goods: "tobacco_pan_masala" | "other" = "other"): boolean {
-  const d = iso(date);
+  const d = indianDate(date);
   return goods === "tobacco_pan_masala" ? d < CESS_END_DATE : d < GST_2_0_DATE;
 }
 

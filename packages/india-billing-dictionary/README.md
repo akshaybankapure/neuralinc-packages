@@ -80,7 +80,7 @@ apparelGstRate({ inclusivePricePerPiece: 2800 }); // 18% (circular ₹2,625.01�
 | `getState`, `listStates`, `stateFromGstin`, `stateFromPin`, `usesUtgst` | State data by id, ISO code, GST code, GSTIN or PIN |
 | `hsnToVerticals(code)`, `requiredHsnDigits(aato)` | HSN/SAC → industries; 4 vs 6 digits |
 | `splitGst`, `backCalculate`, `isIntraState` | CGST/SGST/UTGST/IGST split, inclusive-price back-calculation |
-| `isValidGstRate(rate, date)`, `validGstRates(date)`, `compensationCessAllowed(date, goods)` | Date-aware rate checks (12%/28% gone from 22 Sep 2025; cess gone from 1 Feb 2026) |
+| `isValidGstRate(rate, date)`, `validGstRates(date)`, `compensationCessAllowed(date, goods)` | Date-aware rate checks (12%/28% gone from 22 Sep 2025; cess gone from 1 Feb 2026). A date string without a time zone is used as written; a `Date` or a zoned string counts as the date in India at that moment |
 | `apparelGstRate(...)` | ₹2,500-per-piece rule for apparel/footwear |
 | `setDataDir(dir)`, `clearCache()` | Use a different data copy; free memory |
 
