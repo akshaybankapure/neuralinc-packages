@@ -27,6 +27,64 @@ function solutionBody(code: string): string | null {
   return code.slice(m.index + m[0].length);
 }
 
+/** Blanks comments, strings, text blocks and char literals in one pass, so a quote or brace inside one cannot confuse the rest. */
+function blankJavaLiterals(code: string): string {
+  return code.replace(
+    /\/\*[\s\S]*?\*\/|\/\/.*|"""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g,
+    (m) => (m[0] === "/" ? " " : m[0] + m[0]),
+  );
+}
+
+/** Text after `open` (the index of a `{`) up to its closing brace, with nested blocks emptied to `{}`. */
+function javaClassMembers(src: string, open: number): { members: string; closed: boolean } {
+  let members = "";
+  let depth = 0;
+  for (let i = open + 1; i < src.length; i++) {
+    const c = src[i];
+    if (c === "}") {
+      if (depth === 0) return { members, closed: true };
+      depth--;
+    }
+    if (depth === 0) members += c;
+    if (c === "{") depth++;
+  }
+  return { members, closed: false };
+}
+
+/** Names of the methods declared in `src`, in order. Constructors, records, anonymous classes and `main` are left out. */
+function javaMethods(src: string): { name: string; access: string }[] {
+  const out: { name: string; access: string }[] = [];
+  for (const head of src.replace(/@(?!interface\b)[\w.]+(?:\s*\([^)]*\))?/g, " ").matchAll(/[^;{}]+(?=\{)/g)) {
+    const m = /^([\w$.<>\[\],?&\s]*[\w$>\]])\s+([A-Za-z_$][\w$]*)\s*\([^()]*\)\s*(?:throws\s[\w$.,\s]+)?$/.exec(head[0].trim());
+    if (!m || m[2] === "main") continue;
+    const type = m[1].replace(/\b(?:public|protected|private|static|final|synchronized|strictfp)\b/g, "").trim();
+    // A constructor has no return type.
+    if (!type || /^(?:new|record)\b/.test(type)) continue;
+    out.push({ name: m[2], access: /\b(?:public|private)\b/.exec(m[1])?.[0] ?? "" });
+  }
+  return out;
+}
+
+function javaEntryName(code: string): string | null {
+  const src = blankJavaLiterals(code);
+  const cls =
+    /\bclass\s+Solution\b[^{]*\{/.exec(src) ??
+    /\bpublic\s+(?:(?:final|abstract)\s+)*class\s[^{]*\{/.exec(src) ??
+    /\bclass\s[^{]*\{/.exec(src);
+  let methods: { name: string; access: string }[];
+  if (cls) {
+    const open = cls.index + cls[0].length - 1;
+    const { members, closed } = javaClassMembers(src, open);
+    methods = javaMethods(members);
+    // Unbalanced braces: take any method, so that the compiler gets to report the syntax error.
+    if (!methods.length && !closed) methods = javaMethods(src.slice(open + 1));
+  } else {
+    methods = javaMethods(src);
+  }
+  const best = methods.find((m) => m.access === "public") ?? methods.find((m) => m.access !== "private") ?? methods[0];
+  return best?.name ?? null;
+}
+
 export function detectEntry(code: string, lang: Language, explicit?: string): EntryPoint | null {
   const src = stripComments(code, lang);
   const hasSolution = /\bclass\s+Solution\b/.test(src);
@@ -88,9 +146,8 @@ export function detectEntry(code: string, lang: Language, explicit?: string): En
       return null;
     }
     case "java": {
-      const body = solutionBody(src) ?? src;
-      const m = /\b(?:public|static|private|protected)?\s*(?:static\s+)?[\w<>\[\],\s]+?\s+([a-zA-Z_]\w*)\s*\([^)]*\)\s*(?:throws\s+[\w.,\s]+)?\{/.exec(body);
-      return m && m[1] !== "main" ? { name: m[1], isMethod: hasSolution } : null;
+      const name = javaEntryName(code);
+      return name ? { name, isMethod: hasSolution } : null;
     }
   }
 }
