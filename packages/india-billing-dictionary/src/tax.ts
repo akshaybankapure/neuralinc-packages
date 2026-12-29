@@ -42,12 +42,21 @@ export interface TaxSplit {
   total_tax: number;
 }
 
-const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
+/**
+ * Round to paise, halves away from zero so credit notes mirror invoices.
+ * Trimming to 15 significant digits first removes binary noise: 10.075 * 100 is 1007.4999999999999.
+ */
+function round2(n: number): number {
+  const paise = Math.round(Number((Math.abs(n) * 100).toPrecision(15)));
+  return (Math.sign(n) * paise) / 100 + 0; // + 0 turns -0 into 0
+}
 
 /**
  * Split GST for a line or invoice.
  * Intra-state when supplier state code equals place-of-supply code (and recipient is not SEZ):
  * CGST + SGST (or UTGST for codes 04/26/31/35/38). Otherwise IGST.
+ * CGST and SGST are each computed at half the rate and rounded to paise on their own, so an
+ * intra-state total can differ from the IGST on the same value by one paisa.
  */
 export function splitGst(opts: {
   taxableValue: number;
@@ -59,11 +68,11 @@ export function splitGst(opts: {
   const sup = opts.supplierStateCode.padStart(2, "0");
   const pos = opts.placeOfSupplyCode.padStart(2, "0");
   const intra = sup === pos && !opts.sezRecipient;
-  const total = round2((opts.taxableValue * opts.ratePct) / 100);
   if (!intra) {
+    const total = round2((opts.taxableValue * opts.ratePct) / 100);
     return { type: "inter", taxable_value: opts.taxableValue, rate_pct: opts.ratePct, cgst: 0, sgst: 0, utgst: 0, igst: total, total_tax: total };
   }
-  const half = round2(total / 2);
+  const half = round2((opts.taxableValue * opts.ratePct) / 200);
   const ut = UTGST_STATE_CODES.includes(pos);
   return {
     type: "intra",

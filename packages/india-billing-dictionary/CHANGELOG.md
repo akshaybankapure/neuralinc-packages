@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `splitGst` computes CGST and SGST/UTGST at half the rate and rounds each once. It used to round the full tax
+  first and then halve it, which could be one paisa too high per tax.
+- `splitGst` and `backCalculate` round exact half-paisa amounts up reliably, and treat negative amounts (credit
+  notes) the same way as positive ones.
+
 ## 1.0.0
 
 First release.
